@@ -6,13 +6,13 @@
             <div class="lg:text-2xl mt-4 mx-auto px-4 py-6 rounded-lg text-1xl text-center text-white w-11/12" style="background: linear-gradient(63.21deg, #746EA4 40.48%, #AAA4D5 100%);">
                 
                 <div class="w-full relative">
-                    <img class="mx-auto lg:w-2/4 w-1/3" src="/imgs/games/trivia/title.png">
-                    <img class="absolute top-0 lg:hidden" style="max-width: 125px;pointer-events: none;left: -69px;top: -52px;" src="/imgs/games/trivia/trolls/1.png" />
-                    <img class="absolute top-0 lg:hidden" style="max-width: 116px;pointer-events: none;right: -70px;top: -41px;" src="/imgs/games/trivia/trolls/2.png" />
+                    <img class="mx-auto lg:w-2/4 w-1/3" src="/imgs/title.png">
+                    <img class="absolute top-0 lg:hidden" style="max-width: 125px;pointer-events: none;left: -69px;top: -52px;" src="/imgs/trolls/1.png" />
+                    <img class="absolute top-0 lg:hidden" style="max-width: 116px;pointer-events: none;right: -70px;top: -41px;" src="/imgs/trolls/2.png" />
                 </div>
                  <div  class="text-left my-4 px-10 leading-none border-b border-white text-white flex justify-around pt-2 pb-1 font-medium">
-                <img class="absolute top-0 lg:flex z-20 hidden" style="max-width: 300px; pointer-events:none; left: -16%; top: 70%; transform: translateY(-50%);" src="/imgs/games/trivia/trolls/1.png" />
-                <img class="absolute top-0 lg:flex z-20 hidden" style="max-width: 300px; pointer-events:none; right: -19%; top: 68%; transform: translateY(-50%);" src="/imgs/games/trivia/trolls/2.png" />
+                <img class="absolute top-0 lg:flex z-20 hidden" style="max-width: 300px; pointer-events:none; left: -16%; top: 70%; transform: translateY(-50%);" src="/imgs/trolls/1.png" />
+                <img class="absolute top-0 lg:flex z-20 hidden" style="max-width: 300px; pointer-events:none; right: -19%; top: 68%; transform: translateY(-50%);" src="/imgs/trolls/2.png" />
                     <div class="w-1/6 pt-1 pb-1 text-left">
                         #
                     </div>

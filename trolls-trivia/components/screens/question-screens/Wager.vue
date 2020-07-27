@@ -6,8 +6,8 @@
             <div class="w-5/6 px-10 mx-auto w-full h-full flex my-auto rounded-lg lg:px-20" style="max-height: 450px; max-width: 900px; background: linear-gradient(45.14deg, #AAA4D5 40.91%, #746EA4 78.24%);">
                 <div class="flex flex-wrap mx-auto lg:py-5 py-2">
                     <div class="w-full ">
-                        <img  v-if="renderedCategory == 'flex'" class="w-2/5 mx-auto z-20" style="" src="/imgs/games/trivia/titles/xfinity.png">
-                        <img  v-if="renderedCategory == 'x1'" class="w-2/5 mx-auto z-20" style="max-width: 200px;" src="/imgs/games/trivia/titles/trolls.png">
+                        <img  v-if="renderedCategory == 'flex'" class="w-2/5 mx-auto z-20" style="" src="/imgs/titles/xfinity.png">
+                        <img  v-if="renderedCategory == 'x1'" class="w-2/5 mx-auto z-20" style="max-width: 150px;" src="/imgs/titles/trolls.png">
                     </div>
                     <h1 class="text-2xl lg:text-3xl text-white text-center mx-auto font-bold">
                         <span v-if="renderedCategory == 'flex'">
@@ -29,17 +29,18 @@
                     </p>
                     <div class="w-full  mx-auto text-white text-center mt-2 relative  mx-auto">
                         <h4 class="h4">ENTER POINTS</h4>
-                        <input v-model="wager" type="number" min="0" :max="wagerablePoints" class="block font-bold mx-auto px-5 h-12 text-1xl pt-2 mt-4 mb-2 text-center text-gray-900 w-76" />
-                        <div class="mb-2" v-if="showError"></div>
+                        <input v-model="wager" type="number" min="0" :max="wagerablePoints" class="block font-bold mx-auto px-5 h-12 text-1xl pt-2 mt-1 mb-2 text-center text-gray-900 w-76" />
+                        <div class="bg-blue-500 w-4/5 lg:w-3/5 mx-auto mb-3 rounded" v-if="showError">Sorry, you can only wager up to  {{ wagerablePoints }} points.</div>
                     </div>
-                    <div class="flex justify-around mx-auto">
-                        <button @click="setWager" style="background-color: #C5254F;" class="trailer w-32 btn-blue text-white pt-2 pb-1 rounded-lg">SUBMIT</button>
+
+                    <div class="flex justify-around mx-auto w-full">
+                        <button @click="setWager" data-category="ray" class="trailer pill-button bg-black">SUBMIT</button>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div v-bind:class="{ hidden: isWager || isAnswer}" class="absolute top-0 left-0 h-full w-full mx-auto flex flex-col bg-center bg-no-repeat" style="background-size: 100%; background-image:url('/imgs/games/trivia/ui/questions-bg.png')">
+        <div v-bind:class="{ hidden: isWager || isAnswer}" class="absolute top-0 left-0 h-full w-full mx-auto flex flex-col bg-center bg-no-repeat" style="background-size: 100%; background-image:url('/imgs/ui/questions-bg.png')">
             
             <div class="flex flex-wrap my-auto w-3/4 mx-auto">
                 <div class=" pt-1 mx-auto mt-10 rounded-lg" style="background: linear-gradient(63.21deg, #746EA4 40.48%, #AAA4D5 100%);">
@@ -48,7 +49,7 @@
                 <div v-html="renderedQuestion" class="leading-snug mt-8 text-1xl lg:text-2xl text-blue w-10/12 text-center mx-auto"></div>
                 <div class="flex justify-center mt-5 mx-auto" v-if="questionChosen">
                     <button  v-for="(item, index) in renderedOptions" :key="item.name" class="text-center mx-3 animated flipInX" v-bind:class="{ 'mx-10': !options4, 'mx-3': options4 }" @click="onWagerClicked" :data-index="index">
-                        <div v-bind:style="{ 'background-image': 'url(/imgs/games/trivia/questions/'+ item[0] + '.png)' }"  class="w-24 h-24 lg:w-36 lg:h-36 bg-center bg-cover mx-auto mb-2" ref="icon"></div>
+                        <div v-bind:style="{ 'background-image': 'url(/imgs/questions/'+ item[0] + '.png)' }"  class="w-24 h-24 lg:w-36 lg:h-36 bg-center bg-cover mx-auto mb-2" ref="icon"></div>
                         <div class="text-1xl lg:text-2xl text-blue w-25 leading-none" v-html="item[1]"></div>
                     </button>
                 </div>
@@ -60,7 +61,7 @@
             <div class="w-5/6 px-10 mx-auto w-full h-full flex my-auto rounded-lg lg:px-20" style="max-height: 450px; max-width: 900px; background: linear-gradient(45.14deg, #AAA4D5 40.91%, #746EA4 78.24%);">
                 <div class="flex flex-wrap mx-auto lg:py-5 py-2">
                     <div class="w-full ">
-                        <img class="w-2/5 mx-auto z-20" style="" src="/imgs/games/trivia/titles/xfinity.png">
+                        <img class="w-2/5 mx-auto z-20" style="" src="/imgs/titles/xfinity.png">
                     </div>
                     <h1 class="text-2xl lg:text-3xl text-white text-center mx-auto font-bold">
                         <span v-if="isCorrect">You Know Your Stuff!</span>
@@ -75,9 +76,8 @@
                             Oh no! You chose the wrong answer and lost {{ wager }} points! Shake it off. You have what it takes to finish the game strong. Keep going.
                         </span>
                     </p>
-                
-                    <div class="flex justify-around mx-auto">
-                        <button @click="nextClicked" style="background-color: #C5254F;" class="h-12 trailer pt-2 pb-1 rounded-lg w-32 btn-blue text-white uppercase ">Play On</button>
+                      <div class="flex justify-around mx-auto w-full">
+                        <button @click="nextClicked" class="trailer pill-button bg-black">PLAY ON</button>
                     </div>
                 </div>
             </div>

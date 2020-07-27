@@ -1,5 +1,5 @@
 {
-    "name": "minions-jumble",
+    "name": "trolls-trivia",
     "version": "1.0.0",
     "private": true,
     "scripts": {
@@ -29,6 +29,7 @@
         "@nuxtjs/eslint-module": "^2.0.0",
         "@nuxtjs/tailwindcss": "^2.0.0",
         "@nuxtjs/dotenv": "^1.4.1",
+        "@vimeo/player": "^2.11.0",
         "@vue/test-utils": "^1.0.3",
         "autoprefixer": "^8.6.4",
         "babel-core": "7.0.0-bridge.0",

@@ -1,16 +1,12 @@
 <template >
-  <section class="h-full w-full bg-center bg-cover absolute overflow-x-hidden" style=" background-image: url('/imgs/games/trivia/bg.jpg');">
-          <x-button v-if="this.state == 'intro' || this.state == 'home'" fillColor="#9e98ca"></x-button>
-          <button  v-else  @click="changeState('home')" class="-m-1 absolute border border-2 h-10  w-10  lg:h-16 lg:text-2xl lg:w-16 right right-0 rounded-full shadow shadow-md text-xl top z-20 pt-2 text-white" style="right: 15px; top: 15px; background:#9e98ca;">X</button>
+  <section class="h-full w-full bg-center bg-cover absolute overflow-x-hidden" style=" background-image: url('/imgs/bg.jpg');">
           <div class="pb-12 h-full flex my-auto mx-auto  bg-cover bg-bottom" style="">
             <div class="my-auto mx-10 h-screen lg:mx-auto w-11/12 max-w-6xl" style="max-height: 600px; max-width: 1000px;">
-              <intro-screen class="lg:py-20" ref="intro" :currentUser="currentUser"></intro-screen>
+              <intro-screen class="lg:py-20" ref="intro"></intro-screen>
               <board-screen ref="board"></board-screen> 
               <results-screen ref="results"></results-screen> 
-              <leaderboard-screen ref="leaderboard"  :activityCode="activityCode" :currentUser="currentUser" :periodId="periodId"></leaderboard-screen> 
             </div>
           </div>
-          <reporting ref="reportingComponent" :activityCode="activityCode" :currentUser="this.currentUser" :periodId="periodId"></reporting>
           <!-- <img class="absolute top-0 z-20" style="max-width: 90px;" src="/imgs/utility/corner-cut.png"> -->
   </section>
 
@@ -18,25 +14,20 @@
 
 <script>
 
+  import {mapState} from 'vuex';
+  import questions from './json/questions.json';
   import { TweenMax, Power4 } from "gsap";
 
-  import IntroScreen from '~/components/games/trivia/screens/IntroScreen.vue';
-  import ResultsScreen from '~/components/games/trivia/screens/ResultsScreen.vue';
-  import BoardScreen from '~/components/games/trivia/screens/BoardScreen.vue';
-  import LeaderboardScreen from '~/components/games/trivia/screens/LeaderboardScreen.vue';
-  import XButton from '~/components/games/global/XButton.vue';
-  import Reporting from '~/components/global/Reporting.vue';
-  import questions from './json/questions.json';
-  import {mapState} from 'vuex';
+  import IntroScreen from '~/components/screens/IntroScreen.vue';
+  import ResultsScreen from '~/components/screens/ResultsScreen.vue';
+  import BoardScreen from '~/components/screens/BoardScreen.vue';
+
 
   export default {
     components: {
       IntroScreen,
       ResultsScreen,
-      BoardScreen,
-      LeaderboardScreen,
-      XButton,
-      Reporting
+      BoardScreen
     },
     asyncData ({ params }) {
       return { questions }
@@ -100,10 +91,34 @@
         this.$refs.board.generate();
         //this.checkUser();
     },
+    computed:{
+        answeredAll:function(){
+            if(this.questionsAnswered == 20){
+                //this.changeState('timesUp');
+                return true;
+            }
+        },
+        isIE:function(){
+            if(navigator.userAgent.match(/Trident.*rv\:11\./)){
+                return true;
+            } else {
+                return false;
+            }
+        },
+        result(){
+            if(this.totalPoints>100){
+              return "PERFECT";
+            } else if(this.totalPoints>50){
+              return "PASS";
+            } else {
+              return "FAIL";
+            }
+         },
+    },
     methods:{
         pushGa(){
           if(this.state == 'board' || this.state == 'reset' ){
-            dataLayer.push(this.gaData);
+            //dataLayer.push(this.gaData);
           } else {
             let results ={
               event:'GameEnd',
@@ -112,16 +127,14 @@
               timeleft:'Time Left:'+this.globalTimer,
               value:this.totalPoints,
             }
-            dataLayer.push(results);
+            //dataLayer.push(results);
           }
         },
         startGame(){
             this.gameTimer = setInterval(this.updateGame, 1000);
         },
         updateGame(){
-
             //HANDLE LOOPING AND CONSTANT GAME ACTIVITY HERE
-            
             switch(this.state){
                 
                 case 'board':
@@ -153,7 +166,6 @@
                     this.timerPaused = false;
                     this.$refs.board.isHidden = false;
                     this.$refs.intro.bgHide = true;
-                    this.$refs.leaderboard.bgHide = true;
 
                     if(!this.delayStart){
                         this.startGame();
@@ -168,7 +180,6 @@
                     this.$refs.board.hasTime = false;
                     this.$refs.board.isModal = true;
                     this.$refs.board.isQuestion = true;
-                    this.$refs.leaderboard.bgHide = true;
 
                     break;
 
@@ -176,7 +187,6 @@
                     this.calculateResults();
                     this.pushGa();
                     this.$refs.results.isHidden = false;
-                    this.$refs.leaderboard.bgHide = true;
                     this.$refs.reportingComponent.total.score = this.finalPoints;
                     this.$refs.reportingComponent.total.result = this.result;
                     this.$refs.reportingComponent.total.achievement = this.achievement;
@@ -184,17 +194,8 @@
 
                     break;
 
-                case 'leaderboard':
-
-                    this.$refs.results.isHidden = true;
-                    this.$refs.leaderboard.bgHide = false;
-                    this.$refs.intro.bgHide = true;
-
-                    break;
-
                 case 'intro':
 
-                    this.$refs.leaderboard.bgHide = true;
                     this.$refs.intro.bgHide = false;
 
                     break;
@@ -202,7 +203,6 @@
                 case 'home':
                     this.resetAll();
                     this.$refs.board.isHidden = true;
-                    this.$refs.leaderboard.bgHide = true;
                     this.$refs.intro.bgHide = false;
 
                     break;
@@ -211,7 +211,6 @@
                     //reset for repeat play
                     this.$refs.intro.bgHide = true;
                     this.$refs.results.isHidden = true;
-                    this.$refs.leaderboard.bgHide = true;
                     this.$refs.board.isHidden = false;
                     clearInterval(this.gameTimer);
                     this.resetAll();
@@ -269,8 +268,6 @@
 
                 this.percTimeRemain = (this.globalTimer/70);
               }
-
-
               this.bonusPoints = Math.round(this.percTimeRemain *148.2352941);
               this.bonusExp = this.percTimeRemain * 30;
               //Time Bonus Calcs
@@ -342,33 +339,6 @@
             console.log(expSub);
             this.achievement = expSub;
          }
-    },
-    computed:{
-        ...mapState(['currentUser']),
-        answeredAll:function(){
-            if(this.questionsAnswered == 20){
-                //this.changeState('timesUp');
-                return true;
-            }
-        },
-        isIE:function(){
-            if(navigator.userAgent.match(/Trident.*rv\:11\./)){
-                return true;
-            } else {
-                return false;
-            }
-        },
-        result(){
-            if(this.totalPoints>100){
-              return "PERFECT";
-            } else if(this.totalPoints>50){
-              return "PASS";
-            } else {
-              return "FAIL";
-            }
-         },
-         
-        //...mapState(['currentUser']),
     }
 
   }

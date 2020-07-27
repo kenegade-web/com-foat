@@ -2,8 +2,8 @@
 
      <div v-bind:class="{ hidden: isHidden }" class="flex-wrap flex h-full mx-auto w-full relative" style=" min-height: 375px;">
  
-        <img class="absolute top-0 lg:hidden z-20" style="max-width: 140px; pointer-events:none;  left: -5%; top: 70%; transform: translateY(-50%);" src="/imgs/games/trivia/trolls/1.png" />
-        <img class="absolute top-0 lg:hidden z-20" style="max-width: 132px; pointer-events:none;  right: -5%; top: 70%; transform: translateY(-50%);" src="/imgs/games/trivia/trolls/2.png" />
+        <img class="absolute top-0 lg:hidden z-20" style="max-width: 140px; pointer-events:none;  left: -5%; top: 70%; transform: translateY(-50%);" src="/imgs/trolls/1.png" />
+        <img class="absolute top-0 lg:hidden z-20" style="max-width: 132px; pointer-events:none;  right: -5%; top: 70%; transform: translateY(-50%);" src="/imgs/trolls/2.png" />
 
 
         
@@ -11,15 +11,15 @@
         <TimesUpScreen v-bind:class="{ hidden: hasTime }" ref="timesUpScreen" @trailerClick="onTrailerClick"></TimesUpScreen>
 
 
-        <div v-bind:class="{ invisible: isQuestion }" style="min-width: 550px;" class="justify-around flex flex-wrap lg:text-2xl text-1xl text-center w-9/12 lg:w-5/6 mx-auto px-8 lg:px-0">
+        <div v-bind:class="{ invisible: isQuestion }" style="min-width: 550px;" class="justify-around flex flex-wrap lg:text-2xl text-1xl text-center w-10/12 lg:w-5/6 mx-auto px-8 lg:px-0">
 
             <Tile class="animated flip" ref="tile" v-for="i in questions['questions']"  :key="questions['questions'][i]"  :renderedCategory="i.category"  :renderedQuestion="i.question" :renderedOptions="i.options" :renderedPoints="i.points" :renderedQid="i.qid" :renderedCorrect="i.answer" @clicked="onTileClick" />
 
         </div>
         
         <div class="w-full mt-auto flex justify-center">
-                <img class="absolute top-0 lg:flex z-20 hidden" style="max-width: 300px; pointer-events:none; left: -16%; top: 70%; transform: translateY(-50%);" src="/imgs/games/trivia/trolls/1.png" />
-                <img class="absolute top-0 lg:flex z-20 hidden" style="max-width: 300px; pointer-events:none; right: -19%; top: 68%; transform: translateY(-50%);" src="/imgs/games/trivia/trolls/2.png" />
+                <img class="absolute top-0 lg:flex z-20 hidden" style="max-width: 300px; pointer-events:none; left: -16%; top: 70%; transform: translateY(-50%);" src="/imgs/trolls/1.png" />
+                <img class="absolute top-0 lg:flex z-20 hidden" style="max-width: 300px; pointer-events:none; right: -19%; top: 68%; transform: translateY(-50%);" src="/imgs/trolls/2.png" />
                 <QuestionScreen v-bind:class="{ hidden: !isQuestion }" ref="questionScreen" @answerClick="onAnswerClick"></QuestionScreen>
         </div>
     </div> 

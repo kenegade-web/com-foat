@@ -2,8 +2,8 @@
         <div v-bind:class="{ hidden: isHidden }" class="bg-cover px-20 w-full h-full mx-auto flex flex-col absolute top-0 left-0 z-10" style="background-color: #201d27d9;">
             <div class="w-5/6 px-10 mx-auto w-full h-full flex my-auto rounded-lg lg:px-20" style="max-height: 450px; max-width: 900px; background: linear-gradient(45.22deg, #B3E9C5 40.91%, #E3EDE6 78.24%);">
                 <div class="relative flex flex-wrap mx-auto lg:py-5 py-2">
-                  <img class="absolute top-0 z-20 w-32 lg:w-48" style="pointer-events:none;  left: -23%; top: 70%; transform: translateY(-50%);" src="/imgs/games/trivia/trolls/1.png" />
-                  <img class="absolute top-0 z-20 w-32 lg:w-48 " style="pointer-events:none;  right: -23%; top: 70%; transform: translateY(-50%);" src="/imgs/games/trivia/trolls/2.png" />
+                  <img class="absolute top-0 z-20 w-32 lg:w-48" style="pointer-events:none;  left: -23%; top: 70%; transform: translateY(-50%);" src="/imgs/trolls/1.png" />
+                  <img class="absolute top-0 z-20 w-32 lg:w-48 " style="pointer-events:none;  right: -23%; top: 70%; transform: translateY(-50%);" src="/imgs/trolls/2.png" />
                     <div class="w-full text-white rounded-lg text-center py-3 font-bold text-3xl my-auto" style="background: linear-gradient(57.94deg, #746EA4 40.48%, #AAA4D5 100%);">
                        FINAL SCORE: {{ this.$parent.finalPoints }} POINTS
                     </div>
@@ -16,11 +16,8 @@
                        
                     </p>
                     <div class="w-full mt-auto flex justify-center">
-                        <button @click="$parent.changeState('leaderboard')" class='text-1xl text-white w-2/5 pt-2 pb-1 my-auto mr-2 minion-bg-blue text-white mb-3'>
-                            CHECK LEADERBOARD    
-                        </button>
                         <!-- <button @click="playAgain()" style="background-color: #746EA4;" class='text-1xl text-white w-2/5 pt-1 pb-2 my-auto ml-2 mb-3 text-white'> -->
-                        <button @click="$parent.changeState('reset')" style="background-color: #746EA4;" class='text-1xl text-white w-2/5 pt-2 pb-1 my-auto ml-2 mb-3 text-white'>
+                        <button @click="$parent.changeState('reset')" style="background-color: #746EA4;" class='pill-button mb-3 text-white'>
                             PLAY AGAIN
                         </button>
                     </div>
@@ -44,7 +41,7 @@
         methods:{
 
             playAgain(){
-                window.location = '/games/trivia/';
+                window.location = '/';
             },
         },
         computed:{
