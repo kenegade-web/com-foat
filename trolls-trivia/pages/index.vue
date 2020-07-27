@@ -187,10 +187,10 @@
                     this.calculateResults();
                     this.pushGa();
                     this.$refs.results.isHidden = false;
-                    this.$refs.reportingComponent.total.score = this.finalPoints;
-                    this.$refs.reportingComponent.total.result = this.result;
-                    this.$refs.reportingComponent.total.achievement = this.achievement;
-                    this.$refs.reportingComponent.reportFinal();
+                    // this.$refs.reportingComponent.total.score = this.finalPoints;
+                    // this.$refs.reportingComponent.total.result = this.result;
+                    // this.$refs.reportingComponent.total.achievement = this.achievement;
+                    // this.$refs.reportingComponent.reportFinal();
 
                     break;
 
