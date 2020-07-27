@@ -1,6 +1,6 @@
 <template>
   <div
-  :class="{ hidden: !isActive }" class="animated fadeInLeft relative flex-wrap flex h-full mx-auto w-full bg-cover px-6 lg:bg-contain bg-center bg-no-repeat lg:py-12 pb-12" style="background-image: url(/imgs/jumble/board-bg.png);"  >
+  :class="{ hidden: !isActive }" class="animated fadeInDown relative flex-wrap flex h-full mx-auto w-full bg-cover px-6 lg:bg-contain bg-center bg-no-repeat lg:py-12 pb-12" style="background-image: url(/imgs/jumble/board-bg.png);"  >
     <div
       class="lg:mt-6 w-full w-5 mt-3 text-white flex justify-evenly text-3xl"
     >

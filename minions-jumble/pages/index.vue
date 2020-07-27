@@ -7,7 +7,7 @@
     <div
       :class="{ 'bg-blur': introBg }"
       class="absolute top-0 left-0 h-screen w-screen bg-cover bg-center transition-filter"
-      style="transform: scale(1.1); filter: none; background-image: url('/imgs/jumble/bg.jpg');"
+      style="filter: none; background-image: url('/imgs/jumble/bg.jpg');"
     ></div>
     <div class="pb-12 h-full flex my-auto mx-auto bg-cover bg-bottom" style="">
       <div
