@@ -99,4 +99,5 @@ module.exports = {
             '@/assets/scss/main.scss'
         ],
     },
+    telemetry: false
 }
