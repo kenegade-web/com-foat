@@ -16,7 +16,7 @@ module.exports = {
      ** Nuxt rendering mode
      ** See https://nuxtjs.org/api/configuration-mode
      */
-    mode: 'universal',
+    mode: 'spa',
     /*
      ** Nuxt target
      ** See https://nuxtjs.org/api/configuration-target
@@ -76,10 +76,14 @@ module.exports = {
         // Doc: https://axios.nuxtjs.org/usage
         '@nuxtjs/axios',
         '@nuxtjs/pwa',
+        '@nuxt/content',
         'nuxt-password-protect',
         '@nuxtjs/dotenv',
         '~/modules/integrations.js',
     ],
+    content: {
+        // Options
+    },
     /*
      ** Axios module configuration
      ** See https://axios.nuxtjs.org/options

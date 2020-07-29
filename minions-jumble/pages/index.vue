@@ -67,14 +67,15 @@
 <script>
 
 // import { TweenMax, Power4 } from 'gsap'
-import questions from './json/questions.json'
 
-import IntroScreen from '~/components/screens/IntroScreen.vue'
-import GameScreen from '~/components/screens/GameScreen.vue'
-import ResultsScreen from '~/components/screens/ResultsScreen.vue'
-import InstructionsScreen from '~/components/screens/InstructionsScreen.vue'
+
+// import IntroScreen from '~/components/screens/IntroScreen.vue'
+// import GameScreen from '~/components/screens/GameScreen.vue'
+// import ResultsScreen from '~/components/screens/ResultsScreen.vue'
+// import InstructionsScreen from '~/components/screens/InstructionsScreen.vue'
 // import Reporting from '~/../components/global/Reporting.vue'
 // import XButton from '~/../components/games/global/XButton.vue'
+//import questions from './json/questions.json'
 
 export default {
   transition: {
@@ -89,7 +90,9 @@ export default {
     ResultsScreen,
     InstructionsScreen,
   },
-  asyncData({ params }) {
+  
+  async asyncData({ $content }) {
+    const questions = await $content('questions').fetch()
     return { questions }
   },
   data() {

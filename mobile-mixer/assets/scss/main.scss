@@ -1,0 +1,69 @@
+@import 'fonts';
+@import 'variables';
+
+@import "~tailwindcss/base";
+@import "~tailwindcss/components";
+@import "~tailwindcss/utilities";
+
+@import 'components';
+
+
+body{
+	@apply xfinity-brown;
+}
+
+
+.bg-holder-hero{
+    background-image: url('/imgs/bg.jpg');
+    @apply .bg-cover .bg-center;
+}
+
+.tan-grad-light{
+	//background-image: linear-gradient(-25deg, #ded6bed9, #e4d8c28c);
+	background: -webkit-linear-gradient(-18deg, #fffbedd4 0%, #fffbedd4 5%, #d8d0bdd4 51%, #fffbedde 100%);
+	background: -o-linear-gradient(-18deg, #fffbedd4 0%, #fffbedd4 5%, #d8d0bdd4 51%, #fffbedde 100%);
+	background: linear-gradient(-18deg, #fffbedd4 0%, #fffbedd4 5%, #d8d0bdd4 51%, #fffbedde 100%); /* FF3.6-15 */ /* Chrome10-25,Safari5.1-6 */ /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+}
+
+.tan-grad{
+	background-image: linear-gradient(-25deg, #bbb4a399, #a79d8b8c);
+}
+
+.tan-grad-alt{
+	background:linear-gradient(-2deg, #b7b7b76e, #e5e1d0);
+}
+
+.tan-grad-rev{
+	background-image: linear-gradient(5deg, #bbaa838c, #ffffff99);
+}
+
+	.sp-nav-header:hover{
+		min-height:290px;
+	}
+@media screen and (max-width:1199px){
+	.sp-nav-header__nav-item{
+		padding-left:40px;
+	}
+}
+@media screen and (max-width:1000px){
+	.sp-nav-header:hover{
+		min-height:auto;
+	}
+	.sp-nav-header__nav-item{
+		padding-left:80px;
+	}
+	.sp-nav-header__nav-item__drawer__item{
+		padding-bottom:20px;
+	}
+	.sp-nav-header__nav-item  h5, .sp-nav-header__nav-item a{
+		font-size:15px;
+	}
+}
+
+button:focus{
+	outline:none;
+}
+
+body{
+	background-color: #000000;
+}

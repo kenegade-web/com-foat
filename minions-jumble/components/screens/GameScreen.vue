@@ -25,9 +25,9 @@
         {{ currentQuestion }}
       </div>
       <div class="flex lg:hidden justify-center w-full">
-        <div v-for="(item, index) in mobileAnswerFilter" :key="index">
+        <!-- <div v-for="(item, index) in mobileAnswerFilter" :key="index">
           <Tile :letter="item[0]" :color="item[1]"></Tile>
-        </div>
+        </div> -->
         <img
           :class="{ hidden: mobileAnswer.length <= 0 }"
           class="ml-4"
@@ -38,19 +38,19 @@
       </div>
 
       <div class="hidden lg:flex justify-center w-full">
-        <div v-for="(item, index) in filteredList" :key="index">
+        <!-- <div v-for="(item, index) in filteredList" :key="index">
           <Tile :letter="item[0]" :color="item[1]"></Tile>
-        </div>
+        </div> -->
       </div>
 
       <div class="lg:hidden flex justify-center w-full">
-        <div v-for="(item, index) in filteredList" :key="index">
+        <!-- <div v-for="(item, index) in this.filteredList" :key="index">
           <TileButton
             ref="tileButtons"
             :letter="item[0]"
             :color="item[1]"
           ></TileButton>
-        </div>
+        </div> -->
       </div>
 
       <input
@@ -119,24 +119,32 @@ export default {
       milliseconds: '',
     }
   },
-  computed: {
-    filteredList() {
-      const output = this.currentWord.split('')
+  mounted() {
+    console.log('Component mounted.')
+    // set the board randomly when this is mounted
+    this.$refs.answerBox.focus()
+    // this.scramble();
 
-      const result = []
-      for (let i = 0; i < output.length; i++) {
-        const tileColors = ['white', 'red', 'blue']
+    this.$refs.answerBox.value = ''
+  },
+   computed: {
+    // filteredList() {
+    //   const output = this.currentWord.split('')
 
-        const randomColor =
-          tileColors[Math.floor(Math.random() * tileColors.length)]
+    //   const result = []
+    //   for (let i = 0; i < output.length; i++) {
+    //     const tileColors = ['white', 'red', 'blue']
 
-        result[i] = []
-        result[i][0] = output[i]
-        result[i][1] = randomColor
-      }
+    //     const randomColor =
+    //       tileColors[Math.floor(Math.random() * tileColors.length)]
 
-      return result
-    },
+    //     result[i] = []
+    //     result[i][0] = output[i]
+    //     result[i][1] = randomColor
+    //   }
+
+    //   return result
+    // },
     mobileAnswerFilter() {
       const output = this.mobileAnswer.split('')
       // var output = this.$refs.answerBox.value.split('');
@@ -155,19 +163,6 @@ export default {
 
       return result
     },
-    cloudSize() {
-      // console.log(parseFloat(this.t/60000));
-      // return '100%';
-      return parseFloat(this.t / 90000) * 30000 + '%'
-    },
-  },
-  mounted() {
-    console.log('Component mounted.')
-    // set the board randomly when this is mounted
-    this.$refs.answerBox.focus()
-    // this.scramble();
-
-    this.$refs.answerBox.value = ''
   },
   methods: {
     resetTiles() {
