@@ -14,12 +14,12 @@
         class="my-auto mx-10 h-screen w-full lg:px-24 lg:mx-auto max-w-6xl"
         style="max-height: 600px;"
       >
-        <intro-screen
+        <ScreensIntroScreen
           ref="introScreen"
-        ></intro-screen>
-        <game-screen ref="gameScreen"></game-screen>
-        <results-screen ref="resultsScreen"></results-screen>
-        <instructions-screen ref="instructionsScreen"></instructions-screen>
+        ></ScreensIntroScreen>
+        <ScreensGameScreen ref="gameScreen"></ScreensGameScreen>
+        <ScreensResultsScreen ref="resultsScreen"></ScreensResultsScreen>
+        <ScreensInstructionsScreen ref="instructionsScreen"></ScreensInstructionsScreen>
       </div>
     </div>
     <!-- <reporting
@@ -69,13 +69,7 @@
 // import { TweenMax, Power4 } from 'gsap'
 
 
-// import IntroScreen from '~/components/screens/IntroScreen.vue'
-// import GameScreen from '~/components/screens/GameScreen.vue'
-// import ResultsScreen from '~/components/screens/ResultsScreen.vue'
-// import InstructionsScreen from '~/components/screens/InstructionsScreen.vue'
-// import Reporting from '~/../components/global/Reporting.vue'
-// import XButton from '~/../components/games/global/XButton.vue'
-//import questions from './json/questions.json'
+
 
 export default {
   transition: {
@@ -84,16 +78,22 @@ export default {
       console.log('enter ANIMATION')
     },
   },
-  components: {
-    IntroScreen,
-    GameScreen,
-    ResultsScreen,
-    InstructionsScreen,
-  },
+  // components: {
+  //   IntroScreen,
+  //   GameScreen,
+  //   ResultsScreen,
+  //   InstructionsScreen,
+  // },
   
   async asyncData({ $content }) {
-    const questions = await $content('questions').fetch()
-    return { questions }
+     try {
+      //let response = await fetch('http://no-such-url');
+      let questions = await $content('questions').fetch()
+      return { questions }
+    } catch(err) {
+      alert(err); // TypeError: failed to fetch
+    }
+    
   },
   data() {
     return {

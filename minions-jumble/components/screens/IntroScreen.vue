@@ -26,6 +26,7 @@
 
 <script>
     export default {
+        name:'IntroScreen',
         props:{
             currentUser:Object,
         },

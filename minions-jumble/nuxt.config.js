@@ -16,7 +16,7 @@ module.exports = {
      ** Nuxt rendering mode
      ** See https://nuxtjs.org/api/configuration-mode
      */
-    mode: 'spa',
+    mode: 'universal',
     /*
      ** Nuxt target
      ** See https://nuxtjs.org/api/configuration-target
@@ -59,7 +59,19 @@ module.exports = {
      ** Auto import components
      ** See https://nuxtjs.org/api/configuration-components
      */
-    components: true,
+    components: {
+        dirs: [
+            '~/components',
+            {
+                path: '~/components/screens',
+                prefix: 'Screens'
+            },
+            {
+                path: '~/components/ui',
+                prefix: 'Ui'
+            }
+        ]
+    },
     /*
      ** Nuxt.js dev-modules
      */
@@ -81,9 +93,7 @@ module.exports = {
         '@nuxtjs/dotenv',
         '~/modules/integrations.js',
     ],
-    content: {
-        // Options
-    },
+    content: true,
     /*
      ** Axios module configuration
      ** See https://axios.nuxtjs.org/options
@@ -103,4 +113,5 @@ module.exports = {
             '@/assets/scss/main.scss'
         ],
     },
+    telemetry: false
 }
