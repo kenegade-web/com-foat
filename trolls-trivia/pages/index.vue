@@ -280,57 +280,57 @@
           console.log("X:"+x);
 
           if(x<=84){
-              this.factor = 0.38961039;
+              this.factor = 0.584415584
 
           } else if(x<=168){
-              this.factor =0.350649351;
-              this.catchup = 32.72727273;
+              this.factor =0.525974026
+              this.catchup = 49.09090909
               this.anchor=84;
           }
           else if(x<=252){
-              this.factor = 0.311688312
-              this.catchup = 62.1818
+              this.factor = 0.467532468
+              this.catchup = 93.27272727
               this.anchor=168;
           }
 
           else if(x<=336){
-              this.factor = 0.272727273
-              this.catchup = 88.36363636
+              this.factor = 0.409090909
+              this.catchup = 132.5454545
               this.anchor=252;
           }
             else if(x<=420){
-              this.factor =0.233766234
-              this.catchup = 111.272727
+              this.factor =0.350649351
+              this.catchup = 166.9090909
               this.anchor=336;
           }
            else if(x<=504){
               
-              this.factor =0.194805195
-              this.catchup = 130.909090
+              this.factor =0.292207792
+              this.catchup = 196.3636364
               this.anchor=420;
           }
            else if(x<=588){
               
-              this.factor =0.155844156
-              this.catchup = 147.027027
+              this.factor =0.233766234
+              this.catchup = 220.9090909
               this.anchor=504;
           }           
           else if(x<=672){
               
-              this.factor =0.116883117
-              this.catchup = 160.36363
+              this.factor =0.175324675
+              this.catchup = 240.5454545
               this.anchor=588;
           }
           else if(x<= 756){
              
-              this.factor =0.077922078
-              this.catchup = 170.181818
+              this.factor =0.116883117
+              this.catchup = 255.2727273
               this.anchor=672;
           }          
           else if(x<= 840){
              
-              this.factor =0.038961039
-              this.catchup = 176.72727
+              this.factor =0.058441558
+              this.catchup = 265.0909091
               this.anchor=756;
           }
 
