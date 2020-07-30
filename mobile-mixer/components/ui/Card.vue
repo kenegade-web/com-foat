@@ -1,21 +1,13 @@
 <template>
-     <div style="" class="card lg:mb-2 board-card bg-white bg-center bg-no-repeat bg-cover" :data-category = "renderedCategory" :data-qid = "renderedQid" v-bind:class="{'cardActive':cardActive, 'cardPlaying':cardPlaying}" @click="onCardClick"  ></div> 
+<div class="">
+
+     <div style="" class="card mx-auto" :data-category = "renderedCategory" :data-qid = "renderedQid" v-bind:class="{'cardActive':cardActive, 'cardPlaying':cardPlaying}" @click="onCardClick"  >
+         <div class="card-back mx-auto"><img src="imgs/card-back.png" alt="card back/"></div>
+    </div> 
+    <img class="pedestal mx-auto" src="imgs/pedestal.png" alt="pedestal"/>
+</div>
 </template>
 
-<style lang="scss" scoped>
-
-    .card{
-        height: 60px; 
-        width: 92px;    
-    }
-
-    @media all and (min-width: 1001px) {
-        .card{
-            height: 100px;
-            width: 150px;
-        }
-    }
-</style>
 
 <script>
 
@@ -59,3 +51,20 @@
         }
     }
 </script>
+
+<style lang="scss" scoped>
+
+    .pedestal{
+        width: 250px;    
+    }
+    .card{
+        width:300px
+    }
+
+    @media all and (min-width: 1001px) {
+        // .card{
+        //     height: 100px;
+        //     width: 150px;
+        // }
+    }
+</style>

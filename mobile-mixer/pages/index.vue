@@ -1,11 +1,11 @@
 <template >
   <section class="h-full w-full bg-center bg-cover absolute overflow-x-hidden" style=" background-image: url('/imgs/bg.jpg');">
           <div class="pb-12 h-full flex my-auto mx-auto  bg-cover bg-bottom" style="">
-            <div class="my-auto mx-10 h-screen lg:mx-auto w-11/12 max-w-6xl" style="max-height: 600px; max-width: 1000px;">
-              <intro-screen class="lg:py-20" ref="intro"></intro-screen>
-              <instructions-screen class="lg:py-20" ref="instructions"></instructions-screen>
-              <game-screen ref="game"></game-screen> 
-              <results-screen ref="results"></results-screen> 
+            <div class="my-auto mx-10 h-screen lg:mx-auto w-11/12 max-w-6xl" style="max-height: 600px; max-width: 1200px;">
+              <ScreensIntroScreen class="lg:py-20" ref="intro"></ScreensIntroScreen>
+              <ScreensInstructionsScreen class="lg:py-20" ref="instructions"></ScreensInstructionsScreen>
+              <ScreensGameScreen ref="game"></ScreensGameScreen> 
+              <ScreensResultsScreen ref="results"></ScreensResultsScreen> 
             </div>
           </div>
           <!-- <img class="absolute top-0 z-20" style="max-width: 90px;" src="/imgs/utility/corner-cut.png"> -->
@@ -19,19 +19,11 @@
   import questions from './json/questions.json';
   import { TweenMax, Power4 } from "gsap";
 
-  import IntroScreen from '~/components/screens/IntroScreen.vue';
-  import InstructionsScreen from '~/components/screens/InstructionsScreen.vue';
-  import ResultsScreen from '~/components/screens/ResultsScreen.vue';
-  import GameScreen from '~/components/screens/GameScreen.vue';
+
 
 
   export default {
-    components: {
-      IntroScreen,
-      InstructionsScreen,
-      ResultsScreen,
-      GameScreen
-    },
+    name:"Main",
     asyncData ({ params }) {
       return { questions }
     },
@@ -79,6 +71,7 @@
     mounted(){
 
         this.$refs.game.questions = this.questions;
+        this.changeState('game');
         //this.checkUser();
     },
     computed:{
@@ -159,14 +152,15 @@
                     this.$refs.instructions.isHidden = false;
 
                     // if(!this.delayStart){
-                    //     this.startGame();
+                      //     this.startGame();
                     // } else {
                     //     setTimeout(this.startGame(), 2000);
                     // }
 
                     break;
                 case "game":
-
+                  
+                  this.$refs.intro.isHidden = true;
                     this.$refs.results.isHidden = true;
                     this.timerPaused = false;
                     this.$refs.game.isHidden = false;
