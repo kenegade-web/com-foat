@@ -87,7 +87,6 @@ export default {
   
   async asyncData({ $content }) {
      try {
-      //let response = await fetch('http://no-such-url');
       let questions = await $content('questions').fetch()
       return { questions }
     } catch(err) {
