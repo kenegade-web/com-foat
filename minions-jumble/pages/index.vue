@@ -138,7 +138,7 @@ export default {
       return this.timeRemaining / 100
     },
     achievement() {
-      const expSub = Math.ceil((this.points / 6000) * 150 + this.bonusExp)
+      const expSub = Math.ceil((this.points / 6000) * 250 + this.bonusExp)
       return expSub
     },
   },

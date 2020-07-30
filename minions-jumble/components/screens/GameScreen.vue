@@ -1,20 +1,20 @@
 <template>
   <div
     :class="{ hidden: !isActive }"
-    class="animated slideInDown relative flex-wrap flex h-full mx-auto w-full bg-cover px-6 lg:bg-contain bg-center bg-no-repeat lg:py-12 pb-12"
+    class="animated fadeInDown relative flex-wrap flex h-full mx-auto w-full bg-cover px-6 lg:bg-contain bg-center bg-no-repeat lg:py-12 pb-12"
     style="background-image: url(/imgs/jumble/board-bg.png);"
   >
     <div
-      class="lg:text-3xl lg:mt-6 w-full mt-3 text-white flex justify-center text-2xl"
+      class="lg:mt-6 w-full w-5 mt-3 text-white flex justify-evenly text-3xl"
     >
       <div
         class="text-center w-36 minion-text-yellow"
-        style="min-width: 100px;"
+        style="min-width: 110px;"
       >
-        {{ minutes }}:{{ seconds }}:{{ milliseconds }}
+       <span class="w-10 inline-block text-center"> {{ minutes }}</span>:<span class="w-10 inline-block text-center">{{ seconds }}</span>:<span class="w-10 inline-block text-center">{{ milliseconds }}</span>
       </div>
       <div
-        class="text-blue text-center w-36 lg:w-auto"
+        class="text-blue text-center w-48 lg:w-auto"
         style="min-width: 100px;"
       >
         SCORE: {{ this.$parent.points }}
@@ -64,7 +64,7 @@
         ref="answerBox"
         :disabled="!canAnswer"
         autocomplete="off"
-        class="font-bold h-12 hidden lg:block mt-auto mx-auto pb-2 pt-1 px-3 text-3xl text-center uppercase text-blue-800"
+        class="font-bold h-12 hidden lg:block mt-auto mx-auto pt-1 px-3 text-3xl text-center uppercase text-blue-800"
         style="
           border-radius: 3px;
           border: 2px solid rgb(236, 201, 75);
@@ -77,17 +77,17 @@
       />
     </div>
 
-    <div class="w-full mt-auto flex justify-center">
+        <div class="w-full mt-auto flex justify-center">
       <button
         :disabled="!canAnswer"
-        class="rounded text-1xl bg-gray-900 text-white w-2/5 pt-2 pb-1 my-auto mr-2"
+        class="pill-button mr-2 bg-gray-900"
         @click="scramble"
       >
         SKIP
       </button>
       <button
         :disabled="!canAnswer"
-        class="rounded text-1xl bg-blue text-white w-2/5 pt-2 pb-1 my-auto ml-2"
+        class="pill-button bg-blue"
         @click="checkAnswer"
       >
         SUBMIT
