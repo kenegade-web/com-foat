@@ -1,33 +1,39 @@
 <template>
   <div
-  :class="{ hidden: !isActive }" class="animated fadeInDown relative flex-wrap flex h-full mx-auto w-full bg-cover px-6 lg:bg-contain bg-center bg-no-repeat lg:py-12 pb-12" style="background-image: url(/imgs/jumble/board-bg.png);"  >
+    :class="{ hidden: !isActive }"
+    class="animated slideInDown relative flex-wrap flex h-full mx-auto w-full bg-cover px-6 lg:bg-contain bg-center bg-no-repeat lg:py-12 pb-12"
+    style="background-image: url(/imgs/jumble/board-bg.png);"
+  >
     <div
-      class="lg:mt-6 w-full w-5 mt-3 text-white flex justify-evenly text-3xl"
+      class="lg:text-3xl lg:mt-6 w-full mt-3 text-white flex justify-center text-2xl"
     >
       <div
         class="text-center w-36 minion-text-yellow"
-        style="min-width: 110px;"
+        style="min-width: 100px;"
       >
-       <span class="w-10 inline-block text-center"> {{ minutes }}</span>:<span class="w-10 inline-block text-center">{{ seconds }}</span>:<span class="w-10 inline-block text-center">{{ milliseconds }}</span>
+        {{ minutes }}:{{ seconds }}:{{ milliseconds }}
       </div>
       <div
-        class="text-blue text-center w-48 lg:w-auto"
+        class="text-blue text-center w-36 lg:w-auto"
         style="min-width: 100px;"
       >
         SCORE: {{ this.$parent.points }}
       </div>
     </div>
+
     <div
       class="mx-auto h-full my-auto flex flex-wrap"
       style="max-height: 260px;"
     >
-      <div class="md:text-2xl text-1xl max-w-3xl text-center text-white mt-4 lg:w-10/12 mx-auto" >
+      <div
+        class="lg:text-2xl text-1xl max-w-3xl text-center text-white mt-4 lg:w-10/12 mx-auto"
+      >
         {{ currentQuestion }}
       </div>
       <div class="flex lg:hidden justify-center w-full">
-        <!-- <div v-for="(item, index) in mobileAnswerFilter" :key="index">
+        <div v-for="(item, index) in mobileAnswerFilter" :key="index">
           <Tile :letter="item[0]" :color="item[1]"></Tile>
-        </div> -->
+        </div>
         <img
           :class="{ hidden: mobileAnswer.length <= 0 }"
           class="ml-4"
@@ -38,19 +44,19 @@
       </div>
 
       <div class="hidden lg:flex justify-center w-full">
-        <!-- <div v-for="(item, index) in filteredList" :key="index">
+        <div v-for="(item, index) in filteredList" :key="index">
           <Tile :letter="item[0]" :color="item[1]"></Tile>
-        </div> -->
+        </div>
       </div>
 
       <div class="lg:hidden flex justify-center w-full">
-        <!-- <div v-for="(item, index) in this.filteredList" :key="index">
+        <div v-for="(item, index) in filteredList" :key="index">
           <TileButton
             ref="tileButtons"
             :letter="item[0]"
             :color="item[1]"
           ></TileButton>
-        </div> -->
+        </div>
       </div>
 
       <input
@@ -58,7 +64,7 @@
         ref="answerBox"
         :disabled="!canAnswer"
         autocomplete="off"
-        class="font-bold h-12 hidden lg:block mt-auto mx-auto pt-1 px-3 text-3xl text-center uppercase text-blue-800"
+        class="font-bold h-12 hidden lg:block mt-auto mx-auto pb-2 pt-1 px-3 text-3xl text-center uppercase text-blue-800"
         style="
           border-radius: 3px;
           border: 2px solid rgb(236, 201, 75);
@@ -74,14 +80,14 @@
     <div class="w-full mt-auto flex justify-center">
       <button
         :disabled="!canAnswer"
-        class="pill-button mr-2 bg-gray-900 "
+        class="rounded text-1xl bg-gray-900 text-white w-2/5 pt-2 pb-1 my-auto mr-2"
         @click="scramble"
       >
         SKIP
       </button>
       <button
         :disabled="!canAnswer"
-        class="pill-button bg-blue"
+        class="rounded text-1xl bg-blue text-white w-2/5 pt-2 pb-1 my-auto ml-2"
         @click="checkAnswer"
       >
         SUBMIT
@@ -119,32 +125,24 @@ export default {
       milliseconds: '',
     }
   },
-  mounted() {
-    console.log('Component mounted.')
-    // set the board randomly when this is mounted
-    this.$refs.answerBox.focus()
-    // this.scramble();
+  computed: {
+    filteredList() {
+      const output = this.currentWord.split('')
 
-    this.$refs.answerBox.value = ''
-  },
-   computed: {
-    // filteredList() {
-    //   const output = this.currentWord.split('')
+      const result = []
+      for (let i = 0; i < output.length; i++) {
+        const tileColors = ['white', 'red', 'blue']
 
-    //   const result = []
-    //   for (let i = 0; i < output.length; i++) {
-    //     const tileColors = ['white', 'red', 'blue']
+        const randomColor =
+          tileColors[Math.floor(Math.random() * tileColors.length)]
 
-    //     const randomColor =
-    //       tileColors[Math.floor(Math.random() * tileColors.length)]
+        result[i] = []
+        result[i][0] = output[i]
+        result[i][1] = randomColor
+      }
 
-    //     result[i] = []
-    //     result[i][0] = output[i]
-    //     result[i][1] = randomColor
-    //   }
-
-    //   return result
-    // },
+      return result
+    },
     mobileAnswerFilter() {
       const output = this.mobileAnswer.split('')
       // var output = this.$refs.answerBox.value.split('');
@@ -163,6 +161,19 @@ export default {
 
       return result
     },
+    cloudSize() {
+      // console.log(parseFloat(this.t/60000));
+      // return '100%';
+      return parseFloat(this.t / 90000) * 30000 + '%'
+    },
+  },
+  mounted() {
+    console.log('Component mounted.')
+    // set the board randomly when this is mounted
+    this.$refs.answerBox.focus()
+    // this.scramble();
+
+    this.$refs.answerBox.value = ''
   },
   methods: {
     resetTiles() {
@@ -309,7 +320,7 @@ export default {
         })
         .join('')
         .toUpperCase()
-      while (this.currentWord === newQuestion.answer) {
+      while (this.currentWord == newQuestion.answer) {
         this.currentWord = newQuestion.answer
           .split('')
           .sort(function () {

@@ -14,12 +14,12 @@
         class="my-auto mx-10 h-screen w-full lg:px-24 lg:mx-auto max-w-6xl"
         style="max-height: 600px;"
       >
-        <ScreensIntroScreen
-          ref="introScreen"
-        ></ScreensIntroScreen>
+        <ScreensIntroScreen ref="introScreen"></ScreensIntroScreen>
         <ScreensGameScreen ref="gameScreen"></ScreensGameScreen>
         <ScreensResultsScreen ref="resultsScreen"></ScreensResultsScreen>
-        <ScreensInstructionsScreen ref="instructionsScreen"></ScreensInstructionsScreen>
+        <ScreensInstructionsScreen
+          ref="instructionsScreen"
+        ></ScreensInstructionsScreen>
       </div>
     </div>
     <!-- <reporting
@@ -28,11 +28,11 @@
       :currentUser="currentUser"
       :periodId="periodId"
     ></reporting> -->
-    <img
+    <!-- <img
       class="hidden absolute top-0 z-20"
       style="max-width: 90px;"
       src="/imgs/utility/corner-cut.png"
-    />
+    /> -->
 
     <img
       :class="{ 'lg:hidden hidden': !introBg }"
@@ -62,14 +62,9 @@
   </section>
 </template>
 
-
-
 <script>
-
 // import { TweenMax, Power4 } from 'gsap'
-
-
-
+// import questions from './json/questions.json'
 
 export default {
   transition: {
@@ -84,15 +79,16 @@ export default {
   //   ResultsScreen,
   //   InstructionsScreen,
   // },
-  
+  // asyncData({ params }) {
+  //   return { questions }
+  // },
   async asyncData({ $content }) {
-     try {
-      let questions = await $content('questions').fetch()
+    try {
+      const questions = await $content('questions').only(['questions']).fetch()
       return { questions }
-    } catch(err) {
-      alert(err); // TypeError: failed to fetch
+    } catch (err) {
+      // alert(err) // TypeError: failed to fetch
     }
-    
   },
   data() {
     return {
@@ -123,7 +119,7 @@ export default {
   },
   computed: {
     introBg() {
-      if (this.state == 'intro' || this.state == 'instructions') {
+      if (this.state === 'intro' || this.state === 'instructions') {
         return true
       } else {
         return false
@@ -152,13 +148,13 @@ export default {
         // eslint-disable-next-line no-undef
         // dataLayer.push(this.gaData)
       } else {
-        const results = {
-          event: 'GameEnd',
-          gameId: 'GameEnd - MJ200501',
-          numCorrect: this.numCorrect,
-          timeleft: 'Time Left:' + this.timeRemaining,
-          value: this.points,
-        }
+        // const results = {
+        //   event: 'GameEnd',
+        //   gameId: 'GameEnd - MJ200501',
+        //   numCorrect: this.numCorrect,
+        //   timeleft: 'Time Left:' + this.timeRemaining,
+        //   value: this.points,
+        // }
         // eslint-disable-next-line no-undef
         // dataLayer.push(results)
       }
@@ -187,7 +183,10 @@ export default {
           this.points = 0
           this.totalPoints = 0
 
-          this.$refs.gameScreen.questions = Array.from(this.questions)
+          console.log('array debug: ' + Object.values(this.questions))
+
+          this.$refs.gameScreen.questions = this.questions.questions
+
           this.$refs.gameScreen.$refs.answerBox.value = ''
 
           this.$refs.gameScreen.scramble()
@@ -222,7 +221,6 @@ export default {
 
           break
 
-
         case 'instructions':
           this.$refs.instructionsScreen.isActive = true // hide leaderboard screen
           break
@@ -232,21 +230,18 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
+.bg-blur {
+  /* Add the blur effect */
+  filter: blur(8px) !important;
+}
 
-  .bg-blur{
-    /* Add the blur effect */
-    filter: blur(8px) !important;
-    
-  }
-
-  .transition-filter{
-    -webkit-filter: blur(8px);
-    -webkit-transition: .25s -webkit-filter ease-in-out;
-    -moz-transition: .25s -moz-filter ease-in-out;
-    -moz-transition: .25s filter ease-in-out;
-    -ms-transition: .25s -ms-filter ease-in-out;
-    -o-transition: .25s -o-filter ease-in-out;
-    transition: .25s filter ease-in-out, .25s -webkit-filter ease-in-out;
-  }
-
+.transition-filter {
+  -webkit-filter: blur(8px);
+  -webkit-transition: 0.25s -webkit-filter ease-in-out;
+  -moz-transition: 0.25s -moz-filter ease-in-out;
+  -moz-transition: 0.25s filter ease-in-out;
+  -ms-transition: 0.25s -ms-filter ease-in-out;
+  -o-transition: 0.25s -o-filter ease-in-out;
+  transition: 0.25s filter ease-in-out, 0.25s -webkit-filter ease-in-out;
+}
 </style>
