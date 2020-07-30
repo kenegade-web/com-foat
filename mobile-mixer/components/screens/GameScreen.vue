@@ -1,6 +1,6 @@
 <template>
   <div
-  :class="{ hidden: isHidden }" class="animated fadeInDown relative flex-wrap flex h-full mx-auto w-full bg-cover px-6 lg:bg-contain bg-center bg-no-repeat lg:py-12 pb-12" style="background-image: url(/imgs/jumble/board-bg.png);"  >
+  :class="{ hidden: isHidden }" class="animated fadeInDown relative flex-wrap flex h-full mx-auto w-full bg-cover px-6 lg:bg-contain bg-center bg-no-repeat lg:py-12 pb-12" >
     <div
       class="lg:mt-6 w-full w-5 mt-3 text-white flex justify-evenly text-3xl"
     >
@@ -26,9 +26,7 @@
       </div>
 
       <div class="lg:flex justify-center w-full">
-        <div v-for="(item, index) in filteredList" :key="index">
-          <Card :letter="item[0]" :color="item[1]"></Card>
-        </div>
+        <UiCard></UiCard>
       </div>
 
     </div>
@@ -36,13 +34,10 @@
 </template>
 
 <script>
-import Card from '../ui/Card.vue'
 
 
 export default {
-  components: {
-    Card,
-  },
+
   data() {
     return {
       isHidden:true,

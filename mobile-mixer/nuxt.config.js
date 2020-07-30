@@ -59,7 +59,19 @@ module.exports = {
      ** Auto import components
      ** See https://nuxtjs.org/api/configuration-components
      */
-    components: true,
+    components: {
+        dirs: [
+            '~/components',
+            {
+                path: '~/components/screens',
+                prefix: 'Screens'
+            },
+            {
+                path: '~/components/ui',
+                prefix: 'Ui'
+            }
+        ]
+    },
     /*
      ** Nuxt.js dev-modules
      */
@@ -99,4 +111,5 @@ module.exports = {
             '@/assets/scss/main.scss'
         ],
     },
+    telemetry: false
 }
