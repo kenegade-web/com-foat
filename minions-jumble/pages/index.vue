@@ -1,4 +1,4 @@
-/* eslint-disable no-undef */
+
 <template>
   <section
     class="h-full w-full bg-center bg-cover absolute overflow-x-hidden"
@@ -7,7 +7,7 @@
     <div
       :class="{ 'bg-blur': introBg }"
       class="absolute top-0 left-0 h-screen w-screen bg-cover bg-center transition-filter"
-      style="filter: none; background-image: url('/imgs/jumble/bg.jpg');"
+      style="filter: none; background-image: url('imgs/jumble/bg.jpg');"
     ></div>
     <div class="pb-12 h-full flex my-auto mx-auto bg-cover bg-bottom" style="">
       <div
@@ -38,31 +38,32 @@
       :class="{ 'lg:hidden hidden': !introBg }"
       class="absolute bottom-0 z-20 hidden lg:flex mb-4 xl:ml-24"
       style="max-width: 212px; pointer-events: none; left: 0em;"
-      src="/imgs/jumble/minions/1.png"
+      src="imgs/jumble/minions/1.png"
     />
     <img
       :class="{ 'lg:hidden hidden': !introBg }"
       class="absolute bottom-0 z-20 hidden lg:flex mb-4 xl:mr-24"
       style="max-width: 212px; pointer-events: none; right: 0em;"
-      src="/imgs/jumble/minions/2.png"
+      src="imgs/jumble/minions/2.png"
     />
 
     <img
       :class="{ 'lg:hidden hidden': introBg }"
       class="animated fadeInLeft absolute bottom-0 z-20 hidden xl:ml-16 lg:flex mb-4"
       style="max-width: 280px; pointer-events: none; left: 1em;"
-      src="/imgs/jumble/minions/3.png"
+      src="imgs/jumble/minions/3.png"
     />
     <img
       :class="{ 'lg:hidden hidden': introBg }"
       class="animated fadeInRight absolute bottom-0 z-20 hidden xl:mr-16 lg:flex mb-4"
       style="max-width: 280px; pointer-events: none; right: 1em;"
-      src="/imgs/jumble/minions/4.png"
+      src="imgs/jumble/minions/4.png"
     />
   </section>
 </template>
 
 <script>
+/* eslint-disable no-undef */
 // import { TweenMax, Power4 } from 'gsap'
 // import questions from './json/questions.json'
 

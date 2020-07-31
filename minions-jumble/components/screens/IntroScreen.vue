@@ -5,7 +5,7 @@
 
         
         <div class="mx-auto relative mt-6 rounded-lg lg:px-5 lg:py-1 ">
-            <img class="mx-auto lg:mt-5 w-1/2 lg:w-11/12" style="max-width: 900px;" src="/imgs/jumble/titles/intro.png" />
+            <img class="mx-auto lg:mt-5 w-1/2 lg:w-11/12" style="max-width: 900px;" src="imgs/jumble/titles/intro.png" />
         </div>
 
         <div class="flex lg:text-2xl text-1xl max-w-3xl text-center text-white  mt-4 lg:w-10/12 mx-auto">

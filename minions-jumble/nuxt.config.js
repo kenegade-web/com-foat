@@ -16,7 +16,7 @@ module.exports = {
      ** Nuxt rendering mode
      ** See https://nuxtjs.org/api/configuration-mode
      */
-    mode: 'universal',
+    mode: 'spa',
     /*
      ** Nuxt target
      ** See https://nuxtjs.org/api/configuration-target
@@ -99,6 +99,13 @@ module.exports = {
      ** See https://axios.nuxtjs.org/options
      */
     axios: {},
+    router: {
+        base: process.env.NODE_ENV === 'production' ?
+            '/minions-jumble/game' : '/'
+    },
+    generate: {
+        dir: 'game',
+    },
     /*
      ** Build configuration
      ** See https://nuxtjs.org/api/configuration-build/
@@ -111,7 +118,8 @@ module.exports = {
         ],
         css: [
             '@/assets/scss/main.scss'
-        ],
+        ]
     },
+
     telemetry: false
 }

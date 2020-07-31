@@ -4,7 +4,7 @@
 
 
         <div class="mx-auto relative mt-6 rounded-lg lg:px-5 lg:py-1 " style="background: linear-gradient(63.21deg, #746EA4 40.48%, #AAA4D5 100%);">
-            <img class="mx-auto mt-5" style="max-width: 500px;" src="/imgs/title.png" />
+            <!-- <img class="mx-auto mt-5" style="max-width: 500px;" src="/imgs/title.png" /> -->
         </div>
 
         <div class="flex lg:text-2xl text-1xl max-w-3xl text-center  mt-4 lg:w-10/12 mx-auto">

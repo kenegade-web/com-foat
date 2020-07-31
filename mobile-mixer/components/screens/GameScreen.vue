@@ -18,15 +18,16 @@
       </div>
     </div>
     <div
-      class="mx-auto h-full my-auto flex flex-wrap"
-      style="max-height: 260px;"
+      class="mx-auto h-full my-auto w-full"
     >
-      <div class="md:text-2xl text-1xl max-w-3xl text-center text-white mt-4 lg:w-10/12 mx-auto" >
+      <div class="md:text-2xl text-1xl max-w-3xl text-center text-black mt-4 lg:w-10/12 mx-auto" >
         {{ currentQuestion }}
       </div>
 
-      <div class="lg:flex justify-center w-full">
-        <UiCard></UiCard>
+      <div class="flex justify-center w-full">
+        <UiCard class="w-1/3"></UiCard>
+        <UiCard class="w-1/3"></UiCard>
+        <UiCard class="w-1/3"></UiCard>
       </div>
 
     </div>
@@ -43,7 +44,7 @@ export default {
       isHidden:true,
       timer: 0,
       canAnswer: true,
-      currentQuestion: 'Null',
+      currentQuestion: 'This is the first question on our new album',
       currentWord: 'TEST',
       currentAnswer: '',
       mobileAnswer: '',

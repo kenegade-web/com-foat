@@ -2,7 +2,7 @@
   <div
     :class="{ hidden: !isActive }"
     class="animated fadeInDown relative flex-wrap flex h-full mx-auto w-full bg-cover px-6 lg:bg-contain bg-center bg-no-repeat lg:py-12 pb-12"
-    style="background-image: url(/imgs/jumble/board-bg.png);"
+    style="background-image: url(imgs/jumble/board-bg.png);"
   >
     <div
       class="lg:mt-6 w-full w-5 mt-3 text-white flex justify-evenly text-3xl"
@@ -37,7 +37,7 @@
         <img
           :class="{ hidden: mobileAnswer.length <= 0 }"
           class="ml-4"
-          src="/imgs/jumble/banana.png"
+          src="imgs/jumble/banana.png"
           style="width: 25px; height: 39px;"
           @click="resetTiles"
         />
@@ -160,11 +160,6 @@ export default {
       }
 
       return result
-    },
-    cloudSize() {
-      // console.log(parseFloat(this.t/60000));
-      // return '100%';
-      return parseFloat(this.t / 90000) * 30000 + '%'
     },
   },
   mounted() {

@@ -1,11 +1,11 @@
 <template>
 
 
-     <div v-bind:class="{ hidden: !isActive }"  class="animated fadeIn relative flex-wrap flex h-full mx-auto w-full bg-cover px-6 lg:bg-contain bg-center bg-no-repeat py-12 " style="background-image: url(/imgs/jumble/board-bg.png);">
+     <div v-bind:class="{ hidden: !isActive }"  class="animated fadeIn relative flex-wrap flex h-full mx-auto w-full bg-cover px-6 lg:bg-contain bg-center bg-no-repeat py-12 " style="background-image: url(imgs/jumble/board-bg.png);">
 
 
         <div class="mx-auto relative mt-6 rounded-lg lg:px-5 lg:py-1 ">
-            <img class="mx-auto lg:mt-5 w-3/4 lg:w-11/12" style="max-width: 900px;" src="/imgs/jumble/titles/times-up.png" />
+            <img class="mx-auto lg:mt-5 w-3/4 lg:w-11/12" style="max-width: 900px;" src="imgs/jumble/titles/times-up.png" />
         </div>
 
         <div v-if="this.$parent.points <= 3000"  class="px-20 lg:text-2xl text-1xl max-w-3xl w-full text-center text-white  mt-4 lg:w-10/12 mx-auto">
@@ -30,7 +30,7 @@
             </button>
         </div>
         <div v-bind:class="{ hidden: this.$parent.points < 6000 }" class="w-full mt-6 flex justify-center">
-            <button @click="changeState('reset')" class='pill-button  minion-bg-blue mb-3'>
+            <button @click="changeState('game')" class='pill-button  minion-bg-blue mb-3'>
                 PLAY AGAIN   
             </button>
         </div>

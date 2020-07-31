@@ -1,10 +1,10 @@
 <template>
-    <div v-bind:class="{ hidden: !isActive }"  class="animated slideInDown  relative flex-wrap flex h-full mx-auto w-full bg-cover px-6 lg:bg-contain bg-center bg-no-repeat lg:py-12 pb-12 " style="background-image: url(/imgs/jumble/board-bg.png);">
+    <div v-bind:class="{ hidden: !isActive }"  class="animated slideInDown  relative flex-wrap flex h-full mx-auto w-full bg-cover px-6 lg:bg-contain bg-center bg-no-repeat lg:py-12 pb-12 " style="background-image: url(imgs/jumble/board-bg.png);">
 
         <div class="mx-auto h-full w-full flex flex-wrap" style="max-height: 260px;">
 
             <div class="lg:text-2xl text-1xl max-w-3xl text-center text-white w-11/12 mt-4 lg:w-10/12 mx-auto">
-                <img class="mx-auto" src="/imgs/jumble/titles/leaderboard.png">
+                <img class="mx-auto" src="imgs/jumble/titles/leaderboard.png">
                 <div  class="text-left my-4 px-10 leading-none border-b border-white text-white flex justify-around pt-2 pb-1 font-medium">
                     <div class="w-1/6 pt-1 pb-1 text-left">
                         #

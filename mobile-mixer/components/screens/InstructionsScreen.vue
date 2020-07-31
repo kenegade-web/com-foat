@@ -2,7 +2,7 @@
 
         <div :class="{ hidden: isHidden }"  class="relative flex-wrap flex h-full mx-auto w-full bg-cover lg:px-24 lg:bg-contain bg-center bg-no-repeat py-12 " style=" background-image: url(/imgs/jumble/board-bg.png);">
 
-            <div class="mx-auto relative rounded-lg lg:px-5 lg:py-1 ">
+            <!-- <div class="mx-auto relative rounded-lg lg:px-5 lg:py-1 ">
                 <img class="mx-auto lg:mt-5 w-3/4 lg:w-11/12 mb-2" style="max-width: 900px;" src="/imgs/jumble/titles/how-to-play.png" />
             </div>
 
@@ -25,7 +25,7 @@
                 <button @click="changeState('game')" class='pill-button minion-bg-blue'>
                     GOT IT, LET’S ROLL!   
                 </button>
-            </div>
+            </div> -->
         </div> 
 
 

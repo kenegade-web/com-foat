@@ -124,8 +124,7 @@
                 case 'reset':
                    
                     if(!this.timerPaused && this.questionsAnswered < 10){
-                        this.questionTimer--; 
-                        this.$refs.game.$refs.hud.currentTime = this.questionTimer;                        
+                        this.questionTimer--;                    
                         console.log('Current Time: ' + this.questionTimer);
                     } else if(this.questionTimer<1 ) {
                         this.changeState('cardTransition');
@@ -167,9 +166,9 @@
                     this.$refs.intro.bgHide = true;
 
                     if(!this.delayStart){
-                        this.startGame();
+                        //this.startGame();
                     } else {
-                        setTimeout(this.startGame(), 2000);
+                       // setTimeout(this.startGame(), 2000);
                     }
 
                     break;
