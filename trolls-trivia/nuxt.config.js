@@ -38,7 +38,7 @@ module.exports = {
                 content: 'The Future Of Awesome Tour Online',
             },
         ],
-        link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
+        link: [{ rel: 'icon', type: 'image/x-icon', href: 'imgs/favicon.ico' }],
     },
     /*
      ** Global CSS
