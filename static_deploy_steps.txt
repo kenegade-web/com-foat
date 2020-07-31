@@ -1,0 +1,11 @@
+1) Set img paths to be imgs/ (not leading "/")
+2) Set mode to 'spa'
+3) Add in Router node wit hgame directory: 
+	router: {
+        base: process.env.NODE_ENV === 'production' ?
+            '/<game-dir>/game' : '/'
+    },
+    generate: {
+        dir: 'game',
+    },
+4) ensure the package.json has the "generate":"nuxt generate"  script

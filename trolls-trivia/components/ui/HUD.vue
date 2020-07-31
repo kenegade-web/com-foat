@@ -8,7 +8,7 @@
                 <span class="font-thin">{{ this.$parent.$parent.totalPoints }}</span>
             </div>
             <div class="my-auto">
-                <img class="my-auto mx-auto" style="max-width: 300px; " src="/imgs/title.png" />
+                <img class="my-auto mx-auto" style="max-width: 300px; " src="imgs/title.png" />
             </div>
             <div v-bind:class='{hidden:isStreaking}' class="text-center my-auto text-white text-1xl lg:text-2xl leading-tight">
                 STREAK!

@@ -6,8 +6,8 @@
             <div class="w-5/6 px-10 mx-auto w-full h-full flex my-auto rounded-lg lg:px-20" style="max-height: 450px; max-width: 900px; background: linear-gradient(45.14deg, #AAA4D5 40.91%, #746EA4 78.24%);">
                 <div class="flex flex-wrap mx-auto lg:py-5 py-2">
                     <div class="w-full ">
-                        <img  v-if="renderedCategory == 'flex' || renderedCategory == 'peacock'" class="w-2/5 mx-auto z-20" style="" src="/imgs/titles/xfinity.png">
-                        <img  v-if="renderedCategory == 'x1'" class="w-2/5 mx-auto z-20" style="max-width: 150px;" src="/imgs/titles/trolls.png">
+                        <img  v-if="renderedCategory == 'flex' || renderedCategory == 'peacock'" class="w-2/5 mx-auto z-20" style="" src="imgs/titles/xfinity.png">
+                        <img  v-if="renderedCategory == 'x1'" class="w-2/5 mx-auto z-20" style="max-width: 150px;" src="imgs/titles/trolls.png">
                     </div>
                     <h1 class="text-2xl lg:text-3xl text-white text-center mx-auto font-bold">
                         <span v-if="renderedCategory == 'flex'">
@@ -43,7 +43,7 @@
             </div>
         </div>
 
-        <div v-bind:class="{ hidden: isWager || isAnswer}" class="absolute top-0 left-0 h-full w-full mx-auto flex flex-col bg-center bg-no-repeat" style="background-size: 100%; background-image:url('/imgs/ui/questions-bg.png')">
+        <div v-bind:class="{ hidden: isWager || isAnswer}" class="absolute top-0 left-0 h-full w-full mx-auto flex flex-col bg-center bg-no-repeat" style="background-size: 100%; background-image:url('imgs/ui/questions-bg.png')">
             
             <div class="flex flex-wrap my-auto w-3/4 mx-auto">
                 <div class=" pt-1 mx-auto mt-10 rounded-lg" style="background: linear-gradient(63.21deg, #746EA4 40.48%, #AAA4D5 100%);">
@@ -52,7 +52,7 @@
                 <div v-html="renderedQuestion" class="leading-snug mt-8 text-1xl lg:text-2xl text-blue w-10/12 text-center mx-auto"></div>
                 <div class="flex justify-center mt-5 mx-auto" v-if="questionChosen">
                     <button  v-for="(item, index) in renderedOptions" :key="item.name" class="text-center mx-3 animated flipInX" v-bind:class="{ 'mx-10': !options4, 'mx-3': options4 }" @click="onWagerClicked" :data-index="index">
-                        <div v-bind:style="{ 'background-image': 'url(/imgs/questions/'+ item[0] + '.png)' }"  class="w-24 h-24 lg:w-36 lg:h-36 bg-center bg-cover mx-auto mb-2" ref="icon"></div>
+                        <div v-bind:style="{ 'background-image': 'url(imgs/questions/'+ item[0] + '.png)' }"  class="w-24 h-24 lg:w-36 lg:h-36 bg-center bg-cover mx-auto mb-2" ref="icon"></div>
                         <div class="text-1xl lg:text-2xl text-blue w-25 leading-none" v-html="item[1]"></div>
                     </button>
                 </div>
@@ -64,8 +64,8 @@
             <div class="w-5/6 px-10 mx-auto w-full h-full flex my-auto rounded-lg lg:px-20" style="max-height: 450px; max-width: 900px; background: linear-gradient(45.14deg, #AAA4D5 40.91%, #746EA4 78.24%);">
                 <div class="flex flex-wrap mx-auto lg:py-5 py-2">
                     <div class="w-full ">
-                        <img  v-if="renderedCategory == 'flex' || renderedCategory == 'peacock'" class="w-2/5 mx-auto z-20" style="" src="/imgs/titles/xfinity.png">
-                        <img  v-if="renderedCategory == 'x1'" class="w-2/5 mx-auto z-20" style="max-width: 150px;" src="/imgs/titles/trolls.png">
+                        <img  v-if="renderedCategory == 'flex' || renderedCategory == 'peacock'" class="w-2/5 mx-auto z-20" style="" src="imgs/titles/xfinity.png">
+                        <img  v-if="renderedCategory == 'x1'" class="w-2/5 mx-auto z-20" style="max-width: 150px;" src="imgs/titles/trolls.png">
                     </div>
                     <h1 class="text-2xl lg:text-3xl text-white text-center mx-auto font-bold">
                         <span v-if="isCorrect">You Know Your Stuff!</span>
@@ -126,10 +126,10 @@
                 }
             },
             categoryLogo: function(){
-                return "/imgs/questions/"+this.renderedCategory+"-bonus.png";
+                return "imgs/questions/"+this.renderedCategory+"-bonus.png";
             },
             wagerBg:function(){
-                return "url('/imgs/questions/"+this.renderedCategory+"-bg.jpg')";
+                return "url('imgs/questions/"+this.renderedCategory+"-bg.jpg')";
             },
             options4:function(){
                 if(this.renderedOptions.length > 2){

@@ -2,13 +2,13 @@
     
     <div v-bind:class="{ hidden: bgHide }"  class="relative flex-wrap flex h-full mx-auto w-full" style="">
 
-        <img class="absolute top-0 lg:flex z-20 hidden" style="max-width: 300px; pointer-events:none; left: -16%; top: 70%; transform: translateY(-50%);" src="/imgs/trolls/1.png" />
-        <img class="absolute top-0 lg:flex z-20 hidden" style="max-width: 300px; pointer-events:none; right: -19%; top: 68%; transform: translateY(-50%);" src="/imgs/trolls/2.png" />
+        <img class="absolute top-0 lg:flex z-20 hidden" style="max-width: 300px; pointer-events:none; left: -16%; top: 70%; transform: translateY(-50%);" src="imgs/trolls/1.png" />
+        <img class="absolute top-0 lg:flex z-20 hidden" style="max-width: 300px; pointer-events:none; right: -19%; top: 68%; transform: translateY(-50%);" src="imgs/trolls/2.png" />
 
         <div class="mx-auto relative mt-6 rounded-lg lg:px-5 lg:py-1 " style="background: linear-gradient(63.21deg, #746EA4 40.48%, #AAA4D5 100%);">
-            <img class="mx-auto mt-5" style="max-width: 500px;" src="/imgs/title.png" />
-            <img class="absolute top-0 lg:hidden" style="max-width: 87px; pointer-events:none; left: -70px; " src="/imgs/trolls/1.png" />
-            <img class="absolute top-0 lg:hidden" style="max-width: 100px; pointer-events:none; right: -70px;" src="/imgs/trolls/2.png" />
+            <img class="mx-auto mt-5" style="max-width: 500px;" src="imgs/title.png" />
+            <img class="absolute top-0 lg:hidden" style="max-width: 87px; pointer-events:none; left: -70px; " src="imgs/trolls/1.png" />
+            <img class="absolute top-0 lg:hidden" style="max-width: 100px; pointer-events:none; right: -70px;" src="imgs/trolls/2.png" />
         </div>
 
         <div class="flex lg:text-2xl text-1xl max-w-3xl text-center  mt-4 lg:w-10/12 mx-auto">
