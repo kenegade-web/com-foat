@@ -184,9 +184,12 @@ export default {
           this.points = 0
           this.totalPoints = 0
 
-          console.log('array debug: ' + Object.values(this.questions))
+          // eslint-disable-next-line no-case-declarations
+          const cloneArr = [...this.questions.questions]
 
-          this.$refs.gameScreen.questions = this.questions.questions
+          console.log('array debug: ' + cloneArr)
+
+          this.$refs.gameScreen.questions = cloneArr
 
           this.$refs.gameScreen.$refs.answerBox.value = ''
 
