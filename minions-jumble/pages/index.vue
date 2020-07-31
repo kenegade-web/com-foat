@@ -68,6 +68,8 @@
 // import questions from './json/questions.json'
 
 export default {
+  name:'Minions Main',
+  middleware: ['password-protect'],
   transition: {
     name: 'enter',
     enter(el, done) {
