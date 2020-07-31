@@ -14,9 +14,14 @@
     background-color: #41e473 !important;
 }
 
+.mt-full {
+    margin-top: 190%;
+    transition: margin 1s;
+}
+
 //Button Style
 button,
-.tile {
+.card {
     &:focus,
     &:active {
         outline: none;

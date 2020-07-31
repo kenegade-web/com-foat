@@ -11,7 +11,7 @@
                             <span v-if="this.$parent.totalPoints > 50">Way to go!</span> You finished the game with {{ $numberFormat.commatize(this.$parent.totalPoints) }} points! <span v-if="this.$parent.bonusPoints > 0"> Plus, you got a time bonus of {{ $numberFormat.commatize(this.$parent.bonusPoints) }} points for a final score of <strong>{{ $numberFormat.commatize(this.$parent.finalPoints) }} points</strong>!</span>  That earned you <strong>{{ this.$parent.achievement }} Miles</strong>. 
                             <br>
                             <br>
-                            If you’re not number one, hurry back here to play again. We know you have the Xfinity knowledge it takes to rise to the top – now you just need the speed!
+                            If you’re not number one, hurry back here to play again. We know you have the Xfinity knowledge it takes to earn all 300 Miles – now you just need the speed!
                         </span>
                        
                     </p>

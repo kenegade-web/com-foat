@@ -4,7 +4,7 @@
     <div class="absolute h-screen w-screen top-0" style="background: radial-gradient(circle, rgb(43, 43, 43) 0%, rgba(0,0,0,0.6573004201680672) 100%);"></div>
     
     <div class="minion-text-blue z-10 text-4xl lg:text-6xl w-full text-center font-medium pt-10">
-      <h1>LOCKED</h1>
+      <h1>{{error}}</h1>
     </div>
 
     <div class="text-white z-10 text-center w-full lg:text-3xl">

@@ -1,13 +1,14 @@
 <template>
 <div class="">
 
-     <div style="" class="card h-56 ml-12 -mb-3 mx-auto overflow-y-hidden relative z-10" ref="card" :data-category = "renderedCategory" :data-qid = "renderedQid" v-bind:class="{'cardActive':cardActive, 'cardPlaying':cardPlaying}" @click="onCardClick"  >
-         <div class="absolute card-back mx-auto w-full mt-6 z-20" style="background:url('/imgs/card-back.png')"></div>
+     <div style="" class="card h-56 mx-auto -mb-3 overflow-y-hidden relative z-10" ref="card" :data-category = "renderedCategory" :data-qid = "renderedQid" v-bind:class="{'cardActive':cardActive, 'cardPlaying':cardPlaying}" @click="onCardClick"  >
+         <div class="absolute card-back mx-auto w-full mt-6 z-20 w-full" style="background-image:url('/imgs/card-back.png')"></div>
+         <div class="flex card-front mx-auto w-full mt-6 z-20 w-full" style="background-image:url('/imgs/card-front.png')"><span class="m-auto text-2xl z-30">This is text</span></div>
          <!-- <div class="absolute card-back mx-auto w-full mt-6 z-20"><img src="imgs/card-back.png" alt="card back"/></div> -->
-         <div class="absolute card-front mx-auto w-full mt-6 z-20"><img src="imgs/card-front.png" alt="card front"/><span class="absolute flex my-auto text-2xl z-30">This is text</span></div>
+         <!-- <div class="absolute card-front mx-auto w-full mt-6 z-20"><img src="imgs/card-front.png" alt="card front"/></div> -->
          <!-- <div class="absolute card-front mx-auto w-full mt-6 z-20"><img src="imgs/card-front.png" alt="card front"/><span class="absolute flex my-auto text-2xl z-30">This is text</span></div> -->
     </div> 
-    <img class="absolute pedestal mx-auto z-0" src="imgs/pedestal.png" alt="pedestal"/>
+    <img class="flex pedestal mx-auto z-0" src="imgs/pedestal.png" alt="pedestal"/>
 </div>
 </template>
 
@@ -55,14 +56,14 @@
                     console.log('got here');
                 }
             },
-            // onMouseDown (e){
-            //     TweenMax.to('.card', 1, {css:{rotationY:"+=180"}, onComplete:this.enableUI});
-            //     TweenMax.to('.card', 1, {css:{z:"-=100"}, yoyo:true, repeat:1});
-            // },
-
+            
             flipCard(currentTarget){
-                TweenMax.to(currentTarget, .5, {css:{rotationY:"+=90"}, onComplete:this.toggleFace(currentTarget)});
-                TweenMax.to(currentTarget, .5, {delay:.5, css:{rotationY:"+=90"}});
+                let thisObj = this;
+                TweenMax.to(currentTarget, .5, {css:{rotationY:"+=90"}, onComplete:function(){
+                    thisObj.toggleFace(currentTarget);
+                    TweenMax.to(currentTarget, .5, {css:{rotationY:"-=90"}});
+                }});
+                //TweenMax.to(currentTarget, .5, {css:{z:"-=100"}, yoyo:true, repeat:1});
             },
             toggleFace (currentTarget){
                 console.log()
@@ -91,7 +92,9 @@
         width:130px;
     }
     .card-back, .card-front{
-        backface-visibility:hidden,
+        backface-visibility:hidden;
+        background-size: contain;
+        height:195px;
     }
 
     @media all and (min-width: 1001px) {

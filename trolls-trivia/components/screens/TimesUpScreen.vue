@@ -11,7 +11,7 @@
                     <p class="text-1xl lg:text-2xl leading-normal mt-2 text-white">
                     </p>
                     <p class="text-1xl lg:text-2xl text-center leading-normal mt-2 text-white  mx-auto">
-                        This is your big chance to jump up the leaderboard! The question is, how many of your {{ wagerablePoints }} points do you want to put on the line? 
+                        This is your big chance to earn those Miles! The question is, how many of your {{ wagerablePoints }} points do you want to put on the line? 
                     </p>
                     <div class="w-full  mx-auto text-white text-center mt-2 relative  mx-auto">
                         <h4 class="h4">ENTER YOUR WAGER </h4>

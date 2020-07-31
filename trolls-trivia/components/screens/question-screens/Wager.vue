@@ -74,7 +74,7 @@
                     
                     <p class="w-full text-1xl lg:text-2xl text-center leading-normal mt-2 text-white  mx-auto">
                         <span v-if="isCorrect">
-                            You chose the right answer and gained {{ wager }} points! Keep going. At this rate you’re bound to end up at the top of the leaderboard.
+                            You chose the right answer and gained {{ wager }} points! Keep going. At this rate you’re bound to earn all those miles.
                         </span>
                         <span v-if="isIncorrect">
                             Oh no! You chose the wrong answer and lost {{ wager }} points! Shake it off. You have what it takes to finish the game strong. Keep going.
