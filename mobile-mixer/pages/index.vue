@@ -70,7 +70,7 @@
     },
     mounted(){
 
-        this.$refs.game.questions = this.questions;
+        this.$refs.game.questions = this.questions.questions;
         this.changeState('game');
         //this.checkUser();
     },

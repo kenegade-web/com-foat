@@ -13,7 +13,8 @@
 
         <div class="flex lg:text-2xl text-1xl max-w-3xl text-center  mt-4 lg:w-10/12 mx-auto">
             It’s time to get your Trolls Trivia on! But don’t just race against the clock, correct answers earn you bonus points. You can also wager points for the chance to double your score! <br>Complete the game with a high score and earn up to 300 Miles.
-            <br>
+                <br>
+                <br>
         </div>
         
         <div class="w-full flex justify-center">

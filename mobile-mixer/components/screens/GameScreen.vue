@@ -1,6 +1,6 @@
 <template>
   <div
-  :class="{ hidden: isHidden }" class="animated fadeInDown relative flex-wrap flex h-full mx-auto w-full bg-cover px-6 lg:bg-contain bg-center bg-no-repeat lg:py-12 pb-12" >
+  :class="{ hidden: isHidden }" class="relative flex-wrap flex h-full mx-auto w-full bg-cover px-6 lg:bg-contain bg-center bg-no-repeat lg:py-12 pb-12" >
     <div
       class="lg:mt-6 w-full w-5 mt-3 text-white flex justify-evenly text-3xl"
     >
@@ -20,14 +20,20 @@
     <div
       class="mx-auto h-full my-auto w-full"
     >
-      <div class="md:text-2xl text-1xl max-w-3xl text-center text-black mt-4 lg:w-10/12 mx-auto" >
-        {{ currentQuestion }}
+      <div class="md:text-2xl text-1xl max-w-3xl mt-12 text-center text-black mt-4 lg:w-10/12 mx-auto h-32" >
+        <div :class="{hidden: !showQuestion}" class="animated fadeInDown ">{{ currentQuestion }}</div>      
       </div>
-
       <div class="flex justify-center w-full">
-        <UiCard class="w-1/3"></UiCard>
-        <UiCard class="w-1/3"></UiCard>
-        <UiCard class="w-1/3"></UiCard>
+        <UiCard v-for="(item, index) in answerArray" :key="index" class="w-1/3" ref="card" :renderedText="item[0]" :renderedCorrect="item[1]" @correctAnswer="onCorrectAnswer" ></UiCard>
+
+        <!-- <UiCard class="w-1/3" ref="card" :answerText="item[0]" :correct="item[1]"></UiCard>
+        <UiCard class="w-1/3" ref="card"></UiCard>
+        <UiCard class="w-1/3" ref="card"></UiCard> -->
+      </div>
+      <div class="flex -mt-1">
+        <div class="w-1/3"><img class="flex pedestal mx-auto z-0" src="imgs/pedestal.png" alt="pedestal"/></div>
+        <div class="w-1/3"><img class="flex pedestal mx-auto z-0" src="imgs/pedestal.png" alt="pedestal"/></div>
+        <div class="w-1/3"><img class="flex pedestal mx-auto z-0" src="imgs/pedestal.png" alt="pedestal"/></div>
       </div>
 
     </div>
@@ -44,12 +50,10 @@ export default {
       isHidden:true,
       timer: 0,
       canAnswer: true,
-      currentQuestion: 'This is the first question on our new album',
-      currentWord: 'TEST',
       currentAnswer: '',
-      mobileAnswer: '',
       isWrong: false,
       questions: Array,
+      currentQuestionNum: 0,
       timeStart: '',
       t: Number,
       elapsedTime: {},
@@ -57,17 +61,51 @@ export default {
       minutes: '',
       seconds: '',
       milliseconds: '',
+      cardsHidden: false,
     }
   },
+  // watch:{
+  //   cardsHidden:function(){
+  //     console.log('hidden')
+  //   }
+  // },
   computed: {
-    
+      currentQuestion(){
+        if(this.questions[0]){
+          return this.questions[this.currentQuestionNum]["question"]
+        }
+      },
+      answerArray(){
+        if(this.questions[0]){
+          return this.questions[this.currentQuestionNum]["options"]
+        }
+      },
+      showQuestion(){
+        return this.cardsHidden ? true : false 
+      },
     },
   mounted() {
     console.log('Component mounted.')
 
   },
   methods: {
-    resetCards(){},
+    shuffleAnswers(){
+      this.$arrayShuffle.shuffle(this.answerArray)
+      let thisObj = this
+      setTimeout(() => {
+        thisObj.resetAnswers()
+      }, 10);
+    },
+    resetAnswers(){
+      console.log('swapping');
+        for (var i = 0; i< this.$refs.card.length; i++){
+          this.$refs.card[i].answerText = this.answerArray[i][0]
+          this.$refs.card[i].answerCorrect = this.answerArray[i][1]
+        }
+    },
+    onCorrectAnswer(){
+      //this.currentQuestionNum++;
+    },
     goTime() {
       this.timeStart = new Date().getTime()
       this.questionTimer = setInterval(this.setTimer, 1)

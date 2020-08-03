@@ -20,6 +20,7 @@ module.exports = {
             },
             height: {
                 '36': '9rem',
+                '65': "17rem",
                 '76': '19rem',
                 '75': '75vh',
             },
@@ -38,7 +39,7 @@ module.exports = {
             },
             backgroundColor: {
                 'bg-red-900': "#c53030"
-            }
+            },
         }
     },
     variants: {
