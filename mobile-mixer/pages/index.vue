@@ -30,7 +30,7 @@
     data: function() {
       return {
         questions: JSON,
-        state: 'intro',
+        state: 'game',
         email:'',
         timerPaused: true,
         questionTimer: 10,

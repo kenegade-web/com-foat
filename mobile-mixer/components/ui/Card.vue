@@ -1,17 +1,13 @@
 <template>
 <div class="">
-
-     <div style="" class="card h-65 mx-auto -mb-2 overflow-y-hidden relative z-10" ref="card" :data-category = "renderedCategory" :data-qid = "renderedQid" v-bind:class="{'cardActive':cardActive, 'cardPlaying':cardPlaying}" @click="onCardClick"  >
-         <div class="absolute card-back mx-auto w-full mt-10 z-20 w-full" style="background-image:url('imgs/card-back.png')"></div>
-         <div class="flex card-front mx-auto w-full mt-10 z-20 w-full" style="background-image:url('imgs/card-front.png')">
+     <div :class="{'cursor-pointer': active}" class="relative card mt-4 mx-auto" :data-category = "renderedCategory" :data-qid = "renderedQid" @click="onCardClick"  >
+         <div class="absolute card-back mx-auto w-full z-20 w-full" style="background-image:url('imgs/card-back.png')"></div>
+         <div class="flex card-front mx-auto w-full z-20 w-full" style="background-image:url('imgs/card-front.png')">
             <img class="-mt-5 absolute eval-icon h-12 mx-auto w-12 z-50" :class="{hidden:!isAnswered || !isCorrect}" src="imgs/correct.png" alt="">
             <img class="-mt-5 absolute eval-icon h-12 mx-auto w-12 z-50" :class="{hidden: !isAnswered || isCorrect}" src="imgs/incorrect.png" alt="">
-            <span class="m-auto text-2xl z-30 text-center">{{answerText}}</span></div>
-         <!-- <div class="absolute card-back mx-auto w-full mt-6 z-20"><img src="imgs/card-back.png" alt="card back"/></div> -->
-         <!-- <div class="absolute card-front mx-auto w-full mt-6 z-20"><img src="imgs/card-front.png" alt="card front"/></div> -->
-         <!-- <div class="absolute card-front mx-auto w-full mt-6 z-20"><img src="imgs/card-front.png" alt="card front"/><span class="absolute flex my-auto text-2xl z-30">This is text</span></div> -->
+            <span class="m-auto text-2xl z-30 text-center">{{answerText}}</span>
+        </div>
     </div> 
-
 </div>
 </template>
 
@@ -30,8 +26,7 @@
             // gsap.set(['.card-front'], {css:{rotationY:-180}});
             gsap.set('.card-front', {css:{rotationY:0}});
             gsap.set('.card-back', {css:{rotationY:-180}});
-            this.setAnimations();
-            this.cardFly.reverse();
+
             //this.flipCard();
             setTimeout(() => {
                 this.state = 'setUp';
@@ -39,15 +34,12 @@
         },
         data(){
             return{
-                    cardActive:true,
-                    cardPlaying:false,
-                    isAnswered: false,
                     isCorrect: false,
                     isIncorrect: false,
                     forward:false,
+                    isAnswered:false,
                     answerText:this.renderedText,
                     answerCorrect:this.renderedCorrect,
-                    cardFly: gsap.timeline(),
  	                qData:{
                     "category" : this.renderedCategory,
                     "qid" : this.renderedQid,
@@ -61,23 +53,28 @@
         },
         methods:{
             onCardClick(event){
-                this.flipCard();
-                //this.$parent.changeCards();
-                this.isAnswered = true;
-                this.isCorrect = this.answerCorrect;
-                if(this.answerCorrect){
-                    this.state = "correctClicked";
-                } else{
-                    this.state = "incorrectClicked";
-                }   
+                if(this.active){
+                    this.flipCard();
+                    this.$emit('cardClicked', this.answerCorrect);
+                    this.isAnswered = true;
+                    this.isCorrect = this.answerCorrect;
+                    if(this.answerCorrect){
+                        //this.state = "correctClicked";
+                    } else{
+                        this.state = "incorrectClicked";
+                    }   
+                }
             },
 
             flipCard(){
+                this.flips++
                 let thisObj = this;
-                gsap.to('.card', .5, {css:{rotationY:"+=90"}, onComplete:function(){
+                gsap.to('.card', .5, {css:{rotationY:"90"}, onComplete:()=>{
                     thisObj.toggleFace();
-                    gsap.to('.card', .5, {css:{rotationY:"-=90"}});
-                        thisObj.$parent.cardsHidden = thisObj.forward;
+                    gsap.to('.card', .5, {delay:.05, css:{rotationY:"0"},  onComplete:()=>{
+                        this.$parent.flips++;
+                        this.$emit('cardsFlipped')
+                    }});
                 }});
             },
             toggleFace(){
@@ -90,14 +87,6 @@
                 }
                 this.forward = !this.forward;
             },
-            setAnimations(){
-                let thisObj = this;
-                this.cardFly = gsap.to('.card-front', .66, {css:{marginTop: '180%'}, stagger: .4, ease:"back.in", onComplete:function(){
-                    thisObj.$parent.shuffleAnswers()
-                }})
-                //return gsap;
-            },
-   
         },
         watch:{
             state: function(){
@@ -110,12 +99,9 @@
                 }
                 if(this.state == 'incorrectClicked'){
                     setTimeout(function(){
-                        thisObj.cardFly.play()
-                    }, 3000)
-                    setTimeout(function(){
                         thisObj.isAnswered = false;
                         thisObj.isCorrect = false;
-                        thisObj.cardFly.reverse()
+                        // thisObj.cardFly.reverse()
                         thisObj.state = 'flipCards'
                     }, 4500)
                 }
@@ -127,23 +113,23 @@
             }
         },
         computed:{
-           
+           active(){
+               return this.$parent.clickable;
+           }
         }
     }
 </script>
 
 <style lang="scss" scoped>
 
-    .pedestal{
-        width: 230px;   
-    }
+
     .card{
         width:155px;
     }
     .card-back, .card-front{
         backface-visibility:hidden;
         background-size: contain;
-        height:235px;
+        height:232px;
     }
     .eval-icon{
         margin-left:35%;
