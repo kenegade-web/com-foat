@@ -100,7 +100,7 @@ export default {
   methods: {
     setAnimations(){
         let thisObj = this;
-          this.cardSwitch = gsap.to('.card-wrap', .6, {css:{marginTop: '35%'}, stagger: .2, ease:"back.in", onComplete:function(){
+        this.cardSwitch = gsap.to('.card-wrap', .6, {css:{marginTop: '35%'}, stagger: .2, ease:"back.in", onComplete:function(){
             thisObj.resetCards();
         }})
     },

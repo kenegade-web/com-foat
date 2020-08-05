@@ -37,6 +37,7 @@ module.exports = {
                 name: 'description',
                 content: 'The Future Of Awesome Tour Online',
             },
+            { name: 'X-Frame-Options' }
         ],
         link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
     },
