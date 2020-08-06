@@ -92,6 +92,7 @@
 
 <script>
     export default {
+        name:"Wager",
         props: {      
             renderedQuestion: String,
             renderedOptions: Array,

@@ -1,40 +1,36 @@
 <template>
         <div v-bind:class="{border_red_700:isWrong}" class="border-12 bg-center w-full mx-auto flex flex-col mt-4" style="" >
-            <FiftyFifty v-bind:class="{ hidden: !isFiftyFifty}" class="animated fadeIn"  ref="fiftyQuestion" 
+            <QuestionsFiftyFifty v-bind:class="{ hidden: !isFiftyFifty}" class="animated fadeIn"  ref="fiftyQuestion" 
                 :renderedQuestion="questionText" 
                 :renderedPoints="points" 
                 :renderedOptions="answerOptions"
-            @clicked="onOptionClick" ></FiftyFifty>
-            <Wager v-bind:class="{ hidden: !isWager }" class="animated fadeIn"   ref="wagerQuestion"
+            @clicked="onOptionClick" />
+            <QuestionsWager v-bind:class="{ hidden: !isWager }" class="animated fadeIn"   ref="wagerQuestion"
                 :renderedQuestion="questionText" 
                 :renderedPoints="points" 
                 :renderedOptions="answerOptions"
                 :renderedCorrect="correctAnswer"
                 :renderedCategory="category"
-            @clicked="onOptionClick"></Wager>
-            <Video v-bind:class="{ hidden: !isVideo }" class="animated fadeIn" ref="video"
-                :renderedVideo="videoCategory" @clicked="onNextClick">
-            </Video>
-            <Bonus v-bind:class="{ hidden: !isBonus }" class="animated fadeIn"    ref="bonusQuestion"
+            @clicked="onOptionClick"/>
+            <QuestionsVideo v-bind:class="{ hidden: !isVideo }" class="animated fadeIn" ref="video"
+                :renderedVideo="videoCategory" @clicked="onNextClick"/>
+            <QuestionsBonus v-bind:class="{ hidden: !isBonus }" class="animated fadeIn"    ref="bonusQuestion"
                 :renderedQuestion="questionText" 
                 :renderedPoints="points" 
                 :renderedOptions="answerOptions"
-            @clicked="onOptionClick">
-             </Bonus>
+            @clicked="onOptionClick"/>
         </div>
 </template>
 
 <script>
 
-    import FiftyFifty from './question-screens/FiftyFifty.vue';
-    import Wager from './question-screens/Wager.vue';
-    import Video from './question-screens/Video.vue';
-    import Bonus from './question-screens/Bonus.vue';
+    // import FiftyFifty from './question-screens/FiftyFifty.vue';
+    // import Wager from './question-screens/Wager.vue';
+    // import Video from './question-screens/Video.vue';
+    // import Bonus from './question-screens/Bonus.vue';
 
     export default {
-        mounted() {
-
-        },
+        name:"QuestionScreen",
         data(){
             return {
                 isFiftyFifty: false,
@@ -53,12 +49,12 @@
                 videoCategory:'',
             }
         },
-        components: {
-                FiftyFifty,
-                Wager,
-                Video,
-                Bonus
-        },
+        // components: {
+        //         FiftyFifty,
+        //         Wager,
+        //         Video,
+        //         Bonus
+        // },
         methods: {
             changeState(state){
                         this.isBonus = this.isVideo = this.isFiftyFifty = this.isWager = false;

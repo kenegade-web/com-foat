@@ -29,9 +29,7 @@
 
  
     export default {
-        mounted() {
-
-        },
+        name:'TimesUpScreen',
         data(){
             return {
                 wager:0,

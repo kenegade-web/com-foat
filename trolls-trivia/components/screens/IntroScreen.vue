@@ -26,6 +26,7 @@
 
 <script>
     export default {
+        name:"IntroScreen",
         mounted() {
             console.log('Mounted ')
         },

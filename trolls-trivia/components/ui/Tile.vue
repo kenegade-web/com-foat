@@ -20,6 +20,7 @@
 <script>
 
     export default {
+        name:'Tile',
         props: {
             renderedCategory: String,
             renderedQuestion: String,

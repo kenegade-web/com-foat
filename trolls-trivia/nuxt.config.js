@@ -16,7 +16,7 @@ module.exports = {
      ** Nuxt rendering mode
      ** See https://nuxtjs.org/api/configuration-mode
      */
-    mode: 'spa',
+    mode: process.env.NODE_ENV === 'production' ? 'spa' : 'universal',
     /*
      ** Nuxt target
      ** See https://nuxtjs.org/api/configuration-target
@@ -41,6 +41,11 @@ module.exports = {
         link: [{ rel: 'icon', type: 'image/x-icon', href: '/imgs/favicon.ico' }],
     },
     /*
+     **use Content directory
+     */
+
+    content: true,
+    /*
      ** Global CSS
      */
     css: [
@@ -57,10 +62,6 @@ module.exports = {
     plugins: [
         'plugins/numberFormat.js'
     ],
-    /*
-     ** Auto import components
-     ** See https://nuxtjs.org/api/configuration-components
-     */
     passwordProtect: {
         formPath: '/locked',
         password: process.env.PASSWORD,
@@ -72,8 +73,28 @@ module.exports = {
             expires: 5
         }
     },
+    /*
+     ** Auto import components
+     ** See https://nuxtjs.org/api/configuration-components
+     */
 
-    components: true,
+    components: {
+        dirs: [
+            '~/components',
+            {
+                path: '~/components/screens',
+                prefix: 'Screens'
+            },
+            {
+                path: '~/components/ui',
+                prefix: 'Ui'
+            },
+            {
+                path: '~/components/screens/question-screens',
+                prefix: 'Questions'
+            }
+        ]
+    },
     /*
      ** Nuxt.js dev-modules
      */
@@ -90,6 +111,7 @@ module.exports = {
         // Doc: https://axios.nuxtjs.org/usage
         '@nuxtjs/axios',
         '@nuxtjs/pwa',
+        '@nuxt/content',
         'nuxt-password-protect',
         '@nuxtjs/dotenv',
         '~/modules/integrations.js',

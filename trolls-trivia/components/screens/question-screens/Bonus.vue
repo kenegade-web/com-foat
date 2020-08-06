@@ -21,6 +21,7 @@
 
 <script>
     export default {
+        name:"Bonus",
         props: {      
             renderedQuestion: String,
             renderedOptions: Array,

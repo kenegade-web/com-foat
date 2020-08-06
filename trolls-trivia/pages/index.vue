@@ -2,9 +2,9 @@
   <section class="h-full w-full bg-center bg-cover absolute overflow-x-hidden" style=" background-image: url('imgs/bg.jpg');">
           <div class="pb-12 h-full flex my-auto mx-auto  bg-cover bg-bottom" style="">
             <div class="my-auto mx-10 h-screen lg:mx-auto w-11/12 max-w-6xl" style="max-height: 600px; max-width: 1000px;">
-              <intro-screen class="lg:py-20" ref="intro"></intro-screen>
-              <board-screen ref="board"></board-screen> 
-              <results-screen ref="results"></results-screen> 
+              <ScreensIntroScreen class="lg:py-20" ref="intro"></ScreensIntroScreen>
+              <ScreensBoardScreen ref="board"></ScreensBoardScreen> 
+              <ScreensResultsScreen ref="results"></ScreensResultsScreen> 
             </div>
           </div>
           <!-- <img class="absolute top-0 z-20" style="max-width: 90px;" src="/imgs/utility/corner-cut.png"> -->
@@ -15,22 +15,24 @@
 <script>
 
   import {mapState} from 'vuex';
-  import questions from './json/questions.json';
+  // import questions from './json/questions.json';
   import { TweenMax, Power4 } from "gsap";
 
-  import IntroScreen from '~/components/screens/IntroScreen.vue';
-  import ResultsScreen from '~/components/screens/ResultsScreen.vue';
-  import BoardScreen from '~/components/screens/BoardScreen.vue';
+  // import IntroScreen from '~/components/screens/IntroScreen.vue';
+  // import ResultsScreen from '~/components/screens/ResultsScreen.vue';
+  // import BoardScreen from '~/components/screens/BoardScreen.vue';
 
 
   export default {
-    components: {
-      IntroScreen,
-      ResultsScreen,
-      BoardScreen
-    },
-    asyncData ({ params }) {
+
+    
+    async asyncData({ $content }) {
+    try {
+      const questions = await $content('questions').only(['questions']).fetch()
       return { questions }
+      } catch (err) {
+         alert(err) // TypeError: failed to fetch
+      }
     },
     data: function() {
       return {
@@ -86,8 +88,7 @@
       }
     },
     mounted(){
-
-        this.$refs.board.questions = this.questions;
+        this.$refs.board.questions = this.questions.questions;
         this.$refs.board.generate();
         //this.checkUser();
     },

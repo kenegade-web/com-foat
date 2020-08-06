@@ -21,6 +21,7 @@
     import Player from '@vimeo/player';
 
     export default {
+        name:"Video",
         props:{
             renderedVideo:String,
         },
