@@ -119,7 +119,7 @@
     methods:{
         pushGa(){
           if(this.state == 'board' || this.state == 'reset' ){
-            //dataLayer.push(this.gaData);
+            dataLayer.push(this.gaData);
           } else {
             let results ={
               event:'GameEnd',
@@ -128,7 +128,7 @@
               timeleft:'Time Left:'+this.globalTimer,
               value:this.totalPoints,
             }
-            //dataLayer.push(results);
+            dataLayer.push(results);
           }
         },
         startGame(){

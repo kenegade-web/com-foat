@@ -18,16 +18,16 @@ workbox.precaching.precacheAndRoute([
     "revision": "f93501f546b423133f8a4f75d8336d26"
   },
   {
-    "url": "/trolls-trivia/game/_nuxt/pages/index.adb9389.js",
-    "revision": "6d3af8e4432797c6d416684b1e3f7ffb"
+    "url": "/trolls-trivia/game/_nuxt/pages/index.a397988.js",
+    "revision": "0663580078c45e769290180e5f6c7ed3"
   },
   {
     "url": "/trolls-trivia/game/_nuxt/pages/locked.e71c727.js",
     "revision": "4efacbe3e5e36b4514f80b82ca80ae3a"
   },
   {
-    "url": "/trolls-trivia/game/_nuxt/runtime.2fdb3ff.js",
-    "revision": "0e1e383ef03bfcd56f561f43238897f3"
+    "url": "/trolls-trivia/game/_nuxt/runtime.0e9e2a8.js",
+    "revision": "7b3a4506d6babb6da8ac9e8d1c4a1f59"
   }
 ], {
   "cacheId": "trolls-trivia",
