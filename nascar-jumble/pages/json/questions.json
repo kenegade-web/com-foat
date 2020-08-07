@@ -1,0 +1,101 @@
+[{
+        "question": "Find a show or movie from Xfinity apps by saying commands like “Show Me______.”",
+        "answer": "NETFLIX",
+        "qid": "520MJQ1"
+    },
+    {
+        "question": "To stay informed on news you can say things like “_________.”",
+        "answer": "ELECTION",
+        "qid": "520MJQ2"
+    },
+    {
+        "question": "To control the DVR, you can say “________.”",
+        "answer": "PAUSE",
+        "qid": "520MJQ3"
+    },
+    {
+        "question": "To control your other Xfinity services, you can say “Show WiFi ____________.”",
+        "answer": "PASSWORD",
+        "qid": "520MJQ4"
+    },
+    {
+        "question": "To lift your spirits, you can say “_________ stuff.”",
+        "answer": "HAPPY",
+        "qid": "520MJQ5"
+    },
+    {
+        "question": "To get moving, you can say “__________.”",
+        "answer": "EXERCISE",
+        "qid": "520MJQ6"
+    },
+    {
+        "question": "For cuteness overload, you can say things like “_________ on YouTube.”",
+        "answer": "PUPPIES",
+        "qid": "520MJQ7"
+    },
+    {
+        "question": "Hear music you like while watching a show or movie? You can ask “What _______ is this?” ",
+        "answer": "SONG",
+        "qid": "520MJQ8"
+    },
+    {
+        "question": "To change the channel, you can say things like “________.”",
+        "answer": "ESPN",
+        "qid": "520MJQ9"
+    },
+    {
+        "question": "Troubleshoot TV issues by saying things like “________ box.”",
+        "answer": "RESTART",
+        "qid": "520MJQ10"
+    },
+    {
+        "question": "You can find an actor, director, music artist or personality by saying things like “Find Jimmy ______.”",
+        "answer": "FALLON",
+        "qid": "520MJQ11"
+    },
+    {
+        "question": "Explore sports by team, event, school and more, by saying things like “Dallas _______.”",
+        "answer": "COWBOYS",
+        "qid": "520MJQ12"
+    },
+    {
+        "question": "Get recommendations and find out what’s popular now by saying “What’s ________?”",
+        "answer": "TRENDING",
+        "qid": "520MJQ13"
+    },
+    {
+        "question": "Browse Xfinity On Demand and find things for the whole family by saying things like “Free ______ for Kids.”",
+        "answer": "MOVIES",
+        "qid": "520MJQ14"
+    },
+    {
+        "question": "Never miss your favorite show by saying commands like “_________ Jeopardy.”",
+        "answer": "RECORD",
+        "qid": "520MJQ15"
+    },
+    {
+        "question": "Open an X1 app by saying things like “________.”",
+        "answer": "PANDORA",
+        "qid": "520MJQ16"
+    },
+    {
+        "question": "Ensure home security and monitor activity outside of your house by saying things like “Show me front door ________.”",
+        "answer": "CAMERA",
+        "qid": "520MJQ17"
+    },
+    {
+        "question": "Utilize your Xfinity TV for self-service, by saying things like “View my _____.”",
+        "answer": "BILL",
+        "qid": "520MJQ18"
+    },
+    {
+        "question": "Say things like “Monday Night _______” to find games on TV.",
+        "answer": "FOOTBALL",
+        "qid": "520MJQ19"
+    },
+    {
+        "question": "You can pick up where you left off in your favorite show by saying “_________ watching This Is Us.”",
+        "answer": "CONTINUE",
+        "qid": "520MJQ20"
+    }
+]
