@@ -148,18 +148,18 @@ export default {
   methods: {
     pushGoogle() {
       if (this.state === 'game') {
-        // eslint-disable-next-line no-undef
-        // dataLayer.push(this.gaData)
+       // eslint-disable-next-line no-undef
+        dataLayer.push(this.gaData)
       } else {
-        // const results = {
-        //   event: 'GameEnd',
-        //   gameId: 'GameEnd - MJ200501',
-        //   numCorrect: this.numCorrect,
-        //   timeleft: 'Time Left:' + this.timeRemaining,
-        //   value: this.points,
-        // }
-        // eslint-disable-next-line no-undef
-        // dataLayer.push(results)
+        const results = {
+          event: 'GameEnd',
+          gameId: 'GameEnd - MJ200501',
+          numCorrect: this.numCorrect,
+          timeleft: 'Time Left:' + this.timeRemaining,
+          value: this.points,
+        }
+       // eslint-disable-next-line no-undef
+        dataLayer.push(results)
       }
     },
     changeState(state) {
@@ -188,9 +188,6 @@ export default {
 
           // eslint-disable-next-line no-case-declarations
           const cloneArr = [...this.questions.questions]
-
-          console.log('array debug: ' + cloneArr)
-
           this.$refs.gameScreen.questions = cloneArr
 
           this.$refs.gameScreen.$refs.answerBox.value = ''

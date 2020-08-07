@@ -333,8 +333,6 @@ export default {
       setTimeout(() => {
         this.$refs.answerBox.focus()
       }, 1)
-
-      console.log('focused?')
     },
   },
 }
