@@ -1,21 +1,22 @@
 <template>
   <div
     :class="{ hidden: !isActive }"
-    class="animated fadeInDown relative flex-wrap flex h-full mx-auto w-full bg-cover px-6 lg:bg-contain bg-center bg-no-repeat lg:py-12 pb-12"
-    style="background-image: url(imgs/jumble/board-bg.png);"
+    class="bg-black bg-opacity-75 animated fadeInDown relative flex-wrap flex h-full mx-auto w-full bg-cover px-6 lg:bg-contain bg-center bg-no-repeat lg:py-12 pb-12"
   >
     <div
       class="lg:mt-6 w-full w-5 mt-3 text-white flex justify-evenly text-3xl"
     >
       <div
-        class="text-center w-36 minion-text-yellow"
+        class="text-center h-10 rounded-full w-48 text-black minion-bg-yellow"
         style="min-width: 110px;"
       >
-       <span class="w-10 inline-block text-center"> {{ minutes }}</span>:<span class="w-10 inline-block text-center">{{ seconds }}</span>:<span class="w-10 inline-block text-center">{{ milliseconds }}</span>
+        <span class="w-10 inline-block text-center"> {{ minutes }}</span
+        >:<span class="w-10 inline-block text-center">{{ seconds }}</span
+        >:<span class="w-10 inline-block text-center">{{ milliseconds }}</span>
       </div>
       <div
-        class="text-blue text-center w-48 lg:w-auto"
-        style="min-width: 100px;"
+        class="text-white text-center w-48 h-10 lg:w-auto rounded-full w-56"
+        style="min-width: 200px; background-color: #39b54a;"
       >
         SCORE: {{ this.$parent.points }}
       </div>
@@ -77,10 +78,10 @@
       />
     </div>
 
-        <div class="w-full mt-auto flex justify-center">
+    <div class="w-full mt-auto flex justify-center">
       <button
         :disabled="!canAnswer"
-        class="pill-button mr-2 bg-gray-900"
+        class="pill-button mr-2 bg-gray-600"
         @click="scramble"
       >
         SKIP

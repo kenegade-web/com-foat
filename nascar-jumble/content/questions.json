@@ -1,104 +1,89 @@
 {
     "questions": [
         {
-            "question": "Find a show or movie from Xfinity apps by saying commands like “Show Me______.”",
-            "answer": "NETFLIX",
+            "question": "Xfinity Mobile offers millions of WiFi hotspots ______________ – now with 10 lines!",
+            "answer": "Nationwide",
             "qid": "520MJQ1"
         },
         {
-            "question": "To stay informed on news you can say things like “_________.”",
-            "answer": "ELECTION",
+            "question": "The Xfinity Mobile ____________ Plan (XMPP) includes no-fee early upgrades for up to 10 lines!",
+            "answer": "Protection",
             "qid": "520MJQ2"
         },
         {
-            "question": "To control the DVR, you can say “________.”",
-            "answer": "PAUSE",
+            "question": "All Xfinity Mobile customers can now have 10 lines on our 3rd ________________ Plan.",
+            "answer": "Generation",
             "qid": "520MJQ3"
         },
         {
-            "question": "To control your other Xfinity services, you can say “Show WiFi ____________.”",
-            "answer": "PASSWORD",
+            "question": "WiFi hotspots help you save on mobile data _____________ across any of the 10 lines now available on your account!",
+            "answer": "Everywhere",
             "qid": "520MJQ4"
         },
         {
-            "question": "To lift your spirits, you can say “_________ stuff.”",
-            "answer": "HAPPY",
+            "question": "____________________ incidents like lost phones are covered in the XMPP Plan – that’s up to 10 phones!",
+            "answer": "Accidental",
             "qid": "520MJQ5"
         },
         {
-            "question": "To get moving, you can say “__________.”",
-            "answer": "EXERCISE",
+            "question": "Xfinity Mobile now has 10 lines and customers with a _______________ 5G device can access 5G.",
+            "answer": "Compatible",
             "qid": "520MJQ6"
         },
         {
-            "question": "For cuteness overload, you can say things like “_________ on YouTube.”",
-            "answer": "PUPPIES",
+            "question": "The BTG Shared Data option includes HD _____________ streaming on all 10 Xfinity Mobile lines.",
+            "answer": "Resolution",
             "qid": "520MJQ7"
         },
         {
-            "question": "Hear music you like while watching a show or movie? You can ask “What _______ is this?” ",
-            "answer": "SONG",
+            "question": "Xfinity Mobile now has 10 lines and the latest generation of wireless ________________ with 5G.",
+            "answer": "Technology",
             "qid": "520MJQ8"
         },
         {
-            "question": "To change the channel, you can say things like “________.”",
-            "answer": "ESPN",
+            "question": "With Unlimited and By the Gig plans, customers can get data on all 10 lines – that’s _________ to meet their needs.",
+            "answer": "Guaranteed",
             "qid": "520MJQ9"
         },
         {
-            "question": "Troubleshoot TV issues by saying things like “________ box.”",
-            "answer": "RESTART",
+            "question": "___________________ online is the easiest way to get started with Xfinity Mobile – for all 10 lines!",
+            "answer": "Activating",
             "qid": "520MJQ10"
         },
         {
-            "question": "You can find an actor, director, music artist or personality by saying things like “Find Jimmy ______.”",
-            "answer": "FALLON",
+            "question": "Xfinity Mobile doesn’t ___________ when it switches from LTE to hotspots – plus it has up to 10 lines! ",
+            "answer": "Disconnect",
             "qid": "520MJQ11"
         },
         {
-            "question": "Explore sports by team, event, school and more, by saying things like “Dallas _______.”",
-            "answer": "COWBOYS",
+            "question": "Starting August 13, customers can get 10 lines – that’s your smartwatch, tablet ____________ and more.",
+            "answer": "Smartphone",
             "qid": "520MJQ12"
         },
         {
-            "question": "Get recommendations and find out what’s popular now by saying “What’s ________?”",
-            "answer": "TRENDING",
+            "question": "A gaming ______________ will love playing over 5G with Xfinity Mobile – now available on 10 lines!",
+            "answer": "Enthusiast",
             "qid": "520MJQ13"
         },
         {
-            "question": "Browse Xfinity On Demand and find things for the whole family by saying things like “Free ______ for Kids.”",
-            "answer": "MOVIES",
+            "question": "Xfinity Mobile’s 10 lines don’t just apply to mobile phones – you can use your ___________ as well!",
+            "answer": "Smartwatch",
             "qid": "520MJQ14"
         },
         {
-            "question": "Never miss your favorite show by saying commands like “_________ Jeopardy.”",
-            "answer": "RECORD",
+            "question": "__________ your data usage on all 10 lines with the My Account App lets you know when to switch to Unlimited.",
+            "answer": "Monitoring",
             "qid": "520MJQ15"
         },
         {
-            "question": "Open an X1 app by saying things like “________.”",
-            "answer": "PANDORA",
+            "question": "Those who _____________ travel will love that Xfinity Mobile offers international roaming in over 200 countries on all 10 lines!",
+            "answer": "Frequently",
             "qid": "520MJQ16"
         },
         {
-            "question": "Ensure home security and monitor activity outside of your house by saying things like “Show me front door ________.”",
-            "answer": "CAMERA",
+            "question": "Customers are billed monthly for all 10 lines, so they never have to worry about _____________ a payment.",
+            "answer": "Forgetting",
             "qid": "520MJQ17"
-        },
-        {
-            "question": "Utilize your Xfinity TV for self-service, by saying things like “View my _____.”",
-            "answer": "BILL",
-            "qid": "520MJQ18"
-        },
-        {
-            "question": "Say things like “Monday Night _______” to find games on TV.",
-            "answer": "FOOTBALL",
-            "qid": "520MJQ19"
-        },
-        {
-            "question": "You can pick up where you left off in your favorite show by saying “_________ watching This Is Us.”",
-            "answer": "CONTINUE",
-            "qid": "520MJQ20"
         }
     ]
 }
