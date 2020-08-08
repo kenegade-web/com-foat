@@ -27,7 +27,7 @@ module.exports = {
      ** See https://nuxtjs.org/api/configuration-head
      */
     head: {
-        title: 'FOAT | Minions Jumble',
+        title: 'FOAT | NASCAR Jumble',
         meta: [
             { charset: 'utf-8' },
             { name: 'viewport', content: 'width=device-width, initial-scale=1.0, maximum-scale=1.0,user-scalable=0' },

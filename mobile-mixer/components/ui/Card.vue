@@ -93,7 +93,7 @@
                 let thisObj = this;
                 if(this.state == 'setUp'){
                     setTimeout(function(){
-                    thisObj.isAnswered = false;
+                        thisObj.isAnswered = false;
                         thisObj.flipCard()
                     }, 2000)
                 }
