@@ -46,6 +46,7 @@ export default {
     }, 100)
     setTimeout(() => {
       this.cardSwitch.reverse();
+      this.cardArray = this.$refs.card;
     },101);
   },
   data() {
@@ -56,6 +57,7 @@ export default {
       currentQuestionNum: 0,
       currentAnswer: '',
       questions: Array,
+      cardArray:[],
       isAnswered: false,
       incorrect:0,
       timeStart: '',
@@ -70,6 +72,8 @@ export default {
       flips:0,
       clickable:false,
       isAnswered: false,
+      changeQuestion:false,
+      flipDelay:3000
     }
   },
   // watch:{
@@ -104,35 +108,50 @@ export default {
             thisObj.resetCards();
         }})
     },
+    ///RESET THE CARDS MAIN METHOD
+    resetCards(){
+      let thisObj = this;
+
+      ///SHUFFLE THE ARRAY OF POSSIBLE ANSWERS
+      this.shuffleAnswerArray();
+
+      ///HIDE THE CORRECT/INCORRECT MARKERS WITHIN EACH THE CARD COMPONENT
+      setTimeout(()=>{
+        for (var i = 0; i< thisObj.cardArray.length; i++){
+          thisObj.cardArray[i].isAnswered = false;
+        }
+        ///IF WE'RE NOT CHANGING THE QUESTION JUST FLY THE NOW RESET CARDS BACK IN AFTER A HALF SECOND
+        if(!this.changeQuestion){
+            this.cardSwitch.reverse();
+            this.flipDelay = 3000
+        }
+      }, 500);
+      ///AFTER 3 SECONDS FLIP THE CARDS
+      setTimeout(()=>{
+        this.cardArray[0].state = 'flipCards'
+      }, this.flipDelay)
+    },
+
     shuffleAnswerArray(){
+      ///SHUFFLE THE ARRAY OF POSSIBLE ANSWERS
       this.$arrayShuffle.shuffle(this.answerArray)
       let thisObj = this
       setTimeout(() => {
         this.resetAnswers()
       }, 10);
     },
+    ///RESET THE ANSWERS WITHIN THE CARDS
     resetAnswers(){
         for (var i = 0; i< this.$refs.card.length; i++){
           this.$refs.card[i].answerText = this.answerArray[i][0]
           this.$refs.card[i].answerCorrect = this.answerArray[i][1]
         }
     },
-    resetCards(){
-      this.isAnswered = false;
-      this.shuffleAnswerArray();
-      setTimeout(()=>{
-        this.cardSwitch.reverse();
-        this.$refs.card.isAnswered = false;
-      }, 500) 
-    },
     setCardState(){
       this.questionActive = this.flips > 1 ? true:false
       this.clickable = !this.clickable;
-      //this.isAnswered = !this.isAnswered;
     },
     processClickedCard(clickCorrect){
-      let thisObj = this
-      this.isAnswered = true;
       if(clickCorrect){
         this.correctAnswer();
       } else {
@@ -140,28 +159,33 @@ export default {
       }
     },
     incorrectAnswer(){
-        this.incorrect = this.incorrect>2 ? this.incorrect : this.incorrect+1;
+      this.incorrect = this.incorrect>2 ? this.incorrect : this.incorrect+1;
         this.$refs.overlay.response = this.response;
         setTimeout(() => {
-         this.cardSwitch.play()
+          this.cardSwitch.play()
         }, 3000);
     },
     correctAnswer() {
+      this.gameHidden = false;
       this.questionActive = false;
       // if(this.incorrect > 0){
-        this.flips = 0;
-        this.gameHidden = true;
-        this.$refs.overlay.isHidden = false;
+      this.flips = 0;
+      this.$refs.overlay.isHidden = false;
       // }
-
+      this.changeQuestion = true;
+      this.cardSwitch.play();
+      
+      //score the correct answer
       this.$parent.points += this.points
     },
     nextState(){
       if(this.currentQuestionNum >9){
         this.changeState(results);
       } else {
-        this.cardSwitch.play();
         this.currentQuestionNum++;
+        this.changeQuestion = false;
+        this.flipDelay = 15000;
+        this.resetCards()
         
         this.$refs.overlay.isHidden = true;
         this.gameHidden = false;

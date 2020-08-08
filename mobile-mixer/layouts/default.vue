@@ -1,7 +1,7 @@
 <template>
   <div>
     <Nuxt />
-    <UIPhoneRotationMessage/>
+    <UiPhoneRotationMessage/>
   </div>
 </template>
 

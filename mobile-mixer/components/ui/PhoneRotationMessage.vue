@@ -6,6 +6,11 @@
         </div>
     </div>
 </template>
+<script>
+export default {
+    name:"PhoneRotationMessage",
+}
+</script>
 <style lang="scss" scoped>
 
 

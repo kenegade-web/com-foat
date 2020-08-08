@@ -93,22 +93,20 @@
                 let thisObj = this;
                 if(this.state == 'setUp'){
                     setTimeout(function(){
-                        thisObj.isAnswered = false;
-                        thisObj.flipCard()
-                    }, 1000)
-                }
-                if(this.state == 'incorrectClicked'){
-                    setTimeout(function(){
-                        thisObj.isAnswered = false;
-                        thisObj.isCorrect = false;
-                        // thisObj.cardFly.reverse()
-                        thisObj.state = 'flipCards'
-                    }, 4500)
-                }
-                if(this.state == 'flipCards'){
-                    setTimeout(function(){
+                    thisObj.isAnswered = false;
                         thisObj.flipCard()
                     }, 2000)
+                }
+                if(this.state == 'incorrectClicked'){
+                    // setTimeout(function(){
+                    //     thisObj.isAnswered = false;
+                    //     thisObj.isCorrect = false;
+                    //     // thisObj.cardFly.reverse()
+                    //     thisObj.state = 'flipCards'
+                    // }, 4500)
+                }
+                if(this.state == 'flipCards'){
+                    thisObj.flipCard()
                 }
             }
         },
