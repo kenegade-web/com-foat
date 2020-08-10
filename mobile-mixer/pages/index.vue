@@ -16,7 +16,8 @@
 <script>
 
   import {mapState} from 'vuex';
-  import questions from './json/questions.json';
+  import questions from './json/mobilemixer.json';
+  import messages from './json/mobilemixer.json';
   import { TweenMax, Power4 } from "gsap";
 
 
@@ -30,10 +31,10 @@
     data: function() {
       return {
         questions: JSON,
-        state: 'game',
+        //messages: JSON,
+        state: 'intro',
         email:'',
-        timerPaused: true,
-        questionTimer: 10,
+        initial:true,
         delayStart: false,
         numCorrect: 0,
         points: 0,
@@ -71,7 +72,8 @@
     mounted(){
 
         this.$refs.game.questions = this.questions.questions;
-        this.changeState('game');
+        this.$refs.game.messages = this.questions.messages;
+        this.changeState('intro');
         //this.checkUser();
     },
     computed:{
@@ -113,71 +115,32 @@
             //dataLayer.push(results);
           }
         },
-        startGame(){
-            this.questionimer = setInterval(this.updateGame, 1000);
-        },
-        updateGame(){
-            //HANDLE LOOPING AND CONSTANT GAME ACTIVITY HERE
-            switch(this.state){
-                
-                case 'game':
-                case 'reset':
-                   
-                    if(!this.timerPaused && this.questionsAnswered < 10){
-                        this.questionTimer--;                    
-                        console.log('Current Time: ' + this.questionTimer);
-                    } else if(this.questionTimer<1 ) {
-                        this.changeState('cardTransition');
-                    }else if(this.questionsAnswered == 10){
-                        this.changeState('end');
-                    }
-                    break;
-            }
 
-        },
         changeState(state){
-
             //HANDLE ONE TIME SETUP AND STATE CHANGE PREP HERE
             this.state = state;
             console.log('State Change: ' + state);
 
             switch(this.state){
-                case "instructions":
+                case 'intro':
 
+                    this.$refs.intro.bgHide = false;
+
+                    break;
+
+                case "instructions":
                     this.$refs.results.isHidden = true;
-                    this.timerPaused = true;
                     this.$refs.game.isHidden = true;
                     this.$refs.intro.isHidden = true;
                     this.$refs.instructions.isHidden = false;
 
-                    // if(!this.delayStart){
-                      //     this.startGame();
-                    // } else {
-                    //     setTimeout(this.startGame(), 2000);
-                    // }
-
                     break;
+
                 case "game":
-                  
-                  this.$refs.intro.isHidden = true;
+                    this.$refs.game.initialize();
                     this.$refs.results.isHidden = true;
-                    this.timerPaused = false;
-                    this.$refs.game.isHidden = false;
-                    this.$refs.intro.bgHide = true;
-
-                    if(!this.delayStart){
-                        //this.startGame();
-                    } else {
-                       // setTimeout(this.startGame(), 2000);
-                    }
-
-                    break;
-
-                case 'timesUp':
-
-                    this.$refs.game.hasTime = false;
-                    this.$refs.game.isModal = true;
-                    this.$refs.game.isQuestion = true;
+                    this.$refs.intro.isHidden = true;
+                    this.$refs.instructions.isHidden = true;
 
                     break;
 
@@ -191,31 +154,11 @@
 
                     break;
 
-                case 'intro':
-
-                    this.$refs.intro.bgHide = false;
-
-                    break;
-
-                case 'home':
-                    this.resetAll();
-                    this.$refs.game.isHidden = true;
-                    this.$refs.intro.bgHide = false;
-
-                    break;
-
                  case "reset":
                     //reset for repeat play
-                    this.$refs.intro.bgHide = true;
                     this.$refs.results.isHidden = true;
                     this.$refs.game.isHidden = false;
-                    clearInterval(this.questionTimer);
                     this.resetAll();
-                    // if(!this.delayStart){
-                        //this.startGame();
-                    // } else {
-                    //setTimeout(this.startGame(), 2000);
-                    //}
 
                     break;
               
@@ -234,16 +177,17 @@
           this.totalPoints = 0;
           this.questionsAnswered = 0;
           this.numCorrect = 0;
-          this.timeRemaining = 0;
-          this.finalPoints = 0;
-          this.percTimeRemain = 0;
-
-          this.$refs.game.isQuestion = false;
-          this.$refs.game.questions = [];
-          this.$refs.game.hasTime = true;
-
-          this.$refs.game.$refs.hud.currentTime = 10;
           this.$refs.game.questions = this.questions;
+
+          // this.timeRemaining = 0;
+          // this.finalPoints = 0;
+          // this.percTimeRemain = 0;
+
+          // this.$refs.game.isQuestion = false;
+          // this.$refs.game.questions = [];
+          // this.$refs.game.hasTime = true;
+
+          // this.$refs.game.$refs.hud.currentTime = 10;
 
           //this.$refs.game.resetTiles();
         },

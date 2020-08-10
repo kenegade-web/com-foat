@@ -1,10 +1,10 @@
 <template>
-<div :class="{'hidden': isHidden}" class="animated zoomOut absolute flex justify-center min-height">
+<div :class="{'hidden': isHidden, 'bounceOutLeft': exiting, 'bounceInRight':entering, 'zoomIn':enteringResponse}" class="animated absolute flex justify-center min-height">
     <div class="my-auto w-2/3 z-30 text-white text-center">
-        <img src="imgs/results-icon-check.png" class="mx-auto h-16 mb-4" alt="check">
-        <h1 class="text-5xl my-auto uppercase xfinity-brown-bold">{{header}}</h1>
-        <p class="text-2xl my-auto xfinity-brown">{{ response }}</p>
-        <div class="pill-button w-2/6 bg-white text-blue mx-auto mt-6 uppercase" @click="$emit('overlayClicked')">{{buttonText}}</div>
+        <img :src="icon" class="mx-auto h-16 mb-4" alt="check">
+        <h1 class="text-5xl my-auto uppercase xfinity-brown-bold" v-if="this.$parent.$parent.state !=='intro'">{{header}}</h1>
+        <p class="text-2xl my-auto xfinity-brown" v-html="response"></p>
+        <div class="pill-button w-2/6 bg-white text-blue mx-auto mt-6 uppercase" @click="$emit('overlay-clicked')">{{buttonText}}</div>
     </div>
     <div class="absolute gradient-overlay h-full mx-auto w-10/12 z-20" style="border-radius:17px;"></div> 
 </div>
@@ -18,6 +18,9 @@
         data(){
             return{
                 isHidden:true,
+                exiting:false,
+                entering:true,
+                enteringResponse:false,
                 header:'Way to go!',
                 response:'Jenny is unable to connect to WiFi to save on her data. Since she uses more than 10 GB each month, Unlimited is the best plan for her.',
             }
@@ -47,11 +50,11 @@
                         return 'imgs/results-icon-check.png';
                     break;
                     case "intro":
-                        return 'imgs/results-icon-check.png';
+                        return 'imgs/title.png';
                     break;
                     
                     case "instructions":
-                        return 'imgs/results-icon-check.png';
+                        return 'imgs/how-to-play-icon.png';
                     break;
 
                     case "results":

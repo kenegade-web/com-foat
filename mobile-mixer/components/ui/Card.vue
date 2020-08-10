@@ -23,20 +23,13 @@
             renderedCorrect: Boolean,
         },
         mounted(){
-            // gsap.set(['.card-front'], {css:{rotationY:-180}});
-            gsap.set('.card-front', {css:{rotationY:0}});
-            gsap.set('.card-back', {css:{rotationY:-180}});
-
-            //this.flipCard();
-            setTimeout(() => {
-                this.state = 'setUp';
-            }, 2000);
+            // gsap.set('.card-front', {css:{rotationY:0}});
+            // gsap.set('.card-;back', {css:{rotationY:-180}})
         },
         data(){
             return{
                     isCorrect: false,
                     isIncorrect: false,
-                    forward:false,
                     isAnswered:false,
                     answerText:this.renderedText,
                     answerCorrect:this.renderedCorrect,
@@ -48,7 +41,7 @@
                     "points": this.renderedPoints,   
                     "correct": this.renderedCorrect,   
                 },
-                state:''
+                forward:this.$parent.forward
             }
         },
         methods:{
@@ -58,56 +51,28 @@
                     this.$emit('cardClicked', this.answerCorrect);
                     this.isAnswered = true;
                     this.isCorrect = this.answerCorrect;
-                    if(this.answerCorrect){
-                        //this.state = "correctClicked";
-                    } else{
-                        this.state = "incorrectClicked";
-                    }   
                 }
             },
 
             flipCard(){
-                this.flips++
                 let thisObj = this;
                 gsap.to('.card', .5, {css:{rotationY:"90"}, onComplete:()=>{
-                    thisObj.toggleFace();
+                    thisObj.$emit('changeFace');
                     gsap.to('.card', .5, {delay:.05, css:{rotationY:"0"},  onComplete:()=>{
-                        this.$parent.flips++;
                         this.$emit('cardsFlipped')
                     }});
                 }});
             },
-            toggleFace(){
-                if(this.forward){
+        },
+        watch:{
+            forward(newState){
+                 if(newState==true){
                     gsap.set('.card-back', {css:{rotationY:-180}});
                     gsap.set('.card-front', {css:{rotationY:0}});
                 } else {
                     gsap.set('.card-back', {css:{rotationY:0}});
                     gsap.set('.card-front', {css:{rotationY:-180}});
-                }
-                this.forward = !this.forward;
-            },
-        },
-        watch:{
-            state: function(){
-                let thisObj = this;
-                if(this.state == 'setUp'){
-                    setTimeout(function(){
-                        thisObj.isAnswered = false;
-                        thisObj.flipCard()
-                    }, 2000)
-                }
-                if(this.state == 'incorrectClicked'){
-                    // setTimeout(function(){
-                    //     thisObj.isAnswered = false;
-                    //     thisObj.isCorrect = false;
-                    //     // thisObj.cardFly.reverse()
-                    //     thisObj.state = 'flipCards'
-                    // }, 4500)
-                }
-                if(this.state == 'flipCards'){
-                    thisObj.flipCard()
-                }
+                }              
             }
         },
         computed:{

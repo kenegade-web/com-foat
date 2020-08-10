@@ -16,7 +16,7 @@ module.exports = {
      ** Nuxt rendering mode
      ** See https://nuxtjs.org/api/configuration-mode
      */
-    mode: mode: process.env.NODE_ENV === 'production' ? 'spa' : 'universal',
+    mode: process.env.NODE_ENV === 'production' ? 'spa' : 'universal',
     /*
      ** Nuxt target
      ** See https://nuxtjs.org/api/configuration-target
@@ -27,17 +27,18 @@ module.exports = {
      ** See https://nuxtjs.org/api/configuration-head
      */
     head: {
-        title: process.env.npm_package_name || '',
+        title: 'FOAT | Mobile Mixer',
         meta: [
             { charset: 'utf-8' },
-            { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+            { name: 'viewport', content: 'width=device-width, initial-scale=1.0, maximum-scale=1.0,user-scalable=0' },
+            { name: 'apple-mobile-web-app-capable', content: 'yes' },
             {
                 hid: 'description',
                 name: 'description',
-                content: process.env.npm_package_description || '',
+                content: 'The Future Of Awesome Tour Online',
             },
         ],
-        link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
+        link: [{ rel: 'icon', type: 'image/x-icon', href: '/imgs/favicon.ico' }],
     },
     /*
      ** Global CSS
@@ -98,6 +99,13 @@ module.exports = {
      ** See https://axios.nuxtjs.org/options
      */
     axios: {},
+    router: {
+        base: process.env.NODE_ENV === 'production' ?
+            '/mobile-mixer/game' : '/'
+    },
+    generate: {
+        dir: 'game',
+    },
     /*
      ** Build configuration
      ** See https://nuxtjs.org/api/configuration-build/
