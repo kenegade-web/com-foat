@@ -24,7 +24,7 @@
       class="flex lg:text-2xl text-1xl max-w-3xl text-center text-white mt-4 lg:w-10/12 mx-auto"
     >
       Did you know we have our own NASCAR series? It’s true! The NASCAR Xfinity
-      Series has been the proving ground for up and coming drivers for the past
+      Series has been the proving ground for up-and-coming drivers for the past
       five years!
       <br />
       <br class="hidden lg:block" />

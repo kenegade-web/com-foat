@@ -18,20 +18,20 @@ workbox.precaching.precacheAndRoute([
     "revision": "d9bb80e4059173be6c535dd66cf5c358"
   },
   {
-    "url": "/nascar-jumble/game/_nuxt/index.63342b8.css",
-    "revision": "ceb57c45c196a7f54b8729b524e265e9"
+    "url": "/nascar-jumble/game/_nuxt/index.1b46a00.js",
+    "revision": "5bb8d40390798c0750d4554a40f66a7e"
   },
   {
-    "url": "/nascar-jumble/game/_nuxt/index.80f0ef1.js",
-    "revision": "8ffeb552e26367e782f7d89baea8f125"
+    "url": "/nascar-jumble/game/_nuxt/index.63342b8.css",
+    "revision": "ceb57c45c196a7f54b8729b524e265e9"
   },
   {
     "url": "/nascar-jumble/game/_nuxt/pages/locked.126c705.js",
     "revision": "bcbffcdc86f9adcbc655609d1148f4c5"
   },
   {
-    "url": "/nascar-jumble/game/_nuxt/runtime.27ae861.js",
-    "revision": "d4647666f720ca351c5b3dabfe182ef3"
+    "url": "/nascar-jumble/game/_nuxt/runtime.92738b4.js",
+    "revision": "06bb37a4ca1889e15381b79bddc13592"
   },
   {
     "url": "/nascar-jumble/game/_nuxt/vendors~app.9625a53.js",
