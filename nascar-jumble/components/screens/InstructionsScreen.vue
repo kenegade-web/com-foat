@@ -22,9 +22,8 @@
       <div class="lg:hidden">
         Click on the letters in the right order to spell out the missing word in
         the voice command. If you make a mistake, no problem. Just hit the
-        Minion’s banana
         <img
-          src="imgs/jumble/banana.png"
+          src="imgs/jumble/tire.png"
           class="inline"
           style="width: 25px; height: 39px;"
         />
@@ -38,7 +37,7 @@
 
     <div class="w-full mt-6 flex justify-center">
       <button class="pill-button minion-bg-blue" @click="changeState('game')">
-        LET'S DO THIS
+        READY? SET? GO!
       </button>
     </div>
   </div>

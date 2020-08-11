@@ -15,10 +15,10 @@
       v-if="this.$parent.points <= 3000"
       class="px-20 lg:text-2xl text-1xl max-w-3xl w-full text-center text-white mt-4 lg:w-10/12 mx-auto"
     >
-      Well there you go. You unmixed
-      <span class="font-bold">{{ this.$parent.points / 300 }}</span> voice
-      commands and scored
-      {{ $numberFormat.commatize(this.$parent.points) }} points. That earned you
+      Pretty good! You solved
+      <span class="font-bold">{{ this.$parent.points / 300 }}</span> out of the
+      10 puzzles you need to earn
+      {{ $numberFormat.commatize(this.$parent.points) }} XP. That earned you
       <strong>{{ this.$parent.achievement }} out of 300 Miles</strong>. But I
       bet you've got another try in you. Why not give it another shot?
       <br />
@@ -28,10 +28,10 @@
       v-else-if="this.$parent.points >= 6000"
       class="px-20 lg:text-2xl text-1xl max-w-3xl w-full text-center text-white mt-4 lg:w-10/12 mx-auto"
     >
-      You did it. You unmixed
-      <span class="font-bold">{{ this.$parent.points / 300 }}</span> voice
-      commands and scored
-      {{ $numberFormat.commatize(this.$parent.points) }} points.
+      That was a photo finish! But you did it! You solved
+      <span class="font-bold">{{ this.$parent.points / 300 }}</span> puzzles,
+      earning you that sweet, sweet
+      {{ $numberFormat.commatize(this.$parent.points) }} XP.
       <span v-if="this.$parent.bonusPoints > 0">
         Plus, you got a time bonus of
         {{ $numberFormat.commatize(this.$parent.bonusPoints) }} for a grand
@@ -45,22 +45,15 @@
       >
       That earned you
       <strong>{{ this.$parent.achievement }} out of 300 Miles</strong>.
-      <br />
-      <!--                 <br> -->
-      <!-- Check the score board. If you’re not on top, hurry back to try again. -->
     </div>
     <div
       v-else
       class="px-20 lg:text-2xl text-1xl max-w-3xl w-full text-center text-white mt-4 lg:w-10/12 mx-auto"
     >
-      Hey not bad! You unmixed
-      <span class="font-bold">{{ this.$parent.points / 300 }}</span> voice
-      commands and scored
-      {{ $numberFormat.commatize(this.$parent.points) }} points. That earned you
-      <strong>{{ this.$parent.achievement }} out of 300 Miles</strong>. But if
-      you want the ultimate miles, you gotta go faster and get 20 puzzles
-      solved. <br />
-      <br />We believe in a lot of things and one of them is you!
+      Pretty good! You solved
+      <span class="font-bold">{{ this.$parent.points / 300 }}</span> puzzles you
+      need to earn 200 XP. Unfortunately, you need to be faster. This is NASCAR
+      after all. Finish 10 or more puzzles to earn all 200XP.
     </div>
 
     <div
