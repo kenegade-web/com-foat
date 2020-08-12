@@ -141,7 +141,7 @@ export default {
       return this.timeRemaining / 100
     },
     achievement() {
-      const expSub = Math.ceil((this.points / 6000) * 250 + this.bonusExp)
+      const expSub = Math.ceil((this.points / 6000) * 275 + this.bonusExp)
       return expSub
     },
   },
@@ -207,14 +207,14 @@ export default {
           this.percTimeRemain = this.timeRemaining / 30000
 
           this.bonusPoints = Math.round(this.percTimeRemain * 2000)
-          this.bonusExp = Math.round(this.percTimeRemain * 50)
+          this.bonusExp = Math.round(this.percTimeRemain * 25)
 
           this.totalPoints = Math.ceil(this.points + this.bonusPoints)
 
           console.log('bonus points: ' + this.bonusPoints)
           console.log('Times Up! Final Score: ' + this.points)
           
-          xurealEX.gameEventOver(this.totalPoints);
+          xurealEX.gameEventOver(this.achievement);
           this.$refs.resultsScreen.isActive = true // show game screen
           // this.$refs.reportingComponent.total.score = this.totalPoints
           // this.$refs.reportingComponent.total.result = this.result
