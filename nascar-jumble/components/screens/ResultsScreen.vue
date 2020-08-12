@@ -12,7 +12,7 @@
     </div>
 
     <div
-      v-if="this.$parent.points <= 3000"
+      v-if="this.$parent.points >= 3000"
       class="px-20 lg:text-2xl text-1xl max-w-3xl w-full text-center text-white mt-4 lg:w-10/12 mx-auto"
     >
       But you did it! You solved
