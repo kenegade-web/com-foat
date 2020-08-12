@@ -39,7 +39,6 @@ module.exports = {
             },
             { name: 'X-Frame-Options' }
         ],
-        ,
         link: [{ rel: 'icon', type: 'image/x-icon', href: 'imgs/favicon.ico' }],
         script: [{
             src: "https://elevuxdev.com/xureal-scripts/xureal-ext.js",

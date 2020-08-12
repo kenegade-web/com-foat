@@ -194,7 +194,8 @@ export default {
 
           this.$refs.gameScreen.scramble()
           this.$refs.gameScreen.goTime()
-
+          xurealEX.gameEventStart();
+           
           break
 
         case 'results':
@@ -212,7 +213,8 @@ export default {
 
           console.log('bonus points: ' + this.bonusPoints)
           console.log('Times Up! Final Score: ' + this.points)
-
+          
+          xurealEX.gameEventOver(this.totalPoints);
           this.$refs.resultsScreen.isActive = true // show game screen
           // this.$refs.reportingComponent.total.score = this.totalPoints
           // this.$refs.reportingComponent.total.result = this.result
