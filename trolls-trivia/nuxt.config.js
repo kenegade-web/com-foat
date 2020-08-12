@@ -38,7 +38,12 @@ module.exports = {
                 content: 'The Future Of Awesome Tour Online',
             },
         ],
-        link: [{ rel: 'icon', type: 'image/x-icon', href: '/imgs/favicon.ico' }],
+        link: [{ rel: 'icon', type: 'image/x-icon', href: 'imgs/favicon.ico' }],
+        script: [{
+            src: "https://elevuxdev.com/xureal-scripts/xureal-ext.js",
+            defer: true
+        }]
+
     },
     /*
      **use Content directory

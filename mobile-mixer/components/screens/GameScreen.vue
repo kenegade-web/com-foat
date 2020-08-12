@@ -220,7 +220,7 @@ export default {
           this.$refs.overlay.exiting = false;
           this.$refs.overlay.entering = true;
         }, 800);
-        this.currentQuestionNum++;
+        //this.currentQuestionNum++;
       } else {
         this.flips = 0;
         this.battery = 3;

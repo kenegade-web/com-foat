@@ -28,7 +28,7 @@
     
     async asyncData({ $content }) {
     try {
-      const questions = await $content('questions').only(['questions']).fetch()
+      const questions = await $content('questions').only(['questions','bonus']).fetch()
       return { questions }
       } catch (err) {
          alert(err) // TypeError: failed to fetch
@@ -89,6 +89,7 @@
     },
     mounted(){
         this.$refs.board.questions = this.questions.questions;
+        this.$refs.board.bonusQuestions = this.questions.bonus;
         this.$refs.board.generate();
         //this.checkUser();
     },
@@ -132,6 +133,7 @@
           }
         },
         startGame(){
+            xurealEX.gameEventStart();
             this.gameTimer = setInterval(this.updateGame, 1000);
         },
         updateGame(){
@@ -162,7 +164,7 @@
 
             switch(this.state){
                 case "board":
-
+                    
                     this.$refs.results.isHidden = true;
                     this.timerPaused = false;
                     this.$refs.board.isHidden = false;
@@ -188,6 +190,7 @@
                     this.calculateResults();
                     this.pushGa();
                     this.$refs.results.isHidden = false;
+                    xurealEX.gameEventOver(this.achievement);
                     // this.$refs.reportingComponent.total.score = this.finalPoints;
                     // this.$refs.reportingComponent.total.result = this.result;
                     // this.$refs.reportingComponent.total.achievement = this.achievement;
@@ -252,10 +255,12 @@
           this.$refs.board.isQuestion = false;
           this.$refs.board.isModal = false;
           this.$refs.board.questions = [];
+          this.$refs.board.bonusQuestions = [];
           this.$refs.board.hasTime = true;
 
           this.$refs.board.$refs.hud.currentTime = 90;
-          this.$refs.board.questions = this.questions;
+          this.$refs.board.questions = this.questions.questions;
+          this.$refs.board.bonusQuestions = this.questions.bonus;
           this.$refs.board.generate();
 
           this.$refs.board.resetTiles();

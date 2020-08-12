@@ -35,10 +35,14 @@ module.exports = {
             {
                 hid: 'description',
                 name: 'description',
-                content: 'The Future Of Awesome Tour Online',
+                content: 'The Future Of Awesome Tour Online | Mobile Mixer',
             },
         ],
-        link: [{ rel: 'icon', type: 'image/x-icon', href: '/imgs/favicon.ico' }],
+        link: [{ rel: 'icon', type: 'image/x-icon', href: 'imgs/favicon.ico' }],
+        script: [{
+            src: "https://elevuxdev.com/xureal-scripts/xureal-ext.js",
+            defer: true
+        }]
     },
     /*
      ** Global CSS

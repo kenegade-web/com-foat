@@ -30,5 +30,6 @@ export default ({ app }) => {
         }
         gtag("js", new Date());
         gtag("config", gId);
+
     })
 };

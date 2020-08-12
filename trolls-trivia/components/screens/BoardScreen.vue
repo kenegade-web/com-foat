@@ -40,11 +40,8 @@
                 hideStreak: false,
                 isHidden: true,
                 questions: JSON,
+                bonusQuestions: JSON,
                 bonusQuestion: JSON,
-                categories:[ 
-                    "shameless",
-                    "ray-donovan"
-                ],
                 board: [],
                 tiles:[]
             }
@@ -92,10 +89,10 @@
                 }
             },
             onTrailerClick(category, value){
-                this.bonusQuestion = this.questions.bonus[category][this.qNum];
+                this.bonusQuestion = this.bonusQuestions[category][this.qNum];
                 this.bonusQuestion.points = value;
                 this.bonusQuestion.category = category;
-                this.bonusQuestion.correct = this.questions.bonus[category][this.qNum].answer;
+                this.bonusQuestion.correct = this.bonusQuestions[category][this.qNum].answer;
                 this.$refs.questionScreen.videoCategory = category;
                 this.$refs.questionScreen.changeState('video');
                 this.$refs.questionScreen.setQuestion(this.bonusQuestion);
