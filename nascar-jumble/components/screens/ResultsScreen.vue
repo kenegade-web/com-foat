@@ -27,7 +27,8 @@
     >
       Pretty good! You solved
       <span class="font-bold">{{ this.$parent.points / 300 }}</span> out of the
-      10 puzzles you need to earn all 300 Miles. That means you only earned 300
+      10 puzzles you need to earn all 300 Miles. That means you only earned
+      {{ this.$parent.achievement }}
       Miles. But I bet you've got another try in you. Why not give it another
       shot?
     </div>
