@@ -28,8 +28,7 @@
       five years!
       <br />
       <br class="hidden lg:block" />
-      Race through these NASCAR puzzles to earn 200 XP. Then come back and
-      challenge the game’s high for the top time.
+      Race through these NASCAR puzzles to earn up to 300 Miles.
     </div>
 
     <div class="w-full mt-auto flex justify-center">
