@@ -1,6 +1,6 @@
 <template>
   <div
-  :class="{ hidden: isHidden }" class="animated fadeIn relative flex-wrap flex h-full mx-auto w-full px-6 lg:py-12 pb-12" >
+  :class="{ hidden: isHidden }" class="animated fadeIn relative flex-wrap flex h-full mx-auto w-full px-6 py-12 pb-12" >
     <div
       class="md:mt-6 w-full w-5 mt-3 text-white flex justify-evenly text-3xl" :class="{ hidden: gameHidden }"
     >

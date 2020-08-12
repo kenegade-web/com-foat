@@ -2,8 +2,8 @@ importScripts('/mobile-mixer/game/_nuxt/workbox.4c4f5ca6.js')
 
 workbox.precaching.precacheAndRoute([
   {
-    "url": "/mobile-mixer/game/_nuxt/app.364a2f2.css",
-    "revision": "671d071b73453c20ee274bb2bdb6b8c0"
+    "url": "/mobile-mixer/game/_nuxt/app.4d641b6.css",
+    "revision": "ab5dc70637de6e53ab6445032261672b"
   },
   {
     "url": "/mobile-mixer/game/_nuxt/app.8f988bd.js",
@@ -14,20 +14,20 @@ workbox.precaching.precacheAndRoute([
     "revision": "461cde00d9abb1f9f6748f19ac8f34f3"
   },
   {
-    "url": "/mobile-mixer/game/_nuxt/index.9f60990.js",
-    "revision": "258e7c95f67fc3a8f620b53b30789bf5"
+    "url": "/mobile-mixer/game/_nuxt/index.b9d89e5.css",
+    "revision": "2d6f715813583dfe886c64e551cb2c1b"
   },
   {
-    "url": "/mobile-mixer/game/_nuxt/index.b31909d.css",
-    "revision": "6a5af3bcfe1b5ad100948e931178645f"
+    "url": "/mobile-mixer/game/_nuxt/index.cbdb090.js",
+    "revision": "a919fbf80c9325126279091cbb87256d"
   },
   {
-    "url": "/mobile-mixer/game/_nuxt/runtime.72b6db1.js",
-    "revision": "d53c6721a86a6c2cd5b21636d72dc36b"
+    "url": "/mobile-mixer/game/_nuxt/runtime.46d511a.js",
+    "revision": "543dd98ce0a955bd78bfddd3e5c16833"
   },
   {
-    "url": "/mobile-mixer/game/_nuxt/vendors~app.61764a8.js",
-    "revision": "2125d35a20ce5cdd63ddd84c34308dc9"
+    "url": "/mobile-mixer/game/_nuxt/vendors~app.a1094b8.js",
+    "revision": "efc6308b48facb1ff93f2bb31dd5cf52"
   },
   {
     "url": "/mobile-mixer/game/_nuxt/vendors~app.c854c4e.css",
