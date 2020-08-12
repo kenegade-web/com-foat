@@ -15,51 +15,21 @@
       v-if="this.$parent.points <= 3000"
       class="px-20 lg:text-2xl text-1xl max-w-3xl w-full text-center text-white mt-4 lg:w-10/12 mx-auto"
     >
-      Pretty good! You solved X out of the 10 puzzles you need to earn all 300
-      Miles. That means you only earned XXX Miles. But I bet you've got another
-      try in you. Why not give it another shot? Pretty good! You solved
-      <span class="font-bold">{{ this.$parent.points / 300 }}</span> out of the
-      10 puzzles you need to earn
-      {{ $numberFormat.commatize(this.$parent.points) }} Miles.
-      <br />
-      But I bet you've got another try in you. Why not give it another shot?
-      <!-- <strong>{{ this.$parent.achievement }} out of 300 Miles</strong>. But I
-      bet you've got another try in you. Why not give it another shot? -->
-      <br />
+      But you did it! You solved
+      <span class="font-bold">{{ this.$parent.points / 300 }}</span> puzzles,
+      earning you that sweet, sweet 300 Miles. Of course, you could always go
+      faster. Want to give it another try?
     </div>
 
-    <div
-      v-else-if="this.$parent.points >= 6000"
-      class="px-20 lg:text-2xl text-1xl max-w-3xl w-full text-center text-white mt-4 lg:w-10/12 mx-auto"
-    >
-      That was a photo finish! But you did it! You solved
-      <span class="font-bold">{{ this.$parent.points / 300 }}</span> puzzles,
-      earning you that sweet, sweet
-      {{ $numberFormat.commatize(this.$parent.points) }} Miles.
-      <br />
-      Of course, you could always go faster. Want to give it another try?
-      <!-- <span v-if="this.$parent.bonusPoints > 0">
-        Plus, you got a time bonus of
-        {{ $numberFormat.commatize(this.$parent.bonusPoints) }} for a grand
-        total of
-        <strong
-          >{{
-            $numberFormat.commatize(this.$parent.totalPoints)
-          }}
-          points</strong
-        >!</span
-      > -->
-      <!-- That earned you
-      <strong>{{ this.$parent.achievement }} out of 300 Miles</strong>. -->
-    </div>
     <div
       v-else
       class="px-20 lg:text-2xl text-1xl max-w-3xl w-full text-center text-white mt-4 lg:w-10/12 mx-auto"
     >
       Pretty good! You solved
-      <span class="font-bold">{{ this.$parent.points / 300 }}</span> puzzles you
-      need to earn 200 Miles. Unfortunately, you need to be faster. This is
-      NASCAR after all. Finish 10 or more puzzles to earn all 200 Miles.
+      <span class="font-bold">{{ this.$parent.points / 300 }}</span> out of the
+      10 puzzles you need to earn all 300 Miles. That means you only earned 300
+      Miles. But I bet you've got another try in you. Why not give it another
+      shot?
     </div>
 
     <div
