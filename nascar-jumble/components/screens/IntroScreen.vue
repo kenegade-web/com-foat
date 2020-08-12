@@ -24,12 +24,12 @@
       class="flex lg:text-2xl text-1xl max-w-3xl text-center text-white mt-4 lg:w-10/12 mx-auto"
     >
       Did you know we have our own NASCAR series? It’s true! The NASCAR Xfinity
-      Series has been the proving ground for up and coming drivers for the past
+      Series has been the proving ground for up-and-coming drivers for the past
       five years!
       <br />
       <br class="hidden lg:block" />
-      Race through these NASCAR puzzles to earn up to 300 miles, and come back
-      often to challenge the game’s best time.
+      Race through these NASCAR puzzles to earn 200 XP. Then come back and
+      challenge the game’s high for the top time.
     </div>
 
     <div class="w-full mt-auto flex justify-center">

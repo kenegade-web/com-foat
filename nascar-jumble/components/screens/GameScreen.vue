@@ -38,7 +38,7 @@
         <img
           :class="{ hidden: mobileAnswer.length <= 0 }"
           class="ml-4"
-          src="imgs/jumble/banana.png"
+          src="imgs/jumble/tire.png"
           style="width: 25px; height: 39px;"
           @click="resetTiles"
         />

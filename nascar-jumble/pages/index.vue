@@ -29,32 +29,6 @@
       style="max-width: 90px;"
       src="/imgs/utility/corner-cut.png"
     /> -->
-
-    <img
-      :class="{ 'lg:hidden hidden': !introBg }"
-      class="absolute bottom-0 z-20 hidden lg:flex mb-4 xl:ml-24"
-      style="max-width: 212px; pointer-events: none; left: 0em;"
-      src="imgs/jumble/minions/3.png"
-    />
-    <img
-      :class="{ 'lg:hidden hidden': !introBg }"
-      class="absolute bottom-0 z-20 hidden lg:flex mb-4 xl:mr-24"
-      style="max-width: 212px; pointer-events: none; right: 0em;"
-      src="imgs/jumble/minions/4.png"
-    />
-
-    <img
-      :class="{ 'lg:hidden hidden': introBg }"
-      class="animated fadeInLeft absolute bottom-0 z-20 hidden xl:ml-16 lg:flex mb-4"
-      style="max-width: 280px; pointer-events: none; left: 1em;"
-      src="imgs/jumble/minions/3.png"
-    />
-    <img
-      :class="{ 'lg:hidden hidden': introBg }"
-      class="animated fadeInRight absolute bottom-0 z-20 hidden xl:mr-16 lg:flex mb-4"
-      style="max-width: 280px; pointer-events: none; right: 1em;"
-      src="imgs/jumble/minions/4.png"
-    />
   </section>
 </template>
 
