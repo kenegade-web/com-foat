@@ -10,7 +10,7 @@
             console.log('Mounted ');
             this.$refs.overlay.isHidden = false;
             this.$refs.overlay.header = "HOW TO PLAY"
-             this.$refs.overlay.response = "Click on the card with the correct response as fast as you can. If you wait – or get a question wrong – the answers will reshuffle before you can guess again.";
+             this.$refs.overlay.response = "Choose the card with the correct response. If you get a question wrong – the answers will reshuffle before you can guess again. Make it to the end without any mistakes to earn 300 Miles!";
         },
         data(){
             return{

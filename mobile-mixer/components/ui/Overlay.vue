@@ -2,7 +2,7 @@
 <div :class="{'hidden': isHidden, 'bounceOutLeft': exiting, 'bounceInRight':entering, 'zoomIn':enteringResponse}" class="animated absolute flex justify-center min-height">
     <div class="my-auto w-2/3 z-30 text-white text-center">
         <img :src="icon" class="mx-auto h-16 mb-4" alt="check">
-        <h1 class="text-5xl my-auto uppercase xfinity-brown-bold" v-if="this.$parent.$parent.state !=='intro'">{{header}}</h1>
+        <h1 class="text-5xl my-auto uppercase xfinity-brown-bold" v-if="this.$parent.$parent.state !=='intro'" v-html="header"></h1>
         <p class="text-2xl my-auto xfinity-brown" v-html="response"></p>
         <div class="pill-button w-2/6 bg-white text-blue mx-auto mt-6 uppercase" @click="$emit('overlay-clicked')">{{buttonText}}</div>
     </div>
@@ -40,7 +40,7 @@
                     break;
 
                     case "results":
-                        return 'Go Again';
+                        return 'Play Again';
                     break;
                 }
             },
@@ -58,7 +58,7 @@
                     break;
 
                     case "results":
-                        return 'imgs/results-icon-check.png';
+                        return 'imgs/results-success-icon.png';
                     break;
                 }
             }

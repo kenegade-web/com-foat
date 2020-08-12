@@ -46,13 +46,10 @@
 import {gsap} from "gsap";
 export default {
   mounted(){
-    // setTimeout(()=>{
-    //   this.setAnimations();
-    // }, 100)
+
     setTimeout(() => {
-      //this.cardSwitch.reverse();
       this.cardArray = this.$refs.card;
-    },101);
+    }, 100);
   },
   data() {
     return {
@@ -73,7 +70,8 @@ export default {
       isAnswered: false,
       changeQuestion:false,
       forward:true,
-      initial:true
+      initial:true,
+      newRound:false
     }
   },
   computed: {
@@ -124,10 +122,21 @@ export default {
           gsap.set('.card-front', {css:{rotationY:0}});
           this.isHidden = false;
         }, 800);
-        this.cardSwitch = gsap.to('.card-wrap', {css:{marginTop: '35%'}, stagger: .2, ease:"back.in", onComplete:function(){
-            thisObj.initial = false;
-            thisObj.resetCards();
-        }})
+        if(this.$parent.initial){
+          this.cardSwitch = gsap.to('.card-wrap', {css:{marginTop: '35%'}, stagger: .2, ease:"back.in", onComplete:function(){
+              thisObj.initial = false;
+              thisObj.resetCards();
+          }})
+          this.$parent.initial = false;
+        } else {
+          ///WHEN WE ARE RESETTING THE GAME DO THIS...
+          this.$refs.overlay.isHidden = true;
+          this.$refs.overlay.entering = false;
+          this.newRound = false;
+          this.changeQuestion = false;
+          this.battery = 3;
+          this.resetCards();
+        }
     },
     ///RESET THE CARDS MAIN METHOD
     resetCards(){
@@ -150,7 +159,7 @@ export default {
             setTimeout(()=>{
                 this.cardArray[0].flipCard();
             }, 3000)
-      } , 500);
+          } , 500);
         } 
     },
 
@@ -197,22 +206,27 @@ export default {
       }, 3000);
     },
     correctAnswer() {
-
       setTimeout(() => {
         this.questionActive = false;
         this.gameHidden = true;
+        this.$refs.overlay.exiting = false;
         this.$refs.overlay.entering = false;
         this.$refs.overlay.enteringResponse = true;
         this.$refs.overlay.isHidden = false;
         this.cardSwitch.play();
-      }, 3000);
+      }, 2000);
 
       this.changeQuestion = true;
       //score the correct answer
       this.$parent.points += this.points
     },
     nextState(){
-      if(this.currentQuestionNum == 4 || this.currentQuestionNum == 9)
+      if(this.currentQuestionNum == 4 && this.round == 2){
+        this.$refs.overlay.exiting = true;
+        setTimeout(() => {
+          this.changeState('results');
+        }, 1000);
+      } else if (this.currentQuestionNum == 4)
       {
         this.$refs.overlay.exiting = true;
         setTimeout(() => {
@@ -220,12 +234,15 @@ export default {
           this.$refs.overlay.exiting = false;
           this.$refs.overlay.entering = true;
         }, 800);
-        //this.currentQuestionNum++;
       } else {
-        this.flips = 0;
+        if(!this.newRound){
+          this.currentQuestionNum++;
+        } else {
+          this.newRound = false
+          this.$refs.overlay.header= "WAY TO GO!";  
+        }
         this.battery = 3;
         this.incorrect = 0;
-        this.currentQuestionNum++;
         this.changeQuestion = false;
         this.resetCards();
         
@@ -237,14 +254,14 @@ export default {
     },
     nextRound(){
       this.round++;
+      this.newRound = true;
+      this.currentQuestionNum = 0;
+      this.questions = this.$parent.questions.questions['round'+Math.floor(this.round+1)]
       this.$refs.overlay.response = this.transitionMessage;
-      this.$refs.overlay.header= this.transitionHeader;
-      
+      this.$refs.overlay.header= this.transitionHeader;  
     },
     changeState(newState) {
-      this.$parent.state = newState
-      this.$parent.updateGame()
-      this.$parent.startGame()
+      this.$parent.changeState(newState);
     },
   }
 }

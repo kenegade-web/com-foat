@@ -25,6 +25,12 @@
 
   export default {
     name:"Main",
+    mounted(){
+        this.$refs.game.questions = this.questions.questions.round1;
+        this.$refs.game.messages = this.questions.messages;
+        this.changeState('intro');
+        //this.checkUser();
+    },
     asyncData ({ params }) {
       return { questions }
     },
@@ -69,20 +75,7 @@
         });
       }
     },
-    mounted(){
-
-        this.$refs.game.questions = this.questions.questions;
-        this.$refs.game.messages = this.questions.messages;
-        this.changeState('intro');
-        //this.checkUser();
-    },
     computed:{
-        answeredAll:function(){
-            if(this.questionsAnswered == 10){
-                //this.changeState('timesUp');
-                return true;
-            }
-        },
         isIE:function(){
             if(navigator.userAgent.match(/Trident.*rv\:11\./)){
                 return true;
@@ -90,15 +83,6 @@
                 return false;
             }
         },
-        result(){
-            if(this.totalPoints>100){
-              return "PERFECT";
-            } else if(this.totalPoints>50){
-              return "PASS";
-            } else {
-              return "FAIL";
-            }
-         },
     },
     methods:{
         pushGa(){
@@ -123,9 +107,7 @@
 
             switch(this.state){
                 case 'intro':
-
                     this.$refs.intro.bgHide = false;
-
                     break;
 
                 case "instructions":
@@ -137,7 +119,10 @@
                     break;
 
                 case "game":
+                    this.$refs.game.isHidden = false;
+                    this.$refs.game.gameHidden = false;
                     this.$refs.game.initialize();
+   
                     this.$refs.results.isHidden = true;
                     this.$refs.intro.isHidden = true;
                     this.$refs.instructions.isHidden = true;
@@ -145,7 +130,10 @@
                     break;
 
                 case 'results':
-                    this.pushGa();
+                  //this.pushGa();\
+                  this.$refs.game.isHidden = true;
+                    this.$refs.intro.isHidden = true;
+                    this.$refs.instructions.isHidden = true;
                     this.$refs.results.isHidden = false;
                     // this.$refs.reportingComponent.total.score = this.finalPoints;
                     // this.$refs.reportingComponent.total.result = this.result;
@@ -156,10 +144,8 @@
 
                  case "reset":
                     //reset for repeat play
-                    this.$refs.results.isHidden = true;
-                    this.$refs.game.isHidden = false;
                     this.resetAll();
-
+                    this.changeState("game")
                     break;
               
             }
@@ -175,10 +161,9 @@
         resetAll(){
           this.points = 0;
           this.totalPoints = 0;
-          this.questionsAnswered = 0;
-          this.numCorrect = 0;
-          this.$refs.game.questions = this.questions;
-
+          this.$refs.game.questions = this.questions.questions.round1;
+          this.$refs.game.round = 0;
+          this.$refs.game.currentQuestionNum = 0;
           // this.timeRemaining = 0;
           // this.finalPoints = 0;
           // this.percTimeRemain = 0;

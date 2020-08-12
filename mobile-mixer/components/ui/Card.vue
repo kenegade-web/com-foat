@@ -5,7 +5,7 @@
          <div class="flex card-front mx-auto w-full z-20 w-full" style="background-image:url('imgs/card-front.png')">
             <img class="-mt-5 absolute eval-icon h-12 mx-auto w-12 z-50" :class="{hidden:!isAnswered || !isCorrect}" src="imgs/correct.png" alt="">
             <img class="-mt-5 absolute eval-icon h-12 mx-auto w-12 z-50" :class="{hidden: !isAnswered || isCorrect}" src="imgs/incorrect.png" alt="">
-            <span class="m-auto text-2xl z-30 text-center">{{answerText}}</span>
+            <span class="m-auto z-30 text-center px-2" v-html="answerText"></span>
         </div>
     </div> 
 </div>
