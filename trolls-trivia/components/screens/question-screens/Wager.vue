@@ -2,11 +2,13 @@
     <div class="">
         
 
-        <div v-bind:class="{ hidden: !isWager}" class="bg-cover px-20 w-full h-full mx-auto flex flex-col absolute top-0 left-0 z-10" style="<!-- background-color: #201d27d9; -->">
+        <div v-bind:class="{ hidden: !isWager}" class="bg-cover lg:px-20 w-full h-full mx-auto flex flex-col absolute top-0 left-0 z-10" style="<!-- background-color: #201d27d9; -->">
             <div class="w-5/6 px-10 mx-auto w-full h-full flex my-auto rounded-lg lg:px-20" style="max-height: 450px; max-width: 900px; background: linear-gradient(45.14deg, #AAA4D5 40.91%, #746EA4 78.24%);">
                 <div class="flex flex-wrap mx-auto lg:py-5 py-2">
                     <div class="w-full ">
-                        <img  v-if="renderedCategory == 'flex' || renderedCategory == 'peacock' || renderedCategory == 'stream'" class="w-2/5 mx-auto z-20" style="" src="imgs/titles/xfinity.png">
+                        <img  v-if="renderedCategory == 'flex'" class="w-2/5 mx-auto z-20" style="" src="imgs/titles/xfinity.png">
+                        <img  v-if="renderedCategory == 'stream'" class="w-2/5 mx-auto z-20" style="" src="imgs/titles/xfinity-stream.png">
+                        <img  v-if="renderedCategory == 'peacock'" class="w-2/5 mx-auto z-20" style="" src="imgs/titles/peacock.png">
                         <img  v-if="renderedCategory == 'x1'" class="w-2/5 mx-auto z-20" style="max-width: 150px;" src="imgs/titles/trolls.png">
                     </div>
                     <h1 class="text-2xl lg:text-3xl text-white text-center mx-auto font-bold">
