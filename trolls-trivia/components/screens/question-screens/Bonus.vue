@@ -8,7 +8,7 @@
                 <div v-html="renderedQuestion" class="leading-snug mt-8 text-1xl lg:text-2xl text-blue w-10/12 text-center mx-auto"></div>
                 <div class="flex justify-center mt-5 mx-auto" v-if="questionChosen">
 
-                <button  v-for="(item, index) in renderedOptions" :key="item.name" class="text-center mx-3 animated rotateInDownLeft"  @click="optionClicked" :data-index="index">
+                <button  v-for="(item, index) in renderedOptions" :key="item.name" class="text-center lg:mx-3 animated rotateInDownLeft"  @click="optionClicked" :data-index="index">
                     <div v-bind:style="{ 'background-image': 'url(imgs/questions/' + item[0] + '.png)' }" class="w-24 h-24 lg:w-36 lg:h-36 bg-center bg-cover mx-auto mb-2" ref="icon"></div>
                     <div class="text-1xl lg:text-2xl text-blue w-25 leading-none" v-html="item[1]"></div>
                 </button>
