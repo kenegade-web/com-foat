@@ -31,6 +31,12 @@
                     case "game":
                         return 'NEXT';
                     break;
+                    case "round2":
+                        return 'BRING IT ON';
+                    break;
+                    case "round3":
+                        return 'I\'m Ready';
+                    break;
                     case "intro":
                         return 'I\'m Ready';
                     break;
@@ -47,6 +53,8 @@
             icon(){
                 switch(this.$parent.$parent.state){
                     case "game":
+                    case "round2":
+                    case "round3":
                         return 'imgs/results-icon-check.png';
                     break;
                     case "intro":

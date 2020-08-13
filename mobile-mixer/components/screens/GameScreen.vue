@@ -8,7 +8,7 @@
         class="text-center w-36 bg-black rounded-full pt-1"
         style="min-width: 250px;"
       >
-        SCORE: {{ this.$parent.points }}
+        {{ this.$parent.points }} Miles
       </div>
       <div
         class="bg-black text-center w-48 lg:w-auto rounded-full"
@@ -100,18 +100,33 @@ export default {
           return this.messages[this.round]["intro"]
         }
       },
+      roundButton(){
+        if(this.messages[0]){
+          return this.messages[this.round]["button"]
+        }
+      },
       points(){
         switch(this.round){
           case 0:
-            return Math.floor(10 - (3.4*this.incorrect));
+            return (10 / this.divisor);
             break;
           case 1:
-            return Math.floor(20 - (6.4*this.incorrect));
+            return (20 / this.divisor);
             break;
           case 2:
-            return Math.round(30 - (10*this.incorrect));
+            return (30 / this.divisor);
             break;
         } 
+      },
+      divisor(){
+         switch(this.incorrect){
+          case 0:
+            return 1;
+            break;
+          default:
+            return (2*this.incorrect);
+            break;
+         }
       }
     },
   methods: {
@@ -150,6 +165,7 @@ export default {
           ///RESET THE ANSWER POSITIONS AFTER A HALF SECOND
           for (var i = 0; i< thisObj.cardArray.length; i++){
             thisObj.cardArray[i].isAnswered = false;
+            thisObj.cardArray[i].textHidden = false;
           }
           setTimeout(()=>{
             ///IF WE'RE NOT CHANGING THE QUESTION JUST FLY THE NOW RESET CARDS BACK IN AFTER A HALF SECOND
@@ -235,6 +251,8 @@ export default {
           this.$refs.overlay.entering = true;
         }, 800);
       } else {
+        //MAKE SURE YOU RESET THE STATE TO JUST THE GENERIC "GAME" STATE AFTER EACH ROUND CHANGE
+        this.$parent.state = "game";
         if(!this.newRound){
           this.currentQuestionNum++;
         } else {
@@ -257,6 +275,7 @@ export default {
       this.newRound = true;
       this.currentQuestionNum = 0;
       this.questions = this.$parent.questions.questions['round'+Math.floor(this.round+1)]
+      this.$parent.state = 'round'+Math.floor(this.round+1);
       this.$refs.overlay.response = this.transitionMessage;
       this.$refs.overlay.header= this.transitionHeader;  
     },
