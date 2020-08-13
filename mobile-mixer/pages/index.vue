@@ -131,7 +131,7 @@
 
                 case 'results':
                   //this.pushGa();\
-                  this.$refs.game.isHidden = true;
+                    this.$refs.game.isHidden = true;
                     this.$refs.intro.isHidden = true;
                     this.$refs.instructions.isHidden = true;
                     this.$refs.results.isHidden = false;

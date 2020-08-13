@@ -1,6 +1,6 @@
 <template>
   <div
-    class="bg-cover px-20 w-full h-full mx-auto flex flex-col absolute top-0 left-0 z-10"
+    class="bg-cover lg:px-20 w-full h-full mx-auto flex flex-col absolute top-0 left-0 z-10"
   >
     <div
       class="w-5/6 px-10 mx-auto w-full h-full flex my-auto rounded-lg"

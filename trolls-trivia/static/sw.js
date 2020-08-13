@@ -2,8 +2,8 @@ importScripts('/trolls-trivia/game/_nuxt/workbox.4c4f5ca6.js')
 
 workbox.precaching.precacheAndRoute([
   {
-    "url": "/trolls-trivia/game/_nuxt/app.6f6841f.css",
-    "revision": "eeec63ecad4a9fbcacfb26854df1c8ab"
+    "url": "/trolls-trivia/game/_nuxt/app.0ed5c5c.css",
+    "revision": "04fceeec91ed150520ae82d54a40ad0e"
   },
   {
     "url": "/trolls-trivia/game/_nuxt/app.c8dad2f.js",
@@ -18,16 +18,16 @@ workbox.precaching.precacheAndRoute([
     "revision": "c7a35d5388fc642c12679258b3d7b2b1"
   },
   {
-    "url": "/trolls-trivia/game/_nuxt/pages/index.cbaafce.js",
-    "revision": "05b781365f21f2e7e40509bb2d677094"
+    "url": "/trolls-trivia/game/_nuxt/pages/index.beecaa5.js",
+    "revision": "01d5b68923cef2f1cc3abd9a3a6a8507"
   },
   {
     "url": "/trolls-trivia/game/_nuxt/pages/locked.bec6e7f.js",
     "revision": "9729b1abfa877c43ed6c8f2c6d0cf99f"
   },
   {
-    "url": "/trolls-trivia/game/_nuxt/runtime.d36ec84.js",
-    "revision": "d8ce0cbe58bce1b4f2e59ce46b80b316"
+    "url": "/trolls-trivia/game/_nuxt/runtime.6dcb5e1.js",
+    "revision": "3828a647b5c9f0029fbed2128deabef6"
   }
 ], {
   "cacheId": "trolls-trivia",

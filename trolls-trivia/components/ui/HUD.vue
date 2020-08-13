@@ -1,7 +1,7 @@
 <template>
 
-    <div class="justify-center mx-16 w-full px-5 pt-2  lg:mx-16">
-        <div class="lg:py-6 flex justify-around w-full mx-auto mb-2 rounded-lg" style="background: linear-gradient(63.21deg, #746EA4 40.48%, #AAA4D5 100%);">
+    <div class="justify-center mx-16 w-full pt-2 lg:mx-16">
+        <div class="p-2 lg:py-6 flex justify-around w-full mx-auto mb-2 rounded-lg" style="background: linear-gradient(63.21deg, #746EA4 40.48%, #AAA4D5 100%);">
             <div class="text-center my-auto text-white text-1xl lg:text-2xl leading-tight">
                 POINTS
                 <br>
