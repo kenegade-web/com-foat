@@ -63,16 +63,16 @@
                 ["1 Unlimited Line<br><br>10 GB Shared Data", false],
                 ["3 Unlimited Lines", false]
             ],
-            "response": "Tablets require their own data plan and a $10 access fee. Smart watch data counts towards the total data usage of the phone they are connected to.<br>The best option for Tobi is Unlimited for her phone and tablet, with her watch at $10. This will save Tobi $30 a month!"
+            "response": "Tablets require their own data plan and a $10 access fee. Smart watches count towards the data of the phone they’re connected to.<br>The best option for Tobi is Unlimited for her phone and tablet, with her watch at $10. This will save Tobi $30 a month!"
         }, {
             "qid": "520TTQ1",
             "question": "Video editor Ryan pays $100 a month to access large video files on the go, stream video in HD and use a second phone as a backup. What’s the best Xfinity Mobile plan for Ryan?",
             "options": [
                 ["10 GB Shared Data<br><br>HD Pass", false],
                 ["2 Unlimited Lines", false],
-                ["1 Unlimited Line<br><br>1 By The Gig Line<br>HD Pass", true]
+                ["1 Unlimited Line<br><br>1 By The Gig Line<br><br>HD Pass", true]
             ],
-            "response": "Ryan needs Unlimited for his main phone but By the Gig is perfect for a lightly used backup phone. To account for his HD streaming needs on Unlimited he needs to add the HD Pass.<br><br>Ryan would get everything he needs while saving $20 a month!"
+            "response": "Ryan needs Unlimited for his main phone but By the Gig is perfect for a lightly used backup phone. To account for his HD streaming needs on Unlimited he needs to add the HD Pass. Ryan would get everything he needs while saving $20 a month!"
         }, {
             "qid": "520TTQ1",
             "question": "Dave’s youngest son is still on his plan. He just got a 5G enabled phone. Neither Dave nor his wife have 5G phones. Which plan should they get?",
@@ -88,7 +88,7 @@
             "options": [
                 ["Stay on Unlimited", false],
                 ["1 By The Gig", true],
-                ["3GB By the Gig", false]
+                ["3 GB By the Gig", false]
             ],
             "response": "Bob can potentially save $35 a month by switching to the 1 GB plan ($15 per month).  He can also switch back to Unlimted ($45) once he goes back to work."
         }],
@@ -105,8 +105,8 @@
             "qid": "520TTQ1",
             "question": "Thomas uses 25 GB of data so he and his four friends all pay for Unlimited at $230 a month. Two friends use 1 GB while the others use 8 GB. What’s the best Xfinity Mobile plan for them?",
             "options": [
-                ["5 Unlimited Phone Lines", false],
-                ["3 Unlimited Phone Lines<br><br>3 GB Shared Data", false],
+                ["5 Unlimited Lines", false],
+                ["3 Unlimited Lines<br><br>3 GB Shared Data", false],
                 ["2 Unlimited Lines<br><br>10 GB Shared Data ", true]
             ],
             "response": "Not everyone in Thomas’ friend group needs Unlimited. To accommodate everyone’s data needs, two Unlimited lines and 10 GB of shared data creates the most savings at $125 a month!"
@@ -118,7 +118,7 @@
                 ["Buy an iPhone 6 and bring his watch", true],
                 ["He can’t bring his Apple Watch with him", false]
             ],
-            "response": "Apple watches are only compatible with iPhone 6s or newer on Xfinity Mobile. A newer phone would let him bring his watch.<br><br>With Unlimited ($45 a month) and no access fee for his watch, Josh will get the new phone and still save money every month."
+            "response": "Apple watches are only compatible with iPhone 6s or newer on Xfinity Mobile. A newer phone would let him bring his watch.  With Unlimited ($45 a month) and no access fee for his watch, Josh will get the new phone and still save money every month."
         }, {
             "qid": "520TTQ1",
             "question": "Sarah travels to Mexico a lot for work so she has Unlimited data and Unlimited calling to and from Mexico for $110. Her husband doesn’t use much data. What plan is best for them?",
@@ -127,16 +127,16 @@
                 ["1 Unlimited Line<br><br>1 By the Gig Line<br><br>Call Pass (Canada/Mexico)", true],
                 ["Shared 10 GB Data <br><br>Call Pass (Canada/Mexico)", false]
             ],
-            "response": "The Canada/Mexico Call Pass gives Sarah and her husband unlimited calls to and from Mexico for a flat rate.<br><br>If they mix and match Unlimited and By the Gig they will fits their data needs without paying for unused data. This would create $40 of savings a month!"
+            "response": "The Canada/Mexico Call Pass gives Sarah and her husband unlimited calls to and from Mexico for a flat rate. If they mix and match Unlimited and By the Gig they will fit their data needs without paying for unused data. This would create $40 of savings a month!"
         }, {
             "qid": "520TTQ1",
-            "question": "Pete pays $190 a month for four lines of Xfinity Mobile Unlimited data. What’s the best Xfinity Mobile plan for Pete, if his kids use 2GB and he and his wife use over 20GB?",
+            "question": "Pete pays $190 a month for four lines of Xfinity Mobile Unlimited data. What’s the best Xfinity Mobile plan for Pete, if his kids use 2 GB and he and his wife use over 20 GB?",
             "options": [
                 ["4 Unlimited Lines", false],
                 ["10 GB Shared Data ", false],
                 ["2 Unlimited Lines<br><br>3 GB Shared Data", true]
             ],
-            "response": "Pete does not need Unlimited for all four lines ($180), and 10 GB is not enough data for the whole family.<br><br>Mixing two Unlimited lines ($90) with 3 GB of Shared Data ($30) will provide a total savings of $60 a month!"
+            "response": "Pete does not need Unlimited for all four lines ($180), and 10 GB is not enough data for the whole family. Mixing two Unlimited lines ($90) with 3 GB of Shared Data ($30) will provide a total savings of $60 a month!"
         }]
     },
     "messages": [{
@@ -150,7 +150,7 @@
         },
         {
             "intro": "ROUND 2 COMPLETE",
-            "transition": "WOW! Those questions really put your Xfinity Mobile knowledge to the test and you still aced them!<br>With 300 Miles at stake, we’ll be sure to throw everything we got at you this time.",
+            "transition": "WOW! Those questions really put your Xfinity Mobile knowledge to the test and you still aced them!<br>With 300 Miles at stake, we’ll throw everything we've got at you this time.",
             "button": "I'M READY"
         }
     ]
