@@ -68,9 +68,9 @@
             "qid": "520TTQ1",
             "question": "Video editor Ryan pays $100 a month to access large video files on the go, stream video in HD and use a second phone as a backup. What’s the best Xfinity Mobile plan for Ryan?",
             "options": [
-                ["10 GB Shared Data <br>HD Pass", false],
+                ["10 GB Shared Data<br><br>HD Pass", false],
                 ["2 Unlimited Lines", false],
-                ["1 Unlimited Line<br>1 By The Gig Line<br>HD Pass", true]
+                ["1 Unlimited Line<br><br>1 By The Gig Line<br>HD Pass", true]
             ],
             "response": "Ryan needs Unlimited for his main phone but By the Gig is perfect for a lightly used backup phone. To account for his HD streaming needs on Unlimited he needs to add the HD Pass.<br><br>Ryan would get everything he needs while saving $20 a month!"
         }, {
