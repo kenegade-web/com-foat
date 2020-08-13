@@ -24,7 +24,7 @@
             "options": [
                 ["Unlimited", false],
                 ["By The Gig", false],
-                ["Switch As Needed", true]
+                ["Switch<br>As Needed", true]
             ],
             "response": "Customers can switch between By the Gig and Unlimited depending on their data usage. This helps keep them from paying for data they’re not using!"
         }, {
@@ -96,7 +96,7 @@
             "qid": "520TTQ1",
             "question": "Sandra works from home and mostly uses Wi-Fi (less than 1 GB per month) but her two teenagers use a lot of data outside the home. What is the best plan for Sandra and her family?",
             "options": [
-                ["2 Unlimited Lines<br<br>>1 By The Gig Line", true],
+                ["2 Unlimited Lines<br<br>1 By The Gig Line", true],
                 ["3 Unlimited Lines", false],
                 ["2 Unlimited Line<br><br>3 GB Shared Data", false]
             ],

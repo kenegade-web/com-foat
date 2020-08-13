@@ -2,8 +2,8 @@
 
      <div v-bind:class="{ hidden: isHidden }" class="flex-wrap flex h-full mx-auto w-full relative" style=" min-height: 375px;">
  
-        <img class="absolute top-0 lg:hidden z-20" style="max-width: 140px; pointer-events:none;  left: -5%; top: 70%; transform: translateY(-50%);" src="imgs/trolls/1.png" />
-        <img class="absolute top-0 lg:hidden z-20" style="max-width: 132px; pointer-events:none;  right: -5%; top: 70%; transform: translateY(-50%);" src="imgs/trolls/2.png" />
+        <img class="absolute top-0 lg:hidden z-20" style="max-width: 140px; pointer-events:none;  left: -7.5%; top: 70%; transform: translateY(-50%);" src="imgs/trolls/1.png" />
+        <img class="absolute top-0 lg:hidden z-20" style="max-width: 132px; pointer-events:none;  right: -8.5%; top: 70%; transform: translateY(-50%);" src="imgs/trolls/2.png" />
 
 
         
