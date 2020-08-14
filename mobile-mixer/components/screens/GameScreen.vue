@@ -174,7 +174,7 @@ export default {
              ///THEN AFTER 3 SECONDS FLIP THE CARDS TO HIDE THE ANSWERS
             setTimeout(()=>{
                 this.cardArray[0].flipCard();
-            }, 3000)
+            }, 5000)
           } , 500);
         } 
     },

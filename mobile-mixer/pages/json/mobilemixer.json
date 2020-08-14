@@ -96,7 +96,7 @@
             "qid": "520TTQ1",
             "question": "Sandra works from home and mostly uses Wi-Fi (less than 1 GB per month) but her two teenagers use a lot of data outside the home. What is the best plan for Sandra and her family?",
             "options": [
-                ["2 Unlimited Lines<br<br>1 By The Gig Line", true],
+                ["2 Unlimited Lines<br><br>1 By The Gig Line", true],
                 ["3 Unlimited Lines", false],
                 ["2 Unlimited Line<br><br>3 GB Shared Data", false]
             ],
@@ -125,7 +125,7 @@
             "options": [
                 ["2 Unlimited Lines<br><br>Per Call Rates to Mexico", false],
                 ["1 Unlimited Line<br><br>1 By the Gig Line<br><br>Call Pass (Canada/Mexico)", true],
-                ["Shared 10 GB Data <br><br>Call Pass (Canada/Mexico)", false]
+                ["Shared 10 GB Data<br><br>Call Pass (Canada/Mexico)", false]
             ],
             "response": "The Canada/Mexico Call Pass gives Sarah and her husband unlimited calls to and from Mexico for a flat rate. If they mix and match Unlimited and By the Gig they will fit their data needs without paying for unused data. This would create $40 of savings a month!"
         }, {
@@ -145,7 +145,7 @@
         },
         {
             "intro": "ROUND 1 COMPLETE",
-            "transition": "Great work! You made getting those customers the right Mobile package to meet their needs look easy.<br>Maybe we should make the questions a little harder. 300 Miles are on the line afterall …",
+            "transition": "Great work! You made getting those customers the right Mobile package to meet their needs look easy.<br>Maybe we should make the questions a little harder. 300 Miles are on the line after all …",
             "button": "BRING IT ON"
         },
         {
