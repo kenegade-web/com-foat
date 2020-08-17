@@ -171,7 +171,7 @@ export default {
             ///IF WE'RE NOT CHANGING THE QUESTION JUST FLY THE NOW RESET CARDS BACK IN AFTER A HALF SECOND
             this.cardSwitch.reverse();
 
-             ///THEN AFTER 3 SECONDS FLIP THE CARDS TO HIDE THE ANSWERS
+             ///THEN AFTER 5 SECONDS FLIP THE CARDS TO HIDE THE ANSWERS
             setTimeout(()=>{
                 this.cardArray[0].flipCard();
             }, 5000)
