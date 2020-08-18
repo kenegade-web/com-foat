@@ -30,7 +30,7 @@
       10 puzzles you need to earn all 300 Miles. That means you only earned
       {{ this.$parent.achievement }}
       Miles. But I bet you've got another try in you. Why not give it another
-      shot?
+      shot? Play again to win the race and earn your 300 Miles!
     </div>
 
     <div
