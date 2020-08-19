@@ -12,25 +12,42 @@
     </div>
 
     <div
-      v-if="this.$parent.points >= 3000"
+      v-if="this.$parent.points <= 3000"
       class="px-20 lg:text-2xl text-1xl max-w-3xl w-full text-center text-white mt-4 lg:w-10/12 mx-auto"
     >
-      But you did it! You solved
-      <span class="font-bold">{{ this.$parent.points / 300 }}</span> puzzles,
-      earning you that sweet, sweet 300 Miles. Of course, you could always go
-      faster. Want to give it another try?
+      You got off to a slow start there, solving
+      <span class="font-bold">{{ this.$parent.points / 300 }}</span> puzzles and
+      scoring {{ $numberFormat.commatize(this.$parent.points) }} points. That
+      puts you at {{ this.$parent.achievement }} out of 300 possible Miles.
+      <br /><br />
+      Why don't you give it another shot? You can earn up to 300 Miles with this
+      game!
+    </div>
+
+    <div
+      v-else-if="this.$parent.points >= 6000"
+      class="px-20 lg:text-2xl text-1xl max-w-3xl w-full text-center text-white mt-4 lg:w-10/12 mx-auto"
+    >
+      Way to go! You solved
+      <span class="font-bold">{{ this.$parent.points / 300 }}</span> puzzles and
+      scored {{ $numberFormat.commatize(this.$parent.points) }} points, which
+      equals {{ this.$parent.achievement }} out of 300 possible Miles.
+      <br /><br />
+      You're so close to earning the total amount of Miles for this game. You
+      have to try again!
     </div>
 
     <div
       v-else
       class="px-20 lg:text-2xl text-1xl max-w-3xl w-full text-center text-white mt-4 lg:w-10/12 mx-auto"
     >
-      Pretty good! You solved
-      <span class="font-bold">{{ this.$parent.points / 300 }}</span> out of the
-      10 puzzles you need to earn all 300 Miles. That means you only earned
-      {{ this.$parent.achievement }}
-      Miles. But I bet you've got another try in you. Why not give it another
-      shot?
+      You got off to a slow start there, solving
+      <span class="font-bold">{{ this.$parent.points / 300 }}</span> puzzles and
+      scoring {{ $numberFormat.commatize(this.$parent.points) }} points. That
+      puts you at {{ this.$parent.achievement }} out of 300 possible Miles.
+      <br /><br />
+      Why don't you give it another shot? You can earn up to 300 Miles with this
+      game!
     </div>
 
     <div
