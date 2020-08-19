@@ -214,7 +214,7 @@ export default {
           console.log('bonus points: ' + this.bonusPoints)
           console.log('Times Up! Final Score: ' + this.points)
           
-          xurealEX.gameEventOver(this.achievement);
+          xurealEX.gameEventOver(this.achievement, this.numCorrect, 20);
           this.$refs.resultsScreen.isActive = true // show game screen
           // this.$refs.reportingComponent.total.score = this.totalPoints
           // this.$refs.reportingComponent.total.result = this.result

@@ -11,7 +11,7 @@
             "response": "Jenny is unable to connect to WiFi to save on her data. Since she uses more than 10 GB each month, Unlimited is the best plan for her."
         }, {
             "qid": "520TTQ1",
-            "question": "Sydney and her four roomates are home a lot only and only use 8GB of data a month. Which plan would let them share data and save money?",
+            "question": "Sydney and her four roomates are home a lot only and only use 8 GB of data a month. Which plan would let them share data and save money?",
             "options": [
                 ["Unlimited", false],
                 ["By The Gig", false],

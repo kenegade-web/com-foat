@@ -190,7 +190,7 @@
                     this.calculateResults();
                     this.pushGa();
                     this.$refs.results.isHidden = false;
-                    xurealEX.gameEventOver(this.achievement);
+                    xurealEX.gameEventOver(this.achievement, this.numCorrect, 21);
                     // this.$refs.reportingComponent.total.score = this.finalPoints;
                     // this.$refs.reportingComponent.total.result = this.result;
                     // this.$refs.reportingComponent.total.achievement = this.achievement;

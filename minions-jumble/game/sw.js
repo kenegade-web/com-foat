@@ -18,20 +18,20 @@ workbox.precaching.precacheAndRoute([
     "revision": "e5a3f01069af2533060012b376cdd0db"
   },
   {
-    "url": "/minions-jumble/game/_nuxt/index.3ac44dd.css",
-    "revision": "a3127283a118d8819ccb6f01bd5e2075"
+    "url": "/minions-jumble/game/_nuxt/index.e30f5f8.js",
+    "revision": "2b7e8f7e0e9c19a1f1e2a5f476f45f98"
   },
   {
-    "url": "/minions-jumble/game/_nuxt/index.f8852d8.js",
-    "revision": "33b5191703f75d26eab590b1cdadf6d7"
+    "url": "/minions-jumble/game/_nuxt/index.ed2f3e9.css",
+    "revision": "3d11acab3eb11cc68602302b8272e596"
   },
   {
     "url": "/minions-jumble/game/_nuxt/pages/locked.5697190.js",
     "revision": "306f3bf7ed2bd5c97d37099152543aa3"
   },
   {
-    "url": "/minions-jumble/game/_nuxt/runtime.9996957.js",
-    "revision": "621435df4b69d1f106441abecabc8a75"
+    "url": "/minions-jumble/game/_nuxt/runtime.685b885.js",
+    "revision": "f31e9a5ef043236f9ddda0b26a36aa14"
   },
   {
     "url": "/minions-jumble/game/_nuxt/vendors~app.15e346e.js",

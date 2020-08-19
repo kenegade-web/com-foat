@@ -119,17 +119,17 @@ export default {
     pushGoogle() {
       if (this.state === 'game') {
         // eslint-disable-next-line no-undef
-        // dataLayer.push(this.gaData)
+        dataLayer.push(this.gaData)
       } else {
-        // const results = {
-        //   event: 'GameEnd',
-        //   gameId: 'GameEnd - MJ200501',
-        //   numCorrect: this.numCorrect,
-        //   timeleft: 'Time Left:' + this.timeRemaining,
-        //   value: this.points,
-        // }
+        const results = {
+          event: 'GameEnd',
+          gameId: 'GameEnd - MJ200501',
+          numCorrect: this.numCorrect,
+          timeleft: 'Time Left:' + this.timeRemaining,
+          value: this.points,
+        }
         // eslint-disable-next-line no-undef
-        // dataLayer.push(results)
+        dataLayer.push(results)
       }
     },
     changeState(state) {
