@@ -12,7 +12,7 @@
     </div>
 
     <div
-      v-if="this.$parent.points <= 3000"
+      v-if="this.$parent.points <= 1500"
       class="px-20 lg:text-2xl text-1xl max-w-3xl w-full text-center text-white mt-4 lg:w-10/12 mx-auto"
     >
       You got off to a slow start there, solving
@@ -25,7 +25,7 @@
     </div>
 
     <div
-      v-else-if="this.$parent.points >= 6000"
+      v-else
       class="px-20 lg:text-2xl text-1xl max-w-3xl w-full text-center text-white mt-4 lg:w-10/12 mx-auto"
     >
       Way to go! You solved
@@ -37,18 +37,7 @@
       have to try again!
     </div>
 
-    <div
-      v-else
-      class="px-20 lg:text-2xl text-1xl max-w-3xl w-full text-center text-white mt-4 lg:w-10/12 mx-auto"
-    >
-      You got off to a slow start there, solving
-      <span class="font-bold">{{ this.$parent.points / 300 }}</span> puzzles and
-      scoring {{ $numberFormat.commatize(this.$parent.points) }} points. That
-      puts you at {{ this.$parent.achievement }} out of 300 possible Miles.
-      <br /><br />
-      Why don't you give it another shot? You can earn up to 300 Miles with this
-      game!
-    </div>
+  
 
     <div
       :class="{ hidden: this.$parent.points >= 6000 }"
