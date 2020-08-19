@@ -4,7 +4,7 @@
     class=" animated fadeInDown relative flex-wrap flex h-full mx-auto w-full bg-cover px-6 lg:bg-contain bg-center bg-no-repeat lg:py-12 pb-12"
   >
     <div
-      class="flex justify-evenly lg:mt-6 lg:text-3xl mt-3 text-2xl text-white w-5 w-full"
+      class="flex justify-evenly lg:mt-6 lg:text-3xl mt-4 text-2xl text-white w-5 w-full"
     >
       <div
         class="border-2 border-yellow-600 h-10 lg:h-12 lg:w-auto p-1 rounded-full text-center text-black w-48 w-56"
@@ -27,7 +27,7 @@
       style="max-height: 260px;"
     >
       <div
-        class="lg:text-2xl text-1xl max-w-3xl text-center text-white mt-8 lg:w-10/12 mx-auto"
+        class="lg:text-2xl text-1xl max-w-3xl text-center text-white mt-8 lg:w-10/12 mx-auto px-12"
       >
         {{ currentQuestion }}
       </div>
