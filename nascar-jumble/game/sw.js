@@ -2,32 +2,32 @@ importScripts('/nascar-jumble/game/_nuxt/workbox.6041bd81.js')
 
 workbox.precaching.precacheAndRoute([
   {
-    "url": "/nascar-jumble/game/_nuxt/app.7e42802.js",
-    "revision": "2cbc8aaa0f233acb574123b83e8672e3"
+    "url": "/nascar-jumble/game/_nuxt/app.28669a2.css",
+    "revision": "c255a8951c36f97312f0b0f1a674a3e5"
   },
   {
-    "url": "/nascar-jumble/game/_nuxt/app.a750cc9.css",
-    "revision": "35a3a5aab328a1ebcfb26deac7d6b089"
+    "url": "/nascar-jumble/game/_nuxt/app.7e42802.js",
+    "revision": "2cbc8aaa0f233acb574123b83e8672e3"
   },
   {
     "url": "/nascar-jumble/game/_nuxt/content/plugin.js.1c6a5aa.js",
     "revision": "610970072dc3ab58e278b82b0f48d3ce"
   },
   {
-    "url": "/nascar-jumble/game/_nuxt/pages/index.4a7c4e7.css",
-    "revision": "f3a3cd630306a52211e645a246f5ede7"
+    "url": "/nascar-jumble/game/_nuxt/pages/index.9d7885d.css",
+    "revision": "c3cb911776ab3160642aac4831a0b0a3"
   },
   {
-    "url": "/nascar-jumble/game/_nuxt/pages/index.fe4264e.js",
-    "revision": "3de9c2ecef07df208d8f7d9f1e83790d"
+    "url": "/nascar-jumble/game/_nuxt/pages/index.dcc5275.js",
+    "revision": "6d3f2b234081c80bbd6b0aa89502c798"
   },
   {
     "url": "/nascar-jumble/game/_nuxt/pages/locked.916cb2e.js",
     "revision": "03655fd7af854d913484b656ffa0e612"
   },
   {
-    "url": "/nascar-jumble/game/_nuxt/runtime.fb21425.js",
-    "revision": "12974539549a59b20575307543dca7a0"
+    "url": "/nascar-jumble/game/_nuxt/runtime.2fea2ac.js",
+    "revision": "fd1195209d6b7bab7af49702d9f3782b"
   }
 ], {
   "cacheId": "foat-nascar-jumble",

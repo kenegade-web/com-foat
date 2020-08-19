@@ -1,22 +1,22 @@
 <template>
   <div
     :class="{ hidden: !isActive }"
-    class="bg-black bg-opacity-75 animated fadeInDown relative flex-wrap flex h-full mx-auto w-full bg-cover px-6 lg:bg-contain bg-center bg-no-repeat lg:py-12 pb-12"
+    class=" animated fadeInDown relative flex-wrap flex h-full mx-auto w-full bg-cover px-6 lg:bg-contain bg-center bg-no-repeat lg:py-12 pb-12"
   >
     <div
-      class="lg:mt-6 w-full w-5 mt-3 text-white flex justify-evenly text-3xl"
+      class="flex justify-evenly lg:mt-6 lg:text-3xl mt-3 text-2xl text-white w-5 w-full"
     >
       <div
-        class="text-center h-10 rounded-full w-48 text-black minion-bg-yellow"
-        style="min-width: 110px;"
+        class="border-2 border-yellow-600 h-10 lg:h-12 lg:w-auto p-1 rounded-full text-center text-black w-48 w-56"
+        style="min-width: 110px; background: linear-gradient(143deg, #f7dd61 0%, #ffd713 100%);"
       >
         <span class="w-10 inline-block text-center"> {{ minutes }}</span
         >:<span class="w-10 inline-block text-center">{{ seconds }}</span
         >:<span class="w-10 inline-block text-center">{{ milliseconds }}</span>
       </div>
       <div
-        class="text-white text-center w-48 h-10 lg:w-auto rounded-full w-56"
-        style="min-width: 200px; background-color: #39b54a;"
+        class="border-2 border-green-700 h-10 lg:h-12 lg:w-auto p-1 rounded-full text-center text-white w-48 w-56"
+        style="min-width: 230px; background: linear-gradient(53deg, #1d9a2e 0%, rgb(21 107 32) 100%)"
       >
         SCORE: {{ this.$parent.points }}
       </div>
@@ -27,7 +27,7 @@
       style="max-height: 260px;"
     >
       <div
-        class="lg:text-2xl text-1xl max-w-3xl text-center text-white mt-4 lg:w-10/12 mx-auto"
+        class="lg:text-2xl text-1xl max-w-3xl text-center text-white mt-8 lg:w-10/12 mx-auto"
       >
         {{ currentQuestion }}
       </div>

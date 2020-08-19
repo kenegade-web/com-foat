@@ -5,6 +5,14 @@
       class="absolute top-0 left-0 h-screen w-screen bg-cover bg-center transition-filter"
       style="filter: none; background-image: url('imgs/jumble/bg.jpg');"
     ></div>
+        <!-- prettier-ignore -->
+    <div class="w-full absolute" :class="{'hidden lg:block': state=='game'}" style="background: linear-gradient(180deg, #39B54A 0%, rgba(57, 181, 74, 0) 100%);">
+      <img
+        class="mx-auto w-3/4 lg:w-11/12"
+        style="max-width: 900px;"
+        src="imgs/jumble/titles/intro-top.png"
+      />
+    </div>
     <div class="pb-12 h-full flex my-auto mx-auto bg-cover bg-bottom" style="">
       <div
         class="my-auto mx-10 h-screen w-full lg:px-24 lg:mx-auto max-w-6xl"
@@ -112,7 +120,8 @@ export default {
     },
     achievement() {
       const expSub = Math.ceil((this.points / 6000) * 250 + this.bonusExp)
-      return expSub
+      let expFinal =  (expSub < 0) ? 0 : expSub;
+      return expFinal;
     },
   },
   methods: {

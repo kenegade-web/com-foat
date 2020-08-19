@@ -1,18 +1,11 @@
 <template>
   <div
     :class="{ hidden: !isActive }"
-    class="bg-black bg-opacity-75 relative flex-wrap flex h-full mx-auto w-full"
+    class=" relative flex-wrap flex h-full mx-auto w-full"
     style=""
   >
     <!-- prettier-ignore -->
-    <div class="w-full" style="background: linear-gradient(180deg, #39B54A 0%, rgba(57, 181, 74, 0) 100%);">
-      <img
-        class="mx-auto w-1/2 lg:w-11/12"
-        style="max-width: 900px;"
-        src="imgs/jumble/titles/intro-top.png"
-      />
-    </div>
-    <div class="mx-auto relative mt-6 rounded-lg lg:px-5 lg:py-1">
+    <div class="mx-auto relative mt-10 lg:mt-6 rounded-lg lg:px-5 lg:py-1">
       <img
         class="mx-auto lg:mt-5 w-1/2 lg:w-11/12"
         style="max-width: 900px;"
@@ -31,7 +24,7 @@
       Race through these NASCAR puzzles to earn up to 300 Miles.
     </div>
 
-    <div class="w-full mt-auto flex justify-center">
+    <div class="w-full mt-auto flex justify-center mb-6 lg:mb-auto">
       <button
         class="pill-button minion-bg-blue mb-3 my-auto"
         @click="changeState('instructions')"

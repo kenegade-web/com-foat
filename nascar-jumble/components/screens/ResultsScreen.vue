@@ -1,11 +1,11 @@
 <template>
   <div
     :class="{ hidden: !isActive }"
-    class="bg-black bg-opacity-75 animated fadeIn relative flex-wrap flex h-full mx-auto w-full bg-cover px-6 lg:bg-contain bg-center bg-no-repeat py-12"
+    class=" animated fadeIn relative flex-wrap flex h-full mx-auto w-full bg-cover px-6 lg:bg-contain bg-center bg-no-repeat py-12"
   >
-    <div class="mx-auto relative mt-6 rounded-lg lg:px-5 lg:py-1">
+    <div class="mx-auto relative lg:mt-6 rounded-lg lg:px-5 lg:py-1">
       <img
-        class="mx-auto lg:mt-5 w-3/4 lg:w-11/12"
+        class="mx-auto lg:mt-5 w-1/2 lg:w-11/12"
         style="max-width: 900px;"
         src="imgs/jumble/titles/times-up.png"
       />

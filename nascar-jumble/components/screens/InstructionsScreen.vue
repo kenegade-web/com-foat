@@ -1,11 +1,11 @@
 <template>
   <div
     :class="{ hidden: !isActive }"
-    class="bg-black bg-opacity-75 relative flex-wrap flex h-full mx-auto w-full bg-cover lg:px-24 lg:bg-contain bg-center bg-no-repeat py-12"
+    class=" relative flex-wrap flex h-full mx-auto w-full bg-cover lg:px-24 lg:bg-contain bg-center bg-no-repeat py-12"
   >
-    <div class="mx-auto relative rounded-lg lg:px-5 lg:py-1">
+    <div class="mx-auto relative rounded-lg lg:px-5 lg:py-1 mt-4">
       <img
-        class="mx-auto lg:mt-5 w-3/4 lg:w-11/12 mb-2"
+        class="mx-auto lg:mt-5 w-1/2 lg:w-11/12 mb-2"
         style="max-width: 900px;"
         src="imgs/jumble/titles/how-to-play.png"
       />
