@@ -16,7 +16,8 @@
       class="px-20 lg:text-2xl text-1xl max-w-3xl w-full text-center text-white mt-4 lg:w-10/12 mx-auto"
     >
       You got off to a slow start there, solving
-      <span class="font-bold">{{ this.$parent.points / 300 }}</span> puzzles and
+      <span class="font-bold" v-if=" this.$parent.points > 300 ">{{ this.$parent.points / 300 }} puzzles</span>
+       <span class="font-bold" v-else>{{ this.$parent.points / 300 }} puzzle</span> and
       scoring {{ $numberFormat.commatize(this.$parent.points) }} points. That
       puts you at {{ this.$parent.achievement }} out of 300 possible Miles.
       <br /><br />
