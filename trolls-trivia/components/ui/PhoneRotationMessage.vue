@@ -1,5 +1,6 @@
 <template>
     <div class="overlay">
+      <img src="imgs/logo.png" alt="" class="flex mt-48 mx-auto w-56">
       <div class="iconContainer">
         <div class="phone"><i class="fa fa-repeat"></i></div>
           <p class="text-white uppercase font-black text-2xl">Please Rotate your device</p>
@@ -15,7 +16,7 @@
     position: absolute;
     top: 0;
     background: rgb(59, 56, 56);
-    background: radial-gradient(circle, rgba(59, 56, 56, 1) 0%, rgba(0, 0, 0, 1) 100%);
+    background: radial-gradient(circle, rgb(92, 88, 88) 0%, rgba(0, 0, 0, 1) 100%);
     width: 100%;
     height: 100%;
     z-index: 100;
@@ -44,8 +45,8 @@
     margin-left: -50px;
     width: 0;
     height: 0;
-    border: 0 solid #2D9CDB;
-    background: white;
+    border: 0 solid #eeeeee;
+    background-image: linear-gradient(to top right, #f3d896, #f19d6d, #d691a1, #b1afcc, #a1cce2, #88b99b, #e8d4a1);
     border-radius: 10px;
     box-sizing: border-box;
     & i {
@@ -100,7 +101,7 @@
 
 @keyframes borderIncrease {
     100% {
-        border-width: 12px 12px;
+        border-width: 9px 9px;
     }
 }
 

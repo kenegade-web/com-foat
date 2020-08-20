@@ -2,12 +2,12 @@ importScripts('/trolls-trivia/game/_nuxt/workbox.4c4f5ca6.js')
 
 workbox.precaching.precacheAndRoute([
   {
-    "url": "/trolls-trivia/game/_nuxt/app.285d58e.css",
-    "revision": "ec645e544c4a38ce99da1d5d81a43970"
+    "url": "/trolls-trivia/game/_nuxt/app.38f9aa8.css",
+    "revision": "d57186220b56cfc8bf7c52948097815c"
   },
   {
-    "url": "/trolls-trivia/game/_nuxt/app.b465a35.js",
-    "revision": "2aa8967fd8ed6f90f1c41612748a9ddb"
+    "url": "/trolls-trivia/game/_nuxt/app.d6fc912.js",
+    "revision": "dbaa3d9eff1a0ef33a4d7fc688bad9bf"
   },
   {
     "url": "/trolls-trivia/game/_nuxt/content/plugin.js.5bb1943.js",

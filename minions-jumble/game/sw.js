@@ -2,12 +2,12 @@ importScripts('/minions-jumble/game/_nuxt/workbox.6041bd81.js')
 
 workbox.precaching.precacheAndRoute([
   {
-    "url": "/minions-jumble/game/_nuxt/app.2198fe0.js",
-    "revision": "da336a65e26bda52487b48835af1c53b"
+    "url": "/minions-jumble/game/_nuxt/app.2c0a92e.js",
+    "revision": "95586b4100f8d2f0a8a1c81b4a8ab155"
   },
   {
-    "url": "/minions-jumble/game/_nuxt/app.a0435c6.css",
-    "revision": "c3b1bc28e98e7341c797eff26e44c38c"
+    "url": "/minions-jumble/game/_nuxt/app.4c4f346.css",
+    "revision": "2086da9e6dba648b4a456ab595adef4f"
   },
   {
     "url": "/minions-jumble/game/_nuxt/commons/app.880cfe7.js",

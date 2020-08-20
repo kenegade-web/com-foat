@@ -8,7 +8,7 @@
     >
       <div
         class="border-2 border-yellow-600 h-10 lg:h-12 lg:w-auto p-1 rounded-full text-center text-black w-48 w-56"
-        style="min-width: 110px; background: linear-gradient(143deg, #f7dd61 0%, #ffd713 100%);"
+        style="min-width: 230px; background: linear-gradient(143deg, #f7dd61 0%, #ffd713 100%);"
       >
         <span class="w-10 inline-block text-center"> {{ minutes }}</span
         >:<span class="w-10 inline-block text-center">{{ seconds }}</span
@@ -27,7 +27,7 @@
       style="max-height: 260px;"
     >
       <div
-        class="lg:text-2xl text-1xl max-w-3xl text-center text-white mt-8 lg:w-10/12 mx-auto px-12"
+        class="lg:text-2xl text-1xl max-w-3xl text-center text-white mt-8 lg:w-10/12 mx-auto px-12 lg:mb-6"
       >
         {{ currentQuestion }}
       </div>
@@ -44,7 +44,7 @@
         />
       </div>
 
-      <div class="hidden lg:flex justify-center w-full">
+      <div class="hidden lg:flex justify-center w-full lg:mb-6">
         <div v-for="(item, index) in filteredList" :key="index">
           <Tile :letter="item[0]" :color="item[1]"></Tile>
         </div>
