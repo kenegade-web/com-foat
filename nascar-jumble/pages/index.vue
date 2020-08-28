@@ -26,24 +26,12 @@
         ></ScreensInstructionsScreen>
       </div>
     </div>
-    <!-- <reporting
-      ref="reportingComponent"
-      :activityCode="activityCode"
-      :currentUser="currentUser"
-      :periodId="periodId"
-    ></reporting> -->
-    <!-- <img
-      class="hidden absolute top-0 z-20"
-      style="max-width: 90px;"
-      src="/imgs/utility/corner-cut.png"
-    /> -->
   </section>
 </template>
 
 <script>
 /* eslint-disable no-undef */
-// import { TweenMax, Power4 } from 'gsap'
-// import questions from './json/questions.json'
+
 
 export default {
   name: 'Main',
@@ -54,15 +42,7 @@ export default {
       console.log('enter ANIMATION')
     },
   },
-  // components: {
-  //   IntroScreen,
-  //   GameScreen,
-  //   ResultsScreen,
-  //   InstructionsScreen,
-  // },
-  // asyncData({ params }) {
-  //   return { questions }
-  // },
+
   async asyncData({ $content }) {
     try {
       const questions = await $content('questions').only(['questions']).fetch()
@@ -91,7 +71,7 @@ export default {
       percTimeRemain: 0,
       gaData: {
         event: 'GameAnswer',
-        category: 'MJ Question Answered',
+        category: 'NASCAR Question Answered',
         qid: '',
         response: '',
         value: 0,
@@ -132,7 +112,7 @@ export default {
       } else {
         const results = {
           event: 'GameEnd',
-          gameId: 'GameEnd - MJ200501',
+          gameId: 'GameEnd - NJ200501',
           numCorrect: this.numCorrect,
           timeleft: 'Time Left:' + this.timeRemaining,
           value: this.points,
@@ -176,6 +156,7 @@ export default {
 
           this.$refs.gameScreen.scramble()
           this.$refs.gameScreen.goTime()
+          xurealEX.gameEventStart();
 
           break
 
@@ -195,6 +176,7 @@ export default {
           console.log('bonus points: ' + this.bonusPoints)
           console.log('Times Up! Final Score: ' + this.points)
 
+          xurealEX.gameEventOver(this.achievement, this.numCorrect, 20);
           this.$refs.resultsScreen.isActive = true // show game screen
           // this.$refs.reportingComponent.total.score = this.totalPoints
           // this.$refs.reportingComponent.total.result = this.result
