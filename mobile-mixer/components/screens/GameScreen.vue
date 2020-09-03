@@ -1,37 +1,37 @@
 <template>
   <div
-  :class="{ hidden: isHidden }" class="animated fadeIn relative flex-wrap flex h-full mx-auto w-full px-6 py-12 pb-12" >
+  :class="{ hidden: isHidden }" class="animated fadeIn relative flex-wrap flex h-full mx-auto w-full lg:pt-12 pb-12" >
     <div
-      class="md:mt-6 w-full w-5 mt-3 text-white flex justify-evenly text-3xl" :class="{ hidden: gameHidden }"
+      class="md:mt-6 w-full w-5 h-8 lg:h-auto mt-3 text-white flex justify-evenly text-2xl lg:text-3xl" :class="{ hidden: gameHidden }"
     >
       <div
-        class="text-center w-36 bg-black rounded-full pt-1"
+        class="text-center w-36 bg-black rounded-full lg:pt-1"
         style="min-width: 250px;"
       >
         {{ this.$parent.points }} Miles
       </div>
       <div
-        class="bg-black text-center w-48 lg:w-auto rounded-full"
+        class="bg-black text-center w-48 lg:w-auto rounded-full h-8 lg:h-auto"
         style="min-width: 250px;"
       >
        <div class="battery-wrap flex h-full overflow-hidden">
-         <img class="animated zoomInLeft mx-auto my-auto w-20" v-if="this.battery == 3" src="imgs/battery-full.png" alt="">
-          <img class="animated fadeIn mx-auto my-auto w-20" v-else-if="this.battery == 2" src="imgs/battery-med.png" alt="">
-         <img class="animate-ping fadeIn mx-auto my-auto w-20" v-else-if="this.battery == 1" src="imgs/battery-low.png" alt="">
-         <img class="animated zoomInDown mx-auto my-auto w-20" v-else src="imgs/battery-empty.png" alt=""> 
+         <img class="animated zoomInLeft mx-auto my-auto w-12 lg:w-20" v-if="this.battery == 3" src="imgs/battery-full.png" alt="">
+          <img class="animated fadeIn mx-auto my-auto w-12 lg:w-20" v-else-if="this.battery == 2" src="imgs/battery-med.png" alt="">
+         <img class="animate-ping fadeIn mx-auto my-auto w-12 lg:w-20" v-else-if="this.battery == 1" src="imgs/battery-low.png" alt="">
+         <img class="animated zoomInDown mx-auto my-auto w-12 lg:w-20" v-else src="imgs/battery-empty.png" alt=""> 
        </div>
       </div>
     </div>
     <div class="mx-auto h-full my-auto w-full">
       <UiOverlay ref="overlay" @overlay-clicked="nextState"></UiOverlay>
       <div class="game-wrap" :class="{'invisible':gameHidden}">
-        <div class="md:text-2xl text-1xl max-w-3xl mt-12 text-center text-black mt-4 lg:w-10/12 mx-auto h-32" >
+        <div class="lg:text-2xl text-1xl max-w-3xl lg:mt-12 text-center text-black mt-4 lg:w-10/12 mx-auto h-24 lg:h-32" >
           <div :class="{hidden: !questionActive || isAnswered }" class="animated fadeInDown ">{{ currentQuestion }}</div>      
         </div>
-        <div class="flex justify-center w-full overflow-y-hidden h-65 pt-8 -mt-8">
+        <div class="flex justify-center w-full overflow-y-hidden h-52 lg:h-65 pt-8 -mt-8">
           <UiCard v-for="(item, index) in answerArray" :key="index" :class="{'margintop': initial}" class="card-wrap w-1/3 mx-auto relative z-20 mt-0" ref="card" :renderedText="item[0]" :renderedCorrect="item[1]" @cardClicked="processClickedCard" @cardsFlipped="setCardState" @changeFace="changeCardFace" ></UiCard>
         </div>
-        <div class="flex absolute bottom-0 pr-4">
+        <div class="flex absolute bottom-0">
           <div class="w-1/3"><img class="flex pedestal w-11/12 mx-auto z-0" src="imgs/pedestal.png" alt="pedestal"/></div>
           <div class="w-1/3"><img class="flex pedestal w-11/12 mx-auto z-0" src="imgs/pedestal.png" alt="pedestal"/></div>
           <div class="w-1/3"><img class="flex pedestal w-11/12 mx-auto z-0" src="imgs/pedestal.png" alt="pedestal"/></div>
@@ -108,23 +108,29 @@ export default {
       points(){
         switch(this.round){
           case 0:
-            return (10 / this.divisor);
+            return Math.round(10 * this.multiplier);
             break;
           case 1:
-            return (20 / this.divisor);
+            return Math.round(20 * this.multiplier);
             break;
           case 2:
-            return (30 / this.divisor);
+            return Math.round(30 * this.multiplier);
             break;
         } 
       },
-      divisor(){
+      multiplier(){
          switch(this.incorrect){
           case 0:
             return 1;
             break;
+          case 1:
+            return .5;
+            break;
+          case 2:
+            return .333333333333333;
+            break;
           default:
-            return (2*this.incorrect);
+            return 0;
             break;
          }
       }
@@ -215,7 +221,7 @@ export default {
       }
     },
     incorrectAnswer(){
-      this.incorrect = this.incorrect>2 ? this.incorrect : this.incorrect+1;
+      this.incorrect = this.incorrect>2 ? 3 : this.incorrect+1;
       this.battery--;
       setTimeout(() => {
         this.cardSwitch.play()

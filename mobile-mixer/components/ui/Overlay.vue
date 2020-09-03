@@ -1,12 +1,12 @@
 <template>
 <div :class="{'hidden': isHidden, 'bounceOutLeft': exiting, 'bounceInRight':entering, 'zoomIn':enteringResponse}" class="animated absolute flex justify-center min-height">
-    <div class="my-auto w-2/3 z-30 text-white text-center">
-        <img :src="icon" class="mx-auto h-16 mb-4" alt="check">
-        <h1 class="text-5xl my-auto uppercase xfinity-brown-bold" v-if="this.$parent.$parent.state !=='intro'" v-html="header"></h1>
+    <div class="my-auto z-30 text-white text-center  px-6">
+        <img :src="icon" class="mx-auto h-12 lg:h-16 mb-2 lg:mb-4" alt="check">
+        <h1 class=" text-4xl lg:text-5xl  my-auto uppercase xfinity-brown-bold" v-if="this.$parent.$parent.state !=='intro'" v-html="header"></h1>
         <p class="text-2xl my-auto xfinity-brown" v-html="response"></p>
-        <div class="pill-button w-2/6 bg-white text-blue mx-auto mt-6 uppercase" @click="$emit('overlay-clicked')">{{buttonText}}</div>
+        <div class="pill-button w-2/6 bg-white text-blue mx-auto mt-4 lg:mt-6 uppercase" @click="$emit('overlay-clicked')">{{buttonText}}</div>
     </div>
-    <div class="absolute gradient-overlay h-full mx-auto w-10/12 z-20" style="border-radius:17px;"></div> 
+    <div class="absolute gradient-overlay h-full mx-auto w-full z-20" style="border-radius:17px;"></div> 
 </div>
 </template>
 

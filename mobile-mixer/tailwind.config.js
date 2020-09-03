@@ -20,6 +20,7 @@ module.exports = {
             },
             height: {
                 '36': '9rem',
+                '52': '12.4rem',
                 '65': "17.5rem",
                 '76': '19rem',
                 '75': '75vh',
