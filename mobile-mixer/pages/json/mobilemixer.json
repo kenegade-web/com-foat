@@ -6,18 +6,18 @@
             "options": [
                 ["Unlimited", true],
                 ["By The Gig", false],
-                ["10 GB Shared Data", false]
+                ["Shared Data", false]
             ],
             "response": "Jenny is unable to connect to WiFi to save on her data. Since she uses more than 10 GB each month, Unlimited is the best plan for her."
         }, {
             "qid": "520TTQ1",
-            "question": "Sydney and her four roomates are home a lot only and only use 8 GB of data a month. Which plan would let them share data and save money?",
+            "question": "Sydney and her four roomates are home a lot and only use 8 GB of data a month. Which plan would let them share data and save money?",
             "options": [
                 ["Unlimited", false],
                 ["By The Gig", false],
-                ["10 GB Shared Data", true]
+                ["Shared Data", true]
             ],
-            "response": "10 GBs of Shared data lets Sydney and her roommates share data instead of paying a flat monthly price per line."
+            "response": "10 GBs of shared data lets Sydney and her roommates share data instead of paying a flat monthly price per line."
         }, {
             "qid": "520TTQ1",
             "question": "Alex never knows how many GB of data she’ll go through. She doesn’t want to pay for data she’s not using. Which plan should she choose? ",
@@ -33,7 +33,7 @@
             "options": [
                 ["Unlimited", true],
                 ["By The Gig", false],
-                ["3 GB Shared Data", false]
+                ["Shared Data", false]
             ],
             "response": "While By the Gig costs change based on your data usage, Unlimited is one flat rate per line. This matches Carl’s preference for a flat monthly fee."
         }, {
@@ -42,7 +42,7 @@
             "options": [
                 ["Unlimited", true],
                 ["By The Gig", false],
-                ["10 GB Shared Data", false]
+                ["Shared Data", false]
             ],
             "response": "Unlimited offers customers personal hotspots and unlimited data usage. It’s a great choice for Greg’s situation."
         }],
@@ -50,29 +50,29 @@
             "qid": "520TTQ1",
             "question": "Gabe uses a ton of data traveling for work. His current unlimited plan is four lines at $180/month. His wife and kids use 7-8 GB of data. What Xfinity plan is best for Gabe?",
             "options": [
-                ["2 Unlimited Lines<br><br>3 GB Shared Data", false],
-                ["4 Unlimited Lines", false],
-                ["1 Unlimited Line<br><br>10 GB Shared Data", true]
+                ["By The Gig", false],
+                ["Unlimited", false],
+                ["Unlimited<br><br>+ Shared Data", true]
             ],
             "response": "Having one Unlimited line ($45) and 10 GB of shared data ($60) for the other three lines maximizes monthly savings ($75!) while meeting Gabe’s family’s needs."
         }, {
             "qid": "520TTQ1",
-            "question": "Social media guru Tobi uses her iPhone, iPad and Apple Watch and pays $140/month for unlimited data for each device. Which Xfinity plan's best for her?",
+            "question": "Social media guru Tobi uses her iPhone, iPad and Apple Watch and pays $140/month for unlimited data for each device. Which Xfinity plan’s best for her?",
             "options": [
-                ["2 Unlimited Lines<br><br>iPad Access Fee<br><br>Watch Access Fee", true],
-                ["1 Unlimited Line<br><br>10 GB Shared Data", false],
-                ["3 Unlimited Lines", false]
+                ["Unlimited", true],
+                ["By The Gig", false],
+                ["Shared Data", false]
             ],
-            "response": "Tablets require their own data plan and a $10 access fee. Smart watches count towards the data of the phone they’re connected to.<br>The best option for Tobi is Unlimited for her phone and tablet, with her watch at $10. This will save Tobi $30 a month!"
+            "response": "Tablets require their own data plan and a $10 access fee. Smart watch data counts towards the total data usage of the phone they are connected to.<br>The best option for Tobi is Unlimited for her phone and tablet, with her watch at $10. This will save Tobi $30 a month!"
         }, {
             "qid": "520TTQ1",
-            "question": "Video editor Ryan pays $100 a month to access large video files on the go, stream video in HD and use a second phone as a backup. What’s the best Xfinity Mobile plan for Ryan?",
+            "question": "Video editor Ryan pays $100 a month to access large files on the go, stream video in HD and use a second phone as a backup. What’s the best Xfinity Mobile plan for Ryan’s back up phone?",
             "options": [
-                ["10 GB Shared Data<br><br>HD Pass", false],
-                ["2 Unlimited Lines", false],
-                ["1 Unlimited Line<br><br>1 By The Gig Line<br><br>HD Pass", true]
+                ["Shared Data", false],
+                ["Unlimited", false],
+                ["By The Gig", true]
             ],
-            "response": "Ryan needs Unlimited for his main phone but By the Gig is perfect for a lightly used backup phone. To account for his HD streaming needs on Unlimited he needs to add the HD Pass. Ryan would get everything he needs while saving $20 a month!"
+            "response": "Ryan needs Unlimited for his main phone but By the Gig is perfect for a lightly used backup phone. To account for his HD streaming needs on Unlimited he should add the HD Pass. Ryan would get everything he needs while saving $20 a month!"
         }, {
             "qid": "520TTQ1",
             "question": "Dave’s youngest son is still on his plan. He just got a 5G enabled phone. Neither Dave nor his wife have 5G phones. Which plan should they get?",
@@ -86,55 +86,55 @@
             "qid": "520TTQ1",
             "question": "Bob is an Xfinity Unlimited customer who is now working from home. Checking the Xfinity Mobile app, he’s using 1 GB per month. Which plan should he switch to?",
             "options": [
-                ["Stay on Unlimited", false],
-                ["1 By The Gig", true],
-                ["3 GB By the Gig", false]
+                ["Unlimited", false],
+                ["By The Gig", true],
+                ["Shared Data", false]
             ],
             "response": "Bob can potentially save $35 a month by switching to the 1 GB plan ($15 per month).  He can also switch back to Unlimted ($45) once he goes back to work."
         }],
         "round3": [{
             "qid": "520TTQ1",
-            "question": "Sandra works from home and mostly uses Wi-Fi (less than 1 GB per month) but her two teenagers use a lot of data outside the home. What is the best plan for Sandra and her family?",
+            "question": "Sandra mostly uses Wi-Fi (less than 1 GB per month) but her two teenagers use a lot of data. If she gets her teens Unlimited what should she add to cover her own usage?",
             "options": [
-                ["2 Unlimited Lines<br><br>1 By The Gig Line", true],
-                ["3 Unlimited Lines", false],
-                ["2 Unlimited Line<br><br>3 GB Shared Data", false]
+                ["By The Gig", true],
+                ["Unlimited", false],
+                ["Shared Data", false]
             ],
-            "response": "Sandra’s low data usage helps her to mix-and-match plans with her kids. This will allow them to save money by sharing data."
+            "response": "Sandra’s low data usage helps her to mix-and-match Unlimited and By the Gig plans with her kids. This will allow them to save money overall."
         }, {
             "qid": "520TTQ1",
-            "question": "Thomas uses 25 GB of data so he and his four friends all pay for Unlimited at $230 a month. Two friends use 1 GB while the others use 8 GB. What’s the best Xfinity Mobile plan for them?",
+            "question": "Thomas uses 25 GB so he and his friends all pay for Unlimited. Two friends use 1 GB while the others use 8 GB. Their best option actually includes 10 GB of Shared Data and how many Unlimited lines?",
             "options": [
                 ["5 Unlimited Lines", false],
-                ["3 Unlimited Lines<br><br>3 GB Shared Data", false],
-                ["2 Unlimited Lines<br><br>10 GB Shared Data ", true]
+                ["3 Unlimited Lines", false],
+                ["2 Unlimited Lines", true]
             ],
             "response": "Not everyone in Thomas’ friend group needs Unlimited. To accommodate everyone’s data needs, two Unlimited lines and 10 GB of shared data creates the most savings at $125 a month!"
         }, {
             "qid": "520TTQ1",
             "question": "Josh loves Apple devices. He has an iPhone 5 and an Apple Watch Series 5. He pays around $100 a month. He wants to keep his paid off watch when he switches to Xfinity. What should he do?",
             "options": [
-                ["Use BYOD to bring both current devices", false],
-                ["Buy an iPhone 6 and bring his watch", true],
-                ["He can’t bring his Apple Watch with him", false]
+                ["Bring both devices", false],
+                ["Buy an iPhone 6", true],
+                ["He can’t do this", false]
             ],
-            "response": "Apple watches are only compatible with iPhone 6s or newer on Xfinity Mobile. A newer phone would let him bring his watch.  With Unlimited ($45 a month) and no access fee for his watch, Josh will get the new phone and still save money every month."
+            "response": "Apple watches are only compatible with iPhone 6s or newer on Xfinity Mobile. A newer phone would let him bring his watch. With Unlimited ($45 a month) and no access fee for his watch, Josh will get the new phone and still save money every month."
         }, {
             "qid": "520TTQ1",
-            "question": "Sarah travels to Mexico a lot for work so she has Unlimited data and Unlimited calling to and from Mexico for $110. Her husband doesn’t use much data. What plan is best for them?",
+            "question": "Sarah travels to Mexico a lot for work and her husband doesn’t use much data. The best option for them is 1 Unlimited line, 1 By the Gig and what else?",
             "options": [
-                ["2 Unlimited Lines<br><br>Per Call Rates to Mexico", false],
-                ["1 Unlimited Line<br><br>1 By the Gig Line<br><br>Call Pass (Canada/Mexico)", true],
-                ["Shared 10 GB Data<br><br>Call Pass (Canada/Mexico)", false]
+                ["Per Call Rates<br>(To Mexico)", false],
+                ["Call Pass<br>(Canada/Mexico)", true],
+                ["Prepaid World Card", false]
             ],
-            "response": "The Canada/Mexico Call Pass gives Sarah and her husband unlimited calls to and from Mexico for a flat rate. If they mix and match Unlimited and By the Gig they will fit their data needs without paying for unused data. This would create $40 of savings a month!"
+            "response": "The Canada/Mexico Call Pass gives Sarah and her husband unlimited calls to and from Mexico for a flat rate. If they mix and match Unlimited and By the Gig they will fill their data needs without paying for unused data. This would create $40 of savings a month!"
         }, {
             "qid": "520TTQ1",
             "question": "Pete pays $190 a month for four lines of Xfinity Mobile Unlimited data. What’s the best Xfinity Mobile plan for Pete, if his kids use 2 GB and he and his wife use over 20 GB?",
             "options": [
                 ["4 Unlimited Lines", false],
                 ["10 GB Shared Data ", false],
-                ["2 Unlimited Lines<br><br>3 GB Shared Data", true]
+                ["Unlimited<br>+ Shared", true]
             ],
             "response": "Pete does not need Unlimited for all four lines ($180), and 10 GB is not enough data for the whole family. Mixing two Unlimited lines ($90) with 3 GB of Shared Data ($30) will provide a total savings of $60 a month!"
         }]
