@@ -52,7 +52,7 @@
             "options": [
                 ["By The Gig", false],
                 ["Unlimited", false],
-                ["Unlimited<br><br>+ Shared Data", true]
+                ["Unlimited<br><br>Shared Data", true]
             ],
             "response": "Having one Unlimited line ($45) and 10 GB of shared data ($60) for the other three lines maximizes monthly savings ($75!) while meeting Gabe’s family’s needs."
         }, {
@@ -94,7 +94,7 @@
         }],
         "round3": [{
             "qid": "520TTQ1",
-            "question": "Sandra mostly uses Wi-Fi (less than 1 GB per month) but her two teenagers use a lot of data. If she gets her teens Unlimited what should she add to cover her own usage?",
+            "question": "Sandra mostly uses WiFi (less than 1 GB per month) but her two teenagers use a lot of data. If she gets her teens Unlimited what should she add to cover her own usage?",
             "options": [
                 ["By The Gig", true],
                 ["Unlimited", false],

@@ -225,7 +225,7 @@ export default {
       this.battery--;
       setTimeout(() => {
         this.cardSwitch.play()
-      }, 3000);
+      }, 1500);
     },
     correctAnswer() {
       setTimeout(() => {
