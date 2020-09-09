@@ -123,8 +123,8 @@
             "qid": "520TTQ1",
             "question": "Sarah travels to Mexico a lot for work and her husband doesn’t use much data. The best option for them is 1 Unlimited line, 1 By the Gig and what else?",
             "options": [
-                ["Per Call Rates<br>(To Mexico)", false],
-                ["Call Pass<br>(Canada/Mexico)", true],
+                ["Per Call Rates<br><small>(To Mexico)</small>", false],
+                ["Call Pass<br><small class='md:hidden'>(Canada/<br>Mexico)</small><small class='hidden md:block'>(Canada/Mexico)</small>", true],
                 ["Prepaid World Card", false]
             ],
             "response": "The Canada/Mexico Call Pass gives Sarah and her husband unlimited calls to and from Mexico for a flat rate. If they mix and match Unlimited and By the Gig they will fill their data needs without paying for unused data. This would create $40 of savings a month!"
@@ -134,7 +134,7 @@
             "options": [
                 ["4 Unlimited Lines", false],
                 ["10 GB Shared Data ", false],
-                ["Unlimited<br>+ Shared", true]
+                ["Unlimited<br>Shared", true]
             ],
             "response": "Pete does not need Unlimited for all four lines ($180), and 10 GB is not enough data for the whole family. Mixing two Unlimited lines ($90) with 3 GB of Shared Data ($30) will provide a total savings of $60 a month!"
         }]
