@@ -1,6 +1,6 @@
 <template>
     <div class="overlay">
-      <img src="imgs/logo.png" alt="" class="flex mt-48 mx-auto w-56">
+      <img src="imgs/logo.png" alt="" class="flex mt-16 mx-auto w-56">
       <div class="iconContainer">
         <div class="phone"><i class="fa fa-repeat"></i></div>
           <p class="text-white uppercase font-black text-2xl">Please Rotate your device</p>

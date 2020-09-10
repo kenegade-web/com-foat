@@ -2,12 +2,12 @@ importScripts('/mobile-mixer/game/_nuxt/workbox.4c4f5ca6.js')
 
 workbox.precaching.precacheAndRoute([
   {
-    "url": "/mobile-mixer/game/_nuxt/app.4a24207.js",
-    "revision": "21cdcedb5fb52ffb54a0944899318f5c"
+    "url": "/mobile-mixer/game/_nuxt/app.01ba5f3.css",
+    "revision": "7919329288186405b510e01bba9ff3bb"
   },
   {
-    "url": "/mobile-mixer/game/_nuxt/app.87e5b96.css",
-    "revision": "a81d1d7014590a2a09dcf96d405ddc09"
+    "url": "/mobile-mixer/game/_nuxt/app.4a52d5a.js",
+    "revision": "84c8aa9f459d8673e0314f47397bbb47"
   },
   {
     "url": "/mobile-mixer/game/_nuxt/commons/app.244d59f.js",
