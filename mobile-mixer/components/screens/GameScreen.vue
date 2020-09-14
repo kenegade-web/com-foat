@@ -64,6 +64,7 @@ export default {
       questions: Array,
       messages: Array,
       cardArray:[],
+      cardShowTiming:2000,
       isAnswered: false,
       incorrect:0,
       questionActive: false,
@@ -188,7 +189,7 @@ export default {
              ///THEN AFTER 5 SECONDS FLIP THE CARDS TO HIDE THE ANSWERS
             setTimeout(()=>{
                 this.cardArray[0].flipCard();
-            }, 5000)
+            }, this.cardShowTiming)
           } , 500);
         } 
     },
@@ -251,12 +252,12 @@ export default {
       this.$parent.points += this.points
     },
     nextState(){
-      if(this.currentQuestionNum == 4 && this.round == 2){
+      if(this.currentQuestionNum == 2 && this.round == 2){
         this.$refs.overlay.exiting = true;
         setTimeout(() => {
           this.changeState('results');
         }, 1000);
-      } else if (this.currentQuestionNum == 4)
+      } else if (this.currentQuestionNum == 2)
       {
         this.$refs.overlay.exiting = true;
         setTimeout(() => {
@@ -288,7 +289,8 @@ export default {
       this.round++;
       this.newRound = true;
       this.currentQuestionNum = 0;
-      this.questions = this.$parent.questions.questions['round'+Math.floor(this.round+1)]
+      let roundString = 'round'+Math.floor(this.round+1);
+      this.questions = this.$arrayShuffle.shuffle(this.$parent.questions.questions[roundString]);
       this.$parent.state = 'round'+Math.floor(this.round+1);
       this.$refs.overlay.response = this.transitionMessage;
       this.$refs.overlay.header= this.transitionHeader;  

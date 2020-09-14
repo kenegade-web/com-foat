@@ -18,6 +18,7 @@
   import {mapState} from 'vuex';
   import questions from './json/mobilemixer.json';
   import messages from './json/mobilemixer.json';
+
   import { TweenMax, Power4 } from "gsap";
 
 
@@ -27,6 +28,7 @@
     name:"Main",
     mounted(){
         this.$refs.game.questions = this.questions.questions.round1;
+        this.$refs.game.questions = this.$arrayShuffle.shuffle(this.$refs.game.questions);
         this.$refs.game.messages = this.questions.messages;
         this.changeState('intro');
         //this.checkUser();
