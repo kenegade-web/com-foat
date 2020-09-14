@@ -2,28 +2,28 @@ importScripts('/mobile-mixer/game/_nuxt/workbox.4c4f5ca6.js')
 
 workbox.precaching.precacheAndRoute([
   {
-    "url": "/mobile-mixer/game/_nuxt/app.01ba5f3.css",
-    "revision": "7919329288186405b510e01bba9ff3bb"
-  },
-  {
     "url": "/mobile-mixer/game/_nuxt/app.4a52d5a.js",
     "revision": "84c8aa9f459d8673e0314f47397bbb47"
+  },
+  {
+    "url": "/mobile-mixer/game/_nuxt/app.d1bb514.css",
+    "revision": "6551eb911424da7fa89726c3870aa728"
   },
   {
     "url": "/mobile-mixer/game/_nuxt/commons/app.244d59f.js",
     "revision": "461cde00d9abb1f9f6748f19ac8f34f3"
   },
   {
-    "url": "/mobile-mixer/game/_nuxt/index.4426074.css",
-    "revision": "906c589509238b5b21f871038b4ec522"
+    "url": "/mobile-mixer/game/_nuxt/index.267e917.js",
+    "revision": "1c30f0cae44b6333174c8c07b0597f6f"
   },
   {
-    "url": "/mobile-mixer/game/_nuxt/index.9b22be7.js",
-    "revision": "0a4d60b8bcb30b396a45f9e71217ad55"
+    "url": "/mobile-mixer/game/_nuxt/index.4de34c0.css",
+    "revision": "60e943421f5611fb478b900b059d7dcb"
   },
   {
-    "url": "/mobile-mixer/game/_nuxt/runtime.894a479.js",
-    "revision": "2dd2c01461bd0f57b7e16b77a90a58ac"
+    "url": "/mobile-mixer/game/_nuxt/runtime.9e611cc.js",
+    "revision": "c94bd99afc160f8adcc0227b8fc9d829"
   },
   {
     "url": "/mobile-mixer/game/_nuxt/vendors~app.a1094b8.js",
