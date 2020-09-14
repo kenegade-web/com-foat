@@ -48,7 +48,7 @@
         }],
         "round2": [{
             "qid": "520TTQ1",
-            "question": "Gabe uses a 15-20 GB of data traveling for work. His wife and kids use 7-8 GB of data combined. His current unlimited plan is four lines at $180/month. What Xfinity Mobile plan is best for Gabe?",
+            "question": "Gabe uses 15-20 GB of data traveling for work. His wife and kids use 7-8 GB of data combined. His current unlimited plan is four lines at $180/month. What Xfinity Mobile plan is best for Gabe?",
             "options": [
                 ["By The Gig", false],
                 ["Unlimited", false],
@@ -63,7 +63,7 @@
                 ["By The Gig", false],
                 ["Shared Data", false]
             ],
-            "response": "Tablets require their own data plan and a $10 access fee. Smart watch data counts towards the total data usage of the phone they are connected to.<br>The best option for Tobi is Unlimited for her phone and tablet, with her watch at $10. This will save Tobi $30 a month!"
+            "response": "Tablets require their own data plan and a $10 access fee. Smart watch data counts towards the total data usage of the phone they are connected to The best option for Tobi is Unlimited for her phone and tablet, with her watch at $10. This will save Tobi $30 a month!"
         }, {
             "qid": "520TTQ1",
             "question": "Video editor Ryan pays $100 per month 2 lines. First is his primary phone to access large files on the go and stream video in HD. He uses a second phone as a backup that rarely even gets turned on. What’s the best Xfinity Mobile plan for Ryan’s backup phone?",
@@ -109,13 +109,13 @@
                 ["3 Unlimited Lines", false],
                 ["2 Unlimited Lines", true]
             ],
-            "response": "Not everyone in Thomas' family needs unlimited. To accommodate everyone’s data needs, two unlimited lines and 10 GB of shared data for the kids creates the most savings!"
+            "response": "Not everyone in Thomas' family needs Unlimited. To accommodate everyone’s data needs, two unlimited lines and 10 GB of shared data for the kids creates the most savings!"
         }, {
             "qid": "520TTQ1",
-            "question": "Maria and her husband have family in Mexico that they both call daily. Maria uses 20+ GB of data a month and her husband uses 2-3 GB. The best option for them is 1 Unlimited line, 1 By the Gig line, and what else?",
+            "question": "Maria and her husband have family in Mexico that they both call daily. Maria uses 20+ GB of data a month and her husband uses 2-3 GB. The best option for them is 1 Unlimited line, 1 By the Gig line and what else?",
             "options": [
                 ["Per Call Rates<br><small>(To Mexico)</small>", false],
-                ["2 Canada &amp;<br>Mexico Call Passes", true],
+                ["2 Mexico &amp; <br>Canada Call Passes", true],
                 ["Prepaid World Card", false]
             ],
             "response": "The Canada/Mexico Call Pass gives Sarah and her husband unlimited calls to and from Mexico for a flat rate. If they mix and match Unlimited and By the Gig they will fill their data needs without paying for unused data. This would create $40 of savings a month!"
