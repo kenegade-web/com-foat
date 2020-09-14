@@ -113,9 +113,9 @@ export default {
           case 0:
               if(this.incorrect == 0){
                 return 10;
-              } else if( this.incorrectAnswer == 1) {
+              } else if( this.incorrect == 1) {
                 return 5;
-              } else if(this.incorrectAnswer == 2){
+              } else if(this.incorrect == 2){
                 return 2.5;
               } 
               return 0;
@@ -123,9 +123,9 @@ export default {
           case 1:
               if(this.incorrect == 0){
                 return 20;
-              } else if( this.incorrectAnswer == 1) {
+              } else if( this.incorrect == 1) {
                 return 10;
-              } else if(this.incorrectAnswer == 2){
+              } else if(this.incorrect == 2){
                 return 5;
               } 
               return 0;
@@ -133,9 +133,9 @@ export default {
           case 2:
               if(this.incorrect == 0){
                 return 30;
-              } else if( this.incorrectAnswer == 1) {
+              } else if( this.incorrect == 1) {
                 return 15;
-              } else if(this.incorrectAnswer == 2){
+              } else if(this.incorrect == 2){
                 return 7.5;
               } 
               return 0;
