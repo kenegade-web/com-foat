@@ -28,7 +28,10 @@
         <div class="lg:text-2xl text-1xl max-w-3xl lg:mt-12 text-center text-black mt-4 lg:w-10/12 mx-auto h-24 lg:h-32" >
           <div :class="{hidden: !questionActive || isAnswered }" class="animated fadeInDown ">{{ currentQuestion }}</div>      
         </div>
-        <div class="flex justify-center w-full overflow-y-hidden h-52 lg:h-65 pt-8 -mt-8">
+        <div class="relative flex justify-center w-full overflow-y-hidden h-52 lg:h-65 pt-8 -mt-8">
+          <!-- This div covers up the questions so they are not clickable while the answers are showing -->
+          <div v-if="!this.clickable" class="absolute opacity-0 cover h-full w-full z-30"></div>
+          <!-- //This div covers up the questions so they are not clickable while the answers are showing -->
           <UiCard v-for="(item, index) in answerArray" :key="index" :class="{'margintop': initial}" class="card-wrap w-1/3 mx-auto relative z-20 mt-0" ref="card" :renderedText="item[0]" :renderedCorrect="item[1]" @cardClicked="processClickedCard" @cardsFlipped="setCardState" @changeFace="changeCardFace" ></UiCard>
         </div>
         <div class="flex absolute bottom-0">
@@ -108,31 +111,36 @@ export default {
       points(){
         switch(this.round){
           case 0:
-            return Math.round(10 * this.multiplier);
+              if(this.incorrect == 0){
+                return 10;
+              } else if( this.incorrectAnswer == 1) {
+                return 5;
+              } else if(this.incorrectAnswer == 2){
+                return 2.5;
+              } 
+              return 0;
             break;
           case 1:
-            return Math.round(20 * this.multiplier);
+              if(this.incorrect == 0){
+                return 20;
+              } else if( this.incorrectAnswer == 1) {
+                return 10;
+              } else if(this.incorrectAnswer == 2){
+                return 5;
+              } 
+              return 0;
             break;
           case 2:
-            return Math.round(30 * this.multiplier);
+              if(this.incorrect == 0){
+                return 30;
+              } else if( this.incorrectAnswer == 1) {
+                return 15;
+              } else if(this.incorrectAnswer == 2){
+                return 7.5;
+              } 
+              return 0;
             break;
         } 
-      },
-      multiplier(){
-         switch(this.incorrect){
-          case 0:
-            return 1;
-            break;
-          case 1:
-            return .5;
-            break;
-          case 2:
-            return .333333333333333;
-            break;
-          default:
-            return 0;
-            break;
-         }
       }
     },
   methods: {
@@ -144,7 +152,7 @@ export default {
           this.isHidden = false;
         }, 800);
         if(this.$parent.initial){
-          this.cardSwitch = gsap.to('.card-wrap', {css:{marginTop: '35%'}, stagger: .2, ease:"back.in", onComplete:function(){
+          this.cardSwitch = gsap.to('.card-wrap', { css:{marginTop: '35%'}, stagger: .2, ease:"back.in", onComplete:function(){
               thisObj.initial = false;
               thisObj.resetCards();
           }})
@@ -209,13 +217,13 @@ export default {
     setCardState(){
       ///SHOW THE QUESTION AFTER THE CARDS FLIP FOR THE FIRST TIME
       this.questionActive = true;
-      this.clickable = !this.clickable;
+      // this.clickable = !this.clickable;
     },
     processClickedCard(clickCorrect){
+      this.clickable = false;
       this.$refs.overlay.response = this.answerResponse;
       if(clickCorrect){
         this.correctAnswer();
-        //this.changeCardFace();
       } else {
         this.incorrectAnswer();
       }

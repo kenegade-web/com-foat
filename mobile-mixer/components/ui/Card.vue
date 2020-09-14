@@ -1,6 +1,6 @@
 <template>
 <div class="">
-     <div :class="{'cursor-pointer': active}" class="relative card mt-4 mx-auto" :data-category = "renderedCategory" :data-qid = "renderedQid" @click="onCardClick"  >
+     <div class="relative card mt-4 mx-auto cursor-pointer" :data-category = "renderedCategory" :data-qid = "renderedQid" @click="onCardClick"  >
          <div class="absolute card-back mx-auto w-full z-20 w-full" style="background-image:url('imgs/card-back.png')"></div>
          <div class="flex card-front mx-auto w-full z-20 w-full" style="background-image:url('imgs/card-front.png')">
             <img class="-mt-5 absolute eval-icon lg-8 h-8 lg:h-12 lg:w-12 mx-auto z-50" :class="{hidden:!isAnswered || !isCorrect}" src="imgs/correct.png" alt="">
@@ -42,25 +42,25 @@
                     "points": this.renderedPoints,   
                     "correct": this.renderedCorrect,   
                 },
-                forward:this.$parent.forward
+                forward:this.$parent.forward,
+                
             }
         },
         methods:{
             onCardClick(event){
-                if(this.active){
-                    this.flipCard();
-                    this.$emit('cardClicked', this.answerCorrect);
-                    this.isAnswered = true;
-                    this.isCorrect = this.answerCorrect;
-                }
+                this.flipCard();
+                this.$emit('cardClicked', this.answerCorrect);
+                this.isAnswered = true;
+                this.isCorrect = this.answerCorrect;
             },
 
             flipCard(){
                 let thisObj = this;
+                console.log('flipping')
                 gsap.to('.card', .5, {css:{rotationY:"90"}, onComplete:()=>{
                     thisObj.$emit('changeFace');
                     gsap.to('.card', .5, {delay:.05, css:{rotationY:"0"},  onComplete:()=>{
-                        this.$emit('cardsFlipped')
+                         this.$emit('cardsFlipped');
                     }});
                 }});
             },
@@ -70,17 +70,19 @@
                  if(newState==true){
                     gsap.set('.card-back', {css:{rotationY:-180}});
                     gsap.set('.card-front', {css:{rotationY:0}});
+                    this.$parent.clickable = false;
                 } else {
                     gsap.set('.card-back', {css:{rotationY:0}});
                     gsap.set('.card-front', {css:{rotationY:-180}});
+                    this.$parent.clickable = true;
                 }              
             }
         },
-        computed:{
-           active(){
-               return this.$parent.clickable;
-           }
-        }
+        // computed:{
+        // //    active(){
+        // //        return this.$parent.clickable;
+        // //    }
+        // }
     }
 </script>
 
