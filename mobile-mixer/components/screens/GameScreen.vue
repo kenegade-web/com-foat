@@ -1,27 +1,7 @@
 <template>
   <div
   :class="{ hidden: isHidden }" class="animated fadeIn relative flex-wrap flex h-full mx-auto w-full lg:pt-12 pb-12" >
-    <div
-      class="md:mt-6 w-full w-5 h-8 lg:h-auto mt-3 text-white flex justify-evenly text-2xl lg:text-3xl" :class="{ hidden: gameHidden }"
-    >
-      <div
-        class="text-center w-36 bg-black rounded-full lg:pt-1"
-        style="min-width: 250px;"
-      >
-        {{ this.$parent.points }} Miles
-      </div>
-      <div
-        class="bg-black text-center w-48 lg:w-auto rounded-full h-8 lg:h-auto"
-        style="min-width: 250px;"
-      >
-       <div class="battery-wrap flex h-full overflow-hidden">
-         <img class="animated zoomInLeft mx-auto my-auto w-12 lg:w-20" v-if="this.battery == 3" src="imgs/battery-full.png" alt="">
-          <img class="animated fadeIn mx-auto my-auto w-12 lg:w-20" v-else-if="this.battery == 2" src="imgs/battery-med.png" alt="">
-         <img class="animate-ping fadeIn mx-auto my-auto w-12 lg:w-20" v-else-if="this.battery == 1" src="imgs/battery-low.png" alt="">
-         <img class="animated zoomInDown mx-auto my-auto w-12 lg:w-20" v-else src="imgs/battery-empty.png" alt=""> 
-       </div>
-      </div>
-    </div>
+    <UiHud></UiHud>
     <div class="mx-auto h-full my-auto w-full">
       <UiOverlay ref="overlay" @overlay-clicked="nextState"></UiOverlay>
       <div class="game-wrap" :class="{'invisible':gameHidden}">
@@ -60,6 +40,7 @@ export default {
       gameHidden:false,
       round:0,
       currentQuestionNum: 0,
+      questionsPerRound:5,
       currentAnswer: '',
       questions: Array,
       messages: Array,
@@ -252,12 +233,12 @@ export default {
       this.$parent.points += this.points
     },
     nextState(){
-      if(this.currentQuestionNum == 2 && this.round == 2){
+      if(this.currentQuestionNum == Math.round(this.questionsPerRound-1) && this.round == 2){
         this.$refs.overlay.exiting = true;
         setTimeout(() => {
           this.changeState('results');
         }, 1000);
-      } else if (this.currentQuestionNum == 2)
+      } else if (this.currentQuestionNum == Math.round(this.questionsPerRound-1))
       {
         this.$refs.overlay.exiting = true;
         setTimeout(() => {
