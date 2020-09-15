@@ -1,7 +1,7 @@
 <template>
   <div
   :class="{ hidden: isHidden }" class="animated fadeIn relative flex-wrap flex h-full mx-auto w-full lg:pt-12 pb-12" >
-    <UiHud></UiHud>
+    <UiHud ref="hud"></UiHud>
     <div class="mx-auto h-full my-auto w-full">
       <UiOverlay ref="overlay" @overlay-clicked="nextState"></UiOverlay>
       <div class="game-wrap" :class="{'invisible':gameHidden}">
@@ -50,7 +50,6 @@ export default {
       incorrect:0,
       questionActive: false,
       cardSwitch: gsap.timeline(),
-      battery:3,
       clickable:false,
       isAnswered: false,
       changeQuestion:false,
@@ -145,7 +144,7 @@ export default {
           this.$refs.overlay.entering = false;
           this.newRound = false;
           this.changeQuestion = false;
-          this.battery = 3;
+          this.$ref.hud.battery = 3;
           this.resetCards();
         }
     },
@@ -212,7 +211,7 @@ export default {
     },
     incorrectAnswer(){
       this.incorrect = this.incorrect>2 ? 3 : this.incorrect+1;
-      this.battery--;
+      this.$ref.hud.battery--;
       setTimeout(() => {
         this.cardSwitch.play()
       }, 1500);
@@ -255,7 +254,7 @@ export default {
           this.newRound = false
           this.$refs.overlay.header= "WAY TO GO!";  
         }
-        this.battery = 3;
+        this.$ref.hud.battery = 3;
         this.incorrect = 0;
         this.changeQuestion = false;
         this.resetCards();

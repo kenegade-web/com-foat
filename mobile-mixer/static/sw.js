@@ -14,16 +14,16 @@ workbox.precaching.precacheAndRoute([
     "revision": "461cde00d9abb1f9f6748f19ac8f34f3"
   },
   {
-    "url": "/mobile-mixer/game/_nuxt/index.0a83d57.js",
-    "revision": "b3f72944d16fe691fd72eeaa201f7941"
-  },
-  {
     "url": "/mobile-mixer/game/_nuxt/index.4de34c0.css",
     "revision": "60e943421f5611fb478b900b059d7dcb"
   },
   {
-    "url": "/mobile-mixer/game/_nuxt/runtime.20557fd.js",
-    "revision": "8040a4a244716505650cd45d3f9a90bf"
+    "url": "/mobile-mixer/game/_nuxt/index.59a26dc.js",
+    "revision": "e57b4ee4a7905bcfb2ff7fbf1d03670e"
+  },
+  {
+    "url": "/mobile-mixer/game/_nuxt/runtime.ffe6b4c.js",
+    "revision": "a7ca861f1ccad57d96a3c7ca0cbf51ce"
   },
   {
     "url": "/mobile-mixer/game/_nuxt/vendors~app.c854c4e.css",
