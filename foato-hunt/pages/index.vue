@@ -1,5 +1,5 @@
 <template>
-  <div class="max-w-screen px-12">
+  <div class="max-w-screen">
     <div>
       <ScreensGameScreen />
     </div>

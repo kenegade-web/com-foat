@@ -6,12 +6,8 @@
 @import 'components';
 @import 'cards';
 body {
-    @apply xfinity-brown;
-}
-
-.bg-holder-hero {
-    background-image: url('/imgs/bg.jpg');
-    @apply .bg-cover .bg-center;
+    @apply xfinity-brown .bg-cover .bg-top .bg-no-repeat;
+    background-image: url('/imgs/bg_674204638.jpg');
 }
 
 .tan-grad-light {

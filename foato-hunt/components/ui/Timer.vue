@@ -1,17 +1,17 @@
 <template>
-    <div class="border-2 border-blue-500 rounded-full h-12 bg-white" style="min-width: 250px;">
-        <div class="flex bg-blue-300 border-2 border-white h-full rounded-full timer-inner w-100 justify-evenly">
-            <div class="bg-red-500 border-r-2 border-right border-white my-auto w-1/12 rounded-l-full" style="height: 80%;"></div>
-            <div class="bg-red-500 border-r-2 border-right border-white my-auto w-1/12" style="height: 80%;"></div>
-            <div class="bg-red-500 border-r-2 border-right border-white my-auto w-1/12" style="height: 80%;"></div>
-            <div class="bg-red-500 border-r-2 border-right border-white my-auto w-1/12" style="height: 80%;"></div>
-            <div class="bg-red-500 border-r-2 border-right border-white my-auto w-1/12" style="height: 80%;"></div>
-            <div class="bg-red-500 border-r-2 border-right border-white my-auto w-1/12" style="height: 80%;"></div>
-            <div class="bg-red-500 border-r-2 border-right border-white my-auto w-1/12" style="height: 80%;"></div>
-            <div class="bg-red-500 border-r-2 border-right border-white my-auto w-1/12" style="height: 80%;"></div>
-            <div class="bg-red-500 border-r-2 border-right border-white my-auto w-1/12" style="height: 80%;"></div>
-            <div class="bg-red-500 border-r-2 border-right border-white my-auto w-1/12" style="height: 80%;"></div>
-            <div class="bg-red-500 my-auto w-1/12 rounded-r-full" style="height: 80%;"></div>
+    <div class="border-2 border-gray-600 rounded-full h-12 bg-white" style="min-width: 250px;">
+        <div class="flex bg-white h-full rounded-full timer-inner w-100 justify-evenly">
+            <div class="bg-blue-500 border-r-2 border-right border-blue-500 my-auto w-1/12 rounded-l-full" style="height: 80%;"></div>
+            <div class="bg-blue-500 border-r-2 border-right border-blue-500 my-auto w-1/12" style="height: 80%;"></div>
+            <div class="bg-blue-500 border-r-2 border-right border-blue-500 my-auto w-1/12" style="height: 80%;"></div>
+            <div class="bg-blue-500 border-r-2 border-right border-blue-500 my-auto w-1/12" style="height: 80%;"></div>
+            <div class="bg-blue-500 border-r-2 border-right border-blue-500 my-auto w-1/12" style="height: 80%;"></div>
+            <div class="bg-blue-500 border-r-2 border-right border-blue-500 my-auto w-1/12" style="height: 80%;"></div>
+            <div class="bg-blue-500 border-r-2 border-right border-blue-500 my-auto w-1/12" style="height: 80%;"></div>
+            <div class="bg-blue-500 border-r-2 border-right border-blue-500 my-auto w-1/12" style="height: 80%;"></div>
+            <div class="bg-blue-500 border-r-2 border-right border-blue-500 my-auto w-1/12" style="height: 80%;"></div>
+            <div class="bg-blue-500 border-r-2 border-right border-blue-500 my-auto w-1/12" style="height: 80%;"></div>
+            <div class="bg-blue-500 my-auto w-1/12 rounded-r-full" style="height: 80%;"></div>
         </div>  
     </div>  
 </template>

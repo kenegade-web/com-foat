@@ -40,7 +40,7 @@ export default {
       gameHidden:false,
       round:0,
       currentQuestionNum: 0,
-      questionsPerRound:5,
+      questionsPerRound:3,
       currentAnswer: '',
       questions: Array,
       messages: Array,
@@ -93,31 +93,31 @@ export default {
         switch(this.round){
           case 0:
               if(this.incorrect == 0){
-                return 10;
+                return 25;
               } else if( this.incorrect == 1) {
-                return 5;
+                return 15;
               } else if(this.incorrect == 2){
-                return 2.5;
+                return 5;
               } 
               return 0;
             break;
           case 1:
               if(this.incorrect == 0){
-                return 20;
+                return 30;
               } else if( this.incorrect == 1) {
-                return 10;
+                return 20
               } else if(this.incorrect == 2){
-                return 5;
+                return 10;
               } 
               return 0;
             break;
           case 2:
               if(this.incorrect == 0){
-                return 30;
+                return 45;
               } else if( this.incorrect == 1) {
-                return 15;
+                return 30;
               } else if(this.incorrect == 2){
-                return 7.5;
+                return 15;
               } 
               return 0;
             break;
