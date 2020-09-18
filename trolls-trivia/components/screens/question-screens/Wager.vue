@@ -34,7 +34,7 @@
                     </p>
                     <div class="w-full  mx-auto text-white text-center mt-2 relative  mx-auto">
                         <h4 class="h4">ENTER POINTS</h4>
-                        <input v-model="wager" type="number" min="0" :max="wagerablePoints" class="block font-bold mx-auto px-5 h-12 text-1xl pt-2 mt-1 mb-2 text-center text-gray-900 w-76" />
+                        <input v-model="wager"  type="number" min="0" ref="wagerInput" v-on:keyup.69="clearInput" :max="wagerablePoints" class="block font-bold mx-auto px-5 h-12 text-1xl pt-2 mt-1 mb-2 text-center text-gray-900 w-76" />
                         <div class="bg-blue-500 w-4/5 lg:w-3/5 mx-auto mb-3 rounded" v-if="showError">Sorry, you can only wager up to  {{ wagerablePoints }} points.</div>
                     </div>
 
@@ -210,6 +210,9 @@
                     thisObj.isAnswer = true;
                 }, 900);
             },
+            clearInput(){
+                this.$refs.wagerInput.value = '';
+            }
         },
 
     }
