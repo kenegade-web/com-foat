@@ -105,7 +105,7 @@ module.exports = {
     axios: {},
     router: {
         base: process.env.NODE_ENV === 'production' ?
-            '/mobile-mixer/game' : '/'
+            '/your-wireless/game' : '/'
     },
     generate: {
         dir: 'game',
