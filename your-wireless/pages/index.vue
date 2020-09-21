@@ -4,7 +4,7 @@
             <div class="my-auto h-screen lg:mx-auto w-full" style="max-height: 600px; max-width: 1090px;">
               <ScreensIntroScreen class="lg:py-20" ref="intro"></ScreensIntroScreen>
               <ScreensInstructionsScreen class="lg:py-20" ref="instructions"></ScreensInstructionsScreen>
-              <ScreensGameScreen ref="game"></ScreensGameScreen> 
+              <ScreensGameScreen ref="game" @response="setGA"></ScreensGameScreen> 
               <ScreensResultsScreen ref="results"></ScreensResultsScreen> 
             </div>
           </div>
@@ -52,7 +52,7 @@
 
         gaData:{
           event:'GameAnswer',
-          category:'Mobile Mixer Questions Answered',
+          category:'Your Wireless Questions Answered',
           qid:'',
           response:'',
           value:0,
@@ -87,18 +87,23 @@
         },
     },
     methods:{
+        setGA(gaInfo){
+          this.gaData.qid = gaInfo.qid;
+          this.gaData.response = gaInfo.response;
+          this.gaData.value = gaInfo.value;
+          this.pushGa()
+        },
         pushGa(){
           if(this.state == 'game' || this.state == 'reset' ){
-            //dataLayer.push(this.gaData);
+            dataLayer.push(this.gaData);
           } else {
             let results ={
               event:'GameEnd',
-              gameId:'GameEnd - TT200502',
+              gameId:'GameEnd - YourWireless-102020',
               numCorrect: this.numCorrect+"/"+this.questionsAnswered,
-              timeleft:'Time Left:'+this.globalTimer,
-              value:this.totalPoints,
+              value:this.points,
             }
-            //dataLayer.push(results);
+            dataLayer.push(results);
           }
         },
 
@@ -132,16 +137,11 @@
                     break;
 
                 case 'results':
-                  //this.pushGa();\
+                    this.pushGa();
                     this.$refs.game.isHidden = true;
                     this.$refs.intro.isHidden = true;
                     this.$refs.instructions.isHidden = true;
                     this.$refs.results.isHidden = false;
-                    // this.$refs.reportingComponent.total.score = this.finalPoints;
-                    // this.$refs.reportingComponent.total.result = this.result;
-                    // this.$refs.reportingComponent.total.achievement = this.achievement;
-                    // this.$refs.reportingComponent.reportFinal();
-
                     break;
 
                  case "reset":

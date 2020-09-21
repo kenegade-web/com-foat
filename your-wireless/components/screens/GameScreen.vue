@@ -55,12 +55,14 @@ export default {
       changeQuestion:false,
       forward:true,
       initial:true,
-      newRound:false
+      newRound:false,
+      gaInfo:{}
     }
   },
   computed: {
       currentQuestion(){
         if(this.questions[0]){
+          this.gaInfo.id = this.questions[this.currentQuestionNum]["qid"]
           return this.questions[this.currentQuestionNum]["question"]
         }
       },
@@ -200,8 +202,19 @@ export default {
       this.questionActive = true;
       // this.clickable = !this.clickable;
     },
-    processClickedCard(clickCorrect){
+    setGA(clickCorrect, clickText){
+      this.gaInfo.qid = this.questions[this.currentQuestionNum]["qid"];
+      this.gaInfo.response = clickText;
+      this.gaInfo.value = clickCorrect ? 1:0;
+      this.$emit('response', this.gaInfo);
+    },
+    processClickedCard(clickCorrect, clickText){
       this.clickable = false;
+
+      //pass data for tracking
+      this.setGA(clickCorrect, clickText);
+
+      //set up the response for the overlay
       this.$refs.overlay.response = this.answerResponse;
       if(clickCorrect){
         this.correctAnswer();
@@ -228,8 +241,15 @@ export default {
       }, 2000);
 
       this.changeQuestion = true;
+      
       //score the correct answer
       this.$parent.points += this.points
+      //updated the tracking for first answer tracking
+      this.$parent.questionsAnswered ++;
+      //updated the tracking for first answer tracking
+      if(this.incorrect == 0){
+        this.$parent.numCorrect++;
+      }
     },
     nextState(){
       if(this.currentQuestionNum == Math.round(this.questionsPerRound-1) && this.round == 2){

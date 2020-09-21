@@ -49,7 +49,7 @@
         methods:{
             onCardClick(event){
                 this.flipCard();
-                this.$emit('cardClicked', this.answerCorrect);
+                this.$emit('cardClicked', this.answerCorrect, this.renderedText);
                 this.isAnswered = true;
                 this.isCorrect = this.answerCorrect;
             },
