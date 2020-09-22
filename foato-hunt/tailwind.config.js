@@ -32,11 +32,11 @@ module.exports = {
                 '96': '24rem',
             },
             fontSize: {
-                '1xl': '1.2em',
-                '7xl': '4.5em',
-                '8xl': '5em',
-                '9xl': '5.5em',
-                '10xl': '6em',
+                '1xl': '1.2rem',
+                '7xl': '4.5rem',
+                '8xl': '5rem',
+                '9xl': '5.5rem',
+                '10xl': '6rem',
             },
             backgroundColor: {
                 'bg-red-900': "#c53030"

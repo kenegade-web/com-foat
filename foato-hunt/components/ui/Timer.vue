@@ -1,5 +1,5 @@
 <template>
-    <div class="border-2 border-gray-600 rounded-full h-12 bg-white" style="min-width: 250px;">
+    <div class="border-2 border-gray-600 rounded-full h-10 lg:h-12 px-1 lg:px-0 bg-white" style="min-width: 250px;">
         <div class="flex bg-white h-full rounded-full timer-inner w-100 justify-evenly">
             <div class="bg-blue-500 border-r-2 border-right border-blue-500 my-auto w-1/12 rounded-l-full" style="height: 80%;"></div>
             <div class="bg-blue-500 border-r-2 border-right border-blue-500 my-auto w-1/12" style="height: 80%;"></div>

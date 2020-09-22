@@ -1,9 +1,9 @@
 <template>
 
     <div
-      class="absolute bg-blue-500 bottom-0 w-full text-white py-4" :class="{ hidden: this.$parent.gameHidden }"
+      class="absolute bg-blue-500 w-full text-white py-2 lg:py-4 footer" :class="{ hidden: this.$parent.gameHidden }"
     >
-      <div class="max-w-6xl mx-auto px-6 text-base text-white my-auto lg:text-2xl lg:pt-1">{{copy}}</div>
+      <div class="max-w-6xl mx-auto px-6 text-base text-white my-auto lg:text-1xl lg:pt-1 text-center">{{copy}}</div>
     </div>
     
 </template>
@@ -21,3 +21,10 @@
         }
     }
 </script>
+<style lang="scss" scoped>
+  .footer{
+    @media screen and (min-height:715px) {
+      @apply .bottom-0;
+    }
+  }
+</style>

@@ -125,7 +125,7 @@
             "options": [
                 ["4 Unlimited Lines", false],
                 ["10 GB Shared Data ", false],
-                ["Unlimited<br>Shared", true]
+                ["Unlimited<br>+<br>10 GB Shared", true]
             ],
             "response": "Pete does not need Unlimited for all four lines ($180), and 10 GB is not enough data for the whole family. Mixing two Unlimited lines ($90) with 3 GB of Shared Data ($30) will provide a total savings of $60 a month!"
         }]
