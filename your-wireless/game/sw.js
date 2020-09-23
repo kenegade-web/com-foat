@@ -14,16 +14,16 @@ workbox.precaching.precacheAndRoute([
     "revision": "461cde00d9abb1f9f6748f19ac8f34f3"
   },
   {
-    "url": "/your-wireless/game/_nuxt/index.014d7f4.js",
-    "revision": "b4162d272bb1f7bd49da73ef77eaf0e3"
-  },
-  {
     "url": "/your-wireless/game/_nuxt/index.97aa360.css",
     "revision": "a92288132f7c35982144c25b588ce2bf"
   },
   {
-    "url": "/your-wireless/game/_nuxt/runtime.ff2b1a7.js",
-    "revision": "722b2491cbefc5720f4e04f4d138c10e"
+    "url": "/your-wireless/game/_nuxt/index.dabd3f3.js",
+    "revision": "c086c9bb56b83c6465eac2b10ab8557b"
+  },
+  {
+    "url": "/your-wireless/game/_nuxt/runtime.1f56a3b.js",
+    "revision": "01394c2add4198007d6e7dce2854f0c4"
   },
   {
     "url": "/your-wireless/game/_nuxt/vendors~app.9ec1405.js",

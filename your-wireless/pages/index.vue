@@ -126,6 +126,7 @@
                     break;
 
                 case "game":
+                    xurealEX.gameEventStart();
                     this.$refs.game.isHidden = false;
                     this.$refs.game.gameHidden = false;
                     this.$refs.game.initialize();
@@ -138,6 +139,7 @@
 
                 case 'results':
                     this.pushGa();
+                    xurealEX.gameEventOver(this.points, this.numCorrect, this.questionsAnswered);
                     this.$refs.game.isHidden = true;
                     this.$refs.intro.isHidden = true;
                     this.$refs.instructions.isHidden = true;
