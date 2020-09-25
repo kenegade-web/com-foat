@@ -1,22 +1,37 @@
 <template>
-    <div class="hitspot bg-black absolute z-20" :class="{highlight:clicked}" :style="'width:'+options.w+'; height:'+ options.h+'; top:'+options.t+ '; left:'+options.l +';'" @click="goodClick(this, options.id, options.label)"></div>
+    <div class="hitspot absolute z-20"  :style="'width:'+ boundaries.w+'; height:'+ boundaries.h+'; top:'+boundaries.t+ '; left:'+boundaries.l +'; transform: rotateZ('+ boundaries.z +'deg);'" @click="goodClick()">
+        <img v-if="clicked && boundaries.shape == 'rectangle'" src="/imgs/green-circle-rect.svg" class="h-full w-full" alt="green circle">
+        <img v-if="clicked && boundaries.shape == 'square'" src="/imgs/green-circle-square.svg" class="h-full w-full" alt="green circle">
+    </div>
 </template>
 
 <script>
+    
     export default {
         props:{
-            options:Object
+            label:String,
+            id:Number,
         },
         data () {
            return {
-               clicked:false
            }
         },
-        methods:{
-            goodClick(e,id, label){
-                this.clicked = true;
-                this.clicked ? null : this.$emit('goodClick', id, label);
+        computed:{
+            clicked(){
+                return this.$store.state.game.photoBank[this.photoId][this.id].found ? true : false
             },
+            photoId(){
+                return this.$store.state.game.currentPhoto
+            },
+            boundaries(){
+                 return this.$store.state.game.photoBank[this.photoId][this.id].boundaries
+            }
+        },
+        methods:{
+            goodClick(){
+                this.clicked ? null : this.$store.dispatch('game/photoClick', {id:this.id, label:this.label}) 
+                this.$store.state.game.differencesFound == this.$store.state.game.totalDifferences ? this.$store.dispatch('game/roundEnd') : null
+            }
         }
     }
 </script>

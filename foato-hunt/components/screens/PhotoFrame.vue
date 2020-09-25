@@ -1,37 +1,47 @@
 <template>
     <div
-      class="frame w-full lg:h-auto text-white flex justify-evenly text-1xl lg:text-3xl py-6 " :class="{ hidden: this.$parent.gameHidden }"
+      class="frame relative flex w-full text-white flex justify-evenly py-2 lg:py-6 " ref="frame" :class="{ hidden: this.$parent.gameHidden }"
     >
-
-      <div class="lg:w-1/2 w-full bg-black">
-        <UiPhoto :photoId = "this.photoId" version=1 @goodClick="correct"  @badClick="incorrect" />
+      <img class="absolute w-16 z-20" :src="'/imgs/red-x.svg'" v-if="this.error" :style="'top:'+xspot.y+ '; left:'+xspot.x +';'">
+      <UiGameStartCountdown v-if="!playing"/>
+      <div class="lg:w-1/2 w-full bg-gray-900">
+        <UiPhoto class="animated slideInLeft" :class="{ hidden: !playing }" :photoId = "currentPhoto" version=1 @badClick="frameTopOffset" />
       </div>
-      <div class="lg:w-1/2 w-full bg-black">
-        <UiPhoto :photoId = "this.photoId" version=2 @goodClick="correct"  @badClick="incorrect" />
+      <div class="lg:w-1/2 w-full bg-gray-900">
+        <UiPhoto class="animated slideInRight" :class="{ hidden: !playing }" :photoId = "currentPhoto" version=2  @badClick="frameTopOffset" />
       </div>
+      <UiFooter v-if="playing"/>
     </div>
     
 </template>
-local
 <script>
     export default {
         props:{
         },
         data () {
-           return {
-             photoId : '102020-01'
-           }
+           return { 
+
+            }
         },
         computed:{
-        },
-        mounted() {
+          currentPhoto(){
+            return this.$store.state.game.currentPhoto
+          },
+          playing(){
+            return this.$store.state.game.playing
+          },
+          xspot(){
+            return this.$store.state.game.xspot
+          },
+          error(){
+            return this.$store.state.game.error
+          }
         },
         methods:{
-          correct(id, label){
-            console.log('good click' + label)
-          },
-          incorrect(){
-            console.log('bad click');
+          frameTopOffset(){
+            // 2*this.$refs.frame.offsetTop;
+            this.$store.commit('game/ERROR_SET_FRAMETOP', (this.$refs.frame.offsetTop))
+            // this.$store.state.game.frameTop = 2*this.$refs.frame.offsetTop;
           }
         }
     }

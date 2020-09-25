@@ -23,8 +23,6 @@
 </script>
 <style lang="scss" scoped>
   .footer{
-    @media screen and (min-height:715px) {
-      @apply .bottom-0;
-    }
-  }
+      bottom:-50px;
+ }
 </style>

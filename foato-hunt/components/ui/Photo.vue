@@ -1,12 +1,13 @@
 <template>
 
     <div class="relative">
-        <div class="max-w-6xl z-10 mx-auto text-base text-white my-auto lg:text-2xl lg:pt-1 cursor-pointer">
-          <div  >
-              <UiHitspot v-for="hitspot in hitspots" :key="hitspot.id" :options="hitspot"/>
+        <div class="z-10 cursor-pointer bg-white">
+          <div>
+              <UiHitspot v-for="hitspot in hitspots" :key="hitspot.id" :id="hitspot.id" :label="hitspot.label"/>
             <!-- <div class="hitspot bg-black absolute z-20" :class="{highlight:hitspot.clicked}" :style="'width:'+hitspot.w+'; height:'+ hitspot.h+'; top:'+hitspot.t+ '; left:'+hitspot.l +';'" @click="$set(hitspot, 'clicked', !hitspot.null); goodClick(this, hitspot.id, hitspot.label)"></div> -->
           </div>
-            <img class="w-100" :src="'/imgs/photos/' + photoId + '/'+version+'.jpg'" alt="" @click="badClick">
+  
+            <img class="w-100 mx-auto" :src="'/imgs/photos/' + photoId + '/'+version+'.jpg'" alt="" @click="badClick">
         </div>
     </div>
     
@@ -15,37 +16,32 @@
 <script>
     export default {
         props:{
-            photoId:String,
             version: String
         },
         data () {
            return {
-                hitspots:[
-                    {
-                        id:1,
-                        label:'cat',
-                        w: '20%',
-                        h:'13%',
-                        t: '14%',
-                        l: '49.4%'
-                    },
-                    {
-                        id:2,
-                        label:'shirt',
-                        w: '31%',
-                        h:'40%',
-                        t: '60%',
-                        l: '.4%'
-                    },
-                ]
+               payload:{
+                   x:0,
+                   y:0
+               }
            }
         },
-        methods:{
-            goodClick(e,id, label){
-                this.$emit('goodClick', id, label);
+        computed:{
+             photoId(){
+                return this.$store.state.game.currentPhoto
             },
-            badClick(){
-                this.$emit('badClick');
+            hitspots(){
+                return this.$store.state.game.photoBank[this.photoId]
+            },
+        },
+        methods:{
+            badClick(e){
+                ///FRAMETOP IS ACTUALLY SET IN THE PARENT PHOTOFRAME COMPONENT USNG THIS "BADCLICK EMISSION"
+                this.$emit('badClick')
+
+                this.payload.x = (e.pageX - 30)+'px'
+                this.payload.y = (e.pageY - this.$store.state.game.frameTop)+'px'
+                this.$store.dispatch('game/clickBad', this.payload)
             },
         }
     }

@@ -15,9 +15,12 @@
             </div>
           </div>
           <div class="bg-black flex px-3 rounded-full text-center w-2/5">
-            <img class="animated zoomInLeft mx-auto my-auto lg:w-8" v-if="this.hints == 3" src="imgs/shield.svg" alt="">
-            <img class="animated zoomInLeft mx-auto my-auto lg:w-8" v-if="this.hints == 3" src="imgs/shield.svg" alt="">
-            <img class="animated zoomInLeft mx-auto my-auto lg:w-8" v-if="this.hints == 3" src="imgs/shield.svg" alt="">
+            <img @click = "showHint()" class="animated zoomIn mx-auto my-auto lg:w-10 cursor-pointer" v-if="this.hints > 2" src="imgs/glass.svg" alt="">
+            <img @click = "showHint()" class="animated zoomIn mx-auto my-auto lg:w-10 cursor-pointer" v-if="this.hints > 1" src="imgs/glass.svg" alt="">
+            <img @click = "showHint()" class="animated zoomIn mx-auto my-auto lg:w-10 cursor-pointer" v-if="this.hints > 0" src="imgs/glass.svg" alt="">
+            <img @click = "showHint()" class="animated zoomIn mx-auto my-auto lg:w-10 cursor-pointer" v-if="this.hints < 1" src="imgs/red-x.svg" alt="">
+            <img @click = "showHint()" class="animated zoomIn mx-auto my-auto lg:w-10 cursor-pointer" v-if="this.hints < 2" src="imgs/red-x.svg" alt="">
+            <img @click = "showHint()" class="animated zoomIn mx-auto my-auto lg:w-10 cursor-pointer" v-if="this.hints < 3" src="imgs/red-x.svg" alt="">
           </div>
         </div>
       </div>
@@ -37,6 +40,13 @@
                 round:1,
 
            }
+        },
+        methods:{
+          showHint(){
+            console.log('hint')
+              this.hints--
+              this.$store.dispatch('game/giveHint')
+          }
         }
     }
 </script>

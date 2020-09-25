@@ -1,77 +1,62 @@
 <template>
-    <div class="border-2 border-gray-600 rounded-full h-10 lg:h-12 px-1 lg:px-0 bg-white" style="min-width: 250px;">
-        <div class="flex bg-white h-full rounded-full timer-inner w-100 justify-evenly">
-            <div class="bg-blue-500 border-r-2 border-right border-blue-500 my-auto w-1/12 rounded-l-full" style="height: 80%;"></div>
-            <div class="bg-blue-500 border-r-2 border-right border-blue-500 my-auto w-1/12" style="height: 80%;"></div>
-            <div class="bg-blue-500 border-r-2 border-right border-blue-500 my-auto w-1/12" style="height: 80%;"></div>
-            <div class="bg-blue-500 border-r-2 border-right border-blue-500 my-auto w-1/12" style="height: 80%;"></div>
-            <div class="bg-blue-500 border-r-2 border-right border-blue-500 my-auto w-1/12" style="height: 80%;"></div>
-            <div class="bg-blue-500 border-r-2 border-right border-blue-500 my-auto w-1/12" style="height: 80%;"></div>
-            <div class="bg-blue-500 border-r-2 border-right border-blue-500 my-auto w-1/12" style="height: 80%;"></div>
-            <div class="bg-blue-500 border-r-2 border-right border-blue-500 my-auto w-1/12" style="height: 80%;"></div>
-            <div class="bg-blue-500 border-r-2 border-right border-blue-500 my-auto w-1/12" style="height: 80%;"></div>
-            <div class="bg-blue-500 border-r-2 border-right border-blue-500 my-auto w-1/12" style="height: 80%;"></div>
-            <div class="bg-blue-500 my-auto w-1/12 rounded-r-full" style="height: 80%;"></div>
+    <div class="relative border-4 bg-black border-gray-700 rounded-full h-10 lg:h-12 px-1 lg:px-0 overflow-hidden" style="min-width: 250px; max-width:450px">
+        <div class="flex h-full rounded-full timer-inner w-100 justify-evenly">
+            <div class="bg-none border-r-2 border-right border-white my-auto z-20 rounded-l-full" style="height: 60%; width:10%"></div>
+            <div class="bg-none border-r-2 border-right border-white my-auto z-20" style="height: 60%; width:10%"></div>
+            <div class="bg-none border-r-2 border-right border-white my-auto z-20" style="height: 60%; width:10%"></div>
+            <div class="bg-none border-r-2 border-right border-white my-auto z-20" style="height: 60%; width:10%"></div>
+            <div class="bg-none border-r-2 border-right border-white my-auto z-20" style="height: 60%; width:10%"></div>
+            <div class="bg-none border-r-2 border-right border-white my-auto z-20" style="height: 60%; width:10%"></div>
+            <div class="bg-none border-r-2 border-right border-white my-auto z-20" style="height: 60%; width:10%"></div>
+            <div class="bg-none border-r-2 border-right border-white my-auto z-20" style="height: 60%; width:10%"></div>
+            <div class="bg-none border-r-2 border-right border-white my-auto z-20" style="height: 60%; width:10%"></div>
+            <div class="bg-none my-auto z-20 rounded-r-full" style="height: 60%; width:10%"></div>
         </div>  
+            <div class="absolute bg-blue-500 h-full z-10 top-0" :style="'width: ' + parseInt(this.timerWidth) + '%'"></div>
     </div>  
 </template>
 
 <script>
     export default {
-        props:{
-            isStreaking:Boolean,
-        },
         data () {
            return {
-                timeRemaining: 0,
                 timeStart:Object,
-                quizTimer: Object
+                gameTimer: null
            }
         },
         computed:{
-           currentTimer(){
-                return (parseFloat(this.currentTime)/parseFloat(this.timerInSec)) * 100;
-           }
+          timerRunning(){
+            return this.$store.state.game.timerRunning
+          },
+          timeRemaining(){
+            return this.$store.state.game.timeLeft
+          },
+          totalTime(){
+            return this.$store.state.game.totalTime
+          },
+          timerWidth(){
+            return Math.round((this.timeRemaining/this.totalTime)*100)
+          }
         },
         mounted() {
-            console.log('currentTimer ' + parseInt(this.currentTimer) );
+          console.log('currentTimer:' + this.timeRemaining );
+          //this.goTime()
+        },
+        watch:{
+            timeRemaining:function(val){
+                val == 0 ? this.$store.dispatch('game/timesUp') : null
+            },
         },
         methods:{
-          goTime() {
-            this.timeStart = new Date().getTime()
-            this.quizTimer = setInterval(this.setTimer, 1)
-            this.focusInput()
-          },
-          setTimer() {
-            const u = new Date().getTime()
-            this.t = 60000 - (u - this.timeStart) // 1:30
-            // this.t = 9000000 - (u - this.timeStart); // ~30min testing time
-            const milliseconds = Math.floor((this.t / 10) % 100)
-            const seconds = Math.floor((this.t / 1000) % 60)
-            const minutes = Math.floor((this.t / 1000 / 60) % 60)
-            this.elapsedTime = {
-              total: this.t,
-              minutes,
-              seconds,
-              milliseconds,
-            }
-
-            if (this.t > 0 && this.questions.length >= 1) {
-              this.updateTime()
-            } else {
-              console.log('time up')
-              this.stopTimer()
-            }
-          },
-          updateTime() {
-            
-          },
-          startTimer() {
-            this.timerThread = setInterval(this.updateTime, 10)
-          },
-          stopTimer() {
-            clearInterval(this.quizTimer)
-          },
+          // goTime() {
+          //   this.gameTimer = setInterval(this.countdown, 1000)
+          // },
+          // countdown() {
+          //   this.$store.commit('game/COUNTDOWN')
+          // },
+          // stopTimer() {
+          //   clearInterval(this.gameTimer)
+          // },
         }
     }
 </script>

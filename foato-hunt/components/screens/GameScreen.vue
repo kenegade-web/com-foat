@@ -2,10 +2,8 @@
     <div
       class="bg-white w-full justify-evenly text-2xl lg:text-3xl" :class="{ hidden: this.$parent.gameHidden }"
     >
-      <UiHud/>
+      <UiHud ref="hud"/>
       <ScreensPhotoFrame/>
-      <UiFooter/>
-      
     </div>
     
 </template>
