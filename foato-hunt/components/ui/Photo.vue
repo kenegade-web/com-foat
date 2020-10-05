@@ -18,6 +18,9 @@
         props:{
             version: String
         },
+        mounted(){
+            console.log('photo Mounted')
+        },
         data () {
            return {
                payload:{
@@ -27,12 +30,19 @@
            }
         },
         computed:{
-             photoId(){
-                return this.$store.state.game.currentPhoto
+            photoId(){
+                return this.$store.state.game.photoBank[this.$store.state.game.currentPhoto].file
             },
             hitspots(){
-                return this.$store.state.game.photoBank[this.photoId]
+                return this.$store.state.game.photoBank[this.$store.state.game.currentPhoto].hitspots
             },
+            yOffset(){
+                return this.$store.state.game.frameTop
+            },
+            currentPhoto(){
+                return this.$store.state.game.currentPhoto
+            }
+
         },
         methods:{
             badClick(e){
@@ -40,7 +50,7 @@
                 this.$emit('badClick')
 
                 this.payload.x = (e.pageX - 30)+'px'
-                this.payload.y = (e.pageY - this.$store.state.game.frameTop)+'px'
+                this.payload.y = (e.pageY - this.yOffset)+'px'
                 this.$store.dispatch('game/clickBad', this.payload)
             },
         }

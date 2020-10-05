@@ -11,7 +11,7 @@
         <div class="flex h-10 lg:h-12 justify-end">
           <div class="flex w-1/3 bg-black text-center rounded-full mx-2 h-full" style="font-size: 1.5rem;">
             <div class="m-auto pt-1">
-            {{ this.$parent.$parent.miles }} Miles
+            {{ this.score }} Miles
             </div>
           </div>
           <div class="bg-black flex px-3 rounded-full text-center w-2/5">
@@ -40,6 +40,11 @@
                 round:1,
 
            }
+        },
+        computed:{
+          score(){
+            return Math.ceil(this.$store.state.game.score.total)
+          }
         },
         methods:{
           showHint(){

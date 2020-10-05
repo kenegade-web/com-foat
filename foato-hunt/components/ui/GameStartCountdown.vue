@@ -13,7 +13,6 @@
         mounted(){
             this.timer = setInterval(() => {
                 this.seconds--
-                
                 ;
             }, 1000);
         },

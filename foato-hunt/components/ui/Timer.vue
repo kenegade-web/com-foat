@@ -32,10 +32,13 @@
             return this.$store.state.game.timeLeft
           },
           totalTime(){
-            return this.$store.state.game.totalTime
+            return this.$store.state.game.timeTotal
           },
           timerWidth(){
             return Math.round((this.timeRemaining/this.totalTime)*100)
+          },
+          gameState(){
+            return this.$store.state.game.gameState
           }
         },
         mounted() {
@@ -44,7 +47,8 @@
         },
         watch:{
             timeRemaining:function(val){
-                val == 0 ? this.$store.dispatch('game/timesUp') : null
+              
+                val == 0 && this.gameState == 'playing' ? (this.$store.dispatch('game/timerZero'), console.log('timercall:' + this.gameState)) : null
             },
         },
         methods:{
