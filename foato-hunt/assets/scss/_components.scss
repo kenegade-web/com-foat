@@ -29,7 +29,6 @@ button,
 }
 
 .pill-button {
-    @apply text-1xl w-2/5 pt-2 pb-1 cursor-pointer;
-    border-radius: 20px;
-    max-height: 40px;
+    @apply cursor-pointer;
+    border-radius: 30px;
 }

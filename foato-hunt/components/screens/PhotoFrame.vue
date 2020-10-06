@@ -45,6 +45,9 @@
           roundNew(){
             return this.$store.state.game.gameState == 'roundNew'
           },
+          gameEnd(){
+            return this.$store.state.game.gameState == 'gameEnd'
+          },
           roundSuccess(){
             return this.$store.state.game.roundSuccess
           },
@@ -61,6 +64,7 @@
           currentPhoto:function(){
             this.componentKey += 1;
             console.log('rerender - frame')
+            this.roundTransition = false
               //this.$forceUpdate();
               // this.reRenderPhoto()
           }

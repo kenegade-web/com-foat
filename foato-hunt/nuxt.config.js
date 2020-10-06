@@ -73,6 +73,14 @@ module.exports = {
                 prefix: 'Screens'
             },
             {
+                path: '~/components/screens/outro',
+                prefix: 'ScreensOutro'
+            },
+            {
+                path: '~/components/screens/intro',
+                prefix: 'ScreensIntro'
+            },
+            {
                 path: '~/components/ui',
                 prefix: 'Ui'
             }
@@ -105,7 +113,7 @@ module.exports = {
     axios: {},
     router: {
         base: process.env.NODE_ENV === 'production' ?
-            '/mobile-mixer/game' : '/'
+            '/foato-hunt/game' : '/'
     },
     generate: {
         dir: 'game',

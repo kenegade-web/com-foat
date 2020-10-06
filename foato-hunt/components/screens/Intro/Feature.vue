@@ -1,0 +1,36 @@
+<template>
+    <div
+      class="py-2 lg:py-6" 
+    >
+        <div class="">
+            <div class="flex justify-center text-white w-full" >
+                <div class="my-auto w-full">
+                    <img class="mx-auto" style="max-width:650px" src="/imgs/foato-logo.svg" alt="Foato Logo">
+                </div>
+            </div>
+            <div class="flex justify-center text-white w-3/4 mx-auto text-center mt-10" >
+                <p class="text-3xl">Race against the clock to spot 5 differences in 3 photos to earn 300 Miles!</p>
+            </div>
+        </div>
+    </div>
+    
+</template>
+<script>
+    export default {
+        props:{
+        },
+        data () {
+           return { 
+           
+            }
+        },
+        computed:{
+        },
+        watch:{
+         
+        },
+        methods:{
+
+        }
+    }
+</script>

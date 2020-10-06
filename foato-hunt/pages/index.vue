@@ -1,7 +1,8 @@
 <template>
-  <div class="max-w-screen">
+  <div class="w-full max-w-screen" :class="{'my-auto':this.gameState == 'intro' || this.gameState == 'outro'}">
     <div>
-      <ScreensGameScreen class="animated fadeInDown"/>
+      <ScreensIntroOutro class="animated fadeIn" v-if="this.gameState == 'intro' || this.gameState == 'outro'"/>
+      <ScreensGameScreen class="animated fadeInDown" v-else/>
     </div>
   </div>
 </template>
@@ -17,22 +18,22 @@ export default {
       gameState(){
         return this.$store.state.game.gameState
       }
-    },
-     watch:{
-       gameState:function(val){
-         console.log(val)
-         switch(val){
-          case 'game':
-            break
-          case 'intro':
-            break
-          case 'roundEnd':
-            break
-          case 'endGame':
-            break
-         }
-       }
-     }
+    }
+    //  watch:{
+    //    gameState:function(val){
+    //      console.log(val)
+    //      switch(val){
+    //       case 'game':
+    //         break
+    //       case 'intro':
+    //         break
+    //       case 'roundEnd':
+    //         break
+    //       case 'endGame':
+    //         break
+    //      }
+    //    }
+     //}
 }
 </script>
 

@@ -3,7 +3,7 @@ export const state = () => ({
     differencesRemaining: [1, 2, 3, 4, 5],
     error: false,
     frameTop: 0,
-    gameState: 'game',
+    gameState: 'outro',
     hintsremaining: 3,
     photoBank: {
         0: {
@@ -147,6 +147,77 @@ export const state = () => ({
                     }
                 }
             }
+        },
+        2: {
+            'file': '102020-01',
+            'copy': 'Our advanced motion sensors can detect the difference between a human intruder and man’s best friend.',
+            'hitspots': {
+                '1': {
+                    id: 1,
+                    found: false,
+                    label: 'switch',
+                    boundaries: {
+                        w: '6%',
+                        h: '9%',
+                        t: '11%',
+                        l: '28.4%',
+                        z: '-9',
+                        shape: 'square'
+                    }
+                },
+                '2': {
+                    id: 2,
+                    found: false,
+                    label: 'tail',
+                    boundaries: {
+                        w: '9%',
+                        h: '19%',
+                        t: '70%',
+                        l: '29.4%',
+                        z: '-14',
+                        shape: 'square'
+                    }
+                },
+                '3': {
+                    id: 3,
+                    found: false,
+                    label: 'shield',
+                    boundaries: {
+                        w: '6%',
+                        h: '9.4%',
+                        t: '44%',
+                        l: '89.4%',
+                        z: '38',
+                        shape: 'square'
+                    }
+                },
+                '4': {
+                    id: 4,
+                    found: false,
+                    label: 'cat',
+                    boundaries: {
+                        w: '4.8%',
+                        h: '11%',
+                        t: '0%',
+                        l: '82%',
+                        z: '0',
+                        shape: 'square'
+                    }
+                },
+                '5': {
+                    id: 5,
+                    found: false,
+                    label: 'outlet',
+                    boundaries: {
+                        w: '6.4%',
+                        h: '8%',
+                        t: '61.4%',
+                        l: '4.1%',
+                        z: '-109',
+                        shape: 'square'
+                    }
+                }
+            }
         }
     },
     playing: false,
@@ -181,14 +252,14 @@ export const state = () => ({
 })
 
 export const mutations = {
-    START_GAME(state, commit) {
+    GAME_START(state, commit) {
         state.playing = true
         state.gameState = 'playing'
         state.quizTimer = setInterval(() => {
-            commit('GAMETIMER')
+            commit('GAME_TIMER')
         }, 1000);
     },
-    GAMETIMER(state) {
+    GAME_TIMER(state) {
         state.timeLeft--
             state.timeLeft <= 0 ? (
                 clearInterval(state.timeDrain),
@@ -198,9 +269,14 @@ export const mutations = {
                 console.log('done')
             ) : null
     },
+    GAME_END(state) {
+        state.gameState = 'gameEnd'
+        state.timeLeftRound = state.timeLeft
+        state.roundSuccess = state.timeLeftRound > 0 ? true : false
+    },
     TIMER_DRAIN(state, commit) {
         state.timeDrain = state.roundSuccess ? setInterval(() => {
-            commit('GAMETIMER', commit)
+            commit('GAME_TIMER', commit)
             commit('SCORE_TIME_BONUS')
         }, 30) : null
     },
@@ -213,7 +289,7 @@ export const mutations = {
         this.dispatch('game/roundCheck')
     },
     ROUND_CHECK(state) {
-        console.log('clicked')
+        console.log('clicked' + state.round)
         state.differencesRemaining.length == 0 ? (this.dispatch('game/roundEnd')) : null
     },
     ROUND_END(state) {
@@ -245,7 +321,6 @@ export const mutations = {
         state.gameState = 'roundReady'
     },
     SCORE_UPDATE(state, commit) {
-        console.log(state.timeLeft)
         state.score.total += 15
     },
     SCORE_TIME_BONUS(state, commit) {
@@ -254,8 +329,11 @@ export const mutations = {
                 // state.score.total += (state.timeLeft)
         state.timeLeft < 55 ? state.score.total += scoreIncrement : null
     },
+    SET_STATE_GAME(state) {
+        state.gameState = 'game'
+    },
     SHOW_HINT(state) {
-        state.photoBank[state.currentPhoto][state.differencesRemaining[0]].found = true
+        state.photoBank[state.currentPhoto].hitspots[state.differencesRemaining[0]].found = true
         state.differencesRemaining.shift()
     },
     ERROR_SET_X_SPOT(state, payload) {
@@ -277,14 +355,16 @@ export const mutations = {
 
 export const actions = {
     startGame({ commit }) {
-        commit('START_GAME', commit)
+        commit('GAME_START', commit)
     },
     clickBad({ commit }, payload) {
         commit('ERROR_SET_X_SPOT', payload)
         commit('TIME_PENALTY')
         commit('ERROR_SHOW', commit)
     },
-
+    setGameReady({ commit }) {
+        commit('SET_STATE_GAME')
+    },
     setFrameOffSet({ commit }, offset) {
         commit('ERROR_SET_FRAMETOP', offset)
     },
@@ -300,11 +380,16 @@ export const actions = {
     },
     roundEnd({ commit }) {
         commit("ROUND_END")
+        console.log('round end')
         setTimeout(() => {
-            console.log('drain it!')
             commit("TIMER_DRAIN", commit)
-            commit('ROUND_NEW', commit)
         }, 3000); //commit("TIMER_DRAIN", commit)
+        state.round > 1 ? setTimeout(() => {
+                commit('GAME_END', commit)
+            }, 3000) :
+            setTimeout(() => {
+                commit('ROUND_NEW', commit)
+            }, 3000)
     },
     timerZero({ commit }) {
         commit("ROUND_FAIL")
