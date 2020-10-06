@@ -150,17 +150,17 @@ export const state = () => ({
         },
         2: {
             'file': '102020-03',
-            'copy': 'Xfinity Home Cameras let you see what’s happening live. You can check in from anywhere in real time!',
+            'copy': 'You can activate everything you need for bedtimes, wake-up and more with a single command.',
             'hitspots': {
                 '1': {
                     id: 1,
                     found: false,
-                    label: 'cat',
+                    label: 'painting',
                     boundaries: {
-                        w: '20%',
-                        h: '13%',
-                        t: '14%',
-                        l: '49.4%',
+                        w: '15%',
+                        h: '8%',
+                        t: '44%',
+                        l: '51.4%',
                         z: '0',
                         shape: 'rectangle'
                     }
@@ -168,12 +168,12 @@ export const state = () => ({
                 '2': {
                     id: 2,
                     found: false,
-                    label: 'shirt',
+                    label: 'cushion',
                     boundaries: {
-                        w: '31%',
-                        h: '40%',
-                        t: '60%',
-                        l: '.4%',
+                        w: '20%',
+                        h: '35%',
+                        t: '70%',
+                        l: '55%',
                         z: '0',
                         shape: 'square'
                     }
@@ -181,70 +181,71 @@ export const state = () => ({
                 '3': {
                     id: 3,
                     found: false,
-                    label: 'fruit',
+                    label: 'watch',
                     boundaries: {
-                        w: '4%',
-                        h: '8%',
-                        t: '33%',
-                        l: '93.4%',
+                        w: '5%',
+                        h: '9%',
+                        t: '55%',
+                        l: '30%',
                         z: '0',
                         shape: 'square'
                     }
-                },
+                },              
                 '4': {
                     id: 4,
                     found: false,
-                    label: 'card',
+                    label: 'lightbulb',
                     boundaries: {
-                        w: '12.5%',
-                        h: '11%',
-                        t: '77%',
-                        l: '57.4%',
+                        w: '4.5%',
+                        h: '10%',
+                        t: '43%',
+                        l: '36%',
                         z: '0',
-                        shape: 'rectangle'
+                        shape: 'square'
                     }
                 },
                 '5': {
                     id: 5,
                     found: false,
-                    label: 'chair',
+                    label: 'pants',
                     boundaries: {
                         w: '19.5%',
-                        h: '9%',
-                        t: '34%',
-                        l: '26.4%',
-                        z: '-8',
-                        shape: 'rectangle'
+                        h: '40%',
+                        t: '65%',
+                        l: '12%',
+                        z: '0',
+                        shape: 'square'
                     }
                 }
+                
             }
         },
         3: {
             'file': '102020-04',
-            'copy': 'We can integrate your existing system with our advanced technology!*',
+            'copy': 'Xfinity Home Indoor / Outdoor Cameras have easy self-installation – customers can hook them up at their convenience.',
             'hitspots': {
                 '1': {
                     id: 1,
                     found: false,
-                    label: 'cat',
+                    label: 'handle',
                     boundaries: {
-                        w: '20%',
-                        h: '13%',
-                        t: '14%',
-                        l: '49.4%',
+                        w: '5.5%',
+                        h: '10%',
+                        t: '46%',
+                        l: '46.5%',
                         z: '0',
-                        shape: 'rectangle'
+                        shape: 'square'
                     }
                 },
                 '2': {
                     id: 2,
                     found: false,
-                    label: 'shirt',
+                    label: 'flamingo',
                     boundaries: {
-                        w: '31%',
-                        h: '40%',
-                        t: '60%',
-                        l: '.4%',
+                        w: '8%',
+                        h: '14%',
+                        t: '58%',
+                        l: '23%',
                         z: '0',
                         shape: 'square'
                     }
@@ -252,12 +253,12 @@ export const state = () => ({
                 '3': {
                     id: 3,
                     found: false,
-                    label: 'fruit',
+                    label: 'shutters',
                     boundaries: {
-                        w: '4%',
-                        h: '8%',
-                        t: '33%',
-                        l: '93.4%',
+                        w: '6%',
+                        h: '32%',
+                        t: '31.5%',
+                        l: '92.4%',
                         z: '0',
                         shape: 'square'
                     }
@@ -265,12 +266,12 @@ export const state = () => ({
                 '4': {
                     id: 4,
                     found: false,
-                    label: 'card',
+                    label: 'welcome-mat',
                     boundaries: {
-                        w: '12.5%',
+                        w: '25%',
                         h: '11%',
-                        t: '77%',
-                        l: '57.4%',
+                        t: '65%',
+                        l: '40%',
                         z: '0',
                         shape: 'rectangle'
                     }
@@ -278,16 +279,16 @@ export const state = () => ({
                 '5': {
                     id: 5,
                     found: false,
-                    label: 'chair',
+                    label: 'cat',
                     boundaries: {
-                        w: '19.5%',
-                        h: '9%',
-                        t: '34%',
-                        l: '26.4%',
-                        z: '-8',
-                        shape: 'rectangle'
+                        w: '6%',
+                        h: '5%',
+                        t: '50%',
+                        l: '55%',
+                        z: '0',
+                        shape: 'square'
                     }
-                }
+                },
             }
         },
         4: {
@@ -297,25 +298,25 @@ export const state = () => ({
                 '1': {
                     id: 1,
                     found: false,
-                    label: 'cat',
+                    label: 'candle',
                     boundaries: {
-                        w: '20%',
-                        h: '13%',
-                        t: '14%',
-                        l: '49.4%',
+                        w: '10%',
+                        h: '20%',
+                        t: '60%',
+                        l: '20%',
                         z: '0',
-                        shape: 'rectangle'
+                        shape: 'square'
                     }
                 },
                 '2': {
                     id: 2,
                     found: false,
-                    label: 'shirt',
+                    label: 'book',
                     boundaries: {
-                        w: '31%',
-                        h: '40%',
-                        t: '60%',
-                        l: '.4%',
+                        w: '15%',
+                        h: '20%',
+                        t: '65%',
+                        l: '-5%',
                         z: '0',
                         shape: 'square'
                     }
@@ -323,12 +324,12 @@ export const state = () => ({
                 '3': {
                     id: 3,
                     found: false,
-                    label: 'fruit',
+                    label: 'lightswitch',
                     boundaries: {
-                        w: '4%',
-                        h: '8%',
-                        t: '33%',
-                        l: '93.4%',
+                        w: '9%',
+                        h: '18%',
+                        t: '50%',
+                        l: '55%',
                         z: '0',
                         shape: 'square'
                     }
@@ -336,26 +337,26 @@ export const state = () => ({
                 '4': {
                     id: 4,
                     found: false,
-                    label: 'card',
+                    label: 'wallet',
                     boundaries: {
                         w: '12.5%',
-                        h: '11%',
-                        t: '77%',
-                        l: '57.4%',
+                        h: '14%',
+                        t: '80%',
+                        l: '33%',
                         z: '0',
-                        shape: 'rectangle'
+                        shape: 'square'
                     }
                 },
                 '5': {
                     id: 5,
                     found: false,
-                    label: 'chair',
+                    label: 'picture',
                     boundaries: {
                         w: '19.5%',
-                        h: '9%',
-                        t: '34%',
-                        l: '26.4%',
-                        z: '-8',
+                        h: '11%',
+                        t: '32%',
+                        l: '-5%',
+                        z: '0',
                         shape: 'rectangle'
                     }
                 }
@@ -368,25 +369,25 @@ export const state = () => ({
                 '1': {
                     id: 1,
                     found: false,
-                    label: 'cat',
+                    label: 'basketball',
                     boundaries: {
-                        w: '20%',
-                        h: '13%',
-                        t: '14%',
-                        l: '49.4%',
+                        w: '4%',
+                        h: '8%',
+                        t: '50%',
+                        l: '22%',
                         z: '0',
-                        shape: 'rectangle'
+                        shape: 'square'
                     }
                 },
                 '2': {
                     id: 2,
                     found: false,
-                    label: 'shirt',
+                    label: 'pants',
                     boundaries: {
-                        w: '31%',
-                        h: '40%',
-                        t: '60%',
-                        l: '.4%',
+                        w: '10%',
+                        h: '25%',
+                        t: '55%',
+                        l: '38%',
                         z: '0',
                         shape: 'square'
                     }
@@ -394,12 +395,12 @@ export const state = () => ({
                 '3': {
                     id: 3,
                     found: false,
-                    label: 'fruit',
+                    label: 'car',
                     boundaries: {
-                        w: '4%',
-                        h: '8%',
-                        t: '33%',
-                        l: '93.4%',
+                        w: '35%',
+                        h: '55%',
+                        t: '20%',
+                        l: '74%',
                         z: '0',
                         shape: 'square'
                     }
@@ -407,27 +408,27 @@ export const state = () => ({
                 '4': {
                     id: 4,
                     found: false,
-                    label: 'card',
+                    label: 'bow',
                     boundaries: {
-                        w: '12.5%',
-                        h: '11%',
-                        t: '77%',
-                        l: '57.4%',
+                        w: '4%',
+                        h: '8%',
+                        t: '25%',
+                        l: '52%',
                         z: '0',
-                        shape: 'rectangle'
+                        shape: 'square'
                     }
                 },
                 '5': {
                     id: 5,
                     found: false,
-                    label: 'chair',
+                    label: 'trashcan',
                     boundaries: {
-                        w: '19.5%',
-                        h: '9%',
-                        t: '34%',
-                        l: '26.4%',
-                        z: '-8',
-                        shape: 'rectangle'
+                        w: '7%',
+                        h: '15%',
+                        t: '38%',
+                        l: '10%',
+                        z: '0',
+                        shape: 'square'
                     }
                 }
             }
@@ -439,66 +440,66 @@ export const state = () => ({
                 '1': {
                     id: 1,
                     found: false,
-                    label: 'cat',
+                    label: 'backpack',
                     boundaries: {
-                        w: '20%',
-                        h: '13%',
-                        t: '14%',
-                        l: '49.4%',
+                        w: '15%',
+                        h: '20%',
+                        t: '79%',
+                        l: '33%',
                         z: '0',
-                        shape: 'rectangle'
+                        shape: 'square'
                     }
                 },
                 '2': {
                     id: 2,
                     found: false,
-                    label: 'shirt',
+                    label: 'window',
                     boundaries: {
-                        w: '31%',
-                        h: '40%',
-                        t: '60%',
+                        w: '20%',
+                        h: '65%',
+                        t: '35%',
                         l: '.4%',
-                        z: '0',
+                        z: '4',
                         shape: 'square'
                     }
                 },
                 '3': {
                     id: 3,
                     found: false,
-                    label: 'fruit',
+                    label: 'hairclip',
                     boundaries: {
                         w: '4%',
                         h: '8%',
-                        t: '33%',
-                        l: '93.4%',
-                        z: '0',
+                        t: '51%',
+                        l: '52%',
+                        z: '25',
                         shape: 'square'
                     }
                 },
                 '4': {
                     id: 4,
                     found: false,
-                    label: 'card',
+                    label: 'hinge',
                     boundaries: {
-                        w: '12.5%',
+                        w: '6%',
                         h: '11%',
-                        t: '77%',
-                        l: '57.4%',
+                        t: '90%',
+                        l: '24%',
                         z: '0',
-                        shape: 'rectangle'
+                        shape: 'square'
                     }
                 },
                 '5': {
                     id: 5,
                     found: false,
-                    label: 'chair',
+                    label: 'hinge-moved',
                     boundaries: {
-                        w: '19.5%',
+                        w: '5%',
                         h: '9%',
-                        t: '34%',
-                        l: '26.4%',
-                        z: '-8',
-                        shape: 'rectangle'
+                        t: '49%',
+                        l: '24%',
+                        z: '-2',
+                        shape: 'square'
                     }
                 }
             }
@@ -581,12 +582,12 @@ export const state = () => ({
                 '1': {
                     id: 1,
                     found: false,
-                    label: 'cat',
+                    label: 'lamp',
                     boundaries: {
-                        w: '20%',
-                        h: '13%',
-                        t: '14%',
-                        l: '49.4%',
+                        w: '5%',
+                        h: '7%',
+                        t: '65%',
+                        l: '38%',
                         z: '0',
                         shape: 'rectangle'
                     }
@@ -594,25 +595,25 @@ export const state = () => ({
                 '2': {
                     id: 2,
                     found: false,
-                    label: 'shirt',
+                    label: 'hedge-left',
                     boundaries: {
-                        w: '31%',
-                        h: '40%',
-                        t: '60%',
-                        l: '.4%',
-                        z: '0',
+                        w: '10%',
+                        h: '10%',
+                        t: '80%',
+                        l: '30%',
+                        z: '-2',
                         shape: 'square'
                     }
                 },
                 '3': {
                     id: 3,
                     found: false,
-                    label: 'fruit',
+                    label: 'person',
                     boundaries: {
                         w: '4%',
-                        h: '8%',
-                        t: '33%',
-                        l: '93.4%',
+                        h: '12%',
+                        t: '65%',
+                        l: '59%',
                         z: '0',
                         shape: 'square'
                     }
@@ -620,31 +621,32 @@ export const state = () => ({
                 '4': {
                     id: 4,
                     found: false,
-                    label: 'card',
+                    label: 'hedge-right',
                     boundaries: {
-                        w: '12.5%',
+                        w: '10%',
                         h: '11%',
-                        t: '77%',
-                        l: '57.4%',
+                        t: '79%',
+                        l: '47.6%',
                         z: '0',
-                        shape: 'rectangle'
+                        shape: 'square'
                     }
                 },
                 '5': {
                     id: 5,
                     found: false,
-                    label: 'chair',
+                    label: 'chimney',
                     boundaries: {
-                        w: '19.5%',
+                        w: '5%',
                         h: '9%',
-                        t: '34%',
-                        l: '26.4%',
-                        z: '-8',
-                        shape: 'rectangle'
+                        t: '37%',
+                        l: '30.4%',
+                        z: '-6',
+                        shape: 'square'
                     }
                 }
             }
         },
+     
     },
     playing: false,
     results: {
@@ -663,6 +665,7 @@ export const state = () => ({
     },
     quizTimer: null,
     timeDrain: null,
+    // TESTING ROUNDS
     round: 1,
     roundScore: 100,
     roundSuccess: false,
@@ -707,6 +710,8 @@ export const mutations = {
     RESULTS_UPDATE(state, payload) {
         state.differencesRemaining.splice(state.differencesRemaining.indexOf(payload.id), 1)
         state.photoBank[state.currentPhoto].hitspots[payload.id].found = true
+        console.log(state.photoBank[state.currentPhoto].hitspots[payload.id].label);
+        console.log(state.photoBank[state.currentPhoto].hitspots[payload.id].boundaries);
         this.dispatch('game/roundCheck')
     },
     ROUND_CHECK(state) {
