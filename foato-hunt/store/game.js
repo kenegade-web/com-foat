@@ -147,7 +147,504 @@ export const state = () => ({
                     }
                 }
             }
-        }
+        },
+        2: {
+            'file': '102020-03',
+            'copy': 'Xfinity Home Cameras let you see what’s happening live. You can check in from anywhere in real time!',
+            'hitspots': {
+                '1': {
+                    id: 1,
+                    found: false,
+                    label: 'cat',
+                    boundaries: {
+                        w: '20%',
+                        h: '13%',
+                        t: '14%',
+                        l: '49.4%',
+                        z: '0',
+                        shape: 'rectangle'
+                    }
+                },
+                '2': {
+                    id: 2,
+                    found: false,
+                    label: 'shirt',
+                    boundaries: {
+                        w: '31%',
+                        h: '40%',
+                        t: '60%',
+                        l: '.4%',
+                        z: '0',
+                        shape: 'square'
+                    }
+                },
+                '3': {
+                    id: 3,
+                    found: false,
+                    label: 'fruit',
+                    boundaries: {
+                        w: '4%',
+                        h: '8%',
+                        t: '33%',
+                        l: '93.4%',
+                        z: '0',
+                        shape: 'square'
+                    }
+                },
+                '4': {
+                    id: 4,
+                    found: false,
+                    label: 'card',
+                    boundaries: {
+                        w: '12.5%',
+                        h: '11%',
+                        t: '77%',
+                        l: '57.4%',
+                        z: '0',
+                        shape: 'rectangle'
+                    }
+                },
+                '5': {
+                    id: 5,
+                    found: false,
+                    label: 'chair',
+                    boundaries: {
+                        w: '19.5%',
+                        h: '9%',
+                        t: '34%',
+                        l: '26.4%',
+                        z: '-8',
+                        shape: 'rectangle'
+                    }
+                }
+            }
+        },
+        3: {
+            'file': '102020-04',
+            'copy': 'We can integrate your existing system with our advanced technology!*',
+            'hitspots': {
+                '1': {
+                    id: 1,
+                    found: false,
+                    label: 'cat',
+                    boundaries: {
+                        w: '20%',
+                        h: '13%',
+                        t: '14%',
+                        l: '49.4%',
+                        z: '0',
+                        shape: 'rectangle'
+                    }
+                },
+                '2': {
+                    id: 2,
+                    found: false,
+                    label: 'shirt',
+                    boundaries: {
+                        w: '31%',
+                        h: '40%',
+                        t: '60%',
+                        l: '.4%',
+                        z: '0',
+                        shape: 'square'
+                    }
+                },
+                '3': {
+                    id: 3,
+                    found: false,
+                    label: 'fruit',
+                    boundaries: {
+                        w: '4%',
+                        h: '8%',
+                        t: '33%',
+                        l: '93.4%',
+                        z: '0',
+                        shape: 'square'
+                    }
+                },
+                '4': {
+                    id: 4,
+                    found: false,
+                    label: 'card',
+                    boundaries: {
+                        w: '12.5%',
+                        h: '11%',
+                        t: '77%',
+                        l: '57.4%',
+                        z: '0',
+                        shape: 'rectangle'
+                    }
+                },
+                '5': {
+                    id: 5,
+                    found: false,
+                    label: 'chair',
+                    boundaries: {
+                        w: '19.5%',
+                        h: '9%',
+                        t: '34%',
+                        l: '26.4%',
+                        z: '-8',
+                        shape: 'rectangle'
+                    }
+                }
+            }
+        },
+        4: {
+            'file': '102020-05',
+            'copy': 'You can set schedules for your thermostat based on your routine in the Xfinity Home app and save on your energy bill.',
+            'hitspots': {
+                '1': {
+                    id: 1,
+                    found: false,
+                    label: 'cat',
+                    boundaries: {
+                        w: '20%',
+                        h: '13%',
+                        t: '14%',
+                        l: '49.4%',
+                        z: '0',
+                        shape: 'rectangle'
+                    }
+                },
+                '2': {
+                    id: 2,
+                    found: false,
+                    label: 'shirt',
+                    boundaries: {
+                        w: '31%',
+                        h: '40%',
+                        t: '60%',
+                        l: '.4%',
+                        z: '0',
+                        shape: 'square'
+                    }
+                },
+                '3': {
+                    id: 3,
+                    found: false,
+                    label: 'fruit',
+                    boundaries: {
+                        w: '4%',
+                        h: '8%',
+                        t: '33%',
+                        l: '93.4%',
+                        z: '0',
+                        shape: 'square'
+                    }
+                },
+                '4': {
+                    id: 4,
+                    found: false,
+                    label: 'card',
+                    boundaries: {
+                        w: '12.5%',
+                        h: '11%',
+                        t: '77%',
+                        l: '57.4%',
+                        z: '0',
+                        shape: 'rectangle'
+                    }
+                },
+                '5': {
+                    id: 5,
+                    found: false,
+                    label: 'chair',
+                    boundaries: {
+                        w: '19.5%',
+                        h: '9%',
+                        t: '34%',
+                        l: '26.4%',
+                        z: '-8',
+                        shape: 'rectangle'
+                    }
+                }
+            }
+        },
+        5: {
+            'file': '102020-06',
+            'copy': ' Did you forget to lock the door on your way out? Double check or lock remotely if you have to with the Xfinity Home app.',
+            'hitspots': {
+                '1': {
+                    id: 1,
+                    found: false,
+                    label: 'cat',
+                    boundaries: {
+                        w: '20%',
+                        h: '13%',
+                        t: '14%',
+                        l: '49.4%',
+                        z: '0',
+                        shape: 'rectangle'
+                    }
+                },
+                '2': {
+                    id: 2,
+                    found: false,
+                    label: 'shirt',
+                    boundaries: {
+                        w: '31%',
+                        h: '40%',
+                        t: '60%',
+                        l: '.4%',
+                        z: '0',
+                        shape: 'square'
+                    }
+                },
+                '3': {
+                    id: 3,
+                    found: false,
+                    label: 'fruit',
+                    boundaries: {
+                        w: '4%',
+                        h: '8%',
+                        t: '33%',
+                        l: '93.4%',
+                        z: '0',
+                        shape: 'square'
+                    }
+                },
+                '4': {
+                    id: 4,
+                    found: false,
+                    label: 'card',
+                    boundaries: {
+                        w: '12.5%',
+                        h: '11%',
+                        t: '77%',
+                        l: '57.4%',
+                        z: '0',
+                        shape: 'rectangle'
+                    }
+                },
+                '5': {
+                    id: 5,
+                    found: false,
+                    label: 'chair',
+                    boundaries: {
+                        w: '19.5%',
+                        h: '9%',
+                        t: '34%',
+                        l: '26.4%',
+                        z: '-8',
+                        shape: 'rectangle'
+                    }
+                }
+            }
+        },
+        6: {
+            'file': '102020-07',
+            'copy': 'Xfinity Home Cameras let you see what’s happening live. You can check in from anywhere in real time!',
+            'hitspots': {
+                '1': {
+                    id: 1,
+                    found: false,
+                    label: 'cat',
+                    boundaries: {
+                        w: '20%',
+                        h: '13%',
+                        t: '14%',
+                        l: '49.4%',
+                        z: '0',
+                        shape: 'rectangle'
+                    }
+                },
+                '2': {
+                    id: 2,
+                    found: false,
+                    label: 'shirt',
+                    boundaries: {
+                        w: '31%',
+                        h: '40%',
+                        t: '60%',
+                        l: '.4%',
+                        z: '0',
+                        shape: 'square'
+                    }
+                },
+                '3': {
+                    id: 3,
+                    found: false,
+                    label: 'fruit',
+                    boundaries: {
+                        w: '4%',
+                        h: '8%',
+                        t: '33%',
+                        l: '93.4%',
+                        z: '0',
+                        shape: 'square'
+                    }
+                },
+                '4': {
+                    id: 4,
+                    found: false,
+                    label: 'card',
+                    boundaries: {
+                        w: '12.5%',
+                        h: '11%',
+                        t: '77%',
+                        l: '57.4%',
+                        z: '0',
+                        shape: 'rectangle'
+                    }
+                },
+                '5': {
+                    id: 5,
+                    found: false,
+                    label: 'chair',
+                    boundaries: {
+                        w: '19.5%',
+                        h: '9%',
+                        t: '34%',
+                        l: '26.4%',
+                        z: '-8',
+                        shape: 'rectangle'
+                    }
+                }
+            }
+        },
+        7: {
+            'file': '102020-08',
+            'copy': 'Xfinity Home security takes care of everything, giving you total peace of mind.',
+            'hitspots': {
+                '1': {
+                    id: 1,
+                    found: false,
+                    label: 'cat',
+                    boundaries: {
+                        w: '20%',
+                        h: '13%',
+                        t: '14%',
+                        l: '49.4%',
+                        z: '0',
+                        shape: 'rectangle'
+                    }
+                },
+                '2': {
+                    id: 2,
+                    found: false,
+                    label: 'shirt',
+                    boundaries: {
+                        w: '31%',
+                        h: '40%',
+                        t: '60%',
+                        l: '.4%',
+                        z: '0',
+                        shape: 'square'
+                    }
+                },
+                '3': {
+                    id: 3,
+                    found: false,
+                    label: 'fruit',
+                    boundaries: {
+                        w: '4%',
+                        h: '8%',
+                        t: '33%',
+                        l: '93.4%',
+                        z: '0',
+                        shape: 'square'
+                    }
+                },
+                '4': {
+                    id: 4,
+                    found: false,
+                    label: 'card',
+                    boundaries: {
+                        w: '12.5%',
+                        h: '11%',
+                        t: '77%',
+                        l: '57.4%',
+                        z: '0',
+                        shape: 'rectangle'
+                    }
+                },
+                '5': {
+                    id: 5,
+                    found: false,
+                    label: 'chair',
+                    boundaries: {
+                        w: '19.5%',
+                        h: '9%',
+                        t: '34%',
+                        l: '26.4%',
+                        z: '-8',
+                        shape: 'rectangle'
+                    }
+                }
+            }
+        },
+        7: {
+            'file': '102020-07',
+            'copy': 'Xfinity Home Cameras let you see what’s happening live. You can check in from anywhere in real time!',
+            'hitspots': {
+                '1': {
+                    id: 1,
+                    found: false,
+                    label: 'cat',
+                    boundaries: {
+                        w: '20%',
+                        h: '13%',
+                        t: '14%',
+                        l: '49.4%',
+                        z: '0',
+                        shape: 'rectangle'
+                    }
+                },
+                '2': {
+                    id: 2,
+                    found: false,
+                    label: 'shirt',
+                    boundaries: {
+                        w: '31%',
+                        h: '40%',
+                        t: '60%',
+                        l: '.4%',
+                        z: '0',
+                        shape: 'square'
+                    }
+                },
+                '3': {
+                    id: 3,
+                    found: false,
+                    label: 'fruit',
+                    boundaries: {
+                        w: '4%',
+                        h: '8%',
+                        t: '33%',
+                        l: '93.4%',
+                        z: '0',
+                        shape: 'square'
+                    }
+                },
+                '4': {
+                    id: 4,
+                    found: false,
+                    label: 'card',
+                    boundaries: {
+                        w: '12.5%',
+                        h: '11%',
+                        t: '77%',
+                        l: '57.4%',
+                        z: '0',
+                        shape: 'rectangle'
+                    }
+                },
+                '5': {
+                    id: 5,
+                    found: false,
+                    label: 'chair',
+                    boundaries: {
+                        w: '19.5%',
+                        h: '9%',
+                        t: '34%',
+                        l: '26.4%',
+                        z: '-8',
+                        shape: 'rectangle'
+                    }
+                }
+            }
+        },
     },
     playing: false,
     results: {
