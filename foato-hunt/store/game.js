@@ -575,7 +575,7 @@ export const state = () => ({
             }
         },
         7: {
-            'file': '102020-07',
+            'file': '102020-08',
             'copy': 'Xfinity Home Cameras let you see what’s happening live. You can check in from anywhere in real time!',
             'hitspots': {
                 '1': {
