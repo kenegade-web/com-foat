@@ -1,6 +1,6 @@
 export const state = () => ({
     currentPhoto: 0,
-    differencesRemaining: [1, 2, 3, 4, 5],
+    differencesRemaining: [0, 1, 2, 3, 4],
     error: false,
     frameTop: 0,
     gameState: 'outro',
@@ -129,7 +129,7 @@ export const mutations = {
     ROUND_RESET(state) {
         state.playing = false
         state.currentPhoto++
-            state.differencesRemaining = [1, 2, 3, 4, 5]
+            state.differencesRemaining = [0, 1, 2, 3, 4]
         state.timeLeft = 60
     },
     ROUND_READY(state) {
