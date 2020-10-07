@@ -8,7 +8,7 @@
       <div class="animated fadeIn z-10" v-if="roundEnd">
         <div class="absolute w-full h-full opacity-50 transition-opacity transition-colors" :class="{'opacity-100 bg-gray-100': this.roundTransition, 'bg-gray-800':!this.roundTransition}" style="transition-duration:1s" ></div>
       </div>
-      <img class="absolute w-16 z-20" :src="'/imgs/red-x.svg'" v-if="this.error" :style="'top:'+xspot.y+ '; left:'+xspot.x +';'">
+      <img class="absolute w-16 z-20" :src="'imgs/red-x.svg'" v-if="this.error" :style="'top:'+xspot.y+ '; left:'+xspot.x +';'">
       <div class="md:w-1/2 w-full bg-xfinity-blue my-auto">
         <UiPhoto class="animated bounceInLeft float-right lg:mr-2" :key="componentKey" :class="{ hidden: !playing || roundNew}" version=1 @badClick="frameTopOffset" style="max-width:950px" />
       </div>

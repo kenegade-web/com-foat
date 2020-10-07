@@ -7,7 +7,7 @@
             <!-- <div class="hitspot bg-black absolute z-20" :class="{highlight:hitspot.clicked}" :style="'width:'+hitspot.w+'; height:'+ hitspot.h+'; top:'+hitspot.t+ '; left:'+hitspot.l +';'" @click="$set(hitspot, 'clicked', !hitspot.null); goodClick(this, hitspot.id, hitspot.label)"></div> -->
           </div>
   
-            <img class="w-100 mx-auto" :src="'/imgs/photos/' + photoId + '/'+version+'.jpg'" alt="" @click="badClick">
+            <img class="w-100 mx-auto" :src="'imgs/photos/' + photoId + '/'+version+'.jpg'" alt="" @click="badClick">
         </div>
     </div>
     

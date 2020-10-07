@@ -5,7 +5,7 @@
         <div class="">
             <div class="flex justify-center text-white w-full" >
                 <div class="my-auto w-full">
-                    <img class="mx-auto" style="max-width:650px" src="/imgs/foato-logo.svg" alt="Foato Logo">
+                    <img class="mx-auto" style="max-width:650px" src="imgs/foato-logo.svg" alt="Foato Logo">
                 </div>
             </div>
             <div class="flex justify-center text-white w-3/4 mx-auto text-center mt-10" >

@@ -5,9 +5,9 @@
         <div class="">
             <div class="flex justify-center text-white w-full" >
                 <div class="flex my-auto w-full justify-evenly">
-                   <div class="w-1/3 animated bounceInUp"><div class="px-6 text-center text-2xl -mb-3 leading-tight">Spot 5 differences between the 2 images</div><img src="/imgs/instructions/how-to-foato-1.png" alt=""></div>
-                   <div class="w-1/3 animated bounceInUp slow "><div class="px-6 text-center text-2xl -mb-3 leading-tight">Click either photo to when you spot a difference</div><img src="/imgs/instructions/how-to-foato-2.png" alt=""></div>
-                   <div class="w-1/3 animated bounceInUp slower"><div class="px-6 text-center text-2xl -mb-3 leading-tight">Use a hint if you get stuck – you only get 3</div><img src="/imgs/instructions/how-to-foato-3.png" alt=""></div>
+                   <div class="w-1/3 animated bounceInUp"><div class="px-6 text-center text-2xl -mb-3 leading-tight">Spot 5 differences between the 2 images</div><img src="imgs/instructions/how-to-foato-1.png" alt=""></div>
+                   <div class="w-1/3 animated bounceInUp slow "><div class="px-6 text-center text-2xl -mb-3 leading-tight">Click either photo to when you spot a difference</div><img src="imgs/instructions/how-to-foato-2.png" alt=""></div>
+                   <div class="w-1/3 animated bounceInUp slower"><div class="px-6 text-center text-2xl -mb-3 leading-tight">Use a hint if you get stuck – you only get 3</div><img src="imgs/instructions/how-to-foato-3.png" alt=""></div>
                 </div>
             </div>
             <!-- <div class="flex justify-center text-white w-3/4 mx-auto text-center mt-10" >

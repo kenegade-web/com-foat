@@ -3,8 +3,8 @@
     <div
       class="vertical-center-w-footer absolute animated zoomInDown" 
     >
-        <img src="/imgs/round_complete.png" alt="" v-if="success">
-        <img src="/imgs/times_up.png" alt="" v-else>
+        <img src="imgs/round_complete.png" alt="" v-if="success">
+        <img src="imgs/times_up.png" alt="" v-else>
     </div>
     
 </template>

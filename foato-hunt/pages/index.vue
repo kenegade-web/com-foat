@@ -37,30 +37,7 @@ export default {
       }
     },
     methods:{
-      // async getPhotos:()=>{
-      //   try{
-      //     await $content('photobank', params).fetch()
-      //       return { photoData }
-      //   } catch(err){
-      //       console.log(err)
-      //   }
-      // }
     }
-    //  watch:{
-    //    gameState:function(val){
-    //      console.log(val)
-    //      switch(val){
-    //       case 'game':
-    //         break
-    //       case 'intro':
-    //         break
-    //       case 'roundEnd':
-    //         break
-    //       case 'endGame':
-    //         break
-    //      }
-    //    }
-     //}
 }
 </script>
 
