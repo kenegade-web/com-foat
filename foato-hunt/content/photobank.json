@@ -215,7 +215,7 @@
         },
         {
             "file": "102020-04",
-            "copy": "We can integrate your existing system with our advanced technology, so you’re connected like never before!* <br> <small>* Use of existing equipment subject to condition and type. System takeover currently not available in MA.</small>",
+            "copy": "We can integrate your existing system with our advanced technology, so you’re connected like never before!* <br> <small class='text-1xl'>* Use of existing equipment subject to condition and type. System takeover currently not available in MA.</small>",
             "hitspots": {
                 "1": {
                     "id": 1,
