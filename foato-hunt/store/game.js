@@ -1,6 +1,6 @@
 export const state = () => ({
     currentPhoto: 0,
-    differencesRemaining: [0, 1, 2, 3, 4],
+    differencesRemaining: ["1", "2", "3", "4", "5"],
     error: false,
     frameTop: 0,
     gameState: 'outro',
@@ -51,9 +51,9 @@ export const mutations = {
     GAME_START(state, commit) {
         state.playing = true
         state.gameState = 'playing'
-            // state.quizTimer = setInterval(() => {
-            //     commit('GAME_TIMER')
-            // }, 1000);
+        state.quizTimer = setInterval(() => {
+            commit('GAME_TIMER')
+        }, 1000);
     },
     GAME_TIMER(state) {
         state.timeLeft--
@@ -77,7 +77,7 @@ export const mutations = {
             // state.hintsremaining = 3
             // state.round = 1
             // state.currentPhoto = 0
-            // state.differencesRemaining = [1, 2, 3, 4, 5]
+            // state.differencesRemaining = ["1","2", "3", "4", "5"]
             // state.playing = false
             // state.introOutroStage = 5
             // state.usedPhotos = []
@@ -129,7 +129,7 @@ export const mutations = {
     ROUND_RESET(state) {
         state.playing = false
         state.currentPhoto++
-            state.differencesRemaining = [0, 1, 2, 3, 4]
+            state.differencesRemaining = ["1", "2", "3", "4", "5"]
         state.timeLeft = 60
     },
     ROUND_READY(state) {
