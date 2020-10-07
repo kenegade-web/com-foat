@@ -6,6 +6,8 @@ export const state = () => ({
     gameState: 'outro',
     introOutroStage: 1,
     hintsremaining: 3,
+    loadingPool: [],
+    loadingBank: [],
     photoPool: [],
     photoBank: [],
 
@@ -72,11 +74,17 @@ export const mutations = {
         state.timeLeft = 60
         state.score.total = 0
         state.hintsremaining = 3
+        state.round = 1
         state.currentPhoto = 0
-        state.differencesRemaining = [1, 2, 3, 4, 5]
+        state.differencesRemaining = [0, 1, 2, 3, 4]
         state.playing = false
         state.introOutroStage = 5
+        state.usedPhotos = []
+        state.photoBank = []
+        state.loadingBank = []
         commit('SET_STATE_GAME')
+        this.dispatch('game/setPhotos')
+
     },
     TIMER_DRAIN(state, commit) {
         state.timeDrain = state.roundSuccess ? setInterval(() => {
@@ -112,12 +120,12 @@ export const mutations = {
             setTimeout(() => {
                 commit('ROUND_READY')
                 commit('ROUND_RESET')
-            }, 4000);
+            }, 5000);
     },
     ROUND_RESET(state) {
         state.playing = false
         state.currentPhoto++
-            state.differencesRemaining = [1, 2, 3, 4, 5]
+            state.differencesRemaining = [0, 1, 2, 3, 4]
         state.timeLeft = 60
     },
     ROUND_READY(state) {
@@ -153,11 +161,17 @@ export const mutations = {
     ERROR_HIDE(state) {
         state.error = false
     },
+    SET_LOADINGPOOL(state, loadingData) {
+        state.loadingPool = loadingData
+    },
     SET_PHOTOPOOL(state, photoData) {
         state.photoPool = photoData
         setTimeout(() => {
             this.dispatch('game/setPhotos')
         }, 1000);
+    },
+    SET_LOADINGBANK(state, index) {
+        state.loadingBank.push(state.loadingPool[index])
     },
     SET_PHOTOBANK(state, index) {
         state.photoBank.push(state.photoPool[index])
@@ -173,14 +187,15 @@ export const mutations = {
 
 export const actions = {
 
-    getPhotos({ commit }, photoData) {
-        console.log('photoData: ' + photoData)
-        commit('SET_PHOTOPOOL', photoData)
+    getPhotos({ commit }, payload) {
+        console.log('loadingData: ' + payload)
+        commit('SET_PHOTOPOOL', payload.photoData)
+        commit('SET_LOADINGPOOL', payload.loadingData)
     },
     setPhotos({ commit, state }) {
         let x = Math.floor(Math.random() * state.photoPool.length)
         state.usedPhotos.indexOf(x) >= 0 ?
-            this.dispatch('game/setPhotos') : (commit('SET_PHOTOBANK', x), commit('SET_USED_PHOTOS', x))
+            this.dispatch('game/setPhotos') : (commit('SET_PHOTOBANK', x), commit('SET_LOADINGBANK', x), commit('SET_USED_PHOTOS', x))
     },
     startGame({ commit }) {
         commit('GAME_START', commit)

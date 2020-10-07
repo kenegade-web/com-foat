@@ -12,18 +12,23 @@ export default {
 
   async asyncData({ $content }) {
    try{
-      const photoData = await $content('').only(['photoBank']).fetch()
+      const photoData = await $content('').only(['photoBank', 'loadingBank']).fetch()
       return { photoData }
     } catch(err){
         console.log(err)
     }
   },
   mounted(){
-    this.$store.dispatch('game/getPhotos', this.photoData[0].photoBank)
+    console.log(this.photoData[1].loadingBank)
+    console.log(this.photoData[0].photoBank)
+    this.payload.photoData = this.photoData[0].photoBank
+    this.payload.loadingData = this.photoData[1].loadingBank
+    this.$store.dispatch('game/getPhotos', this.payload)
   },
   data(){
     return{
         miles:0,
+        payload:{}
     }
   },
     computed:{
