@@ -51,9 +51,9 @@ export const mutations = {
     GAME_START(state, commit) {
         state.playing = true
         state.gameState = 'playing'
-        state.quizTimer = setInterval(() => {
-            commit('GAME_TIMER')
-        }, 1000);
+            // state.quizTimer = setInterval(() => {
+            //     commit('GAME_TIMER')
+            // }, 1000);
     },
     GAME_TIMER(state) {
         state.timeLeft--
@@ -71,22 +71,23 @@ export const mutations = {
         state.roundSuccess = state.timeLeftRound > 0 ? true : false
     },
     GAME_RESET(state, commit) {
-        state.timeLeft = 60
-        state.score.total = 0
-        state.hintsremaining = 3
-        state.round = 1
-        state.currentPhoto = 0
-        state.differencesRemaining = [1, 2, 3, 4, 5]
-        state.playing = false
-        state.introOutroStage = 5
-        state.usedPhotos = []
-        state.usedPhotos.length = 0
-        state.photoBank = [],
-            state.photoBank.length = 0
-        state.loadingBank = []
-        state.loadingBank.length = 0
-        commit('SET_STATE_GAME')
-        this.dispatch('game/setPhotos')
+        window.location.reload()
+            // state.timeLeft = 60
+            // state.score.total = 0
+            // state.hintsremaining = 3
+            // state.round = 1
+            // state.currentPhoto = 0
+            // state.differencesRemaining = [1, 2, 3, 4, 5]
+            // state.playing = false
+            // state.introOutroStage = 5
+            // state.usedPhotos = []
+            // state.usedPhotos.length = 0
+            // state.photoBank = [],
+            //     state.photoBank.length = 0
+            // state.loadingBank = []
+            // state.loadingBank.length = 0
+            // commit('SET_STATE_GAME')
+            // this.dispatch('game/setPhotos')
 
     },
     TIMER_DRAIN(state, commit) {

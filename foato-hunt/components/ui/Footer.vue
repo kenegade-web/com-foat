@@ -10,8 +10,8 @@
           <li class="rounded-full inline-block bg-white border w-6 h-6" :class="{'bg-xfinity-blue':(dot == 3)}"></li>
         </ul>
       </div>
-      <div class="max-w-6xl mx-auto px-6 text-base text-white my-auto lg:text-2xl text-center" v-else-if="this.roundReady">HUNT LOADED!</div>
-      <div class="max-w-6xl mx-auto px-6 text-base text-white my-auto lg:text-2xl text-center animated fadeIn" v-else>{{copy}}</div>
+      <div class="max-w-6xl mx-auto px-6 text-base text-white my-auto lg:text-3xl text-center" v-else-if="this.roundReady">HUNT LOADED!</div>
+      <div class="max-w-6xl mx-auto px-6 text-base text-white my-auto lg:text-3xl text-center animated fadeIn" v-else>{{copy}}</div>
     </div>
     
 </template>
