@@ -1,6 +1,6 @@
 <template>
     <div
-      class="bg-black w-full justify-evenly text-2xl lg:text-3xl" :class="{ hidden: this.$parent.gameHidden }"
+      class="overflow-hidden bg-black w-full justify-evenly text-2xl lg:text-3xl"
     >
       <UiHud ref="hud"/>
       <ScreensPhotoFrame/>
