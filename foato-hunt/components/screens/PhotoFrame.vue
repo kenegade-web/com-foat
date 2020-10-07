@@ -10,10 +10,10 @@
       </div>
       <img class="absolute w-16 z-20" :src="'imgs/red-x.svg'" v-if="this.error" :style="'top:'+xspot.y+ '; left:'+xspot.x +';'">
       <div class="md:w-1/2 w-full bg-xfinity-blue my-auto">
-        <UiPhoto class="animated bounceInLeft float-right lg:mr-2" :key="componentKey" :class="{ hidden: !playing || roundNew}" version=1 @badClick="frameTopOffset" style="max-width:950px" />
+        <UiPhoto class="animated bounceInLeft float-right lg:mr-2" :class="{ hidden: !playing || roundNew}" version=1 @badClick="frameTopOffset" style="max-width:950px" />
       </div>
       <div class="md:w-1/2 w-full bg-xfinity-blue my-auto">
-        <UiPhoto class="animated bounceInRight lg:ml-2" :key="componentKey" :class="{ hidden: !playing || roundNew }" version=2  @badClick="frameTopOffset" style="max-width:950px" />
+        <UiPhoto class="animated bounceInRight lg:ml-2"  :class="{ hidden: !playing || roundNew }" version=2  @badClick="frameTopOffset" style="max-width:950px" />
       </div>
       <UiFooter v-if="playing"/>
     </div>

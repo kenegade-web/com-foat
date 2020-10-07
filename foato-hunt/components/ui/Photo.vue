@@ -19,7 +19,7 @@
             version: String
         },
         mounted(){
-            console.log('photo Mounted')
+           
         },
         data () {
            return {

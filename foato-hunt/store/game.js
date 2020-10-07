@@ -80,8 +80,11 @@ export const mutations = {
         state.playing = false
         state.introOutroStage = 5
         state.usedPhotos = []
-        state.photoBank = []
+        state.usedPhotos.length = 0
+        state.photoBank = [],
+            state.photoBank.length = 0
         state.loadingBank = []
+        state.loadingBank.length = 0
         commit('SET_STATE_GAME')
         this.dispatch('game/setPhotos')
 

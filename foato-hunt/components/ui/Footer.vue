@@ -1,9 +1,9 @@
 <template>
 
     <div
-      class="flex bg-xfinity-blue w-full text-white footer z-10" :class="{ hidden: this.$parent.gameHidden }"
+      class="flex bg-xfinity-blue w-full text-white footer z-10"
     >
-      <div class="max-w-6xl mx-auto px-6 text-base text-white my-auto lg:text-2xl lg:pt-1 text-center" v-if="this.roundNew">LOADING THE NEXT HUNT<br>
+      <div class="max-w-6xl mx-auto px-6 text-base text-white my-auto lg:text-2xl text-center" v-if="this.roundNew">LOADING THE NEXT HUNT<br>
         <ul class="flex justify-evenly w-48 mx-auto">
           <li class="rounded-full inline-block bg-white border w-6 h-6" :class="{'bg-xfinity-blue':(dot == 1)}"></li>
           <li class="rounded-full inline-block bg-white border w-6 h-6" :class="{'bg-xfinity-blue':(dot == 2)}"></li>

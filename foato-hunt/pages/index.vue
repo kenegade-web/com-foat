@@ -19,10 +19,10 @@ export default {
     }
   },
   mounted(){
-    console.log(this.photoData[1].loadingBank)
+    //console.log(this.photoData[1].loadingBank)
     console.log(this.photoData[0].photoBank)
-    this.payload.photoData = this.photoData[0].photoBank
-    this.payload.loadingData = this.photoData[1].loadingBank
+    this.payload.loadingData = this.photoData[0].loadingBank
+    this.payload.photoData = this.photoData[1].photoBank
     this.$store.dispatch('game/getPhotos', this.payload)
   },
   data(){
