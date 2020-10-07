@@ -49,7 +49,6 @@
         },
         methods:{
           showHint(){
-            console.log('hint')
               this.hints--
               this.$store.dispatch('game/giveHint')
           }

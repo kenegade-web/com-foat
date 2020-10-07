@@ -1,6 +1,6 @@
 export const state = () => ({
     currentPhoto: 0,
-    differencesRemaining: [0, 1, 2, 3, 4],
+    differencesRemaining: [1, 2, 3, 4, 5],
     error: false,
     frameTop: 0,
     gameState: 'outro',
@@ -76,7 +76,7 @@ export const mutations = {
         state.hintsremaining = 3
         state.round = 1
         state.currentPhoto = 0
-        state.differencesRemaining = [0, 1, 2, 3, 4]
+        state.differencesRemaining = [1, 2, 3, 4, 5]
         state.playing = false
         state.introOutroStage = 5
         state.usedPhotos = []
@@ -128,7 +128,7 @@ export const mutations = {
     ROUND_RESET(state) {
         state.playing = false
         state.currentPhoto++
-            state.differencesRemaining = [0, 1, 2, 3, 4]
+            state.differencesRemaining = [1, 2, 3, 4, 5]
         state.timeLeft = 60
     },
     ROUND_READY(state) {
@@ -146,8 +146,9 @@ export const mutations = {
         state.gameState = 'game'
     },
     SHOW_HINT(state) {
+
         state.photoBank[state.currentPhoto].hitspots[state.differencesRemaining[0]].found = true
-        state.differencesRemaining.shift()
+            //state.differencesRemaining.shift()
     },
     ERROR_SET_X_SPOT(state, payload) {
         state.xspot = payload
