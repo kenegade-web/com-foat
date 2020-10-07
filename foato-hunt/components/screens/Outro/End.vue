@@ -9,8 +9,19 @@
                 </div>
                 <h3 class="w-1/3 text-6xl uppercase my-auto">You Did It!</h3>
             </div>
+            <div class="flex justify-center text-white w-3/4 mx-auto text-center mt-10" >
+                <p class="bg-gray-900 px-16 py-8 text-3xl" style="border-radius:20px">You found all of the hidden items in record time without using any hints. If anyone deserves 300 Miles, it’s you!</p>
+            </div>
+        </div>
+        <div class="" v-else>
             <div class="flex justify-center text-white w-full" >
-                <p class="text-1xl">You found all of the hidden itmes in record time without using any hints.  If anyone deserves 300 Miles, it's you!</p>
+                <div class="my-auto w-full">
+                    <img class="mx-auto" style="max-width:450px" src="/imgs/foato-logo.svg" alt="Xfinity Home">
+                </div>
+            </div>
+            <div class="flex flex-wrap justify-center text-white w-3/4 mx-auto text-center py-8 " style="border-radius:20px" >
+                <h1 class="text-5xl uppercase">You earned {{this.score}} out of 300 Miles</h1>
+                <p class="text-3xl">You got off to a great start, but you can get a higher score by finding more items, using fewer hints or finishing faster!<br><br>Play again to earn up to 300 Miles.</p>
             </div>
         </div>
     </div>
@@ -27,9 +38,12 @@
         },
         computed:{
             perfectScore(){
-                return true
-                return this.$store.state.game.score.total == 300 
-            }
+                //return true
+                return Math.round(this.$store.state.game.score.total) == 300 
+            },
+             score(){
+                 return Math.round(this.$store.state.game.score.total)
+             }
         },
         watch:{
          

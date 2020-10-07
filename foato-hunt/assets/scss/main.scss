@@ -4,32 +4,13 @@
 @import "~tailwindcss/components";
 @import "~tailwindcss/utilities";
 @import 'components';
-@import 'cards';
 body {
     @apply xfinity-brown .bg-cover .bg-top .bg-no-repeat;
     background-image: url('/imgs/bg_674204638.jpg');
 }
 
-.tan-grad-light {
-    //background-image: linear-gradient(-25deg, #ded6bed9, #e4d8c28c);
-    background: -webkit-linear-gradient(-18deg, #fffbedd4 0%, #fffbedd4 5%, #d8d0bdd4 51%, #fffbedde 100%);
-    background: -o-linear-gradient(-18deg, #fffbedd4 0%, #fffbedd4 5%, #d8d0bdd4 51%, #fffbedde 100%);
-    background: linear-gradient(-18deg, #fffbedd4 0%, #fffbedd4 5%, #d8d0bdd4 51%, #fffbedde 100%);
-    /* FF3.6-15 */
-    /* Chrome10-25,Safari5.1-6 */
-    /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
-}
-
-.tan-grad {
-    background-image: linear-gradient(-25deg, #bbb4a399, #a79d8b8c);
-}
-
-.tan-grad-alt {
-    background: linear-gradient(-2deg, #b7b7b76e, #e5e1d0);
-}
-
-.tan-grad-rev {
-    background-image: linear-gradient(5deg, #bbaa838c, #ffffff99);
+.bg-xfinity-blue {
+    background: $blue;
 }
 
 .sp-nav-header:hover {

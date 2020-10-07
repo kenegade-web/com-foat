@@ -15,7 +15,6 @@
         },
         data () {
            return { 
-             stage:1,
             }
         },
         computed:{
@@ -26,9 +25,15 @@
                 return "NEXT"
                 break
               case 3: 
+                return "I'M READY"
+                break;
+              case 5: 
                 return "PLAY AGAIN"
                 break;
             }
+          },
+          stage(){
+            return  this.$store.state.game.introOutroStage
           }
         },
         watch:{
@@ -36,8 +41,7 @@
         },
         methods:{
           nextFrame(){
-              this.stage++
-              this.stage == 4 ? this.$store.dispatch('game/setGameReady') :null
+              this.$store.dispatch('game/nextFrame')
           }
         }
     }

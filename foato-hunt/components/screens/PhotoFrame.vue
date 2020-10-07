@@ -1,6 +1,6 @@
 <template>
     <div
-      class="frame relative flex flex-wrap w-full text-white flex justify-evenly"  ref="frame" :class="{ hidden: this.$parent.gameHidden }"
+      class="frame relative flex flex-wrap w-full bg-blue-500 text-white flex justify-evenly"  ref="frame" :class="{ hidden: this.$parent.gameHidden }"
     >      
       <ScreensLoading v-if="roundNew" class="animated bounceInLeft z-50"/>
       <UiRoundEndOverlay class="z-30" :class="{'bounceOut slow': this.roundTransition}" v-if="roundEnd"/>
@@ -9,11 +9,11 @@
         <div class="absolute w-full h-full opacity-50 transition-opacity transition-colors" :class="{'opacity-100 bg-gray-100': this.roundTransition, 'bg-gray-800':!this.roundTransition}" style="transition-duration:1s" ></div>
       </div>
       <img class="absolute w-16 z-20" :src="'/imgs/red-x.svg'" v-if="this.error" :style="'top:'+xspot.y+ '; left:'+xspot.x +';'">
-      <div class="md:w-1/2 w-full bg-gray-900 my-auto">
-        <UiPhoto class="animated bounceInLeft" :key="componentKey" :class="{ hidden: !playing || roundNew}" version=1 @badClick="frameTopOffset" />
+      <div class="md:w-1/2 w-full bg-blue-500 my-auto">
+        <UiPhoto class="animated bounceInLeft float-right lg:mr-2" :key="componentKey" :class="{ hidden: !playing || roundNew}" version=1 @badClick="frameTopOffset" style="max-width:950px" />
       </div>
-      <div class="md:w-1/2 w-full bg-gray-900 my-auto">
-        <UiPhoto class="animated bounceInRight" :key="componentKey" :class="{ hidden: !playing || roundNew }" version=2  @badClick="frameTopOffset" />
+      <div class="md:w-1/2 w-full bg-blue-500 my-auto">
+        <UiPhoto class="animated bounceInRight lg:ml-2" :key="componentKey" :class="{ hidden: !playing || roundNew }" version=2  @badClick="frameTopOffset" style="max-width:950px" />
       </div>
       <UiFooter v-if="playing"/>
     </div>
@@ -57,9 +57,9 @@
         },
         watch:{
           roundEnd:function(val){
-            val ? setTimeout(() => {
-              this.roundTransition = true
-            }, 2000) : null
+            // val ? setTimeout(() => {
+            //   this.roundTransition = true
+            // }, 2000) : null
           },
           currentPhoto:function(){
             this.componentKey += 1;
@@ -82,8 +82,8 @@
 <style lang="scss" scoped>
   .frame{
     height:70vh;
-    @media screen and (min-height:715px) {
-     margin-top:2%;
-    }
+    // @media screen and (min-height:715px) {
+    //  margin-top:2%;
+    // }
   }
 </style>

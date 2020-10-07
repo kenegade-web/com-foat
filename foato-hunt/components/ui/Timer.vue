@@ -52,15 +52,6 @@
             },
         },
         methods:{
-          // goTime() {
-          //   this.gameTimer = setInterval(this.countdown, 1000)
-          // },
-          // countdown() {
-          //   this.$store.commit('game/COUNTDOWN')
-          // },
-          // stopTimer() {
-          //   clearInterval(this.gameTimer)
-          // },
         }
     }
 </script>

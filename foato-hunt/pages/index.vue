@@ -9,6 +9,18 @@
 
 <script>
 export default {
+
+  async asyncData({ $content }) {
+   try{
+      const photoData = await $content('').only(['photoBank']).fetch()
+      return { photoData }
+    } catch(err){
+        console.log(err)
+    }
+  },
+  mounted(){
+    this.$store.dispatch('game/getPhotos', this.photoData[0].photoBank)
+  },
   data(){
     return{
         miles:0,
@@ -18,6 +30,16 @@ export default {
       gameState(){
         return this.$store.state.game.gameState
       }
+    },
+    methods:{
+      // async getPhotos:()=>{
+      //   try{
+      //     await $content('photobank', params).fetch()
+      //       return { photoData }
+      //   } catch(err){
+      //       console.log(err)
+      //   }
+      // }
     }
     //  watch:{
     //    gameState:function(val){

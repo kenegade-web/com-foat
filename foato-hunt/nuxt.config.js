@@ -100,12 +100,18 @@ module.exports = {
      */
     modules: [
         // Doc: https://axios.nuxtjs.org/usage
+        '@nuxt/content',
         '@nuxtjs/axios',
         '@nuxtjs/pwa',
         'nuxt-password-protect',
         '@nuxtjs/dotenv',
         '~/modules/integrations.js',
     ],
+    /*
+     **use Content directory
+     */
+
+    content: true,
     /*
      ** Axios module configuration
      ** See https://axios.nuxtjs.org/options

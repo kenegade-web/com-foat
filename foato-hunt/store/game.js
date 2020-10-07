@@ -1,225 +1,14 @@
 export const state = () => ({
     currentPhoto: 0,
-    differencesRemaining: [1, 2, 3, 4, 5],
+    differencesRemaining: [0, 1, 2, 3, 4],
     error: false,
     frameTop: 0,
     gameState: 'outro',
+    introOutroStage: 1,
     hintsremaining: 3,
-    photoBank: {
-        0: {
-            'file': '102020-01',
-            'copy': 'Xfinity Home Indoor / Outdoor Cameras have easy self-installation – customers can hook them up at their convenience.',
-            'hitspots': {
-                '1': {
-                    id: 1,
-                    found: false,
-                    label: 'cat',
-                    boundaries: {
-                        w: '20%',
-                        h: '13%',
-                        t: '14%',
-                        l: '49.4%',
-                        z: '0',
-                        shape: 'rectangle'
-                    }
-                },
-                '2': {
-                    id: 2,
-                    found: false,
-                    label: 'shirt',
-                    boundaries: {
-                        w: '31%',
-                        h: '40%',
-                        t: '60%',
-                        l: '.4%',
-                        z: '0',
-                        shape: 'square'
-                    }
-                },
-                '3': {
-                    id: 3,
-                    found: false,
-                    label: 'fruit',
-                    boundaries: {
-                        w: '4%',
-                        h: '8%',
-                        t: '33%',
-                        l: '93.4%',
-                        z: '0',
-                        shape: 'square'
-                    }
-                },
-                '4': {
-                    id: 4,
-                    found: false,
-                    label: 'card',
-                    boundaries: {
-                        w: '12.5%',
-                        h: '11%',
-                        t: '77%',
-                        l: '57.4%',
-                        z: '0',
-                        shape: 'rectangle'
-                    }
-                },
-                '5': {
-                    id: 5,
-                    found: false,
-                    label: 'chair',
-                    boundaries: {
-                        w: '19.5%',
-                        h: '9%',
-                        t: '34%',
-                        l: '26.4%',
-                        z: '-8',
-                        shape: 'rectangle'
-                    }
-                }
-            }
-        },
-        1: {
-            'file': '102020-02',
-            'copy': 'Our advanced motion sensors can detect the difference between a human intruder and man’s best friend.',
-            'hitspots': {
-                '1': {
-                    id: 1,
-                    found: false,
-                    label: 'switch',
-                    boundaries: {
-                        w: '6%',
-                        h: '9%',
-                        t: '11%',
-                        l: '28.4%',
-                        z: '-9',
-                        shape: 'square'
-                    }
-                },
-                '2': {
-                    id: 2,
-                    found: false,
-                    label: 'tail',
-                    boundaries: {
-                        w: '9%',
-                        h: '19%',
-                        t: '70%',
-                        l: '29.4%',
-                        z: '-14',
-                        shape: 'square'
-                    }
-                },
-                '3': {
-                    id: 3,
-                    found: false,
-                    label: 'shield',
-                    boundaries: {
-                        w: '6%',
-                        h: '9.4%',
-                        t: '44%',
-                        l: '89.4%',
-                        z: '38',
-                        shape: 'square'
-                    }
-                },
-                '4': {
-                    id: 4,
-                    found: false,
-                    label: 'cat',
-                    boundaries: {
-                        w: '4.8%',
-                        h: '11%',
-                        t: '0%',
-                        l: '82%',
-                        z: '0',
-                        shape: 'square'
-                    }
-                },
-                '5': {
-                    id: 5,
-                    found: false,
-                    label: 'outlet',
-                    boundaries: {
-                        w: '6.4%',
-                        h: '8%',
-                        t: '61.4%',
-                        l: '4.1%',
-                        z: '-109',
-                        shape: 'square'
-                    }
-                }
-            }
-        },
-        2: {
-            'file': '102020-01',
-            'copy': 'Our advanced motion sensors can detect the difference between a human intruder and man’s best friend.',
-            'hitspots': {
-                '1': {
-                    id: 1,
-                    found: false,
-                    label: 'switch',
-                    boundaries: {
-                        w: '6%',
-                        h: '9%',
-                        t: '11%',
-                        l: '28.4%',
-                        z: '-9',
-                        shape: 'square'
-                    }
-                },
-                '2': {
-                    id: 2,
-                    found: false,
-                    label: 'tail',
-                    boundaries: {
-                        w: '9%',
-                        h: '19%',
-                        t: '70%',
-                        l: '29.4%',
-                        z: '-14',
-                        shape: 'square'
-                    }
-                },
-                '3': {
-                    id: 3,
-                    found: false,
-                    label: 'shield',
-                    boundaries: {
-                        w: '6%',
-                        h: '9.4%',
-                        t: '44%',
-                        l: '89.4%',
-                        z: '38',
-                        shape: 'square'
-                    }
-                },
-                '4': {
-                    id: 4,
-                    found: false,
-                    label: 'cat',
-                    boundaries: {
-                        w: '4.8%',
-                        h: '11%',
-                        t: '0%',
-                        l: '82%',
-                        z: '0',
-                        shape: 'square'
-                    }
-                },
-                '5': {
-                    id: 5,
-                    found: false,
-                    label: 'outlet',
-                    boundaries: {
-                        w: '6.4%',
-                        h: '8%',
-                        t: '61.4%',
-                        l: '4.1%',
-                        z: '-109',
-                        shape: 'square'
-                    }
-                }
-            }
-        }
-    },
+    photoPool: [],
+    photoBank: [],
+
     playing: false,
     results: {
         1: {
@@ -243,15 +32,20 @@ export const state = () => ({
     score: {
         total: 0
     },
+    usedPhotos: [],
     timeLeft: 60,
     timeLeftRound: 0,
-    counter: 0,
     timeTotal: 60,
     totalDifferences: 3,
     xspot: {}
 })
 
 export const mutations = {
+    FRAME_NEXT(state, commit) {
+        state.introOutroStage++
+            state.introOutroStage == 4 ? (this.dispatch('game/setGameReady'), setTimeout(() => { commit('FRAME_NEXT') })) : null
+        state.introOutroStage == 6 ? this.dispatch('game/resetGame') : null
+    },
     GAME_START(state, commit) {
         state.playing = true
         state.gameState = 'playing'
@@ -270,9 +64,19 @@ export const mutations = {
             ) : null
     },
     GAME_END(state) {
-        state.gameState = 'gameEnd'
+        state.gameState = 'outro'
         state.timeLeftRound = state.timeLeft
         state.roundSuccess = state.timeLeftRound > 0 ? true : false
+    },
+    GAME_RESET(state, commit) {
+        state.timeLeft = 60
+        state.score.total = 0
+        state.hintsremaining = 3
+        state.currentPhoto = 0
+        state.differencesRemaining = [1, 2, 3, 4, 5]
+        state.playing = false
+        state.introOutroStage = 5
+        commit('SET_STATE_GAME')
     },
     TIMER_DRAIN(state, commit) {
         state.timeDrain = state.roundSuccess ? setInterval(() => {
@@ -298,11 +102,10 @@ export const mutations = {
         state.timeLeftRound = state.timeLeft
         state.roundSuccess = state.timeLeftRound > 0 ? true : false
     },
-
     ROUND_FAIL(state) {
         state.gameState = 'roundEnd'
+        state.roundSuccess = false
     },
-
     ROUND_NEW(state, commit) {
         state.gameState = 'roundNew'
         state.round++
@@ -324,9 +127,8 @@ export const mutations = {
         state.score.total += 15
     },
     SCORE_TIME_BONUS(state, commit) {
-        state.counter++
-            let scoreIncrement = ((state.timeLeftRound / (state.timeTotal - 5)) * 25) / state.timeLeftRound
-                // state.score.total += (state.timeLeft)
+        let scoreIncrement = ((state.timeLeftRound / (state.timeTotal - 5)) * 25) / state.timeLeftRound
+            // state.score.total += (state.timeLeft)
         state.timeLeft < 55 ? state.score.total += scoreIncrement : null
     },
     SET_STATE_GAME(state) {
@@ -340,7 +142,7 @@ export const mutations = {
         state.xspot = payload
     },
     ERROR_SET_FRAMETOP(state, topVal) {
-        state.frameTop = topVal
+        state.frameTop = topVal + 20
     },
     ERROR_SHOW(state, commit) {
         state.error = true
@@ -350,12 +152,41 @@ export const mutations = {
     },
     ERROR_HIDE(state) {
         state.error = false
+    },
+    SET_PHOTOPOOL(state, photoData) {
+        state.photoPool = photoData
+        setTimeout(() => {
+            this.dispatch('game/setPhotos')
+        }, 1000);
+    },
+    SET_PHOTOBANK(state, index) {
+        state.photoBank.push(state.photoPool[index])
+    },
+    SET_USED_PHOTOS(state, index) {
+        console.log('added' + index)
+        state.usedPhotos.push(index)
+        setTimeout(() => {
+            state.usedPhotos.length == 3 ? null : this.dispatch('game/setPhotos')
+        }, 100);
     }
 }
 
 export const actions = {
+
+    getPhotos({ commit }, photoData) {
+        console.log('photoData: ' + photoData)
+        commit('SET_PHOTOPOOL', photoData)
+    },
+    setPhotos({ commit, state }) {
+        let x = Math.floor(Math.random() * state.photoPool.length)
+        state.usedPhotos.indexOf(x) >= 0 ?
+            this.dispatch('game/setPhotos') : (commit('SET_PHOTOBANK', x), commit('SET_USED_PHOTOS', x))
+    },
     startGame({ commit }) {
         commit('GAME_START', commit)
+    },
+    resetGame({ commit }) {
+        commit('GAME_RESET', commit)
     },
     clickBad({ commit }, payload) {
         commit('ERROR_SET_X_SPOT', payload)
@@ -365,8 +196,8 @@ export const actions = {
     setGameReady({ commit }) {
         commit('SET_STATE_GAME')
     },
-    setFrameOffSet({ commit }, offset) {
-        commit('ERROR_SET_FRAMETOP', offset)
+    nextFrame({ commit }) {
+        commit('FRAME_NEXT', commit)
     },
     photoClick({ commit }, payload) {
         commit('RESULTS_UPDATE', payload);
@@ -378,21 +209,26 @@ export const actions = {
     roundCheck({ commit }) {
         commit('ROUND_CHECK')
     },
-    roundEnd({ commit }) {
+    roundEnd({ commit, state }) {
         commit("ROUND_END")
-        console.log('round end')
         setTimeout(() => {
             commit("TIMER_DRAIN", commit)
         }, 3000); //commit("TIMER_DRAIN", commit)
-        state.round > 1 ? setTimeout(() => {
+        state.round == 3 ? setTimeout(() => {
                 commit('GAME_END', commit)
-            }, 3000) :
+            }, 5000) :
             setTimeout(() => {
                 commit('ROUND_NEW', commit)
             }, 3000)
     },
+    setFrameOffSet({ commit }, offset) {
+        commit('ERROR_SET_FRAMETOP', offset)
+    },
     timerZero({ commit }) {
         commit("ROUND_FAIL")
+        setTimeout(() => {
+            commit('GAME_END', commit)
+        }, 3000)
     },
     stopTimer({ commit }) {
         commit('STOP_TIMER')

@@ -1,7 +1,7 @@
 <template>
 
     <div
-      class="circle absolute my-auto bg-blue-500 flex lg:py-4 rounded-full text-white"
+      class="circle absolute  bg-black flex lg:py-4 rounded-full text-white vertical-center animated zoomInDown"
     >
       <div class="text-block mx-auto text-white my-auto lg:pt-1 leading-relaxed text-center">{{seconds}}</div>
     </div>
