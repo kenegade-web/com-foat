@@ -2,10 +2,10 @@
     <div class="w-full max-w-6xl mx-auto my-auto "
     >      
         <ScreensIntroStart v-if="this.stage == 1"/>
-        <ScreensIntroInstructions v-if="this.stage == 2"/>
+        <ScreensIntroInstructions class="z-10" v-if="this.stage == 2"/>
         <ScreensIntroFeature v-if="this.stage == 3"/>
         <ScreensOutroEnd v-if="this.stage == 5"/>
-        <div class="bg-blue-500 hover:bg-white hover:text-blue-500 lg:mt-6 mt-4 mx-auto pb-2 pill-button pt-3 text-2xl text-center text-white uppercase w-2/6" @click="nextFrame">{{buttonText}}</div>
+        <div class="relative bg-xfinity-blue hover:bg-white hover:text-blue-500 mx-auto pb-2 pill-button pt-3 text-2xl text-center text-white uppercase w-2/6 z-20" @click="nextFrame">{{buttonText}}</div>
     </div>
     
 </template>

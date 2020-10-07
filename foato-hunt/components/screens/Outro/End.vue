@@ -10,13 +10,13 @@
                 <h3 class="w-1/3 text-6xl uppercase my-auto">You Did It!</h3>
             </div>
             <div class="flex justify-center text-white w-3/4 mx-auto text-center mt-10" >
-                <p class="bg-gray-900 px-16 py-8 text-3xl" style="border-radius:20px">You found all of the hidden items in record time without using any hints. If anyone deserves 300 Miles, it’s you!</p>
+                <p class="bg-gray-900 px-16 py-4 text-3xl" style="border-radius:20px">You found all of the hidden items in record time without using any hints. If anyone deserves 300 Miles, it’s you!</p>
             </div>
         </div>
         <div class="" v-else>
             <div class="flex justify-center text-white w-full" >
                 <div class="my-auto w-full">
-                    <img class="mx-auto" style="max-width:450px" src="imgs/foato-logo.svg" alt="Xfinity Home">
+                    <img class="mx-auto foat-logo" src="imgs/foato-logo.svg" alt="Xfinity Home">
                 </div>
             </div>
             <div class="flex flex-wrap justify-center text-white w-3/4 mx-auto text-center py-8 " style="border-radius:20px" >
@@ -54,9 +54,12 @@
     }
 </script>
 <style lang="scss" scoped>
-  .frame{
-    @media screen and (min-height:715px) {
-     margin-top:2%;
+    .foat-logo{
+            max-width: 450px;
+        }
+    @media screen and (max-height:600px) {
+        .foat-logo{
+            max-width: 300px;
+        }
     }
-  }
 </style>

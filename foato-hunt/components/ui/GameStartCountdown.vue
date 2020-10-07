@@ -47,4 +47,14 @@
         width:500px;
         height:500px;
     }
+
+    @media screen and (max-height:600px) {
+        .text-block{
+            font-size:5em;
+        }
+        .circle{
+            width:400px;
+            height:400px;
+        }
+    }
 </style>

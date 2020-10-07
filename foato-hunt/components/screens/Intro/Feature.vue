@@ -5,7 +5,7 @@
         <div class="">
             <div class="flex justify-center text-white w-full" >
                 <div class="my-auto w-full">
-                    <img class="mx-auto" style="max-width:650px" src="imgs/xfinity-home.svg" alt="Xfinity Home">
+                    <img class="home-logo mx-auto" style="max-width:650px" src="imgs/xfinity-home.svg" alt="Xfinity Home">
                 </div>
             </div>
             <div class="flex justify-center text-white w-11/12 mx-auto text-center mt-10" >
@@ -15,22 +15,13 @@
     </div>
     
 </template>
-<script>
-    export default {
-        props:{
-        },
-        data () {
-           return { 
-           
-            }
-        },
-        computed:{
-        },
-        watch:{
-         
-        },
-        methods:{
-
+<style lang="scss" scoped>
+    .home-logo{
+            max-width: 650px;
+        }
+    @media screen and (max-height:600px) {
+        .home-logo{
+            max-width: 500px;
         }
     }
-</script>
+</style>

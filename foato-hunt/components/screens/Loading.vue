@@ -1,6 +1,6 @@
 <template>
     <div
-      class="flex w-full text-white flex justify-evenly py-2 lg:py-16 bg-gray-100" :class="{ hidden: this.$parent.gameHidden }"
+      class="flex w-full text-white flex justify-evenly py-2 bg-gray-100" :class="{ hidden: this.$parent.gameHidden }"
     >
       <div class="animated fadeIn z-10">
         <div class="absolute w-full h-full opacity-50 transition-opacity transition-colors"  style="transition-duration:1s" ></div>
