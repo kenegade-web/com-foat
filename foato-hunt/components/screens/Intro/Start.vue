@@ -8,8 +8,8 @@
                     <img class="mx-auto foat-logo" src="imgs/foato-logo.svg" alt="Foato Logo">
                 </div>
             </div>
-            <div class="flex justify-center text-white w-3/4 mx-auto text-center mt-10" >
-                <p class="text-3xl">Race against the clock to spot 5 differences in 3 photos to earn 300 Miles!</p>
+            <div class="flex justify-center text-white w-3/4 mx-auto text-center mt-4 lg:mt-10 mb-2 lg:mb-0" >
+                <p class="xfinity-brown-light text-2xl lg:text-3xl">Race against the clock to spot 5 differences in 3 photos to earn 300 Miles!</p>
             </div>
         </div>
     </div>

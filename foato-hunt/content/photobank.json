@@ -215,19 +215,19 @@
         },
         {
             "file": "102020-04",
-            "copy": "We can integrate your existing system with our advanced technology, so you’re connected like never before!* <br> <small class='text-1xl'>* Use of existing equipment subject to condition and type. System takeover currently not available in MA.</small>",
+            "copy": "We can integrate your existing system with our advanced technology, so you’re connected like never before!* <br> <small class='lg:text-1xl'>* Use of existing equipment subject to condition and type. System takeover currently not available in MA.</small>",
             "hitspots": {
                 "1": {
                     "id": 1,
                     "found": false,
                     "label": "handle",
                     "boundaries": {
-                        "w": "4.5%",
-                        "h": "9%",
-                        "t": "49%",
-                        "l": "46.8%",
-                        "z": "0",
-                        "shape": "square"
+                        "w": "6.5%",
+                        "h": "5%",
+                        "t": "49.3%",
+                        "l": "45.7%",
+                        "z": "90",
+                        "shape": "rectangle"
                     }
                 },
                 "2": {
@@ -248,12 +248,12 @@
                     "found": false,
                     "label": "shutters",
                     "boundaries": {
-                        "w": "6%",
-                        "h": "32%",
-                        "t": "31.5%",
-                        "l": "92.4%",
-                        "z": "0",
-                        "shape": "square"
+                        "w": "21%",
+                        "h": "8%",
+                        "t": "43.1%",
+                        "l": "85%",
+                        "z": "90",
+                        "shape": "rectangle"
                     }
                 },
                 "4": {
@@ -382,7 +382,7 @@
                         "t": "62.4%",
                         "l": "32.1%",
                         "z": "94",
-                        "shape": "square"
+                        "shape": "rectangle"
                     }
                 },
                 "3": {

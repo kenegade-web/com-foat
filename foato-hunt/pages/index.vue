@@ -34,6 +34,9 @@ export default {
     computed:{
       gameState(){
         return this.$store.state.game.gameState
+      },
+      differencesRemaining(){
+       return  this.$store.state.game.differencesRemaining
       }
     },
     methods:{

@@ -5,11 +5,11 @@
       <div class="animated fadeIn z-10">
         <div class="absolute w-full h-full opacity-50 transition-opacity transition-colors"  style="transition-duration:1s" ></div>
       </div>
-      <div class="flex justify-end lg:w-1/2 w-full">
-        <img :src="'imgs/loading/'+this.image" class="float-right my-auto" alt="" rel="preload">
+      <div class="flex justify-around lg:justify-end lg:w-1/2 w-full">
+        <img :src="'imgs/loading/'+this.image" class="w-4/5 lg:w-full float-right my-auto" alt="" rel="preload">
       </div>
       <div class="flex lg:w-1/2 w-full">
-        <div class="w-1/6 pl-10 my-auto"><img src="imgs/lightbulb.svg" class="float-right" alt=""></div>
+        <div class="hidden lg:block w-1/5 lg:w-1/6 lg:pl-10 mt-16 lg:my-auto"><img src="imgs/lightbulb.svg" class="float-right" alt=""></div>
         <div class="w-3/4 pl-5 lg:pr-24 lg:text-3xl text-xfinity-blue my-auto" v-html="this.copy"></div>
       </div>
     </div>

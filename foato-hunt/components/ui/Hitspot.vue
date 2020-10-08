@@ -1,7 +1,7 @@
 <template>
     <div class="hitspot absolute z-20"  :style="'width:'+ boundaries.w+'; height:'+ boundaries.h+'; top:'+boundaries.t+ '; left:'+boundaries.l +'; transform: rotateZ('+ boundaries.z +'deg);'" @click="goodClick()">
-        <img v-if="clicked && boundaries.shape == 'rectangle'" src="imgs/green-circle-rect.svg" class="h-full w-full" alt="green circle">
-        <img v-if="clicked && boundaries.shape == 'square'" src="imgs/green-circle-square.svg" class="h-full w-full" alt="green circle">
+        <img v-if="clicked && boundaries.shape == 'rectangle'" src="imgs/green-circle-rect.svg" class="h-full w-full bounceIn" alt="green oval">
+        <img v-if="clicked && boundaries.shape == 'square'" src="imgs/green-circle-square.svg" class="h-full w-full bounceIn" alt="green circle">
     </div>
 </template>
 

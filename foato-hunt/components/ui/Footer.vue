@@ -11,7 +11,7 @@
         </ul>
       </div>
       <div class="max-w-6xl mx-auto px-6 text-base text-white my-auto lg:text-3xl text-center" v-else-if="this.roundReady">HUNT LOADED!</div>
-      <div class="footer-text max-w-6xl mx-auto px-6 text-base text-white my-auto text-center animated fadeIn" v-else v-html="copy"></div>
+      <div class="xfinity-brown-light footer-text max-w-6xl mx-auto lg:px-6 text-small lg:text-base text-white my-auto text-center animated fadeIn" v-else v-html="copy"></div>
     </div>
     
 </template>
@@ -48,11 +48,18 @@
 </script>
 <style lang="scss" scoped>
     .footer-text{
-            font-size: 1.875rem;
+        font-size: 1rem;
+        line-height: 17px;
+    }
+    @media screen and (min-height:400px) {
+      .footer-text{
+        font-size: 1.2rem;
         }
-    @media screen and (max-height:600px) {
-        .footer-text{
-            font-size: 1.2rem;
-        }
+    }
+    @media screen and (min-height:600px) {
+      .footer-text{
+        font-size: 1.875rem;
+        line-height: initial;
+      }
     }
 </style>

@@ -81,9 +81,9 @@
 </script>
 <style lang="scss" scoped>
   .frame{
+    height:85vh;
+    }
+  @media screen and (min-height:400px) {
     height:80vh;
-    // @media screen and (min-height:715px) {
-    //  margin-top:2%;
-    // }
   }
 </style>

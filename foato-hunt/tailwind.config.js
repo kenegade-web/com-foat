@@ -37,6 +37,8 @@ module.exports = {
                 '8xl': '5rem',
                 '9xl': '5.5rem',
                 '10xl': '6rem',
+                '12xl': '5em',
+                '15xl': '7em',
             },
             backgroundColor: {
                 'bg-red-900': "#c53030"
