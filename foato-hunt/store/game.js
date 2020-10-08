@@ -51,9 +51,9 @@ export const mutations = {
     GAME_START(state, commit) {
         state.playing = true
         state.gameState = 'playing'
-            // state.quizTimer = setInterval(() => {
-            //     commit('GAME_TIMER')
-            // }, 1000);
+        state.quizTimer = setInterval(() => {
+            commit('GAME_TIMER')
+        }, 1000);
     },
     GAME_TIMER(state) {
         state.timeLeft--

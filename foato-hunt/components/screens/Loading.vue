@@ -6,7 +6,7 @@
         <div class="absolute w-full h-full opacity-50 transition-opacity transition-colors"  style="transition-duration:1s" ></div>
       </div>
       <div class="flex justify-around lg:justify-end lg:w-1/2 w-full">
-        <img :src="'imgs/loading/'+this.image" class="w-4/5 lg:w-full float-right my-auto" alt="" rel="preload">
+        <img :src="'imgs/loading/'+this.image" style="max-width:600px;" class="w-4/5 lg:w-full float-right my-auto" alt="" rel="preload">
       </div>
       <div class="flex lg:w-1/2 w-full">
         <div class="hidden lg:block w-1/5 lg:w-1/6 lg:pl-10 mt-16 lg:my-auto"><img src="imgs/lightbulb.svg" class="float-right" alt=""></div>
