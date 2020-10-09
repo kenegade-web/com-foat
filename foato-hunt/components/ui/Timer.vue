@@ -12,7 +12,7 @@
             <div class="bg-none border-r-2 border-right border-white my-auto z-20" style="height: 60%; width:10%"></div>
             <div class="bg-none my-auto z-20 rounded-r-full" style="height: 60%; width:10%"></div>
         </div>  
-            <div class="absolute bg-blue-500 h-full z-10 top-0" :style="'width: ' + parseInt(this.timerWidth) + '%'"></div>
+            <div class="absolute left-0 bg-blue-500 h-full z-10 top-0" :style="'width: ' + parseInt(this.timerWidth) + '%'"></div>
     </div>  
 </template>
 

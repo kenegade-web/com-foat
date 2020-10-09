@@ -45,12 +45,12 @@ export const state = () => ({
 export const mutations = {
     FRAME_NEXT(state, commit) {
         state.introOutroStage++
-            state.introOutroStage == 4 ? (this.dispatch('game/setGameReady'), setTimeout(() => { commit('FRAME_NEXT') })) : null
+            state.introOutroStage == 4 ? (this.dispatch('game/changeGameState', 'game'), setTimeout(() => { commit('FRAME_NEXT') })) : null
         state.introOutroStage == 6 ? this.dispatch('game/resetGame') : null
     },
     GAME_START(state, commit) {
         state.playing = true
-        state.gameState = 'playing'
+        this.dispatch('game/changeGameState', 'playing')
         state.quizTimer = setInterval(() => {
             commit('GAME_TIMER')
         }, 1000);
@@ -66,29 +66,32 @@ export const mutations = {
             ) : null
     },
     GAME_END(state) {
-        state.gameState = 'outro'
+        this.dispatch('game/changeGameState', 'outro')
         state.timeLeftRound = state.timeLeft
         state.roundSuccess = state.timeLeftRound > 0 ? true : false
     },
     GAME_RESET(state, commit) {
-        window.location.reload()
-            // state.timeLeft = 60
-            // state.score.total = 0
-            // state.hintsRemaining = 3
-            // state.round = 1
-            // state.currentPhoto = 0
-            // state.differencesRemaining = ["1","2", "3", "4", "5"]
-            // state.playing = false
-            // state.introOutroStage = 5
-            // state.usedPhotos = []
-            // state.usedPhotos.length = 0
-            // state.photoBank = [],
-            //     state.photoBank.length = 0
-            // state.loadingBank = []
-            // state.loadingBank.length = 0
-            // commit('SET_STATE_GAME')
-            // this.dispatch('game/setPhotos')
+        //window.location.reload()
+        state.timeLeft = 60
+        state.score.total = 0
+        state.hintsRemaining = 3
+        state.round = 1
+        state.currentPhoto = 0
+        state.differencesRemaining = [1, 2, 3, 4, 5]
+        state.playing = false
+        state.introOutroStage = 5
+        state.usedPhotos = []
+        state.usedPhotos.length = 0
+        state.photoBank = [],
+            state.photoBank.length = 0
+        state.loadingBank = []
+        state.loadingBank.length = 0
+        this.dispatch('game/changeGameState', 'game')
+        this.dispatch('game/setPhotos')
 
+    },
+    GAME_STATE(state, payload) {
+        state.gameState = payload
     },
     TIMER_DRAIN(state, commit) {
         state.timeDrain = state.roundSuccess ? setInterval(() => {
@@ -98,34 +101,34 @@ export const mutations = {
     },
     TIME_PENALTY(state) {
         state.timeLeft -= 5
-            //state.timeLeft > 0 ? null : this.dispatch('game/roundEnd')
     },
     RESULTS_UPDATE(state, payload) {
-        console.log('differencesIndes:' + state.differencesRemaining.indexOf(payload.id) + 'palyoadId:' + payload.id)
         state.differencesRemaining.splice(state.differencesRemaining.indexOf(payload.id), 1)
         state.photoBank[state.currentPhoto].hitspots[payload.id].found = true
         this.dispatch('game/roundCheck')
     },
     ROUND_CHECK(state) {
-        //console.log('clicked' + state.round)
         state.differencesRemaining.length == 0 ? (this.dispatch('game/roundEnd')) : null
     },
     ROUND_END(state) {
-        state.gameState = 'roundEnd'
         clearInterval(state.quizTimer);
         state.timeLeftRound = state.timeLeft
         state.roundSuccess = state.timeLeftRound > 0 ? true : false
+        setTimeout(() => {
+            this.dispatch('game/changeGameState', 'roundEnd')
+        }, 1000);
     },
 
     ROUND_FAIL(state) {
-        state.gameState = 'roundEnd'
+        this.dispatch('game/changeGameState', 'roundEnd')
         state.roundSuccess = false
     },
     ROUND_NEW(state, commit) {
-        state.gameState = 'roundNew'
+        this.dispatch('game/changeGameState', 'roundNew')
+
         state.round++
             setTimeout(() => {
-                commit('ROUND_READY')
+                this.dispatch('game/changeGameState', 'roundReady')
                 commit('ROUND_RESET')
             }, 5000);
     },
@@ -135,9 +138,7 @@ export const mutations = {
             state.differencesRemaining = [1, 2, 3, 4, 5]
         state.timeLeft = 60
     },
-    ROUND_READY(state) {
-        state.gameState = 'roundReady'
-    },
+
     SCORE_UPDATE(state, commit) {
         state.score.total += 15
     },
@@ -146,9 +147,7 @@ export const mutations = {
             // state.score.total += (state.timeLeft)
         state.timeLeft < 55 ? state.score.total += scoreIncrement : null
     },
-    SET_STATE_GAME(state) {
-        state.gameState = 'game'
-    },
+
     HINT_SHOW(state, commit) {
         state.photoBank[state.currentPhoto].hitspots[state.differencesRemaining[0]].found = true
         state.differencesRemaining.shift()
@@ -174,6 +173,7 @@ export const mutations = {
         state.loadingPool = loadingData
     },
     SET_PHOTOPOOL(state, photoData) {
+        state.photoPool = []
         state.photoPool = photoData
         setTimeout(() => {
             this.dispatch('game/setPhotos')
@@ -211,6 +211,9 @@ export const actions = {
     },
     resetGame({ commit }) {
         commit('GAME_RESET', commit)
+    },
+    changeGameState({ commit }, payload) {
+        commit('GAME_STATE', payload)
     },
     clickBad({ commit }, payload) {
         commit('ERROR_SET_X_SPOT', payload)

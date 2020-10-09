@@ -215,7 +215,7 @@
         },
         {
             "file": "102020-04",
-            "copy": "We can integrate your existing system with our advanced technology, so you’re connected like never before!* <br> <small class='lg:text-1xl'>* Use of existing equipment subject to condition and type. System takeover currently not available in MA.</small>",
+            "copy": "We can integrate your existing system with our advanced technology, so you’re connected like never before!*<br><small class='lg:text-base'>*Use of existing equipment subject to condition and type. System takeover currently not available in MA.</small>",
             "hitspots": {
                 "1": {
                     "id": 1,
@@ -474,10 +474,10 @@
                     "found": false,
                     "label": "hinge",
                     "boundaries": {
-                        "w": "5%",
-                        "h": "4%",
+                        "w": "6.7%",
+                        "h": "5%",
                         "t": "90%",
-                        "l": "24.4%",
+                        "l": "23.3%",
                         "z": "-91",
                         "shape": "rectangle"
                     }
@@ -485,12 +485,12 @@
                 "5": {
                     "id": 5,
                     "found": false,
-                    "label": "hinge-moved",
+                    "label": "second-hinge",
                     "boundaries": {
-                        "w": "4.1%",
+                        "w": "6.1%",
                         "h": "4.7%",
-                        "t": "50%",
-                        "l": "24.4%",
+                        "t": "49.4%",
+                        "l": "23.5%",
                         "z": "-96.3",
                         "shape": "rectangle"
                     }
