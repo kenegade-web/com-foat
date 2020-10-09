@@ -16,7 +16,7 @@ module.exports = {
      ** Nuxt rendering mode
      ** See https://nuxtjs.org/api/configuration-mode
      */
-    mode: process.env.NODE_ENV === 'production' ? 'spa' : 'universal',
+    ssr: process.env.NODE_ENV === 'production',
     /*
      ** Nuxt target
      ** See https://nuxtjs.org/api/configuration-target
@@ -39,10 +39,10 @@ module.exports = {
             },
         ],
         link: [{ rel: 'icon', type: 'image/x-icon', href: 'imgs/favicon.ico' }],
-        // script: [{
-        //     src: "https://elevuxdev.com/xureal-scripts/xureal-ext.js",
-        //     defer: true
-        // }]
+        script: [{
+            src: "https://elevuxdev.com/xureal-scripts/xureal-ext.js",
+            defer: true
+        }]
     },
     /*
      ** Global CSS

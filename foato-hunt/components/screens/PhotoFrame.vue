@@ -2,7 +2,7 @@
     <div
       class="frame relative flex flex-wrap w-full bg-xfinity-blue text-white flex justify-evenly"  ref="frame" :class="{ hidden: this.$parent.gameHidden }"
     >      
-      <ScreensLoading v-if="roundNew" class="animated lightSpeedIn z-50"/>
+      <ScreensLoading v-if="roundNew" class="animated fadeIn z-50"/>
       <UiRoundEndOverlay class="z-30" :class="{'bounceOut slow': this.roundTransition}" v-if="roundEnd"/>
       <UiGameStartCountdown v-if="!playing"/>
       <div class="animated fadeIn z-10" v-if="roundEnd">

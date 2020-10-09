@@ -51,6 +51,7 @@ export const mutations = {
     GAME_START(state, commit) {
         state.playing = true
         this.dispatch('game/changeGameState', 'playing')
+        xurealEX.gameEventStart();
         state.quizTimer = setInterval(() => {
             commit('GAME_TIMER')
         }, 1000);
@@ -67,6 +68,7 @@ export const mutations = {
     },
     GAME_END(state) {
         this.dispatch('game/changeGameState', 'outro')
+        xurealEX.gameEventOver(state.score.total, state.round, 3);
         state.timeLeftRound = state.timeLeft
         state.roundSuccess = state.timeLeftRound > 0 ? true : false
     },
@@ -80,12 +82,18 @@ export const mutations = {
         state.differencesRemaining = [1, 2, 3, 4, 5]
         state.playing = false
         state.introOutroStage = 5
+
+        ///Reset all the FOUND Hitspots
+        for (var i = 0; i < state.photoBank.length; i++) {
+            for (var j = 1; j < 6; j++) {
+                state.photoBank[i].hitspots[j].found = false;
+            }
+        }
+
         state.usedPhotos = []
-        state.usedPhotos.length = 0
         state.photoBank = [],
-            state.photoBank.length = 0
-        state.loadingBank = []
-        state.loadingBank.length = 0
+            state.loadingBank = []
+
         this.dispatch('game/changeGameState', 'game')
         this.dispatch('game/setPhotos')
 
