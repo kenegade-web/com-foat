@@ -38,8 +38,7 @@
         },
         computed:{
             perfectScore(){
-                return true
-                return Math.round(this.$store.state.game.score.total) == 300 
+                  return Math.round(this.$store.state.game.score.total) == 300 
             },
              score(){
                  return Math.round(this.$store.state.game.score.total)

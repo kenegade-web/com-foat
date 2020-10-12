@@ -6,6 +6,12 @@ export const state = () => ({
     gameState: 'outro',
     introOutroStage: 1,
     hintsRemaining: 3,
+    hintsClicked: [0, 0, 0],
+    keyIndex: {
+        hint1: 0,
+        hint2: 5,
+        hint3: 10,
+    },
     loadingPool: [],
     loadingBank: [],
     photoPool: [],
@@ -51,7 +57,7 @@ export const mutations = {
     GAME_START(state, commit) {
         state.playing = true
         this.dispatch('game/changeGameState', 'playing')
-        xurealEX.gameEventStart();
+            //xurealEX.gameEventStart();
         state.quizTimer = setInterval(() => {
             commit('GAME_TIMER')
         }, 1000);
@@ -68,7 +74,7 @@ export const mutations = {
     },
     GAME_END(state) {
         this.dispatch('game/changeGameState', 'outro')
-        xurealEX.gameEventOver(state.score.total, state.round, 3);
+            //xurealEX.gameEventOver(state.score.total, state.round, 3);
         state.timeLeftRound = state.timeLeft
         state.roundSuccess = state.timeLeftRound > 0 ? true : false
     },
@@ -156,11 +162,13 @@ export const mutations = {
         state.timeLeft < 55 ? state.score.total += scoreIncrement : null
     },
 
-    HINT_SHOW(state, commit) {
+    HINT_SHOW(state, payload) {
         state.photoBank[state.currentPhoto].hitspots[state.differencesRemaining[0]].found = true
         state.differencesRemaining.shift()
         state.hintsRemaining--
-            commit('ROUND_CHECK')
+            state.keyIndex['hint' + payload.hintIndex]++
+            state.hintsClicked[payload.hintIndex] = 1
+        payload.commit('ROUND_CHECK')
     },
     ERROR_SET_X_SPOT(state, payload) {
         state.xspot = payload
@@ -268,7 +276,12 @@ export const actions = {
     stopTimer({ commit }) {
         commit('STOP_TIMER')
     },
-    giveHint({ commit, state }) {
-        state.hintsRemaining > 0 ? commit('HINT_SHOW', commit) : null
+    giveHint({ commit, state }, hintIndex) {
+
+        let payload = {
+            hintIndex: hintIndex,
+            commit: commit
+        }
+        state.hintsRemaining > 0 && state.gameState == 'playing' ? commit('HINT_SHOW', payload) : null
     },
 }

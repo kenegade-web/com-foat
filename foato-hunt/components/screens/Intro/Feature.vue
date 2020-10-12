@@ -4,7 +4,7 @@
     >
         <div class="">
             <div class="flex justify-center text-white w-full" >
-                <div class="my-auto w-full">
+                <div class="my-auto w-full mb-2">
                     <img class="home-logo mx-auto w-1/2" style="max-width:650px" src="imgs/xfinity-home.svg" alt="Xfinity Home">
                 </div>
             </div>

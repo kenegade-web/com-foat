@@ -48,7 +48,7 @@
         watch:{
             timeRemaining:function(val){
               
-                val == 0 && this.gameState == 'playing' ? (this.$store.dispatch('game/timerZero'), console.log('timercall:' + this.gameState)) : null
+                val <= 0 && this.gameState == 'playing' ? (this.$store.dispatch('game/timerZero'), console.log('timercall:' + this.gameState)) : null
             },
         },
         methods:{
