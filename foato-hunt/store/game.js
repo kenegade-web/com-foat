@@ -57,7 +57,7 @@ export const mutations = {
     GAME_START(state, commit) {
         state.playing = true
         this.dispatch('game/changeGameState', 'playing')
-            //xurealEX.gameEventStart();
+        xurealEX.gameEventStart();
         state.quizTimer = setInterval(() => {
             commit('GAME_TIMER')
         }, 1000);
@@ -74,7 +74,7 @@ export const mutations = {
     },
     GAME_END(state) {
         this.dispatch('game/changeGameState', 'outro')
-            //xurealEX.gameEventOver(state.score.total, state.round, 3);
+        xurealEX.gameEventOver(state.score.total, state.round, 3);
         state.timeLeftRound = state.timeLeft
         state.roundSuccess = state.timeLeftRound > 0 ? true : false
     },
@@ -88,6 +88,7 @@ export const mutations = {
         state.differencesRemaining = [1, 2, 3, 4, 5]
         state.playing = false
         state.introOutroStage = 5,
+            ///Reset the hints
             state.hintsClicked = [0, 0, 0],
             state.keyIndex = {
                 hint1: 0,
