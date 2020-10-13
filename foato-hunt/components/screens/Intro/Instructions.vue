@@ -1,6 +1,6 @@
 <template>
     <div
-      class="py-2 lg:py-6" 
+      class="py-2 lg:py-6 overflow-hidden" 
     >
         <div class="">
             <div class="flex my-auto w-full justify-evenly">
