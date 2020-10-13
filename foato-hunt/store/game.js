@@ -87,9 +87,14 @@ export const mutations = {
         state.currentPhoto = 0
         state.differencesRemaining = [1, 2, 3, 4, 5]
         state.playing = false
-        state.introOutroStage = 5
-
-        ///Reset all the FOUND Hitspots
+        state.introOutroStage = 5,
+            state.hintsClicked = [0, 0, 0],
+            state.keyIndex = {
+                hint1: 0,
+                hint2: 5,
+                hint3: 10,
+            }
+            ///Reset all the FOUND Hitspots
         for (var i = 0; i < state.photoBank.length; i++) {
             for (var j = 1; j < 6; j++) {
                 state.photoBank[i].hitspots[j].found = false;
