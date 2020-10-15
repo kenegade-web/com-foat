@@ -5,9 +5,15 @@
 </template>
 
 <style>
+@font-face {
+    font-family: 'XFinityBrown-Regular';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('~assets/font/XfinityBrown-Regular.otf') format('truetype');
+  }
 html {
-  font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI',
-    Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'XfinityBrown-Regular';
   font-size: 16px;
   word-spacing: 1px;
   -ms-text-size-adjust: 100%;
@@ -51,5 +57,43 @@ html {
 .button--grey:hover {
   color: #fff;
   background-color: #35495e;
+}
+
+#header-image {
+  width: 471px;
+  max-width: 80vw; 
+  margin: auto; 
+  margin-left: 5%
+}
+
+.header {
+  font-size: 80px;
+}
+
+
+
+@media (min-width: 768px) {
+  #header-image {
+    margin-left: 45%
+  }
+  .header {
+    font-size: 124px;
+  }
+  
+
+  .person-1 {
+  top: 130px;
+  width: 240px;
+  right: -25px;
+}
+
+}
+
+@media (min-width: 1200px) {
+   .person-1 {
+    top: 18px;
+    right: 51px;
+    width: 264px;
+  }
 }
 </style>
