@@ -1,54 +1,118 @@
-export default {
-    // Disable server-side rendering (https://go.nuxtjs.dev/ssr-mode)
-    ssr: false,
+/* eslint-disable prettier/prettier */
+require('dotenv').config()
 
-    // Target (https://go.nuxtjs.dev/config-target)
+const pkg = require('./package')
+const path = require('path')
+const PurgecssPlugin = require('purgecss-webpack-plugin')
+const glob = require('glob-all')
+
+class TailwindExtractor {
+    static extract(content) {
+        return content.match(/[A-z0-9-:\/]+/g) || [];
+    }
+}
+module.exports = {
+    /*
+     ** Nuxt rendering mode
+     ** See https://nuxtjs.org/api/configuration-mode
+     */
+    /*
+     ** Nuxt target
+     ** See https://nuxtjs.org/api/configuration-target
+     */
     target: 'static',
-
-    // Global page headers (https://go.nuxtjs.dev/config-head)
+    /*
+     ** Headers of the page
+     ** See https://nuxtjs.org/api/configuration-head
+     */
     head: {
         title: 'FOAT | My Story',
         meta: [
             { charset: 'utf-8' },
-            { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-            { hid: 'description', name: 'description', content: '' },
+            { name: 'viewport', content: 'width=device-width, initial-scale=1.0, maximum-scale=1.0,user-scalable=0' },
+            { name: 'apple-mobile-web-app-capable', content: 'yes' },
+            {
+                hid: 'description',
+                name: 'description',
+                content: 'The Future Of Awesome Tour Online | My Story',
+            },
         ],
-        link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
+        link: [{ rel: 'icon', type: 'image/x-icon', href: 'imgs/favicon.ico' }],
     },
-
-    // Global CSS (https://go.nuxtjs.dev/config-css)
-    css: [],
-
-    // Plugins to run before rendering page (https://go.nuxtjs.dev/config-plugins)
+    /*
+     ** Global CSS
+     */
+    css: [
+        '@/assets/scss/main.scss'
+    ],
+    /*
+     ** Plugins to load before mounting the App
+     ** https://nuxtjs.org/guide/plugins
+     */
+    /*
+     ** Plugins to load before mounting the App
+     */
     plugins: [],
-
-    // Auto import components (https://go.nuxtjs.dev/config-components)
-    components: true,
-
-    // Modules for dev and build (recommended) (https://go.nuxtjs.dev/config-modules)
+    /*
+     ** Auto import components
+     ** See https://nuxtjs.org/api/configuration-components
+     */
+    components: {
+        dirs: [
+            '~/components',
+        ]
+    },
+    /*
+     ** Nuxt.js dev-modules
+     */
     buildModules: [
-        // https://go.nuxtjs.dev/eslint
-        //'@nuxtjs/eslint-module',
-        // https://go.nuxtjs.dev/tailwindcss
+        // // Doc: https://github.com/nuxt-community/eslint-module
+        // '@nuxtjs/eslint-module',
+        // Doc: https://github.com/nuxt-community/nuxt-tailwindcss
         '@nuxtjs/tailwindcss',
     ],
-
-    // Modules (https://go.nuxtjs.dev/config-modules)
+    /*
+     ** Nuxt.js modules
+     */
     modules: [
-        // https://go.nuxtjs.dev/axios
-        '@nuxtjs/axios',
-        // https://go.nuxtjs.dev/pwa
-        '@nuxtjs/pwa',
-        // https://go.nuxtjs.dev/content
+        // Doc: https://axios.nuxtjs.org/usage
         '@nuxt/content',
+        '@nuxtjs/axios',
+        '@nuxtjs/pwa',
+        'nuxt-password-protect',
+        '@nuxtjs/dotenv',
+
     ],
+    /*
+     **use Content directory
+     */
 
-    // Axios module configuration (https://go.nuxtjs.dev/config-axios)
+    content: true,
+    /*
+     ** Axios module configuration
+     ** See https://axios.nuxtjs.org/options
+     */
     axios: {},
-
-    // Content module configuration (https://go.nuxtjs.dev/config-content)
-    content: {},
-
-    // Build Configuration (https://go.nuxtjs.dev/config-build)
-    build: {},
+    router: {
+        base: process.env.NODE_ENV === 'production' ?
+            '/my-story/site' : '/'
+    },
+    generate: {
+        dir: 'site',
+    },
+    /*
+     ** Build configuration
+     ** See https://nuxtjs.org/api/configuration-build/
+     */
+    build: {
+        extractCSS: true,
+        postcss: [
+            require('tailwindcss')('./tailwind.config.js'),
+            require('autoprefixer')
+        ],
+        css: [
+            '@/assets/scss/main.scss'
+        ],
+    },
+    telemetry: false
 }
