@@ -1,10 +1,9 @@
 <template>
-  <div class="container">
-    <div>
-      <Form/>
-      <Video/>
-    </div>
-  </div>
+<div class="container">
+  <LandingPage/>
+  <Form class="hidden"/>
+     
+</div>
 </template>
 
 <script>
