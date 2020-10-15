@@ -1,7 +1,7 @@
 <template>
 <div class="container">
   <LandingPage/>
-  <Form/>
+  <Form class="hidden"/>
      
 </div>
 </template>
