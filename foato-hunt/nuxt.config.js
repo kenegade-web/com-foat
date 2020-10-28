@@ -20,7 +20,7 @@ module.exports = {
      ** Nuxt target
      ** See https://nuxtjs.org/api/configuration-target
      */
-    target: 'static',
+    ssr: false,
     /*
      ** Headers of the page
      ** See https://nuxtjs.org/api/configuration-head
@@ -92,6 +92,7 @@ module.exports = {
         // // Doc: https://github.com/nuxt-community/eslint-module
         // '@nuxtjs/eslint-module',
         // Doc: https://github.com/nuxt-community/nuxt-tailwindcss
+        '@nuxtjs/pwa',
         '@nuxtjs/tailwindcss',
     ],
     /*
@@ -101,7 +102,6 @@ module.exports = {
         // Doc: https://axios.nuxtjs.org/usage
         '@nuxt/content',
         '@nuxtjs/axios',
-        '@nuxtjs/pwa',
         'nuxt-password-protect',
         '@nuxtjs/dotenv',
         '~/modules/integrations.js',
