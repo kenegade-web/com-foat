@@ -94,6 +94,7 @@ module.exports = {
         // // Doc: https://github.com/nuxt-community/eslint-module
         // '@nuxtjs/eslint-module',
         // Doc: https://github.com/nuxt-community/nuxt-tailwindcss
+        ['@nuxtjs/pwa', { workbox: false }],
         '@nuxtjs/tailwindcss',
     ],
     /*
@@ -101,7 +102,6 @@ module.exports = {
      */
     modules: [
         // Doc: https://axios.nuxtjs.org/usage
-        '@nuxtjs/pwa',
         '@nuxt/content',
         '@nuxtjs/axios',
         'nuxt-password-protect',
