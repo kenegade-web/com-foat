@@ -5,6 +5,7 @@ const pkg = require('./package')
 const path = require('path')
 const PurgecssPlugin = require('purgecss-webpack-plugin')
 const glob = require('glob-all')
+const { static } = require('express')
 
 class TailwindExtractor {
     static extract(content) {
@@ -20,7 +21,8 @@ module.exports = {
      ** Nuxt target
      ** See https://nuxtjs.org/api/configuration-target
      */
-    ssr: true,
+    target: 'static',
+    // ssr: true,
     /*
      ** Headers of the page
      ** See https://nuxtjs.org/api/configuration-head
