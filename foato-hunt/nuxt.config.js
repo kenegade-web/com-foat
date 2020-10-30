@@ -5,7 +5,7 @@ const pkg = require('./package')
 const path = require('path')
 const PurgecssPlugin = require('purgecss-webpack-plugin')
 const glob = require('glob-all')
-const { static } = require('express')
+    // const { static } = require('express')
 
 class TailwindExtractor {
     static extract(content) {
@@ -94,7 +94,6 @@ module.exports = {
         // // Doc: https://github.com/nuxt-community/eslint-module
         // '@nuxtjs/eslint-module',
         // Doc: https://github.com/nuxt-community/nuxt-tailwindcss
-        // '@nuxtjs/pwa',
         '@nuxtjs/tailwindcss',
     ],
     /*
@@ -102,6 +101,7 @@ module.exports = {
      */
     modules: [
         // Doc: https://axios.nuxtjs.org/usage
+        '@nuxtjs/pwa',
         '@nuxt/content',
         '@nuxtjs/axios',
         'nuxt-password-protect',
