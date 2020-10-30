@@ -20,7 +20,7 @@ module.exports = {
      ** Nuxt target
      ** See https://nuxtjs.org/api/configuration-target
      */
-    ssr: false,
+    ssr: true,
     /*
      ** Headers of the page
      ** See https://nuxtjs.org/api/configuration-head
@@ -92,7 +92,7 @@ module.exports = {
         // // Doc: https://github.com/nuxt-community/eslint-module
         // '@nuxtjs/eslint-module',
         // Doc: https://github.com/nuxt-community/nuxt-tailwindcss
-        //'@nuxtjs/pwa',
+        // '@nuxtjs/pwa',
         '@nuxtjs/tailwindcss',
     ],
     /*
