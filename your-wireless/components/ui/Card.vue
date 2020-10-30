@@ -1,8 +1,8 @@
 <template>
 <div class="">
      <div class="relative card mt-4 mx-auto cursor-pointer" :data-category = "renderedCategory" :data-qid = "renderedQid" @click="onCardClick"  >
-         <div class="absolute card-back mx-auto w-full z-20 w-full" style="background-image:url('imgs/card-back.png')"></div>
-         <div class="flex card-front mx-auto w-full z-20 w-full" style="background-image:url('imgs/card-front.png')">
+         <div class="absolute card-back mx-auto w-full z-20 w-full" style="background-image:url('imgs/card_back.svg')"></div>
+         <div class="flex card-front mx-auto w-full z-20 w-full" style="background-image:url('imgs/card_front.svg')">
             <img class="-mt-5 absolute eval-icon lg-8 h-8 lg:h-12 lg:w-12 mx-auto z-50" :class="{hidden:!isAnswered || !isCorrect}" src="imgs/correct.png" alt="">
             <img class="-mt-5 absolute eval-icon lg-8 h-8 lg:h-12 lg:w-12 mx-auto z-50" :class="{hidden: !isAnswered || isCorrect}" src="imgs/incorrect.png" alt="">
             <span :class="{'hidden': textHidden}" class="text-sm  lg:text-base m-auto z-30 text-center px-2" v-html="answerText"></span>
