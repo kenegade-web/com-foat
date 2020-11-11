@@ -12,18 +12,26 @@ export default {
 
   async asyncData({ $content }) {
    try{
-      const photoData = await $content('').only(['photoBank', 'loadingBank']).fetch()
-      return { photoData }
+      const questionData = await $content('').only(['questionBank', 'loadingBank']).fetch()
+      console.log(questionData)
+      return { questionData }
     } catch(err){
         console.log(err)
     }
   },
   mounted(){
-    //console.log(this.photoData[1].loadingBank)
-    console.log(this.photoData[0].photoBank)
-    this.payload.loadingData = this.photoData[0].loadingBank
-    this.payload.photoData = this.photoData[1].photoBank
-    this.$store.dispatch('game/getPhotos', this.payload)
+    console.log(this.payload)
+    if (this.questionData[0].loadingBank){
+      this.payload.loadingData = this.questionData[0].loadingBank
+    }else {
+      this.payload.loadingData = "ERROR"
+    }
+    if (this.payload.questionData){
+      this.payload.questionData = this.questionData[1].questionBank
+    }else{
+      this.payload.questionData = "The questions could not be loaded."
+    }
+    this.$store.dispatch('game/getQuestions', this.payload)
   },
   data(){
     return{

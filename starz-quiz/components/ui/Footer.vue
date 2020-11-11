@@ -41,7 +41,7 @@
             return this.$store.state.game.gameState == 'roundReady'
           },
           copy(){
-            return this.$store.state.game.photoBank[this.$store.state.game.currentPhoto].copy
+            return this.$store.state.game.questionBank[this.$store.state.game.currentQuestion].copy
           }
         },
     }

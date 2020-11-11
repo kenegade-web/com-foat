@@ -1,5 +1,9 @@
+// Simplify state into: state ++; score[x] += value_of_clicked
+
 export const state = () => ({
-    currentPhoto: 0,
+    currentQuestion: 0,
+    score: [0,0,0,0,0],
+    //May not need much else past this point
     differencesRemaining: [1, 2, 3, 4, 5],
     error: false,
     frameTop: 0,
@@ -15,20 +19,20 @@ export const state = () => ({
     loadingPool: [],
     loadingBank: [],
     photoPool: [],
-    photoBank: [],
+    questionBank: [],
 
     playing: false,
     results: {
         1: {
-            photoId: '',
+            questionId: '',
             timeLeft: 0
         },
         2: {
-            photoId: '',
+            questionId: '',
             timeLeft: 0
         },
         3: {
-            photoId: '',
+            questionId: '',
             timeLeft: 0
         },
     },
@@ -37,9 +41,6 @@ export const state = () => ({
     round: 1,
     roundScore: 100,
     roundSuccess: false,
-    score: {
-        total: 0
-    },
     usedPhotos: [],
     timeLeft: 60,
     timeLeftRound: 0,
@@ -49,6 +50,11 @@ export const state = () => ({
 })
 
 export const mutations = {
+    SCORE_UPDATE(state, commit) {
+        // ASK about mutating the state here
+        state.score[1] ++
+        console.log(state.score)
+    },
     FRAME_NEXT(state, commit) {
         state.introOutroStage++
             state.introOutroStage == 4 ? (this.dispatch('game/changeGameState', 'game'), setTimeout(() => { commit('FRAME_NEXT'), xurealEX.gameEventStart() })) : null
@@ -57,12 +63,14 @@ export const mutations = {
     GAME_START(state, commit) {
         state.playing = true
         this.dispatch('game/changeGameState', 'playing')
+        /*
         state.quizTimer = setInterval(() => {
             commit('GAME_TIMER')
         }, 1000);
+        */
     },
     GAME_TIMER(state) {
-        state.timeLeft--
+        //state.timeLeft--
             state.timeLeft <= 0 ? (
                 clearInterval(state.timeDrain),
                 state.timeDrain = null,
@@ -72,18 +80,24 @@ export const mutations = {
             ) : null
     },
     GAME_END(state) {
+        console.log("Game end")
+        console.log("Highest: ")
+        console.log(Math.max(...state.score.map(result => result)))
+
         this.dispatch('game/changeGameState', 'outro')
-        xurealEX.gameEventOver(state.score.total, state.round, 3);
-        state.timeLeftRound = state.timeLeft
-        state.roundSuccess = state.timeLeftRound > 0 ? true : false
+        //Tally score and display results
+        //xurealEX.gameEventOver(state.score, state.round, 3);
+        //state.timeLeftRound = state.timeLeft
+        //state.roundSuccess = state.timeLeftRound > 0 ? true : false
     },
     GAME_RESET(state, commit) {
+        // Set score to 0 and start game over
         //window.location.reload()
         state.timeLeft = 60
         state.score.total = 0
         state.hintsRemaining = 3
         state.round = 1
-        state.currentPhoto = 0
+        state.currentQuestion = 0
         state.differencesRemaining = [1, 2, 3, 4, 5]
         state.playing = false
         state.introOutroStage = 5,
@@ -95,18 +109,18 @@ export const mutations = {
                 hint3: 10,
             }
             ///Reset all the FOUND Hitspots
-        for (var i = 0; i < state.photoBank.length; i++) {
+        for (var i = 0; i < state.questionBank.length; i++) {
             for (var j = 1; j < 6; j++) {
-                state.photoBank[i].hitspots[j].found = false;
+                state.questionBank[i].hitspots[j].found = false;
             }
         }
 
         state.usedPhotos = []
-        state.photoBank = [],
+        state.questionBank = [],
             state.loadingBank = []
 
         this.dispatch('game/changeGameState', 'game')
-        this.dispatch('game/setPhotos')
+        this.dispatch('game/setQuestions')
 
     },
     GAME_STATE(state, payload) {
@@ -123,11 +137,13 @@ export const mutations = {
     },
     RESULTS_UPDATE(state, payload) {
         state.differencesRemaining.splice(state.differencesRemaining.indexOf(payload.id), 1)
-        state.photoBank[state.currentPhoto].hitspots[payload.id].found = true
+        state.questionBank[state.currentQuestion].hitspots[payload.id].found = true
         this.dispatch('game/roundCheck')
     },
     ROUND_CHECK(state) {
-        state.differencesRemaining.length == 0 ? (this.dispatch('game/roundEnd')) : null
+        console.log("Current score")
+        console.log(state.score)
+        state.round > state.questionBank.length ? this.dispatch('game/gameEnd') :  this.dispatch('game/roundEnd')
     },
     ROUND_END(state) {
         clearInterval(state.quizTimer);
@@ -149,17 +165,13 @@ export const mutations = {
             setTimeout(() => {
                 this.dispatch('game/changeGameState', 'roundReady')
                 commit('ROUND_RESET')
-            }, 5000);
+            }, 500);
     },
     ROUND_RESET(state) {
         state.playing = false
-        state.currentPhoto++
+        state.currentQuestion++
             state.differencesRemaining = [1, 2, 3, 4, 5]
         state.timeLeft = 60
-    },
-
-    SCORE_UPDATE(state, commit) {
-        state.score.total += 15
     },
     SCORE_TIME_BONUS(state, commit) {
         let scoreIncrement = ((state.timeLeftRound / (state.timeTotal - 5)) * 25) / state.timeLeftRound
@@ -168,7 +180,7 @@ export const mutations = {
     },
 
     HINT_SHOW(state, payload) {
-        state.photoBank[state.currentPhoto].hitspots[state.differencesRemaining[0]].found = true
+        state.questionBank[state.currentQuestion].hitspots[state.differencesRemaining[0]].found = true
         state.differencesRemaining.shift()
         state.hintsRemaining--
             state.keyIndex['hint' + payload.hintIndex]++
@@ -193,39 +205,39 @@ export const mutations = {
     SET_LOADINGPOOL(state, loadingData) {
         state.loadingPool = loadingData
     },
-    SET_PHOTOPOOL(state, photoData) {
+    SET_PHOTOPOOL(state, questionData) {
         state.photoPool = []
-        state.photoPool = photoData
+        state.photoPool = questionData
         setTimeout(() => {
-            this.dispatch('game/setPhotos')
+            this.dispatch('game/setQuestions')
         }, 1000);
     },
     SET_LOADINGBANK(state, index) {
         state.loadingBank.push(state.loadingPool[index])
     },
-    SET_PHOTOBANK(state, index) {
-        state.photoBank.push(state.photoPool[index])
+    SET_QUESTIONBANK(state, index) {
+        state.questionBank.push(state.photoPool[index])
     },
+    // Ask about the thought process behind this.
     SET_USED_PHOTOS(state, index) {
-        console.log('added' + index)
         state.usedPhotos.push(index)
         setTimeout(() => {
-            state.usedPhotos.length == 3 ? null : this.dispatch('game/setPhotos')
+            state.usedPhotos.length == 5 ? null : this.dispatch('game/setQuestions')
         }, 100);
     }
 }
 
 export const actions = {
 
-    getPhotos({ commit }, payload) {
-        console.log('loadingData: ' + payload)
-        commit('SET_PHOTOPOOL', payload.photoData)
+    getQuestions({ commit }, payload) {
+        console.log( payload )
+        commit('SET_PHOTOPOOL', payload.questionData)
         commit('SET_LOADINGPOOL', payload.loadingData)
     },
-    setPhotos({ commit, state }) {
+    setQuestions({ commit, state }) {
         let x = Math.floor(Math.random() * state.photoPool.length)
         state.usedPhotos.indexOf(x) >= 0 ?
-            this.dispatch('game/setPhotos') : (commit('SET_PHOTOBANK', x), commit('SET_LOADINGBANK', x), commit('SET_USED_PHOTOS', x))
+            this.dispatch('game/setQuestions') : (commit('SET_QUESTIONBANK', x), commit('SET_LOADINGBANK', x), commit('SET_USED_PHOTOS', x))
     },
     startGame({ commit }) {
         commit('GAME_START', commit)
@@ -247,27 +259,27 @@ export const actions = {
     nextFrame({ commit }) {
         commit('FRAME_NEXT', commit)
     },
-    photoClick({ commit }, payload) {
-        commit('RESULTS_UPDATE', payload);
+    questionClick({ commit }) {
+        //commit('RESULTS_UPDATE', payload);
         commit("SCORE_UPDATE", commit)
+        commit("ROUND_CHECK", commit)
+        //commit('QUESTION_NEXT')
     },
-    photoNext({ commit }, payload) {
-        commit('PHOTO_NEXT');
+    questionNext({ commit }, payload) {
+        commit('QUESTION_NEXT');
     },
     roundCheck({ commit }) {
         commit('ROUND_CHECK')
     },
     roundEnd({ commit, state }) {
         commit("ROUND_END")
-        setTimeout(() => {
-            commit("TIMER_DRAIN", commit)
-        }, 3000); //commit("TIMER_DRAIN", commit)
-        state.round == 3 ? setTimeout(() => {
+        state.round >= state.questionBank.length  ? setTimeout(() => {
                 commit('GAME_END', commit)
-            }, 5000) :
+            }, 100) :
             setTimeout(() => {
                 commit('ROUND_NEW', commit)
-            }, 3000)
+            }, 500)
+        
     },
     setFrameOffSet({ commit }, offset) {
         commit('ERROR_SET_FRAMETOP', offset)

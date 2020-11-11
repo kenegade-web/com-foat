@@ -2,18 +2,8 @@
     <div
       class="py-2 lg:py-6" 
     >
-        <div class="" v-if="this.perfectScore">
-            <div class="flex justify-center text-white w-full" >
-                <div class="w-1/5 my-auto">
-                    <img class="magnifying-glass float-right mr-2"  src="imgs/magnify_check.svg" alt="magnify-check">
-                </div>
-                <h3 class="w-1/3 text-5xl lg:text-6xl uppercase my-auto">You Did It!</h3>
-            </div>
-            <div class="flex justify-center text-white w-3/4 mx-auto text-center mt-4 lg:mt-10" >
-                <p class="xfinity-brown-light py-4 text-2xl lg:text-3xl" style="border-radius:20px">You found all of the hidden items in record time without using any hints. If anyone deserves 300 Miles, it’s you!</p>
-            </div>
-        </div>
-        <div class="" v-else>
+
+        <div class="">
             <div class="flex justify-center text-white w-full" >
                 <div class="my-auto w-full">
                     <img class="mx-auto foat-logo" src="imgs/foato-logo.svg" alt="Xfinity Home">
@@ -37,11 +27,14 @@
             }
         },
         computed:{
+            /*
             perfectScore(){
                   return Math.round(this.$store.state.game.score.total) == 300 
             },
-             score(){
-                 return Math.round(this.$store.state.game.score.total)
+            */
+            score(){
+                return this.$store.state.game.score
+                 //return Math.round(this.$store.state.game.score.total)
              }
         },
         watch:{
