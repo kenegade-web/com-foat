@@ -3,6 +3,7 @@
 export const state = () => ({
     currentQuestion: 0,
     score: [0,0,0,0,0],
+    result: null,
     //May not need much else past this point
     differencesRemaining: [1, 2, 3, 4, 5],
     error: false,
@@ -50,9 +51,11 @@ export const state = () => ({
 })
 
 export const mutations = {
-    SCORE_UPDATE(state, commit) {
+    SCORE_UPDATE(state, payload) {
         // ASK about mutating the state here
-        state.score[1] ++
+        console.log("Mutation time")
+        console.log(payload.value)
+        state.score[payload.value] ++
         console.log(state.score)
     },
     FRAME_NEXT(state, commit) {
@@ -82,11 +85,12 @@ export const mutations = {
     GAME_END(state) {
         console.log("Game end")
         console.log("Highest: ")
-        console.log(Math.max(...state.score.map(result => result)))
-
+        let highScore = Math.max(...state.score.map(result => result))
+        state.result = state.score.indexOf(highScore)
+        console.log(state.result)
         this.dispatch('game/changeGameState', 'outro')
         //Tally score and display results
-        //xurealEX.gameEventOver(state.score, state.round, 3);
+        xurealEX.gameEventOver(state.score, state.round, 3);
         //state.timeLeftRound = state.timeLeft
         //state.roundSuccess = state.timeLeftRound > 0 ? true : false
     },
@@ -259,9 +263,12 @@ export const actions = {
     nextFrame({ commit }) {
         commit('FRAME_NEXT', commit)
     },
-    questionClick({ commit }) {
+    questionClick({ commit }, payload) {
+        console.log(commit)
+        console.log("Payload?")
+        console.log(payload)
         //commit('RESULTS_UPDATE', payload);
-        commit("SCORE_UPDATE", commit)
+        commit("SCORE_UPDATE", payload)
         commit("ROUND_CHECK", commit)
         //commit('QUESTION_NEXT')
     },
