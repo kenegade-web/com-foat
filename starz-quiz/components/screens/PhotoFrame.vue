@@ -81,9 +81,9 @@
             // this.$store.state.game.frameTop = 2*this.$refs.frame.offsetTop;
           },
           selectAnswer(){
-            this.$store.dispatch('game/questionClick', {id: event.currentTarget.id, value: event.currentTarget.value})
-            console.log(this.$store.state.game.round)
-            console.log(this.$store.state.game.questionBank.length)
+            let obj = {id: event.currentTarget.id, value: event.currentTarget.value}
+            console.log(obj)
+            this.$store.dispatch('game/questionClick', obj)
           }
         }
     }

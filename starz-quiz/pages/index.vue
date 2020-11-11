@@ -29,7 +29,71 @@ export default {
     if (this.payload.questionData){
       this.payload.questionData = this.questionData[1].questionBank
     }else{
-      this.payload.questionData = "The questions could not be loaded."
+      this.payload.questionData = [{
+            "id" : 0,
+            "file": "q-1",
+            "copy": "Who is your favorite fictional character?",
+            "answers": {
+                "1": {
+                    "id": 1,
+                    "copy": "Buffy the Vampire Slayer",
+                    "value": 1
+                },
+                "2": {
+                    "id": 2,
+                    "copy": "Cersei Lannister",
+                    "value": 2
+                },
+                "3": {
+                    "id": 3,
+                    "copy": "Michael Corleone",
+                    "value": 3
+                },
+                "4": {
+                    "id": 4,
+                    "copy": "Lex Luthor",
+                    "value": 4
+                },
+                "5": {
+                    "id": 5,
+                    "copy": "Perry Mason",
+                    "value": 5
+                }
+            }
+        },
+        {
+            "id": 1,
+            "file": "q-1",
+            "copy": "What song would you choose for karaoke?",
+            "answers": {
+                "1": {
+                    "id": 1,
+                    "copy": "Buffy the Vampire Slayer",
+                    "value": 1
+                },
+                "2": {
+                    "id": 2,
+                    "copy": "Cersei Lannister",
+                    "value": 2
+                },
+                "3": {
+                    "id": 3,
+                    "copy": "Michael Corleone",
+                    "value": 3
+                },
+                "4": {
+                    "id": 4,
+                    "copy": "Lex Luthor",
+                    "value": 4
+                },
+                "5": {
+                    "id": 5,
+                    "copy": "Perry Mason",
+                    "value": 5
+                }
+            }
+        }
+      ]
     }
     this.$store.dispatch('game/getQuestions', this.payload)
   },
