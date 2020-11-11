@@ -31,7 +31,7 @@ export default {
     }else{
       this.payload.questionData = [{
             "id" : 0,
-            "file": "q-1",
+            "file": "imgs/q-1.png'",
             "copy": "Who is your favorite fictional character?",
             "answers": {
                 "1": {

@@ -3,6 +3,7 @@
 export const state = () => ({
     currentQuestion: 0,
     score: [0,0,0,0,0],
+    options: ["Tariq", "Tasha", "Monet", "Davis", "Cooper"],
     result: null,
     //May not need much else past this point
     differencesRemaining: [1, 2, 3, 4, 5],
@@ -52,10 +53,8 @@ export const state = () => ({
 
 export const mutations = {
     SCORE_UPDATE(state, payload) {
-        // ASK about mutating the state here
-        console.log("Mutation time")
         console.log(payload.value)
-        state.score[payload.value] ++
+        state.score[payload.value-1]++
         console.log(state.score)
     },
     FRAME_NEXT(state, commit) {
@@ -86,13 +85,11 @@ export const mutations = {
         console.log("Game end")
         console.log("Highest: ")
         let highScore = Math.max(...state.score.map(result => result))
-        state.result = state.score.indexOf(highScore)
+        state.result = state.options[state.score.indexOf(highScore)]
+        // TODO: Add results copy/images to payload
         console.log(state.result)
         this.dispatch('game/changeGameState', 'outro')
-        //Tally score and display results
         xurealEX.gameEventOver(state.score, state.round, 3);
-        //state.timeLeftRound = state.timeLeft
-        //state.roundSuccess = state.timeLeftRound > 0 ? true : false
     },
     GAME_RESET(state, commit) {
         // Set score to 0 and start game over
@@ -169,7 +166,7 @@ export const mutations = {
             setTimeout(() => {
                 this.dispatch('game/changeGameState', 'roundReady')
                 commit('ROUND_RESET')
-            }, 500);
+            }, 1000);
     },
     ROUND_RESET(state) {
         state.playing = false
@@ -220,6 +217,7 @@ export const mutations = {
         state.loadingBank.push(state.loadingPool[index])
     },
     SET_QUESTIONBANK(state, index) {
+        // Just set the payload
         state.questionBank.push(state.photoPool[index])
     },
     // Ask about the thought process behind this.
@@ -239,6 +237,7 @@ export const actions = {
         commit('SET_LOADINGPOOL', payload.loadingData)
     },
     setQuestions({ commit, state }) {
+        // Get rid of photoPool and 
         let x = Math.floor(Math.random() * state.photoPool.length)
         state.usedPhotos.indexOf(x) >= 0 ?
             this.dispatch('game/setQuestions') : (commit('SET_QUESTIONBANK', x), commit('SET_LOADINGBANK', x), commit('SET_USED_PHOTOS', x))
@@ -264,8 +263,6 @@ export const actions = {
         commit('FRAME_NEXT', commit)
     },
     questionClick({ commit }, payload) {
-        console.log(commit)
-        console.log("Payload?")
         console.log(payload)
         //commit('RESULTS_UPDATE', payload);
         commit("SCORE_UPDATE", payload)
@@ -280,12 +277,10 @@ export const actions = {
     },
     roundEnd({ commit, state }) {
         commit("ROUND_END")
-        state.round >= state.questionBank.length  ? setTimeout(() => {
-                commit('GAME_END', commit)
-            }, 100) :
+        state.round >= state.questionBank.length  ? commit('GAME_END', commit) :
             setTimeout(() => {
                 commit('ROUND_NEW', commit)
-            }, 500)
+            }, 1000)
         
     },
     setFrameOffSet({ commit }, offset) {

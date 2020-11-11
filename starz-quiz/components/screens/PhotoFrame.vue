@@ -11,10 +11,10 @@
       </div>
       <div class="mx-auto w-1/2" v-if="answers">
         <div class="bg-red text-center">
-          <h3> {{ question.copy }} {{question.id}} </h3>
+          <h3> {{ question.copy }} </h3>
         </div>
+        <img :src="question.file" >
         <div class="bg-white p-2">
-          <img src="imgs/">
           <ul id="options">
             <li class="my-4 bg-black text-center" v-for="answer in answers" :key="answer.id">
               <button :id="answer.id" :value="answer.value" @click="selectAnswer" class="text-center px-4 py-2"> {{ answer.copy }} </button>
@@ -81,9 +81,7 @@
             // this.$store.state.game.frameTop = 2*this.$refs.frame.offsetTop;
           },
           selectAnswer(){
-            let obj = {id: event.currentTarget.id, value: event.currentTarget.value}
-            console.log(obj)
-            this.$store.dispatch('game/questionClick', obj)
+            this.$store.dispatch('game/questionClick', {id: event.currentTarget.id, value: event.currentTarget.value})
           }
         }
     }
