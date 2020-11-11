@@ -26,6 +26,8 @@ export default {
     }else {
       this.payload.loadingData = "ERROR"
     }
+    this.payload.questionData = this.questionData[1].questionBank
+    /*
     if (this.payload.questionData){
       this.payload.questionData = this.questionData[1].questionBank
     }else{
@@ -95,6 +97,7 @@ export default {
         }
       ]
     }
+    */
     this.$store.dispatch('game/getQuestions', this.payload)
   },
   data(){

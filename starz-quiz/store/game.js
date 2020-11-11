@@ -53,9 +53,7 @@ export const state = () => ({
 
 export const mutations = {
     SCORE_UPDATE(state, payload) {
-        console.log(payload.value)
         state.score[payload.value-1]++
-        console.log(state.score)
     },
     FRAME_NEXT(state, commit) {
         state.introOutroStage++
@@ -83,13 +81,13 @@ export const mutations = {
     },
     GAME_END(state) {
         console.log("Game end")
-        console.log("Highest: ")
         let highScore = Math.max(...state.score.map(result => result))
         state.result = state.options[state.score.indexOf(highScore)]
         // TODO: Add results copy/images to payload
         console.log(state.result)
         this.dispatch('game/changeGameState', 'outro')
-        xurealEX.gameEventOver(state.score, state.round, 3);
+        state.introOutroStage = 5
+        xurealEX.gameEventOver(state.score, state.round, 3)
     },
     GAME_RESET(state, commit) {
         // Set score to 0 and start game over
@@ -141,9 +139,7 @@ export const mutations = {
         state.questionBank[state.currentQuestion].hitspots[payload.id].found = true
         this.dispatch('game/roundCheck')
     },
-    ROUND_CHECK(state) {
-        console.log("Current score")
-        console.log(state.score)
+    ROUND_CHECK(state) {    
         state.round > state.questionBank.length ? this.dispatch('game/gameEnd') :  this.dispatch('game/roundEnd')
     },
     ROUND_END(state) {
@@ -154,7 +150,6 @@ export const mutations = {
             this.dispatch('game/changeGameState', 'roundEnd')
         }, 1000);
     },
-
     ROUND_FAIL(state) {
         this.dispatch('game/changeGameState', 'roundEnd')
         state.roundSuccess = false
@@ -237,7 +232,7 @@ export const actions = {
         commit('SET_LOADINGPOOL', payload.loadingData)
     },
     setQuestions({ commit, state }) {
-        // Get rid of photoPool and 
+        // TODO: Get rid of photoPool and bank
         let x = Math.floor(Math.random() * state.photoPool.length)
         state.usedPhotos.indexOf(x) >= 0 ?
             this.dispatch('game/setQuestions') : (commit('SET_QUESTIONBANK', x), commit('SET_LOADINGBANK', x), commit('SET_USED_PHOTOS', x))
@@ -263,7 +258,6 @@ export const actions = {
         commit('FRAME_NEXT', commit)
     },
     questionClick({ commit }, payload) {
-        console.log(payload)
         //commit('RESULTS_UPDATE', payload);
         commit("SCORE_UPDATE", payload)
         commit("ROUND_CHECK", commit)
