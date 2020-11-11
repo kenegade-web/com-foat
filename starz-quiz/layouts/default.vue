@@ -1,7 +1,7 @@
 <template>
-  <div class="flex h-screen" style="background-image: url('imgs/bg_674204638.jpg'); background-size:cover;">
+  <div class="" style="background-image: url('imgs/power-bg-desktop.jpg')">
     <Nuxt />
-    <UiPhoneRotationMessage/>
+    <!--<UiPhoneRotationMessage/>-->
   </div>
 </template>
 

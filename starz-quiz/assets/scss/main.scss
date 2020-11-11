@@ -14,8 +14,16 @@ body {
     background: $blue;
 }
 
+.bg-red {
+    background: $powerRed;
+}
+
 .text-xfinity-blue {
     color: $blue;
+}
+
+.text-red {
+    color: $powerRed;
 }
 
 .sp-nav-header:hover {

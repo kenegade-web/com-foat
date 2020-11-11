@@ -9,8 +9,7 @@
         <img :src="'imgs/loading/'+this.image" style="max-width:600px;" class="w-4/5 lg:w-full float-right my-auto" alt="" rel="preload">
       </div>
       <div class="flex lg:w-1/2 w-full">
-        <div class="hidden lg:block w-1/5 lg:w-1/6 lg:pl-10 mt-16 lg:my-auto"><img src="imgs/lightbulb.svg" class="float-right" alt=""></div>
-        <div class="w-3/4 pl-5 lg:pr-24 lg:text-3xl text-xfinity-blue my-auto" v-html="this.copy"></div>
+        <div class="w-3/4 pl-5 lg:pr-24 lg:text-3xl text-red my-auto" v-html="this.copy"></div>
       </div>
     </div>
     
@@ -21,10 +20,10 @@
         },
         computed:{
           copy(){
-            return '<strong>Did you know?</strong> '+ this.$store.state.game.loadingBank[this.$store.state.game.currentPhoto].copy
+            return this.$store.state.game.loadingBank[this.$store.state.game.currentQuestion].copy
           },
           image(){
-            return this.$store.state.game.loadingBank[this.$store.state.game.currentPhoto].image
+            return this.$store.state.game.loadingBank[this.$store.state.game.currentQuestion].image
           }
         },
         watch:{

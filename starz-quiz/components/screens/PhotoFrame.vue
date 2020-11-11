@@ -1,21 +1,27 @@
 <template>
     <div
-      class="frame relative flex flex-wrap w-full bg-xfinity-blue text-white flex justify-evenly"  ref="frame" :class="{ hidden: this.$parent.gameHidden }"
+      class="frame relative flex flex-col flex-wrap w-full lg:w-1/2 mx-auto my-0 text-white justify-evenly"  ref="frame" :class="{ hidden: this.$parent.gameHidden }"
     >      
       <ScreensLoading v-if="roundNew" class="animated fadeIn z-50"/>
-      <UiRoundEndOverlay class="z-30" :class="{'bounceOut slow': this.roundTransition}" v-if="roundEnd"/>
-      <UiGameStartCountdown v-if="!playing"/>
+      <div class="text-center" v-if="!answers"> The questions could not be loaded </div>
+      <!--<UiRoundEndOverlay class="z-30" :class="{'bounceOut slow': this.roundTransition}" v-if="roundEnd"/>-->
+      <!--<UiGameStartCountdown v-if="!playing"/>-->
       <div class="animated fadeIn z-10" v-if="roundEnd">
         <div class="absolute w-full h-full opacity-50 transition-opacity transition-colors" :class="{'opacity-100 bg-gray-100': this.roundTransition, 'bg-gray-800':!this.roundTransition}" style="transition-duration:1s" ></div>
       </div>
-      <img class="absolute w-16 z-20" :src="'imgs/red-x.svg'" v-if="this.error" :style="'top:'+xspot.y+ '; left:'+xspot.x +';'">
-      <div class="md:w-1/2 w-full bg-xfinity-blue my-auto">
-        <UiPhoto class="animated bounceInLeft float-right lg:mr-2" :key="componentKey" :class="{ hidden: !playing || roundNew}" version=1 @badClick="frameTopOffset" style="max-width:950px" />
+      <div class="mx-auto w-1/2" v-if="answers">
+        <div class="bg-red text-center">
+          <h3> {{ question.copy }} {{question.id}} </h3>
+        </div>
+        <div class="bg-white p-2">
+          <img src="imgs/">
+          <ul id="options">
+            <li class="my-4 bg-black text-center" v-for="answer in answers" :key="answer.id">
+              <button :id="answer.id" :value="answer.value" @click="selectAnswer" class="text-center px-4 py-2"> {{ answer.copy }} </button>
+            </li>
+          </ul>
+        </div>
       </div>
-      <div class="md:w-1/2 w-full bg-xfinity-blue my-auto">
-        <UiPhoto class="animated bounceInRight lg:ml-2" :key="componentKey" :class="{ hidden: !playing || roundNew }" version=2  @badClick="frameTopOffset" style="max-width:950px" />
-      </div>
-      <UiFooter v-if="playing"/>
     </div>
     
 </template>
@@ -33,9 +39,6 @@
           playing(){
             return this.$store.state.game.playing
           },
-          xspot(){
-            return this.$store.state.game.xspot
-          },
           error(){
             return this.$store.state.game.error
           },
@@ -51,17 +54,18 @@
           roundSuccess(){
             return this.$store.state.game.roundSuccess
           },
-          currentPhoto(){
-            return this.$store.state.game.currentPhoto
-          }
+          currentQuestion(){
+            return this.$store.state.game.currentQuestion
+          },
+          question() {
+            return this.$store.state.game.questionBank[this.$store.state.game.currentQuestion]
+          },
+          answers(){
+            return this.$store.state.game.questionBank[this.$store.state.game.currentQuestion].answers
+          },
         },
         watch:{
-          roundEnd:function(val){
-            // val ? setTimeout(() => {
-            //   this.roundTransition = true
-            // }, 2000) : null
-          },
-          currentPhoto:function(){
+          currentQuestion:function(){
             this.componentKey += 1;
             console.log('rerender - frame')
             this.roundTransition = false
@@ -75,6 +79,11 @@
             // 2*this.$refs.frame.offsetTop;
             this.$store.commit('game/ERROR_SET_FRAMETOP', (this.$refs.frame.offsetTop))
             // this.$store.state.game.frameTop = 2*this.$refs.frame.offsetTop;
+          },
+          selectAnswer(){
+            this.$store.dispatch('game/questionClick', {id: event.currentTarget.id, value: event.currentTarget.value})
+            console.log(this.$store.state.game.round)
+            console.log(this.$store.state.game.questionBank.length)
           }
         }
     }

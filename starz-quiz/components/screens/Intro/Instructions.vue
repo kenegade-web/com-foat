@@ -3,19 +3,13 @@
       class="py-2 lg:py-6 overflow-hidden" 
     >
         <div class="">
-            <div class="flex my-auto w-full justify-evenly">
-                <div class="font-bold bold text-2xl lg:text-4xl text-center text-white">HOW TO PLAY</div>
+            <div class="flex flex-col justify-center text-white w-full lg:w-1/2" >
+                   <div class=" w-full justify-center animated fadeIn"><h3 class="">Which POWER Book II: Ghost Character Are You?</h3></div>
+                   <div class="w-full justify-center animated fadeIn"><div class="">If you lived in the world of POWER Book II: Ghost, who would you be? A queenpin trying to hold onto power? A DA willing to do anything to win? Find out with this quick quiz.</div><img class="instructions mx-auto px-10 lg:px-0" src="imgs/instructions/how-to-foato-3.png" alt=""></div>
+                    <div class="w-/12">
+                        <button class="text-red bg-white p-4 w-1/2" v-on:click="startQuiz"> TAKE THE QUIZ! </button>
+                    </div>
             </div>
-            <div class="flex justify-center text-white w-full" >
-                <div class="flex my-auto w-full justify-evenly">
-                   <div class=" w-1/3 animated bounceInUp"><div class="xfinity-brown-light px-6 text-center text-base lg:text-2xl -mb-3 leading-tight">Spot 5 differences between the 2 images</div><img class="instructions mx-auto px-10 lg:px-0" src="imgs/instructions/how-to-foato-1.png" alt=""></div>
-                   <div class="w-1/3 animated bounceInUp slow"><div class="xfinity-brown-light px-6 text-center  text-base lg:text-2xl -mb-3 leading-tight">Click either photo when you spot a difference</div><img class="instructions mx-auto px-10 lg:px-0" src="imgs/instructions/how-to-foato-2.png" alt=""></div>
-                   <div class="w-1/3 animated bounceInUp slower"><div class="xfinity-brown-light px-6 text-center  text-base lg:text-2xl -mb-3 leading-tight">Use a hint if you get stuck – but you only get 3</div><img class="instructions mx-auto px-10 lg:px-0" src="imgs/instructions/how-to-foato-3.png" alt=""></div>
-                </div>
-            </div>
-            <!-- <div class="flex justify-center text-white w-3/4 mx-auto text-center mt-10" >
-                <p class="text-3xl">Race against the clock to spot 5 differences in 3 photos to earn 300 Miles!</p>
-            </div> -->
         </div>
     </div>
     
@@ -35,7 +29,9 @@
          
         },
         methods:{
-
+            startQuiz(){
+                this.$store.dispatch('game/startGame');
+            }
         }
     }
 </script>

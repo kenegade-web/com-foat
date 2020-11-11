@@ -1,0 +1,23 @@
+{
+    "results": [{
+            "copy": "Tariq",
+            "image": "1.png"
+        },
+        {
+            "copy": "Tasha",
+            "image": "2.png"
+        },
+        {
+            "copy": "Monet",
+            "image": "3.png"
+        },
+        {
+            "copy": "David",
+            "image": "4.png"
+        },
+        {
+            "copy": "Cooper",
+            "image": "5.png"
+        }
+    ]
+}

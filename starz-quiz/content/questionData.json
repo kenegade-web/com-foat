@@ -1,0 +1,164 @@
+{
+    "questionBank": [{
+            "id" : 0,
+            "file": "q-1",
+            "copy": "Who is your favorite fictional character?",
+            "answers": {
+                "1": {
+                    "id": 1,
+                    "copy": "Buffy the Vampire Slayer",
+                    "value": 1
+                },
+                "2": {
+                    "id": 2,
+                    "copy": "Cersei Lannister",
+                    "value": 2
+                },
+                "3": {
+                    "id": 3,
+                    "copy": "Michael Corleone",
+                    "value": 3
+                },
+                "4": {
+                    "id": 4,
+                    "copy": "Lex Luthor",
+                    "value": 4
+                },
+                "5": {
+                    "id": 5,
+                    "copy": "Perry Mason",
+                    "value": 5
+                }
+            }
+        },
+        {
+            "id": 1,
+            "file": "q-1",
+            "copy": "What song would you choose for karaoke?",
+            "answers": {
+                "1": {
+                    "id": 1,
+                    "copy": "Buffy the Vampire Slayer",
+                    "value": 1
+                },
+                "2": {
+                    "id": 2,
+                    "copy": "Cersei Lannister",
+                    "value": 2
+                },
+                "3": {
+                    "id": 3,
+                    "copy": "Michael Corleone",
+                    "value": 3
+                },
+                "4": {
+                    "id": 4,
+                    "copy": "Lex Luthor",
+                    "value": 4
+                },
+                "5": {
+                    "id": 5,
+                    "copy": "Perry Mason",
+                    "value": 5
+                }
+            }
+        },
+        {
+            "id" : 2,
+            "file": "q-1",
+            "copy": "What is your greatest ambition? ",
+            "answers": {
+                "1": {
+                    "id": 1,
+                    "copy": "Buffy the Vampire Slayer",
+                    "value": 1
+                },
+                "2": {
+                    "id": 2,
+                    "copy": "Cersei Lannister",
+                    "value": 2
+                },
+                "3": {
+                    "id": 3,
+                    "copy": "Michael Corleone",
+                    "value": 3
+                },
+                "4": {
+                    "id": 4,
+                    "copy": "Lex Luthor",
+                    "value": 4
+                },
+                "5": {
+                    "id": 5,
+                    "copy": "Perry Mason",
+                    "value": 5
+                }
+            }
+        },
+        {
+            "id" : 3,
+            "file": "q-1",
+            "copy": "If you could have a superpower, what would it be?",
+            "answers": {
+                "1": {
+                    "id": 1,
+                    "copy": "Buffy the Vampire Slayer",
+                    "value": 1
+                },
+                "2": {
+                    "id": 2,
+                    "copy": "Cersei Lannister",
+                    "value": 2
+                },
+                "3": {
+                    "id": 3,
+                    "copy": "Michael Corleone",
+                    "value": 3
+                },
+                "4": {
+                    "id": 4,
+                    "copy": "Lex Luthor",
+                    "value": 4
+                },
+                "5": {
+                    "id": 5,
+                    "copy": "Perry Mason",
+                    "value": 5
+                }
+            }
+        },
+        {
+            "id" : 4,
+            "file": "q-1",
+            "copy": "What’s your greatest fear?",
+            "answers": {
+                "1": {
+                    "id": 1,
+                    "copy": "Buffy the Vampire Slayer",
+                    "value": 1
+                },
+                "2": {
+                    "id": 2,
+                    "copy": "Cersei Lannister",
+                    "value": 2
+                },
+                "3": {
+                    "id": 3,
+                    "copy": "Michael Corleone",
+                    "value": 3
+                },
+                "4": {
+                    "id": 4,
+                    "copy": "Lex Luthor",
+                    "value": 4
+                },
+                "5": {
+                    "id": 5,
+                    "copy": "Perry Mason",
+                    "value": 5
+                }
+            }
+        }
+        
+    ]
+}
