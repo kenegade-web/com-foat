@@ -38,27 +38,27 @@
             "answers": {
                 "1": {
                     "id": 1,
-                    "copy": "Buffy the Vampire Slayer",
+                    "copy": "Secrets",
                     "value": 1
                 },
                 "2": {
                     "id": 2,
-                    "copy": "Cersei Lannister",
+                    "copy": "I Will Survive",
                     "value": 2
                 },
                 "3": {
                     "id": 3,
-                    "copy": "Michael Corleone",
+                    "copy": "Under my Thumb",
                     "value": 3
                 },
                 "4": {
                     "id": 4,
-                    "copy": "Lex Luthor",
+                    "copy": "We are the Champions",
                     "value": 4
                 },
                 "5": {
                     "id": 5,
-                    "copy": "Perry Mason",
+                    "copy": "Eye of the Tiger",
                     "value": 5
                 }
             }
@@ -70,27 +70,27 @@
             "answers": {
                 "1": {
                     "id": 1,
-                    "copy": "Buffy the Vampire Slayer",
+                    "copy": "To provide for my family",
                     "value": 1
                 },
                 "2": {
                     "id": 2,
-                    "copy": "Cersei Lannister",
+                    "copy": "To keep my loved ones safe",
                     "value": 2
                 },
                 "3": {
                     "id": 3,
-                    "copy": "Michael Corleone",
+                    "copy": "To create a lasting legacy",
                     "value": 3
                 },
                 "4": {
                     "id": 4,
-                    "copy": "Lex Luthor",
+                    "copy": "To become famous",
                     "value": 4
                 },
                 "5": {
                     "id": 5,
-                    "copy": "Perry Mason",
+                    "copy": "To get justice – at any cost",
                     "value": 5
                 }
             }
@@ -102,27 +102,27 @@
             "answers": {
                 "1": {
                     "id": 1,
-                    "copy": "Buffy the Vampire Slayer",
+                    "copy": "Super Strength",
                     "value": 1
                 },
                 "2": {
                     "id": 2,
-                    "copy": "Cersei Lannister",
+                    "copy": "Healing",
                     "value": 2
                 },
                 "3": {
                     "id": 3,
-                    "copy": "Michael Corleone",
+                    "copy": "Invincibility",
                     "value": 3
                 },
                 "4": {
                     "id": 4,
-                    "copy": "Lex Luthor",
+                    "copy": "Mind Control",
                     "value": 4
                 },
                 "5": {
                     "id": 5,
-                    "copy": "Perry Mason",
+                    "copy": "Time Travel",
                     "value": 5
                 }
             }
@@ -134,27 +134,91 @@
             "answers": {
                 "1": {
                     "id": 1,
-                    "copy": "Buffy the Vampire Slayer",
+                    "copy": "Turning into my parents",
                     "value": 1
                 },
                 "2": {
                     "id": 2,
-                    "copy": "Cersei Lannister",
+                    "copy": "The skeletons in my closet",
                     "value": 2
                 },
                 "3": {
                     "id": 3,
-                    "copy": "Michael Corleone",
+                    "copy": "Losing control",
                     "value": 3
                 },
                 "4": {
                     "id": 4,
-                    "copy": "Lex Luthor",
+                    "copy": "Nothing — I’m fearless ",
                     "value": 4
                 },
                 "5": {
                     "id": 5,
-                    "copy": "Perry Mason",
+                    "copy": "Failure",
+                    "value": 5
+                }
+            }
+        },
+        {
+            "id" : 5,
+            "file": "q-1",
+            "copy": "What are you doing this weekend?",
+            "answers": {
+                "1": {
+                    "id": 1,
+                    "copy": "Playing chess",
+                    "value": 1
+                },
+                "2": {
+                    "id": 2,
+                    "copy": "Hanging with my children",
+                    "value": 2
+                },
+                "3": {
+                    "id": 3,
+                    "copy": "Planning for the future",
+                    "value": 3
+                },
+                "4": {
+                    "id": 4,
+                    "copy": "Hustling",
+                    "value": 4
+                },
+                "5": {
+                    "id": 5,
+                    "copy": "Taking down my enemies",
+                    "value": 5
+                }
+            }
+        },
+        {
+            "id" : 6,
+            "file": "q-1",
+            "copy": "How do you want to be remembered?",
+            "answers": {
+                "1": {
+                    "id": 1,
+                    "copy": "As someone you can count on",
+                    "value": 1
+                },
+                "2": {
+                    "id": 2,
+                    "copy": "For my sacrifices",
+                    "value": 2
+                },
+                "3": {
+                    "id": 3,
+                    "copy": "As being unstoppable",
+                    "value": 3
+                },
+                "4": {
+                    "id": 4,
+                    "copy": "For my brilliant mind",
+                    "value": 4
+                },
+                "5": {
+                    "id": 5,
+                    "copy": "As a hero",
                     "value": 5
                 }
             }

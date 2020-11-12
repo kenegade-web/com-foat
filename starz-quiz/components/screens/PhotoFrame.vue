@@ -1,6 +1,6 @@
 <template>
     <div
-      class="frame relative flex flex-col flex-wrap w-full lg:w-1/2 mx-auto my-0 text-white justify-evenly"  ref="frame" :class="{ hidden: this.$parent.gameHidden }"
+      class="relative flex flex-col flex-wrap mx-auto my-0 text-white"  ref="frame" :class="{ hidden: this.$parent.gameHidden }"
     >      
       <ScreensLoading v-if="roundNew" class="animated fadeIn z-50"/>
       <div class="text-center" v-if="!answers"> The questions could not be loaded </div>
@@ -9,12 +9,12 @@
       <div class="animated fadeIn z-10" v-if="roundEnd">
         <div class="absolute w-full h-full opacity-50 transition-opacity transition-colors" :class="{'opacity-100 bg-gray-100': this.roundTransition, 'bg-gray-800':!this.roundTransition}" style="transition-duration:1s" ></div>
       </div>
-      <div class="mx-auto w-1/2" v-if="answers">
-        <div class="bg-red text-center">
-          <h3> {{ question.copy }} {{question.id}} </h3>
+      <div class="mx-auto" v-if="answers">
+        <div class="p-6 bg-red text-center flex justify-center">
+          <h3> {{ question.copy }} </h3>
         </div>
-        <div class="bg-white p-2">
-          <img src="imgs/">
+        <img :src="question.file" >
+        <div class="bg-white p-4 flex flex-col justify-evenly">
           <ul id="options">
             <li class="my-4 bg-black text-center" v-for="answer in answers" :key="answer.id">
               <button :id="answer.id" :value="answer.value" @click="selectAnswer" class="text-center px-4 py-2"> {{ answer.copy }} </button>
@@ -81,18 +81,8 @@
             // this.$store.state.game.frameTop = 2*this.$refs.frame.offsetTop;
           },
           selectAnswer(){
-            let obj = {id: event.currentTarget.id, value: event.currentTarget.value}
-            console.log(obj)
-            this.$store.dispatch('game/questionClick', obj)
+            this.$store.dispatch('game/questionClick', {id: event.currentTarget.id, value: event.currentTarget.value})
           }
         }
     }
 </script>
-<style lang="scss" scoped>
-  .frame{
-    height:85vh;
-    }
-  @media screen and (min-height:400px) {
-    height:80vh;
-  }
-</style>

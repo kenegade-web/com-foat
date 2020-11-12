@@ -1,17 +1,22 @@
 <template>
     <div
-      class="py-2 lg:py-6" 
+      class="" 
     >
 
         <div class="">
             <div class="flex justify-center text-white w-full" >
                 <div class="my-auto w-full">
-                    <img class="mx-auto foat-logo" src="imgs/foato-logo.svg" alt="Xfinity Home">
+                    <!--<img class="mx-auto foat-logo" src="imgs/foato-logo.svg" alt="Xfinity Home">-->
                 </div>
             </div>
-            <div class="flex flex-wrap justify-center text-white w-3/4 mx-auto text-center py-1 lg:py-8 " style="border-radius:20px" >
-                <h1 class="text-3xl lg:text-5xl uppercase">You earned {{this.score}} out of 300 Miles</h1>
-                <p class="xfinity-brown-light text-1xl lg:text-3xl">You got off to a great start, but you can get a higher score by finding more items, using fewer hints or finishing faster!<br><br>Play again to earn up to 300 Miles.</p>
+            <div class="flex flex-wrap justify-center text-white mx-auto text-center py-1 lg:py-8 " style="border-radius:20px" >
+              <div class="p-6 bg-red text-center flex justify-center w-full">
+                    <h1 class="text-3xl lg:text-5xl uppercase">{{this.result.headline}}</h1>
+                </div>
+                <div class="">
+                <img :src="this.result.image">
+                </div>
+                <div class="xfinity-brown-light text-1xl lg:text-3xl">{{this.result.copy}}</div>
             </div>
         </div>
     </div>
@@ -23,7 +28,6 @@
         },
         data () {
            return { 
-             copy: '<strong>Did you know?</strong> The Base Home System is a great option for smaller homes with one to two entrances. '
             }
         },
         computed:{
@@ -32,6 +36,9 @@
                   return Math.round(this.$store.state.game.score.total) == 300 
             },
             */
+            result() {
+                return this.$store.state.game.result
+            },
             score(){
                 return this.$store.state.game.score
                  //return Math.round(this.$store.state.game.score.total)

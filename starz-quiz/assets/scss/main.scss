@@ -30,6 +30,10 @@ body {
     min-height: 290px;
 }
 
+.frame {
+    height: 100vh
+  }
+
 @media screen and (max-width:1199px) {
     .sp-nav-header__nav-item {
         padding-left: 40px;

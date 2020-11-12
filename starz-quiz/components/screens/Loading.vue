@@ -1,16 +1,17 @@
 <template>
     <div
-      class="flex w-full text-white flex justify-evenly py-2 bg-gray-100" :class="{ hidden: this.$parent.gameHidden }"
+      class="frame flex flex-col w-full text-white flex justify-evenly py-2 bg-gray-100" :class="{ hidden: this.$parent.gameHidden }"
     >
-      <div class="animated fadeIn z-10">
-        <div class="absolute w-full h-full opacity-50 transition-opacity transition-colors"  style="transition-duration:1s" ></div>
+      <div class="animated fadeIn z-10 bg-black">
+        <div class="absolute w-full md:w-1/2 h-full opacity-50 transition-opacity transition-colors"  style="transition-duration:1s" ></div>
+              <div class="flex lg:w-1/2 w-full justify-center">
+        <div class="w-3/4 pl-5 lg:pr-24 lg:text-3xl text-white my-auto" v-html="this.copy"></div>
       </div>
-      <div class="flex justify-around lg:justify-end lg:w-1/2 w-full">
+      </div>
+      <!--
+      <div class="flex flex-col justify-around lg:justify-end lg:w-1/2 w-full bg-black">
         <img :src="'imgs/loading/'+this.image" style="max-width:600px;" class="w-4/5 lg:w-full float-right my-auto" alt="" rel="preload">
-      </div>
-      <div class="flex lg:w-1/2 w-full">
-        <div class="w-3/4 pl-5 lg:pr-24 lg:text-3xl text-red my-auto" v-html="this.copy"></div>
-      </div>
+      </div> -->
     </div>
     
 </template>
@@ -34,10 +35,3 @@
         }
     }
 </script>
-<style lang="scss" scoped>
-  .frame{
-    @media screen and (min-height:715px) {
-     margin-top:2%;
-    }
-  }
-</style>
