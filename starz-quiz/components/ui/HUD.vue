@@ -1,7 +1,7 @@
 <template>
 
     <div
-      class="w-full lg:h-auto bg-white flex justify-evenly text-1xl lg:text-3xl py-2 lg:py-6" :class="{ hidden: this.$parent.gameHidden }"
+      class="w-full lg:h-auto bg-white flex justify-evenly text-1xl lg:text-3xl" :class="{ hidden: this.$parent.gameHidden }"
     >
       <div class="text-base uppercase font-bold text-black my-auto lg:text-2xl lg:pt-1">ROUND {{round}}</div>
       <div class="w-2/5">

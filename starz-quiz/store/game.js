@@ -3,7 +3,7 @@
 export const state = () => ({
     currentQuestion: 0,
     score: [0,0,0,0,0],
-    options: ["Tariq", "Tasha", "Monet", "Davis", "Cooper"],
+    resultOptions: null,
     result: null,
     //May not need much else past this point
     differencesRemaining: [1, 2, 3, 4, 5],
@@ -82,7 +82,7 @@ export const mutations = {
     GAME_END(state) {
         console.log("Game end")
         let highScore = Math.max(...state.score.map(result => result))
-        state.result = state.options[state.score.indexOf(highScore)]
+        state.result = state.resultOptions[state.score.indexOf(highScore)]
         // TODO: Add results copy/images to payload
         console.log(state.result)
         this.dispatch('game/changeGameState', 'outro')
@@ -125,6 +125,9 @@ export const mutations = {
     GAME_STATE(state, payload) {
         state.gameState = payload
     },
+    SET_RESULTS(state, results){
+        state.resultOptions = results
+    },
     TIMER_DRAIN(state, commit) {
         state.timeDrain = state.roundSuccess ? setInterval(() => {
             commit('GAME_TIMER', commit)
@@ -148,7 +151,7 @@ export const mutations = {
         state.roundSuccess = state.timeLeftRound > 0 ? true : false
         setTimeout(() => {
             this.dispatch('game/changeGameState', 'roundEnd')
-        }, 1000);
+        }, 100);
     },
     ROUND_FAIL(state) {
         this.dispatch('game/changeGameState', 'roundEnd')
@@ -158,10 +161,11 @@ export const mutations = {
         this.dispatch('game/changeGameState', 'roundNew')
 
         state.round++
+        // Check for game end?
             setTimeout(() => {
                 this.dispatch('game/changeGameState', 'roundReady')
                 commit('ROUND_RESET')
-            }, 1000);
+            }, 1500);
     },
     ROUND_RESET(state) {
         state.playing = false
@@ -202,6 +206,7 @@ export const mutations = {
         state.loadingPool = loadingData
     },
     SET_PHOTOPOOL(state, questionData) {
+        // REWORK TO RIP OUT OTHER STUFF
         state.photoPool = []
         state.photoPool = questionData
         setTimeout(() => {
@@ -230,6 +235,7 @@ export const actions = {
         console.log( payload )
         commit('SET_PHOTOPOOL', payload.questionData)
         commit('SET_LOADINGPOOL', payload.loadingData)
+        commit('SET_RESULTS', payload.results)
     },
     setQuestions({ commit, state }) {
         // TODO: Get rid of photoPool and bank
@@ -270,12 +276,20 @@ export const actions = {
         commit('ROUND_CHECK')
     },
     roundEnd({ commit, state }) {
-        commit("ROUND_END")
+        //commit("ROUND_END")
+        /*
         state.round >= state.questionBank.length  ? commit('GAME_END', commit) :
             setTimeout(() => {
                 commit('ROUND_NEW', commit)
             }, 1000)
-        
+        */
+       if (state.round >= state.questionBank.length) {
+        commit('GAME_END', commit)
+       }else {
+            setTimeout(() => {
+                commit('ROUND_NEW', commit)
+            }, 100)
+       }
     },
     setFrameOffSet({ commit }, offset) {
         commit('ERROR_SET_FRAMETOP', offset)

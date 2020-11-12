@@ -1,6 +1,6 @@
 <template>
     <div
-      class="frame relative flex flex-col flex-wrap mx-auto my-0 text-white"  ref="frame" :class="{ hidden: this.$parent.gameHidden }"
+      class="relative flex flex-col flex-wrap mx-auto my-0 text-white"  ref="frame" :class="{ hidden: this.$parent.gameHidden }"
     >      
       <ScreensLoading v-if="roundNew" class="animated fadeIn z-50"/>
       <div class="text-center" v-if="!answers"> The questions could not be loaded </div>
@@ -86,9 +86,3 @@
         }
     }
 </script>
-<style lang="scss" scoped>
-  .frame {
-    height: 100vh
-  }
-
-</style>

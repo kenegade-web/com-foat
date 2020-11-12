@@ -1,20 +1,20 @@
 <template>
     <div
-      class="py-2 lg:py-6" 
+      class="" 
     >
         <div class="">
-            <div class="flex flex-col justify-center text-white" >
-                <img class="mx-auto" src="imgs/starz-logo.svg" alt="STARZ logo">
-                <div class="px-4 text-white mx-auto mt-4 lg:mt-10 mb-2 lg:mb-0" >
-                    <p>Xfinity TV customers can enjoy premium STARZ content including originals, hit movies and more.</p>
-                    <p>Play an activity to explore STARZ obsessable series and for your chance to earn Miles.</p>
+            <div class="frame flex flex-col justify-center text-white" >
+                <img class="mx-auto flex-1" src="imgs/starz-logo.svg" alt="STARZ logo">
+                <div style="flex: 2" class="flex flex-col px-4 text-white mx-auto" >
+                    <p class="flex-1">Xfinity TV customers can enjoy premium STARZ content including originals, hit movies and more.</p>
+                    <p class="flex-1">Play an activity to explore STARZ obsessable series and for your chance to earn Miles.</p>
                 </div>
                 <div class="my-auto w-full">
-                  <img @click="nextFrame" class="mx-auto show-splash" src="imgs/ghost-splash.jpg" alt="Ghost Image">
+                  <img @click="nextFrame" class="w-full mx-auto show-splash cursor-pointer" src="imgs/ghost-splash.jpg" alt="Ghost Image">
                 </div>
-                   <div style="background-color: #3F3E3E" class="my-auto w-full text-center py-8 px-6">
+                   <div style="background-color: #3F3E3E" class="flex-1 flex flex-col align-center my-auto w-full text-center py-8 px-6">
                    <h3> COMING SOON: </h3>
-                    <img class="mx-auto show-splash w-full" src="imgs/ags-logo.png" alt="American Gods Image">
+                    <img class="mx-auto show-splash w-ful md:w-1/2" src="imgs/ags-logo.png" alt="American Gods Image">
                 </div>
             </div>
         </div>
@@ -47,7 +47,7 @@
         }
     @media screen and (max-height:600px) {
         .show-splash{
-            max-width: 360px;
+            max-width: 400px;
         }
     }
 </style>

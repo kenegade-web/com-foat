@@ -12,21 +12,21 @@ export default {
 
   async asyncData({ $content }) {
    try{
-      const questionData = await $content('').only(['questionBank', 'loadingBank']).fetch()
-      console.log(questionData)
+      const questionData = await $content('').only(['questionBank', 'loadingBank', 'results']).fetch()
       return { questionData }
     } catch(err){
         console.log(err)
     }
   },
   mounted(){
-    console.log(this.payload)
     if (this.questionData[0].loadingBank){
       this.payload.loadingData = this.questionData[0].loadingBank
     }else {
       this.payload.loadingData = "ERROR"
     }
     this.payload.questionData = this.questionData[1].questionBank
+    this.payload.results = this.questionData[2].results
+    console.log(this.payload)
     /*
     if (this.payload.questionData){
       this.payload.questionData = this.questionData[1].questionBank

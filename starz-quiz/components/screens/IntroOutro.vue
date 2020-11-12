@@ -1,5 +1,5 @@
 <template>
-    <div class="w-full md:w-1/2 bg-black m-auto">      
+    <div class="frame w-full md:w-1/2 bg-black m-auto">      
         <ScreensIntroStart v-if="this.stage == 1"/>
         <ScreensIntroInstructions class="z-10" v-if="this.stage == 2"/>
         <!--<ScreensIntroFeature v-if="this.stage == 3"/>-->
@@ -30,7 +30,6 @@
             }
           },
           stage(){
-            console.log(this.$store.state.game.introOutroStage)
             return  this.$store.state.game.introOutroStage
           }
         },
@@ -44,11 +43,3 @@
         }
     }
 </script>
-<style lang="scss" scoped>
-  .frame{
-    height:70vh;
-    @media screen and (min-height:715px) {
-     margin-top:2%;
-    }
-  }
-</style>
