@@ -224,7 +224,7 @@ export const mutations = {
     SET_USED_PHOTOS(state, index) {
         state.usedPhotos.push(index)
         setTimeout(() => {
-            state.usedPhotos.length == 5 ? null : this.dispatch('game/setQuestions')
+            state.usedPhotos.length == 7 ? null : this.dispatch('game/setQuestions')
         }, 100);
     }
 }
