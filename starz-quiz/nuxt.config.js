@@ -117,7 +117,7 @@ module.exports = {
     axios: {},
     router: {
         base: process.env.NODE_ENV === 'production' ?
-            '/foato-hunt/game' : '/'
+            '/starz-quiz/game' : '/'
     },
     generate: {
         dir: 'game',
