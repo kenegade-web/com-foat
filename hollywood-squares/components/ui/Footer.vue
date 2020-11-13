@@ -11,7 +11,7 @@
         </ul>
       </div>
       <div class="max-w-6xl mx-auto px-6 text-base text-white my-auto lg:text-3xl text-center" v-else-if="this.roundReady">HUNT LOADED!</div>
-      <div class="footer-text max-w-6xl mx-auto lg:px-6 text-small lg:text-base text-white my-auto text-center animated fadeIn" v-else v-html="copy"></div>
+      <div class="xfinity-brown-light footer-text max-w-6xl mx-auto lg:px-6 text-small lg:text-base text-white my-auto text-center animated fadeIn" v-else v-html="copy"></div>
     </div>
     
 </template>
@@ -41,7 +41,7 @@
             return this.$store.state.game.gameState == 'roundReady'
           },
           copy(){
-            return this.$store.state.game.questionBank[this.$store.state.game.currentQuestion].copy
+            return this.$store.state.game.photoBank[this.$store.state.game.currentPhoto].copy
           }
         },
     }

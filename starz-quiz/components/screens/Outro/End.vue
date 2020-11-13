@@ -1,8 +1,4 @@
 <template>
-    <div
-      class="" 
-    >
-
         <div class="">
             <div class="flex justify-center text-white w-full" >
                 <div class="my-auto w-full">
@@ -10,21 +6,19 @@
                 </div>
             </div>
             <div class="flex flex-wrap justify-center text-white mx-auto" style="border-radius:20px" >
-              <div class="p-6 bg-red flex justify-center w-full">
+              <div class="p-2 bg-red flex justify-center w-full">
                     <h1 class="text-2xl lg:text-4xl">You're {{this.result.title}}</h1>
                 </div>
                 <div class="">
-                <img :src="this.result.image">
+                <img :src="this.result.image" style="max-width:430px;">
                 </div>
-                <div class="p-4 lg:text-3xl"> 
-                    <p class="pb-6"> <strong> {{this.result.headline}}</strong></p>
+                <div class="p-4 md:px-12 text-1xl"> 
+                    <p class="pb-6 "> <strong> {{this.result.headline}}</strong></p>
                     <p class="pb-4">{{this.result.copy}}<p>
                     <p>{{this.result.tag}}</p>
                 </div>
             </div>
         </div>
-    </div>
-    
 </template>
 <script>
     export default {

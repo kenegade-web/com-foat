@@ -1,57 +1,143 @@
-export default {
-  // Disable server-side rendering (https://go.nuxtjs.dev/ssr-mode)
-  ssr: false,
+/* eslint-disable prettier/prettier */
+require('dotenv').config()
 
-  // Target (https://go.nuxtjs.dev/config-target)
-  target: 'static',
+const pkg = require('./package')
+const path = require('path')
+const PurgecssPlugin = require('purgecss-webpack-plugin')
+const glob = require('glob-all')
+    // const { static } = require('express')
 
-  // Global page headers (https://go.nuxtjs.dev/config-head)
-  head: {
-    title: 'hollywood-squares',
-    meta: [
-      { charset: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { hid: 'description', name: 'description', content: '' }
+class TailwindExtractor {
+    static extract(content) {
+        return content.match(/[A-z0-9-:\/]+/g) || [];
+    }
+}
+module.exports = {
+    /*
+     ** Nuxt rendering mode
+     ** See https://nuxtjs.org/api/configuration-mode
+     */
+    /*
+     ** Nuxt target
+     ** See https://nuxtjs.org/api/configuration-target
+     */
+    target: 'server',
+    // ssr: true,
+    /*
+     ** Headers of the page
+     ** See https://nuxtjs.org/api/configuration-head
+     */
+    head: {
+        title: 'FOAT | X\'s & O\'s',
+        meta: [
+            { charset: 'utf-8' },
+            { name: 'viewport', content: 'width=device-width, initial-scale=1.0, maximum-scale=1.0,user-scalable=0' },
+            { name: 'apple-mobile-web-app-capable', content: 'yes' },
+            {
+                hid: 'description',
+                name: 'description',
+                content: 'The Future Of Awesome Tour Online | X\'s & O\'s',
+            },
+        ],
+        link: [{ rel: 'icon', type: 'image/x-icon', href: 'favicon.ico' }],
+        script: [{
+            src: "https://elevuxdev.com/xureal-scripts/xureal-ext.js",
+            defer: true
+        }]
+    },
+    /*
+     ** Global CSS
+     */
+    css: [
+        '@/assets/scss/main.scss'
     ],
-    link: [
-      { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }
-    ]
-  },
+    /*
+     ** Plugins to load before mounting the App
+     ** https://nuxtjs.org/guide/plugins
+     */
+    /*
+     ** Plugins to load before mounting the App
+     */
+    plugins: [
+        // 'plugins/numberFormat.js',
+        'plugins/arrayShuffler.js'
+    ],
+    /*
+     ** Auto import components
+     ** See https://nuxtjs.org/api/configuration-components
+     */
+    components: {
+        dirs: [
+            '~/components',
+            {
+                path: '~/components/screens',
+                prefix: 'Screens'
+            },
+            {
+                path: '~/components/screens/outro',
+                prefix: 'ScreensOutro'
+            },
+            {
+                path: '~/components/screens/intro',
+                prefix: 'ScreensIntro'
+            },
+            {
+                path: '~/components/ui',
+                prefix: 'Ui'
+            }
+        ]
+    },
+    /*
+     ** Nuxt.js dev-modules
+     */
+    buildModules: [
+        // // Doc: https://github.com/nuxt-community/eslint-module
+        // '@nuxtjs/eslint-module',
+        // Doc: https://github.com/nuxt-community/nuxt-tailwindcss
+        // ['@nuxtjs/pwa', { workbox: false }],
+        '@nuxtjs/tailwindcss',
+    ],
+    /*
+     ** Nuxt.js modules
+     */
+    modules: [
+        // Doc: https://axios.nuxtjs.org/usage
+        '@nuxt/content',
+        '@nuxtjs/axios',
+        'nuxt-password-protect',
+        '@nuxtjs/dotenv',
+        '~/modules/integrations.js',
+    ],
+    /*
+     **use Content directory
+     */
 
-  // Global CSS (https://go.nuxtjs.dev/config-css)
-  css: [
-  ],
-
-  // Plugins to run before rendering page (https://go.nuxtjs.dev/config-plugins)
-  plugins: [
-  ],
-
-  // Auto import components (https://go.nuxtjs.dev/config-components)
-  components: true,
-
-  // Modules for dev and build (recommended) (https://go.nuxtjs.dev/config-modules)
-  buildModules: [
-    // https://go.nuxtjs.dev/eslint
-    '@nuxtjs/eslint-module',
-    // https://go.nuxtjs.dev/tailwindcss
-    '@nuxtjs/tailwindcss'
-  ],
-
-  // Modules (https://go.nuxtjs.dev/config-modules)
-  modules: [
-    // https://go.nuxtjs.dev/axios
-    '@nuxtjs/axios',
-    // https://go.nuxtjs.dev/content
-    '@nuxt/content'
-  ],
-
-  // Axios module configuration (https://go.nuxtjs.dev/config-axios)
-  axios: {},
-
-  // Content module configuration (https://go.nuxtjs.dev/config-content)
-  content: {},
-
-  // Build Configuration (https://go.nuxtjs.dev/config-build)
-  build: {
-  }
+    content: true,
+    /*
+     ** Axios module configuration
+     ** See https://axios.nuxtjs.org/options
+     */
+    axios: {},
+    router: {
+        base: process.env.NODE_ENV === 'production' ?
+            '/hollywood-squares/game' : '/'
+    },
+    generate: {
+        dir: 'game',
+    },
+    /*
+     ** Build configuration
+     ** See https://nuxtjs.org/api/configuration-build/
+     */
+    build: {
+        extractCSS: true,
+        postcss: [
+            require('tailwindcss')('./tailwind.config.js'),
+            require('autoprefixer')
+        ],
+        css: [
+            '@/assets/scss/main.scss'
+        ],
+    },
+    telemetry: false
 }

@@ -2,24 +2,21 @@
     <div
       class="frame md:overflow-hidden relative flex flex-col flex-wrap mx-auto my-0 text-white"  ref="frame" :class="{ hidden: this.$parent.gameHidden }"
     >      
-      <ScreensLoading v-if="roundNew" class="animated fadeIn z-50"/>
       <div class="text-center" v-if="!answers"> The questions could not be loaded </div>
-      <!--<UiRoundEndOverlay class="z-30" :class="{'bounceOut slow': this.roundTransition}" v-if="roundEnd"/>-->
-      <!--<UiGameStartCountdown v-if="!playing"/>-->
       <div class="animated fadeIn z-10" v-if="roundEnd">
         <div class="absolute w-full h-full opacity-50 transition-opacity transition-colors" :class="{'opacity-100 bg-gray-100': this.roundTransition, 'bg-gray-800':!this.roundTransition}" style="transition-duration:1s" ></div>
       </div>
-      <div class="mx-auto" v-if="answers">
-        <div class="p-6 md:p-4 bg-red text-center flex justify-center">
+      <div class="mx-auto max-w-lg h-screen" v-if="answers">
+        <div class="p-6 md:px-10 md:py-12 bg-red text-center flex justify-center" style="height:20%;">
           <h3> {{ question.copy }} </h3>
         </div>
-        <div class="bg-white">
+        <div class="bg-white" style="height:30%;">
           <img class="w-full m-auto show-splash px-4 py-6 md:py-2" :src="question.file" >
         </div>
-        <div class="bg-white px-4 flex flex-col h-full">
-          <ul id="options text-lg lg:text-md flex flex-col">
-            <li class="my-4 lg:my-2 bg-black text-center flex-1" v-for="answer in answers" :key="answer.id">
-              <button :id="answer.id" :value="answer.value" @click="selectAnswer" class="text-center px-2 py-4 md:py-2"> {{ answer.copy }} </button>
+        <div class="bg-white px-4 flex flex-col" style="height:50%;">
+          <ul id="options" class="text-lg lg:text-md flex-col">
+            <li class="my-4 lg:my-2 bg-black text-center text-2xl flex-1 cursor-pointer py-4" @click="selectAnswer" v-for="answer in answers" :key="answer.id" :id="answer.id" :value="answer.value">
+{{ answer.copy }} 
             </li>
           </ul>
         </div>
@@ -77,11 +74,11 @@
 
         },
         methods:{
-          frameTopOffset(){
-            // 2*this.$refs.frame.offsetTop;
-            this.$store.commit('game/ERROR_SET_FRAMETOP', (this.$refs.frame.offsetTop))
-            // this.$store.state.game.frameTop = 2*this.$refs.frame.offsetTop;
-          },
+          // frameTopOffset(){
+          //   // 2*this.$refs.frame.offsetTop;
+          //   this.$store.commit('game/ERROR_SET_FRAMETOP', (this.$refs.frame.offsetTop))
+          //   // this.$store.state.game.frameTop = 2*this.$refs.frame.offsetTop;
+          // },
           selectAnswer(){
             this.$store.dispatch('game/questionClick', {id: event.currentTarget.id, value: event.currentTarget.value})
           }

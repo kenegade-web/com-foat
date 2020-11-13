@@ -12,98 +12,29 @@ export default {
 
   async asyncData({ $content }) {
    try{
-      const questionData = await $content('').only(['questionBank', 'loadingBank', 'results']).fetch()
+      const questionData = await $content('').only(['questionBank', 'results']).fetch()
       return { questionData }
     } catch(err){
         console.log(err)
     }
   },
   mounted(){
-    if (this.questionData[0].loadingBank){
-      this.payload.loadingData = this.questionData[0].loadingBank
-    }else {
-      this.payload.loadingData = "ERROR"
-    }
-    this.payload.questionData = this.questionData[1].questionBank
-    this.payload.results = this.questionData[2].results
-    console.log(this.payload)
-    /*
-    if (this.payload.questionData){
-      this.payload.questionData = this.questionData[1].questionBank
-    }else{
-      this.payload.questionData = [{
-            "id" : 0,
-            "file": "imgs/q-1.png'",
-            "copy": "Who is your favorite fictional character?",
-            "answers": {
-                "1": {
-                    "id": 1,
-                    "copy": "Buffy the Vampire Slayer",
-                    "value": 1
-                },
-                "2": {
-                    "id": 2,
-                    "copy": "Cersei Lannister",
-                    "value": 2
-                },
-                "3": {
-                    "id": 3,
-                    "copy": "Michael Corleone",
-                    "value": 3
-                },
-                "4": {
-                    "id": 4,
-                    "copy": "Lex Luthor",
-                    "value": 4
-                },
-                "5": {
-                    "id": 5,
-                    "copy": "Perry Mason",
-                    "value": 5
-                }
-            }
-        },
-        {
-            "id": 1,
-            "file": "q-1",
-            "copy": "What song would you choose for karaoke?",
-            "answers": {
-                "1": {
-                    "id": 1,
-                    "copy": "Buffy the Vampire Slayer",
-                    "value": 1
-                },
-                "2": {
-                    "id": 2,
-                    "copy": "Cersei Lannister",
-                    "value": 2
-                },
-                "3": {
-                    "id": 3,
-                    "copy": "Michael Corleone",
-                    "value": 3
-                },
-                "4": {
-                    "id": 4,
-                    "copy": "Lex Luthor",
-                    "value": 4
-                },
-                "5": {
-                    "id": 5,
-                    "copy": "Perry Mason",
-                    "value": 5
-                }
-            }
-        }
-      ]
-    }
-    */
+    // if (this.questionData[0].loadingBank){
+    //   this.payload.loadingData = this.questionData[0].loadingBank
+    // }else {
+    //   this.payload.loadingData = "ERROR"
+    // }
+    this.dataBank = this.questionData
+    this.payload.questionData = this.questionData[0].questionBank
+    this.payload.results = this.questionData[1].results
     this.$store.dispatch('game/getQuestions', this.payload)
+    
   },
   data(){
     return{
         miles:0,
-        payload:{}
+        payload:{},
+        dataBank:Object
     }
   },
     computed:{

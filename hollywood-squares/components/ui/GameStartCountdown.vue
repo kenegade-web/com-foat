@@ -18,17 +18,17 @@
         },
         data () {
            return {
-                seconds:1,
+                seconds:3,
                 timer:Object
            }
         },
         watch:{
             seconds:function(val){
-                val == 0 ? this.startQuiz() : null
+                val == 0 ? this.goGame() : null
             }
         },
         methods:{
-            startQuiz(){
+            goGame(){
                 clearInterval(this.timer); 
                 this.seconds = 'GO!'
                 setTimeout(() => {

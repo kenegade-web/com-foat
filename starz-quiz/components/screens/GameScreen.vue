@@ -1,10 +1,8 @@
 <template>
     <div
-      class="bg-black w-full justify-evenly text-2xl lg:text-3xl"
+      class="w-full justify-evenly"
     >
-      <!--<UiHud ref="hud"/>-->
-      <ScreensPhotoFrame/>
-      <!--<UiPhoto class="animated bounceInLeft float-right lg:mr-2" :key="componentKey" style="max-width:950px" />-->
+      <ScreensQuestionScreen/>
     </div>
     
 </template>

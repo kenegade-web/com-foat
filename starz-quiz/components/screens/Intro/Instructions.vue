@@ -3,18 +3,18 @@
             <!-- May not need -->
             <div style="background-image: url('imgs/ghost-lg.jpg'); background-size: scale-down; background-repeat: no-repeat; background-position: center 10%"
                 class="flex flex-col justify-center text-white h-screen">
-                <div class="h-56 p-6"> <img class="mx-auto" src="imgs/starz-logo.svg" alt="STARZ logo"></div>
+                <div class="h-56"> <img class="mx-auto" src="imgs/starz-logo.svg" alt="STARZ logo"></div>
                 <div class="spacer h-64"> </div>
-                <div class="py-2 px-4">
-                    <div class="px-4 w-full justify-center text-center animated fadeIn">
-                        <h2 class="font-medium text-2xl pb-4">Which POWER Book II: Ghost Character Are You?</h2>
+                <div class="py-2 px-12">
+                    <div class="px-4 w-full justify-center animated fadeIn">
+                        <h2 class="font-medium text-3xl pb-4 text-center">Which POWER Book II: Ghost Character Are You?</h2>
                     </div>
-                    <div class="w-full justify-center text-center animated fadeIn pb-8">
+                    <div class="w-full justify-center animated fadeIn pb-8 text-1xl">
                         <div class="pb-2">If you lived in the world of POWER Book II: Ghost, who would you be? A queenpin trying
                             to hold onto power? A DA willing to do anything to win? Find out with this quick quiz.</div>
                     </div>
                     <div class="w-1/2 m-auto text-center">
-                        <button class="btn rounded text-red bg-white m-auto p-2" v-on:click="startQuiz"> TAKE THE QUIZ!
+                        <button class="btn rounded text-red bg-white m-auto px-8 py-3" v-on:click="startQuiz"> TAKE THE QUIZ!
                         </button>
                     </div>
                 </div>
