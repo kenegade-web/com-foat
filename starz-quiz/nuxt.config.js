@@ -127,6 +127,15 @@ module.exports = {
      ** See https://nuxtjs.org/api/configuration-build/
      */
     build: {
+        extend(config, ctx) {
+            config.module.rules.push({
+                test: /\.(ogg|mp3|wav|mpe?g)$/i,
+                loader: 'file-loader',
+                options: {
+                    name: '[path][name].[ext]'
+                }
+            })
+        },
         extractCSS: true,
         postcss: [
             require('tailwindcss')('./tailwind.config.js'),
@@ -134,7 +143,7 @@ module.exports = {
         ],
         css: [
             '@/assets/scss/main.scss'
-        ],
+        ]
     },
     telemetry: false
 }

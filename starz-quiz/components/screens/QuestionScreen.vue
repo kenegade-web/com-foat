@@ -6,7 +6,7 @@
       <div class="animated fadeIn z-10" v-if="roundEnd">
         <div class="absolute w-full h-full opacity-50 transition-opacity transition-colors" :class="{'opacity-100 bg-gray-100': this.roundTransition, 'bg-gray-800':!this.roundTransition}" style="transition-duration:1s" ></div>
       </div>
-      <div class="mx-auto max-w-lg h-screen" v-if="answers">
+      <div class="mx-auto max-w-lg" v-if="answers">
         <div class="p-6 md:px-10 md:py-12 bg-red text-center flex justify-center" style="height:20%;">
           <h3> {{ question.copy }} </h3>
         </div>
@@ -15,8 +15,8 @@
         </div>
         <div class="bg-white px-4 flex flex-col" style="height:50%;">
           <ul id="options" class="text-lg mt-2 flex-col">
-            <li class="my-4 lg:my-2 bg-black text-center text-2xl flex-1 cursor-pointer py-4" @click="selectAnswer" v-for="answer in answers" :key="answer.id" :id="answer.id" :value="answer.value">
-{{ answer.copy }} 
+            <li class="my-4 lg:my-2 bg-black text-center option flex-1 cursor-pointer " @click="selectAnswer" v-for="answer in answers" :key="answer.id" :id="answer.id" :value="answer.value">
+      {{ answer.copy }} 
             </li>
           </ul>
         </div>
@@ -87,5 +87,18 @@
 </script>
 
 <style lang="scss" scoped>
-
+  @media screen and (min-height:600px){
+      .option{
+        font-size: 1.5rem;
+        padding-top: .5rem;
+        padding-bottom:.5rem;
+      }
+  }
+   @media screen and (min-height:850px){
+      .option{
+        font-size: 1.5rem;
+        padding-top: 1rem;
+        padding-bottom:1rem;
+      }
+  }
 </style>

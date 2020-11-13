@@ -1,9 +1,10 @@
 <template>
-  <div class="w-full max-w-screen" :class="{'my-auto':this.gameState == 'intro' || this.gameState == 'outro'}">
+  <div class="w-full max-w-screen h-full relative" :class="{'my-auto':this.gameState == 'intro' || this.gameState == 'outro'}">
     <div>
       <ScreensIntroOutro class="animated fadeIn" v-if="this.gameState == 'intro' || this.gameState == 'outro'"/>
       <ScreensGameScreen class="animated fadeInDown" v-else/>
     </div>
+    <!-- <audio ref="bgmusic" :src="require('@/static/sfx/Underscore_05.mp3')" controls loop></audio> -->
   </div>
 </template>
 
@@ -28,6 +29,7 @@ export default {
     this.payload.questionData = this.questionData[0].questionBank
     this.payload.results = this.questionData[1].results
     this.$store.dispatch('game/getQuestions', this.payload)
+    // this.$refs.bgmusic.play();
     
   },
   data(){

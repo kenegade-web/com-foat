@@ -3,9 +3,11 @@
       class="" 
     >
         <div class="">
-            <div class="frame flex flex-col justify-center text-white" >
-                <img class="mx-auto flex-1" src="imgs/starz-logo.svg" alt="STARZ logo">
-                <div style="flex:2" class="flex flex-col px-4 md:px-24 text-white mx-auto text-1xl" >
+            <div class="h-full flex flex-wrap justify-center text-white" >
+                <div class="w-full">
+                    <img class="mx-auto flex-1 pt-4" src="imgs/starz-logo.svg" alt="STARZ logo">
+                </div>
+                <div style="flex:2" class="flex flex-col py-6 px-4 md:px-24 text-white mx-auto text-1xl" >
                     <p class="flex-1">Xfinity TV customers can enjoy premium STARZ content including originals, hit movies and more.</p>
                     <p class="flex-1">Play an activity to explore STARZ obsessable series and for your chance to earn Miles.</p>
                 </div>
@@ -48,6 +50,14 @@
     @media screen and (max-height:600px) {
         .show-splash{
             max-width: 350px;
+        }
+    }
+        .bg-image{
+     background-size: contain;
+    }
+    @media screen and (min-width:500px){
+        .bg-image{
+            background-size: cover;
         }
     }
 </style>
