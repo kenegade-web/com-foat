@@ -5,7 +5,7 @@
         <div class="">
             <div class="frame flex flex-col justify-center text-white" >
                 <img class="mx-auto flex-1" src="imgs/starz-logo.svg" alt="STARZ logo">
-                <div style="flex: 2" class="flex flex-col px-4 text-white mx-auto" >
+                <div style="flex: 2" class="flex flex-col px-4 text-white mx-auto lg:text-sm" >
                     <p class="flex-1">Xfinity TV customers can enjoy premium STARZ content including originals, hit movies and more.</p>
                     <p class="flex-1">Play an activity to explore STARZ obsessable series and for your chance to earn Miles.</p>
                 </div>

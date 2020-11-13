@@ -1,6 +1,6 @@
 <template>
     <div
-      class="overflow-hidden bg-black w-full justify-evenly text-2xl lg:text-3xl"
+      class="bg-black w-full justify-evenly text-2xl lg:text-3xl"
     >
       <!--<UiHud ref="hud"/>-->
       <ScreensPhotoFrame/>

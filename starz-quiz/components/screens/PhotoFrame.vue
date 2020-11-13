@@ -1,6 +1,6 @@
 <template>
     <div
-      class="frame relative flex flex-col flex-wrap mx-auto my-0 text-white"  ref="frame" :class="{ hidden: this.$parent.gameHidden }"
+      class="frame md:overflow-hidden relative flex flex-col flex-wrap mx-auto my-0 text-white"  ref="frame" :class="{ hidden: this.$parent.gameHidden }"
     >      
       <ScreensLoading v-if="roundNew" class="animated fadeIn z-50"/>
       <div class="text-center" v-if="!answers"> The questions could not be loaded </div>
@@ -17,8 +17,8 @@
           <img class="w-full m-auto show-splash px-4 py-6 md:py-2" :src="question.file" >
         </div>
         <div class="bg-white px-4 flex flex-col h-full">
-          <ul id="options text-lg flex flex-col">
-            <li class="my-4 bg-black text-center flex-1" v-for="answer in answers" :key="answer.id">
+          <ul id="options text-lg lg:text-md flex flex-col">
+            <li class="my-4 lg:my-2 bg-black text-center flex-1" v-for="answer in answers" :key="answer.id">
               <button :id="answer.id" :value="answer.value" @click="selectAnswer" class="text-center px-2 py-4 md:py-2"> {{ answer.copy }} </button>
             </li>
           </ul>

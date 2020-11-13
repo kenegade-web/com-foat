@@ -1,5 +1,5 @@
 <template>
-    <div class="relative overflow-hidden">
+    <div class="relative">
             <!-- May not need -->
             <div style="background-image: url('imgs/ghost-lg.jpg'); background-size: scale-down; background-repeat: no-repeat; background-position: center 10%"
                 class="flex flex-col justify-center text-white h-screen">
