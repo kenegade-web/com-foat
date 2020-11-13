@@ -1,5 +1,5 @@
 <template>
-    <div class="frame w-full md:w-1/2 bg-black m-auto">      
+    <div class="frame w-full md:w-1/2 max-w-screen mx-auto bg-black">      
         <ScreensIntroStart v-if="this.stage == 1"/>
         <ScreensIntroInstructions class="z-10" v-if="this.stage == 2"/>
         <!--<ScreensIntroFeature v-if="this.stage == 3"/>-->

@@ -165,7 +165,7 @@ export const mutations = {
             setTimeout(() => {
                 this.dispatch('game/changeGameState', 'roundReady')
                 commit('ROUND_RESET')
-            }, 1500);
+            }, 800);
     },
     ROUND_RESET(state) {
         state.playing = false

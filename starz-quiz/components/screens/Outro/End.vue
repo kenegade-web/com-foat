@@ -9,14 +9,15 @@
                     <!--<img class="mx-auto foat-logo" src="imgs/foato-logo.svg" alt="Xfinity Home">-->
                 </div>
             </div>
-            <div class="flex flex-wrap justify-center text-white mx-auto text-center py-1 lg:py-8 " style="border-radius:20px" >
-              <div class="p-6 bg-red text-center flex justify-center w-full">
-                    <h1 class="text-3xl lg:text-5xl uppercase">{{this.result.headline}}</h1>
+            <div class="flex flex-wrap justify-center text-white mx-auto text-center" style="border-radius:20px" >
+              <div class="p-6 bg-red flex justify-center w-full">
+                    <h1 class="text-3xl lg:text-5xl uppercase">You're {{this.result.title}}</h1>
                 </div>
                 <div class="">
-                <img :src="this.result.image">
+                <img class="show-splash" :src="this.result.image">
                 </div>
-                <div class="xfinity-brown-light text-1xl lg:text-3xl">{{this.result.copy}}</div>
+                <div class="text-1xl lg:text-3xl"> <p> <strong> {{this.result.headline}}</strong></p>
+                {{this.result.copy}}</div>
             </div>
         </div>
     </div>

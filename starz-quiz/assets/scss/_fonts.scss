@@ -19,6 +19,13 @@
     src: url('~assets/scss/fonts/XfinityBrownWeb-Light.woff') format('woff'),
 }
 
+
+@font-face {
+    font-family: 'Museo Sans';
+    font-weight: normal;
+    src: url('~assets/scss/fonts/MuseoSans_500.otf') format('otf'),
+}
+
 .xfinity-brown {
     font-family: 'Xfinity Brown', san-serif;
 }
@@ -30,3 +37,4 @@
 .xfinity-brown-bold {
     font-family: 'Xfinity Brown Bold', san-serif;
 }
+
