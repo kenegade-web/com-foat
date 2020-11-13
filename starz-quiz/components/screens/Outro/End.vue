@@ -9,9 +9,9 @@
                     <!--<img class="mx-auto foat-logo" src="imgs/foato-logo.svg" alt="Xfinity Home">-->
                 </div>
             </div>
-            <div class="flex flex-wrap justify-center text-white mx-auto text-center" style="border-radius:20px" >
+            <div class="flex flex-wrap justify-center text-white mx-auto" style="border-radius:20px" >
               <div class="p-6 bg-red flex justify-center w-full">
-                    <h1 class="text-3xl lg:text-5xl uppercase">You're {{this.result.title}}</h1>
+                    <h1 class="text-2xl lg:text-4xl">You're {{this.result.title}}</h1>
                 </div>
                 <div class="">
                 <img class="show-splash" :src="this.result.image">
