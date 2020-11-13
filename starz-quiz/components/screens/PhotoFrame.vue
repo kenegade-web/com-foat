@@ -16,10 +16,10 @@
         <div class="bg-white">
           <img class="w-full m-auto show-splash px-4 py-6 md:py-2" :src="question.file" >
         </div>
-        <div class="bg-white p-4 md:py-0 flex flex-col h-full">
+        <div class="bg-white px-4 flex flex-col h-full">
           <ul id="options text-lg flex flex-col">
             <li class="my-4 bg-black text-center flex-1" v-for="answer in answers" :key="answer.id">
-              <button :id="answer.id" :value="answer.value" @click="selectAnswer" class="text-center text-medium px-2 py-4 md:py-2"> {{ answer.copy }} </button>
+              <button :id="answer.id" :value="answer.value" @click="selectAnswer" class="text-center px-2 py-4 md:py-2"> {{ answer.copy }} </button>
             </li>
           </ul>
         </div>
@@ -88,3 +88,22 @@
         }
     }
 </script>
+
+<style lang="scss" scoped>
+  #options li :first {
+    margin-top: 0 !important;
+  }
+    @media screen and (max-height:800px) {
+      #options li {
+        padding: 0;
+        font-size: 16px !important;
+      }
+    }
+
+    @media screen and (min-height:800px) {
+      #options li {
+        padding: 1rem;
+        font-size: 24px !important;
+      }
+    }
+</style>

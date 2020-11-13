@@ -12,6 +12,10 @@ body {
     font-family: 'Museo Sans', san-serif;
 }
 
+p {
+    line-height: 28px;
+}
+
 h3 {
     font-size: 30px;
     line-height: 36px;
@@ -45,15 +49,7 @@ h3 {
 .show-splash{
     max-width: 650px;
 }
-@media screen and (max-height:700px) {
-    .show-splash{
-    max-width: 350px;
-    }
-    #options li {
-        padding: 0;
-        font-size: 16px;
-    } 
-}
+
 
 @media screen and (max-width:1199px) {
     .sp-nav-header__nav-item {
@@ -79,6 +75,16 @@ h3 {
 
 button:focus {
     outline: none;
+}
+
+@media screen and (max-height: 800px) {
+    .show-splash{
+    max-width: 350px;
+    }
+    #options li {
+        padding: 0;
+        font-size: 16px;
+    } 
 }
 
 // body {

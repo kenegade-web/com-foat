@@ -14,10 +14,13 @@
                     <h1 class="text-2xl lg:text-4xl">You're {{this.result.title}}</h1>
                 </div>
                 <div class="">
-                <img class="show-splash" :src="this.result.image">
+                <img :src="this.result.image">
                 </div>
-                <div class="text-1xl lg:text-3xl"> <p> <strong> {{this.result.headline}}</strong></p>
-                {{this.result.copy}}</div>
+                <div class="p-4 lg:text-3xl"> 
+                    <p class="pb-6"> <strong> {{this.result.headline}}</strong></p>
+                    <p class="pb-4">{{this.result.copy}}<p>
+                    <p>{{this.result.tag}}</p>
+                </div>
             </div>
         </div>
     </div>
