@@ -1,6 +1,6 @@
 {
-  "name": "foat-o-hunt",
-  "short_name": "foat-o-hunt",
+  "name": "starz-quiz",
+  "short_name": "starz-quiz",
   "icons": [],
   "start_url": "/starz-quiz/game/?standalone=true",
   "display": "standalone",
