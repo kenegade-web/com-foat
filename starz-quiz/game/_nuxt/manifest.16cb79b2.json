@@ -1,0 +1,9 @@
+{
+  "name": "foat-o-hunt",
+  "short_name": "foat-o-hunt",
+  "icons": [],
+  "start_url": "/foato-hunt/game/?standalone=true",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "lang": "en"
+}

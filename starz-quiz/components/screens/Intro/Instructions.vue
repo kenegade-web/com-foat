@@ -1,7 +1,7 @@
 <template>
     <div class="relative">
             <!-- May not need -->
-            <div style="background-image: url('imgs/ghost-lg.jpg'); background-size: scale-down; background-repeat: no-repeat; background-position: center 10%"
+            <div style="background-image: url('imgs/ghost-lg.jpg'); background-size: scale-down; background-repeat: no-repeat; background-position: center 18%"
                 class="flex flex-col justify-center text-white h-screen">
                 <div class="h-56"> <img class="mx-auto" src="imgs/starz-logo.svg" alt="STARZ logo"></div>
                 <div class="spacer h-64"> </div>

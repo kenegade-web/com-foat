@@ -5,10 +5,9 @@
 @import "~tailwindcss/utilities";
 @import 'components';
 body {
-   // @apply xfinity-brown .bg-cover .bg-top .bg-no-repeat;
+    // @apply xfinity-brown .bg-cover .bg-top .bg-no-repeat;
     -webkit-tap-highlight-color: rgba(255, 255, 255, 0);
-    // background-image: url('~@imgs/bg_674204638.jpg');
-
+    background-image: url('~static/imgs/power-bg-desktop.jpg');
     font-family: 'Museo Sans', san-serif;
 }
 
@@ -44,12 +43,11 @@ h3 {
 .frame {
     height: 100vh;
     //max-width: 900px;
-  }
-
-.show-splash{
-    max-width: 650px;
 }
 
+.show-splash {
+    max-width: 650px;
+}
 
 @media screen and (max-width:1199px) {
     .sp-nav-header__nav-item {
@@ -78,13 +76,13 @@ button:focus {
 }
 
 @media screen and (max-height: 800px) {
-    .show-splash{
-    max-width: 350px;
-    }
-    #options li {
-        padding: 0;
-        font-size: 16px;
-    } 
+    // .show-splash {
+    //     max-width: 350px;
+    // }
+    // #options li {
+    //     padding: 0;
+    //     font-size: 16px;
+    // }
 }
 
 // body {

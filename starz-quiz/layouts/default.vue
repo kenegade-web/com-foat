@@ -1,5 +1,5 @@
 <template>
-  <div class="" style="background-image: url('imgs/power-bg-desktop.jpg')">
+  <div class="">
     <Nuxt />
     <!--<UiPhoneRotationMessage/>-->
   </div>

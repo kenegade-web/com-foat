@@ -10,10 +10,10 @@
                     <h1 class="text-2xl lg:text-4xl">You're {{this.result.title}}</h1>
                 </div>
                 <div class="">
-                <img :src="this.result.image" style="max-width:430px;">
+                <img :src="this.result.image" class="pt-6" style="max-width:430px;">
                 </div>
                 <div class="p-4 md:px-12 text-1xl"> 
-                    <p class="pb-6 "> <strong> {{this.result.headline}}</strong></p>
+                    <p class="pb-6 text-2xl "> <strong> {{this.result.headline}}</strong></p>
                     <p class="pb-4">{{this.result.copy}}<p>
                     <p>{{this.result.tag}}</p>
                 </div>

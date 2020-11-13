@@ -1,6 +1,6 @@
 <template>
     <div
-      class="frame md:overflow-hidden relative flex flex-col flex-wrap mx-auto my-0 text-white"  ref="frame" :class="{ hidden: this.$parent.gameHidden }"
+      class="relative flex flex-col flex-wrap mx-auto my-0 text-white"  ref="frame" :class="{ hidden: this.$parent.gameHidden }"
     >      
       <div class="text-center" v-if="!answers"> The questions could not be loaded </div>
       <div class="animated fadeIn z-10" v-if="roundEnd">
@@ -14,7 +14,7 @@
           <img class="w-full m-auto show-splash px-4 py-6 md:py-2" :src="question.file" >
         </div>
         <div class="bg-white px-4 flex flex-col" style="height:50%;">
-          <ul id="options" class="text-lg lg:text-md flex-col">
+          <ul id="options" class="text-lg mt-2 flex-col">
             <li class="my-4 lg:my-2 bg-black text-center text-2xl flex-1 cursor-pointer py-4" @click="selectAnswer" v-for="answer in answers" :key="answer.id" :id="answer.id" :value="answer.value">
 {{ answer.copy }} 
             </li>
@@ -87,20 +87,5 @@
 </script>
 
 <style lang="scss" scoped>
-  #options li :first {
-    margin-top: 0 !important;
-  }
-    @media screen and (max-height:800px) {
-      #options li {
-        padding: 0;
-        font-size: 16px !important;
-      }
-    }
 
-    @media screen and (min-height:800px) {
-      #options li {
-        padding: 1rem;
-        font-size: 24px !important;
-      }
-    }
 </style>
