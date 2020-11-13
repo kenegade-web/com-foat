@@ -6,7 +6,7 @@
       <div class="animated fadeIn z-10" v-if="roundEnd">
         <div class="absolute w-full h-full opacity-50 transition-opacity transition-colors" :class="{'opacity-100 bg-gray-100': this.roundTransition, 'bg-gray-800':!this.roundTransition}" style="transition-duration:1s" ></div>
       </div>
-      <div class="mx-auto max-w-lg" v-if="answers">
+      <div class="mx-auto bg-white max-w-lg h-screen" v-if="answers">
         <div class="p-6 md:px-10 md:py-12 bg-red text-center flex justify-center" style="height:20%;">
           <h3> {{ question.copy }} </h3>
         </div>
