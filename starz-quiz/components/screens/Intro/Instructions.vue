@@ -1,25 +1,24 @@
 <template>
     <div class="relative overflow-hidden">
-        <div class="frame bg-black w-full h-screen">
             <!-- May not need -->
-            <div style="background-image: url('imgs/ghost-lg.jpg'); background-size: scale-down; background-repeat: no-repeat; background-position: center -10%"
+            <div style="background-image: url('imgs/ghost-lg.jpg'); background-size: scale-down; background-repeat: no-repeat; background-position: center 10%"
                 class="flex flex-col justify-center text-white h-screen">
-                <div class="h-56"> <img class="mx-auto" src="imgs/starz-logo.svg" alt="STARZ logo"></div>
+                <div class="h-56 p-6"> <img class="mx-auto" src="imgs/starz-logo.svg" alt="STARZ logo"></div>
                 <div class="spacer h-64"> </div>
-                <div class=" w-full justify-center animated fadeIn">
-                    <h2 class="font-medium">Which POWER Book II: Ghost Character Are You?</h2>
-                </div>
-                <div class="w-full justify-center animated fadeIn">
-                    <div class="">If you lived in the world of POWER Book II: Ghost, who would you be? A queenpin trying
-                        to hold onto power? A DA willing to do anything to win? Find out with this quick quiz.</div><img
-                        class="instructions mx-auto px-10 lg:px-0" src="imgs/instructions/how-to-foato-3.png" alt="">
-                </div>
-                <div class="w-1/2 m-auto text-center">
-                    <button class="btn rounded text-red bg-white m-auto p-2" v-on:click="startQuiz"> TAKE THE QUIZ!
-                    </button>
+                <div class="py-2 px-4">
+                    <div class="px-4 w-full justify-center text-center animated fadeIn">
+                        <h2 class="font-medium text-2xl pb-4">Which POWER Book II: Ghost Character Are You?</h2>
+                    </div>
+                    <div class="w-full justify-center text-center animated fadeIn pb-8">
+                        <div class="pb-2">If you lived in the world of POWER Book II: Ghost, who would you be? A queenpin trying
+                            to hold onto power? A DA willing to do anything to win? Find out with this quick quiz.</div>
+                    </div>
+                    <div class="w-1/2 m-auto text-center">
+                        <button class="btn rounded text-red bg-white m-auto p-2" v-on:click="startQuiz"> TAKE THE QUIZ!
+                        </button>
+                    </div>
                 </div>
             </div>
-        </div>
     </div>
 
 </template>

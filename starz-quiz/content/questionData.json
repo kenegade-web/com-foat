@@ -1,7 +1,7 @@
 {
     "questionBank": [{
             "id" : 0,
-            "file": "q-1",
+            "file": "imgs/question-1-image.jpg",
             "copy": "Who is your favorite fictional character?",
             "answers": {
                 "1": {
@@ -33,7 +33,7 @@
         },
         {
             "id": 1,
-            "file": "q-1",
+            "file": "imgs/question-2-image.jpg",
             "copy": "What song would you choose for karaoke?",
             "answers": {
                 "1": {
@@ -65,7 +65,7 @@
         },
         {
             "id" : 2,
-            "file": "q-1",
+            "file": "imgs/question-3-image.jpg",
             "copy": "What is your greatest ambition? ",
             "answers": {
                 "1": {
@@ -97,7 +97,7 @@
         },
         {
             "id" : 3,
-            "file": "q-1",
+            "file": "imgs/question-4-image.jpg",
             "copy": "If you could have a superpower, what would it be?",
             "answers": {
                 "1": {
@@ -129,7 +129,7 @@
         },
         {
             "id" : 4,
-            "file": "q-1",
+            "file": "imgs/question-5-image.jpg",
             "copy": "What’s your greatest fear?",
             "answers": {
                 "1": {
@@ -161,7 +161,7 @@
         },
         {
             "id" : 5,
-            "file": "q-1",
+            "file": "imgs/question-6-image.jpg",
             "copy": "What are you doing this weekend?",
             "answers": {
                 "1": {
@@ -193,7 +193,7 @@
         },
         {
             "id" : 6,
-            "file": "q-1",
+            "file": "imgs/question-7-image.jpg",
             "copy": "How do you want to be remembered?",
             "answers": {
                 "1": {

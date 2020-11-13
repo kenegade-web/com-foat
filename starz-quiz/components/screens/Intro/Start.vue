@@ -12,9 +12,9 @@
                 <div class="my-auto w-full">
                   <img @click="nextFrame" class="w-full mx-auto show-splash cursor-pointer" src="imgs/ghost-splash.jpg" alt="Ghost Image">
                 </div>
-                   <div style="background-color: #3F3E3E" class="flex-1 flex flex-col align-center my-auto w-full text-center py-8 px-6">
+                   <div style="background-color: #3F3E3E; flex:2" class="flex flex-col align-center my-auto w-full text-center py-4 px-6">
                    <h3> COMING SOON: </h3>
-                    <img class="mx-auto show-splash w-ful md:w-1/2" src="imgs/ags-logo.png" alt="American Gods Image">
+                    <img class="mx-auto" src="imgs/ags-logo.png" alt="American Gods Image">
                 </div>
             </div>
         </div>
@@ -47,7 +47,7 @@
         }
     @media screen and (max-height:600px) {
         .show-splash{
-            max-width: 400px;
+            max-width: 350px;
         }
     }
 </style>
