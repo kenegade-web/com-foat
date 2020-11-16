@@ -21,7 +21,7 @@
                     </div>
                 </div>
             </div>
-            <audio ref="bgmusic" :src="require('@/static/sfx/Underscore_05.mp3')" controls loop></audio>
+            
     </div>
 
 </template>
