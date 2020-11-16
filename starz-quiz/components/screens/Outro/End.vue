@@ -1,28 +1,32 @@
 <template>
         <div class="">
-            <div class="flex justify-center text-white w-full" >
+            <div class="flex justify-center text-white w-full animated fadeInUpBig" >
                 <div class="my-auto w-full">
                     <!--<img class="mx-auto foat-logo" src="imgs/foato-logo.svg" alt="Xfinity Home">-->
                 </div>
             </div>
-            <div class="flex flex-wrap justify-center text-white mx-auto" style="border-radius:20px" >
+            <div class="flex flex-wrap justify-center text-white mx-auto" style="background:#3f3e3e" >
               <div class="p-2 bg-red flex justify-center w-full">
                     <h1 class="text-2xl lg:text-4xl">You're {{this.result.title}}</h1>
                 </div>
                 <div class="">
-                <img :src="this.result.image" class="pt-6" style="max-width:430px;">
+                <img :src="this.result.image" class="md:pt-6 w-full" style="max-width:430px;">
                 </div>
                 <div class="p-4 md:px-12 text-1xl"> 
-                    <p class="pb-6 text-2xl "> <strong> {{this.result.headline}}</strong></p>
+                    <p class="pb-6 text-2xl"> <strong> {{this.result.headline}}</strong></p>
                     <p class="pb-4">{{this.result.copy}}<p>
                     <p>{{this.result.tag}}</p>
                 </div>
             </div>
+                  
         </div>
 </template>
 <script>
     export default {
         props:{
+        },
+        mounted(){
+            //this.$refs.sfxreveal.play();
         },
         data () {
            return { 

@@ -1,6 +1,12 @@
 // Simplify state into: state ++; score[x] += value_of_clicked
 
 export const state = () => ({
+    audioOn: true,
+    audio: {
+        'music': { 'name': 'music', 'file': 'Underscore_06.mp3', 'id': 1 },
+        'reveal': { 'name': 'reveal', 'file': 'Reveal_07.mp3', 'id': 2 },
+        'button': { 'name': 'button', 'file': 'Button_05.mp3', 'id': 3 },
+    },
     currentQuestion: 0,
     score: [0, 0, 0, 0, 0],
     resultOptions: null,
@@ -91,6 +97,9 @@ export const mutations = {
     SET_RESULTS(state, results) {
         state.resultOptions = results
     },
+    SET_QUESTION(state) {
+        state.currentQuestion++
+    },
     RESULTS_UPDATE(state, payload) {
         state.differencesRemaining.splice(state.differencesRemaining.indexOf(payload.id), 1)
         state.questionBank[state.currentQuestion].hitspots[payload.id].found = true
@@ -105,8 +114,9 @@ export const mutations = {
         state.round++
             // Check for game end?
             setTimeout(() => {
-                state.currentQuestion++
-                    this.dispatch('game/changeGameState', 'roundReady')
+
+                this.dispatch('game/nextQuestion')
+                this.dispatch('game/changeGameState', 'roundReady')
                     // commit('ROUND_RESET')
             }, 400);
     },
@@ -115,6 +125,9 @@ export const mutations = {
         // Just set the payload
         state.questionBank = payload.questionData
     },
+    SOUND_PLAY(state, payload) {
+        state.audio[payload].play()
+    }
 
 }
 
@@ -129,6 +142,12 @@ export const actions = {
         let x = Math.floor(Math.random() * state.photoPool.length)
         state.usedPhotos.indexOf(x) >= 0 ?
             this.dispatch('game/setQuestions') : (commit('SET_QUESTIONBANK', x), commit('SET_LOADINGBANK', x), commit('SET_USED_PHOTOS', x))
+    },
+    nextQuestion({ commit }) {
+        commit('SET_QUESTION')
+    },
+    playSound({ commit }, payload) {
+        commit('SOUND_PLAY')
     },
     startGame({ commit }) {
         commit('GAME_START', commit)

@@ -3,13 +3,13 @@
       class="" 
     >
         <div class="">
-            <div class="h-full flex flex-wrap justify-center text-white" >
-                <div class="w-full">
+            <div class="h-full flex flex-wrap justify-center text-white" style="background: #3F3E3E;">
+                <div class="w-full bg-black">
                     <img class="mx-auto flex-1 pt-4" src="imgs/starz-logo.svg" alt="STARZ logo">
                 </div>
-                <div style="flex:2" class="flex flex-col py-6 px-4 md:px-24 text-white mx-auto text-1xl" >
-                    <p class="flex-1">Xfinity TV customers can enjoy premium STARZ content including originals, hit movies and more.</p>
-                    <p class="flex-1">Play an activity to explore STARZ obsessable series and for your chance to earn Miles.</p>
+                <div style="flex:2" class="flex flex-col py-6 px-4 md:px-24 text-white mx-auto text-1xl bg-black" >
+                    <p class="flex-1">Xfinity TV customers can enjoy premium STARZ content including originals, hit movies, and more.</p>
+                    <p class="flex-1 mt-4">Play an activity to explore STARZ obsessable series and for your chance to earn Miles.</p>
                 </div>
                 <div class="my-auto w-full">
                   <img @click="nextFrame" class="w-full mx-auto show-splash cursor-pointer" src="imgs/ghost-splash.jpg" alt="Ghost Image">
@@ -31,11 +31,7 @@
            
             }
         },
-        computed:{
-        },
-        watch:{
-         
-        },
+
         methods:{
             nextFrame(){
               this.$store.dispatch('game/nextFrame')
@@ -52,7 +48,7 @@
             max-width: 350px;
         }
     }
-        .bg-image{
+    .bg-image{
      background-size: contain;
     }
     @media screen and (min-width:500px){

@@ -5,7 +5,7 @@
 @import "~tailwindcss/utilities";
 @import 'components';
 body {
-    @apply .bg-cover .bg-top .bg-no-repeat;
+    @apply .bg-top .bg-no-repeat;
     -webkit-tap-highlight-color: rgba(255, 255, 255, 0);
     background-image: url('~static/imgs/power-bg-desktop.jpg');
     font-family: 'Museo Sans', san-serif;
@@ -75,7 +75,10 @@ button:focus {
     outline: none;
 }
 
-@media screen and (max-height: 800px) {
+@media screen and (min-width: 1400px) {
+    body {
+        background-size: cover;
+    }
     // .show-splash {
     //     max-width: 350px;
     // }

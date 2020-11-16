@@ -1,6 +1,6 @@
 <template>
     <div
-      class="w-full justify-evenly" style="min-height: 830px;"
+      class="w-full justify-evenly" 
     >
       <ScreensQuestionScreen/>
     </div>

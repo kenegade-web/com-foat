@@ -1,10 +1,11 @@
 <template>
   <div class="w-full max-w-screen h-full relative" :class="{'my-auto':this.gameState == 'intro' || this.gameState == 'outro'}">
     <div>
-      <ScreensIntroOutro class="animated fadeIn" v-if="this.gameState == 'intro' || this.gameState == 'outro'"/>
+      <ScreensIntroOutro class="animated fadeIn" v-if="this.gameState == 'intro' || this.gameState == 'outro'" style="background: #3F3E3E;"/>
       <ScreensGameScreen class="animated fadeInDown" v-else/>
+      <UiAudioModule/>
     </div>
-    <!-- <audio ref="bgmusic" :src="require('@/static/sfx/Underscore_05.mp3')" controls loop></audio> -->
+
   </div>
 </template>
 
@@ -29,8 +30,7 @@ export default {
     this.payload.questionData = this.questionData[0].questionBank
     this.payload.results = this.questionData[1].results
     this.$store.dispatch('game/getQuestions', this.payload)
-    // this.$refs.bgmusic.play();
-    
+   
   },
   data(){
     return{
@@ -43,9 +43,9 @@ export default {
       gameState(){
         return this.$store.state.game.gameState
       },
-      differencesRemaining(){
-       return  this.$store.state.game.differencesRemaining
-      }
+      audioOn(){
+        return this.$store.state.game.audioOn
+      },
     },
     methods:{
     }

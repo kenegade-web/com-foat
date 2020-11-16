@@ -1,6 +1,6 @@
 {
     "questionBank": [{
-            "id" : 0,
+            "id": 0,
             "file": "imgs/question-1-image.jpg",
             "copy": "Who is your favorite fictional character?",
             "answers": {
@@ -38,33 +38,33 @@
             "answers": {
                 "1": {
                     "id": 1,
-                    "copy": "Secrets",
+                    "copy": "\"Secrets\"",
                     "value": 1
                 },
                 "2": {
                     "id": 2,
-                    "copy": "I Will Survive",
+                    "copy": "\"I Will Survive\"",
                     "value": 2
                 },
                 "3": {
                     "id": 3,
-                    "copy": "Under my Thumb",
+                    "copy": "\"Under My Thumb\"",
                     "value": 3
                 },
                 "4": {
                     "id": 4,
-                    "copy": "We are the Champions",
+                    "copy": "\"We Are the Champions\"",
                     "value": 4
                 },
                 "5": {
                     "id": 5,
-                    "copy": "Eye of the Tiger",
+                    "copy": "\"Eye of the Tiger\"",
                     "value": 5
                 }
             }
         },
         {
-            "id" : 2,
+            "id": 2,
             "file": "imgs/question-3-image.jpg",
             "copy": "What is your greatest ambition? ",
             "answers": {
@@ -96,13 +96,13 @@
             }
         },
         {
-            "id" : 3,
+            "id": 3,
             "file": "imgs/question-4-image.jpg",
             "copy": "If you could have a superpower, what would it be?",
             "answers": {
                 "1": {
                     "id": 1,
-                    "copy": "Super Strength",
+                    "copy": "Super strength",
                     "value": 1
                 },
                 "2": {
@@ -117,18 +117,18 @@
                 },
                 "4": {
                     "id": 4,
-                    "copy": "Mind Control",
+                    "copy": "Mind control",
                     "value": 4
                 },
                 "5": {
                     "id": 5,
-                    "copy": "Time Travel",
+                    "copy": "Time travel",
                     "value": 5
                 }
             }
         },
         {
-            "id" : 4,
+            "id": 4,
             "file": "imgs/question-5-image.jpg",
             "copy": "What’s your greatest fear?",
             "answers": {
@@ -160,7 +160,7 @@
             }
         },
         {
-            "id" : 5,
+            "id": 5,
             "file": "imgs/question-6-image.jpg",
             "copy": "What are you doing this weekend?",
             "answers": {
@@ -192,7 +192,7 @@
             }
         },
         {
-            "id" : 6,
+            "id": 6,
             "file": "imgs/question-7-image.jpg",
             "copy": "How do you want to be remembered?",
             "answers": {
@@ -223,6 +223,6 @@
                 }
             }
         }
-        
+
     ]
 }
