@@ -13,6 +13,9 @@ export const state = () => ({
     result: null,
     round: 1,
     gameState: 'outro',
+    introOutroStage: 1,
+    //May not need much else past this point
+
 })
 
 export const mutations = {
@@ -42,6 +45,7 @@ export const mutations = {
     GAME_RESET(state, commit) {
         // Set score to 0 and start game over
         window.location.reload()
+
     },
     GAME_STATE(state, payload) {
         state.gameState = payload
@@ -64,13 +68,14 @@ export const mutations = {
         state.round++
             // Check for game end?
             setTimeout(() => {
+
                 this.dispatch('game/nextQuestion')
                 this.dispatch('game/changeGameState', 'roundReady')
+                    // commit('ROUND_RESET')
             }, 400);
     },
     ROUND_RESET(state) {},
     SET_QUESTIONBANK(state, payload) {
-        // Just set the payload
         state.questionBank = payload.questionData
     },
     SOUND_PLAY(state, payload) {
@@ -111,8 +116,10 @@ export const actions = {
         commit('FRAME_NEXT', commit)
     },
     questionClick({ commit }, payload) {
+        //commit('RESULTS_UPDATE', payload);
         commit("SCORE_UPDATE", payload)
         commit("ROUND_CHECK", commit)
+            //commit('QUESTION_NEXT')
     },
     questionNext({ commit }, payload) {
         commit('QUESTION_NEXT');

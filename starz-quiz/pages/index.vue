@@ -21,11 +21,6 @@ export default {
     }
   },
   mounted(){
-    // if (this.questionData[0].loadingBank){
-    //   this.payload.loadingData = this.questionData[0].loadingBank
-    // }else {
-    //   this.payload.loadingData = "ERROR"
-    // }
     this.dataBank = this.questionData
     this.payload.questionData = this.questionData[0].questionBank
     this.payload.results = this.questionData[1].results
