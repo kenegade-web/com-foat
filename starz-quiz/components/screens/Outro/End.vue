@@ -6,11 +6,11 @@
                 </div>
             </div>
             <div class="flex flex-wrap justify-center text-white mx-auto" style="background:#3f3e3e" >
-              <div class="p-2 bg-red flex justify-center w-full">
-                    <h1 class="text-2xl lg:text-4xl">You're {{this.result.title}}</h1>
+              <div class="p-2 bg-red flex justify-center w-full md:py-6">
+                    <h1 class="text-2xl md:text-4xl">You're {{this.result.title}}</h1>
                 </div>
                 <div class="">
-                <img :src="this.result.image" class="md:pt-6 w-full" style="max-width:430px;">
+                <img :src="this.result.image" class="md:mt-6 w-full border border-gray-900" style="max-width:430px;">
                 </div>
                 <div class="p-4 md:px-12 text-1xl"> 
                     <p class="pb-6 text-2xl"> <strong> {{this.result.headline}}</strong></p>
@@ -26,11 +26,12 @@
         props:{
         },
         mounted(){
-            //this.$refs.sfxreveal.play();
+            this.$store.dispatch('game/audioStop', 'music');
+            this.$store.dispatch('game/audioPlay', 'reveal');
         },
         data () {
            return { 
-            }
+           }
         },
         computed:{
             /*

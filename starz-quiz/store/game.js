@@ -3,10 +3,11 @@
 export const state = () => ({
     audioOn: true,
     audioPlay: '',
+    audioStop: '',
     audio: {
-        'music': { 'name': 'music', 'file': 'Underscore_06.mp3', 'id': 1 },
-        'reveal': { 'name': 'reveal', 'file': 'Reveal_07.mp3', 'id': 2 },
-        'button': { 'name': 'button', 'file': 'Button_05.mp3', 'id': 3 },
+        'music': { 'name': 'music', 'file': 'Underscore_06.mp3', 'id': 1, 'loop': true },
+        'reveal': { 'name': 'reveal', 'file': 'Reveal_07.mp3', 'id': 2, 'loop': false },
+        'button': { 'name': 'button', 'file': 'Button_05.mp3', 'id': 3, 'loop': false },
     },
     currentQuestion: 0,
     score: [0, 0, 0, 0, 0],
@@ -20,6 +21,26 @@ export const state = () => ({
 })
 
 export const mutations = {
+    AUDIO_PLAY(state, payload) {
+        state.audioOn ? state.audioPlay = payload : null
+        setTimeout(() => {
+            this.dispatch('game/audioClear')
+        }, 1000);
+    },
+    AUDIO_CLEAR(state) {
+        state.audioPlay = ''
+        state.audioStop = ''
+    },
+    AUDIO_ON(state) {
+        state.audioOn = true
+    },
+    AUDIO_STOP(state, payload) {
+        state.audioStop = payload
+        setTimeout(() => {
+            this.dispatch('game/audioClear')
+        }, 1000);
+        //state.audioOn = false
+    },
     SCORE_UPDATE(state, payload) {
         state.score[payload.value - 1]++
     },
@@ -69,7 +90,6 @@ export const mutations = {
         state.round++
             // Check for game end?
             setTimeout(() => {
-
                 this.dispatch('game/nextQuestion')
                 this.dispatch('game/changeGameState', 'roundReady')
                     // commit('ROUND_RESET')
@@ -86,7 +106,15 @@ export const mutations = {
 }
 
 export const actions = {
-
+    audioPlay({ commit }, payload) {
+        commit('AUDIO_PLAY', payload)
+    },
+    audioClear({ commit }) {
+        commit('AUDIO_CLEAR')
+    },
+    audioStop({ commit }, payload) {
+        commit('AUDIO_STOP', payload)
+    },
     getQuestions({ commit }, payload) {
         commit('SET_RESULTS', payload.results)
         commit('SET_QUESTIONBANK', payload)

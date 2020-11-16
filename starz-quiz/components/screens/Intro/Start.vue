@@ -33,7 +33,7 @@
         },
 
         methods:{
-            nextFrame(){
+          nextFrame(){
               this.$store.dispatch('game/nextFrame')
           }
         }

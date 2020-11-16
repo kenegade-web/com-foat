@@ -28,6 +28,9 @@
 <script>
     export default {
         props: {},
+        mounted(){
+            this.$store.dispatch('game/audioPlay', 'music');
+        },
         data() {
             return {
 
