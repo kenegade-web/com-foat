@@ -12,26 +12,7 @@ export const state = () => ({
     resultOptions: null,
     result: null,
     round: 1,
-    //May not need much else past this point
     gameState: 'outro',
-    introOutroStage: 1,
-    questionBank: [],
-
-    playing: false,
-    results: {
-        1: {
-            questionId: '',
-            timeLeft: 0
-        },
-        2: {
-            questionId: '',
-            timeLeft: 0
-        },
-        3: {
-            questionId: '',
-            timeLeft: 0
-        },
-    },
 })
 
 export const mutations = {
@@ -60,36 +41,7 @@ export const mutations = {
     },
     GAME_RESET(state, commit) {
         // Set score to 0 and start game over
-        //window.location.reload()
-        state.timeLeft = 60
-        state.score.total = 0
-        state.hintsRemaining = 3
-        state.round = 1
-        state.currentQuestion = 0
-        state.differencesRemaining = [1, 2, 3, 4, 5]
-        state.playing = false
-        state.introOutroStage = 5,
-            ///Reset the hints
-            state.hintsClicked = [0, 0, 0],
-            state.keyIndex = {
-                hint1: 0,
-                hint2: 5,
-                hint3: 10,
-            }
-            ///Reset all the FOUND Hitspots
-        for (var i = 0; i < state.questionBank.length; i++) {
-            for (var j = 1; j < 6; j++) {
-                state.questionBank[i].hitspots[j].found = false;
-            }
-        }
-
-        state.usedPhotos = []
-        state.questionBank = [],
-            state.loadingBank = []
-
-        this.dispatch('game/changeGameState', 'game')
-        this.dispatch('game/setQuestions')
-
+        window.location.reload()
     },
     GAME_STATE(state, payload) {
         state.gameState = payload
@@ -101,8 +53,6 @@ export const mutations = {
         state.currentQuestion++
     },
     RESULTS_UPDATE(state, payload) {
-        state.differencesRemaining.splice(state.differencesRemaining.indexOf(payload.id), 1)
-        state.questionBank[state.currentQuestion].hitspots[payload.id].found = true
         this.dispatch('game/roundCheck')
     },
     ROUND_CHECK(state) {
@@ -114,10 +64,8 @@ export const mutations = {
         state.round++
             // Check for game end?
             setTimeout(() => {
-
                 this.dispatch('game/nextQuestion')
                 this.dispatch('game/changeGameState', 'roundReady')
-                    // commit('ROUND_RESET')
             }, 400);
     },
     ROUND_RESET(state) {},
@@ -163,10 +111,8 @@ export const actions = {
         commit('FRAME_NEXT', commit)
     },
     questionClick({ commit }, payload) {
-        //commit('RESULTS_UPDATE', payload);
         commit("SCORE_UPDATE", payload)
         commit("ROUND_CHECK", commit)
-            //commit('QUESTION_NEXT')
     },
     questionNext({ commit }, payload) {
         commit('QUESTION_NEXT');
