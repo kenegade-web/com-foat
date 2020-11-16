@@ -13,8 +13,11 @@ export default {
             return this.$store.state.game.audio
         },
         audioPlay(){
-            return this.$store.state.game.music
-        }
+            return this.$store.state.game.audioPlay
+        },
+        audioOn(){
+            return this.$store.state.game.audioOn
+        },
     },     
     watch:{
         audioPlay:function(val){

@@ -38,9 +38,7 @@ export default {
       gameState(){
         return this.$store.state.game.gameState
       },
-      audioOn(){
-        return this.$store.state.game.audioOn
-      },
+
     },
     methods:{
     }

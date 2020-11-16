@@ -2,6 +2,7 @@
 
 export const state = () => ({
     audioOn: true,
+    audioPlay: '',
     audio: {
         'music': { 'name': 'music', 'file': 'Underscore_06.mp3', 'id': 1 },
         'reveal': { 'name': 'reveal', 'file': 'Reveal_07.mp3', 'id': 2 },
