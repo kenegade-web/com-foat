@@ -25,6 +25,7 @@ export default {
     this.payload.questionData = this.questionData[0].questionBank
     this.payload.results = this.questionData[1].results
     this.$store.dispatch('game/getQuestions', this.payload)
+   
   },
   data(){
     return{

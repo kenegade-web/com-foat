@@ -33,13 +33,23 @@ export const mutations = {
     },
     AUDIO_ON(state) {
         state.audioOn = true
+        this.dispatch('game/audioPlay', 'music')
+        setTimeout(() => {
+            this.dispatch('game/audioClear')
+        }, 1000);
+    },
+    AUDIO_OFF(state) {
+        state.audioStop = 'music'
+        state.audioOn = false
+        setTimeout(() => {
+            this.dispatch('game/audioClear')
+        }, 1000);
     },
     AUDIO_STOP(state, payload) {
         state.audioStop = payload
         setTimeout(() => {
             this.dispatch('game/audioClear')
         }, 1000);
-        //state.audioOn = false
     },
     SCORE_UPDATE(state, payload) {
         state.score[payload.value - 1]++
@@ -106,11 +116,17 @@ export const mutations = {
 }
 
 export const actions = {
+    audioOn({ commit }) {
+        commit('AUDIO_ON')
+    },
     audioPlay({ commit }, payload) {
         commit('AUDIO_PLAY', payload)
     },
     audioClear({ commit }) {
         commit('AUDIO_CLEAR')
+    },
+    audioOff({ commit }) {
+        commit('AUDIO_OFF')
     },
     audioStop({ commit }, payload) {
         commit('AUDIO_STOP', payload)

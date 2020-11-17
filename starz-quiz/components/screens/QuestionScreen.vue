@@ -6,12 +6,12 @@
       <div class="animated fadeIn z-10" v-if="roundEnd">
         <div class="absolute w-full h-full opacity-50 transition-opacity transition-colors" :class="{'opacity-100 bg-gray-100': this.roundTransition, 'bg-gray-800':!this.roundTransition}" style="transition-duration:1s" ></div>
       </div>
-      <div class="mx-auto bg-white max-w-lg h-screen" v-if="answers">
+      <div class="mx-auto bg-white h-screen" v-if="answers" style="max-width:690px;">
         <div class="p-6 md:px-10  bg-red text-center flex justify-center">
-          <h3> {{ question.copy }} </h3>
+          <h3 class="w-3/4"> {{ question.copy }} </h3>
         </div>
         <div class="bg-white">
-          <img class="w-full m-auto show-splash" :src="question.file" >
+          <img class="w-full m-auto show-splash lg:pt-4" :src="question.file" >
         </div>
         <div class="bg-white px-4 flex flex-col">
           <ul id="options" class="text-lg mt-2 flex flex-col md:flex-row md:flex-wrap justify-evenly ">
