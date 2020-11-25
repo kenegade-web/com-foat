@@ -1,228 +1,455 @@
 {
-    "questionBank": [{
-            "id": 0,
-            "file": "imgs/question-1-image.jpg",
-            "copy": "Who is your favorite fictional character?",
-            "answers": {
-                "1": {
-                    "id": 1,
-                    "copy": "Buffy the Vampire Slayer",
-                    "value": 1
-                },
-                "2": {
-                    "id": 2,
-                    "copy": "Cersei Lannister",
-                    "value": 2
-                },
-                "3": {
-                    "id": 3,
-                    "copy": "Michael Corleone",
-                    "value": 3
-                },
-                "4": {
-                    "id": 4,
-                    "copy": "Lex Luthor",
-                    "value": 4
-                },
-                "5": {
-                    "id": 5,
-                    "copy": "Perry Mason",
-                    "value": 5
+    "questionBank": {
+        "power": [{
+                "id": 0,
+                "file": "imgs/question-1-image.jpg",
+                "copy": "Who is your favorite fictional character?",
+                "answers": {
+                    "1": {
+                        "id": 1,
+                        "copy": "Buffy the Vampire Slayer",
+                        "value": 1
+                    },
+                    "2": {
+                        "id": 2,
+                        "copy": "Cersei Lannister",
+                        "value": 2
+                    },
+                    "3": {
+                        "id": 3,
+                        "copy": "Michael Corleone",
+                        "value": 3
+                    },
+                    "4": {
+                        "id": 4,
+                        "copy": "Lex Luthor",
+                        "value": 4
+                    },
+                    "5": {
+                        "id": 5,
+                        "copy": "Perry Mason",
+                        "value": 5
+                    }
+                }
+            },
+            {
+                "id": 1,
+                "file": "imgs/question-2-image.jpg",
+                "copy": "What song would you choose for karaoke?",
+                "answers": {
+                    "1": {
+                        "id": 1,
+                        "copy": "\"Secrets\"",
+                        "value": 1
+                    },
+                    "2": {
+                        "id": 2,
+                        "copy": "\"I Will Survive\"",
+                        "value": 2
+                    },
+                    "3": {
+                        "id": 3,
+                        "copy": "\"Under My Thumb\"",
+                        "value": 3
+                    },
+                    "4": {
+                        "id": 4,
+                        "copy": "\"We Are the Champions\"",
+                        "value": 4
+                    },
+                    "5": {
+                        "id": 5,
+                        "copy": "\"Eye of the Tiger\"",
+                        "value": 5
+                    }
+                }
+            },
+            {
+                "id": 2,
+                "file": "imgs/question-3-image.jpg",
+                "copy": "What is your greatest ambition? ",
+                "answers": {
+                    "1": {
+                        "id": 1,
+                        "copy": "To provide for my family",
+                        "value": 1
+                    },
+                    "2": {
+                        "id": 2,
+                        "copy": "To keep my loved ones safe",
+                        "value": 2
+                    },
+                    "3": {
+                        "id": 3,
+                        "copy": "To create a lasting legacy",
+                        "value": 3
+                    },
+                    "4": {
+                        "id": 4,
+                        "copy": "To become famous",
+                        "value": 4
+                    },
+                    "5": {
+                        "id": 5,
+                        "copy": "To get justice – at any cost",
+                        "value": 5
+                    }
+                }
+            },
+            {
+                "id": 3,
+                "file": "imgs/question-4-image.jpg",
+                "copy": "If you could have a superpower, what would it be?",
+                "answers": {
+                    "1": {
+                        "id": 1,
+                        "copy": "Super strength",
+                        "value": 1
+                    },
+                    "2": {
+                        "id": 2,
+                        "copy": "Healing",
+                        "value": 2
+                    },
+                    "3": {
+                        "id": 3,
+                        "copy": "Invincibility",
+                        "value": 3
+                    },
+                    "4": {
+                        "id": 4,
+                        "copy": "Mind control",
+                        "value": 4
+                    },
+                    "5": {
+                        "id": 5,
+                        "copy": "Time travel",
+                        "value": 5
+                    }
+                }
+            },
+            {
+                "id": 4,
+                "file": "imgs/question-5-image.jpg",
+                "copy": "What’s your greatest fear?",
+                "answers": {
+                    "1": {
+                        "id": 1,
+                        "copy": "Turning into my parents",
+                        "value": 1
+                    },
+                    "2": {
+                        "id": 2,
+                        "copy": "The skeletons in my closet",
+                        "value": 2
+                    },
+                    "3": {
+                        "id": 3,
+                        "copy": "Losing control",
+                        "value": 3
+                    },
+                    "4": {
+                        "id": 4,
+                        "copy": "Nothing — I’m fearless ",
+                        "value": 4
+                    },
+                    "5": {
+                        "id": 5,
+                        "copy": "Failure",
+                        "value": 5
+                    }
+                }
+            },
+            {
+                "id": 5,
+                "file": "imgs/question-6-image.jpg",
+                "copy": "What are you doing this weekend?",
+                "answers": {
+                    "1": {
+                        "id": 1,
+                        "copy": "Playing chess",
+                        "value": 1
+                    },
+                    "2": {
+                        "id": 2,
+                        "copy": "Hanging with my children",
+                        "value": 2
+                    },
+                    "3": {
+                        "id": 3,
+                        "copy": "Planning for the future",
+                        "value": 3
+                    },
+                    "4": {
+                        "id": 4,
+                        "copy": "Hustling",
+                        "value": 4
+                    },
+                    "5": {
+                        "id": 5,
+                        "copy": "Taking down my enemies",
+                        "value": 5
+                    }
+                }
+            },
+            {
+                "id": 6,
+                "file": "imgs/question-7-image.jpg",
+                "copy": "How do you want to be remembered?",
+                "answers": {
+                    "1": {
+                        "id": 1,
+                        "copy": "As someone you can count on",
+                        "value": 1
+                    },
+                    "2": {
+                        "id": 2,
+                        "copy": "For my sacrifices",
+                        "value": 2
+                    },
+                    "3": {
+                        "id": 3,
+                        "copy": "As being unstoppable",
+                        "value": 3
+                    },
+                    "4": {
+                        "id": 4,
+                        "copy": "For my brilliant mind",
+                        "value": 4
+                    },
+                    "5": {
+                        "id": 5,
+                        "copy": "As a hero",
+                        "value": 5
+                    }
                 }
             }
-        },
-        {
-            "id": 1,
-            "file": "imgs/question-2-image.jpg",
-            "copy": "What song would you choose for karaoke?",
-            "answers": {
-                "1": {
-                    "id": 1,
-                    "copy": "\"Secrets\"",
-                    "value": 1
-                },
-                "2": {
-                    "id": 2,
-                    "copy": "\"I Will Survive\"",
-                    "value": 2
-                },
-                "3": {
-                    "id": 3,
-                    "copy": "\"Under My Thumb\"",
-                    "value": 3
-                },
-                "4": {
-                    "id": 4,
-                    "copy": "\"We Are the Champions\"",
-                    "value": 4
-                },
-                "5": {
-                    "id": 5,
-                    "copy": "\"Eye of the Tiger\"",
-                    "value": 5
+        ],
+        "americangods": [{
+                "id": 0,
+                "file": "imgs/question-1-image.jpg",
+                "copy": "Who is your American God?",
+                "answers": {
+                    "1": {
+                        "id": 1,
+                        "copy": "Buffy the Vampire Slayer",
+                        "value": 1
+                    },
+                    "2": {
+                        "id": 2,
+                        "copy": "Cersei Lannister",
+                        "value": 2
+                    },
+                    "3": {
+                        "id": 3,
+                        "copy": "Michael Corleone",
+                        "value": 3
+                    },
+                    "4": {
+                        "id": 4,
+                        "copy": "Lex Luthor",
+                        "value": 4
+                    },
+                    "5": {
+                        "id": 5,
+                        "copy": "Perry Mason",
+                        "value": 5
+                    }
+                }
+            },
+            {
+                "id": 1,
+                "file": "imgs/question-2-image.jpg",
+                "copy": "What song would you choose for karaoke?",
+                "answers": {
+                    "1": {
+                        "id": 1,
+                        "copy": "\"Secrets\"",
+                        "value": 1
+                    },
+                    "2": {
+                        "id": 2,
+                        "copy": "\"I Will Survive\"",
+                        "value": 2
+                    },
+                    "3": {
+                        "id": 3,
+                        "copy": "\"Under My Thumb\"",
+                        "value": 3
+                    },
+                    "4": {
+                        "id": 4,
+                        "copy": "\"We Are the Champions\"",
+                        "value": 4
+                    },
+                    "5": {
+                        "id": 5,
+                        "copy": "\"Eye of the Tiger\"",
+                        "value": 5
+                    }
+                }
+            },
+            {
+                "id": 2,
+                "file": "imgs/question-3-image.jpg",
+                "copy": "What is your greatest ambition? ",
+                "answers": {
+                    "1": {
+                        "id": 1,
+                        "copy": "To provide for my family",
+                        "value": 1
+                    },
+                    "2": {
+                        "id": 2,
+                        "copy": "To keep my loved ones safe",
+                        "value": 2
+                    },
+                    "3": {
+                        "id": 3,
+                        "copy": "To create a lasting legacy",
+                        "value": 3
+                    },
+                    "4": {
+                        "id": 4,
+                        "copy": "To become famous",
+                        "value": 4
+                    },
+                    "5": {
+                        "id": 5,
+                        "copy": "To get justice – at any cost",
+                        "value": 5
+                    }
+                }
+            },
+            {
+                "id": 3,
+                "file": "imgs/question-4-image.jpg",
+                "copy": "If you could have a superpower, what would it be?",
+                "answers": {
+                    "1": {
+                        "id": 1,
+                        "copy": "Super strength",
+                        "value": 1
+                    },
+                    "2": {
+                        "id": 2,
+                        "copy": "Healing",
+                        "value": 2
+                    },
+                    "3": {
+                        "id": 3,
+                        "copy": "Invincibility",
+                        "value": 3
+                    },
+                    "4": {
+                        "id": 4,
+                        "copy": "Mind control",
+                        "value": 4
+                    },
+                    "5": {
+                        "id": 5,
+                        "copy": "Time travel",
+                        "value": 5
+                    }
+                }
+            },
+            {
+                "id": 4,
+                "file": "imgs/question-5-image.jpg",
+                "copy": "What’s your greatest fear?",
+                "answers": {
+                    "1": {
+                        "id": 1,
+                        "copy": "Turning into my parents",
+                        "value": 1
+                    },
+                    "2": {
+                        "id": 2,
+                        "copy": "The skeletons in my closet",
+                        "value": 2
+                    },
+                    "3": {
+                        "id": 3,
+                        "copy": "Losing control",
+                        "value": 3
+                    },
+                    "4": {
+                        "id": 4,
+                        "copy": "Nothing — I’m fearless ",
+                        "value": 4
+                    },
+                    "5": {
+                        "id": 5,
+                        "copy": "Failure",
+                        "value": 5
+                    }
+                }
+            },
+            {
+                "id": 5,
+                "file": "imgs/question-6-image.jpg",
+                "copy": "What are you doing this weekend?",
+                "answers": {
+                    "1": {
+                        "id": 1,
+                        "copy": "Playing chess",
+                        "value": 1
+                    },
+                    "2": {
+                        "id": 2,
+                        "copy": "Hanging with my children",
+                        "value": 2
+                    },
+                    "3": {
+                        "id": 3,
+                        "copy": "Planning for the future",
+                        "value": 3
+                    },
+                    "4": {
+                        "id": 4,
+                        "copy": "Hustling",
+                        "value": 4
+                    },
+                    "5": {
+                        "id": 5,
+                        "copy": "Taking down my enemies",
+                        "value": 5
+                    }
+                }
+            },
+            {
+                "id": 6,
+                "file": "imgs/question-7-image.jpg",
+                "copy": "How do you want to be remembered?",
+                "answers": {
+                    "1": {
+                        "id": 1,
+                        "copy": "As someone you can count on",
+                        "value": 1
+                    },
+                    "2": {
+                        "id": 2,
+                        "copy": "For my sacrifices",
+                        "value": 2
+                    },
+                    "3": {
+                        "id": 3,
+                        "copy": "As being unstoppable",
+                        "value": 3
+                    },
+                    "4": {
+                        "id": 4,
+                        "copy": "For my brilliant mind",
+                        "value": 4
+                    },
+                    "5": {
+                        "id": 5,
+                        "copy": "As a hero",
+                        "value": 5
+                    }
                 }
             }
-        },
-        {
-            "id": 2,
-            "file": "imgs/question-3-image.jpg",
-            "copy": "What is your greatest ambition? ",
-            "answers": {
-                "1": {
-                    "id": 1,
-                    "copy": "To provide for my family",
-                    "value": 1
-                },
-                "2": {
-                    "id": 2,
-                    "copy": "To keep my loved ones safe",
-                    "value": 2
-                },
-                "3": {
-                    "id": 3,
-                    "copy": "To create a lasting legacy",
-                    "value": 3
-                },
-                "4": {
-                    "id": 4,
-                    "copy": "To become famous",
-                    "value": 4
-                },
-                "5": {
-                    "id": 5,
-                    "copy": "To get justice – at any cost",
-                    "value": 5
-                }
-            }
-        },
-        {
-            "id": 3,
-            "file": "imgs/question-4-image.jpg",
-            "copy": "If you could have a superpower, what would it be?",
-            "answers": {
-                "1": {
-                    "id": 1,
-                    "copy": "Super strength",
-                    "value": 1
-                },
-                "2": {
-                    "id": 2,
-                    "copy": "Healing",
-                    "value": 2
-                },
-                "3": {
-                    "id": 3,
-                    "copy": "Invincibility",
-                    "value": 3
-                },
-                "4": {
-                    "id": 4,
-                    "copy": "Mind control",
-                    "value": 4
-                },
-                "5": {
-                    "id": 5,
-                    "copy": "Time travel",
-                    "value": 5
-                }
-            }
-        },
-        {
-            "id": 4,
-            "file": "imgs/question-5-image.jpg",
-            "copy": "What’s your greatest fear?",
-            "answers": {
-                "1": {
-                    "id": 1,
-                    "copy": "Turning into my parents",
-                    "value": 1
-                },
-                "2": {
-                    "id": 2,
-                    "copy": "The skeletons in my closet",
-                    "value": 2
-                },
-                "3": {
-                    "id": 3,
-                    "copy": "Losing control",
-                    "value": 3
-                },
-                "4": {
-                    "id": 4,
-                    "copy": "Nothing — I’m fearless ",
-                    "value": 4
-                },
-                "5": {
-                    "id": 5,
-                    "copy": "Failure",
-                    "value": 5
-                }
-            }
-        },
-        {
-            "id": 5,
-            "file": "imgs/question-6-image.jpg",
-            "copy": "What are you doing this weekend?",
-            "answers": {
-                "1": {
-                    "id": 1,
-                    "copy": "Playing chess",
-                    "value": 1
-                },
-                "2": {
-                    "id": 2,
-                    "copy": "Hanging with my children",
-                    "value": 2
-                },
-                "3": {
-                    "id": 3,
-                    "copy": "Planning for the future",
-                    "value": 3
-                },
-                "4": {
-                    "id": 4,
-                    "copy": "Hustling",
-                    "value": 4
-                },
-                "5": {
-                    "id": 5,
-                    "copy": "Taking down my enemies",
-                    "value": 5
-                }
-            }
-        },
-        {
-            "id": 6,
-            "file": "imgs/question-7-image.jpg",
-            "copy": "How do you want to be remembered?",
-            "answers": {
-                "1": {
-                    "id": 1,
-                    "copy": "As someone you can count on",
-                    "value": 1
-                },
-                "2": {
-                    "id": 2,
-                    "copy": "For my sacrifices",
-                    "value": 2
-                },
-                "3": {
-                    "id": 3,
-                    "copy": "As being unstoppable",
-                    "value": 3
-                },
-                "4": {
-                    "id": 4,
-                    "copy": "For my brilliant mind",
-                    "value": 4
-                },
-                "5": {
-                    "id": 5,
-                    "copy": "As a hero",
-                    "value": 5
-                }
-            }
-        }
 
-    ]
+        ]
+    }
 }

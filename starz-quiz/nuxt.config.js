@@ -28,7 +28,7 @@ module.exports = {
      ** See https://nuxtjs.org/api/configuration-head
      */
     head: {
-        title: 'FOAT | Which Power Character are You?',
+        title: 'FOAT | Starz Quiz',
         meta: [
             { charset: 'utf-8' },
             { name: 'viewport', content: 'width=device-width, initial-scale=1.0, maximum-scale=1.0,user-scalable=0' },
@@ -36,7 +36,7 @@ module.exports = {
             {
                 hid: 'description',
                 name: 'description',
-                content: 'The Future Of Awesome Tour | Which Power Character are You?',
+                content: 'The Future Of Awesome Tour | Starz Quiz',
             },
         ],
         link: [{ rel: 'icon', type: 'image/x-icon', href: 'imgs/favicon.ico' }],

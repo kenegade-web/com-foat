@@ -11,7 +11,7 @@
           <h3 class="w-3/4"> {{ question.copy }} </h3>
         </div>
         <div class="bg-white">
-          <img class="w-full m-auto show-splash lg:pt-4" :src="question.file" >
+          <img class="w-full m-auto show-splash" :src="question.file" >
         </div>
         <div class="bg-white px-4 flex flex-col">
           <ul id="options" class="text-lg mt-2 flex flex-col md:flex-row md:flex-wrap justify-evenly ">
@@ -51,17 +51,14 @@
           gameEnd(){
             return this.$store.state.game.gameState == 'gameEnd'
           },
-          roundSuccess(){
-            return this.$store.state.game.roundSuccess
-          },
           currentQuestion(){
             return this.$store.state.game.currentQuestion
           },
           question() {
-            return this.$store.state.game.questionBank[this.$store.state.game.currentQuestion]
+            return this.$store.state.game.questionBank[this.$store.state.game.gameVersion][this.$store.state.game.currentQuestion]
           },
           answers(){
-            return this.$store.state.game.questionBank[this.$store.state.game.currentQuestion].answers
+            return this.$store.state.game.questionBank[this.$store.state.game.gameVersion][this.$store.state.game.currentQuestion].answers
           },
         },
         watch:{

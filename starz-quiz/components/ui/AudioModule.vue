@@ -4,7 +4,7 @@
             <img src="imgs/audio-off.svg" alt="" v-if="!audioOn">
             <img src="imgs/audio-on.svg" alt="" v-else>
         </div>
-        <audio class="my-4 lg:my-2 bg-black text-center option-li flex-1 cursor-pointer" v-for="audio in audioTracks" :ref="audio.name" :key="audio.id" :src="require('@/static/sfx/'+audio.file)" :loop="audio.loop"/>
+        <audio v-for="audio in audioTracks" :ref="audio.name" :key="audio.id" :src="require('@/static/sfx/'+audio.file)" :loop="audio.loop"/>
         <!-- <audio ref="sfxbutton" :src="require('@/static/sfx/Button_05.mp3')"></audio>
         <audio ref="sfxreveal" :src="require('@/static/sfx/Reveal_07.mp3')"></audio>
         <audio ref="sfxbutton" :src="require('@/static/sfx/Underscore_06.mp3')" loop></audio> -->
@@ -14,7 +14,7 @@
 export default {
     computed:{
         audioTracks(){
-            return this.$store.state.game.audio
+            return this.$store.state.game.audio[this.$store.state.game.gameVersion]
         },
         audioPlay(){
             return this.$store.state.game.audioPlay
@@ -36,7 +36,9 @@ export default {
     },
     methods:{
         playAudio(audioId){
-            audioId !== '' ? this.$refs[audioId][0].play() : null 
+            audioId !== '' ? this.$nextTick(() => {
+                 this.$refs[audioId][0].play()
+            }) : null 
         },
         killAudio(audioId){
             audioId !== '' ? this.$refs[audioId][0].muted = true : null 
