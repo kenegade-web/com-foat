@@ -76,10 +76,9 @@ export const mutations = {
         let highScore = Math.max(...state.score.map(result => result))
         state.result = state.resultOptions[state.gameVersion][state.score.indexOf(highScore)]
             // TODO: Add results copy/images to payload
-        console.log(state.result)
         this.dispatch('game/changeGameState', 'outro')
         state.introOutroStage = 5
-        xurealEX.gameEventOver(state.score, state.round, 3)
+        xurealEX.gameEventOver(100, 7, 7)
     },
     GAME_RESET(state, commit) {
         window.location.reload()
@@ -112,7 +111,6 @@ export const mutations = {
             setTimeout(() => {
                 this.dispatch('game/nextQuestion')
                 this.dispatch('game/changeGameState', 'roundReady')
-                    // commit('ROUND_RESET')
             }, 400);
     },
     ROUND_RESET(state) {},
@@ -158,6 +156,7 @@ export const actions = {
         commit('GAME_VERSION', payload)
     },
     startGame({ commit }) {
+        xurealEX.gameEventStart()
         commit('GAME_START', commit)
     },
     resetGame({ commit }) {
