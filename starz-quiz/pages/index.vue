@@ -11,7 +11,7 @@
 
 <script>
 export default {
-  middleware: ['password-protect'],
+   middleware: ['password-protect'],
   async asyncData({ $content }) {
    try{
       const questionData = await $content('').only(['questionBank', 'results']).fetch()
@@ -22,8 +22,14 @@ export default {
   },
   mounted(){
     this.dataBank = this.questionData
-    this.payload.questionData = this.questionData[0].questionBank
-    this.payload.results = this.questionData[1].results
+    if(this.questionData[0].questionBank){
+
+      this.payload.questionData = this.questionData[0].questionBank
+      this.payload.results = this.questionData[1].results
+    } else {
+      this.payload.results = this.questionData[0].results
+      this.payload.questionData = this.questionData[1].questionBank
+    }
     this.$store.dispatch('game/getQuestions', this.payload)
    
   },

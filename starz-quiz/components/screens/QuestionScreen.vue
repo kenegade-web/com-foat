@@ -94,6 +94,7 @@
 </script>
 
 <style lang="scss" scoped>
+
       .option-li{
         font-size: 1.5rem;
         padding-top: 1rem;
@@ -102,4 +103,5 @@
           background:#5f5f5f;
         }
       }
+
 </style>
