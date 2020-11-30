@@ -55,26 +55,3 @@
         }
     }
 </script>
-<style lang="scss" scoped>
-    .foat-logo{
-            max-width: 450px;
-        }
-
-    .magnifying-glass{
-            max-width:140px;
-        }
-     @media screen and (max-height:400px) {
-        .foat-logo{
-            max-width: 250px;
-        }
-        .magnifying-glass{
-            max-width:70px;
-        }
-    }
-    @media screen and (max-height:600px) {
-        .foat-logo{
-            max-width: 300px;
-        }
-    }
-    
-</style>

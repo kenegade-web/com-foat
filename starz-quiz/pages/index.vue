@@ -11,7 +11,7 @@
 
 <script>
 export default {
-
+  middleware: ['password-protect'],
   async asyncData({ $content }) {
    try{
       const questionData = await $content('').only(['questionBank', 'results']).fetch()
@@ -41,6 +41,7 @@ export default {
 
     },
     methods:{
+      
     }
 }
 </script>

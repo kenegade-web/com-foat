@@ -18,7 +18,7 @@
         <div class="stages" id="stages"></div>
       </div>
     </div>
-
+    <GameBoard/>
   </div>
 </template>
 
@@ -26,11 +26,11 @@
 // import GameBoard from '~/components/GameBoard.vue'
 export default {
  head() {
-    return {
-      script: [
-        { hid: 'pacman', src: 'gameboard.js', defer: true }
-      ]
-    }
+    // return {
+    //   script: [
+    //     { hid: 'pacman', src: 'gameboard.js', defer: true }
+    //   ]
+    // }
   }
 }
 </script>

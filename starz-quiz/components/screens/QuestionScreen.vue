@@ -66,17 +66,10 @@
             this.componentKey += 1;
             console.log('rerender - frame')
             this.roundTransition = false
-              //this.$forceUpdate();
-              // this.reRenderPhoto()
           }
 
         },
         methods:{
-          // frameTopOffset(){
-          //   // 2*this.$refs.frame.offsetTop;
-          //   this.$store.commit('game/ERROR_SET_FRAMETOP', (this.$refs.frame.offsetTop))
-          //   // this.$store.state.game.frameTop = 2*this.$refs.frame.offsetTop;
-          // },
           selectAnswer(e){
             let buttonId = e.currentTarget.id
             let payload = {id: event.currentTarget.id, value: event.currentTarget.value}
@@ -101,15 +94,6 @@
 </script>
 
 <style lang="scss" scoped>
-  // @media screen and (min-height:600px){
-  //     .option{
-    
-  //       font-size: 1.5rem;
-  //       padding-top: .5rem;
-  //       padding-bottom:.5rem;
-  //     }
-  // }
-  //  @media screen and (min-height:850px){
       .option-li{
         font-size: 1.5rem;
         padding-top: 1rem;
@@ -118,5 +102,4 @@
           background:#5f5f5f;
         }
       }
-  // }
 </style>

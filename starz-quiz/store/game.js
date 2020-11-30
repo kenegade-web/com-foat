@@ -1,5 +1,7 @@
 // Simplify state into: state ++; score[x] += value_of_clicked
 
+import { version } from "babel-core";
+
 export const state = () => ({
     audioOn: true,
     audioPlay: '',
@@ -23,8 +25,22 @@ export const state = () => ({
     resultOptions: null,
     result: null,
     round: 1,
-    gameState: 'outro',
+    gameState: 'intro',
     introOutroStage: 1,
+    gaData: {
+        event: 'PersonalityAnswer',
+        category: 'Personality Question Answered',
+        qid: '',
+        response: '',
+        value: 0,
+    },
+    gaResult: {
+        event: "QuizEnd",
+        quizId: "QuizEnd-Starz201201",
+        result: "",
+        value: 0
+    }
+
     //May not need much else past this point
 
 })
@@ -66,18 +82,37 @@ export const mutations = {
     FRAME_NEXT(state, commit, payload) {
         state.introOutroStage++
     },
+    GA_UPDATE(state, payload) {
+        state.gaData.qid = state.questionBank[state.gameVersion][state.currentQuestion].id
+        state.gaData.response = state.questionBank[state.gameVersion][state.currentQuestion].answers[payload.value].copy
+        this.dispatch('game/googlePush')
+    },
+    GA_PUSH(state) {
+        if (state.gameState === 'game' && process.browser) {
+            window.dataLayer.push(state.gaData)
+        } else if (process.browser) {
+            window.dataLayer.push(state.gaResult)
+        }
+    },
     GAME_START(state, commit) {
         state.playing = true
-        this.dispatch('game/changeGameState', 'playing')
+        this.dispatch('game/changeGameState', 'game')
+        xurealEX.gameEventStart()
     },
 
     GAME_END(state) {
         console.log("Game end")
         let highScore = Math.max(...state.score.map(result => result))
         state.result = state.resultOptions[state.gameVersion][state.score.indexOf(highScore)]
-            // TODO: Add results copy/images to payload
         this.dispatch('game/changeGameState', 'outro')
         state.introOutroStage = 5
+        state.gaResult = {
+            event: "QuizEnd",
+            gameId: "QuizEnd-Starz201201-" + state.gameVersion,
+            result: state.result.title,
+            value: 1
+        }
+        this.dispatch('game/googlePush')
         xurealEX.gameEventOver(100, 7, 7)
     },
     GAME_RESET(state, commit) {
@@ -101,17 +136,10 @@ export const mutations = {
         this.dispatch('game/roundCheck')
     },
     ROUND_CHECK(state) {
-        state.round > state.questionBank.length ? this.dispatch('game/gameEnd') : this.dispatch('game/roundEnd')
+        state.round >= state.questionBank[state.gameVersion].length ? this.dispatch('game/endGame') : this.dispatch('game/roundNew')
     },
     ROUND_NEW(state, commit) {
-        this.dispatch('game/changeGameState', 'roundNew')
-
         state.round++
-            // Check for game end?
-            setTimeout(() => {
-                this.dispatch('game/nextQuestion')
-                this.dispatch('game/changeGameState', 'roundReady')
-            }, 400);
     },
     ROUND_RESET(state) {},
     SET_QUESTIONBANK(state, payload) {
@@ -155,8 +183,10 @@ export const actions = {
     gameVersion({ commit }, payload) {
         commit('GAME_VERSION', payload)
     },
+    endGame({ commit }) {
+        commit('GAME_END', commit)
+    },
     startGame({ commit }) {
-        xurealEX.gameEventStart()
         commit('GAME_START', commit)
     },
     resetGame({ commit }) {
@@ -165,29 +195,30 @@ export const actions = {
     changeGameState({ commit }, payload) {
         commit('GAME_STATE', payload)
     },
-
+    googlePush({ commit }) {
+        commit("GA_PUSH")
+    },
     nextFrame({ commit }) {
         commit('FRAME_NEXT', commit)
     },
 
     questionClick({ commit }, payload) {
         commit("SCORE_UPDATE", payload)
+        commit("GA_UPDATE", payload)
         commit("ROUND_CHECK", commit)
     },
+
     questionNext({ commit }, payload) {
         commit('QUESTION_NEXT');
     },
     roundCheck({ commit }) {
         commit('ROUND_CHECK')
     },
-    roundEnd({ commit, state }) {
-        if (state.round >= state.questionBank[state.gameVersion].length) {
-            commit('GAME_END', commit)
-        } else {
-            setTimeout(() => {
-                commit('ROUND_NEW', commit)
-            }, 100)
-        }
+    roundNew({ commit, state }) {
+        setTimeout(() => {
+            commit('SET_QUESTION', commit)
+            commit('ROUND_NEW', commit)
+        }, 100)
     },
     setFrameOffSet({ commit }, offset) {
         commit('ERROR_SET_FRAMETOP', offset)

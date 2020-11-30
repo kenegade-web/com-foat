@@ -59,6 +59,20 @@ module.exports = {
      ** Plugins to load before mounting the App
      */
     plugins: [],
+    passwordProtect: {
+        formPath: '/locked',
+        password: process.env.PASSWORD,
+        tokenSeed: 0101010,
+        queryString: '_pw',
+        cookieName: '_password',
+        cookie: {
+            prefix: '',
+            expires: 5
+        }
+    },
+    node: {
+        fs: 'empty'
+    },
     /*
      ** Auto import components
      ** See https://nuxtjs.org/api/configuration-components
@@ -129,12 +143,15 @@ module.exports = {
     build: {
         extend(config, ctx) {
             config.module.rules.push({
-                test: /\.(ogg|mp3|wav|mpe?g)$/i,
-                loader: 'file-loader',
-                options: {
-                    name: '[path][name].[ext]'
+                    test: /\.(ogg|mp3|wav|mpe?g)$/i,
+                    loader: 'file-loader',
+                    options: {
+                        name: '[path][name].[ext]'
+                    }
+                }),
+                config.node = {
+                    fs: 'empty'
                 }
-            })
         },
         extractCSS: true,
         postcss: [
@@ -146,4 +163,5 @@ module.exports = {
         ]
     },
     telemetry: false
+
 }
