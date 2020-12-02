@@ -11,7 +11,7 @@
 
 <script>
 export default {
-   middleware: ['password-protect'],
+
   async asyncData({ $content }) {
    try{
       const questionData = await $content('').only(['questionBank', 'results']).fetch()
@@ -22,8 +22,8 @@ export default {
   },
   mounted(){
     this.dataBank = this.questionData
-    if(this.questionData[0].questionBank){
 
+    if(this.questionData[0].questionBank){
       this.payload.questionData = this.questionData[0].questionBank
       this.payload.results = this.questionData[1].results
     } else {

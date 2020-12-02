@@ -74,8 +74,10 @@ body {
 }
 
 .pacman {
-    background: yellow;
-    border-radius: 50%;
+    // background: yellow;
+    // border-radius: 50%;
+    background-image: url("~static/imgs/pacman.gif");
+    background-size: 100%;
 }
 
 .ghost {
@@ -85,6 +87,22 @@ body {
 
 .ghost[data-vulnerable="true"] {
     animation: spinning 1s both infinite;
+}
+
+.up {
+    transform: rotate(-90deg)
+}
+
+.down {
+    transform: rotate(90deg)
+}
+
+.left {
+    transform: rotate(180deg)
+}
+
+.right {
+    transform: rotate(0deg)
 }
 
 .message {

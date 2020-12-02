@@ -8,7 +8,7 @@ module.exports = {
     purge: [
         './pages/**/*.html',
         './pages/**/*.vue',
-        './pages/**/*.jsx',
+        './pages/**/*.js',
         './components/**/*.vue',
     ],
     theme: {

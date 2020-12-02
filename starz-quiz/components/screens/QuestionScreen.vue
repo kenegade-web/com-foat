@@ -36,29 +36,23 @@
             }
         },
         computed:{
-          playing(){
-            return this.$store.state.game.playing
-          },
-          error(){
-            return this.$store.state.game.error
-          },
-          roundEnd(){
-            return this.$store.state.game.gameState == 'roundEnd'
-          },
-          roundNew(){
-            return this.$store.state.game.gameState == 'roundNew'
-          },
-          gameEnd(){
-            return this.$store.state.game.gameState == 'gameEnd'
+          gameVersion(){
+            return this.$store.state.game.gameVersion
           },
           currentQuestion(){
             return this.$store.state.game.currentQuestion
           },
           question() {
-            return this.$store.state.game.questionBank[this.$store.state.game.gameVersion][this.$store.state.game.currentQuestion]
+            return this.$store.state.game.questionBank[this.gameVersion][this.currentQuestion]
           },
           answers(){
-            return this.$store.state.game.questionBank[this.$store.state.game.gameVersion][this.$store.state.game.currentQuestion].answers
+            return this.$store.state.game.questionBank[this.gameVersion][this.currentQuestion].answers
+          },
+          roundEnd(){
+            return this.$store.state.game.gameState == 'roundEnd'
+          },
+          outro(){
+            return this.$store.state.game.gameState == 'outro'
           },
         },
         watch:{
@@ -79,15 +73,18 @@
             setTimeout((e) => {
               this.$refs.frame.classList.add('fadeOut')
             }, 500);
-            setTimeout((e) => {
-              this.$refs['option-'+buttonId][0].classList.remove('active')
-              this.$store.dispatch('game/questionClick', payload)             
-            },1000);
-            setTimeout((e) => {
-              window.scrollTo(0,0)
-              this.$refs.frame.classList.add('fadeIn')
-              this.$refs.frame.classList.remove('fadeOut')
-            }, 1800);
+              setTimeout((e) => {
+                this.$refs['option-'+buttonId][0].classList.remove('active')
+                this.$store.dispatch('game/questionClick', payload)             
+              },1000);
+
+              setTimeout((e) => {
+                  window.scrollTo(0,0)
+                  if (!this.outro){
+                      this.$refs.frame.classList.add('fadeIn')
+                      this.$refs.frame.classList.remove('fadeOut')
+                  }
+              }, 1800);
           }
         }
     }

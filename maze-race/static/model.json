@@ -1,6 +1,7 @@
 {
     "stages": [
-        { "type": "message", "source": "prologue.html" },
+        { "type": "message", "source": "content/prologue.html" },
+        { "type": "message", "source": "content/prologue.html" },
         {
             "type": "maze",
 
@@ -51,7 +52,7 @@
                 { "row": 7, "col": 8, "axis": "row", "d": -1 }
             ]
         },
-        { "type": "message", "source": "/content/message-1.html" },
+        { "type": "message", "source": "content/message-1.html" },
         {
             "type": "maze",
             "maze": [
@@ -84,7 +85,7 @@
                 { "row": 7, "col": 8, "axis": "row", "d": -1 }
             ]
         },
-        { "type": "message", "source": "/content/message-2.html" },
+        { "type": "message", "source": "content/message-2.html" },
         {
             "type": "maze",
             "maze": [
@@ -113,7 +114,7 @@
                 { "row": 7, "col": 8, "axis": "row", "d": -1 }
             ]
         },
-        { "type": "message", "source": "/content/epilogue.html" },
+        { "type": "message", "source": "content/epilogue.html" },
         {
             "type": "maze",
             "maze": [

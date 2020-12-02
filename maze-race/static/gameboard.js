@@ -206,6 +206,7 @@ ${scope} [data-row="${_.row}"][data-col="${_.col}"] {
             const in_grid = between(to_row, 0, ROWS) && between(to_col, 0, COLS);
             const success = in_grid && to_cell !== WALL;
             if (success) thing.next({...p, [p.axis]: p[p.axis] + p.d });
+
             return { success, to_row, to_col };
         };
 

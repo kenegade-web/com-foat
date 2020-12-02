@@ -18,19 +18,20 @@
         <div class="stages" id="stages"></div>
       </div>
     </div>
-    <GameBoard/>
+    <!-- <GameBoardAlt
+      width=800
+      height=600
+      :fixed-size=false
+    /> -->
   </div>
 </template>
 
 <script>
 // import GameBoard from '~/components/GameBoard.vue'
 export default {
- head() {
-    // return {
-    //   script: [
-    //     { hid: 'pacman', src: 'gameboard.js', defer: true }
-    //   ]
-    // }
-  }
+ mounted(){
+    this.$pacmanLoader.loadGame()
+ },
+
 }
 </script>
