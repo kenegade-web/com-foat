@@ -1,5 +1,5 @@
 <template>
-    <div class="relative h-full">
+    <div class="relative h-full ">
             <!-- May not need -->
             <div v-if="gameVersion=='power'" style="background-image: url('imgs/ghost-lg.jpg'); background-size: scale-down; background-repeat: no-repeat; background-position: center 18%"
                 class="bg-image flex flex-wrap justify-center text-white h-full">

@@ -15,7 +15,7 @@
         </div>
         <div class="bg-white px-4 flex flex-col">
           <ul id="options" class="text-lg mt-2 flex flex-col md:flex-row md:flex-wrap justify-evenly ">
-            <li class="my-4 md:my-2 lg:my-2 bg-black text-center option-li border-4 cursor-pointer md:w-1/2" @click="selectAnswer" v-for="answer in answers" :key="answer.id" :id="answer.id" :ref="'option-'+ answer.id" :value="answer.value">
+            <li :class="{'hover:bg-gray-800 cursor-pointer': clickable}" class="my-4 md:my-2 lg:my-2 bg-black text-center option-li border-4 md:w-1/2" @click="selectAnswer" v-for="answer in answers" :key="answer.id" :id="answer.id" :ref="'option-'+ answer.id" :value="answer.value">
       {{ answer.copy }} 
             </li>
           </ul>
@@ -33,6 +33,7 @@
            return { 
              roundTransition: false,
              componentKey: 0,
+             clickable: true
             }
         },
         computed:{
@@ -65,26 +66,30 @@
         },
         methods:{
           selectAnswer(e){
-            let buttonId = e.currentTarget.id
-            let payload = {id: event.currentTarget.id, value: event.currentTarget.value}
-            this.$refs['option-'+buttonId][0].classList.add('active')
-            this.$store.dispatch('game/audioPlay', 'button')
-
-            setTimeout((e) => {
-              this.$refs.frame.classList.add('fadeOut')
-            }, 500);
-              setTimeout((e) => {
-                this.$refs['option-'+buttonId][0].classList.remove('active')
-                this.$store.dispatch('game/questionClick', payload)             
-              },1000);
+            if(this.clickable){
+              let buttonId = e.currentTarget.id
+              let payload = {id: event.currentTarget.id, value: event.currentTarget.value}
+              this.$refs['option-'+buttonId][0].classList.add('active')
+              this.$store.dispatch('game/audioPlay', 'button')
 
               setTimeout((e) => {
+                this.$refs.frame.classList.add('fadeOut')
+              }, 500);
+                setTimeout((e) => {
+                  this.$store.dispatch('game/questionClick', payload)         
+                },1000);
+
+                setTimeout((e) => {
                   window.scrollTo(0,0)
-                  if (!this.outro){
-                      this.$refs.frame.classList.add('fadeIn')
-                      this.$refs.frame.classList.remove('fadeOut')
-                  }
-              }, 1800);
+                    if (!this.outro){
+                      this.clickable = true
+                        this.$refs['option-'+buttonId][0].classList.remove('active')
+                        this.$refs.frame.classList.add('fadeIn')
+                        this.$refs.frame.classList.remove('fadeOut')
+                    }
+                }, 1800);
+            }
+            this.clickable = false
           }
         }
     }
@@ -93,7 +98,7 @@
 <style lang="scss" scoped>
 
       .option-li{
-        font-size: 1.5rem;
+        font-size: 1.3rem;
         padding-top: 1rem;
         padding-bottom:1rem;
         &.active{

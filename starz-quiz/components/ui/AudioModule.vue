@@ -1,6 +1,6 @@
 <template>
     <div>
-        <div class="mute-button absolute ml-2 mt-3 mute-button top-0 w-8 opacity-50 hover:opacity-75"  @click="toggleAudio" >
+        <div class="mute-button absolute ml-2 mt-3 mute-button top-0 w-8 opacity-50 hover:opacity-75 cursor-pointer"  @click="toggleAudio" >
             <img src="imgs/audio-off.svg" alt="" v-if="!audioOn">
             <img src="imgs/audio-on.svg" alt="" v-else>
         </div>

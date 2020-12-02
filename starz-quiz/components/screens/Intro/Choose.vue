@@ -1,8 +1,5 @@
 <template>
-    <div
-      class="" 
-    >
-        <div class="">
+        <div class="animated fadeIn">
             <div class="h-full flex flex-wrap justify-center text-white" style="background: #3F3E3E;">
                 <div class="w-full bg-black">
                     <img class="mx-auto flex-1 pt-4" src="imgs/starz-logo.svg" alt="STARZ logo">
@@ -21,7 +18,6 @@
                 </div>
             </div>
         </div>
-    </div> 
 </template>
 <script>
     export default {

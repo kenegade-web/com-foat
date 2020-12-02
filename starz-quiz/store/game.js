@@ -115,9 +115,16 @@ export const mutations = {
         this.dispatch('game/googlePush')
         xurealEX.gameEventOver(100, 7, 7)
     },
-    GAME_RESET(state, commit) {
-        window.location.reload()
-
+    GAME_RESET(state) {
+        state.currentQuestion = 0
+        state.score = [0, 0, 0, 0, 0]
+        setTimeout(() => {
+            state.gameState = 'intro'
+        }, 2000);
+        state.introOutroStage = 1
+        state.gameVersion = null
+        state.result = null
+        state.round = 1
     },
     GAME_STATE(state, payload) {
         state.gameState = payload
@@ -219,6 +226,9 @@ export const actions = {
             commit('SET_QUESTION', commit)
             commit('ROUND_NEW', commit)
         }, 100)
+    },
+    resetQuiz({ commit, state }) {
+        commit('GAME_RESET', commit)
     },
     setFrameOffSet({ commit }, offset) {
         commit('ERROR_SET_FRAMETOP', offset)

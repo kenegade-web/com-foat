@@ -1,11 +1,11 @@
 <template>
-        <div class="">
+        <div class="" >
             <div class="flex justify-center text-white w-full animated fadeInUpBig" >
                 <div class="my-auto w-full">
                     <!--<img class="mx-auto foat-logo" src="imgs/foato-logo.svg" alt="Xfinity Home">-->
                 </div>
             </div>
-            <div class="flex flex-wrap justify-center text-white mx-auto" style="background:#3f3e3e" >
+            <div class="flex flex-wrap justify-center text-white mx-auto animated fadeIn faster" style="background:#3f3e3e" ref="frame">
               <div class="p-2 bg-red flex justify-center w-full md:py-6">
                     <h1 class="text-2xl md:text-4xl">You're {{this.result.title}}</h1>
                 </div>
@@ -17,6 +17,10 @@
                     <p class="pb-4">{{this.result.copy}}<p>
                     <p>{{this.result.tag}}</p>
                 </div>
+                    <div class="md:w-1/2 m-auto text-center mb-10">
+                        <button class="btn rounded text-red bg-white m-auto px-8 py-3" v-on:click="resetQuiz">PLAY AGAIN
+                        </button>
+                    </div>
             </div>
                   
         </div>
@@ -51,7 +55,23 @@
          
         },
         methods:{
+            resetQuiz(){
+                setTimeout((e) => {
+                    this.$refs.frame.classList.add('fadeOut')
+                }, 500);
+                setTimeout((e) => {
+                    this.$store.dispatch('game/resetQuiz');            
+                },1000);
 
+            //     setTimeout((e) => {
+            //       window.scrollTo(0,0)
+            //       if (!this.outro){
+            //           this.$refs.frame.classList.add('fadeIn')
+            //           this.$refs.frame.classList.remove('fadeOut')
+            //       }
+            //   }, 1800);
+                
+            }
         }
     }
 </script>
