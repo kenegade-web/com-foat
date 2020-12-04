@@ -60,6 +60,7 @@
                     this.$refs.frame.classList.add('fadeOut')
                 }, 500);
                 setTimeout((e) => {
+                    window.scrollTo(0,0)
                     this.$store.dispatch('game/resetQuiz');            
                 },1000);
 

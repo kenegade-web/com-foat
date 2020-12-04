@@ -9,6 +9,7 @@
               <ScreensResultsScreen ref="results"></ScreensResultsScreen> 
             </div>
           </div>
+          <UiAudioModule ref="audioModule"/>  
           <!-- <img class="absolute top-0 z-20" style="max-width: 90px;" src="/imgs/utility/corner-cut.png"> -->
   </section>
 

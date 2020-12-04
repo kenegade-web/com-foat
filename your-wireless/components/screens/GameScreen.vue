@@ -223,6 +223,9 @@ export default {
       }
     },
     incorrectAnswer(){
+             setTimeout(() => {
+            this.$parent.$refs.audioModule.playAudio('incorrect');
+        }, 300);
       this.incorrect = this.incorrect>2 ? 3 : this.incorrect+1;
       this.$refs.hud.battery--;
       setTimeout(() => {
@@ -230,6 +233,9 @@ export default {
       }, 1500);
     },
     correctAnswer() {
+       setTimeout(() => {
+            this.$parent.$refs.audioModule.playAudio('correct');
+        }, 300);
       setTimeout(() => {
         this.questionActive = false;
         this.gameHidden = true;
@@ -252,6 +258,7 @@ export default {
       }
     },
     nextState(){
+      
       if(this.currentQuestionNum == Math.round(this.questionsPerRound-1) && this.round == 2){
         this.$refs.overlay.exiting = true;
         setTimeout(() => {

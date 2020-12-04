@@ -6,9 +6,9 @@
 @import 'components';
 @import 'pacman';
 body {
-    @apply .bg-top .bg-no-repeat;
+    @apply .bg-top;
     -webkit-tap-highlight-color: rgba(255, 255, 255, 0);
-    background-image: url('~static/imgs/power-bg-desktop.jpg');
+    background-image: url('~static/imgs/workday-bg.jpg');
     font-family: 'Museo Sans', san-serif;
 }
 
