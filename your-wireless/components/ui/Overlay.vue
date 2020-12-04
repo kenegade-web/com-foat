@@ -4,7 +4,7 @@
         <img :src="icon" class="mx-auto h-12 lg:h-16 mb-2 lg:mb-4" alt="check">
         <h1 class=" text-4xl lg:text-5xl  my-auto uppercase xfinity-brown-bold" v-if="this.$parent.$parent.state !=='intro'" v-html="header"></h1>
         <p class="text-2xl my-auto xfinity-brown lg:px-12" v-html="response"></p>
-        <div class="pill-button w-1/4 bg-white text-white mx-auto mt-4 lg:mt-6 uppercase hover:bg-blue-800" style="background:#1948ab;" @click="buttonClicked">{{buttonText}}</div>
+        <div class="pill-button w-1/4 bg-white text-white mx-auto mt-4 lg:mt-6 uppercase bg-blue-800 hover:bg-blue-700"  @click="buttonClicked">{{buttonText}}</div>
     </div>
     <div class="absolute gradient-overlay h-full mx-auto w-full z-20" style="border-radius:17px;"></div> 
 </div>
@@ -26,9 +26,7 @@
             }
         },
         mounted(){
-            setTimeout(() => {
-                this.$parent.$parent.$refs.audioModule.playAudio('swoosh');
-            }, 500);
+            
         },
         computed:{
             buttonText(){

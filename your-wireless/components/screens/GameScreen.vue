@@ -167,10 +167,13 @@ export default {
           setTimeout(()=>{
             ///IF WE'RE NOT CHANGING THE QUESTION JUST FLY THE NOW RESET CARDS BACK IN AFTER A HALF SECOND
             this.cardSwitch.reverse();
-
+        //setTimeout(() => {
+            this.$parent.$refs.audioModule.playAudio('shuffle');
+        //}, 100)
              ///THEN AFTER 5 SECONDS FLIP THE CARDS TO HIDE THE ANSWERS
             setTimeout(()=>{
                 this.cardArray[0].flipCard();
+                this.$parent.$refs.audioModule.playAudio('cardflip');
             }, this.cardShowTiming)
           } , 500);
         } 
@@ -223,19 +226,20 @@ export default {
       }
     },
     incorrectAnswer(){
-             setTimeout(() => {
+        setTimeout(() => {
             this.$parent.$refs.audioModule.playAudio('incorrect');
-        }, 300);
+        }, 100);
       this.incorrect = this.incorrect>2 ? 3 : this.incorrect+1;
       this.$refs.hud.battery--;
       setTimeout(() => {
         this.cardSwitch.play()
+        this.$parent.$refs.audioModule.playAudio('shuffle');
       }, 1500);
     },
     correctAnswer() {
        setTimeout(() => {
             this.$parent.$refs.audioModule.playAudio('correct');
-        }, 300);
+        }, 100);
       setTimeout(() => {
         this.questionActive = false;
         this.gameHidden = true;
@@ -244,6 +248,7 @@ export default {
         this.$refs.overlay.enteringResponse = true;
         this.$refs.overlay.isHidden = false;
         this.cardSwitch.play();
+        this.$parent.$refs.audioModule.playAudio('rise');
       }, 2000);
 
       this.changeQuestion = true;
@@ -293,6 +298,7 @@ export default {
       }
     },
     nextRound(){
+      this.$parent.$refs.audioModule.playAudio('swoosh');
       this.round++;
       this.newRound = true;
       this.currentQuestionNum = 0;
@@ -301,6 +307,7 @@ export default {
       this.$parent.state = 'round'+Math.floor(this.round+1);
       this.$refs.overlay.response = this.transitionMessage;
       this.$refs.overlay.header= this.transitionHeader;  
+
     },
     changeState(newState) {
       this.$parent.changeState(newState);

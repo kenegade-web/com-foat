@@ -21,6 +21,9 @@
                 this.$refs.overlay.exiting = true;
                 setTimeout(() => {
                     this.$parent.changeState('instructions');
+                            //   setTimeout(() => {
+              this.$parent.$refs.audioModule.playAudio('swoosh');
+        //   }, 200);
                 }, 800);
             }
         },
