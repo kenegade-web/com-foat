@@ -56,6 +56,7 @@
         },
         methods:{
             resetQuiz(){
+
                 setTimeout((e) => {
                     this.$refs.frame.classList.add('fadeOut')
                 }, 500);

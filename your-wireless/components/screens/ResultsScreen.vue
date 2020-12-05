@@ -12,7 +12,7 @@
             this.$refs.overlay.isHidden = false;
             this.$refs.overlay.response = this.resultResponse;
             this.$refs.overlay.header = this.resultHeader;
-                                this.$parent.$refs.audioModule.playAudio('swoosh');
+           
         
         },
         data(){

@@ -120,6 +120,7 @@ export const mutations = {
         state.score = [0, 0, 0, 0, 0]
         setTimeout(() => {
             state.gameState = 'intro'
+
         }, 2000);
         state.introOutroStage = 1
         state.gameVersion = null
