@@ -18,7 +18,7 @@
                     <p>{{this.result.tag}}</p>
                 </div>
                     <div class="md:w-1/2 m-auto text-center mb-10">
-                        <button class="btn rounded text-red bg-white m-auto px-8 py-3" v-on:click="resetQuiz">PLAY AGAIN
+                        <button class="btn rounded bg-white m-auto px-8 py-3" :class="{ 'text-red': this.gameVersion == 'power', 'text-purple' : this.gameVersion == 'americangods'}" v-on:click="resetQuiz">PLAY AGAIN
                         </button>
                     </div>
             </div>

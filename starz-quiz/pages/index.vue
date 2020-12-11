@@ -1,7 +1,7 @@
 <template>
-  <div class="w-full max-w-screen h-full relative" :class="{'my-auto':this.gameState == 'intro' || this.gameState == 'outro'}">
+  <div class="w-full max-w-screen relative" :class="{'my-auto':this.gameState == 'intro' || this.gameState == 'outro'}">
     <div>
-      <ScreensIntroOutro class="animated fadeIn" v-if="this.gameState == 'intro' || this.gameState == 'outro'" style="background: #3F3E3E;"/>
+      <ScreensIntroOutro class="animated fadeIn" v-if="this.gameState == 'intro' || this.gameState == 'outro'" />
       <ScreensGameScreen class="animated fadeInDown" v-else/>
       <UiAudioModule/>
     </div>

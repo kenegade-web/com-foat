@@ -9,6 +9,7 @@ body {
     -webkit-tap-highlight-color: rgba(255, 255, 255, 0);
     background-image: url('~static/imgs/power-bg-desktop.jpg');
     font-family: 'Museo Sans', san-serif;
+    //height: 100%;
 }
 
 p {
@@ -24,8 +25,30 @@ h3 {
     background: $blue;
 }
 
+.background {
+    min-height: 900px; 
+    height: 100%
+}
+
+.bg-image {
+    background-image: url('~static/imgs/power-bg-desktop.jpg');
+    background-repeat: no-repeat;
+}
+
+.bg-gradient {
+    background: radial-gradient($godsPurple 80%, black 100%);
+}
+
 .bg-red {
     background: $powerRed;
+}
+
+.bg-purple {
+    background: $godsPurple;
+}
+
+.bg-black {
+    background: black;
 }
 
 .text-xfinity-blue {
@@ -34,6 +57,10 @@ h3 {
 
 .text-red {
     color: $powerRed;
+}
+
+.text-purple {
+    color: $godsPurple;
 }
 
 .sp-nav-header:hover {
@@ -48,6 +75,16 @@ h3 {
 .show-splash {
     max-width: 650px;
 }
+
+.vignette{
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle, transparent 45%, black 65%);
+}
+
 
 @media screen and (max-width:1199px) {
     .sp-nav-header__nav-item {
@@ -68,6 +105,12 @@ h3 {
     .sp-nav-header__nav-item h5,
     .sp-nav-header__nav-item a {
         font-size: 15px;
+    }
+}
+
+@media screen and (max-width:750px) {
+    .background {
+        min-height: 0;
     }
 }
 
