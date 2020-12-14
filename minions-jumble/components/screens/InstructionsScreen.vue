@@ -44,6 +44,7 @@
         methods:{
             changeState(newState){
                 //this.$parent.$refs.gameScreen.focusInput();
+                this.$parent.$refs.audio.playAudio('click')
                 this.$parent.changeState(newState);
             }
         }

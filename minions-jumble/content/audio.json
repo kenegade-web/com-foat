@@ -1,0 +1,10 @@
+{
+    "audioTracks": [
+        { "name": "swoosh", "file": "low-gentle-swoosh.mp3", "id": 1, "loop": false },
+        { "name": "click", "file": "button-click.mp3", "id": 2, "loop": false },
+        { "name": "correct", "file": "feedback-correct-2.mp3", "id": 4, "loop": false },
+        { "name": "incorrect", "file": "feedback-incorrect-1.mp3", "id": 5, "loop": false },
+        { "name": "game-over", "file": "video-game-game-over-3.mp3", "id": 6, "loop": false },
+        { "name": "end", "file": "end-fanfare.mp3", "id": 7, "loop": false }
+    ]
+}

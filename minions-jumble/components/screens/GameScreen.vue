@@ -254,6 +254,7 @@ export default {
         this.mobileAnswer == this.currentAnswer
       ) {
         console.log('Correct')
+        this.$parent.$refs.audio.playAudio('correct')
         if (this.$refs.answerBox.value == '') {
           this.$parent.gaData.response = this.mobileAnswer
         } else {
@@ -285,6 +286,7 @@ export default {
         }
         this.isWrong = true
         this.timeStart -= 5000
+        this.$parent.$refs.audio.playAudio('incorrect')
         console.log('Wrong')
         setTimeout(() => {
           this.isWrong = false
@@ -302,6 +304,7 @@ export default {
     },
     scramble() {
       // find random word in array
+      this.$parent.$refs.audio.playAudio('click')
       const newQuestion = this.questions[
         Math.floor(Math.random() * this.questions.length)
       ]

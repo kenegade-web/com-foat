@@ -19,7 +19,8 @@
         <ScreensResultsScreen ref="resultsScreen"></ScreensResultsScreen>
         <ScreensInstructionsScreen
           ref="instructionsScreen"
-        ></ScreensInstructionsScreen>
+        />
+        <UiAudioModule ref="audio" :audioTracks="this.audioTracks.audioTracks"/>
       </div>
     </div>
     <!-- <reporting
@@ -87,8 +88,11 @@ export default {
   // },
   async asyncData({ $content }) {
     try {
+      const gameContent = []
       const questions = await $content('questions').only(['questions']).fetch()
-      return { questions }
+      const audioTracks = await $content('audio').only(['audioTracks']).fetch()
+     // gameContent = [questions, audioTracks]
+      return { questions, audioTracks }
     } catch (err) {
       // alert(err) // TypeError: failed to fetch
     }
@@ -96,6 +100,7 @@ export default {
   data() {
     return {
       questions: JSON,
+      audioTracks:JSON,
       points: 0,
       state: 'intro',
       timerPaused: false,
@@ -178,6 +183,7 @@ export default {
           break
 
         case 'game':
+          this.$refs.audio.playAudio('swoosh')
           this.$refs.gameScreen.isActive = true // show game screen
           this.$refs.gameScreen.canAnswer = true // show game screen
 
@@ -199,6 +205,11 @@ export default {
           break
 
         case 'results':
+          let thisObj = this
+          this.$refs.audio.playAudio('game-over')
+          setTimeout(() => {
+            thisObj.$refs.audio.playAudio('end')
+          }, .400); 
           this.pushGoogle()
           if (this.timeRemaining >= 30000) {
             this.timeRemaining = 30000
