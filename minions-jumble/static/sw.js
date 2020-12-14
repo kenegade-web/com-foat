@@ -2,36 +2,44 @@ importScripts('/minions-jumble/game/_nuxt/workbox.6041bd81.js')
 
 workbox.precaching.precacheAndRoute([
   {
-    "url": "/minions-jumble/game/_nuxt/app.365fb5a.js",
-    "revision": "114d6efab74010f50ff05e46fbfee377"
+    "url": "/minions-jumble/game/_nuxt/app.2c0a92e.js",
+    "revision": "95586b4100f8d2f0a8a1c81b4a8ab155"
   },
   {
-    "url": "/minions-jumble/game/_nuxt/app.7d8dec2.css",
-    "revision": "b7768f74eb9bd7be8d0c380437afe5a4"
+    "url": "/minions-jumble/game/_nuxt/app.6de438a.css",
+    "revision": "bd0342b74413c718547d81cddfc31ee6"
   },
   {
-    "url": "/minions-jumble/game/_nuxt/commons/app.26942e9.js",
-    "revision": "2021b8c43bb3af95eb334beebddb75f1"
+    "url": "/minions-jumble/game/_nuxt/commons/app.880cfe7.js",
+    "revision": "04bdec423cba62d71fbf751e00cd7194"
   },
   {
-    "url": "/minions-jumble/game/_nuxt/content.plugin.js.60f0204.js",
-    "revision": "33d0d1bdab65d4d61cbc51ae97612435"
+    "url": "/minions-jumble/game/_nuxt/content.plugin.js.6e8d610.js",
+    "revision": "f427fc483c4231291aca27835b892de4"
   },
   {
-    "url": "/minions-jumble/game/_nuxt/index.894cacf.css",
-    "revision": "ac8f9c5f017627b94b160d8c6bdaf8c0"
+    "url": "/minions-jumble/game/_nuxt/index.45cd103.js",
+    "revision": "d427e9011aa735fea5bc66860d2f166a"
   },
   {
-    "url": "/minions-jumble/game/_nuxt/index.affd2de.js",
-    "revision": "688e76aec6ebfffe4419c399d1361d45"
+    "url": "/minions-jumble/game/_nuxt/index.95f1218.css",
+    "revision": "d10ae8e2580d4b31f700d8612d6690c5"
   },
   {
-    "url": "/minions-jumble/game/_nuxt/pages/locked.68b8efe.js",
-    "revision": "479a219cffeb542db6fe8cfec0c62623"
+    "url": "/minions-jumble/game/_nuxt/pages/locked.e61fe54.js",
+    "revision": "9aac9c761d76e6fe493737bcdbb26768"
   },
   {
-    "url": "/minions-jumble/game/_nuxt/runtime.3b2cfbe.js",
-    "revision": "f8acb81275f604ae63ffb09f9932ff72"
+    "url": "/minions-jumble/game/_nuxt/runtime.488e4b3.js",
+    "revision": "7b648f7fcff15005226cb973d8408e18"
+  },
+  {
+    "url": "/minions-jumble/game/_nuxt/vendors~app.2102936.js",
+    "revision": "f931c272c18dbf9bf35cddaaacf1d054"
+  },
+  {
+    "url": "/minions-jumble/game/_nuxt/vendors~app.ecda770.css",
+    "revision": "0dc6f55b958bfa836fd88d283cb53bc5"
   }
 ], {
   "cacheId": "foat-minions-jumble",
