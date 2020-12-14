@@ -178,6 +178,7 @@ export const actions = {
     getQuestions({ commit }, payload) {
         commit('SET_RESULTS', payload.results)
         commit('SET_QUESTIONBANK', payload)
+        console.log(payload)
     },
     setQuestions({ commit, state }) {
 

@@ -1,4 +1,5 @@
 <template>
+  <div class="w-100 background" :class="{ '': this.gameVersion == 'power', 'bg-gradient' : this.gameVersion == 'americangods'}">
     <div
       class="relative flex flex-col flex-wrap mx-auto my-0 text-white animated faster"  ref="frame" :class="{ hidden: this.$parent.gameHidden }"
     >      
@@ -7,7 +8,7 @@
         <div class="absolute w-full h-full opacity-50 transition-opacity transition-colors" :class="{'opacity-100 bg-gray-100': this.roundTransition, 'bg-gray-800':!this.roundTransition}" style="transition-duration:1s" ></div>
       </div>
       <div class="mx-auto bg-white h-screen" v-if="answers" style="max-width:690px;">
-        <div class="p-6 md:px-10  bg-red text-center flex justify-center">
+        <div class="p-6 md:px-10 text-center flex justify-center" :class="{ 'bg-red': this.gameVersion == 'power', 'bg-purple' : this.gameVersion == 'americangods'}">
           <h3 class="w-3/4"> {{ question.copy }} </h3>
         </div>
         <div class="bg-white">
@@ -23,7 +24,7 @@
       </div>
 
     </div>
-    
+  </div>    
 </template>
 <script>
     export default {
@@ -50,6 +51,7 @@
             return this.$store.state.game.questionBank[this.gameVersion][this.currentQuestion].answers
           },
           roundEnd(){
+            console.log(this.$store.state.game.questionBank[this.gameVersion].length)
             return this.$store.state.game.gameState == 'roundEnd'
           },
           outro(){
