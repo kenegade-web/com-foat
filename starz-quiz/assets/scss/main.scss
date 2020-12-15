@@ -7,7 +7,7 @@
 body {
     @apply .bg-top .bg-no-repeat;
     -webkit-tap-highlight-color: rgba(255, 255, 255, 0);
-    background-image: url('~static/imgs/power-bg-desktop.jpg');
+    background-image: url('~static/imgs/starz-bg-desktop.jpg');
     font-family: 'Museo Sans', san-serif;
     //height: 100%;
 }
@@ -26,17 +26,17 @@ h3 {
 }
 
 .background {
-    min-height: 900px; 
-    height: 100%
+    @apply h-screen;
+    min-height: 900px;
+    // height: 100%
 }
 
-.bg-image {
-    background-image: url('~static/imgs/power-bg-desktop.jpg');
-    background-repeat: no-repeat;
-}
-
+// .bg-image {
+//     background-image: url('~static/imgs/starz-bg-desktop.jpg');
+//     background-repeat: no-repeat;
+// }
 .bg-gradient {
-    background: radial-gradient($godsPurple 80%, black 100%);
+    background: radial-gradient($godsPurple 80%, #180f23 80%, black 100%);
 }
 
 .bg-red {
@@ -76,7 +76,7 @@ h3 {
     max-width: 650px;
 }
 
-.vignette{
+.vignette {
     position: absolute;
     top: 0;
     left: 0;
@@ -84,7 +84,6 @@ h3 {
     bottom: 0;
     background: radial-gradient(circle, transparent 45%, black 65%);
 }
-
 
 @media screen and (max-width:1199px) {
     .sp-nav-header__nav-item {

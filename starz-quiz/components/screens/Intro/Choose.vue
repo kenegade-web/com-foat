@@ -4,12 +4,12 @@
                 <div class="w-full bg-black">
                     <img class="mx-auto flex-1 pt-4" src="imgs/starz-logo.svg" alt="STARZ logo">
                 </div>
-                <div style="flex:2" class="flex flex-col py-6 px-4 md:px-24 text-white mx-auto text-1xl bg-black w-full" >
+                <div style="flex:2" class="flex flex-col py-4 px-4 md:px-24 text-white mx-auto text-1xl bg-black w-full" >
                     <p class="flex-1">Xfinity TV customers can enjoy premium STARZ content including originals, hit movies, and more.</p>
                     <p class="flex-1 mt-4">Play an activity to explore STARZ obsessable series and for your chance to earn Miles.</p>
                 </div>
-                <div style="my-auto w-full" class="flex flex-col align-center my-auto w-full relative">
-                    <img style="max-width: 450px" class="w-full mx-auto show-splash cursor-pointer" src="imgs/ag/overview.jpg" alt="American Gods Image" />
+                <div style="my-auto w-full" class="flex flex-col align-center my-auto w-full relative cursor-pointer">
+                    <img style="max-width: 500px" class="w-full mx-auto show-splash " src="imgs/ag/overview.jpg" alt="American Gods Image" />
                     <div @click="chooseVersion('americangods')" class="vignette"> </div>
                 </div>
                 <div class="my-auto w-full">

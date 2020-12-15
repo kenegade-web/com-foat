@@ -64,15 +64,7 @@
                     window.scrollTo(0,0)
                     this.$store.dispatch('game/resetQuiz');            
                 },1000);
-
-            //     setTimeout((e) => {
-            //       window.scrollTo(0,0)
-            //       if (!this.outro){
-            //           this.$refs.frame.classList.add('fadeIn')
-            //           this.$refs.frame.classList.remove('fadeOut')
-            //       }
-            //   }, 1800);
-                
+               
             }
         }
     }

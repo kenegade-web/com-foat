@@ -1,15 +1,14 @@
 <template>
-<div style="height: 800px" class="h-100 w-100" :class="{ '': gameVersion == 'power', 'bg-gradient' : gameVersion == 'americangods'}">
-    <div style="height:100%" class="h-100 w-100">
+<div  class="h-screen w-100" :class="{ '': gameVersion == 'power', 'bg-gradient' : gameVersion == 'americangods'}">
+    <div class="h-full w-100 animated" ref="frame">
         <div class="relative h-full">
                 <!-- May not need -->
-                <div v-if="gameVersion=='power'" style="background-image: url('imgs/ghost-lg.jpg'); background-size: scale-down; background-repeat: no-repeat; background-position: center 18%"
-                    class="bg-image flex flex-wrap justify-center text-white h-full">
+                <div v-if="gameVersion=='power'" style="background-image: url('imgs/ghost-lg.jpg'); background-size: scale-down; background-repeat: no-repeat; background-position: center 18%" class="bg-image flex flex-wrap justify-center text-white h-full" ref="frame">
                     <div class="w-full">
-                        <img class="mx-auto flex-1 pt-4" src="imgs/starz-logo.svg" alt="STARZ logo">
+                        <img @click="resetQuiz()" class="cursor-pointer flex-1 md:w-2/3 mx-auto pt-4 w-1/3" src="imgs/starz-logo.svg" alt="STARZ logo">
                     </div>
-                    <div class="spacer h-65"> </div>
-                    <div class="mt-16 px-4 md:px-12">
+                    <div class="spacer h-76"> </div>
+                    <div class="mb-16 px-4 md:px-12">
                         <div class="px-4 w-full justify-center animated fadeIn">
                             <h2 class="mt-12 font-medium text-3xl pb-4 text-center" style="text-shadow: 0 2px 6px black;">Which POWER Book II: Ghost Character Are You?</h2>
                         </div>
@@ -26,15 +25,15 @@
                 <div v-else style="background-color: black; background-size: scale-down; background-repeat: no-repeat; background-position: center 18%"
                     class="flex flex-wrap justify-center text-white h-100">
                     <div class="w-full">
-                        <img class="mx-auto flex-1 pt-4" src="imgs/starz-logo.svg" alt="STARZ logo">
+                        <img @click="resetQuiz()" class="cursor-pointer flex-1 md:w-2/3 mx-auto pt-4 w-1/3" src="imgs/starz-logo.svg" alt="STARZ logo">
                     </div>
-                    <div class="mt-16 px-4 md:px-12">
+                    <div class="md:mt-16 px-4 md:px-12">
                         <div class="relative">
                             <img class="mx-auto" src="imgs/ag/overview.jpg" alt="American Gods Image" >
                             <div class="vignette"> </div>
                         </div>
-                        <div class="px-4 w-full justify-center animated fadeIn">
-                            <h2 class="mt-12 font-medium text-3xl pb-4 text-center" style="text-shadow: 0 2px 6px black;">Tell us your pet peeves and we’ll reveal your American Gods soulmate</h2>
+                        <div class="md:px-4 w-full justify-center animated fadeIn">
+                            <h2 class="mt-12 font-medium leading-tight text-3xl md:text-3xl pb-4 text-center">Tell us your pet peeves and we’ll reveal your American Gods soulmate</h2>
                         </div>
                         <div class="w-full justify-center animated fadeIn pb-8 text-1xl">
                             <div class="pb-2"><p>American Gods is a fantasy drama where magic is real, and the Old Gods fear irrelevance in the face of the growing power of New Gods, like Technology and Media.</p>
@@ -75,6 +74,17 @@
                 this.$store.dispatch('game/startGame');
                 window.scrollTo(0,0);
 
+            },
+            resetQuiz(){
+
+                setTimeout((e) => {
+                    this.$refs.frame.classList.add('fadeOut')
+                },100);
+                setTimeout((e) => {
+                    window.scrollTo(0,0)
+                    this.$store.dispatch('game/resetQuiz');            
+                },1000);
+               
             }
         }
     }

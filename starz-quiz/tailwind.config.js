@@ -32,7 +32,9 @@ module.exports = {
                 '96': '24rem',
             },
             fontSize: {
+                '_9xl': '1.1rem',
                 '1xl': '1.2rem',
+                '2_5xl': '1.675rem',
                 '7xl': '4.5rem',
                 '8xl': '5rem',
                 '9xl': '5.5rem',
