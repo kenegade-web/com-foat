@@ -6,8 +6,9 @@
                 </div>
             </div>
             <div class="flex flex-wrap justify-center text-white mx-auto animated fadeIn faster" style="background:#3f3e3e" ref="frame">
-              <div class="p-2 bg-red flex justify-center w-full md:py-6">
-                    <h1 class="text-2xl md:text-4xl">You're {{this.result.title}}</h1>
+              <div class="p-2 flex justify-center w-full md:py-6" :class="{ 'bg-red': gameVersion == 'power', 'bg-purple' : gameVersion == 'americangods'}">
+                    <div v-if="gameVersion == 'power'"><h1 class="text-2xl md:text-4xl">You're {{this.result.title}}</h1></div>
+                    <div v-else><h1 class="text-2xl md:text-4xl">Your soulmate is {{this.result.title}}</h1></div>
                 </div>
                 <div class="">
                 <img :src="this.result.image" class="md:mt-6 w-full border border-gray-900" style="max-width:430px;">
@@ -18,7 +19,7 @@
                     <p>{{this.result.tag}}</p>
                 </div>
                     <div class="md:w-1/2 m-auto text-center mb-10">
-                        <button class="btn rounded bg-white m-auto px-8 py-3" :class="{ 'text-red': this.gameVersion == 'power', 'text-purple' : this.gameVersion == 'americangods'}" v-on:click="resetQuiz">PLAY AGAIN
+                        <button class="btn rounded bg-white m-auto px-8 py-3" :class="{ 'text-red': gameVersion == 'power', 'text-purple' : gameVersion == 'americangods'}" v-on:click="resetQuiz">PLAY AGAIN
                         </button>
                     </div>
             </div>
@@ -49,7 +50,10 @@
             score(){
                 return this.$store.state.game.score
                  //return Math.round(this.$store.state.game.score.total)
-             }
+             },
+            gameVersion(){
+                return this.$store.state.game.gameVersion
+            }
         },
         watch:{
          
@@ -64,7 +68,15 @@
                     window.scrollTo(0,0)
                     this.$store.dispatch('game/resetQuiz');            
                 },1000);
-               
+
+            //     setTimeout((e) => {
+            //       window.scrollTo(0,0)
+            //       if (!this.outro){
+            //           this.$refs.frame.classList.add('fadeIn')
+            //           this.$refs.frame.classList.remove('fadeOut')
+            //       }
+            //   }, 1800);
+                
             }
         }
     }
