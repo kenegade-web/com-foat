@@ -7,17 +7,22 @@
       <div class="animated fadeIn z-10" v-if="roundEnd">
         <div class="absolute w-full h-full opacity-50 transition-opacity transition-colors" :class="{'opacity-100 bg-gray-100': this.roundTransition, 'bg-gray-800':!this.roundTransition}" style="transition-duration:1s" ></div>
       </div>
-      <div class="mx-auto bg-white h-screen" v-if="answers" style="max-width:690px; box-shadow: 0 0 32px #ffffff52">
-        <div class="p-6 md:px-10 text-center flex justify-center" :class="{ 'bg-red': this.gameVersion == 'power', 'bg-purple' : this.gameVersion == 'americangods'}">
-          <h3 class="w-3/4"> {{ question.copy }} </h3>
+      <div class="mx-auto bg-white h-screen w-full" v-if="answers" style="max-width:690px; box-shadow: 0 0 32px #ffffff52">
+        <div class="p-6 xl:py-12 md:px-10 text-center flex justify-center" :class="{ 'bg-red': this.gameVersion == 'power', 'bg-purple' : this.gameVersion == 'americangods'}">
+          <h3 class="w-3/4 text-2xl md:text-3xl"> {{ question.copy }} </h3>
         </div>
         <div class="bg-white pt-4">
-          <img class="w-full m-auto show-splash" :src="question.file" >
+          <img class="m-auto md:w-4/5 show-splash" :src="question.file" >
         </div>
         <div class="bg-white px-4 flex flex-col">
-          <ul id="options" class="text-lg mt-2 flex flex-col md:flex-row md:flex-wrap justify-evenly ">
-            <li :class="{'hover:bg-gray-800 cursor-pointer': clickable}" class="my-4 md:my-2 lg:my-2 bg-black text-center option-li border-4 md:w-1/2 px-2" @click="selectAnswer" v-for="answer in answers" :key="answer.id" :id="answer.id" :ref="'option-'+ answer.id" :value="answer.value">
+          <ul v-if="gameVersion=='power'" id="options" class="text-lg mt-2 flex flex-col md:flex-row md:flex-wrap justify-evenly ">
+            <li  :class="{'hover:bg-gray-800 cursor-pointer': clickable}" class="py-2 lg:text-2xl my-2 md:my-2 lg:my-2 bg-black text-center option-li border-4 md:w-1/2 px-2" @click="selectAnswer" v-for="answer in answers" :key="answer.id" :id="answer.id" :ref="'option-'+ answer.id" :value="answer.value">
             {{ answer.copy }} 
+            </li>
+          </ul>
+          <ul v-else id="options" class="text-lg mt-2 flex flex-col md:flex-row md:flex-wrap justify-evenly ">
+            <li  :class="{'hover:bg-gray-800 cursor-pointer': clickable}" class="my-2 md:my-2 lg:my-2 bg-black text-center option-li border-4 md:w-1/2 px-2 flex flex-col justify-center" @click="selectAnswer" v-for="answer in answers" :key="answer.id" :id="answer.id" :ref="'option-'+ answer.id" :value="answer.value">
+           <span class="flex-col"> {{ answer.copy }} </span>
             </li>
           </ul>
         </div>
@@ -76,7 +81,7 @@
 
               setTimeout((e) => {
                 this.$refs.frame.classList.add('fadeOut')
-              }, 500);
+              }, 200);
                 setTimeout((e) => {
                   this.$store.dispatch('game/questionClick', payload)         
                 },1000);
@@ -101,7 +106,7 @@
 <style lang="scss" scoped>
 
       .option-li{
-        font-size: 1.3rem;
+        
         padding-top: 1rem;
         padding-bottom:1rem;
         &.active{

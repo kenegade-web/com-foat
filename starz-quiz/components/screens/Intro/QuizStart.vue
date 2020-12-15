@@ -5,7 +5,7 @@
                 <!-- May not need -->
                 <div v-if="gameVersion=='power'" style="background-image: url('imgs/ghost-lg.jpg'); background-size: scale-down; background-repeat: no-repeat; background-position: center 18%" class="bg-image flex flex-wrap justify-center text-white h-full" ref="frame">
                     <div class="w-full">
-                        <img @click="resetQuiz()" class="cursor-pointer flex-1 md:w-2/3 mx-auto pt-4 w-1/3" src="imgs/starz-logo.svg" alt="STARZ logo">
+                        <img @click="resetQuiz()" class="cursor-pointer flex-1  mx-auto pt-4 w-1/3" src="imgs/starz-logo.svg" alt="STARZ logo">
                     </div>
                     <div class="spacer h-76"> </div>
                     <div class="mb-16 px-4 md:px-12">
@@ -25,7 +25,7 @@
                 <div v-else style="background-color: black; background-size: scale-down; background-repeat: no-repeat; background-position: center 18%"
                     class="flex flex-wrap justify-center text-white h-100">
                     <div class="w-full">
-                        <img @click="resetQuiz()" class="cursor-pointer flex-1 md:w-2/3 mx-auto pt-4 w-1/3" src="imgs/starz-logo.svg" alt="STARZ logo">
+                        <img @click="resetQuiz()" class="cursor-pointer flex-1  mx-auto pt-4 w-1/3" src="imgs/starz-logo.svg" alt="STARZ logo">
                     </div>
                     <div class="md:mt-16 px-4 md:px-12">
                         <div class="relative">
@@ -33,11 +33,13 @@
                             <div class="vignette"> </div>
                         </div>
                         <div class="md:px-4 w-full justify-center animated fadeIn">
-                            <h2 class="mt-12 font-medium leading-tight text-3xl md:text-3xl pb-4 text-center">Tell us your pet peeves and we’ll reveal your American Gods soulmate</h2>
+                            <h2 class="mt-12 font-medium leading-tight text-2_5xl md:text-3xl pb-4 text-center">Tell us your pet peeves and we’ll reveal your American Gods soulmate</h2>
                         </div>
-                        <div class="w-full justify-center animated fadeIn pb-8 text-1xl">
-                            <div class="pb-2"><p>American Gods is a fantasy drama where magic is real, and the Old Gods fear irrelevance in the face of the growing power of New Gods, like Technology and Media.</p>
-                            <p>Answer these quick questions to see which American Gods character would be perfect for you based on your pet peeves.</p></div>
+                        <div class="w-full justify-center animated fadeIn pb-8 text-base">
+                            <div class="pb-2">
+                                <p class="mb-4">American Gods is a fantasy drama where magic is real, and the Old Gods fear irrelevance in the face of the growing power of New Gods, like Technology and Media.</p>
+                                <p>Answer these quick questions to see which American Gods character would be perfect for you based on your pet peeves.</p>
+                            </div>
                         </div>
                         <div class="md:w-1/2 m-auto text-center mb-10">
                             <button class="btn rounded text-purple bg-white m-auto px-8 py-3" v-on:click="startQuiz"> TAKE THE QUIZ!

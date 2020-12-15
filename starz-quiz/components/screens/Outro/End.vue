@@ -11,7 +11,7 @@
                     <div v-else><h1 class="text-2xl md:text-4xl">Your soulmate is {{this.result.title}}</h1></div>
                 </div>
                 <div class="">
-                <img :src="this.result.image" class="md:mt-6 w-full border border-gray-900" style="max-width:430px;">
+                <img :src="this.result.image" class="md:mt-6 w-full border border-gray-900" >
                 </div>
                 <div class="p-4 md:px-12 text-1xl"> 
                     <p class="pb-6 text-2xl"> <strong> {{this.result.headline}}</strong></p>
