@@ -1,11 +1,11 @@
 <template>
 <div  class="h-screen w-100" :class="{ '': gameVersion == 'power', 'bg-gradient' : gameVersion == 'americangods'}">
-    <div class="h-full w-100 animated" ref="frame">
+    <div class="w-100 animated" ref="frame">
         <div class="relative h-full">
                 <!-- May not need -->
                 <div v-if="gameVersion=='power'" style="background-image: url('imgs/ghost-lg.jpg'); background-size: scale-down; background-repeat: no-repeat; background-position: center 18%" class="bg-image flex flex-wrap justify-center text-white h-full" ref="frame">
                     <div class="w-full">
-                        <img @click="resetQuiz()" class="cursor-pointer flex-1  mx-auto pt-4 w-1/3" src="imgs/starz-logo.svg" alt="STARZ logo">
+                        <img @click="resetQuiz()" class="cursor-pointer flex-1 logo mx-auto pt-4 w-1/3" src="imgs/starz-logo.svg" alt="STARZ logo">
                     </div>
                     <div class="spacer h-76"> </div>
                     <div class="mb-16 px-4 md:px-12">
@@ -25,7 +25,7 @@
                 <div v-else style="background-color: black; background-size: scale-down; background-repeat: no-repeat; background-position: center 18%"
                     class="flex flex-wrap justify-center text-white h-100">
                     <div class="w-full">
-                        <img @click="resetQuiz()" class="cursor-pointer flex-1  mx-auto pt-4" src="imgs/starz-logo.svg" alt="STARZ logo">
+                        <img @click="resetQuiz()" class="cursor-pointer flex-1 logo mx-auto pt-4" src="imgs/starz-logo.svg" alt="STARZ logo">
                     </div>
                     <div class="md:mt-16 px-4 md:px-12">
                         <div class="relative">
@@ -101,6 +101,9 @@
     @media screen and (max-height:600px) {
         .instructions {
             max-width: 270px;
+        }
+        .logo{
+            max-width: 180px;
         }
     }
     .bg-image{

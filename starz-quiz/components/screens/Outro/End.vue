@@ -2,15 +2,15 @@
         <div class="" >
             <div class="flex flex-wrap justify-center text-white mx-auto animated fadeIn faster" style="background:#3f3e3e" ref="frame">
               <div class="p-2 w-full text-center" :class="{ 'bg-red': gameVersion == 'power', 'bg-purple' : gameVersion == 'americangods'}">
-                        <img src="imgs/starz-logo.svg" alt="STARZ logo" class="cursor-pointer mx-auto py-4 w-1/4">
-                    <div v-if="gameVersion == 'power'"><h1 class="text-2xl md:text-4xl">You're {{this.result.title}}</h1></div>
-                    <div v-else><h1 class="text-2xl md:text-4xl">Your soulmate is {{this.result.title}}</h1></div>
+                        <img src="imgs/starz-logo.svg" alt="STARZ logo" class=" mx-auto py-4 w-1/5">
+                    <div v-if="gameVersion == 'power'"><h1 class="text-2xl md:text-4xl">You're Like {{this.result.title}}</h1></div>
+                    <div v-else><h1 class="text-2xl md:text-4xl">Your Soulmate Is {{this.result.title}}</h1></div>
                 </div>
                 <div class="">
                 <img :src="this.result.image" class="md:mt-6 w-full border border-gray-900" >
                 </div>
                 <div class="p-4 md:px-12 text-1xl"> 
-                    <p class="pb-6 text-2xl"> <strong> {{this.result.headline}}</strong></p>
+                    <p class="pb-6 text-2xl text-center leading-relaxed"> <strong v-html="this.result.headline"></strong></p>
                     <p class="pb-4">{{this.result.copy}}<p>
                     <p class="mb-6">{{this.result.tag}}</p>
                 </div>

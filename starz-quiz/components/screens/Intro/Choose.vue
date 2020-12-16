@@ -30,6 +30,7 @@
 
         methods:{
           chooseVersion(version){
+               window.scrollTo(0,0);
               this.$store.dispatch('game/gameVersion', version)
               this.$store.dispatch('game/nextFrame')
           }
@@ -40,9 +41,12 @@
     .show-splash{
             max-width: 650px;
         }
-    @media screen and (max-height:600px) {
-        .show-splash{
-            max-width: 350px;
+    @media screen and (max-height:630px) {
+        // .show-splash{
+        //     max-width: 350px;
+        // }
+        .logo{
+            max-width: 200px;
         }
     }
     .bg-image{
