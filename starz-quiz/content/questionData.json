@@ -356,31 +356,31 @@
             {
                 "id": "GODS-Q5",
                 "file": "imgs/ag/question-5-image.jpg",
-                "copy": "Which conversationalist makes your toes curl?",
+                "copy": "Which conversationalist makes your toes curl? Someone who ...",
                 "answers": {
                     "1": {
                         "id": 1,
-                        "copy": "People who explain your point back to you",
+                        "copy": "Explains your point back to you",
                         "value": 1
                     },
                     "2": {
                         "id": 2,
-                        "copy": "People who constantly contradict themselves",
+                        "copy": "Constantly contradicts themselves",
                         "value": 2
                     },
                     "3": {
                         "id": 3,
-                        "copy": "People who won't ever listen to your opinion",
+                        "copy": "Won't ever listen to your opinion",
                         "value": 3
                     },
                     "4": {
                         "id": 4,
-                        "copy": "People who just talk about surface-level stuff",
+                        "copy": "Just talks about surface-level stuff",
                         "value": 4
                     },
                     "5": {
                         "id": 5,
-                        "copy": "People who don't user swear words AT ALL",
+                        "copy": "Don't use swear words AT ALL",
                         "value": 5
                     }
                 }
