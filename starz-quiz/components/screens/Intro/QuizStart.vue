@@ -10,7 +10,7 @@
                     <div class="spacer h-76"> </div>
                     <div class="mb-16 px-4 md:px-12">
                         <div class="px-4 w-full justify-center animated fadeIn">
-                            <h2 class="mt-12 font-medium text-3xl pb-4 text-center" style="text-shadow: 0 2px 6px black;">Which POWER Book II: Ghost Character Are You?</h2>
+                            <h2 class="mt-12 md:mt-24 font-medium text-3xl pb-4 text-center" style="text-shadow: 0 2px 6px black;">Which POWER Book II: Ghost Character Are You?</h2>
                         </div>
                         <div class="w-full justify-center animated fadeIn pb-8 text-1xl">
                             <div class="pb-2">If you lived in the world of POWER Book II: Ghost, who would you be? A queenpin trying
@@ -25,7 +25,7 @@
                 <div v-else style="background-color: black; background-size: scale-down; background-repeat: no-repeat; background-position: center 18%"
                     class="flex flex-wrap justify-center text-white h-100">
                     <div class="w-full">
-                        <img @click="resetQuiz()" class="cursor-pointer flex-1  mx-auto pt-4 w-1/3" src="imgs/starz-logo.svg" alt="STARZ logo">
+                        <img @click="resetQuiz()" class="cursor-pointer flex-1  mx-auto pt-4" src="imgs/starz-logo.svg" alt="STARZ logo">
                     </div>
                     <div class="md:mt-16 px-4 md:px-12">
                         <div class="relative">
