@@ -1,6 +1,7 @@
 {
     "stages": [
         { "type": "message", "source": "content/prologue.html" },
+        { "type": "message", "source": "content/prologue.html" },
         {
             "type": "maze",
 
