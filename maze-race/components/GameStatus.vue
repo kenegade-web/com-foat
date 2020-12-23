@@ -22,7 +22,7 @@
         name:'GameStatus',
         async fetch() {
             this.interstitials = await fetch(
-                '/interstitials.json'
+                'interstitials.json'
             ).then(res =>  res.json())
         },
         data(){

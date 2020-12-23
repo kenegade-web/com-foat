@@ -12,7 +12,7 @@
 export default {
   async fetch() {
       this.gameModel = await fetch(
-        '/model.json'
+        'model.json'
       ).then(res =>  res.json())
   },
  mounted(){
