@@ -45,7 +45,7 @@
       </div>
       <div class="controls">
         <div class="control-pad" :class="{'hidden':!this.game}">
-          <img class="control-pad-image" src="/imgs/game-pad.svg" />
+          <img class="control-pad-image" src="imgs/game-pad.svg" />
         </div>
       </div>
     </div>
