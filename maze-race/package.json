@@ -18,6 +18,7 @@
         "core-js": "^3.6.5",
         "cross-env": "^5.2.1",
         "express": "^4.17.1",
+        "gsap": "^3.5.1",
         "nuxt": "^2.14.6",
         "nuxt-password-protect": "^1.1.0"
     },
