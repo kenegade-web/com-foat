@@ -547,7 +547,7 @@ export default {
           ghost_ticker:Object,
           power_ttl_ticker:Object,
           stages:[],
-          gameStage:2,
+          gameStage:1,
           lives:3,
           score:0,
           game:false,

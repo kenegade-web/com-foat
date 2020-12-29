@@ -140,7 +140,6 @@
                 { "row": 7, "col": 8, "axis": "row", "delta": -1 }
             ]
         },
-        { "type": "message", "source": "/content/message-1.html" },
         {
             "name": "store",
             "type": "maze",
@@ -280,11 +279,14 @@
                         { "row": 4, "col": 11 }
                     ]
                 },
+                { "row": 2, "col": 2, "rows": 2, "cols": 3, "location": "retail", "image": "3x2_bench.svg" },
                 { "row": 4, "col": 2, "rows": 1, "cols": 1, "location": "retail", "image": "1x1_table.svg" },
+                { "row": 4, "col": 4, "rows": 1, "cols": 1, "location": "retail", "image": "1x1_cable_box.svg" },
                 { "row": 4, "col": 11, "rows": 1, "cols": 1, "location": "retail", "image": "1x1_table.svg" },
                 { "row": 6, "col": 2, "rows": 1, "cols": 2, "location": "retail", "image": "2x1_table.svg" },
-                { "row": 6, "col": 12, "rows": 1, "cols": 2, "location": "retail", "image": "2x1_table.svg" },
-                { "row": 8, "col": 2, "rows": 1, "cols": 3, "location": "retail", "image": "3x1_cell_phone_1.svg" },
+                { "row": 6, "col": 12, "rows": 1, "cols": 2, "location": "retail", "image": "2x1_cell_phone.svg" },
+                { "row": 7, "col": 6, "rows": 2, "cols": 4, "location": "retail", "image": "4x2_bench_logo.svg" },
+                { "row": 8, "col": 2, "rows": 1, "cols": 3, "location": "retail", "image": "3x1_security.svg" },
                 { "row": 8, "col": 11, "rows": 1, "cols": 3, "location": "retail", "image": "3x1_cell_phone_2.svg" },
                 {
                     "row": 10,
@@ -316,11 +318,9 @@
             "pacman_start": { "row": 9, "col": 10, "axis": "col", "delta": -1 },
             "ghosts": [
                 { "row": 7, "col": 7, "axis": "row", "delta": -1 },
-                { "row": 7, "col": 7, "axis": "row", "delta": -1 },
-                { "row": 7, "col": 8, "axis": "row", "delta": -1 }
+                { "row": 7, "col": 7, "axis": "row", "delta": -1 }
             ]
         },
-        { "type": "message", "source": "/content/message-2.html" },
         {
             "name": "warehouse",
             "type": "maze",
@@ -462,8 +462,6 @@
             ],
             "pacman_start": { "row": 9, "col": 10, "axis": "col", "delta": -1 },
             "ghosts": [
-                { "row": 7, "col": 7, "axis": "row", "delta": -1 },
-                { "row": 7, "col": 8, "axis": "row", "delta": -1 },
                 { "row": 7, "col": 7, "axis": "row", "delta": -1 },
                 { "row": 7, "col": 8, "axis": "row", "delta": -1 }
             ]
