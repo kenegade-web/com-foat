@@ -138,14 +138,10 @@ export default {
             d: RIGHT,
         };
 
-        // const are_there_still_pellets = (grid) =>
-        //     !!grid.some((row) => row.some((cell) => cell === PELLET));
-
         const are_there_still_pellets = (grid) =>
             !!grid.some((row) => row.some((cell) => cell === PELLET));
 
         const current_stage = this.subscribable();
-        //const advance_to_next_stage = () => swap_in(current_stage, (n) => n + 1);
 
         this.registerTickers()
 
@@ -236,12 +232,6 @@ export default {
             ele.appendChild(container);
             return ele;
         }
-
-        // Note that score spans across the stages
-        //const score = subscribable(0);
-        // Lives is global but gets reset per-stage
-        //let lives = this.lives
-
 
         let thisObj = this
 
@@ -391,8 +381,12 @@ export default {
                 console.log(`you ${result}!`);
                 //alert(`you ${result}!`);
                 // score 20 points for each life you didn't lose
-                if (result === "win") thisObj.score+= 60
-                if (result === "gamewin") thisObj.score += (thisObj.lives * 20);
+                // if (result === "win") thisObj.score+= 60 
+                // thisObj.score += Math.floor(160 + (thisObj.lives * 20));
+
+                result === "win" ? thisObj.score+= 60 
+                : result == "gamewin" ? thisObj.score += Math.floor(160 + (thisObj.lives * 20)) 
+                : null
                 // if (result === "win") thisObj.score =+ (swap_in(score, (n) => n + lives * 20);
                 thisObj.pacman_ticker.done();
                 thisObj.ghost_ticker.done();
@@ -404,10 +398,13 @@ export default {
                     set_done("win");
                     return;
                 }
-                if (!are_there_still_pellets(grid)) {
+                if (!are_there_still_pellets(grid) && thisObj.gameStage == 3) {
 
                     //thisObj.score+= 50
                     //swap_in(score, (n) => n +);
+                    set_done("gamewin");
+                    return;
+                } else if(!are_there_still_pellets(grid)){
                     set_done("win");
                     return;
                 }
