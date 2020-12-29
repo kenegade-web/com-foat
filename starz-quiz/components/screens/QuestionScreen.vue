@@ -12,7 +12,7 @@
           <h3 class="w-3/4 text-2xl md:text-3xl"> {{ question.copy }} </h3>
         </div>
         <div class="bg-white pt-4">
-          <img class="m-auto md:w-4/5 show-splash" :src="question.file" >
+          <img class="m-auto w-full px-4 md:px-0 md:w-4/5 show-splash" :src="question.file" >
         </div>
         <div class="bg-white px-4 flex flex-col">
           <ul v-if="gameVersion=='power'" id="options" class="text-lg mt-2 flex flex-col md:flex-row md:flex-wrap justify-evenly ">
