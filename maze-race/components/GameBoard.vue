@@ -385,21 +385,6 @@ export default {
                     }
                 }
             });
-//////////////////////////////////
-
-
-
-
-
-
-/////////////SET DONE////////////////////////
-
-
-
-
-
-
-//////////////////////////////////////
 
             const set_done = (result) => {
                 stages_ele.innerHTML = ""
@@ -459,22 +444,7 @@ export default {
             pacman_loses_round.subscribe(() => {
                 set_done("lose");
             });
-            // lives.subscribe((count) => {
-            //     const lives_ele = document.getElementById("lives-indicators");
-            //     lives_ele.setAttribute("data-lives", count);
-            // });
-            // score.subscribe((value) => {
-            //     const score_ele = document.getElementById("score");
-            //     score_ele.innerText = value.toString();
-            //     //score_ele.offsetWidth = score_ele.offsetWidth;
-            //     // Retriggers animation
-            //     requestAnimationFrame(() => {
-            //         score_ele.classList.remove("score");
-            //         requestAnimationFrame(() => {
-            //             score_ele.classList.add("score");
-            //         });
-            //     });
-            // });
+
             power_ttl.subscribe((value) => {
                 maze.setAttribute("data-pacman-power", value > 0 ? "true" : "false");
             });
@@ -506,13 +476,6 @@ export default {
             )
             .join("\n");
 
-        // current_stage.subscribe((stage_num) => {
-        //     const stage = this.stages[this.gameStage];
-        //     console.log('stage is: '+ stage)
-        //     const stage_ele = stage_eles[this.gameStage];
-        //     stages_ele.style.setProperty("--current-stage", this.gameStage + 1);
-        //     if (stage.type === "maze") do_stage(stage, stage_ele, this.gameStage);
-        // });
 
         this.stages = this.model.stages;
 

@@ -166,7 +166,7 @@
                 { "from": { "row": -1, "col": 6 }, "to": { "row": 15, "col": 6 } },
                 { "from": { "row": -1, "col": 9 }, "to": { "row": 15, "col": 9 } }
             ],
-            "floor": { "image": "imgs/retail/wood_floor.svg" },
+            "floor": { "image": "imgs/retail/wood_floor.jpg" },
             "classes": [
                 { "row": 0, "col": 0, "classes": "b" },
                 { "row": 0, "col": 1, "classes": "b" },
@@ -315,10 +315,10 @@
                 { "row": 12, "col": 2, "rows": 1, "cols": 1, "location": "retail", "image": "1x1_table.svg" },
                 { "row": 12, "col": 13, "rows": 1, "cols": 1, "location": "retail", "image": "1x1_pods.svg" }
             ],
-            "pacman_start": { "row": 9, "col": 10, "axis": "col", "delta": -1 },
+            "pacman_start": { "row": 1, "col": 6, "axis": "col", "delta": 1 },
             "ghosts": [
-                { "row": 7, "col": 7, "axis": "row", "delta": -1 },
-                { "row": 7, "col": 7, "axis": "row", "delta": -1 }
+                { "row": 11, "col": 7, "axis": "row", "delta": -1 },
+                { "row": 11, "col": 8, "axis": "row", "delta": -1 }
             ]
         },
         {
@@ -465,7 +465,6 @@
                 { "row": 7, "col": 7, "axis": "row", "delta": -1 },
                 { "row": 7, "col": 8, "axis": "row", "delta": -1 }
             ]
-        },
-        { "type": "message", "source": "/content/epilogue.html" }
+        }
     ]
 }
