@@ -208,7 +208,7 @@ body {
 
 .ghost[data-vulnerable="true"] {
     background-image: url("~static/imgs/blackhole-vulnerable.svg");
-    animation: spinning .5s linear both infinite;
+    animation: spinning .25s linear both infinite reverse;
 }
 
 .message {
@@ -319,6 +319,15 @@ body {
     }
     100% {
         opacity: 0.75;
+    }
+}
+
+@keyframes blinking {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0.15;
     }
 }
 
