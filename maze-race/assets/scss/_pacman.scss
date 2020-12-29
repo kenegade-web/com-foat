@@ -77,7 +77,7 @@ body {
 }
 
 .info>* {
-    margin: 1em 2em;
+    margin: 1em 1em;
     flex: 0 0 auto;
 }
 
@@ -177,6 +177,7 @@ body {
     height: var(--block-height);
     transition-property: top left;
     transition-duration: 0.1s;
+    background-repeat: no-repeat;
 }
 
 .ghost:not([data-row]) {
@@ -206,7 +207,8 @@ body {
 }
 
 .ghost[data-vulnerable="true"] {
-    animation: spinning 1s linear both infinite;
+    background-image: url("~static/imgs/blackhole-vulnerable.svg");
+    animation: spinning .5s linear both infinite;
 }
 
 .message {
@@ -316,17 +318,15 @@ body {
         opacity: 1;
     }
     100% {
-        opacity: 0.5;
+        opacity: 0.75;
     }
 }
 
 @keyframes spinning {
     0% {
-        opacity: 1;
         transform: rotate(0deg);
     }
     100% {
-        opacity: 0.5;
         transform: rotate(360deg);
     }
 }

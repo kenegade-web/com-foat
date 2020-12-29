@@ -26,20 +26,21 @@
             <div class="score-info mt-10">
             <p>Score</p>
             <p>
-                <span id="score">{{score}}</span>
-                <span> miles</span>
+                <span id="score" v-html="this.finalScore"></span>
+                
             </p>
             </div>
             <div class="level-info mt-10">
             <p>
                 <span>Level </span>
-                <span id="level-number">1</span>
+                <span id="level-number">{{this.gameStage}}</span>
             </p>
-            <p id="level-name">Call Center</p>
+            <p id="level-name">{{this.location}}</p>
             </div>
         </div>
       </div>
       <div class="arena">
+        <GameStartCountdown v-if="this.countdown" @countdownEnd="goAnimate"/>
         <GameStatus :class="{'hidden':!this.ghost_hit}" @statusClicked="hideStatus" ref="gamestatus"/>
         <div class="stages animated fadeInUp" :class="{'hidden':!this.game}" id="stages"></div>
       </div>
@@ -55,32 +56,48 @@
 // import '../gameboard.js'
 export default {
     props:{
-        gameStage:Number,
         model:Object
     },
   mounted(){
         // this.$nextTick(()=>{
         this.stages = [this.model["stages"]]
     // })
+    this.registerTickers = ()=>{
+        this.pacman_ticker = this.register_ticker("pacman", 100);
+        this.ghost_ticker = this.register_ticker("ghost", 100);
+        this.power_ttl_ticker = this.register_ticker("ttl", 100);
+    }
+    this.subscribable = (initial) => {
+        const listeners = new Set();
+        let cached = initial;
+        return {
+            deref: () => cached,
+            subscribe: (listener) => {
+                listeners.add(listener);
+                if (cached !== undefined) listener(cached);
+            },
+            next: (message) => {
+                cached = message;
+                for (const listener of listeners) listener(message);
+            },
+            done: () => listeners.clear(),
+        };
+    };
+    this.frame = (now) => {
+            for (const ticker of Object.values(this.tickers)) {
+                if (now - ticker.last >= ticker.interval) {
+                    ticker.last = now;
+                ticker.stream.next();
+            }
+        }
+  
+    };
+
+        //requestAnimationFrame(this.frame);
     this.pacman = 
       async() => {
-        const subscribable = (initial) => {
-            const listeners = new Set();
-            let cached = initial;
-            return {
-                deref: () => cached,
-                subscribe: (listener) => {
-                    listeners.add(listener);
-                    if (cached !== undefined) listener(cached);
-                },
-                next: (message) => {
-                    cached = message;
-                    for (const listener of listeners) listener(message);
-                },
-                done: () => listeners.clear(),
-            };
-        };
-
+        this.done = false;
+        this.isPaused = true;
         const swap_in = (sub, map) => sub.next(map(sub.deref()));
         const merge_in = (sub, dict) => swap_in(sub, (it) => ({...it, ...dict }));
 
@@ -121,13 +138,16 @@ export default {
             d: RIGHT,
         };
 
+        // const are_there_still_pellets = (grid) =>
+        //     !!grid.some((row) => row.some((cell) => cell === PELLET));
+
         const are_there_still_pellets = (grid) =>
             !!grid.some((row) => row.some((cell) => cell === PELLET));
 
-        const current_stage = subscribable();
-        const advance_to_next_stage = () => swap_in(current_stage, (n) => n + 1);
+        const current_stage = this.subscribable();
+        //const advance_to_next_stage = () => swap_in(current_stage, (n) => n + 1);
 
-        
+        this.registerTickers()
 
         function render_maze(stage, id) {
             const maze = document.createElement("div");
@@ -234,10 +254,10 @@ export default {
                 ...stage.teleports.map((_) => ({ from: _.to, to: _.from })),
             ] : [];;
             //lives.next(3); // Each round resets lives to 3
-            const power_ttl = subscribable(0);
-            const pacman = subscribable(stage.pacman_start);
+            const power_ttl = thisObj.subscribable(0);
+            const pacman = thisObj.subscribable(stage.pacman_start);
             const ghosts = stage.ghosts.map((start) =>
-                subscribable({...start, start })
+                thisObj.subscribable({...start, start })
             );
 
             const ROWS = grid.length;
@@ -256,37 +276,26 @@ export default {
 
             const tickers = {};
 
-            function register_ticker(name, interval) {
-                const stream = subscribable(0);
-                tickers[name] = { stream, interval, last: performance.now() };
-                return stream;
-            }
-            setTimeout(() => {
-                const frame = (now) => {
-                    for (const ticker of Object.values(tickers)) {
-                        if (now - ticker.last >= ticker.interval) {
-                            ticker.last = now;
-                        ticker.stream.next();
-                    }
-                }
-                requestAnimationFrame(frame);
-                };
-                requestAnimationFrame(frame);
-            }, 3000);
+            // function register_ticker(name, interval) {
+            //     const stream = thisObj.subscribable(0);
+            //     tickers[name] = { stream, interval, last: performance.now() };
+            //     return stream;
+            // }
+
             // These are events and should not have "cache" as such
-            const pacman_hits_ghost = subscribable();
-            const ghost_kills_pacman = subscribable();
-            const pacman_kills_ghost = subscribable();
-            const pacman_loses_a_life = subscribable();
-            const pacman_loses_round = subscribable();
+            const pacman_hits_ghost = thisObj.subscribable();
+            const ghost_kills_pacman = thisObj.subscribable();
+            const pacman_kills_ghost = thisObj.subscribable();
+            const pacman_loses_a_life = thisObj.subscribable();
+            const pacman_loses_round = thisObj.subscribable();
 
-            const pacman_ticker = register_ticker("pacman", 100);
-            const ghost_ticker = register_ticker("ghost", 100);
-            const power_ttl_ticker = register_ticker("ttl", 100);
+            // const pacman_ticker = register_ticker("pacman", 100);
+            // const ghost_ticker = register_ticker("ghost", 100);
+            // const power_ttl_ticker = register_ticker("ttl", 100);
 
+           // thisObj.registerTickers()
 
-
-            power_ttl_ticker.subscribe(() => {
+            thisObj.power_ttl_ticker.subscribe(() => {
                 if (is_powered_up()) swap_in(power_ttl, (v) => Math.max(0, v - 100));
             });
     
@@ -319,7 +328,7 @@ export default {
                 return { success, to_row, to_col };
             };
 
-            ghost_ticker.subscribe(() => {
+            thisObj.ghost_ticker.subscribe(() => {
                 for (const ghost_stream of ghosts) {
                     const ghost = ghost_stream.deref();
                     if (ghost.vulnerable && !is_powered_up()) {
@@ -357,7 +366,7 @@ export default {
                 }
             });
 
-            pacman_ticker.subscribe(() => {
+            thisObj.pacman_ticker.subscribe(() => {
                 const pacman_moved = maybe_move(pacman, GHOST_HOUSE);
                 if (pacman_moved.success) {
                     const { to_row, to_col } = pacman_moved;
@@ -376,20 +385,43 @@ export default {
                     }
                 }
             });
+//////////////////////////////////
+
+
+
+
+
+
+/////////////SET DONE////////////////////////
+
+
+
+
+
+
+//////////////////////////////////////
 
             const set_done = (result) => {
+                stages_ele.innerHTML = ""
                 console.log(`you ${result}!`);
-                alert(`you ${result}!`);
+                //alert(`you ${result}!`);
                 // score 20 points for each life you didn't lose
-                if (result === "win") thisObj.score += (thisObj.lives * 20);
+                if (result === "win") thisObj.score+= 60
+                if (result === "gamewin") thisObj.score += (thisObj.lives * 20);
                 // if (result === "win") thisObj.score =+ (swap_in(score, (n) => n + lives * 20);
-                pacman_ticker.done();
-                ghost_ticker.done();
-                advance_to_next_stage();
+                thisObj.pacman_ticker.done();
+                thisObj.ghost_ticker.done();
+                thisObj.advance_to_next_stage(result);
+                 
             };
             const check_done = () => {
+                if (thisObj.done){
+                    set_done("win");
+                    return;
+                }
                 if (!are_there_still_pellets(grid)) {
-                    thisObj.score+= 50
+
+                    //thisObj.score+= 50
                     //swap_in(score, (n) => n +);
                     set_done("win");
                     return;
@@ -417,12 +449,12 @@ export default {
             pacman_loses_a_life.subscribe(() => {
                 thisObj.showOverlay('ghost_hit')
                 thisObj.lives--;
-                pacman_ticker.done();
-                ghost_ticker.done();
+
                 // reset all characters
-            //     merge_in(pacman, stage.pacman_start);
-            //    for (const ghost of ghosts)
-            //        swap_in(ghost, (it) => ({...it, ...it.start }));
+               thisObj.isPaused = true;
+                merge_in(pacman, stage.pacman_start);
+                for (const ghost of ghosts)
+                    swap_in(ghost, (it) => ({...it, ...it.start }));
             });
             pacman_loses_round.subscribe(() => {
                 set_done("lose");
@@ -447,8 +479,8 @@ export default {
                 maze.setAttribute("data-pacman-power", value > 0 ? "true" : "false");
             });
 
-            pacman_ticker.subscribe(check_done);
-            ghost_ticker.subscribe(check_done);
+            thisObj.pacman_ticker.subscribe(check_done);
+            thisObj.ghost_ticker.subscribe(check_done);
 
             
             const actors = { pacman };
@@ -490,18 +522,11 @@ export default {
         if(this.stages[this.gameStage].type ==='maze'){
 
             const stage_element = render_stage(this.stages[this.gameStage], this.gameStage);
-        //const stage_eles = this.stages.map(render_stage);
-        // for (const stage_ele of stage_eles) {
-            //     stages_ele.appendChild(stage_ele);
-        // }
-        ///STARTING CODE FOR CUSTOM STAGE LOAD
-        // const query = document.location.search.replace(/^\?/, "");
+
             var stage_num = this.gameStage
-            console.log(stage_element.type)
             stages_ele.appendChild(stage_element);
             do_stage(this.stages[this.gameStage], stage_element, this.gameStage)
-        // this.stages[this.gameStage].type ==='maze' ?  : 
-        // current_stage.next(this.gameStage);
+
         } else{
             this.showOverlay()
         }
@@ -512,31 +537,74 @@ export default {
   data(){
       return{
           pacman:Object,
+          registerTickers:Object,
+          subscribable:Object,
+          frame:Object,
+          tickers:{},
+          pacman_ticker:Object,
+          gameTimer:Object,
+          isPaused:false,
+          ghost_ticker:Object,
+          power_ttl_ticker:Object,
           stages:[],
+          gameStage:2,
           lives:3,
           score:0,
           game:false,
-          ghost_hit:false
+          countdown:false,
+          ghost_hit:false,
+          done:false
       }
+  },
+  computed:{
+      finalScore(){
+        if(this.score > 300){
+            return 300+' miles<br><small>Max Score!</small>'
+        } 
+        return this.score + '<span> miles</span>'
+      },
+      location(){
+          return this.gameStage == 1 ? 'Call Center' 
+          : this.gameStage == 2 ? 'Xfinity Store' 
+          : 'Warehouse' 
+    }
   },
     methods:{
         render_message(stage, id) {
 
         },
+        register_ticker(name, interval) {
+            const stream = this.subscribable(0);
+            this.tickers[name] = { stream, interval, last: performance.now() };
+            return stream;
+        },
         showOverlay(event){
             if(event == 'ghost_hit'){
-                this.$refs.gamestatus.setInterstitial()
                 this.ghost_hit = true;
             }else{
                 this.$emit('showOverlay', event)
             }
         },
         hideStatus(){
+            this.$refs.gamestatus.setInterstitial()
             this.ghost_hit = false;
+            this.isPaused = false;
         },
-        advance_to_next_stage() {
+        advance_to_next_stage(result) {
+            this.game = false;
+            this.showOverlay(result)
+            this.gameStage++
             //this.swap_in(this.nuxtStage, (n) => n + 1);
         },
+        goAnimate(){
+            this.countdown = false;
+            this.isPaused = false;
+            this.gameTimer = setInterval(this.goGame, 30)
+        },
+        goGame(){
+            if(!this.isPaused)
+                requestAnimationFrame(this.frame);
+        }
     }
 }
 </script>

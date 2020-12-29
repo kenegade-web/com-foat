@@ -2,8 +2,9 @@
 
   <div class="wrap">
     <Interstitial @stageChanged="nextFrame"/>
-    <Overlay ref="overlay" @overlay-clicked="nextFrame"></Overlay>
-    <GameBoard  :gameStage="stage" ref="gameboard" :model="gameModel" @showOverlay="nextMessage" />
+    <Overlay ref="overlay" @overlay-clicked="nextFrame" @reset="resetGame"></Overlay>
+
+    <GameBoard  ref="gameboard" :model="gameModel" @showOverlay="nextMessage"  />
   </div>
 </template>
 
@@ -22,22 +23,28 @@ export default {
  },
   data(){
     return{
-      stage :1,
       gameModel:{}
     }
   },
   methods:{
     nextFrame(){
-      //console.log('stage:'+this.stage)
+      // console.log('stage:'+this.stage)
       this.$refs.gameboard.game = true
       this.$refs.gameboard.pacman();
-      this.$nextTick(()=>{
-        this.stage++
-      })
+      setTimeout(() => {
+        this.$refs.gameboard.countdown = true
+      }, 1000);
     },
-    nextMessage(){
+    nextMessage(payload){
       this.$refs.gameboard.game = false
-      this.$refs.overlay.showOverlay()
+      this.$refs.overlay.showOverlay(payload)
+    },
+    resetGame(){
+      console.log('reest!!')
+      this.$refs.gameboard.gameStage = 1
+      this.$refs.gameboard.score = 0
+      this.$refs.gameboard.lives = 3
+      this.nextFrame()
     }
   }
 }
