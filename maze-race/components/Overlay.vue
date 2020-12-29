@@ -27,11 +27,11 @@
     <div class="mx-auto my-auto px-6 text-center text-white w-4/5 z-30" v-if="overlayStage == 'roundEnd'">
         <div class="" v-if="gameStage == 2">
             <h1 class=" text-4xl lg:text-5xl  my-auto uppercase xfinity-brown-bold">Nice Work</h1>
-            <p class="leading-relaxed lg:px-12 max-w-4xl mx-auto my-auto text-2xl xfinity-brown mb-10">Ready for round 2 in the Xfinity Store?</p>
+            <p class="leading-relaxed lg:px-12 max-w-4xl mx-auto my-auto text-2xl xfinity-brown mb-10">You completed the Round 1 and collected all the tokens. Ready for round 2 in the Xfinity Store?</p>
         </div>
         <div class="" v-else>
             <h1 class=" text-4xl lg:text-5xl  my-auto uppercase xfinity-brown-bold">Great Job</h1>
-            <p class="leading-relaxed lg:px-12 max-w-4xl mx-auto my-auto text-2xl xfinity-brown mb-10">For the last round we're heading out to the warehouse.  All set?</p>
+            <p class="leading-relaxed lg:px-12 max-w-4xl mx-auto my-auto text-2xl xfinity-brown mb-10">You completed the Round 2 and still have clocks to spare. For the last round, we're heading out to the Warehouse.  All set?</p>
         </div>
         <div class="pill-button w-1/4 bg-white text-blue-700 hover:text-white mx-auto mt-4 lg:mt-6 uppercase hover:bg-blue-700 text-1xl py-3"  @click="buttonClicked">LET'S GO</div>
     </div>

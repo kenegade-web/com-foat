@@ -1,9 +1,7 @@
 <template>
 
   <div class="wrap">
-    <Interstitial @stageChanged="nextFrame"/>
     <Overlay ref="overlay" @overlay-clicked="nextFrame" @reset="resetGame"></Overlay>
-
     <GameBoard  ref="gameboard" :model="gameModel" @showOverlay="nextMessage"  />
   </div>
 </template>

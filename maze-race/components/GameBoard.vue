@@ -42,7 +42,7 @@
       <div class="arena">
         <GameStartCountdown v-if="this.countdown" @countdownEnd="goAnimate"/>
         <GameStatus :class="{'hidden':!this.ghost_hit}" @statusClicked="hideStatus" ref="gamestatus"/>
-        <div class="stages animated fadeInUp" :class="{'hidden':!this.game}" id="stages"></div>
+        <div class="stages animated fadeIn" :class="{'hidden':!this.game}" id="stages"></div>
       </div>
       <div class="controls">
         <div class="control-pad" :class="{'hidden':!this.game}">
