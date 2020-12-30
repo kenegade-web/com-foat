@@ -10,7 +10,17 @@
                 <p class="leading-relaxed lg:pl-8 pr-4 text-1xl xfinity-brown" v-html="bodycopy"></p>
             </div>
         </div>
-        <div class="pill-button w-2/3 lg:w-1/4 bg-blue-700 text-white mt-4 mx-auto mb-8 uppercase hover:bg-blue-600 text-1xl py-2"  @click="buttonClicked">NEXT</div>
+        <div class="max-w-6xl mx-auto px-6 text-base text-white py-6 lg:text-2xl text-center">
+            <ul class="flex justify-evenly w-48 mx-auto">
+            <li class="rounded-full inline-block bg-white border w-6 h-6" :class="{'bg-blue-700':(dot > 0)}"></li>
+            <li class="rounded-full inline-block bg-white border w-6 h-6" :class="{'bg-blue-700':(dot > 1)}"></li>
+            <li class="rounded-full inline-block bg-white border w-6 h-6" :class="{'bg-blue-700':(dot > 2)}"></li>
+            <li class="rounded-full inline-block bg-white border w-6 h-6" :class="{'bg-blue-700':(dot > 3)}"></li>
+            <li class="rounded-full inline-block bg-white border w-6 h-6" :class="{'bg-blue-700':(dot > 4)}"></li>
+            </ul>
+        </div>
+        <!-- <div class="pill-button w-2/3 lg:w-1/4 bg-blue-700 text-white mt-4 mx-auto mb-8 uppercase hover:bg-blue-600 text-1xl py-2"  @click="exitStatus">NEXT</div> -->
+
     </div>
     <!-- <div class="absolute gradient-overlay h-full mx-auto w-full z-20" style="border-radius:17px;"></div>  -->
 </div>
@@ -28,6 +38,7 @@
                 this.setInterstitial()
             })
         },
+        
         data(){
             return{
                 isHidden:false,
@@ -37,25 +48,33 @@
                 header:'',
                 bodycopy:'',
                 interstitials:{},
-                interstitialIndex:0
+                interstitialIndex:0,
+                dot:5,
+                dotCycle:null,
+                countdown:Object
             }
         },
         mounted(){
-           
-        },
+            
+            },
         computed:{
-           
-        },
+            
+            },
         methods:{
-            buttonClicked(){
+            exitStatus(){
                 this.exiting = true
+                clearInterval(this.countdown)
                 setTimeout(() => {
                     this.$emit('statusClicked')
                     this.exiting = false
+                    this.dot=5
                 }, 1000);
                 //this.$parent.$parent.$refs.audioModule.playAudio('click');
             },
-            showOverlay(){
+            setTimer(){
+                setTimeout(() => {
+                    this.countdown = setInterval(this.dotCounter, 1000)
+                }, 1000);
                 this.exiting = false
                 this.entering = true
             },
@@ -63,6 +82,9 @@
                 this.interstitialIndex = Math.floor(Math.random() * this.interstitials.length)
                 this.header = this.interstitials[this.interstitialIndex].header
                 this.bodycopy = this.interstitials[this.interstitialIndex].bodycopy
+           },
+           dotCounter(){
+               this.dot == 0 ? this.exitStatus() : this.dot--
            }
         }
     }
@@ -71,11 +93,7 @@
 <style lang="scss" scoped>
 
 
-    .gradient-overlay{
-        background: linear-gradient(270deg, #2c63d8d9 0%, #5288f9de 100%);
-        mix-blend-mode: multiply;
-    }
-    .min-height{
+     .min-height{
         min-height:400px;
     }
 

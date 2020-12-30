@@ -13,10 +13,10 @@
       </ul>
     </nav> -->
     <div class="space" id="app">
-      <div class="info">
+      <div class="info lg:ml-16">
         <div class="info-wrap" :class="{'hidden':!this.game}">
             <div class="lives-info">
-            <p class="lives-label">Lives</p>
+            <p class="lives-labe text-5xl mb-3">Lives</p>
             <p class="lives-indicators" id="lives-indicators">
                 <span class="life" v-if="lives>2"></span>
                 <span class="life" v-if="lives>1"></span>
@@ -24,7 +24,7 @@
             </p>
             </div>
             <div class="score-info mt-10">
-            <p>Score</p>
+            <p class="text-5xl mb-3">Score</p>
             <p>
                 <span id="score" v-html="this.finalScore"></span>
                 
@@ -32,7 +32,7 @@
             </div>
             <div class="level-info mt-10">
             <p>
-                <span>Level </span>
+                <span class="text-5xl mb-3">Level </span>
                 <span id="level-number">{{this.gameStage}}</span>
             </p>
             <p id="level-name">{{this.location}}</p>
@@ -45,7 +45,7 @@
         <div class="stages animated fadeIn" :class="{'hidden':!this.game}" id="stages"></div>
       </div>
       <div class="controls">
-        <div class="control-pad" :class="{'hidden':!this.game}">
+        <div class="control-pad lg:hidden " :class="{'hidden':!this.game}">
           <img class="control-pad-image" src="imgs/game-pad.svg" />
         </div>
       </div>
@@ -372,6 +372,7 @@ export default {
                         stage_ele
                             .querySelector(`[data-row="${to_row}"][data-col="${to_col}"]`)
                             .setAttribute("data-block-type", EMPTY);
+                        thisObj.score++
                     }
                 }
             });
@@ -541,6 +542,7 @@ export default {
         showOverlay(event){
             if(event == 'ghost_hit'){
                 this.ghost_hit = true;
+                this.$refs.gamestatus.setTimer()
             }else{
                 this.$emit('showOverlay', event)
             }
