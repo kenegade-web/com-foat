@@ -3,7 +3,7 @@
     <div
       class="circle absolute  bg-black flex lg:py-4 rounded-full text-white vertical-center animated zoomInDown z-30" style="left:25%;"
     >
-      <div class="text-12xl lg:text-10xl mx-auto text-white my-auto lg:pt-1 leading-relaxed text-center">{{seconds}}</div>
+      <div class="text-12xl mx-auto text-white my-auto lg:pt-1 leading-relaxed text-center">{{seconds}}</div>
     </div>
     
 </template>

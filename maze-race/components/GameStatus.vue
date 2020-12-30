@@ -1,6 +1,6 @@
 <template>
 <div :class="{'hidden': isHidden, 'bounceOut': exiting, 'bounceIn':entering, 'zoomIn':enteringResponse}" class="absolute animated bounceInRight flex justify-center h-screen mx-auto z-50 w-full">
-    <div class="bg-white mx-auto my-auto px-6  text-center text-white w=-full lg:w-4/5 z-30" style="box-shadow:0 0 140px black;">
+    <div class="bg-white mx-auto my-auto px-6  text-center text-white w-full lg:w-4/5 z-30" style="box-shadow:0 0 140px black;">
         <div class="lg:flex pt-6">
             <div class="w-1/4 my-auto mx-auto mb-2">
                 <img src="imgs/workday-icon-color.png" class="mx-auto w-full" alt="check" style="max-width:">
