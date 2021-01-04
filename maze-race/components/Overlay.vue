@@ -56,7 +56,7 @@
         <div class="" v-else>
                     <img src="imgs/workday-dash-logo.svg" class="mx-auto lg:mb-12 w-2/3 lg:w-full" style="max-width:530px" alt="check">
             <h1 class=" text-4xl lg:text-5xl  my-auto uppercase xfinity-brown-bold">You Earned {{score}} out of 300 Miles</h1>
-            <p class="leading-relaxed lg:px-12 max-w-4xl mx-auto my-auto text-2xl mb-10">Play again to earn up to 300 Miles.</p>
+            <p class="leading-relaxed lg:px-12 max-w-4xl mx-auto my-auto text-2xl mb-10">Nice try! But you can get a higher score by avoiding more black holes and losing fewer clocks.</p>
         </div>
         <div class="pill-button w-1/4 bg-white text-blue-700 hover:text-white mx-auto mt-4 lg:mt-6 uppercase hover:bg-blue-700 text-1xl py-1 lg:pt-2 lg:pb-1"  @click="buttonClicked('reset')">PLAY AGAIN</div>
     </div>
