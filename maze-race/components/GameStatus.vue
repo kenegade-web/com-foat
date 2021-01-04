@@ -27,6 +27,8 @@
             <li class="rounded-full inline-block bg-white border w-6 h-6" :class="{'bg-blue-700':(dot > 2)}"></li>
             <li class="rounded-full inline-block bg-white border w-6 h-6" :class="{'bg-blue-700':(dot > 3)}"></li>
             <li class="rounded-full inline-block bg-white border w-6 h-6" :class="{'bg-blue-700':(dot > 4)}"></li>
+            <li class="rounded-full inline-block bg-white border w-6 h-6" :class="{'bg-blue-700':(dot > 5)}"></li>
+            <li class="rounded-full inline-block bg-white border w-6 h-6" :class="{'bg-blue-700':(dot > 6)}"></li>
             </ul>
         </div>
         <!-- <div class="pill-button w-2/3 lg:w-1/4 bg-blue-700 text-white mt-4 mx-auto mb-8 uppercase hover:bg-blue-600 text-1xl py-2"  @click="exitStatus">NEXT</div> -->
@@ -59,7 +61,7 @@
                 bodycopy:'',
                 interstitials:{},
                 interstitialIndex:0,
-                dot:5,
+                dot:7,
                 dotCycle:null,
                 countdown:Object,
                 roundEnd:false
@@ -78,7 +80,7 @@
                 setTimeout(() => {
                     this.$emit('statusClicked')
                     this.exiting = false
-                    this.dot=5
+                    this.dot=7
                     this.roundEnd = false
                 }, 1000);
                 //this.$parent.$parent.$refs.audioModule.playAudio('click');
