@@ -41,7 +41,7 @@
       </div>
       <div class="arena">
         <GameStartCountdown v-if="this.countdown" @countdownEnd="goAnimate"/>
-        <GameStatus :class="{'hidden':!this.ghost_hit}" @statusClicked="hideStatus" ref="gamestatus"/>
+        <GameStatus :class="{'hidden':!this.ghost_hit && !this.round_end}" @statusClicked="hideStatus" ref="gamestatus"/>
         <div class="stages animated fadeIn" :class="{'hidden':!this.game}" id="stages"></div>
       </div>
       <div class="controls">
@@ -385,8 +385,8 @@ export default {
                 // if (result === "win") thisObj.score+= 60 
                 // thisObj.score += Math.floor(160 + (thisObj.lives * 20));
 
-                result === "win" ? thisObj.score+= 60 
-                : result == "gamewin" ? thisObj.score += Math.floor(160 + (thisObj.lives * 20)) 
+                result === "win" ? thisObj.score+= 10 
+                : result == "gamewin" ? thisObj.score += Math.floor(10 + (thisObj.lives * 20)) 
                 : null
                 // if (result === "win") thisObj.score =+ (swap_in(score, (n) => n + lives * 20);
                 thisObj.pacman_ticker.done();
@@ -396,17 +396,33 @@ export default {
             };
             const check_done = () => {
                 if (thisObj.done){
-                    set_done("win");
+                    thisObj.showOverlay('roundWin')
+                    thisObj.pacman_ticker.done();
+                    thisObj.ghost_ticker.done();
+
+                    setTimeout(() => {
+                        set_done("win");
+                        thisObj.round_end = false
+                    }, 4000);
                     return;
                 }
                 if (!are_there_still_pellets(grid) && thisObj.gameStage == 3) {
 
                     //thisObj.score+= 50
                     //swap_in(score, (n) => n +);
-                    set_done("gamewin");
+                    thisObj.showOverlay('roundWin')
+                    setTimeout(() => {
+                        set_done("gamewin");
+                    }, 5000);
                     return;
                 } else if(!are_there_still_pellets(grid)){
-                    set_done("win");
+                    thisObj.showOverlay('roundWin')
+                    thisObj.pacman_ticker.done();
+                    thisObj.ghost_ticker.done();
+                    setTimeout(() => {
+                        set_done("win");
+                        thisObj.round_end = false
+                    }, 6000);
                     return;
                 }
                 for (const ghost of ghosts) {
@@ -514,6 +530,7 @@ export default {
           game:false,
           countdown:false,
           ghost_hit:false,
+          round_end:false,
           done:false
       }
   },
@@ -543,25 +560,30 @@ export default {
             if(event == 'ghost_hit'){
                 this.ghost_hit = true;
                 this.$refs.gamestatus.setTimer()
-            }else{
+            } else if(event=='roundWin'){
+                this.round_end = true
+                this.$refs.gamestatus.roundEnd = true
+                this.$refs.gamestatus.dot = 2
+                this.$refs.gamestatus.setTimer()
+            } else{
                 this.$emit('showOverlay', event)
             }
         },
         hideStatus(){
             this.$refs.gamestatus.setInterstitial()
-            this.ghost_hit = false;
-            this.isPaused = false;
+            this.ghost_hit = false
+            this.isPaused = false
         },
         advance_to_next_stage(result) {
-            this.game = false;
+            this.game = false
             this.showOverlay(result)
             this.gameStage++
             //this.swap_in(this.nuxtStage, (n) => n + 1);
         },
         goAnimate(){
-            this.countdown = false;
-            this.isPaused = false;
-            this.gameTimer = setInterval(this.goGame, 100)
+            this.countdown = false
+            this.isPaused = false
+            this.gameTimer = setInterval(this.goGame, 90)
         },
         goGame(){
             if(!this.isPaused)

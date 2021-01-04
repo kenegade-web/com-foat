@@ -12,7 +12,7 @@
                 <div class="font-bold bold text-2xl lg:text-4xl my-2 text-center text-white">HOW TO PLAY</div>
             </div>
             <div class="flex justify-center text-white w-full" >
-                <div class="flex my-auto w-full justify-evenly">
+                <div class="flex my-auto w-full justify-evenly max-w-5xl">
                    <div class=" w-1/3 animated delay-500 fadeInRight p-4"><img class="instructions mx-auto px-10 lg:px-0 w-full" style="max-width:300px;" src="imgs/instructions/how-to-workday-1.png" alt=""></div>
                    <div class="w-1/3 animated delay-500 fadeInRight p-4"><img class="instructions mx-auto px-10 lg:px-0 w-full" style="max-width:300px;" src="imgs/instructions/how-to-workday-2.png" alt=""></div>
                    <div class="w-1/3 animated delay-500 fadeInRight p-4"><img class="instructions mx-auto px-10 lg:px-0 w-full" style="max-width:300px;" src="imgs/instructions/how-to-workday-3.png" alt=""></div>
