@@ -63,9 +63,9 @@ export default {
         this.stages = [this.model["stages"]]
     // })
     this.registerTickers = ()=>{
-        this.pacman_ticker = this.register_ticker("pacman", 150);
-        this.ghost_ticker = this.register_ticker("ghost", 200);
-        this.power_ttl_ticker = this.register_ticker("ttl", 150);
+        this.pacman_ticker = this.register_ticker("pacman", 100);
+        this.ghost_ticker = this.register_ticker("ghost", 100);
+        this.power_ttl_ticker = this.register_ticker("ttl", 100);
     }
     this.subscribable = (initial) => {
         const listeners = new Set();
