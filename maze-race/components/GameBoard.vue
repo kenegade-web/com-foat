@@ -63,9 +63,9 @@ export default {
         this.stages = [this.model["stages"]]
     // })
     this.registerTickers = ()=>{
-        this.pacman_ticker = this.register_ticker("pacman", 100);
-        this.ghost_ticker = this.register_ticker("ghost", 100);
-        this.power_ttl_ticker = this.register_ticker("ttl", 100);
+        this.pacman_ticker = this.register_ticker("pacman", 1000);
+        this.ghost_ticker = this.register_ticker("ghost", 1000);
+        this.power_ttl_ticker = this.register_ticker("ttl", 1000);
     }
     this.subscribable = (initial) => {
         const listeners = new Set();
@@ -527,7 +527,7 @@ export default {
       location(){
           return this.gameStage == 1 ? 'Call Center' 
           : this.gameStage == 2 ? 'Xfinity Store' 
-          : 'Warehouse' 
+          : 'Tech Garage' 
     }
   },
     methods:{

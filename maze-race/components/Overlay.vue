@@ -42,7 +42,7 @@
         </div>
         <div class="" v-else>
             <h1 class=" text-4xl lg:text-5xl  my-auto uppercase xfinity-brown-bold">Great Job</h1>
-            <p class="leading-relaxed lg:px-12 max-w-4xl mx-auto my-auto text-2xl mb-10">You completed the Round 2 and still have clocks to spare.<br>For the last round, we're heading out to the Warehouse.  All set?</p>
+            <p class="leading-relaxed lg:px-12 max-w-4xl mx-auto my-auto text-2xl mb-10">You completed the Round 2 and still have clocks to spare.<br>For the last round, we're heading out to the Tech Garage.  All set?</p>
         </div>
         <div class="pill-button w-1/4 bg-white text-blue-700 hover:text-white mx-auto mt-4 lg:mt-6 uppercase hover:bg-blue-700 text-1xl py-1 lg:pt-2 lg:pb-1"  @click="buttonClicked">LET'S GO</div>
     </div>
