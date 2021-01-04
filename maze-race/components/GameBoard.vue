@@ -572,6 +572,7 @@ export default {
         hideStatus(){
             this.$refs.gamestatus.setInterstitial()
             this.ghost_hit = false
+            this.round_end = false
             this.isPaused = false
         },
         advance_to_next_stage(result) {
