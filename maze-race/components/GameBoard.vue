@@ -561,7 +561,7 @@ export default {
         goAnimate(){
             this.countdown = false;
             this.isPaused = false;
-            this.gameTimer = setInterval(this.goGame, 70)
+            this.gameTimer = setInterval(this.goGame, 100)
         },
         goGame(){
             if(!this.isPaused)
