@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pacman</title>
+    <link href="/favicon.ico" rel="icon" type="image/x-icon" />
+    <link rel="stylesheet" href="/index.css" />
+  </head>
+  <body>
+    <style id="rules"></style>
+    <nav id="stages-nav">
+      <ul>
+        <li><a href="?0">prologue</a></li>
+        <li><a href="?1">maze 1 (office)</a></li>
+        <li><a href="?2">message 1</a></li>
+        <li><a href="?3">maze 2 (store)</a></li>
+        <li><a href="?4">message 2</a></li>
+        <li><a href="?5">maze 3 (warehouse)</a></li>
+        <li><a href="?6">epilogue</a></li>
+      </ul>
+    </nav>
+    <div class="space" id="app">
+      <div class="info">
+        <div class="lives-info">
+          <p class="lives-label">Lives</p>
+          <p class="lives-indicators" id="lives-indicators">
+            <span class="life"></span>
+            <span class="life"></span>
+            <span class="life"></span>
+          </p>
+        </div>
+        <div class="score-info">
+          <p>Score</p>
+          <p>
+            <span id="score"></span>
+            <span> miles</span>
+          </p>
+        </div>
+        <div class="level-info">
+          <p>
+            <span>Level </span>
+            <span id="level-number">1</span>
+          </p>
+          <p id="level-name">Call Center</p>
+        </div>
+      </div>
+      <div class="arena">
+        <div class="stages" id="stages"></div>
+      </div>
+      <div class="controls">
+        <div class="control-pad-box">
+          <div class="control-pad">
+            <div class="control-pad-inputs">
+              <div class="control" data-dir="up"></div>
+              <div class="control" data-dir="down"></div>
+              <div class="control" data-dir="left"></div>
+              <div class="control" data-dir="right"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="./index.js"></script>
+  </body>
+</html>

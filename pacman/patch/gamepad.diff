@@ -1,0 +1,115 @@
+From 497fa16b2ebc727a5d99d5645148abf5271032aa Mon Sep 17 00:00:00 2001
+From: Gavin Cannizzaro <gcannizzaro@mindgrub.com>
+Date: Tue, 5 Jan 2021 01:06:05 -0600
+Subject: [PATCH] wire gamepad (for mouse events)
+
+---
+ index.css  | 39 ++++++++++++++++++++++++++++++++++++---
+ index.html | 11 +++++++++--
+ index.js   |  7 +++++++
+ 3 files changed, 52 insertions(+), 5 deletions(-)
+
+diff --git a/index.css b/index.css
+index 695b365..712869c 100644
+--- a/index.css
++++ b/index.css
+@@ -103,13 +103,46 @@ body {
+   align-content: center;
+   align-items: center;
+ }
+-.control-pad {
++.control-pad-box {
+   padding: 2em;
+   flex: 1 1 auto;
+ }
+-.control-pad-image {
+-  display: block;
++.control-pad {
++  background-image: url("/assets/game-pad.svg");
++  background-size: cover;
++}
++.control-pad-inputs {
++  position: relative;
+   width: 100%;
++  padding-bottom: 100%;
++  transform-origin: center;
++  transform: rotate(45deg);
++}
++.control {
++  position: absolute;
++  top: 0;
++  left: 0;
++  right: 0;
++  bottom: 0;
++}
++.control:hover {
++  background-color: rgba(255, 255, 255, 0.5);
++}
++.control[data-dir="right"] {
++  left: 50%;
++  bottom: 50%;
++}
++.control[data-dir="down"] {
++  top: 50%;
++  left: 50%;
++}
++.control[data-dir="left"] {
++  top: 50%;
++  right: 50%;
++}
++.control[data-dir="up"] {
++  right: 50%;
++  bottom: 50%;
+ }
+ #stages-nav {
+   position: absolute;
+diff --git a/index.html b/index.html
+index 5d9226a..1697351 100644
+--- a/index.html
++++ b/index.html
+@@ -48,8 +48,15 @@
+         <div class="stages" id="stages"></div>
+       </div>
+       <div class="controls">
+-        <div class="control-pad">
+-          <img class="control-pad-image" src="/assets/game-pad.svg" />
++        <div class="control-pad-box">
++          <div class="control-pad">
++            <div class="control-pad-inputs">
++              <div class="control" data-dir="up"></div>
++              <div class="control" data-dir="down"></div>
++              <div class="control" data-dir="left"></div>
++              <div class="control" data-dir="right"></div>
++            </div>
++          </div>
+         </div>
+       </div>
+     </div>
+diff --git a/index.js b/index.js
+index 67785ec..67df392 100644
+--- a/index.js
++++ b/index.js
+@@ -43,6 +43,7 @@
+   const DOWN = { axis: "row", delta: 1 };
+   const LEFT = { axis: "col", delta: -1 };
+   const RIGHT = { axis: "col", delta: 1 };
++  const DIRS = { UP, DOWN, LEFT, RIGHT };
+   const KEYS = {
+     ArrowUp: UP,
+     ArrowDown: DOWN,
+@@ -200,6 +201,12 @@ ${scope} [data-row="${graphic.row}"][data-col="${graphic.col}"] {
+ 
+     const is_powered_up = () => power_ttl.deref() > 0;
+ 
++    document.body.addEventListener("mousedown", (event) => {
++      if (event.target.matches(".control[data-dir]")) {
++        const dir = DIRS[event.target.getAttribute("data-dir").toUpperCase()];
++        if (dir) merge_in(pacman, dir);
++      }
++    });
+     document.body.addEventListener("keydown", ({ key }) => {
+       const dir = KEYS[key];
+       if (dir) merge_in(pacman, dir);
+-- 
+GitLab
+

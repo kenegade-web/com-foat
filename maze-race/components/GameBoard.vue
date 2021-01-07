@@ -45,8 +45,13 @@
         <div class="stages animated fadeIn" :class="{'hidden':!this.game}" id="stages"></div>
       </div>
       <div class="controls">
-        <div class="control-pad lg:hidden " :class="{'hidden':!this.game}">
-          <img class="control-pad-image" src="imgs/game-pad.svg" />
+        <div class="control-pad-box lg:hidden " :class="{'hidden':!this.game}">
+            <div class="control-pad">
+                <div class="control" data-dir="up"></div>
+                <div class="control" data-dir="down"></div>
+                <div class="control" data-dir="left"></div>
+                <div class="control" data-dir="right"></div>
+            </div>
         </div>
       </div>
     </div>
@@ -122,6 +127,7 @@ export default {
         const DOWN = { axis: "row", delta: 1 };
         const LEFT = { axis: "col", delta: -1 };
         const RIGHT = { axis: "col", delta: 1 };
+        const DIRS = { UP, DOWN, LEFT, RIGHT }
         const KEYS = {
             ArrowUp: UP,
             ArrowDown: DOWN,
@@ -259,6 +265,12 @@ export default {
 
             const is_powered_up = () => power_ttl.deref() > 0;
 
+            document.body.addEventListener("mousedown", (event) => {
+              if (event.target.matches(".control[data-dir]")) {
+                const dir = DIRS[event.target.getAttribute("data-dir").toUpperCase()];
+                if (dir) merge_in(pacman, dir);
+              }
+            });
             document.body.addEventListener("keydown", ({ key }) => {
                 const dir = KEYS[key];
                 if (dir) merge_in(pacman, dir);

@@ -4,7 +4,7 @@
         <img src="imgs/workday-dash-logo.svg" class="mx-auto lg:mb-12 w-2/3 lg:w-full" style="max-width:530px" alt="check">
         <h1 class=" text-4xl lg:text-5xl  my-auto uppercase xfinity-brown-bold" v-html="header"></h1>
         <p class="leading-relaxed lg:px-12 max-w-4xl mx-auto my-auto text-2xl mb-10">Navigating the workplace can be tough &ndash; Workday can help. Complete each maze while avoiding the black holes to earn 300 miles.</p>
-        <div class="pill-button w-1/4 bg-white text-blue-700 hover:text-white mx-auto mt-4 lg:mt-6 uppercase hover:bg-blue-700 text-1xl py-1 lg:pt-2 lg:pb-1"  @click="buttonClicked('instructions')">NEXT</div>
+        <div class="pill-button w-1/4 bg-white text-blue-700 hover:text-white mx-auto mt-4 lg:mt-6 uppercase hover:bg-blue-700 text-1xl pt-2 pb-1"  @click="buttonClicked('instructions')">NEXT</div>
     </div>
     <div class="mx-auto my-auto px-6 text-center text-white lg:w-4/5 z-30" v-if="overlayStage == 'instructions'">
         <div class="">
@@ -13,9 +13,9 @@
             </div>
             <div class="flex justify-center text-white w-full" >
                 <div class="flex my-auto w-full justify-evenly max-w-5xl">
-                   <div class=" w-1/3 animated delay-500 fadeInRight p-4"><img class="instructions mx-auto px-10 lg:px-0 w-full" style="max-width:300px;" src="imgs/instructions/how-to-workday-1.png" alt=""></div>
-                   <div class="w-1/3 animated delay-500 fadeInRight p-4"><img class="instructions mx-auto px-10 lg:px-0 w-full" style="max-width:300px;" src="imgs/instructions/how-to-workday-2.png" alt=""></div>
-                   <div class="w-1/3 animated delay-500 fadeInRight p-4"><img class="instructions mx-auto px-10 lg:px-0 w-full" style="max-width:300px;" src="imgs/instructions/how-to-workday-3.png" alt=""></div>
+                   <div class=" w-1/3 p-4"><img class="instructions mx-auto px-4 lg:px-0 w-full" style="max-width:300px;" src="imgs/instructions/how-to-workday-1.png" alt=""></div>
+                   <div class="w-1/3 p-4"><img class="instructions mx-auto px-4 lg:px-0 w-full" style="max-width:300px;" src="imgs/instructions/how-to-workday-2.png" alt=""></div>
+                   <div class="w-1/3 animated  fadeInRight p-4"><img class="instructions mx-auto px-4 lg:px-0 w-full" style="max-width:300px;" src="imgs/instructions/how-to-workday-3.png" alt=""></div>
                 </div>
             </div>
         </div>
@@ -23,16 +23,16 @@
     </div>
     <div class="mx-auto my-auto px-6 text-center text-white lg:w-4/5 z-30" v-if="overlayStage == 'benefits'">
         <div class="">
-            <img src="imgs/workday-dash-logo.svg" class="mx-auto lg:mb-12 w-2/3 lg:w-full" style="max-width:530px" alt="check">
-            <p class="leading-normal lg:px-12 max-w-4xl mx-auto my-auto text-2xl mb-2 text-left">From the moment you log in, Workday makes it easy to avoid black holes so you can get your work done and quickly find and use the information you need:</p>
-            <ul class="list-disc list-inside lg:px-12 max-w-4xl mx-auto my-auto text-2xl mb-10 text-left">
+            <img src="imgs/workday-dash-logo.svg" class="mx-auto lg:mb-12 w-1/2 lg:w-full" style="max-width:530px" alt="check">
+            <p class="text-left text-1xl lg:text-2xl leading-normal px-6 lg:px-12 max-w-4xl mx-auto my-auto  mb-2 ">From the moment you log in, Workday makes it easy to avoid black holes so you can get your work done and quickly find and use the information you need:</p>
+            <ul class="list-disc list-inside px-12 lg:px-16 max-w-4xl mx-auto my-auto text-1xl lg:text-2xl lg:mb-10 text-left">
                 <li>Access and own your personal information</li>
                 <li>Own your career path and prepare for the future</li>
                 <li>Get greater visibility into team structures</li>
                 <li>Understand your pay in full</li>
             </ul>
         </div>
-       <div class="pill-button w-1/4 bg-white text-blue-700 hover:text-white mx-auto mt-4 lg:mt-6 uppercase hover:bg-blue-700 text-1xl py-1 lg:pt-2 lg:pb-1"  @click="buttonClicked">I'M READY</div>
+       <div class="pill-button w-1/4 bg-white text-blue-700 hover:text-white mx-auto mt-4 lg:mt-6 uppercase hover:bg-blue-700 text-1xl pt-2 pb-1"  @click="buttonClicked">I'M READY</div>
     </div>
     <div class="mx-auto my-auto px-6 text-center text-white w-4/5 z-30" v-if="overlayStage == 'roundEnd'">
         <img src="imgs/workday-dash-logo.svg" class="mx-auto lg:mb-12 w-2/3 lg:w-full" style="max-width:530px" alt="check">

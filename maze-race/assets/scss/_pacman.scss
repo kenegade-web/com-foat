@@ -112,14 +112,60 @@ body {
     align-items: center;
 }
 
-.control-pad {
+.control-pad-box {
     padding: 2em;
     flex: 1 1 auto;
+    position: relative;
+    background-image: url("~static/imgs/game-pad.svg");
+    background-repeat: no-repeat;
+    background-position: center;
 }
 
-.control-pad-image {
-    display: block;
+.control-pad {
+    // background-image: url("~static/imgs/game-pad.svg");
+    // background-size: cover;
+    padding-bottom: 100%;
+    transform: rotate(45deg);
+}
+
+.control-pad-inputs {
+    position: relative;
     width: 100%;
+    padding-bottom: 100%;
+    transform-origin: center;
+    transform: rotate(45deg);
+}
+
+.control {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.control:hover {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.control[data-dir="right"] {
+    left: 50%;
+    bottom: 50%;
+}
+
+.control[data-dir="down"] {
+    top: 50%;
+    left: 50%;
+}
+
+.control[data-dir="left"] {
+    top: 50%;
+    right: 50%;
+}
+
+.control[data-dir="up"] {
+    right: 50%;
+    bottom: 50%;
 }
 
 #stages-nav {
