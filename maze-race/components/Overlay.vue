@@ -19,7 +19,7 @@
                 </div>
             </div>
         </div>
-       <div class="pill-button w-1/4 bg-white text-blue-700 hover:text-white mx-auto mt-4 lg:mt-6 uppercase hover:bg-blue-700 text-1xl py-1 lg:pt-2 lg:pb-1"  @click="buttonClicked('benefits')">NEXT</div>
+       <div class="pill-button w-1/4 bg-white text-blue-700 hover:text-white mx-auto mt-4 lg:mt-6 uppercase hover:bg-blue-700 text-1xl  pt-2 pb-1"  @click="buttonClicked('benefits')">NEXT</div>
     </div>
     <div class="mx-auto my-auto px-6 text-center text-white lg:w-4/5 z-30" v-if="overlayStage == 'benefits'">
         <div class="">
@@ -44,7 +44,7 @@
             <h1 class=" text-4xl lg:text-5xl  my-auto uppercase xfinity-brown-bold">Great Job</h1>
             <p class="leading-relaxed lg:px-12 max-w-4xl mx-auto my-auto text-2xl mb-10">You completed the Round 2 and still have clocks to spare.<br>For the last round, we're heading out to the Tech Garage.  All set?</p>
         </div>
-        <div class="pill-button w-1/4 bg-white text-blue-700 hover:text-white mx-auto mt-4 lg:mt-6 uppercase hover:bg-blue-700 text-1xl py-1 lg:pt-2 lg:pb-1"  @click="buttonClicked">LET'S GO</div>
+        <div class="pill-button w-1/4 bg-white text-blue-700 hover:text-white mx-auto mt-4 lg:mt-6 uppercase hover:bg-blue-700 text-1xl pt-2 pb-1"  @click="buttonClicked">LET'S GO</div>
     </div>
     <div class="mx-auto my-auto px-6 text-center text-white w-4/5 z-30" v-if="overlayStage == 'gameEnd'">
         <div class="" v-if="score >= 300">
@@ -58,7 +58,7 @@
             <h1 class=" text-4xl lg:text-5xl  my-auto uppercase xfinity-brown-bold">You Earned {{score}} out of 300 Miles</h1>
             <p class="leading-relaxed lg:px-12 max-w-4xl mx-auto my-auto text-2xl mb-10">Nice try! But you can get a higher score by avoiding more black holes and losing fewer clocks.</p>
         </div>
-        <div class="pill-button w-1/4 bg-white text-blue-700 hover:text-white mx-auto mt-4 lg:mt-6 uppercase hover:bg-blue-700 text-1xl py-1 lg:pt-2 lg:pb-1"  @click="buttonClicked('reset')">PLAY AGAIN</div>
+        <div class="pill-button w-1/4 bg-white text-blue-700 hover:text-white mx-auto mt-4 lg:mt-6 uppercase hover:bg-blue-700 text-1xl  pt-2 pb-1"  @click="buttonClicked('reset')">PLAY AGAIN</div>
     </div>
     <!-- <div class="absolute gradient-overlay h-full mx-auto w-full z-20" style="border-radius:17px;"></div>  -->
 </div>
