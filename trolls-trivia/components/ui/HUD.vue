@@ -10,15 +10,15 @@
             <div class="my-auto">
                 <img class="my-auto mx-auto" style="max-width: 300px; " src="imgs/title.png" />
             </div>
-            <div v-bind:class='{hidden:isStreaking}' class="text-center my-auto text-white text-1xl lg:text-2xl leading-tight">
-                STREAK!
-                <br>
-                <span class="font-thin">{{ this.$parent.$parent.streakCount }} of 3</span>    
-            </div>
-            <div v-bind:class='{hidden:!isStreaking}' class="text-center my-auto text-white text-1xl lg:text-2xl leading-tight">
+            <div v-if="isStreaking" class="text-center my-auto text-white text-1xl lg:text-2xl leading-tight animated zoomIn rounded bg-green-500 px-4 pt-2">
                 YOU'RE ON
                 <br>
                 A STREAK!  
+            </div>
+            <div v-else class="text-center my-auto text-white text-1xl lg:text-2xl leading-tight">
+                STREAK!
+                <br>
+                <span class="font-thin">{{ this.$parent.$parent.streakCount }} of 3</span>    
             </div>
         </div>
         <div class="bg-gray-200 mb-2">

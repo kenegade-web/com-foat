@@ -16,7 +16,7 @@
         </div>
         
         <div class="w-full flex justify-center">
-            <button @click="$parent.changeState('board')" style="background-color: #746EA4;" class='pill-button mb-3 ml-4'>
+            <button @click="buttonClick" style="background-color: #746EA4;" class='pill-button mb-3 ml-4'>
                 PLAY THE GAME    
             </button>
         </div>
@@ -38,7 +38,10 @@
             }
         },
         methods:{
-
+            buttonClick(){
+                this.$parent.$refs.audio.playAudio('button_click');
+                this.$parent.changeState('board');
+            }
         },
         
     }

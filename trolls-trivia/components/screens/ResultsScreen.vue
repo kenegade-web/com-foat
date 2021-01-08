@@ -7,7 +7,7 @@
                     <div class="w-full text-white rounded-lg text-center py-3 font-bold text-3xl my-auto" style="background: linear-gradient(57.94deg, #746EA4 40.48%, #AAA4D5 100%);">
                        FINAL SCORE: {{ this.$parent.finalPoints }} POINTS
                     </div>
-                    <p class="text-1xl lg:text-2xl text-center leading-normal mt-2 mx-auto">
+                    <p class="text-1xl lg:text-2xl px-16 text-center leading-normal mt-2 mx-auto">
                             <span v-if="this.$parent.totalPoints > 50">Way to go!</span> You finished the game with {{ $numberFormat.commatize(this.$parent.totalPoints) }} points! <span v-if="this.$parent.bonusPoints > 0"> Plus, you got a time bonus of {{ $numberFormat.commatize(this.$parent.bonusPoints) }} points for a final score of <strong>{{ $numberFormat.commatize(this.$parent.finalPoints) }} points</strong>!</span>  That earned you <strong>{{ this.$parent.achievement }} Miles</strong>. 
                             <br>
                             <br>

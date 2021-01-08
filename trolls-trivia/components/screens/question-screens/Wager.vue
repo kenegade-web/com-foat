@@ -57,7 +57,7 @@
                         <div v-bind:style="{ 'background-image': 'url(imgs/questions/'+ item[0] + '.png)' }"  class="w-24 h-24 lg:w-36 lg:h-36 bg-center bg-cover mx-auto mb-2" ref="icon"></div>
                         <div class="text-1xl lg:text-2xl text-blue w-25 leading-none" v-html="item[1]"></div>
                     </button>
-                </div>e
+                </div>
             </div>
 
         </div>
@@ -148,7 +148,7 @@
         },
         methods:{
             setWager(){
-                console.log(this.wager);
+                this.$parent.$parent.$parent.$refs.audio.playAudio('button_click');
                 if(this.wager>this.wagerablePoints){
                     this.showError = true;
                     this.theError = "Sorry, you can only wager up to "+  this.wagerablePoints + " points.";
@@ -185,6 +185,7 @@
             },
             nextClicked(event){
                 // this.$emit('answerClick', 'correct', this.points);
+                this.$parent.$parent.$parent.$refs.audio.playAudio('button_click');
                 if(this.isCorrect){
                     this.$parent.$emit('answerClick', 'correct', parseFloat(this.wager));
                 } else {
@@ -213,7 +214,7 @@
                     thisObj.isAnswer = true;
                 }, 900);
             },
-                checkInput(e){
+            checkInput(e){
                     console.log(this.letterKeyCodes.indexOf(e.keyCode))
                     console.log(e.keyCode)
                 if (this.letterKeyCodes.indexOf(e.keyCode)>=0) {

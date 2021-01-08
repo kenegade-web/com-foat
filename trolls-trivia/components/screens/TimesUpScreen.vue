@@ -60,6 +60,7 @@
             optionClicked(event){
                 if(this.setWager()){
                     this.$emit('trailerClick', 'ray', parseFloat(this.wager) );
+                    this.$parent.$parent.$refs.audio.playAudio('button_click');
                 }
             },
             clearInput(){

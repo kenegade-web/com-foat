@@ -66,6 +66,7 @@ export default {
       })
     },
     nextClicked(event) {
+      this.$parent.$parent.$parent.$refs.audio.playAudio('button_click');
       this.$emit('clicked')
       this.player.pause()
     },

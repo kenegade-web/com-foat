@@ -193,6 +193,7 @@
                     break;
 
                 case 'results':
+                    this.$refs.audio.playAudio('end_success');
                     this.calculateResults();
                     this.pushGa();
                     this.$refs.results.isHidden = false;
@@ -270,6 +271,7 @@
           this.$refs.board.generate();
 
           this.$refs.board.resetTiles();
+           this.$refs.audio.playAudio('music')
         },
         calculateResults(){
               //Time Bonus Calcs
