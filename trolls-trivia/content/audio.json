@@ -13,6 +13,6 @@
         { "name": "shuffle", "file": "shuffle_mixdown.mp3", "id": 1, "loop": false },
         { "name": "swoosh", "file": "low-gentle-swoosh.mp3", "id": 1, "loop": false },
         { "name": "ting", "file": "ting_01.mp3", "id": 1, "loop": false },
-        { "name": "trill_up", "file": "trill_up_01.mp3", "id": 1, "loop": false },
+        { "name": "trill_up", "file": "trill_up_01.mp3", "id": 1, "loop": false }
     ]
 }
