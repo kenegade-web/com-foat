@@ -8,7 +8,7 @@
         { "name": "end_success", "file": "end_success.mp3", "id": 1, "loop": false },
         { "name": "fail_1", "file": "fail_1.mp3", "id": 1, "loop": false },
         { "name": "hit_streak", "file": "hit_streak.mp3", "id": 1, "loop": false },
-        { "name": "incorrect", "file": "incorrect.mp3", "id": 1, "loop": false },
+        { "name": "incorrect", "file": "incorrect-2.mp3", "id": 1, "loop": false },
         { "name": "music", "file": "music_bed.mp3", "id": 1, "loop": true },
         { "name": "shuffle", "file": "shuffle_mixdown.mp3", "id": 1, "loop": false },
         { "name": "swoosh", "file": "low-gentle-swoosh.mp3", "id": 1, "loop": false },

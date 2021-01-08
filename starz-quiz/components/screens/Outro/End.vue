@@ -7,7 +7,7 @@
                     <div v-else><h1 class="text-2xl md:text-4xl">Your Soulmate Is {{this.result.title}}</h1></div>
                 </div>
                 <div class="">
-                <img :src="this.result.image" class="md:mt-6 w-full border border-gray-900" >
+                <img :src="this.result.image" class="md:mt-6  border border-gray-900" style="max-height:370px;">
                 </div>
                 <div class="p-4 md:px-12 text-1xl"> 
                     <p class="pb-6 text-2xl text-center leading-relaxed"> <strong v-html="this.result.headline"></strong></p>
