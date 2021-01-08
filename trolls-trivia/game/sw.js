@@ -6,7 +6,7 @@ workbox.precaching.precacheAndRoute([
     "revision": "1e714eb4c0686f357c6263c977279e96"
   },
   {
-    "url": "/trolls-trivia/game/_nuxt/app.82a7c98.js",
+    "url": "/trolls-trivia/game/_nuxt/app.dd6d2d5.js",
     "revision": "1a62a9987be66d2df7a878b9dff692db"
   },
   {
