@@ -26,11 +26,9 @@
 </template>
 
 <script>
-
     export default {
         name:'BoardScreen',
         mounted() {
-            
         },
         data(){
             return{
@@ -60,10 +58,14 @@
                 this.shuffle(this.questions);
             },
             onTileClick(qData, qType){
+                
                 this.isQuestion = true;
                 this.isModal = true;
                 this.$refs.questionScreen.changeState(qType);
                 this.$refs.questionScreen.setQuestion(qData);
+                this.$parent.$refs.audio.playAudio('ting');
+                this.$parent.$refs.audio.muteAudio('music');
+
                 // $('.flip').removeClass('flip');
             },
             onAnswerClick(response, points){
@@ -82,6 +84,8 @@
                         this.$el.getElementsByClassName('tilePlaying')[0].classList.toggle('tilePlaying');
                         this.isQuestion = false;
                         this.isHidden = false;
+                        this.$parent.$refs.audio.unMuteAudio('music')
+                        // this.$parent.$refs.audio.playAudio('music')
                 } else {
                     this.isHidden = true;
                     this.$parent.changeState('results');
@@ -109,6 +113,9 @@
                     this.$refs.tile[i].tileActive = true;
                     this.$refs.tile[i].tilePlaying = false;
                 }
+            },
+            playStreakSound(){
+                this.$parent.$refs.audio.playAudio('hit_streak')
             }
         },
         computed:{
@@ -128,6 +135,11 @@
                     return parseFloat(this.$parent.bonusNum);
                 }
                return Math.round(Math.random(0,2));
+            }
+        },
+        watch: {
+            isStreaking: function (val) {
+                val ? this.playStreakSound() : null
             }
         }
     }

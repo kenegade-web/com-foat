@@ -4,11 +4,7 @@
   >
     <div
       class="w-5/6 px-10 mx-auto w-full h-full flex my-auto rounded-lg"
-      style="
-        max-height: 450px;
-        max-width: 900px;
-        background: linear-gradient(45.14deg, #aaa4d5 40.91%, #746ea4 78.24%);
-      "
+      style="max-height: 450px; max-width: 900px; background: linear-gradient(45.14deg, #aaa4d5 40.91%, #746ea4 78.24%);"
     >
       <div class="flex flex-wrap mx-auto w-full py-auto">
         <div class="w-full my-auto w-full lg:mt-8">

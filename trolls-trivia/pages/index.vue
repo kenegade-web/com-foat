@@ -7,6 +7,7 @@
               <ScreensResultsScreen ref="results"></ScreensResultsScreen> 
             </div>
           </div>
+            <UiAudioModule ref="audio" :audioTracks="this.audioTracks.audioTracks"/>
           <!-- <img class="absolute top-0 z-20" style="max-width: 90px;" src="/imgs/utility/corner-cut.png"> -->
   </section>
 
@@ -29,13 +30,15 @@
     async asyncData({ $content }) {
     try {
       const questions = await $content('questions').only(['questions','bonus']).fetch()
-      return { questions }
+      const audioTracks = await $content('audio').only(['audioTracks']).fetch()
+      return { questions, audioTracks }
       } catch (err) {
          alert(err) // TypeError: failed to fetch
       }
     },
     data: function() {
       return {
+         audioTracks:JSON,
         questions: JSON,
         state: 'intro',
         email:'',
@@ -91,6 +94,7 @@
         this.$refs.board.questions = this.questions.questions;
         this.$refs.board.bonusQuestions = this.questions.bonus;
         this.$refs.board.generate();
+
         //this.checkUser();
     },
     computed:{
@@ -142,15 +146,16 @@
                 
                 case 'board':
                 case 'reset':
-                   
                     if(!this.timerPaused && this.globalTimer > 0 && this.questionsAnswered < 20){
                         this.globalTimer--; 
                         this.$refs.board.$refs.hud.currentTime = this.globalTimer;                        
                         console.log('Current Time: ' + this.globalTimer);
                     } else if(this.globalTimer<1 ) {
                         this.changeState('timesUp');
+                        this.$refs.audio.playAudio('end-fanfare')
                     }else if(this.questionsAnswered == 20){
                         this.changeState('timesUp');
+                        this.$refs.audio.playAudio('end_game')
                     }
                     break;
             }
@@ -164,13 +169,14 @@
 
             switch(this.state){
                 case "board":
-                    
+                     this.$refs.audio.playAudio('music')
                     this.$refs.results.isHidden = true;
                     this.timerPaused = false;
                     this.$refs.board.isHidden = false;
                     this.$refs.intro.bgHide = true;
 
                     if(!this.delayStart){
+                        this.$refs.audio.playAudio('shuffle')
                         this.startGame();
                     } else {
                         setTimeout(this.startGame(), 2000);
@@ -179,7 +185,7 @@
                     break;
 
                 case 'timesUp':
-
+                    this.$refs.audio.killAudio('music')
                     this.$refs.board.hasTime = false;
                     this.$refs.board.isModal = true;
                     this.$refs.board.isQuestion = true;

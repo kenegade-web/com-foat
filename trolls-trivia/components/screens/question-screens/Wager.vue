@@ -168,9 +168,11 @@
             onWagerClicked(event){
                  this.showCorrect(event.currentTarget.dataset.index);
                 if(event.currentTarget.dataset.index == this.$parent.correctAnswer){
+                    this.$parent.$parent.$parent.$refs.audio.playAudio('trill_up');
                     this.isCorrect = true;
                     this.$parent.$parent.$parent.numCorrect++;
                 }  else {
+                    this.$parent.$parent.$parent.$refs.audio.playAudio('fail_1');
                     this.isIncorrect = true;
                     //this.points = parseFloat(-this.points);
                    // this.$emit('answerClick', 'wrong', 0);

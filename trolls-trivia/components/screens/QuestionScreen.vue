@@ -67,6 +67,7 @@
                         this.isWager = true;
                         this.$parent.$parent.timerPaused = true;
                         this.$refs.wagerQuestion.questionChosen = true;
+                        this.$parent.$parent.$refs.audio.playAudio('bonus');
                         break;
                     case "video":
                         this.$refs.video.setVideo();
