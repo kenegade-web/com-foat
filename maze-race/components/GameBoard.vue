@@ -55,6 +55,7 @@
         </div>
       </div>
     </div>
+    <UiAudioModule ref="audio" :audioTracks="this.audioTracks.audioTracks"/>
   </div>
 </template>
 <script>
@@ -63,7 +64,12 @@ export default {
     props:{
         model:Object
     },
-  mounted(){
+    async fetch() {
+      this.audioTracks = await fetch(
+        'audio.json'
+      ).then(res =>  res.json())
+    },
+    mounted(){
         // this.$nextTick(()=>{
         this.stages = [this.model["stages"]]
     // })
@@ -375,6 +381,8 @@ export default {
                     const cell_type = (grid[to_row] || [])[to_col];
                     if (cell_type === POWER_PELLET) {
                         // Turn on invincible state for a period
+                        thisObj.$refs.audio.playAudio('fill_up')
+
                         swap_in(power_ttl, (n) => n + 5000);
                         // Mark each ghost vulnerable, which can reset
                         for (const ghost of ghosts) merge_in(ghost, { vulnerable: true });
@@ -385,6 +393,7 @@ export default {
                             .querySelector(`[data-row="${to_row}"][data-col="${to_col}"]`)
                             .setAttribute("data-block-type", EMPTY);
                         thisObj.score++
+                        thisObj.playAudio('dot')
                     }
                 }
             });
@@ -451,6 +460,7 @@ export default {
             pacman_kills_ghost.subscribe((ghost) => {
                 merge_in(ghost, { resetting: true });
                 thisObj.score+=5
+                thisObj.playAudio('trill_up')
                 // swap_in(score, (n) => n + 5);
             });
             ghost_kills_pacman.subscribe(() => {
@@ -521,10 +531,12 @@ export default {
         }
     }
     //this.pacman()
+     //this.$refs.audio.playAudio('music')
 
   },
   data(){
       return{
+          audioTracks:JSON,
           pacman:Object,
           registerTickers:Object,
           subscribable:Object,
@@ -572,14 +584,20 @@ export default {
             if(event == 'ghost_hit'){
                 this.ghost_hit = true;
                 this.$refs.gamestatus.setTimer()
+                this.playAudio('fail_1')
             } else if(event=='roundWin'){
+                this.playAudio('round_end')
                 this.round_end = true
                 this.$refs.gamestatus.roundEnd = true
                 this.$refs.gamestatus.dot = 2
                 this.$refs.gamestatus.setTimer()
             } else{
+                this.playAudio('end_success')
                 this.$emit('showOverlay', event)
             }
+        },
+        playAudio(audioClip){
+            this.$refs.audio.playAudio(audioClip)
         },
         hideStatus(){
             this.$refs.gamestatus.setInterstitial()

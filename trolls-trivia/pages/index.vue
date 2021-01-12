@@ -26,7 +26,6 @@
 
   export default {
 
-    
     async asyncData({ $content }) {
     try {
       const questions = await $content('questions').only(['questions','bonus']).fetch()

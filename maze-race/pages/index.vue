@@ -13,6 +13,9 @@ export default {
       this.gameModel = await fetch(
         'model.json'
       ).then(res =>  res.json())
+      this.audioTracks = await fetch(
+        'audio.json'
+      ).then(res =>  res.json())
   },
  mounted(){
     //this.$pacmanLoader.loadGame();
@@ -21,7 +24,8 @@ export default {
  },
   data(){
     return{
-      gameModel:{}
+      gameModel:{},
+      audioTracks:JSON,
     }
   },
   methods:{

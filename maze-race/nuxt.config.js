@@ -33,8 +33,15 @@ module.exports = {
     plugins: [{ src: '~/plugins/pacmanLoader.js' }],
 
     // Auto import components (https://go.nuxtjs.dev/config-components)
-    components: true,
-
+    components: {
+        dirs: [
+            '~/components',
+            {
+                path: '~/components/ui',
+                prefix: 'Ui'
+            }
+        ]
+    },
     // Modules for dev and build (recommended) (https://go.nuxtjs.dev/config-modules)
     buildModules: [
         // https://go.nuxtjs.dev/eslint
