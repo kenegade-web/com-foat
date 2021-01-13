@@ -76,6 +76,7 @@
         methods:{
             exitStatus(){
                 this.exiting = true
+                this.$parent.playAudio('music')
                 clearInterval(this.countdown)
                 setTimeout(() => {
                     this.$emit('statusClicked')

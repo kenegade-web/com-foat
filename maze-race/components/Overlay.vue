@@ -94,12 +94,14 @@
         },
         methods:{
             buttonClicked(next){
+                this.$parent.playAudio('button_click')
                 if(next==='instructions' || next ==='benefits'){
                     this.exiting = true
                     setTimeout(() => {
                         this.exiting = false
                         this.entering = true
                         this.overlayStage = next
+                        this.$parent.playAudio('swoosh')
                     }, 1000);
                 } else if (next==='reset'){
                     
@@ -136,8 +138,6 @@
 </script>
 
 <style lang="scss" scoped>
-
-
     .gradient-overlay{
         background: linear-gradient(270deg, #2c63d8d9 0%, #5288f9de 100%);
         mix-blend-mode: multiply;
@@ -145,6 +145,4 @@
     .min-height{
         min-height:400px;
     }
-
-   
 </style>

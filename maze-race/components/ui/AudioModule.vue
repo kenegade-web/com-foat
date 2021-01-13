@@ -20,17 +20,18 @@ export default {
         }
     },
    
-    watch:{
-        audioPlay:function(val){
-            this.playAudio(val)
-        },
-        audioStop: function(val){
-            this.killAudio(val)
-        }
-    },
+    // watch:{
+    //     audioPlay:function(val){
+    //         this.playAudio(val)
+    //     },
+    //     audioStop: function(val){
+    //         this.killAudio(val)
+    //     }
+    // },
     methods:{
         playAudio(audioId){
             if(this.audioOn){
+                 this.$refs[audioId][0].muted = false
                 audioId !== '' ? this.$nextTick(() => {
                     this.$refs[audioId][0].play()
             }) : null 

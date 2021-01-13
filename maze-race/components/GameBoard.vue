@@ -55,7 +55,7 @@
         </div>
       </div>
     </div>
-    <UiAudioModule ref="audio" :audioTracks="this.audioTracks.audioTracks"/>
+    
   </div>
 </template>
 <script>
@@ -63,11 +63,6 @@
 export default {
     props:{
         model:Object
-    },
-    async fetch() {
-      this.audioTracks = await fetch(
-        'audio.json'
-      ).then(res =>  res.json())
     },
     mounted(){
         // this.$nextTick(()=>{
@@ -381,7 +376,7 @@ export default {
                     const cell_type = (grid[to_row] || [])[to_col];
                     if (cell_type === POWER_PELLET) {
                         // Turn on invincible state for a period
-                        thisObj.$refs.audio.playAudio('fill_up')
+                        thisObj.playAudio('trill_up')
 
                         swap_in(power_ttl, (n) => n + 5000);
                         // Mark each ghost vulnerable, which can reset
@@ -413,7 +408,6 @@ export default {
                 thisObj.pacman_ticker.done();
                 thisObj.ghost_ticker.done();
                 thisObj.advance_to_next_stage(result);
-                 
             };
             const check_done = () => {
                 if (thisObj.done){
@@ -428,9 +422,8 @@ export default {
                     return;
                 }
                 if (!are_there_still_pellets(grid) && thisObj.gameStage == 3) {
-
-                    //thisObj.score+= 50
-                    //swap_in(score, (n) => n +);
+                    thisObj.pacman_ticker.done();
+                    thisObj.ghost_ticker.done();
                     thisObj.showOverlay('roundWin')
                     setTimeout(() => {
                         set_done("gamewin");
@@ -487,7 +480,6 @@ export default {
 
             thisObj.pacman_ticker.subscribe(check_done);
             thisObj.ghost_ticker.subscribe(check_done);
-
             
             const actors = { pacman };
             for (let i = 0; i < ghosts.length; i++) actors[`ghost${i + 1}`] = ghosts[i];
@@ -512,7 +504,6 @@ export default {
             )
             .join("\n");
 
-
         this.stages = this.model.stages;
 
         const stages_ele = document.querySelector("#stages");
@@ -530,9 +521,6 @@ export default {
             this.showOverlay()
         }
     }
-    //this.pacman()
-     //this.$refs.audio.playAudio('music')
-
   },
   data(){
       return{
@@ -581,6 +569,7 @@ export default {
             return stream;
         },
         showOverlay(event){
+            this.killAudio('music')
             if(event == 'ghost_hit'){
                 this.ghost_hit = true;
                 this.$refs.gamestatus.setTimer()
@@ -592,12 +581,15 @@ export default {
                 this.$refs.gamestatus.dot = 2
                 this.$refs.gamestatus.setTimer()
             } else{
-                this.playAudio('end_success')
+                this.score > 250 ? this.playAudio('end_success') : this.playAudio('game_over')
                 this.$emit('showOverlay', event)
             }
         },
         playAudio(audioClip){
-            this.$refs.audio.playAudio(audioClip)
+        this.$parent.playAudio(audioClip)
+        },
+        killAudio(audioClip){
+        this.$parent.killAudio(audioClip)
         },
         hideStatus(){
             this.$refs.gamestatus.setInterstitial()
@@ -612,6 +604,7 @@ export default {
             //this.swap_in(this.nuxtStage, (n) => n + 1);
         },
         goAnimate(){
+            this.playAudio('music')
             this.countdown = false
             this.isPaused = false
             this.gameTimer = setInterval(this.goGame, 90)

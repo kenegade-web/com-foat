@@ -1,26 +1,25 @@
 <template>
 
   <div class="wrap">
+    <UiAudioModule ref="audio" :audioTracks="this.audioTracks.audioTracks"/>
     <Overlay ref="overlay" @overlay-clicked="nextFrame" @reset="resetGame"></Overlay>
     <GameBoard  ref="gameboard" :model="gameModel" @showOverlay="nextMessage"  />
   </div>
 </template>
 
 <script>
-
 export default {
   async fetch() {
       this.gameModel = await fetch(
         'model.json'
       ).then(res =>  res.json())
       this.audioTracks = await fetch(
-        'audio.json'
-      ).then(res =>  res.json())
+      'audio.json'
+    ).then(res =>  res.json())
   },
  mounted(){
     //this.$pacmanLoader.loadGame();
     //this.model = this.gameModel
-
  },
   data(){
     return{
@@ -42,11 +41,16 @@ export default {
       this.$refs.overlay.showOverlay(payload)
     },
     resetGame(){
-      console.log('reest!!')
       this.$refs.gameboard.gameStage = 1
       this.$refs.gameboard.score = 0
       this.$refs.gameboard.lives = 3
       this.nextFrame()
+    },
+    playAudio(audioClip){
+      this.$refs.audio.playAudio(audioClip)
+    },
+    killAudio(audioClip){
+      this.$refs.audio.killAudio(audioClip)
     }
   }
 }
