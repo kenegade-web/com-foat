@@ -8,8 +8,8 @@
             <img class="mx-auto lg:mt-5 w-1/2 lg:w-11/12" style="max-width: 900px;" src="imgs/jumble/titles/intro.png" />
         </div>
 
-        <div class="flex lg:text-2xl text-1xl max-w-3xl text-center text-white  mt-4 lg:w-10/12 mx-auto">
-             Oh no! The Minions have mixed up all the Xfinity Voice Remote voice commands. See how many voice commands you can unscramble before your time runs out.
+        <div class="lg:text-2xl text-1xl max-w-3xl text-center text-white  mt-4 lg:w-10/12 mx-auto">
+             It looks like those mischievous Minions mixed up the Xfinity Voice Remote voice commands again! You can help by <strong>unscrambling as many <i>Multicultural Programming</i> voice commands as you can</strong> before your time runs out.
             <br>
             <br class="hidden lg:block">
             Get a high score to earn up to 300 Miles! 

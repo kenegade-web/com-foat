@@ -1,104 +1,103 @@
 {
-    "questions": [
-        {
-            "question": "Find a show or movie from Xfinity apps by saying commands like “Show Me______.”",
-            "answer": "NETFLIX",
-            "qid": "520MJQ1"
+    "questions": [{
+            "question": "Celebrate Black culture with this NEW channel. Say “Xfinity _____ Experience” into your Voice Remote.",
+            "answer": "BLACK",
+            "qid": "121MJQ1"
         },
         {
-            "question": "To stay informed on news you can say things like “_________.”",
-            "answer": "ELECTION",
-            "qid": "520MJQ2"
+            "question": "Visit the Historically Black Colleges and Universities destination by simply saying “____” into your Voice Remote.",
+            "answer": "HBCU",
+            "qid": "121MJQ2"
         },
         {
-            "question": "To control the DVR, you can say “________.”",
-            "answer": "PAUSE",
-            "qid": "520MJQ3"
+            "question": "Say “______” into your Voice Remote to access a variety of Hispanic content, like shows, movies, channels, and more.",
+            "answer": "LATINO",
+            "qid": "121MJQ3"
         },
         {
-            "question": "To control your other Xfinity services, you can say “Show WiFi ____________.”",
-            "answer": "PASSWORD",
-            "qid": "520MJQ4"
+            "question": "Access Latino music channels, like Latin Trap, Reggaeton, Pop Latino, and more. Say “______” into your Voice Remote.",
+            "answer": "MUSICA",
+            "qid": "121MJQ4"
         },
         {
-            "question": "To lift your spirits, you can say “_________ stuff.”",
-            "answer": "HAPPY",
-            "qid": "520MJQ5"
+            "question": "Say “South _____ Entertainment” into your Voice Remote for networks like Erosnow, NDTV, Sony, TV Asia, and Willow.",
+            "answer": "ASIAN",
+            "qid": "121MJQ5"
         },
         {
-            "question": "To get moving, you can say “__________.”",
-            "answer": "EXERCISE",
-            "qid": "520MJQ6"
+            "question": "Enjoy Tamil and Hindi-language family dramas, epics, blockbusters, and more! Say “_________” into your Voice Remote.",
+            "answer": "BOLLYWOOD",
+            "qid": "121MJQ6"
         },
         {
-            "question": "For cuteness overload, you can say things like “_________ on YouTube.”",
-            "answer": "PUPPIES",
-            "qid": "520MJQ7"
+            "question": "Say “_____” into your Voice Remote for action-packed movies and shows featuring Japanese-style animation.",
+            "answer": "ANIME",
+            "qid": "121MJQ7"
         },
         {
-            "question": "Hear music you like while watching a show or movie? You can ask “What _______ is this?” ",
-            "answer": "SONG",
-            "qid": "520MJQ8"
+            "question": "Say this international sport, “_______”, into your Voice Remote to see upcoming games and to access highlights.",
+            "answer": "CRICKET",
+            "qid": "121MJQ8"
         },
         {
-            "question": "To change the channel, you can say things like “________.”",
-            "answer": "ESPN",
-            "qid": "520MJQ9"
+            "question": "Say “_____ Music” into your Voice Remote for K-Pop, Bollywood, Afrobeats, British Invasion, Reggae, and more.",
+            "answer": "WORLD",
+            "qid": "121MJQ9"
         },
         {
-            "question": "Troubleshoot TV issues by saying things like “________ box.”",
-            "answer": "RESTART",
-            "qid": "520MJQ10"
+            "question": "Access content celebrating the history of African American culture by saying “Black _______” into your Voice Remote.",
+            "answer": "HISTORY",
+            "qid": "121MJQ10"
         },
         {
-            "question": "You can find an actor, director, music artist or personality by saying things like “Find Jimmy ______.”",
-            "answer": "FALLON",
-            "qid": "520MJQ11"
+            "question": "Say “_________ Entertainment” into your Voice Remote to access networks like Globo and Premiere Futebol Clube.",
+            "answer": "BRAZILIAN",
+            "qid": "121MJQ11"
         },
         {
-            "question": "Explore sports by team, event, school and more, by saying things like “Dallas _______.”",
-            "answer": "COWBOYS",
-            "qid": "520MJQ12"
+            "question": "Learn about promoting racial justice and equality. Say “Black ______. Black Stories.” into your Voice Remote.",
+            "answer": "VOICES",
+            "qid": "121MJQ12"
         },
         {
-            "question": "Get recommendations and find out what’s popular now by saying “What’s ________?”",
-            "answer": "TRENDING",
-            "qid": "520MJQ13"
+            "question": "Access a wide variety of international movies by simply saying “_______ Films” into your Xfinity Voice Remote. ",
+            "answer": "FOREIGN",
+            "qid": "121MJQ13"
         },
         {
-            "question": "Browse Xfinity On Demand and find things for the whole family by saying things like “Free ______ for Kids.”",
-            "answer": "MOVIES",
-            "qid": "520MJQ14"
+            "question": "Say “______ para mi” or “Free to Me” for free shows and movies. Your Xfinity Voice Remote knows English AND Spanish!",
+            "answer": "GRATIS",
+            "qid": "121MJQ14"
         },
         {
-            "question": "Never miss your favorite show by saying commands like “_________ Jeopardy.”",
-            "answer": "RECORD",
-            "qid": "520MJQ15"
+            "question": "You can say “____ Black Movies” into your Voice Remote for premium movies like Just Mercy (at no additional charge)!",
+            "answer": "FREE",
+            "qid": "121MJQ15"
         },
         {
-            "question": "Open an X1 app by saying things like “________.”",
-            "answer": "PANDORA",
-            "qid": "520MJQ16"
+            "question": "Support Black-owned media and Black content providers. Say “Black Voices. Black _______.” into your Voice Remote. ",
+            "answer": "STORIES",
+            "qid": "121MJQ16"
         },
         {
-            "question": "Ensure home security and monitor activity outside of your house by saying things like “Show me front door ________.”",
-            "answer": "CAMERA",
-            "qid": "520MJQ17"
+            "question": "You can say “_______” into your Xfinity Voice Remote to access your favorite playlists and music libraries. ",
+            "answer": "SPOTIFY",
+            "qid": "121MJQ17"
         },
         {
-            "question": "Utilize your Xfinity TV for self-service, by saying things like “View my _____.”",
-            "answer": "BILL",
-            "qid": "520MJQ18"
+            "question": "SOON you’ll be able to say “______+” into your Voice Remote to access Marvel, Pixar, Star Wars, and more.",
+            "answer": "DISNEY",
+            "qid": "121MJQ18"
         },
         {
-            "question": "Say things like “Monday Night _______” to find games on TV.",
-            "answer": "FOOTBALL",
-            "qid": "520MJQ19"
+            "question": "Just say “______” into your Xfinity Voice Remote to find live games, upcoming games, top clips, news, and more!",
+            "answer": "SOCCER",
+            "qid": "121MJQ19"
         },
         {
-            "question": "You can pick up where you left off in your favorite show by saying “_________ watching This Is Us.”",
-            "answer": "CONTINUE",
-            "qid": "520MJQ20"
+            "question": "The bilingual Xfinity Voice Remote works in both English and ____________.”",
+            "answer": "SPANISH",
+            "qid": "121MJQ20"
         }
     ]
 }
