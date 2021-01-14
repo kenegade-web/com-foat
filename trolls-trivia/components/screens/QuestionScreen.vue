@@ -47,6 +47,7 @@
                 answerOptions:[],
                 correctAnswer:0,
                 videoCategory:'',
+                clickable :true
             }
         },
         // components: {
@@ -93,43 +94,33 @@
                 this.$parent.$parent.gaData.qid = qData.qid;
             },
             onOptionClick(choice){
+                ////ADD CHECK TO ENSURE PEOPLE DON'T DOUBLE CLICK
+                if(this.clickable){
+                    this.clickable = false;
+                    this.$parent.$parent.gaData.response = this.answerOptions[choice][1];
+                    this.$parent.$parent.gaData.value = 0;
 
-                this.$parent.$parent.gaData.response = this.answerOptions[choice][1];
-                this.$parent.$parent.gaData.value = 0;
+                    console.log('made to option');
 
-                console.log('made to option');
+                    let thisObj = this;
 
-                let thisObj = this;
+                    setTimeout(function(){
+                        if(choice == thisObj.correctAnswer){
+                            thisObj.$parent.$parent.numCorrect++
+                            // this.gtm.push({'event':'tileClick','category':this.category, 'result':'correct', 'question':this.questionText , 'clicked':choice});
+                            thisObj.$emit('answerClick', 'correct', thisObj.points);
+                            thisObj.$parent.$parent.gaData.value = 1;
+                        } else if(thisObj.isWager || thisObj.isBonus){
+                            // this.gtm.push({'event':'tileClick','category':this.category, 'result':'incorrect', 'question':this.questionText, 'clicked':choice});
+                            thisObj.$emit('answerClick', 'wrong', -thisObj.points);
+                        } else {
+                            // this.gtm.push({'event':'tileClick','category':this.category, 'result':'incorrect', 'question':this.questionText, 'clicked':choice});
+                            thisObj.$emit('answerClick', 'wrong', 0);
+                        }
+                        thisObj.clickable = true;
+                    }, 1000);
 
-                setTimeout(function(){
-                    if(choice == thisObj.correctAnswer){
-                        thisObj.$parent.$parent.numCorrect++
-                        // this.gtm.push({'event':'tileClick','category':this.category, 'result':'correct', 'question':this.questionText , 'clicked':choice});
-                        thisObj.$emit('answerClick', 'correct', thisObj.points);
-                        thisObj.$parent.$parent.gaData.value = 1;
-                    } else if(thisObj.isWager || thisObj.isBonus){
-                        // this.gtm.push({'event':'tileClick','category':this.category, 'result':'incorrect', 'question':this.questionText, 'clicked':choice});
-                        thisObj.$emit('answerClick', 'wrong', -thisObj.points);
-                    } else {
-                        // this.gtm.push({'event':'tileClick','category':this.category, 'result':'incorrect', 'question':this.questionText, 'clicked':choice});
-                        thisObj.$emit('answerClick', 'wrong', 0);
-                    }
-                }, 1000);
-
-                // if(choice == this.correctAnswer){
-                //     this.$parent.$parent.numCorrect++
-                //     // this.gtm.push({'event':'tileClick','category':this.category, 'result':'correct', 'question':this.questionText , 'clicked':choice});
-                //     this.$emit('answerClick', 'correct', this.points);
-                //     this.$parent.$parent.gaData.value = 1;
-                // } else if(this.isWager || this.isBonus){
-                //     // this.gtm.push({'event':'tileClick','category':this.category, 'result':'incorrect', 'question':this.questionText, 'clicked':choice});
-                //     this.$emit('answerClick', 'wrong', -this.points);
-                // } else {
-                //     // this.gtm.push({'event':'tileClick','category':this.category, 'result':'incorrect', 'question':this.questionText, 'clicked':choice});
-                //     this.$emit('answerClick', 'wrong', 0);
-                // }
-                // this.$parent.$parent.pushGa();
-                // this.changeState();
+                }
             },
             onNextClick(){
                 this.changeState('bonus');

@@ -27,11 +27,11 @@
   export default {
 
     async asyncData({ $content }) {
-    try {
-      const questions = await $content('questions').only(['questions','bonus']).fetch()
-      const audioTracks = await $content('audio').only(['audioTracks']).fetch()
-      return { questions, audioTracks }
-      } catch (err) {
+      try {
+        const questions = await $content('questions').only(['questions','bonus']).fetch()
+        const audioTracks = await $content('audio').only(['audioTracks']).fetch()
+        return { questions, audioTracks }
+        } catch (err) {
          alert(err) // TypeError: failed to fetch
       }
     },
@@ -345,12 +345,21 @@
               this.factor =0.058441558
               this.catchup = 265.0909091
               this.anchor=756;
+          }  else{
+             
+              this.factor =0.025441558
+              this.catchup = 280.0909091
+              this.anchor=841;
           }
 
           console.log('anchor:'+this.anchor +" factor: "+this.factor + " catchup:" + this.catchup + " points"+x)
             var expSub = Math.round(((this.totalPoints-this.anchor) * this.factor) + this.catchup + this.bonusExp);
             console.log(expSub);
-            this.achievement = expSub;
+            if(expSub>=300){
+              this.achievement = 300
+            } else{
+              this.achievement = expSub;
+            }
          }
     }
 
