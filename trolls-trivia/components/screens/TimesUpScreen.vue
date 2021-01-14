@@ -5,7 +5,10 @@
                     <!-- <div class="w-full ">
                         <img class="w-2/5 mx-auto z-20" style="" src="imgs/titles/xfinity.png">
                     </div> -->
-                    <h1 class="text-3xl pt-4 lg:text-3xl text-white text-center mx-auto font-bold">
+                    <h1 class="text-3xl pt-4 lg:text-3xl text-white text-center mx-auto font-bold" v-if="this.$parent.$parent.questionsAnswered > 19">
+                        You Cleared the Board!
+                    </h1>
+                     <h1 class="text-3xl pt-4 lg:text-3xl text-white text-center mx-auto font-bold" v-else>
                         You’re Outta Time!
                     </h1>
                     <p class="text-1xl lg:text-2xl leading-normal mt-2 text-white">
