@@ -11,9 +11,7 @@
                             <span v-if="this.$parent.totalPoints > 50">Way to go!</span> You finished the game with {{ $numberFormat.commatize(this.$parent.totalPoints) }} points! <span v-if="this.$parent.bonusPoints > 0"> Plus, you got a time bonus of {{ $numberFormat.commatize(this.$parent.bonusPoints) }} points for a final score of <strong>{{ $numberFormat.commatize(this.$parent.finalPoints) }} points</strong>!</span>  That earned you <strong>{{ this.$parent.achievement }} Miles</strong>. 
                             <br>
                             <br>
-                            We know you have the Xfinity knowledge it takes to earn all 300 Miles. Play again for a higher score!
-                        </span>
-                       
+                            We know you have the Xfinity knowledge it takes to earn all 300 Miles. Play again for a higher score!                      
                     </p>
                     <div class="w-full flex justify-center">
                         <!-- <button @click="playAgain()" style="background-color: #746EA4;" class='text-1xl text-white w-2/5 pt-1 pb-2 my-auto ml-2 mb-3 text-white'> -->
@@ -39,7 +37,6 @@
             }
         },
         methods:{
-
             playAgain(){
                 window.location = '/';
             },
