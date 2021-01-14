@@ -7,7 +7,7 @@ export default {
    ** Nuxt target
    ** See https://nuxtjs.org/api/configuration-target
    */
-  target: "server",
+  target: 'server',
   // ssr: true,
   /*
    ** Headers of the page
@@ -16,23 +16,23 @@ export default {
   head: {
     title: "FOAT | X's & O's",
     meta: [
-      { charset: "utf-8" },
+      { charset: 'utf-8' },
       {
-        name: "viewport",
+        name: 'viewport',
         content:
-          "width=device-width, initial-scale=1.0, maximum-scale=1.0,user-scalable=0",
+          'width=device-width, initial-scale=1.0, maximum-scale=1.0,user-scalable=0',
       },
-      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: 'apple-mobile-web-app-capable', content: 'yes' },
       {
-        hid: "description",
-        name: "description",
+        hid: 'description',
+        name: 'description',
         content: "The Future Of Awesome Tour Online | X's & O's",
       },
     ],
-    link: [{ rel: "icon", type: "image/x-icon", href: "favicon.ico" }],
+    link: [{ rel: 'icon', type: 'image/x-icon', href: 'favicon.ico' }],
     script: [
       {
-        src: "https://elevuxdev.com/xureal-scripts/xureal-ext.js",
+        src: 'https://elevuxdev.com/xureal-scripts/xureal-ext.js',
         defer: true,
       },
     ],
@@ -40,7 +40,7 @@ export default {
   /*
    ** Global CSS
    */
-  css: ["@/assets/scss/main.scss"],
+  css: ['@/assets/scss/main.scss'],
   /*
    ** Plugins to load before mounting the App
    ** https://nuxtjs.org/guide/plugins
@@ -50,7 +50,7 @@ export default {
    */
   plugins: [
     // 'plugins/numberFormat.js',
-    "plugins/arrayShuffler.js",
+    'plugins/arrayShuffler.js',
   ],
   /*
    ** Auto import components
@@ -58,22 +58,22 @@ export default {
    */
   components: {
     dirs: [
-      "~/components",
+      '~/components',
       {
-        path: "~/components/screens",
-        prefix: "Screens",
+        path: '~/components/screens',
+        prefix: 'Screens',
       },
       {
-        path: "~/components/screens/outro",
-        prefix: "ScreensOutro",
+        path: '~/components/screens/outro',
+        prefix: 'ScreensOutro',
       },
       {
-        path: "~/components/screens/intro",
-        prefix: "ScreensIntro",
+        path: '~/components/screens/intro',
+        prefix: 'ScreensIntro',
       },
       {
-        path: "~/components/ui",
-        prefix: "Ui",
+        path: '~/components/ui',
+        prefix: 'Ui',
       },
     ],
   },
@@ -85,18 +85,18 @@ export default {
     // '@nuxtjs/eslint-module',
     // Doc: https://github.com/nuxt-community/nuxt-tailwindcss
     // ['@nuxtjs/pwa', { workbox: false }],
-    "@nuxtjs/tailwindcss",
+    '@nuxtjs/tailwindcss',
   ],
   /*
    ** Nuxt.js modules
    */
   modules: [
     // Doc: https://axios.nuxtjs.org/usage
-    "@nuxt/content",
-    "@nuxtjs/axios",
-    "nuxt-password-protect",
-    "@nuxtjs/dotenv",
-    "~/modules/integrations.js",
+    '@nuxt/content',
+    '@nuxtjs/axios',
+    'nuxt-password-protect',
+    '@nuxtjs/dotenv',
+    '~/modules/integrations.js',
   ],
   /*
    **use Content directory
@@ -110,14 +110,14 @@ export default {
   axios: {},
   router: {
     base:
-      process.env.NODE_ENV === "production" ? "/hollywood-squares/game" : "/",
+      process.env.NODE_ENV === 'production' ? '/hollywood-squares/game' : '/',
   },
   generate: {
-    dir: "game",
+    dir: 'game',
   },
   /*
    ** Build configuration
    ** See https://nuxtjs.org/api/configuration-build/
    */
   build: {},
-};
+}
