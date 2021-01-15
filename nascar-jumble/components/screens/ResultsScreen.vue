@@ -48,7 +48,7 @@
     >
       You solved <span v-if="this.$parent.numCorrect > 15">all </span>
       <span class="font-bold">{{ this.$parent.numCorrect }}</span> puzzles <span v-if="this.timeElapsed > 0">in {{this.timeElapsed}} seconds </span>and
-      scored {{ $numberFormat.commatize(this.$parent.points) }} points. That gets you {{ this.$parent.achievement }} out of 300 possible Miles. Cross the finish line in under 30 seconds and all 300 miles are yours.
+      scored {{ $numberFormat.commatize(this.$parent.points) }} points. That gets you {{ this.$parent.achievement }} out of 300 possible Miles. Cross the finish line in under 30 seconds and all 300 Miles are yours.
       <br /><br />
       You're so close to earning the total amount of Miles for this game. You
       have to try again!
