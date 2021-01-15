@@ -5,7 +5,7 @@
     style="background-image: url(imgs/jumble/board-bg.png);"
   >
     <div
-      class="lg:mt-6 w-full w-5 mt-3 text-white flex justify-evenly text-3xl"
+      class="lg:mt-6 w-full w-5 mt-3 text-white flex justify-evenly" style="font-size: 1.8rem;"
     >
       <div
         class="text-center w-36 minion-text-yellow"

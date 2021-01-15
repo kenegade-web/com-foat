@@ -9,7 +9,7 @@
         </div>
 
         <div class="lg:text-2xl text-1xl max-w-3xl text-center text-white  mt-4 lg:w-10/12 mx-auto">
-             It looks like those mischievous Minions mixed up the Xfinity Voice Remote voice commands again! You can help by <strong>unscrambling as many <i>Multicultural Programming</i> voice commands as you can</strong> before your time runs out.
+             It looks like those mischievous Minions mixed up the Xfinity Voice Remote voice commands again! You can <strong>help by unscrambling as many <i>Multicultural Programming</i> voice commands as you can</strong> before your time runs out.
             <br>
             <br class="hidden lg:block">
             Get a high score to earn up to 300 Miles! 
