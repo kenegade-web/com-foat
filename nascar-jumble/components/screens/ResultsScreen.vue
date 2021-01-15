@@ -7,7 +7,12 @@
       <img
         class="mx-auto lg:mt-5 w-1/2 lg:w-11/12"
         style="max-width: 900px;"
-        src="imgs/jumble/titles/times-up.png"
+        src="imgs/jumble/titles/times-up.png" v-if="this.$parent.numCorrect < 16"
+      />   
+      <img
+        class="mx-auto lg:mt-5 w-1/2 lg:w-11/12"
+        style="max-width: 900px;"
+        src="imgs/jumble/titles/great-job.png" v-else
       />
     </div>
 
@@ -24,15 +29,26 @@
       Why don't you give it another shot? You can earn up to 300 Miles with this
       game!
     </div>
+       <div
+      v-else-if="this.$parent.points == 5100 && this.timeElapsed < 30"
+      class="px-20 lg:text-2xl text-1xl max-w-3xl w-full text-center text-white mt-4 lg:w-10/12 mx-auto"
+    >
+      Amazing job! You solved <span v-if="this.$parent.numCorrect > 15">all </span>
+      <span class="font-bold">{{ this.$parent.points / 300 }}</span> puzzles in under 30 seconds and
+      scored {{ $numberFormat.commatize(this.$parent.points) }} points, which
+      equals {{ this.$parent.achievement }} out of 300 possible Miles.
+      <br /><br />
+      You're so close to earning the total amount of Miles for this game. You
+      have to try again!
+    </div>
 
     <div
       v-else
       class="px-20 lg:text-2xl text-1xl max-w-3xl w-full text-center text-white mt-4 lg:w-10/12 mx-auto"
     >
-      Way to go! You solved
-      <span class="font-bold">{{ this.$parent.points / 300 }}</span> puzzles and
-      scored {{ $numberFormat.commatize(this.$parent.points) }} points, which
-      equals {{ this.$parent.achievement }} out of 300 possible Miles.
+      You solved <span v-if="this.$parent.numCorrect > 15">all </span>
+      <span class="font-bold">{{ this.$parent.points / 300 }}</span> puzzles <span v-if="this.timeElapsed > 0">in {{this.timeElapsed}} seconds </span>and
+      scored {{ $numberFormat.commatize(this.$parent.points) }} points. That gets you {{ this.$parent.achievement }} out of 300 possible Miles. Cross the finish line in under 30 seconds and all 300 miles are yours.
       <br /><br />
       You're so close to earning the total amount of Miles for this game. You
       have to try again!
@@ -82,6 +98,9 @@ export default {
         return 'failed'
       }
     },
+    timeElapsed(){
+      return Math.floor(60 - this.$parent.secondsRemain)
+    }
   },
   mounted() {
     console.log('Component mounted.')

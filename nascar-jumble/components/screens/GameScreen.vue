@@ -206,8 +206,8 @@ export default {
       if (this.t > 0 && this.questions.length >= 1) {
         this.updateTime()
       } else {
-        console.log('time up')
         this.$parent.timeRemaining = this.t
+        console.log('time up')
         this.stopTimer()
       }
     },
@@ -229,9 +229,9 @@ export default {
         this.milliseconds = this.elapsedTime.milliseconds
       }
     },
-    startTimer() {
-      this.timerThread = setInterval(this.updateTime, 10)
-    },
+    // startTimer() {
+    //   this.timerThread = setInterval(this.updateTime, 10)
+    // },
     stopTimer() {
       clearInterval(this.quizTimer)
       this.minutes = '00'

@@ -96,10 +96,10 @@ export default {
       }
     },
     secondsRemain() {
-      return this.timeRemaining / 100
+      return this.timeRemaining / 1000
     },
     achievement() {
-      const expSub = Math.ceil((this.points / 6000) * 250 + this.bonusExp)
+      const expSub = Math.ceil((this.points / 5100) * 250 + this.bonusExp)
       let expFinal =  (expSub < 0) ? 0 : expSub;
       return expFinal;
     },
@@ -144,6 +144,7 @@ export default {
           this.gameActive = true
           this.points = 0
           this.totalPoints = 0
+          this.numCorrect = 0
 
           // eslint-disable-next-line no-case-declarations
           const cloneArr = [...this.questions.questions]
