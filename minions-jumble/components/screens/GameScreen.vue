@@ -26,9 +26,8 @@
       style="max-height: 260px;"
     >
       <div
-        class="lg:text-2xl text-1xl max-w-3xl text-center text-white mt-4 lg:w-10/12 mx-auto"
+        class="lg:text-2xl text-1xl max-w-3xl text-center text-white mt-4 lg:w-10/12 mx-auto" v-html="currentQuestion"
       >
-        {{ currentQuestion }}
       </div>
       <div class="flex lg:hidden justify-center w-full">
         <div v-for="(item, index) in mobileAnswerFilter" :key="index">
