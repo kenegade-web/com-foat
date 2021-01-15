@@ -34,7 +34,7 @@
       class="px-20 lg:text-2xl text-1xl max-w-3xl w-full text-center text-white mt-4 lg:w-10/12 mx-auto"
     >
       Amazing job! You solved <span v-if="this.$parent.numCorrect > 15">all </span>
-      <span class="font-bold">{{ this.$parent.points / 300 }}</span> puzzles in under 30 seconds and
+      <span class="font-bold">{{ this.$parent.numCorrect }}</span> puzzles in under 30 seconds and
       scored {{ $numberFormat.commatize(this.$parent.points) }} points, which
       equals {{ this.$parent.achievement }} out of 300 possible Miles.
       <br /><br />
