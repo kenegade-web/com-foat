@@ -1,5 +1,5 @@
 <template>
-  <div class="flex space-x-12 justify-center">
+  <div class="flex space-x-2 lg:space-x-12 justify-center">
     <UiSideBar />
     <UiBoard />
   </div>
