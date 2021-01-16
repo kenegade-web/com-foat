@@ -9,8 +9,8 @@
         class="title flex relative mx-auto bg-white border-2 border-black leading-none py-1 px-3 text-center"
       >
         <div class="my-auto">
-          <div>Jane Doe</div>
-          <div class="italic text-sm">Title title</div>
+          <div>{{ card.name }}</div>
+          <div class="italic text-sm">{{ card.title }}</div>
         </div>
       </div>
     </div>
