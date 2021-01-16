@@ -1,6 +1,7 @@
 <template>
   <div
-    class="relative bg-red-500 my-auto mx-auto w-36 lg:w-40 border-4 border-black"
+    class="relative animate__animated animate__flipInY bg-red-500 my-auto mx-auto w-36 lg:w-40 border-4 hover:border-blue-500 cursor-pointer border-black"
+    @click="answerCard"
   >
     <img class="w-full" :src="`imgs/avatars/${card.id}.jpg`" />
     <div class="absolute bottom-0 flex w-full">
@@ -21,6 +22,12 @@ export default {
     card: {
       type: Object,
       required: true,
+    },
+  },
+  methods: {
+    answerCard() {
+      this.$store.commit('game/setSelectedCard', { ...this.card })
+      this.$store.commit('game/setState', 'question')
     },
   },
 }

@@ -1,5 +1,8 @@
 <template>
-  <div class="relative border-4 border-blue-500">
+  <div
+    class="animate__animated animate__fadeIn relative border-4 border-blue-500"
+    style="min-height: 500px"
+  >
     <!-- eslint-disable-next-line prettier/prettier -->
     <div class="absolute top-0 left-0 h-16 w-full" style="background: linear-gradient(180deg, rgba(255, 255, 255, 0) -189.74%, #FFFFFF 70.51%), #000000;"></div>
     <div class="border-4 border-black w-full h-full p-4 z-10 relative">

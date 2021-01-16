@@ -1,5 +1,5 @@
 <template>
-  <div class="grid grid-cols-3 gap-2 max-w-lg">
+  <div class="grid grid-cols-3 gap-2">
     <UiCard v-for="(card, index) in cards" :key="index" :card="card" />
   </div>
 </template>

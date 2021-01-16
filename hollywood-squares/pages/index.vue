@@ -2,19 +2,28 @@
   <div class="my-auto">
     <div :class="[gameState !== 'loading' && 'hidden']" class="h-76 flex">
       <div class="my-auto mx-auto">
-        <UiButton @click.native="$store.commit('game/setState', 'board')">
+        <UiButton
+          @click.native="
+            $store.commit('game/setState', 'board'), $refs.board.shuffleCards()
+          "
+        >
           Play Button
         </UiButton>
       </div>
     </div>
-    <div
-      :class="[
-        gameState !== 'board' && 'hidden',
-        'flex space-x-2 lg:space-x-12 justify-center',
-      ]"
-    >
-      <UiSideBar class="w-1/3" />
-      <UiBoard />
+    <div class="flex space-x-2 lg:space-x-12 justify-center">
+      <UiSideBar
+        v-if="gameState === 'board' || gameState === 'question'"
+        class="w-1/3"
+      />
+      <UiBoard
+        ref="board"
+        :class="[gameState !== 'board' && 'hidden', 'w-2/3 max-w-lg']"
+      />
+      <UiQuestion
+        ref="question"
+        :class="[gameState !== 'question' && 'hidden', 'w-2/3 max-w-lg']"
+      />
     </div>
   </div>
 </template>
