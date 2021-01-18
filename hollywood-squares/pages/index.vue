@@ -1,78 +1,41 @@
 <template>
-  <div class="container">
-    <div>
-      <Logo />
-      <h1 class="title">
-        hollywood-squares
-      </h1>
-      <div class="links">
-        <a
-          href="https://nuxtjs.org/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="button--green"
+  <div class="my-auto">
+    <div :class="[gameState !== 'loading' && 'hidden']" class="h-76 flex">
+      <div class="my-auto mx-auto">
+        <UiButton
+          @click.native="
+            $store.commit('game/setState', 'board'), $refs.board.shuffleCards()
+          "
         >
-          Documentation
-        </a>
-        <a
-          href="https://github.com/nuxt/nuxt.js"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="button--grey"
-        >
-          GitHub
-        </a>
+          Play Button
+        </UiButton>
       </div>
+    </div>
+    <div class="flex space-x-2 lg:space-x-12 justify-center">
+      <UiSideBar
+        v-if="gameState === 'board' || gameState === 'question'"
+        class="w-1/3"
+      />
+      <UiBoard
+        ref="board"
+        :class="[gameState !== 'board' && 'hidden', 'w-2/3 max-w-lg']"
+      />
+      <UiQuestion
+        ref="question"
+        :class="[gameState !== 'question' && 'hidden', 'w-2/3 max-w-lg']"
+      />
     </div>
   </div>
 </template>
 
 <script>
-export default {}
+import { mapState } from 'vuex'
+
+export default {
+  computed: {
+    ...mapState({
+      gameState: (state) => state.game.currentState,
+    }),
+  },
+}
 </script>
-
-<style>
-/* Sample `apply` at-rules with Tailwind CSS
-.container {
-@apply min-h-screen flex justify-center items-center text-center mx-auto;
-}
-*/
-.container {
-  margin: 0 auto;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-}
-
-.title {
-  font-family:
-    'Quicksand',
-    'Source Sans Pro',
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    Roboto,
-    'Helvetica Neue',
-    Arial,
-    sans-serif;
-  display: block;
-  font-weight: 300;
-  font-size: 100px;
-  color: #35495e;
-  letter-spacing: 1px;
-}
-
-.subtitle {
-  font-weight: 300;
-  font-size: 42px;
-  color: #526488;
-  word-spacing: 5px;
-  padding-bottom: 15px;
-}
-
-.links {
-  padding-top: 15px;
-}
-</style>

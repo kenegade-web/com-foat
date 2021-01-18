@@ -48,10 +48,7 @@ export default {
   /*
    ** Plugins to load before mounting the App
    */
-  plugins: [
-    // 'plugins/numberFormat.js',
-    'plugins/arrayShuffler.js',
-  ],
+  plugins: [],
   /*
    ** Auto import components
    ** See https://nuxtjs.org/api/configuration-components
@@ -59,18 +56,6 @@ export default {
   components: {
     dirs: [
       '~/components',
-      {
-        path: '~/components/screens',
-        prefix: 'Screens',
-      },
-      {
-        path: '~/components/screens/outro',
-        prefix: 'ScreensOutro',
-      },
-      {
-        path: '~/components/screens/intro',
-        prefix: 'ScreensIntro',
-      },
       {
         path: '~/components/ui',
         prefix: 'Ui',
@@ -80,13 +65,7 @@ export default {
   /*
    ** Nuxt.js dev-modules
    */
-  buildModules: [
-    // // Doc: https://github.com/nuxt-community/eslint-module
-    // '@nuxtjs/eslint-module',
-    // Doc: https://github.com/nuxt-community/nuxt-tailwindcss
-    // ['@nuxtjs/pwa', { workbox: false }],
-    '@nuxtjs/tailwindcss',
-  ],
+  buildModules: ['@sutura/nuxt-pixel-loader', '@nuxtjs/tailwindcss'],
   /*
    ** Nuxt.js modules
    */
@@ -96,7 +75,6 @@ export default {
     '@nuxtjs/axios',
     'nuxt-password-protect',
     '@nuxtjs/dotenv',
-    '~/modules/integrations.js',
   ],
   /*
    **use Content directory

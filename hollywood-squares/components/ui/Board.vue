@@ -1,0 +1,36 @@
+<template>
+  <div class="grid grid-cols-3 gap-2">
+    <UiCard v-for="(card, index) in cards" :key="index" :card="card" />
+  </div>
+</template>
+<script>
+import { mapState } from 'vuex'
+
+export default {
+  computed: {
+    ...mapState({
+      cards: (state) => state.board.cards,
+    }),
+  },
+  methods: {
+    shuffleCards() {
+      const cards = [...this.cards]
+
+      for (let i = cards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1))
+        const temp = cards[i]
+        cards[i] = cards[j]
+        cards[j] = temp
+      }
+
+      const centerCardIndex = cards.findIndex((card) => card.id === 5)
+
+      const centerCard = cards[centerCardIndex]
+      cards[centerCardIndex] = cards[4]
+      cards[4] = centerCard
+
+      this.$store.commit('board/setCards', cards)
+    },
+  },
+}
+</script>
