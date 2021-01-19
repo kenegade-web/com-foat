@@ -21,8 +21,9 @@
         :class="[gameState !== 'board' && 'hidden', 'w-2/3 max-w-lg']"
       />
       <UiQuestion
+        v-if="gameState === 'question'"
         ref="question"
-        :class="[gameState !== 'question' && 'hidden', 'w-2/3 max-w-lg']"
+        :class="'w-2/3 max-w-lg'"
       />
     </div>
   </div>

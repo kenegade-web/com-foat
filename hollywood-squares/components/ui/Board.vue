@@ -12,6 +12,9 @@ export default {
       cards: (state) => state.board.cards,
     }),
   },
+  mounted() {
+    console.log('started game', this.cards)
+  },
   methods: {
     shuffleCards() {
       const cards = [...this.cards]

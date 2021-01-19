@@ -51,7 +51,7 @@ import { mapState } from 'vuex'
 export default {
   data() {
     return {
-      showOverlay: true,
+      showOverlay: false,
     }
   },
   computed: {
@@ -59,7 +59,9 @@ export default {
       card: (state) => state.game.selectedCard,
     }),
   },
-  mounted() {},
+  mounted() {
+    console.log('mounted')
+  },
   methods: {
     answer(answer) {
       this.$store.commit('game/setState', 'board')
