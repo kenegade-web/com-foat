@@ -3,11 +3,12 @@
     <div class="w-full relative h-76 mt-16">
       <client-only>
         <vimeo-player
+          v-if="vimeoId"
           ref="player"
           :player-width="630"
           class="absolute left-0 top-0"
           controls="false"
-          :video-id="501936651"
+          :video-id="vimeoId"
           @ended="mode = 'answer'"
         />
       </client-only>
@@ -90,7 +91,15 @@ export default {
       if (this.answerType) {
         return this.card.responses[this.randomQuestionId][this.answerType][
           this.randomSenarioId
-        ]
+        ].text
+      }
+      return null
+    },
+    vimeoId() {
+      if (this.answerType) {
+        return this.card.responses[this.randomQuestionId][this.answerType][
+          this.randomSenarioId
+        ].videoId
       }
       return null
     },
