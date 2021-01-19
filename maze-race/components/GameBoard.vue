@@ -327,7 +327,31 @@ export default {
                     in_grid &&
                     to_cell !== WALL &&
                     (disallow === undefined || to_cell !== disallow);
-                if (success) thing.next({...p, [p.axis]: p[p.axis] + p.delta });
+                // if (success) thing.next({...p, [p.axis]: p[p.axis] + p.delta });
+                // help make turns easier.  if you're unable to make the attempted move
+                    // because it's blocked, but you would have been able to make it from your
+                    // previous location, allow the move as if from the previous location
+                    if (thing === pacman && to_cell === WALL && p.prev) {
+                        const to_row = p.axis === "row" ? p.prev.row + p.delta : p.prev.row;
+                        const to_col = p.axis === "col" ? p.prev.col + p.delta : p.prev.col;
+                        const to_cell = (grid[to_row] || [])[to_col];
+                        const in_grid = between(to_row, 0, ROWS) && between(to_col, 0, COLS);
+                        const success =
+                        in_grid &&
+                        to_cell !== WALL &&
+                        (disallow === undefined || to_cell !== disallow);
+                        if (success) {
+                        merge_in(thing, {
+                            ...p.prev,
+                            [p.axis]: p.prev[p.axis] + p.delta,
+                            prev: null,
+                        });
+                        return { success, to_row, to_col };
+                        }
+                    }
+                    const prev = { row: p.row, col: p.col };
+                    if (success) thing.next({ ...p, [p.axis]: p[p.axis] + p.delta, prev });
+
                 return { success, to_row, to_col };
             };
 
@@ -607,7 +631,7 @@ export default {
             this.playAudio('music')
             this.countdown = false
             this.isPaused = false
-            this.gameTimer = setInterval(this.goGame, 90)
+            this.gameTimer = setInterval(this.goGame, 75)
         },
         goGame(){
             if(!this.isPaused)
