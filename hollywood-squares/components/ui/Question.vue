@@ -31,7 +31,7 @@
       <div class="relative z-10 w-2/3 mx-auto my-auto">
         <div class="uppercase text-blue-300">Answer</div>
         <div class="text-white text-2xl">
-          {{ card.question }}
+          <!-- {{ card.question }} -->
         </div>
         <div class="space-y-2 mt-5 text-2xl">
           <UiButton class="w-56 mx-auto" @click.native="answer('agree')">
