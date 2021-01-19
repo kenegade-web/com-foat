@@ -2,7 +2,7 @@ export default () => ({
   cards: [
     {
       id: 1,
-      name: 'Jane Doe',
+      name: 'John Doe',
       title: 'Title',
       question:
         'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum consectetur adipiscing elit.',

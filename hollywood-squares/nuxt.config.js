@@ -48,7 +48,7 @@ export default {
   /*
    ** Plugins to load before mounting the App
    */
-  plugins: [],
+  plugins: [{ src: `~plugins/vimeo-player` }],
   /*
    ** Auto import components
    ** See https://nuxtjs.org/api/configuration-components
@@ -97,5 +97,7 @@ export default {
    ** Build configuration
    ** See https://nuxtjs.org/api/configuration-build/
    */
-  build: {},
+  build: {
+    vendor: ['vue-vimeo-player'],
+  },
 }
