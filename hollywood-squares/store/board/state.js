@@ -113,6 +113,16 @@ export default () => ({
             2: 'Lucius says, “win more Xchange points.”',
           },
         },
+        8: {
+          correct: {
+            1: 'Oh, that’s true! I mean, XOE was built to mirror the customer’s experience online, making it easier for everyone to do business with us.  Yeah, uh-huh, that’s true.',
+            2: 'Lucius says, “True. XOE was built to mirror the customer’s experience online”',
+          },
+          incorrect: {
+            1: 'Oh false.  Yeah, XOE is CSG, just flipped around. I mean you still have to figure out all the codes, the services, the products. False.  ',
+            2: 'Lucius says, “False. You still have to figure out all the codes, the services and the products.”',
+          },
+        },
       },
     },
     {
@@ -138,6 +148,16 @@ export default () => ({
           incorrect: {
             1: 'True. There’s totally nothing different between scheduling an order between XOE and CSG.  ',
             2: 'Tobi says, “True. There’s  nothing different between scheduling an in XOE and CSG.”',
+          },
+        },
+        8: {
+          correct: {
+            1: 'True! XOE was built to mirror the online customer shopping experience, which makes it easier for everyone to follow along, reference, and talk about.',
+            2: 'Tobi says, “True. XOE was built to mirror the online customer shopping experience.”',
+          },
+          incorrect: {
+            1: 'False: XOE looks a lot like CSG and Einstein, which means you still have to sort through lots of codes for products and services.',
+            2: 'Tobi says, “False. XOE looks a lot like CSG and Einstein.”',
           },
         },
       },
@@ -182,6 +202,16 @@ export default () => ({
           incorrect: {
             1: 'Easy question. This is true. There’s absolutely no difference in scheduling an order in XOE vs CSG.',
             2: 'Jessica says, “True. There’s absolutely no difference in scheduling an order in XOE vs CSG.”',
+          },
+        },
+        9: {
+          correct: {
+            1: 'False. XOE actually drives self-sufficiency and gives us flexibility back so we can complete tasks we would otherwise have needed help from our teammates to do.',
+            2: 'Jessica says, “False. XOE drives self-sufficiency.”',
+          },
+          incorrect: {
+            1: 'Unfortunately, it’s true. XOE was built separate from all of our other tools.',
+            2: 'Jessica says, “True. XOE was built separate from all of our other tools.”',
           },
         },
       },
