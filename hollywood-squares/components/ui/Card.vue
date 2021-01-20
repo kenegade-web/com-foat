@@ -1,12 +1,21 @@
 <template>
   <div
-    class="relative animate__animated animate__flipInY bg-red-500 my-auto mx-auto w-36 lg:w-40 border-4 hover:border-blue-500 cursor-pointer border-black"
+    :class="[
+      !isAnswered && 'hover:border-blue-500 cursor-pointer',
+      'relative animate__animated animate__flipInY my-auto mx-auto w-36 lg:w-40 border-4  border-black bg-black',
+    ]"
     @click="answerCard"
   >
-    <img class="w-full" :src="`imgs/avatars/${card.id}.jpg`" />
+    <img
+      :class="[isAnswered && 'opacity-25', 'w-full']"
+      :src="`imgs/avatars/${card.id}.jpg`"
+    />
     <div class="absolute bottom-0 flex w-full">
       <div
-        class="title flex relative mx-auto bg-white border-2 border-black leading-none py-1 px-3 text-center"
+        :class="[
+          isAnswered && 'opacity-25',
+          'title flex relative mx-auto bg-white border-2 border-black leading-none py-1 px-3 text-center',
+        ]"
       >
         <div class="my-auto">
           <div>{{ card.name }}</div>
@@ -24,10 +33,18 @@ export default {
       required: true,
     },
   },
+  data() {
+    return {
+      isAnswered: false,
+    }
+  },
   methods: {
     answerCard() {
-      this.$store.commit('game/setSelectedCard', { ...this.card })
-      this.$store.commit('game/setState', 'question')
+      if (!this.isAnswered) {
+        this.isAnswered = true
+        this.$store.commit('game/setSelectedCard', { ...this.card })
+        this.$store.commit('game/setState', 'question')
+      }
     },
   },
 }

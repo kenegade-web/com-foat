@@ -12,6 +12,15 @@ export default {
       cards: (state) => state.board.cards,
     }),
   },
+  mounted() {
+    const possibleQuestions = []
+
+    for (let i = 0; i < this.cards.length; i++) {
+      possibleQuestions.push(Object.keys(this.cards[i].responses))
+    }
+
+    console.log('started game', possibleQuestions)
+  },
   methods: {
     shuffleCards() {
       const cards = [...this.cards]

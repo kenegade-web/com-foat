@@ -17,7 +17,8 @@
         "core-js": "^3.6.5",
         "cross-env": "^7.0.2",
         "nuxt": "^2.14.7",
-        "tailwindcss-animatecss": "^1.0.7"
+        "tailwindcss-animatecss": "^1.0.7",
+        "vue-vimeo-player": "^0.1.1"
     },
     "devDependencies": {
         "@nuxtjs/dotenv": "^1.4.1",
