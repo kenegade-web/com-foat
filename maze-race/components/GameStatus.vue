@@ -50,7 +50,6 @@
                 this.setInterstitial()
             })
         },
-        
         data(){
             return{
                 isHidden:false,
@@ -76,7 +75,7 @@
         methods:{
             exitStatus(){
                 this.exiting = true
-                this.$parent.playAudio('music')
+                this.roundEnd ? null : this.$parent.playAudio('music')
                 clearInterval(this.countdown)
                 setTimeout(() => {
                     this.$emit('statusClicked')

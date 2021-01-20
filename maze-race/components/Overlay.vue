@@ -13,9 +13,10 @@
             </div>
             <div class="flex justify-center text-white w-full" >
                 <div class="flex my-auto w-full justify-evenly max-w-5xl">
-                   <div class=" w-1/3 p-4"><img class="instructions mx-auto px-4 lg:px-0 w-full" style="max-width:300px;" src="imgs/instructions/how-to-workday-1.png" alt=""></div>
-                   <div class="w-1/3 p-4"><img class="instructions mx-auto px-4 lg:px-0 w-full" style="max-width:300px;" src="imgs/instructions/how-to-workday-2.png" alt=""></div>
-                   <div class="w-1/3 animated  fadeInRight p-4"><img class="instructions mx-auto px-4 lg:px-0 w-full" style="max-width:300px;" src="imgs/instructions/how-to-workday-3.png" alt=""></div>
+                   <div class=" w-1/4 lg:pr-4"><img class="instructions mx-auto px-4 lg:px-0 w-full" style="max-width:300px;" src="imgs/instructions/how-to-workday-1.png" alt=""></div>
+                   <div class="w-1/4 lg:pr-4"><img class="instructions mx-auto px-4 lg:px-0 w-full" style="max-width:300px;" src="imgs/instructions/how-to-workday-2.png" alt=""></div>
+                   <div class="w-1/4 lg:pr-4"><img class="instructions mx-auto px-4 lg:px-0 w-full" style="max-width:300px;" src="imgs/instructions/how-to-workday-3.png" alt=""></div>
+                   <div class="w-1/4 lg:pr-4 animated fadeInRight"><img class="instructions mx-auto px-4 lg:px-0 w-full" style="max-width:300px;" src="imgs/instructions/how-to-workday-4.png" alt=""></div>
                 </div>
             </div>
         </div>

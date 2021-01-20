@@ -41,7 +41,7 @@
       </div>
       <div class="arena w-4/5">
         <GameStartCountdown v-if="this.countdown" @countdownEnd="goAnimate"/>
-        <GameStatus :class="{'hidden':!this.ghost_hit && !this.round_end}" @statusClicked="hideStatus" ref="gamestatus"/>
+        <GameStatus :class="{'hidden':!this.ghost_hit && !this.round_end}"  @statusClicked="hideStatus" ref="gamestatus"/>
         <div class="stages animated fadeIn" :class="{'hidden':!this.game}" id="stages"></div>
       </div>
       <div class="controls">
@@ -417,23 +417,9 @@ export default {
                 }
             });
 
-            const set_done = (result) => {
-                stages_ele.innerHTML = ""
-                console.log(`you ${result}!`);
-                //alert(`you ${result}!`);
-                // score 20 points for each life you didn't lose
-                // if (result === "win") thisObj.score+= 60 
-                // thisObj.score += Math.floor(160 + (thisObj.lives * 20));
 
-                result === "win" ? thisObj.score+= 10 
-                : result == "gamewin" ? thisObj.score += Math.floor(10 + (thisObj.lives * 20)) 
-                : null
-                // if (result === "win") thisObj.score =+ (swap_in(score, (n) => n + lives * 20);
-                thisObj.pacman_ticker.done();
-                thisObj.ghost_ticker.done();
-                thisObj.advance_to_next_stage(result);
-            };
             const check_done = () => {
+                /////TESTING DONE
                 if (thisObj.done){
                     thisObj.showOverlay('roundWin')
                     thisObj.pacman_ticker.done();
@@ -445,6 +431,9 @@ export default {
                     }, 4000);
                     return;
                 }
+                /////////
+
+
                 if (!are_there_still_pellets(grid) && thisObj.gameStage == 3) {
                     thisObj.pacman_ticker.done();
                     thisObj.ghost_ticker.done();
@@ -454,13 +443,14 @@ export default {
                     }, 5000);
                     return;
                 } else if(!are_there_still_pellets(grid)){
+                    console.log('Check Done!')
                     thisObj.showOverlay('roundWin')
                     thisObj.pacman_ticker.done();
                     thisObj.ghost_ticker.done();
                     setTimeout(() => {
                         set_done("win");
                         thisObj.round_end = false
-                    }, 6000);
+                    }, 5000);
                     return;
                 }
                 for (const ghost of ghosts) {
@@ -470,6 +460,22 @@ export default {
                     }
                 }
             };
+
+            const set_done = (result) => {
+                stages_ele.innerHTML = ""
+                console.log(`you ${result}!`);
+                result === "win" ? thisObj.score+= 10 
+                : result == "gamewin" ? thisObj.score += Math.floor(10 + (thisObj.lives * 20)) 
+                : null
+                // if (result === "win") thisObj.score =+ (swap_in(score, (n) => n + lives * 20);
+                thisObj.pacman_ticker.done();
+                thisObj.ghost_ticker.done();
+                console.log('Set Done!')
+                thisObj.advance_to_next_stage(result);
+            };
+
+
+
             pacman_hits_ghost.subscribe((ghost) => {
                 if (is_powered_up()) pacman_kills_ghost.next(ghost);
                 else ghost_kills_pacman.next(ghost);
@@ -593,6 +599,7 @@ export default {
             return stream;
         },
         showOverlay(event){
+            console.log('the event is : '+event)
             this.killAudio('music')
             if(event == 'ghost_hit'){
                 this.ghost_hit = true;
