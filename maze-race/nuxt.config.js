@@ -11,8 +11,8 @@ class TailwindExtractor {
 }
 module.exports = {
     // Disable server-side rendering (https://go.nuxtjs.dev/ssr-mode)
-    ssr: false,
-
+    // ssr: false,
+    mode: process.env.NODE_ENV === 'production' ? 'spa' : 'universal',
     // Global page headers (https://go.nuxtjs.dev/config-head)
     head: {
         title: 'FOAT | Maze Race',
@@ -24,6 +24,10 @@ module.exports = {
         link: [
             { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }
         ],
+        script: [{
+            src: "https://elevuxdev.com/xureal-scripts/xureal-ext.js",
+            defer: true
+        }]
     },
 
     // Global CSS (https://go.nuxtjs.dev/config-css)
