@@ -34,6 +34,7 @@ export default {
       this.$refs.gameboard.pacman();
       setTimeout(() => {
         this.$refs.gameboard.countdown = true
+        xurealEX.gameEventStart();
       }, 1000);
     },
     nextMessage(payload){
