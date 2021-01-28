@@ -1,18 +1,19 @@
 <template>
   <div v-if="card" class="relative">
-    <div class="w-full relative h-76 mt-16">
+    <div class="w-full relative h-76 ">
       <client-only>
         <vimeo-player
           v-if="vimeoId"
           ref="player"
-          :player-width="630"
+          :player-width="500"
+          :player-height="500"
           class="absolute left-0 top-0"
           controls="false"
           :video-id="vimeoId"
           @ended="mode = 'answer'"
         />
       </client-only>
-      <div class="absolute bottom-0 flex w-full -mb-16 ml-16">
+      <!-- <div class="absolute bottom-0 flex w-full ml-16">
         <div
           class="title flex relative mx-auto bg-white border-4 border-black leading-none py-2 px-10 text-center"
         >
@@ -21,7 +22,7 @@
             <div class="text-2xl italic text-sm">{{ card.title }}</div>
           </div>
         </div>
-      </div>
+      </div> -->
     </div>
 
     <div
