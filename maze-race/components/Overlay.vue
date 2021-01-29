@@ -110,16 +110,21 @@
                     this.exiting = true
                     setTimeout(() => {
                         this.overlayStage=''
-                        // this.isHidden = true
-                        //this.$emit('overlay-clicked')
                     }, 1000);
                 }
-                else{
+                else if(this.gameStage == 1){
                     this.exiting = true
                     setTimeout(() => {
                         this.overlayStage=''
                         // this.isHidden = true
-                        this.$emit('startGame')
+                        this.$emit('goGame', 'start')
+                    }, 1000);
+                } else {
+                    this.exiting = true
+                    setTimeout(() => {
+                        this.overlayStage=''
+                        // this.isHidden = true
+                        this.$emit('goGame', 'next')
                     }, 1000);
                 }
                 //this.$parent.$parent.$refs.audioModule.playAudio('click');
@@ -130,7 +135,6 @@
                     this.overlayStage = 'roundEnd'
                 } else {
                     this.overlayStage = 'gameEnd'
-                    console.log(this.score+ ", " + this.gameStage)
                     xurealEX.gameEventOver(this.score, this.gameStage, 3);
                 }
                 this.exiting = false

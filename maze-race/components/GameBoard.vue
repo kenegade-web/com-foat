@@ -102,7 +102,6 @@ export default {
         //requestAnimationFrame(this.frame);
     this.pacman = 
       async() => {
-        xurealEX.gameEventStart();
         this.done = false;
         this.isPaused = true;
         const swap_in = (sub, map) => sub.next(map(sub.deref()));
