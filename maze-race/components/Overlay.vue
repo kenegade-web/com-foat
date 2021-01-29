@@ -130,6 +130,7 @@
                     this.overlayStage = 'roundEnd'
                 } else {
                     this.overlayStage = 'gameEnd'
+                    xurealEX.gameEventOver(score);
                 }
                 this.exiting = false
                 this.entering = true
