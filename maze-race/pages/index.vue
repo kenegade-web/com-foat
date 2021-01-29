@@ -2,7 +2,7 @@
 
   <div class="wrap">
     <UiAudioModule ref="audio" :audioTracks="this.audioTracks.audioTracks"/>
-    <Overlay ref="overlay" @overlay-clicked="nextFrame" @reset="resetGame"></Overlay>
+    <Overlay ref="overlay" @startGame="startGame" @reset="resetGame"></Overlay>
     <GameBoard  ref="gameboard" :model="gameModel" @showOverlay="nextMessage"  />
   </div>
 </template>
@@ -28,13 +28,12 @@ export default {
     }
   },
   methods:{
-    nextFrame(){
+    startGame(){
       // console.log('stage:'+this.stage)
       this.$refs.gameboard.game = true
       this.$refs.gameboard.pacman();
       setTimeout(() => {
         this.$refs.gameboard.countdown = true
-        xurealEX.gameEventStart();
       }, 1000);
     },
     nextMessage(payload){
@@ -45,7 +44,7 @@ export default {
       this.$refs.gameboard.gameStage = 1
       this.$refs.gameboard.score = 0
       this.$refs.gameboard.lives = 3
-      this.nextFrame()
+      this.startGame()
     },
     playAudio(audioClip){
       this.$refs.audio.playAudio(audioClip)

@@ -111,7 +111,7 @@
                     setTimeout(() => {
                         this.overlayStage=''
                         // this.isHidden = true
-                        this.$emit('overlay-clicked')
+                        //this.$emit('overlay-clicked')
                     }, 1000);
                 }
                 else{
@@ -119,7 +119,7 @@
                     setTimeout(() => {
                         this.overlayStage=''
                         // this.isHidden = true
-                        this.$emit('overlay-clicked')
+                        this.$emit('startGame')
                     }, 1000);
                 }
                 //this.$parent.$parent.$refs.audioModule.playAudio('click');
