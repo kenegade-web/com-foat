@@ -45,7 +45,7 @@ export default {
       this.$refs.gameboard.gameStage = 1
       this.$refs.gameboard.score = 0
       this.$refs.gameboard.lives = 3
-      this.startGame('start')
+      this.goGame('start')
     },
     playAudio(audioClip){
       this.$refs.audio.playAudio(audioClip)
