@@ -2,6 +2,9 @@ export default {
   setState(state, newState) {
     state.currentState = newState
   },
+  setScore(state, newState) {
+    state.score = newState
+  },
   setSelectedCard(state, newState) {
     state.selectedCard.card = newState
 

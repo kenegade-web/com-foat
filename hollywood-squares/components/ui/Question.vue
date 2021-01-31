@@ -5,22 +5,13 @@
         <vimeo-player
           v-if="vimeoId"
           ref="player"
-          :player-width="500"
-          :player-height="500"
+          :player-width="vimeoDimensions"
+          :player-height="vimeoDimensions"
           controls="false"
           :video-id="vimeoId"
           @ended="mode = 'answer'"
         />
       </client-only>
-      <div class="absolute bottom-0 flex w-full">
-        <div
-          class="title flex relative mx-auto bg-white border-4 border-black leading-none py-2 px-10 text-center"
-        >
-          <div class="my-auto">
-            <div class="text-4xl font-bold">{{ card.card.name }}</div>
-          </div>
-        </div>
-      </div>
     </div>
 
     <div
@@ -50,10 +41,10 @@
           {{ response }}
         </div>
         <div class="space-y-2 mt-5 text-2xl">
-          <UiButton class="w-56 mx-auto" @click.native="answer('agree')">
+          <UiButton class="w-56 mx-auto" @click.native="answer('correct')">
             AGREE
           </UiButton>
-          <UiButton class="w-56 mx-auto" @click.native="answer('disagree')">
+          <UiButton class="w-56 mx-auto" @click.native="answer('incorrect')">
             DISAGREE
           </UiButton>
         </div>
@@ -67,6 +58,7 @@ import { mapState } from 'vuex'
 export default {
   data() {
     return {
+      vimeoDimensions: 500,
       mode: 'statement',
       randomQuestionId: null,
       randomSenarioId: null,
@@ -105,6 +97,13 @@ export default {
   },
   methods: {
     answer(answer) {
+      const currentScore = this.$store.state.game.score
+      if (answer === this.card.answerType) {
+        console.log('you guessed correctly')
+        this.$store.commit('game/setScore', currentScore + 10)
+      } else {
+        console.log('you guessed wrong')
+      }
       this.$store.commit('game/setState', 'board')
     },
   },
