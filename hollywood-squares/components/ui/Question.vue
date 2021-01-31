@@ -1,40 +1,38 @@
 <template>
-  <div v-if="card" class="relative">
-    <div class="w-full relative h-76">
+  <div v-if="card" class="relative flex">
+    <div style="height: 500px; width: 500px">
       <client-only>
         <vimeo-player
           v-if="vimeoId"
           ref="player"
           :player-width="500"
           :player-height="500"
-          class="absolute left-0 top-0"
           controls="false"
           :video-id="vimeoId"
           @ended="mode = 'answer'"
         />
       </client-only>
-      <!-- <div class="absolute bottom-0 flex w-full ml-16">
+      <div class="absolute bottom-0 flex w-full">
         <div
           class="title flex relative mx-auto bg-white border-4 border-black leading-none py-2 px-10 text-center"
         >
           <div class="my-auto">
-            <div class="text-4xl font-bold">{{ card.name }}</div>
-            <div class="text-2xl italic text-sm">{{ card.title }}</div>
+            <div class="text-4xl font-bold">{{ card.card.name }}</div>
           </div>
         </div>
-      </div> -->
+      </div>
     </div>
 
     <div
       v-if="mode === 'statement'"
-      class="flex absolute top-0 w-full h-full ml-4"
-      style="width: 600px"
+      class="flex absolute top-0 w-full h-full"
+      style="width: 500px"
     >
       <div class="absolute bg-black w-full h-full opacity-75"></div>
       <div class="px-12 relative z-10 mx-auto my-auto">
         <div class="space-y-2 mt-5 text-2xl">
           <UiButton class="w-56 mx-auto" @click.native="mode = 'video'">
-            CONTINUE
+            PLAY
           </UiButton>
         </div>
       </div>
@@ -42,8 +40,8 @@
 
     <div
       v-if="mode === 'answer'"
-      class="flex absolute top-0 w-full h-full ml-4"
-      style="width: 600px"
+      class="flex absolute top-0 w-full h-full"
+      style="width: 500px"
     >
       <div class="absolute bg-black w-full h-full opacity-75"></div>
       <div class="px-12 relative z-10 mx-auto my-auto">
@@ -77,18 +75,18 @@ export default {
   },
   computed: {
     response() {
-      if (this.answerType) {
-        return this.card.responses[this.randomQuestionId][this.answerType][
-          this.randomSenarioId
-        ].text
+      if (this.card.answerType) {
+        return this.card.card.responses[this.card.randomQuestionId][
+          this.card.answerType
+        ][this.card.randomSenarioId].text
       }
       return null
     },
     vimeoId() {
-      if (this.answerType) {
-        return this.card.responses[this.randomQuestionId][this.answerType][
-          this.randomSenarioId
-        ].videoId
+      if (this.card.answerType) {
+        return this.card.card.responses[this.card.randomQuestionId][
+          this.card.answerType
+        ][this.card.randomSenarioId].videoId
       }
       return null
     },

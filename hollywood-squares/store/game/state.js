@@ -1,6 +1,6 @@
 export default () => ({
   currentState: 'loading',
-  score: 100,
+  score: 0,
   selectedCard: {
     card: null,
     randomQuestionId: null,
