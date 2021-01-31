@@ -34,7 +34,17 @@ export default {
   computed: {
     ...mapState({
       score: (state) => state.game.score,
+      questions: (state) => state.game.questions,
+      card: (state) => state.game.selectedCard,
     }),
+    statement() {
+      if (this.answerType) {
+        return this.questions.find(
+          (question) => question.id === this.randomQuestionId
+        ).statement
+      }
+      return null
+    },
   },
 }
 </script>

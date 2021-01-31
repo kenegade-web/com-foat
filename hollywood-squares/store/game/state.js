@@ -1,7 +1,12 @@
 export default () => ({
   currentState: 'loading',
   score: 100,
-  selectedCard: null,
+  selectedCard: {
+    card: null,
+    randomQuestionId: null,
+    randomSenarioId: null,
+    answerType: null,
+  },
   questions: [
     {
       id: '1',

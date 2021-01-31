@@ -1,6 +1,6 @@
 <template>
   <div v-if="card" class="relative">
-    <div class="w-full relative h-76 ">
+    <div class="w-full relative h-76">
       <client-only>
         <vimeo-player
           v-if="vimeoId"
@@ -32,10 +32,6 @@
     >
       <div class="absolute bg-black w-full h-full opacity-75"></div>
       <div class="px-12 relative z-10 mx-auto my-auto">
-        <div class="uppercase text-blue-300">Answer</div>
-        <div class="text-white text-2xl">
-          {{ statement }}
-        </div>
         <div class="space-y-2 mt-5 text-2xl">
           <UiButton class="w-56 mx-auto" @click.native="mode = 'video'">
             CONTINUE
@@ -80,14 +76,6 @@ export default {
     }
   },
   computed: {
-    statement() {
-      if (this.answerType) {
-        return this.questions.find(
-          (question) => question.id === this.randomQuestionId
-        ).statement
-      }
-      return null
-    },
     response() {
       if (this.answerType) {
         return this.card.responses[this.randomQuestionId][this.answerType][
@@ -112,21 +100,10 @@ export default {
   watch: {
     mode(newMode) {
       if (newMode === 'video') {
-        this.$refs.player.unmute()
+        this.$refs.player.mute()
         this.$refs.player.play()
       }
     },
-  },
-  mounted() {
-    const possibleQuestions = Object.keys(this.card.responses)
-    this.randomQuestionId =
-      possibleQuestions[Math.floor(Math.random() * possibleQuestions.length)]
-
-    this.randomSenarioId = Math.floor(Math.random() * 2) + 1
-
-    const answerArray = ['correct', 'incorrect']
-    this.answerType =
-      answerArray[Math.floor(Math.random() * answerArray.length)]
   },
   methods: {
     answer(answer) {
