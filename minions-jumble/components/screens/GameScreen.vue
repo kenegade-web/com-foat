@@ -189,7 +189,7 @@ export default {
     },
     setTimer() {
       const u = new Date().getTime()
-      this.t = 60000 - (u - this.timeStart) // 1:30
+      this.t = 90000 - (u - this.timeStart) // 1:30
       // this.t = 9000000 - (u - this.timeStart); // ~30min testing time
       const milliseconds = Math.floor((this.t / 10) % 100)
       const seconds = Math.floor((this.t / 1000) % 60)
