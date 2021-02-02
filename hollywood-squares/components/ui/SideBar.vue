@@ -8,9 +8,9 @@
     <div class="border-4 border-black w-full h-full p-4 z-10 relative">
       <img class="w-8/12 mx-auto" src="/imgs/logo.png" alt="" />
       <div class="mt-6 text-1xl">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vitae sed et
-        est amet adipiscing. Lorem ipsum dolor sit amet, consectetur adipiscing
-        elit. Vitae sed et est amet adipiscing.
+        <span v-if="currentState === 'question'">
+          {{ statement }}
+        </span>
       </div>
     </div>
     <div
@@ -34,7 +34,15 @@ export default {
   computed: {
     ...mapState({
       score: (state) => state.game.score,
+      questions: (state) => state.game.questions,
+      card: (state) => state.game.selectedCard,
+      currentState: (state) => state.game.currentState,
     }),
+    statement() {
+      return this.questions.find(
+        (question) => question.id === this.card.randomQuestionId
+      ).statement
+    },
   },
 }
 </script>

@@ -1,5 +1,5 @@
 <template>
-  <div class="my-auto">
+  <div class="my-auto max-w-6xl mx-auto">
     <div :class="[gameState !== 'loading' && 'hidden']" class="h-76 flex">
       <div class="my-auto mx-auto">
         <UiButton
@@ -11,14 +11,14 @@
         </UiButton>
       </div>
     </div>
-    <div class="flex space-x-2 lg:space-x-12 justify-center">
+    <div class="flex space-x-2 justify-center">
       <UiSideBar
         v-if="gameState === 'board' || gameState === 'question'"
         class="w-1/3"
       />
       <UiBoard
         ref="board"
-        :class="[gameState !== 'board' && 'hidden', 'w-2/3 max-w-lg']"
+        :class="[gameState !== 'board' && 'hidden', 'w-2/3 max-w-xl']"
       />
       <UiQuestion
         v-if="gameState === 'question'"
