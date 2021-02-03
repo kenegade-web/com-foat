@@ -4,6 +4,7 @@ export default () => ({
       id: 1,
       name: 'DeShane',
       title: 'Title',
+      state: 'incorrect',
       responses: {
         1: {
           correct: {
@@ -61,6 +62,7 @@ export default () => ({
       id: 2,
       name: 'Javier',
       title: 'Title',
+      state: null,
       responses: {
         1: {
           correct: {
@@ -118,6 +120,7 @@ export default () => ({
       id: 3,
       name: 'Jeff',
       title: 'Title',
+      state: null,
       responses: {
         2: {
           correct: {
@@ -177,6 +180,7 @@ export default () => ({
       id: 4,
       name: 'Vicki',
       title: 'Title',
+      state: null,
       responses: {
         2: {
           correct: {
@@ -210,6 +214,7 @@ export default () => ({
       id: 5,
       name: 'Lucius',
       title: 'Title',
+      state: null,
       responses: {
         3: {
           correct: {
@@ -267,6 +272,7 @@ export default () => ({
       id: 6,
       name: 'Tobi',
       title: 'Title',
+      state: null,
       responses: {
         3: {
           correct: {
@@ -352,6 +358,7 @@ export default () => ({
       id: 7,
       name: 'Rhona',
       title: 'Title',
+      state: null,
       responses: {
         4: {
           correct: {
@@ -408,6 +415,7 @@ export default () => ({
       id: 8,
       name: 'Jessica',
       title: 'Title',
+      state: null,
       responses: {
         5: {
           correct: {
@@ -465,6 +473,7 @@ export default () => ({
       id: 9,
       name: 'Vicki',
       title: 'Title',
+      state: null,
       responses: {
         6: {
           correct: {

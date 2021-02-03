@@ -98,12 +98,21 @@ export default {
   methods: {
     answer(answer) {
       const currentScore = this.$store.state.game.score
+
+      const card = { ...this.card.card }
+      let newState
+
       if (answer === this.card.answerType) {
         console.log('you guessed correctly')
         this.$store.commit('game/setScore', currentScore + 10)
+        newState = 'correct'
       } else {
         console.log('you guessed wrong')
+        newState = 'incorrect'
       }
+
+      console.log(card, newState)
+      this.$store.commit('board/setCardState', { card, newState })
       this.$store.commit('game/setState', 'board')
     },
   },
