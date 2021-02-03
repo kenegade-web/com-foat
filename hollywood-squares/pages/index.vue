@@ -43,7 +43,26 @@ export default {
   computed: {
     ...mapState({
       gameState: (state) => state.game.currentState,
+      cards: (state) => state.board.cards,
     }),
+  },
+  watch: {
+    gameState(newState) {
+      if (newState === 'computer') {
+        const self = this
+        setTimeout(function () {
+          const availableCards = self.cards.filter((card) => card.state == null)
+          const randomCard = {
+            ...availableCards[
+              Math.floor(Math.random() * availableCards.length)
+            ],
+          }
+
+          self.$store.dispatch('board/selectRandomCard', randomCard)
+          self.$store.commit('game/setState', 'board')
+        }, 2500)
+      }
+    },
   },
 }
 </script>

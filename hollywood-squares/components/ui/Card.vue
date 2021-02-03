@@ -20,7 +20,7 @@
         <div v-else-if="card.state === 'correct'" class="w-32">
           <img class="w-8 mx-auto" src="/imgs/x.png" />
         </div>
-        <div v-else-if="card.state === 'incorrect'" class="w-32">
+        <div v-else-if="card.state === 'computer'" class="w-32">
           <img class="w-8 mx-auto" src="/imgs/o.png" />
         </div>
       </div>

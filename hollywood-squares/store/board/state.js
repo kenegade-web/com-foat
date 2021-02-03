@@ -4,7 +4,7 @@ export default () => ({
       id: 1,
       name: 'DeShane',
       title: 'Title',
-      state: 'incorrect',
+      state: 'computer',
       responses: {
         1: {
           correct: {

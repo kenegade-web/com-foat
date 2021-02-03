@@ -37,7 +37,7 @@
       <div class="absolute bg-black w-full h-full opacity-75"></div>
       <div class="px-12 relative z-10 mx-auto my-auto">
         <div class="uppercase text-blue-300">Answer</div>
-        <div class="text-white text-2xl">
+        <div :class="[response.length < 250 && 'text-2xl', 'text-white']">
           {{ response }}
         </div>
         <div class="space-y-2 mt-5 text-2xl">
@@ -126,10 +126,9 @@ export default {
         newState = 'correct'
       } else {
         console.log('you guessed wrong')
-        newState = 'incorrect'
+        newState = null
       }
 
-      console.log(card, newState)
       this.$store.commit('board/setCardState', { card, newState })
       this.mode = 'return'
     },
