@@ -108,7 +108,7 @@ export default {
   watch: {
     mode(newMode) {
       if (newMode === 'video') {
-        this.$refs.player.mute()
+        this.$refs.player.unmute()
         this.$refs.player.play()
       }
     },
