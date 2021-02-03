@@ -13,12 +13,19 @@
     </div>
     <div class="flex space-x-2 justify-center">
       <UiSideBar
-        v-if="gameState === 'board' || gameState === 'question'"
+        v-if="
+          gameState === 'board' ||
+          gameState === 'question' ||
+          gameState === 'computer'
+        "
         class="w-1/3"
       />
       <UiBoard
         ref="board"
-        :class="[gameState !== 'board' && 'hidden', 'w-2/3 max-w-xl']"
+        :class="[
+          gameState !== 'board' && gameState !== 'computer' && 'hidden',
+          'w-2/3 max-w-xl',
+        ]"
       />
       <UiQuestion
         v-if="gameState === 'question'"

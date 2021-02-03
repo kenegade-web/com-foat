@@ -1,7 +1,9 @@
 <template>
   <div
     :class="[
-      card.state == null && 'hover:border-blue-500 cursor-pointer',
+      card.state == null &&
+        currentState !== 'computer' &&
+        'hover:border-blue-500 cursor-pointer',
       'relative animate__animated animate__flipInY my-auto mx-auto w-36 lg:w-48 border-4  border-black bg-black',
     ]"
     @click="answerCard"
@@ -26,6 +28,8 @@
   </div>
 </template>
 <script>
+import { mapState } from 'vuex'
+
 export default {
   props: {
     card: {
@@ -33,9 +37,14 @@ export default {
       required: true,
     },
   },
+  computed: {
+    ...mapState({
+      currentState: (state) => state.game.currentState,
+    }),
+  },
   methods: {
     answerCard() {
-      if (!this.card.state) {
+      if (!this.card.state && this.currentState !== 'computer') {
         const card = { ...this.card }
         const newState = 'selected'
         this.$store.commit('board/setCardState', { card, newState })

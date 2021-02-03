@@ -50,6 +50,24 @@
         </div>
       </div>
     </div>
+
+    <div
+      v-if="mode === 'return'"
+      class="flex absolute top-0 w-full h-full"
+      style="width: 500px"
+    >
+      <div class="absolute bg-black w-full h-full opacity-75"></div>
+      <div class="px-12 relative z-10 mx-auto my-auto">
+        <div class="space-y-2 mt-5 text-2xl">
+          <UiButton
+            class="w-56 mx-auto"
+            @click.native="$store.commit('game/setState', 'computer')"
+          >
+            NEXT
+          </UiButton>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 <script>
@@ -113,7 +131,7 @@ export default {
 
       console.log(card, newState)
       this.$store.commit('board/setCardState', { card, newState })
-      this.$store.commit('game/setState', 'board')
+      this.mode = 'return'
     },
   },
 }

@@ -11,6 +11,12 @@
         <span v-if="currentState === 'question'">
           {{ statement }}
         </span>
+        <span v-if="currentState === 'board'">
+          It's your turn! Click on a square to answer!
+        </span>
+        <span v-if="currentState === 'computer'">
+          The computer is answering...
+        </span>
       </div>
     </div>
     <div
