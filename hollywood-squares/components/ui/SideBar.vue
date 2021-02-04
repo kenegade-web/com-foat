@@ -9,10 +9,10 @@
       <img class="w-8/12 mx-auto" src="/imgs/logo.png" alt="" />
       <div class="mt-6 text-1xl">
         <span v-if="currentState === 'question'">
-          {{ statement }}
+           {{ statement }}
         </span>
         <span v-if="currentState === 'board'">
-          It's your turn! Click on a square to answer!
+            {{sidebarText}}
         </span>
         <div v-if="currentState === 'computer'" class="text-center">
           <div class="mx-auto flex">
@@ -63,6 +63,7 @@ export default {
     ...mapState({
       score: (state) => state.game.score,
       questions: (state) => state.game.questions,
+      sidebarText: (state) => state.game.sidebarText,
       card: (state) => state.game.selectedCard,
       currentState: (state) => state.game.currentState,
     }),
@@ -70,7 +71,7 @@ export default {
       return this.questions.find(
         (question) => question.id === this.card.randomQuestionId
       ).statement
-    },
+    }
   },
 }
 </script>

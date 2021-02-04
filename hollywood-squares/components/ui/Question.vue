@@ -130,6 +130,7 @@ export default {
       }
 
       this.$store.commit('board/setCardState', { card, newState })
+      this.$store.commit('game/setSidebarText', { newState })
       this.mode = 'return'
     },
   },
