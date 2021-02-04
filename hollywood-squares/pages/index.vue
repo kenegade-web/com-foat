@@ -11,12 +11,19 @@
         </UiButton>
       </div>
     </div>
-    <div class="flex space-x-2 justify-center">
+    <div
+      :class="[
+        gameState === 'loading' && 'hidden',
+        'flex space-x-2 justify-center',
+      ]"
+      style="height: 590px"
+    >
       <UiSideBar
         v-if="
           gameState === 'board' ||
           gameState === 'question' ||
-          gameState === 'computer'
+          gameState === 'computer' ||
+          gameState === 'return'
         "
         class="w-1/3"
       />
@@ -28,7 +35,7 @@
         ]"
       />
       <UiQuestion
-        v-if="gameState === 'question'"
+        v-if="gameState === 'question' || gameState === 'return'"
         ref="question"
         :class="'w-2/3 max-w-lg'"
       />

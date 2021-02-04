@@ -1,6 +1,6 @@
 <template>
   <div v-if="card" class="relative flex">
-    <div style="height: 500px; width: 500px">
+    <div style="height: 590px; width: 590px">
       <client-only>
         <vimeo-player
           v-if="vimeoId"
@@ -17,7 +17,7 @@
     <div
       v-if="mode === 'statement'"
       class="flex absolute top-0 w-full h-full"
-      style="width: 500px"
+      style="width: 590px"
     >
       <div class="absolute bg-black w-full h-full opacity-75"></div>
       <div class="px-12 relative z-10 mx-auto my-auto">
@@ -32,7 +32,7 @@
     <div
       v-if="mode === 'answer'"
       class="flex absolute top-0 w-full h-full"
-      style="width: 500px"
+      style="width: 590px"
     >
       <div class="absolute bg-black w-full h-full opacity-75"></div>
       <div class="px-12 relative z-10 mx-auto my-auto">
@@ -52,19 +52,14 @@
     </div>
 
     <div
-      v-if="mode === 'return'"
+      v-if="currentState === 'return'"
       class="flex absolute top-0 w-full h-full"
-      style="width: 500px"
+      style="width: 590px"
     >
       <div class="absolute bg-black w-full h-full opacity-75"></div>
       <div class="px-12 relative z-10 mx-auto my-auto">
-        <div class="space-y-2 mt-5 text-2xl">
-          <UiButton
-            class="w-56 mx-auto"
-            @click.native="$store.commit('game/setState', 'computer')"
-          >
-            NEXT
-          </UiButton>
+        <div class="space-y-2 mt-5 text-2xl text-white">
+          Reaction Placeholder Here
         </div>
       </div>
     </div>
@@ -76,7 +71,7 @@ import { mapState } from 'vuex'
 export default {
   data() {
     return {
-      vimeoDimensions: 500,
+      vimeoDimensions: 590,
       mode: 'statement',
       randomQuestionId: null,
       randomSenarioId: null,
@@ -103,6 +98,7 @@ export default {
     ...mapState({
       questions: (state) => state.game.questions,
       card: (state) => state.game.selectedCard,
+      currentState: (state) => state.game.currentState,
     }),
   },
   watch: {
@@ -132,6 +128,7 @@ export default {
       this.$store.commit('board/setCardState', { card, newState })
       this.$store.commit('game/setSidebarText', { newState })
       this.mode = 'return'
+      this.$store.commit('game/setState', 'return')
     },
   },
 }

@@ -9,11 +9,27 @@
       <img class="w-8/12 mx-auto" src="/imgs/logo.png" alt="" />
       <div class="mt-6 text-1xl">
         <span v-if="currentState === 'question'">
-           {{ statement }}
+          {{ statement }}
         </span>
         <span v-if="currentState === 'board'">
-            {{sidebarText}}
+          {{ sidebarText }}
         </span>
+        <div v-if="currentState === 'return'">
+          <div>Correct Answer:</div>
+          <div class="mb-3">
+            {{
+              card.card.responses[card.randomQuestionId]['correct'][
+                card.randomSenarioId
+              ].text
+            }}
+          </div>
+          <UiButton
+            class="w-56 mx-auto"
+            @click.native="$store.commit('game/setState', 'computer')"
+          >
+            NEXT
+          </UiButton>
+        </div>
         <div v-if="currentState === 'computer'" class="text-center">
           <div class="mx-auto flex">
             <svg
@@ -71,7 +87,7 @@ export default {
       return this.questions.find(
         (question) => question.id === this.card.randomQuestionId
       ).statement
-    }
+    },
   },
 }
 </script>
