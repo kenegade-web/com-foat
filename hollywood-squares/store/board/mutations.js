@@ -15,7 +15,6 @@ export default {
     const selectedCard = state.cards.find(
       (boardCard) => boardCard.id === cardId
     )
-
     selectedCard.state = newState
   },
 }

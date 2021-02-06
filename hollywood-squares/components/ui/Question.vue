@@ -41,10 +41,10 @@
           {{ response }}
         </div>
         <div class="space-y-2 mt-5 text-2xl">
-          <UiButton class="w-56 mx-auto" @click.native="answer('correct')">
+          <UiButton class="w-56 mx-auto mb-4" @click.native="answer('correct')"  color="white">
             AGREE
           </UiButton>
-          <UiButton class="w-56 mx-auto" @click.native="answer('incorrect')">
+          <UiButton class="w-56 mx-auto" @click.native="answer('incorrect')"  color="white">
             DISAGREE
           </UiButton>
         </div>
@@ -57,10 +57,8 @@
       style="width: 590px"
     >
       <div class="absolute bg-black w-full h-full opacity-75"></div>
-      <div class="px-12 relative z-10 mx-auto my-auto">
-        <div class="space-y-2 mt-5 text-2xl text-white">
-          Reaction Placeholder Here
-        </div>
+      <div class="relative z-10 mx-auto my-auto">
+          <video preload="auto" muted autoplay class="w-full" :src="`imgs/mp4s/${card.card.id}/${answerState}.mp4`" />
       </div>
     </div>
   </div>
@@ -76,6 +74,7 @@ export default {
       randomQuestionId: null,
       randomSenarioId: null,
       answerType: null,
+      answerState:null
     }
   },
   computed: {
@@ -88,6 +87,14 @@ export default {
       return null
     },
     vimeoId() {
+      if (this.card.answerType) {
+        return this.card.card.responses[this.card.randomQuestionId][
+          this.card.answerType
+        ][this.card.randomSenarioId].videoId
+      }
+      return null
+    },
+    vimeoResponseId() {
       if (this.card.answerType) {
         return this.card.card.responses[this.card.randomQuestionId][
           this.card.answerType
@@ -114,19 +121,20 @@ export default {
       const currentScore = this.$store.state.game.score
 
       const card = { ...this.card.card }
-      let newState
-
+      let newState 
       if (answer === this.card.answerType) {
         console.log('you guessed correctly')
-        this.$store.commit('game/setScore', currentScore + 10)
         newState = 'correct'
+        this.answerState = 'correct'
       } else {
         console.log('you guessed wrong')
-        newState = null
+        this.$store.commit('game/setScore', currentScore - 25)
+        newState = 'computer'
+        this.answerState = 'incorrect'
       }
 
       this.$store.commit('board/setCardState', { card, newState })
-      this.$store.commit('game/setSidebarText', { newState })
+      this.$store.commit('game/setResponseText', { newState })
       this.mode = 'return'
       this.$store.commit('game/setState', 'return')
     },

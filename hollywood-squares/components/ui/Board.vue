@@ -1,7 +1,10 @@
 <template>
-  <div class="grid grid-cols-3 gap-2">
+<div class="relative">
+   <UiCover  v-if="gameState !== 'choose' && gameState !== 'computer'"/>
+  <div class="grid grid-cols-3 gap-2" v-else>
     <UiCard v-for="(card, index) in cards" :key="index" :card="card" />
   </div>
+</div>
 </template>
 <script>
 import { mapState } from 'vuex'
@@ -10,6 +13,7 @@ export default {
   computed: {
     ...mapState({
       cards: (state) => state.board.cards,
+      gameState: (state) => state.game.gameState,
     }),
   },
   mounted() {

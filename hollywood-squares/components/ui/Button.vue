@@ -1,7 +1,25 @@
 <template>
   <div
-    class="text-center bg-blue-500 hover:bg-blue-600 transition-colors duration-200 text-white px-6 py-1 rounded-full cursor-pointer"
+    class="text-center transition-colors duration-200  px-6 pt-2 pb-1 rounded-full cursor-pointer" :class="colorClasses"
   >
     <slot />
   </div>
 </template>
+<script>
+import { mapState } from 'vuex'
+
+export default {
+  props: {
+    color: String
+  },
+  computed: {
+    colorClasses(){
+      if(this.color == 'white'){
+        return 'bg-white hover:text-blue-600 text-blue-500'
+      } else {
+        return 'bg-blue-500 hover:bg-blue-600 text-white';
+      }
+    }
+  },
+}
+</script>

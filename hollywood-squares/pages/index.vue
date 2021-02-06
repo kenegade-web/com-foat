@@ -1,5 +1,5 @@
 <template>
-  <div class="my-auto max-w-6xl mx-auto">
+  <div class="my-auto mx-auto">
     <div :class="[gameState !== 'loading' && 'hidden']" class="h-76 flex">
       <div class="my-auto mx-auto">
         <UiButton
@@ -67,7 +67,8 @@ export default {
 
           self.$store.dispatch('board/selectRandomCard', randomCard)
           self.$store.commit('game/setState', 'board')
-        }, 2500)
+          self.$store.commit('game/setGameState', 'choose')
+        }, 5000)
       }
     },
   },

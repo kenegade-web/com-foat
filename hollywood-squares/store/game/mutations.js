@@ -1,6 +1,6 @@
 export default {
-    setState(state, newState) {
-        state.currentState = newState
+    setGameState(state, newState) {
+        state.gameState = newState
     },
     setScore(state, newState) {
         state.score = newState
@@ -16,11 +16,13 @@ export default {
         state.selectedCard.answerType =
             answerArray[Math.floor(Math.random() * answerArray.length)]
     },
-    setSidebarText(state, answerEval) {
-        // console.log('responses are:' + responses)
-        const answerBool = answerEval == 'correct' ? answerEval : 'incorrect'
-        const responses = state.responses[answerBool]
-        state.sidebarText = responses[Math.floor(Math.random() * responses.length)].text
-        console.log('sidebarText is:' + state.sidebarText)
-    }
+    setResponseText(state, payload) {
+        const answerEval = payload.newState == 'correct' ? 'correct' : 'incorrect'
+        state.resultHeader = state.responses.headers[answerEval]
+        const resultResponses = state.responses[answerEval]
+        state.responseText = resultResponses[Math.floor(Math.random() * resultResponses.length)].text
+    },
+    setState(state, newState) {
+        state.currentState = newState
+    },
 }

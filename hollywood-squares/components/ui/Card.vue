@@ -50,7 +50,8 @@ export default {
         this.$store.commit('board/setCardState', { card, newState })
 
         this.$store.commit('game/setSelectedCard', { ...this.card })
-        this.$store.commit('game/setState', 'question')
+        this.$store.commit('game/setState', 'question'),
+        this.$store.commit('game/setGameState', 'question')
       }
     },
   },

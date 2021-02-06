@@ -1,6 +1,6 @@
 <template>
-  <div class="flex h-screen">
-    <div class="mx-auto my-auto w-full border-4 border-black">
+  <div class="flex h-screen bg-black">
+    <div class="mx-auto my-auto w-full bg-white">
       <UiRainbowBar />
       <Nuxt class="py-6 px-4" />
       <UiRainbowBar />
