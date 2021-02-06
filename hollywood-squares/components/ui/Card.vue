@@ -8,7 +8,7 @@
     ]"
     @click="answerCard"
   >
-    <img class="w-full" :src="`imgs/avatars/${card.id}.jpg`" :class="[cardState !== null && 'opacity-75']" />
+    <img class="w-full" :src="`imgs/avatars/${card.id}.jpg`" :class="[card.state !== null && 'opacity-75']" />
     <div class="absolute bottom-0 flex w-full">
       <div
         class="title flex relative mx-auto bg-white border-2 border-black leading-none py-1 px-3 text-center"
