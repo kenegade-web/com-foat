@@ -8,7 +8,7 @@
           style="background: linear-gradient(180deg, rgba(255, 255, 255, 0) -189.74%, #FFFFFF 70.51%), #000000;">
     </div>
     <div class="border-4 border-black w-full h-full p-4 z-10 relative">
-      <img class="w-8/12 mx-auto mt-6" src="/imgs/logo.png" alt="" />
+      <img class="w-8/12 mx-auto mt-6" src="imgs/logo.png" alt="" />
       <div class="text-sm mt-3 mb-1 text-blue font-bold" v-html="eyebrowText"></div>
       <div class="text-base font-light">
         <div  v-if="currentState === 'board'  && gameState !== 'choose'"> <!--- Introduction -->
