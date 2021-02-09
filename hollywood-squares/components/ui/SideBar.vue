@@ -4,11 +4,12 @@
     style="min-height: 500px"
   >
     <!-- eslint-disable-next-line prettier/prettier -->
-    <div class="absolute top-0 left-0 h-16 w-full" 
-          style="background: linear-gradient(180deg, rgba(255, 255, 255, 0) -189.74%, #FFFFFF 70.51%), #000000;">
+    <div 
+      class="absolute h-24 left-0 top-0 w-full" 
+      style="background: linear-gradient(180deg, rgb(251 251 251) 0%, rgb(255 255 255) 50%);">
     </div>
     <div class="border-4 border-black w-full h-full p-4 z-10 relative">
-      <img class="w-8/12 mx-auto mt-6" src="imgs/logo.png" alt="" />
+      <img class="mt-2 mx-auto w-3/5" src="imgs/logo.png" alt="" />
       <div class="text-sm mt-3 mb-1 text-blue font-bold" v-html="eyebrowText"></div>
       <div class="text-base font-light">
         <div  v-if="currentState === 'board'  && gameState !== 'choose'"> <!--- Introduction -->
@@ -26,7 +27,32 @@
             NEXT
           </UiButton>
         </div>  <!--- ///Introduction -->
-        <span class="text-2xl" v-if="currentState === 'question'" v-html="statement"/> <!--- Question Span -->
+        <div class="text-2xl" v-if="currentState === 'question' && gameState !== 'wager'" v-html="statement"/> <!--- Question Span -->
+
+        <h1 class="font-bold mb-4 mt-16 text-2xl text-blue-600 text-center" v-if="showBonusPrep">Preparing Bonus Question</h1> 
+        <div class="mx-auto flex" v-if="showBonusPrep">
+          <svg
+            class="mx-auto animate-spin h-12 w-12 text-blue-700"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <circle
+              class="opacity-25"
+              cx="12"
+              cy="12"
+              r="10"
+              stroke="currentColor"
+              stroke-width="4"
+            ></circle>
+            <path
+              class="opacity-75"
+              fill="currentColor"
+              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+            ></path>
+          </svg>
+        </div>
+        <div class="text-2xl mt-16 animate__animated animate__fadeIn text-center" v-if="currentState === 'question' && gameState == 'wager'" v-html="bonusQuestion"/> <!--- Question Span -->
         <div  v-if="currentState === 'board' && gameState == 'choose'"> <!--- Selection Span -->
           <span class="block text-center text-3xl  font-bold mt-24" v-html="sideBarBodyText"></span>
         </div>
@@ -35,12 +61,19 @@
             {{ responseText }}
           </div>
           <h1 class="mb-16 text-2xl text-center" v-html="resultHeader"/> 
-          <UiButton
+           <UiButton v-if="gameState !== 'wager'"
             class="w-56 mx-auto"
             @click.native="$store.commit('game/setState', 'computer'), $store.commit('game/setGameState', 'computer')"
           >
             NEXT
           </UiButton>
+          <UiButton v-else
+            class="w-56 mx-auto"
+            @click.native="$store.commit('game/setState', 'gameover')"
+          >
+            NEXT
+          </UiButton>
+
         </div>
         <div v-if="currentState === 'computer'" class="text-center">
           <span class="block text-center text-3xl font-bold mt-24" v-html="sideBarBodyText"></span>
@@ -66,6 +99,10 @@
               ></path>
             </svg>
           </div>
+        </div>
+        <div v-if="currentState === 'bonus'">
+          <div v-html="sideBarBodyText"/>
+          <UiWager v-if="gameState === 'wager'"/>
         </div>
       </div>
     </div>
@@ -95,8 +132,10 @@ export default {
       gameText: (state) => state.game.gameText,
       gameState: (state) => state.game.gameState,
       questions: (state) => state.game.questions,
+      bonusQuestion: (state) => state.board.selectedBonusQuestion.statement,
       responseText: (state) => state.game.responseText,
       resultHeader: (state) => state.game.resultHeader,
+      showBonusPrep: (state) => state.game.showBonusPrep,
       score: (state) => state.game.score,
     }),
     statement() {

@@ -2,13 +2,15 @@ export default () => ({
     currentState: 'loading',
     gameState: 'intro',
     score: 150,
+    wager: 0,
     gameText: {
         intro: '<strong class="font-bold text-1xl"> X’ s & O’ s is easy to play and you can earn up to 300 miles! <br/> <br/> </strong> Just like the iconic NBC show Hollywood Squares, select a square and you’ll be given a question and a video answer from one of our experts. Just choose whether you AGREE or DISAGREE with the leader’s response. Answer correctly and X gets the square! But answer incorrectly, and O gets the square.',
         instructions: '<strong class="font-bold text-1xl"> How to Win <br/> <br/> </strong>Each player starts with 150 miles, but you lose 25 miles for each wrong answer. Get 3 X’s in a row across, up/down or diagonally to win 75 miles, plus a bonus question to earn even more! But if you get 3 O’s first … well, that’s what second chances are for.',
         choose: 'It\'s your turn.<br/>Pick a square!',
         computer: 'Circle is taking their turn.',
         gameWin: 'Play again to test your knowledge with new and different questions about XOE. Are you up for the eXperience?',
-        gameLoss: 'Remember, you can earn up to 300 miles! So let’s take another shot and prove just how much of an XOE eXpert you can be. And don’t forget, the questions change with every game.'
+        gameLoss: 'Remember, you can earn up to 300 miles! So let’s take another shot and prove just how much of an XOE eXpert you can be. And don’t forget, the questions change with every game.',
+        wager: ''
     },
     responseText: 'This is the response text',
     eyebrowText: {
@@ -16,7 +18,8 @@ export default () => ({
         instructions: 'INSTRUCTIONS',
         question: 'QUESTION',
         choose: 'YOUR CHOICE',
-        computer: 'OPPONENT\'S TURN'
+        computer: 'OPPONENT\'S TURN',
+        wager: 'BONUS QUESTION'
     },
     resultHeader: '',
     selectedCard: {
@@ -25,6 +28,7 @@ export default () => ({
         randomSenarioId: null,
         answerType: null,
     },
+    showBonusPrep: false,
     questions: [{
             id: '1',
             statement: 'How many people are actively using XOE to place orders?',
@@ -66,6 +70,10 @@ export default () => ({
         headers: {
             correct: "X GETS THE SQUARE",
             incorrect: "O GETS THE SQUARE",
+        },
+        bonusHeaders: {
+            correct: "YOU GOT THE BONUS!",
+            incorrect: "SORRY NO BONUS FOR YOU.",
         },
         correct: [
             { text: 'X gets the square!' },

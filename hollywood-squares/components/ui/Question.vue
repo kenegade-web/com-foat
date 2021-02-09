@@ -106,6 +106,8 @@ export default {
       questions: (state) => state.game.questions,
       card: (state) => state.game.selectedCard,
       currentState: (state) => state.game.currentState,
+      gameState: (state) => state.game.gameState,
+      wager: (state) => state.game.wager,
     }),
   },
   watch: {
@@ -126,9 +128,10 @@ export default {
         console.log('you guessed correctly')
         newState = 'correct'
         this.answerState = 'correct'
+        this.gameState == 'wager' ? this.$store.commit('game/setScore', (currentScore + parseInt(this.wager))) : null
       } else {
         console.log('you guessed wrong')
-        this.$store.commit('game/setScore', currentScore - 25)
+        this.gameState == 'wager' ? this.$store.commit('game/setScore', (currentScore - parseInt(this.wager))) : this.$store.commit('game/setScore', currentScore - 25)
         newState = 'computer'
         this.answerState = 'incorrect'
       }

@@ -1,6 +1,6 @@
 <template>
   <div class="my-auto mx-auto">
-    <div :class="[gameState !== 'loading' && 'hidden']" class="h-76 flex">
+    <div :class="[currentState !== 'loading' && 'hidden']" class="h-76 flex">
       <div class="my-auto mx-auto">
         <UiButton
           @click.native="
@@ -13,32 +13,53 @@
     </div>
     <div
       :class="[
-        gameState === 'loading' && 'hidden',
+        currentState === 'loading' && 'hidden',
         'flex space-x-2 justify-center',
       ]"
       style="height: 590px"
+      v-if="currentState !=='gameover'"
     >
       <UiSideBar
         v-if="
-          gameState === 'board' ||
-          gameState === 'question' ||
-          gameState === 'computer' ||
-          gameState === 'return'
+          currentState === 'board' ||
+          currentState === 'question' ||
+          currentState === 'computer' ||
+          currentState === 'return' ||
+          currentState === 'bonus'||
+          currentState === 'bonusQuestion'
         "
         class="w-1/3"
       />
       <UiBoard
         ref="board"
         :class="[
-          gameState !== 'board' && gameState !== 'computer' && 'hidden',
+          currentState !== 'board' 
+          && currentState !== 'computer' 
+          && currentState !== 'bonus' 
+          && currentState !== 'bonusQuestion' 
+          && 'hidden',
           'w-2/3 max-w-xl',
         ]"
       />
       <UiQuestion
-        v-if="gameState === 'question' || gameState === 'return'"
+        v-if="currentState === 'question' || currentState === 'return'"
         ref="question"
         :class="'w-2/3 max-w-lg'"
       />
+    </div>
+    <div class="" v-if="currentState == 'gameover'">
+      <div class="animate__animated animate__fadeIn border-8 border-blue-500 max-w-3xl mx-auto my-2 lg:my-12 relative pb-4 lg:pt-8 lg:pb-16">
+        <img class="my-3 mx-auto md:w-1/3" src="imgs/logo.png" alt="" />
+        <h1 class="font-bold text-3xl text-blue-600 text-center">{{this.headline}}</h1>
+        <p class="px-12 text-1xl text-center">{{this.bodyText}}</p>
+        <UiButton class="w-40 mx-auto mt-6"
+          @click.native="
+            $store.commit('game/setState', 'board'), $refs.board.shuffleCards()
+          "
+        >
+        PLAY AGAIN
+        </UiButton>
+      </div>
     </div>
   </div>
 </template>
@@ -47,14 +68,26 @@
 import { mapState } from 'vuex'
 
 export default {
+  mounted(){
+      this.$store.commit('board/setBonusQuestion')
+  },
   computed: {
     ...mapState({
-      gameState: (state) => state.game.currentState,
+      currentState: (state) => state.game.currentState,
+      gameState: (state) => state.game.gameState,
       cards: (state) => state.board.cards,
+      score: (state) => state.game.score,
+      gameText: (state) => state.game.gameText,
     }),
+     headline(){
+        return this.score == 300 ? 'You won 300 miles for beinga XOE eXpert!' : 'You won '+this.score + ' miles. Ready to try again?'
+      },
+      bodyText(){
+        return this.score == 300 ? 'Remember, you can earn up to 300 miles! So let’s take another shot and prove just how much of an XOE eXpert you can be. And don’t forget, the questions change with every game.' : 'Play again to test your knowledge with new and different questions about XOE. Are you up for the eXperience?'
+      }
   },
   watch: {
-    gameState(newState) {
+    currentState(newState) {
       if (newState === 'computer') {
         const self = this
         setTimeout(function () {
@@ -70,7 +103,22 @@ export default {
           self.$store.commit('game/setGameState', 'choose')
         }, 5000)
       }
+      if(newState === 'bonus'){
+        const bonusCopy = '<strong class="font-bold text-1xl">Now, get ready for the bonus round! <br/> <br/> </strong>In the bonus round you can wager up to ' + this.score+' miles. But remember, if you get the question wrong, you lose all the miles you wagered. Good luck!'
+        
+        this.$store.commit('game/setBonus', bonusCopy)
+      }
+
+       if (newState === 'bonusQuestion') {
+        const self = this
+        self.$store.commit('game/showBonusPrep', true)
+        setTimeout(function () {
+            self.$store.commit('game/setSelectedCard', self.$store.state.board.selectedBonusCard)
+            self.$store.commit('game/setState', 'question')
+            self.$store.commit('game/showBonusPrep', false)
+        }, 5000)
+      }
     },
-  },
+  }
 }
 </script>

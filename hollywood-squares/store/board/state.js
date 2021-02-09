@@ -169,16 +169,16 @@ export default () => ({
                         },
                         2: {
                             videoId: '501941965',
-                            text: 'Vicki says, “False. XOE is highly capable and  always evolving to take care of our employees and customers.”',
+                            text: 'That is False. XOE is incredible. It is highly capable, always evolving, always looking out for what it can do next to take care of our employees and customers.',
                         },
                     },
                     incorrect: {
                         1: {
-                            videoId: '501941965',
-                            text: 'That is true. Quite frankly, after years of working on it, we’re getting pretty tired, so its kinda limited to what you see now.  Its all you’re gonna get. ',
+                            videoId: '501941829',
+                            textext: 'Vicki says, “True.  What you see now is all you’re gonna get.”',
                         },
                         2: {
-                            videoId: '501941965',
+                            videoId: '501941829',
                             text: 'Vicki says, “True.  What you see now is all you’re gonna get.”',
                         },
                     },
@@ -446,4 +446,258 @@ export default () => ({
             },
         },
     ],
+    bonusQuestions: [{
+            id: '1',
+            statement: 'Fill in the blank. By the end of 2021, XOE will have been deployed to more than ______ of our users.',
+        },
+        {
+            id: '2',
+            statement: 'True or False? XOE is updated once per year.',
+        },
+        {
+            id: '3',
+            statement: 'True or False? XOE evolves based on our customers’ feedback.',
+        }
+    ],
+    bonusCards: [{
+        id: 1,
+        questionId: 1,
+        name: 'DeShane',
+        title: 'Title',
+        state: null,
+        responses: {
+            1: {
+                correct: {
+                    1: {
+                        videoId: '501936651',
+                        text: 'DeShane says, “Adding in Care and Vendors, the right answer is about 30,000.”',
+                    },
+                    2: {
+                        videoId: '501936651',
+                        text: 'DeShane says, “Adding in Care and Vendors, the right answer is about 30,000.”',
+                    }
+                },
+                incorrect: {
+                    1: {
+                        videoId: '501936768',
+                        text: 'DeShane says, “Adding in Care, Tech, and other vendors, it’s about 50,000.”',
+                    },
+                    2: {
+                        videoId: '501936768',
+                        text: 'DeShane says, “Adding in Care, Tech, and other vendors, it’s about 50,000.”',
+                    }
+                },
+            }
+        },
+    }, {
+        id: 2,
+        questionId: 3,
+        name: 'Javier',
+        title: 'Title',
+        state: null,
+        responses: {
+            1: {
+                correct: {
+                    1: {
+                        videoId: '501936651',
+                        text: 'Javier says, “False. XOE evolves based on employees’ feedback.”',
+                    },
+                    2: {
+                        videoId: '501936651',
+                        text: 'Javier says, “False. XOE evolves based on employees’ feedback.”',
+                    }
+                },
+                incorrect: {
+                    1: {
+                        videoId: '501936768',
+                        text: 'Javier says, “True. Customers tell us what they like and don’t like about XOE, and we fix it.”',
+                    },
+                    2: {
+                        videoId: '501936768',
+                        text: 'Javier says, “True. Customers tell us what they like and don’t like about XOE, and we fix it.”',
+                    }
+                },
+            }
+        },
+    }, {
+        id: 3,
+        questionId: 2,
+        name: 'Jeff',
+        title: 'Title',
+        state: null,
+        responses: {
+            1: {
+                correct: {
+                    1: {
+                        videoId: '501936651',
+                        text: 'Jeff says, “False. There is absolutely no limit to the number of improvements we can make to XOE.”',
+                    },
+                    2: {
+                        videoId: '501936651',
+                        text: 'Jeff says, “False. There is absolutely no limit to the number of improvements we can make to XOE.”',
+                    }
+                },
+                incorrect: {
+                    1: {
+                        videoId: '501936768',
+                        text: 'Jeff says, “True. The system is completely inflexible and will not allow you to do anything.”',
+                    },
+                    2: {
+                        videoId: '501936768',
+                        text: 'Jeff says, “True. The system is completely inflexible and will not allow you to do anything.”',
+                    }
+                },
+            }
+        },
+    }, {
+        id: 4,
+        questionId: 2,
+        name: 'Vicki',
+        title: 'Title',
+        state: null,
+        responses: {
+            1: {
+                correct: {
+                    1: {
+                        videoId: '501936651',
+                        text: 'Vicki says, “False. There are no limits to the number of improvements we can make to XOE.”',
+                    },
+                    2: {
+                        videoId: '501936651',
+                        text: 'Vicki says, “False. There are no limits to the number of improvements we can make to XOE.”',
+                    }
+                },
+                incorrect: {
+                    1: {
+                        videoId: '501936768',
+                        text: 'Vicki says, “True. XOE is only going to update once a year.”',
+                    },
+                    2: {
+                        videoId: '501936768',
+                        text: 'Vicki says, “True. XOE is only going to update once a year.”',
+                    }
+                },
+            }
+        },
+    }, {
+        id: 5,
+        questionId: 2,
+        name: 'Lucius',
+        title: 'Title',
+        state: null,
+        responses: {
+            1: {
+                correct: {
+                    1: {
+                        videoId: '501936651',
+                        text: 'Lucius says, “False. We can update XOE whenever our business needs to pivot.”',
+                    },
+                    2: {
+                        videoId: '501936651',
+                        text: 'Lucius says, “False. We can update XOE whenever our business needs to pivot.”',
+                    }
+                },
+                incorrect: {
+                    1: {
+                        videoId: '501936768',
+                        text: 'Lucius says, “True. We can only update XOE once per year.”',
+                    },
+                    2: {
+                        videoId: '501936768',
+                        text: 'Lucius says, “True. We can only update XOE once per year.”',
+                    }
+                },
+            }
+        },
+    }, {
+        id: 6,
+        questionId: 3,
+        name: 'Jose',
+        title: 'Title',
+        state: null,
+        responses: {
+            1: {
+                correct: {
+                    1: {
+                        videoId: '501936651',
+                        text: 'Jose says, “False. XOE evolves based on the people who use it most – our employees.”',
+                    },
+                    2: {
+                        videoId: '501936651',
+                        text: 'Jose says, “False. XOE evolves based on the people who use it most – our employees.”',
+                    }
+                },
+                incorrect: {
+                    1: {
+                        videoId: '501936768',
+                        text: 'Jose says, “True. Customers tell us what they like and don’t like about XOE, and then we make changes.”',
+                    },
+                    2: {
+                        videoId: '501936768',
+                        text: 'Jose says, “True. Customers tell us what they like and don’t like about XOE, and then we make changes.”',
+                    }
+                },
+            }
+        },
+    }, {
+        id: 7,
+        questionId: 1,
+        name: 'Rhona',
+        title: 'Title',
+        state: null,
+        responses: {
+            1: {
+                correct: {
+                    1: {
+                        videoId: '501936651',
+                        text: 'Rhona says, “This year, XOE is going to hit 30,000.”',
+                    },
+                    2: {
+                        videoId: '501936651',
+                        text: 'Rhona says, “This year, XOE is going to hit 30,000.”',
+                    }
+                },
+                incorrect: {
+                    1: {
+                        videoId: '501936768',
+                        text: 'Rhona says, “120,000, because everyone in Comcast will be using XOE.”',
+                    },
+                    2: {
+                        videoId: '501936768',
+                        text: 'Rhona says, “120,000, because everyone in Comcast will be using XOE.”',
+                    }
+                },
+            }
+        },
+    }, {
+        id: 8,
+        questionId: 3,
+        name: 'Jessica',
+        title: 'Title',
+        state: null,
+        responses: {
+            1: {
+                correct: {
+                    1: {
+                        videoId: '501936651',
+                        text: 'Jessica says, “False. XOE evolves based on our employees’ feedback.”',
+                    },
+                    2: {
+                        videoId: '501936651',
+                        text: 'Jessica says, “False. XOE evolves based on our employees’ feedback.”',
+                    }
+                },
+                incorrect: {
+                    1: {
+                        videoId: '501936768',
+                        text: 'Jessica says, “True. Customers tell us what they don’t like about XOE, and we fix it.”',
+                    },
+                    2: {
+                        videoId: '501936768',
+                        text: 'Jessica says, “True. Customers tell us what they don’t like about XOE, and we fix it.”',
+                    }
+                },
+            }
+        },
+    }]
 })

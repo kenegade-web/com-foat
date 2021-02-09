@@ -5,6 +5,12 @@ export default {
     setScore(state, newState) {
         state.score = newState
     },
+    setBonus(state, payload) {
+        state.gameText.wager = payload
+    },
+    setWager(state, newState) {
+        state.wager = newState
+    },
     setSelectedCard(state, newState) {
         state.selectedCard.card = newState
 
@@ -18,11 +24,15 @@ export default {
     },
     setResponseText(state, payload) {
         const answerEval = payload.newState == 'correct' ? 'correct' : 'incorrect'
-        state.resultHeader = state.responses.headers[answerEval]
+        state.resultHeader = state.gameState === 'wager' ? state.responses.bonusHeaders[answerEval] : state.responses.headers[answerEval]
         const resultResponses = state.responses[answerEval]
-        state.responseText = resultResponses[Math.floor(Math.random() * resultResponses.length)].text
+        state.responseText = state.gameState === 'wager' ? "" : resultResponses[Math.floor(Math.random() * resultResponses.length)].text
     },
     setState(state, newState) {
         state.currentState = newState
     },
+    showBonusPrep(state, payload) {
+        state.showBonusPrep = payload
+    },
+
 }
