@@ -5,7 +5,8 @@ export default () => ({
         ["7", "8", "9"]
     ],
     selectedCardPosition: [0, 0],
-    cards: [{
+    cards: [],
+    cardSet: [{
             id: 1,
             name: 'DeShane',
             title: 'Title',
@@ -98,11 +99,11 @@ export default () => ({
                     },
                     incorrect: {
                         1: {
-                            videoId: '501939194',
+                            videoId: '501939589',
                             text: 'Javier says. “True. XOE only benefits salespeople.”',
                         },
                         2: {
-                            videoId: '501939194',
+                            videoId: '501939589',
                             text: 'Javier says. “True. XOE only benefits salespeople.”',
                         },
                     },

@@ -50,11 +50,11 @@
     <div class="" v-if="currentState == 'gameover'">
       <div class="animate__animated animate__fadeIn border-8 border-blue-500 max-w-3xl mx-auto my-2 lg:my-12 relative pb-4 lg:pt-8 lg:pb-16">
         <img class="my-3 mx-auto md:w-1/3" src="imgs/logo.png" alt="" />
-        <h1 class="font-bold text-3xl text-blue-600 text-center">{{this.headline}}</h1>
+        <h1 class="font-bold text-3xl text-blue-600 text-center" v-html="this.headline"></h1>
         <p class="px-12 text-1xl text-center">{{this.bodyText}}</p>
         <UiButton class="w-40 mx-auto mt-6"
           @click.native="
-            $store.commit('game/setState', 'board'), $refs.board.shuffleCards()
+             $store.commit('game/setState', 'reset')
           "
         >
         PLAY AGAIN
@@ -68,9 +68,6 @@
 import { mapState } from 'vuex'
 
 export default {
-  mounted(){
-      this.$store.commit('board/setBonusQuestion')
-  },
   data(){
     return{
       winCount:0
@@ -88,7 +85,7 @@ export default {
       boardState: (state) => state.board.boardState,
     }),
     headline(){
-      return this.score == 300 ? 'You won 300 miles for beinga XOE eXpert!' : 'You won '+this.score + ' miles. Ready to try again?'
+      return this.score == 300 ? 'You won 300 miles for being a XOE eXpert!' : (this.winner == 'X' ? 'You won the game, but you only earned '+this.score + ' miles.<br> Ready to try again?' : 'Well, at least you got ' +this.score + ' miles.<br>Want to give it another shot?')
     },
     bodyText(){
       return this.score == 300 ? 'Remember, you can earn up to 300 miles! So let’s take another shot and prove just how much of an XOE eXpert you can be. And don’t forget, the questions change with every game.' : 'Play again to test your knowledge with new and different questions about XOE. Are you up for the eXperience?'
@@ -97,6 +94,7 @@ export default {
   watch: {
     currentState(newState) {
       if (newState === 'computer') {
+        console.log(this.$store.state.game.answerState)
         this.checkBoard(this.$store.state.game.answerState)
         const availableCards = this.cards.filter((card) => card.state == null)
         const randomCard = {
@@ -109,7 +107,7 @@ export default {
           (boardCard) => boardCard.id === randomCard.id
         ))
         this.$store.commit('board/setSelectedCardPosition', cardIndex)
-        this.$store.commit('board/setBoardState',{newState:'computer'})
+        this.$store.commit('board/setBoardState',{newState:'incorrect'})
         ////
         if(this.winner !== 'O' && this.winner !=='X'){
           const self = this
@@ -117,23 +115,35 @@ export default {
             self.$store.dispatch('board/selectRandomCard', randomCard)
             self.$store.commit('game/setState', 'board')
             self.$store.commit('game/setGameState', 'choose')
+            self.checkBoard('incorrect')
           }, 5000)
         } 
       }
       if(newState === 'bonus'){
         const bonusCopy = '<strong class="font-bold text-1xl">Now, get ready for the bonus round! <br/> <br/> </strong>In the bonus round you can wager up to ' + this.score+' miles. But remember, if you get the question wrong, you lose all the miles you wagered. Good luck!'
-        
         this.$store.commit('game/setBonus', bonusCopy)
+        this.$store.commit('board/setBonusQuestion')
       }
 
       if (newState === 'bonusQuestion') {
         const self = this
         self.$store.commit('game/showBonusPrep', true)
         setTimeout(function () {
-            self.$store.commit('game/setSelectedCard', self.$store.state.board.selectedBonusCard)
+          self.$store.commit('game/setSelectedCard', self.$store.state.board.selectedBonusCard)
             self.$store.commit('game/setState', 'question')
             self.$store.commit('game/showBonusPrep', false)
         }, 5000)
+      }
+      if(newState === 'reset'){
+
+        this.$store.commit('game/resetAll')
+        this.$store.commit('game/setState', 'board')
+        let self = this
+        setTimeout(() => {
+          self.$refs.board.shuffleCards()
+          self.$store.commit('board/resetCards')
+        }, 100);
+          //this.$store.commit('board/setGameState', 'choose')
       }
     },
   },

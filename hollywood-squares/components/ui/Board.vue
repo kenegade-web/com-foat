@@ -30,6 +30,7 @@ export default {
   },
   methods: {
     shuffleCards() {
+      this.$store.commit('board/setCardPool')
       const cards = [...this.cards]
 
       for (let i = cards.length - 1; i > 0; i--) {
@@ -39,11 +40,12 @@ export default {
         cards[j] = temp
       }
 
-      const centerCardIndex = cards.findIndex((card) => card.id === 5)
+      // LOGIC TO SET THE CENTER SQUARE
+      // const centerCardIndex = cards.findIndex((card) => card.id === 5)
 
-      const centerCard = cards[centerCardIndex]
-      cards[centerCardIndex] = cards[4]
-      cards[4] = centerCard
+      // const centerCard = cards[centerCardIndex]
+      // cards[centerCardIndex] = cards[4]
+      // cards[4] = centerCard
 
       this.$store.commit('board/setCards', cards)
     },

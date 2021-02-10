@@ -42,4 +42,9 @@ export default {
         state.winner = payload == 'correct' ? 'X' : 'O'
         state.gameState = state.winner + 'winner'
     },
+    resetAll(state) {
+        state.score = 150
+        state.wager = 0
+        state.winner = ''
+    }
 }

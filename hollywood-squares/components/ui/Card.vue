@@ -2,7 +2,7 @@
   <div
     :class="[
       card.state == null &&
-        currentState !== 'computer' &&
+        currentState !== 'incorrect' &&
         'hover:border-blue-500 cursor-pointer',
       'relative animate__animated animate__flipInY my-auto mx-auto w-36 lg:w-48 border-4  border-black bg-black',
     ]"
@@ -20,7 +20,7 @@
         <div v-else-if="card.state === 'correct'" class="w-32">
           <img class="w-8 mx-auto" src="imgs/x.png" />
         </div>
-        <div v-else-if="card.state === 'computer'" class="w-32">
+        <div v-else-if="card.state === 'incorrect'" class="w-32">
           <img class="w-8 mx-auto" src="imgs/o.png" />
         </div>
       </div>

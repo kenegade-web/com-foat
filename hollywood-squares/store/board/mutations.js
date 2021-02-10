@@ -4,6 +4,9 @@ export default {
             state.selectedCardPosition[0]
         ][state.selectedCardPosition[1]] = newState.newState
     },
+    setCardPool(state) {
+        state.cards = state.cardSet
+    },
     setCards(state, newState) {
         state.cards = newState
     },
@@ -49,4 +52,16 @@ export default {
         }
         state.selectedBonusCard = possibleResponses[0]
     },
+    resetBoardState(state) {
+        state.boardState = [
+            ["1", "2", "3"],
+            ["4", "5", "6"],
+            ["7", "8", "9"]
+        ]
+    },
+    resetCards(state) {
+        state.cards.forEach(card => {
+            card.state = null
+        })
+    }
 }

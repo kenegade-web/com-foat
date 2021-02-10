@@ -132,7 +132,7 @@ export default {
       } else {
         console.log('you guessed wrong')
         this.gameState == 'wager' ? this.$store.commit('game/setScore', (currentScore - parseInt(this.wager))) : this.$store.commit('game/setScore', currentScore - 25)
-        newState = 'computer'
+        newState = 'incorrect'
         this.answerState = 'incorrect'
       }
 

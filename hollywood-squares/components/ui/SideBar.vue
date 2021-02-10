@@ -81,7 +81,7 @@
           </UiButton>
 
         </div>
-        <div v-if="currentState === 'computer' && (winner !== 'O' || winner !=='X')" class="text-center">
+        <div v-if="currentState === 'computer' && winner !== 'O' && winner !=='X'" class="text-center">
           <span class="block text-center text-3xl font-bold mt-24" v-html="sideBarBodyText"></span>
           <div class="mx-auto flex">
             <svg
@@ -164,12 +164,12 @@ export default {
         setTimeout(function () {
           self.$store.commit('game/setState', 'bonus')
           self.$store.commit('game/setGameState', 'wager')
-        }, 10000)
+        }, 4000)
       }
-      if(newState === 'Y'){
+      if(newState === 'O'){
         setTimeout(function () {
           self.$store.commit('game/setState', 'gameover')
-        }, 10000)
+        }, 4000)
       }
     }
 }
