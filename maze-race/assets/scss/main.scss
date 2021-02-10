@@ -1,0 +1,56 @@
+@import 'fonts';
+@import 'variables';
+@import "~tailwindcss/base";
+@import "~tailwindcss/components";
+@import "~tailwindcss/utilities";
+@import 'components';
+@import 'pacman';
+body {
+    @apply .bg-top;
+    -webkit-tap-highlight-color: rgba(255, 255, 255, 0);
+    background-image: url('~static/imgs/workday-bg.jpg');
+    font-family: 'Museo Sans', san-serif;
+}
+
+p {
+    line-height: 28px;
+}
+
+h3 {
+    font-size: 30px;
+    line-height: 36px;
+}
+
+.bg-xfinity-blue {
+    background: $blue;
+}
+
+.bg-red {
+    background: $powerRed;
+}
+
+.text-xfinity-blue {
+    color: $blue;
+}
+
+.text-red {
+    color: $powerRed;
+}
+
+.sp-nav-header:hover {
+    min-height: 290px;
+}
+
+button:focus {
+    outline: none;
+}
+
+@media screen and (min-width: 1400px) {
+    body {
+        background-size: cover;
+    }
+}
+
+// body {
+//     background-color: #000000;
+// }
