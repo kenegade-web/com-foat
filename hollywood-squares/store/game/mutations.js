@@ -1,4 +1,7 @@
 export default {
+    setAnswerState(state, newState) {
+        state.answerState = newState
+    },
     setGameState(state, newState) {
         state.gameState = newState
     },
@@ -22,6 +25,7 @@ export default {
         state.selectedCard.answerType =
             answerArray[Math.floor(Math.random() * answerArray.length)]
     },
+
     setResponseText(state, payload) {
         const answerEval = payload.newState == 'correct' ? 'correct' : 'incorrect'
         state.resultHeader = state.gameState === 'wager' ? state.responses.bonusHeaders[answerEval] : state.responses.headers[answerEval]
@@ -34,5 +38,8 @@ export default {
     showBonusPrep(state, payload) {
         state.showBonusPrep = payload
     },
-
+    setWinner(state, payload) {
+        state.winner = payload == 'correct' ? 'X' : 'O'
+        state.gameState = state.winner + 'winner'
+    },
 }

@@ -1,8 +1,12 @@
 export default {
+    setBoardState(state, newState) {
+        state.boardState[
+            state.selectedCardPosition[0]
+        ][state.selectedCardPosition[1]] = newState.newState
+    },
     setCards(state, newState) {
         state.cards = newState
     },
-
     setCardState(state, { card, newState }) {
         const selectedCard = state.cards.find(
             (boardCard) => boardCard.id === card.id
@@ -11,12 +15,21 @@ export default {
         selectedCard.state = newState
     },
 
+    setSelectedCardPosition(state, payload) {
+        const positionY = payload < 3 ? 0 : (payload < 6 ? 1 : 2)
+        const positionX = payload == 0 || payload == 3 || payload == 6 ? 0 :
+            payload == 1 || payload == 4 || payload == 7 ? 1 :
+            2
+        state.selectedCardPosition = [positionY, positionX]
+    },
+
     setCardStateById(state, { cardId, newState }) {
         const selectedCard = state.cards.find(
             (boardCard) => boardCard.id === cardId
         )
         selectedCard.state = newState
     },
+
     setBonusQuestion(state) {
         state.selectedBonusQuestion =
             state.bonusQuestions[Math.floor(Math.random() * state.bonusQuestions.length)]
@@ -34,17 +47,6 @@ export default {
             possibleResponses[i] = possibleResponses[j]
             possibleResponses[j] = temp
         }
-
         state.selectedBonusCard = possibleResponses[0]
-
-        // if your object keys can be different from id you can do this
-        //console.log(possibleCards[result].name);
-
-        // state.bonusCard.randomQuestionId =
-        //     possibleQuestions[Math.floor(Math.random() * possibleQuestions.length)]
-        // state.bonusCard.randomSenarioId = Math.floor(Math.random() * 2) + 1
-        // const answerArray = ['correct', 'incorrect']
-        // state.bonusCard.answerType =
-        //     answerArray[Math.floor(Math.random() * answerArray.length)]
     },
 }

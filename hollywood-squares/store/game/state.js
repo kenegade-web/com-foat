@@ -10,9 +10,12 @@ export default () => ({
         computer: 'Circle is taking their turn.',
         gameWin: 'Play again to test your knowledge with new and different questions about XOE. Are you up for the eXperience?',
         gameLoss: 'Remember, you can earn up to 300 miles! So let’s take another shot and prove just how much of an XOE eXpert you can be. And don’t forget, the questions change with every game.',
-        wager: ''
+        wager: '',
+        Xwinner: 'X is the Winner!',
+        Owinner: 'Circle Takes the Game'
     },
     responseText: 'This is the response text',
+    answerState: '',
     eyebrowText: {
         intro: 'INTRODUCTION',
         instructions: 'INSTRUCTIONS',
@@ -98,4 +101,5 @@ export default () => ({
             { text: 'We give that answer an “N” “O”.' },
         ],
     },
+    winner: ''
 })

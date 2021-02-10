@@ -136,7 +136,9 @@ export default {
         this.answerState = 'incorrect'
       }
 
+      this.$store.commit('board/setBoardState', { newState })
       this.$store.commit('board/setCardState', { card, newState })
+      this.$store.commit('game/setAnswerState', this.answerState)
       this.$store.commit('game/setResponseText', { newState })
       this.mode = 'return'
       this.$store.commit('game/setState', 'return')

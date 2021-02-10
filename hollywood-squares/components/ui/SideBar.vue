@@ -12,7 +12,7 @@
       <img class="mt-2 mx-auto w-3/5" src="imgs/logo.png" alt="" />
       <div class="text-sm mt-3 mb-1 text-blue font-bold" v-html="eyebrowText"></div>
       <div class="text-base font-light">
-        <div  v-if="currentState === 'board'  && gameState !== 'choose'"> <!--- Introduction -->
+        <div  v-if="currentState === 'board'  && gameState !== 'choose' && gameState !== 'Xwinner' && gameState !== 'Owinner'"> <!--- Introduction -->
           <span v-html="sideBarBodyText"></span>
            <UiButton
             class="w-56 mx-auto mt-16"
@@ -27,6 +27,12 @@
             NEXT
           </UiButton>
         </div>  <!--- ///Introduction -->
+        <h1 
+          class="border-4 font-bold leading-none mb-4 mt-20 pb-2 pt-3 px-12 rounded-full text-4xl text-center text-white" 
+          :class="[gameState === 'Owinner' ? 'bg-gray-600':'bg-blue-600']" 
+          v-if="currentState ==='board' && (gameState === 'Xwinner' || gameState === 'Owinner')"
+          v-html="sideBarBodyText">
+        </h1> 
         <div class="text-2xl" v-if="currentState === 'question' && gameState !== 'wager'" v-html="statement"/> <!--- Question Span -->
 
         <h1 class="font-bold mb-4 mt-16 text-2xl text-blue-600 text-center" v-if="showBonusPrep">Preparing Bonus Question</h1> 
@@ -75,7 +81,7 @@
           </UiButton>
 
         </div>
-        <div v-if="currentState === 'computer'" class="text-center">
+        <div v-if="currentState === 'computer' && (winner !== 'O' || winner !=='X')" class="text-center">
           <span class="block text-center text-3xl font-bold mt-24" v-html="sideBarBodyText"></span>
           <div class="mx-auto flex">
             <svg
@@ -137,6 +143,7 @@ export default {
       resultHeader: (state) => state.game.resultHeader,
       showBonusPrep: (state) => state.game.showBonusPrep,
       score: (state) => state.game.score,
+      winner: (state) => state.game.winner,
     }),
     statement() {
       return this.questions.find(
@@ -150,5 +157,21 @@ export default {
       return this.gameText[this.gameState]
     }
   },
+  watch: {
+    winner(newState) {
+      let self = this
+      if (newState === 'X') {
+        setTimeout(function () {
+          self.$store.commit('game/setState', 'bonus')
+          self.$store.commit('game/setGameState', 'wager')
+        }, 10000)
+      }
+      if(newState === 'Y'){
+        setTimeout(function () {
+          self.$store.commit('game/setState', 'gameover')
+        }, 10000)
+      }
+    }
+}
 }
 </script>

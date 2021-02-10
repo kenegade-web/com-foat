@@ -8,7 +8,7 @@
     ]"
     @click="answerCard"
   >
-    <img class="w-full" :src="`imgs/avatars/${card.id}.jpg`" :class="[card.state !== null && 'opacity-75']" />
+    <img class="w-full" :src="`imgs/avatars/${card.id}.jpg`" :class="[card.state !== null && 'p-3', card.state == 'correct' ? 'bg-blue-600' : 'bg-gray-600']" />
     <div class="absolute bottom-0 flex w-full">
       <div
         class="title flex relative mx-auto bg-white border-2 border-black leading-none py-1 px-3 text-center"
@@ -36,15 +36,17 @@ export default {
       type: Object,
       required: true,
     },
+    position:Number
   },
   computed: {
     ...mapState({
       currentState: (state) => state.game.currentState,
-    }),
+    })
   },
   methods: {
     answerCard() {
       if (!this.card.state && this.currentState !== 'computer') {
+        this.$store.commit('board/setSelectedCardPosition', this.position)
         const card = { ...this.card }
         const newState = 'selected'
         this.$store.commit('board/setCardState', { card, newState })

@@ -71,37 +71,54 @@ export default {
   mounted(){
       this.$store.commit('board/setBonusQuestion')
   },
+  data(){
+    return{
+      winCount:0
+    }
+  },
   computed: {
     ...mapState({
       currentState: (state) => state.game.currentState,
       gameState: (state) => state.game.gameState,
+      answerState: (state) => state.game.answerState,
       cards: (state) => state.board.cards,
       score: (state) => state.game.score,
       gameText: (state) => state.game.gameText,
+      winner: (state) => state.game.winner,
+      boardState: (state) => state.board.boardState,
     }),
-     headline(){
-        return this.score == 300 ? 'You won 300 miles for beinga XOE eXpert!' : 'You won '+this.score + ' miles. Ready to try again?'
-      },
-      bodyText(){
-        return this.score == 300 ? 'Remember, you can earn up to 300 miles! So let’s take another shot and prove just how much of an XOE eXpert you can be. And don’t forget, the questions change with every game.' : 'Play again to test your knowledge with new and different questions about XOE. Are you up for the eXperience?'
-      }
+    headline(){
+      return this.score == 300 ? 'You won 300 miles for beinga XOE eXpert!' : 'You won '+this.score + ' miles. Ready to try again?'
+    },
+    bodyText(){
+      return this.score == 300 ? 'Remember, you can earn up to 300 miles! So let’s take another shot and prove just how much of an XOE eXpert you can be. And don’t forget, the questions change with every game.' : 'Play again to test your knowledge with new and different questions about XOE. Are you up for the eXperience?'
+    }
   },
   watch: {
     currentState(newState) {
       if (newState === 'computer') {
-        const self = this
-        setTimeout(function () {
-          const availableCards = self.cards.filter((card) => card.state == null)
-          const randomCard = {
-            ...availableCards[
-              Math.floor(Math.random() * availableCards.length)
-            ],
-          }
-
-          self.$store.dispatch('board/selectRandomCard', randomCard)
-          self.$store.commit('game/setState', 'board')
-          self.$store.commit('game/setGameState', 'choose')
-        }, 5000)
+        this.checkBoard(this.$store.state.game.answerState)
+        const availableCards = this.cards.filter((card) => card.state == null)
+        const randomCard = {
+          ...availableCards[
+            Math.floor(Math.random() * availableCards.length)
+          ],
+        }
+        //Set Logic for computing board state
+        let cardIndex = this.cards.indexOf(this.cards.find(
+          (boardCard) => boardCard.id === randomCard.id
+        ))
+        this.$store.commit('board/setSelectedCardPosition', cardIndex)
+        this.$store.commit('board/setBoardState',{newState:'computer'})
+        ////
+        if(this.winner !== 'O' && this.winner !=='X'){
+          const self = this
+          setTimeout(() => {
+            self.$store.dispatch('board/selectRandomCard', randomCard)
+            self.$store.commit('game/setState', 'board')
+            self.$store.commit('game/setGameState', 'choose')
+          }, 5000)
+        } 
       }
       if(newState === 'bonus'){
         const bonusCopy = '<strong class="font-bold text-1xl">Now, get ready for the bonus round! <br/> <br/> </strong>In the bonus round you can wager up to ' + this.score+' miles. But remember, if you get the question wrong, you lose all the miles you wagered. Good luck!'
@@ -109,7 +126,7 @@ export default {
         this.$store.commit('game/setBonus', bonusCopy)
       }
 
-       if (newState === 'bonusQuestion') {
+      if (newState === 'bonusQuestion') {
         const self = this
         self.$store.commit('game/showBonusPrep', true)
         setTimeout(function () {
@@ -119,6 +136,77 @@ export default {
         }, 5000)
       }
     },
+  },
+  methods:{
+    resetWinCount(){
+      this.winCount = 0
+    },
+    checkBoard(turnVariable){
+                // this.$store.state.moveCount>8 ? this.loser() : null
+                console.log('check '+turnVariable)
+                this.winCount = 0
+                //////////Horizontal Checks
+                for(let n=0; n<3; n++){
+                    for(var i=0; i<3; i++){
+                      if(this.boardState[n][i] !== turnVariable){
+                          this.resetWinCount()
+                          break;
+                      } else{
+                        this.winCount++
+                      }
+                      if(this.winCount == 3){
+                          this.$store.commit('game/setWinner', turnVariable)
+                          break;
+                      }
+                  }
+                }
+                ///////////////Vertical Checks
+                  for(let n=0; n<3; n++){
+                    for(var i=0; i<3; i++){
+                      if(this.boardState[i][n] !== turnVariable){
+                        this.resetWinCount()
+                            break;
+                        } else{
+                          this.winCount++
+                        }
+                        if(this.winCount == 3){
+                          this.$store.commit('game/setWinner', turnVariable)
+                            console.log('winner')
+                            break;
+                        }
+                    }
+                  }
+                  ///////////////Diagonal Checks
+
+                  for(var i=0; i<3; i++){
+                      if(this.boardState[i][i] !== turnVariable){
+                        this.resetWinCount()
+                          break;
+                      } else{
+                        this.winCount++
+                      }
+                      if(this.winCount == 3){
+                        this.$store.commit('game/setWinner', turnVariable)
+                        console.log('winner')
+                          break;
+                      }
+                  }
+                  ///////////// Backwards Diagonal
+                  for(var i=0; i<3; i++){
+                    if(this.boardState[i][2-i] !== turnVariable){
+                      this.resetWinCount()
+                          break;
+                      } else{
+                        this.winCount++
+                      }
+                      if(this.winCount == 3){
+                        this.$store.commit('game/setWinner', turnVariable)
+                        console.log('winner')
+                          break;
+                      }
+                  }
+                  this.$store.commit('game/setAnswerState', "")
+            },
   }
 }
 </script>
