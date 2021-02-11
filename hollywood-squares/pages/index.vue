@@ -1,13 +1,15 @@
 <template>
   <div class="my-auto mx-auto">
+    <AudioModule/>
     <div :class="[currentState !== 'loading' && 'hidden']" class="h-76 flex">
       <div class="my-auto mx-auto">
-        <UiButton
+        <img class="mt-3 mb-8 mx-auto max-w-sm" src="imgs/XandOs.svg" alt="" />
+        <UiButton class="text-2xl uppercase"
           @click.native="
-            $store.commit('game/setState', 'board'), $refs.board.shuffleCards()
+            $store.commit('game/setState', 'board'), $refs.board.shuffleCards(), $store.dispatch('audio/playAudio', 'music')
           "
         >
-          Play Button
+          Launch X's and O's 
         </UiButton>
       </div>
     </div>
@@ -66,8 +68,10 @@
 
 <script>
 import { mapState } from 'vuex'
+import AudioModule from '~/components/AudioModule.vue'
 
 export default {
+  components: { AudioModule },
   data(){
     return{
       winCount:0

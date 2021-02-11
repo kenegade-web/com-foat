@@ -9,7 +9,7 @@
       style="background: linear-gradient(180deg, rgb(251 251 251) 0%, rgb(255 255 255) 50%);">
     </div>
     <div class="border-4 border-black w-full h-full p-4 z-10 relative">
-      <img class="mt-2 mx-auto w-3/5" src="imgs/logo.png" alt="" />
+      <img class="mt-2 mx-auto w-3/5" src="imgs/XandOs.svg" alt="" />
       <div class="text-sm mt-3 mb-1 text-blue font-bold" v-html="eyebrowText"></div>
       <div class="text-base font-light">
         <div  v-if="currentState === 'board'  && gameState !== 'choose' && gameState !== 'Xwinner' && gameState !== 'Owinner'"> <!--- Introduction -->
