@@ -1,5 +1,6 @@
 export default {
-    async playAudio({ commit }, payload) {
-        await commit('setAudio', payload)
+    async handleAudio({ commit }, payload) {
+        await commit('setAudioId', payload.audioId)
+        await commit('setAudioMode', payload.mode)
     }
 }

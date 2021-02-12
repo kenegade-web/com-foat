@@ -33,8 +33,8 @@
           v-if="currentState ==='board' && (gameState === 'Xwinner' || gameState === 'Owinner')"
           v-html="sideBarBodyText">
         </h1> 
-        <div class="text-2xl" v-if="currentState === 'question' && gameState !== 'wager'" v-html="statement"/> <!--- Question Span -->
-
+        <div class="text-2xl  mt-16" v-if="currentState === 'question' && gameState !== 'wager'" v-html="statement"></div> <!--- Question Span -->
+        <!--- BONUS Span -->
         <h1 class="font-bold mb-4 mt-16 text-2xl text-blue-600 text-center" v-if="showBonusPrep">Preparing Bonus Question</h1> 
         <div class="mx-auto flex" v-if="showBonusPrep">
           <svg
@@ -160,7 +160,9 @@ export default {
   watch: {
     winner(newState) {
       let self = this
+      self.$store.commit('game/setState', 'board')
       if (newState === 'X') {
+        console.log('winner '+newState)
         setTimeout(function () {
           self.$store.commit('game/setState', 'bonus')
           self.$store.commit('game/setGameState', 'wager')

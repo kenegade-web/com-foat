@@ -46,5 +46,6 @@ export default {
         state.score = 150
         state.wager = 0
         state.winner = ''
+        state.gameState = 'choose'
     }
 }

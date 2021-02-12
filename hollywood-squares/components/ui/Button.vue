@@ -1,6 +1,8 @@
 <template>
   <div
-    class="text-center transition-colors duration-200  px-6 pt-2 pb-1 rounded-full cursor-pointer" :class="colorClasses"
+    class="text-center transition-colors duration-200  px-6 pt-2 pb-1 rounded-full cursor-pointer" 
+    :class="colorClasses" 
+    @click="clickAudio"
   >
     <slot />
   </div>
@@ -21,5 +23,11 @@ export default {
       }
     }
   },
+  methods:{
+    clickAudio(){
+
+      this.$store.dispatch('audio/handleAudio',{mode:'play', audioId:'buttonClick'})
+    }
+  }
 }
 </script>

@@ -38,11 +38,11 @@ export default () => ({
                     correct: {
                         1: {
                             videoId: '508982491',
-                            text: 'DeShane says, “False. My team took four hours to train on XOE.” DeShane says, “8,000 people across the organization.” ',
+                            text: 'DeShane says, “False. My team took four hours to train on XOE.”',
                         },
                         2: {
                             videoId: '508982491',
-                            text: 'DeShane says, “False. My team took four hours to train on XOE.” DeShane says, “8,000 people across the organization.” ',
+                            text: 'DeShane says, “False. My team took four hours to train on XOE.”',
                         },
                     },
                     incorrect: {
@@ -455,7 +455,7 @@ export default () => ({
     ],
     bonusQuestions: [{
             id: '1',
-            statement: 'Fill in the blank. By the end of 2021, XOE will have been deployed to more than ______ of our users.',
+            statement: 'Fill in the blank. By the end of 2021, XOE will have been deployed to more than <span style="letter-spacing:-5px;">_________</span> of our users.',
         },
         {
             id: '2',

@@ -6,7 +6,7 @@
         <img class="mt-3 mb-8 mx-auto max-w-sm" src="imgs/XandOs.svg" alt="" />
         <UiButton class="text-2xl uppercase"
           @click.native="
-            $store.commit('game/setState', 'board'), $refs.board.shuffleCards(), $store.dispatch('audio/playAudio', 'music')
+            $store.commit('game/setState', 'board'), $refs.board.shuffleCards(), $store.dispatch('audio/handleAudio',{mode:'play', audioId:'music'})
           "
         >
           Launch X's and O's 
@@ -68,10 +68,8 @@
 
 <script>
 import { mapState } from 'vuex'
-import AudioModule from '~/components/AudioModule.vue'
 
 export default {
-  components: { AudioModule },
   data(){
     return{
       winCount:0
@@ -138,6 +136,9 @@ export default {
             self.$store.commit('game/showBonusPrep', false)
         }, 5000)
       }
+      if(newState === 'gameover'){
+        this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'endGame'})
+      }
       if(newState === 'reset'){
 
         this.$store.commit('game/resetAll')
@@ -146,6 +147,7 @@ export default {
         setTimeout(() => {
           self.$refs.board.shuffleCards()
           self.$store.commit('board/resetCards')
+          self.$store.commit('board/resetBoardState')
         }, 100);
           //this.$store.commit('board/setGameState', 'choose')
       }
@@ -170,6 +172,7 @@ export default {
                       }
                       if(this.winCount == 3){
                           this.$store.commit('game/setWinner', turnVariable)
+                          turnVariable === 'correct' ? this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'game_win'}) : this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'game_fail'})
                           break;
                       }
                   }
@@ -185,6 +188,7 @@ export default {
                         }
                         if(this.winCount == 3){
                           this.$store.commit('game/setWinner', turnVariable)
+                          turnVariable === 'correct' ? this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'game_win'}) : this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'game_fail'})
                             console.log('winner')
                             break;
                         }
@@ -193,14 +197,15 @@ export default {
                   ///////////////Diagonal Checks
 
                   for(var i=0; i<3; i++){
-                      if(this.boardState[i][i] !== turnVariable){
-                        this.resetWinCount()
+                    if(this.boardState[i][i] !== turnVariable){
+                      this.resetWinCount()
                           break;
                       } else{
                         this.winCount++
                       }
                       if(this.winCount == 3){
                         this.$store.commit('game/setWinner', turnVariable)
+                        turnVariable === 'correct' ? this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'game_win'}) : this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'game_fail'})
                         console.log('winner')
                           break;
                       }
@@ -215,6 +220,7 @@ export default {
                       }
                       if(this.winCount == 3){
                         this.$store.commit('game/setWinner', turnVariable)
+                        
                         console.log('winner')
                           break;
                       }

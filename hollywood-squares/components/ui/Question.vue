@@ -108,15 +108,19 @@ export default {
       currentState: (state) => state.game.currentState,
       gameState: (state) => state.game.gameState,
       wager: (state) => state.game.wager,
+      audioOn: (state) => state.audio.audioOn,
     }),
   },
   watch: {
     mode(newMode) {
       if (newMode === 'video') {
-        this.$refs.player.unmute()
+        this.audioOn ? this.$refs.player.unmute() : this.$refs.player.mute()
         this.$refs.player.play()
       }
     },
+    audioOn(){
+      this.audioOn ? this.$refs.player.unmute() : this.$refs.player.mute()
+    }
   },
   methods: {
     answer(answer) {
@@ -129,11 +133,13 @@ export default {
         newState = 'correct'
         this.answerState = 'correct'
         this.gameState == 'wager' ? this.$store.commit('game/setScore', (currentScore + parseInt(this.wager))) : null
+        this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'correct'})
       } else {
         console.log('you guessed wrong')
         this.gameState == 'wager' ? this.$store.commit('game/setScore', (currentScore - parseInt(this.wager))) : this.$store.commit('game/setScore', currentScore - 25)
         newState = 'incorrect'
         this.answerState = 'incorrect'
+        this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'incorrect'})
       }
 
       this.$store.commit('board/setBoardState', { newState })
