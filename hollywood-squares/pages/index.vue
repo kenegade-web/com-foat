@@ -128,8 +128,8 @@ export default {
       }
 
       if (newState === 'bonusQuestion') {
+        this.$store.commit('game/showBonusPrep', true)
         const self = this
-        self.$store.commit('game/showBonusPrep', true)
         setTimeout(function () {
           self.$store.commit('game/setSelectedCard', self.$store.state.board.selectedBonusCard)
             self.$store.commit('game/setState', 'question')

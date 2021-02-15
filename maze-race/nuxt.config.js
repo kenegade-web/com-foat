@@ -63,6 +63,7 @@ module.exports = {
         '@nuxt/content',
         'nuxt-password-protect',
         '@nuxtjs/dotenv',
+        '~/modules/integrations.js',
     ],
     router: {
         base: process.env.NODE_ENV === 'production' ?

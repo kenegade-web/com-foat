@@ -12,104 +12,16 @@
       <img class="mt-2 mx-auto w-3/5" src="imgs/XandOs.svg" alt="" />
       <div class="text-sm mt-3 mb-1 text-blue font-bold" v-html="eyebrowText"></div>
       <div class="text-base font-light">
-        <div  v-if="currentState === 'board'  && gameState !== 'choose' && gameState !== 'Xwinner' && gameState !== 'Owinner'"> <!--- Introduction -->
-          <span v-html="sideBarBodyText"></span>
-           <UiButton
-            class="w-56 mx-auto mt-16"
-            @click.native="$store.commit('game/setGameState','choose')" v-if="gameState == 'instructions'"
-          >
-            LET'S PLAY
-          </UiButton>
-          <UiButton
-            class="w-56 mx-auto mt-8"
-            @click.native="$store.commit('game/setGameState','instructions')" v-else
-          >
-            NEXT
-          </UiButton>
-        </div>  <!--- ///Introduction -->
-        <h1 
-          class="border-4 font-bold leading-none mb-4 mt-20 pb-2 pt-3 px-12 rounded-full text-4xl text-center text-white" 
-          :class="[gameState === 'Owinner' ? 'bg-gray-600':'bg-blue-600']" 
-          v-if="currentState ==='board' && (gameState === 'Xwinner' || gameState === 'Owinner')"
-          v-html="sideBarBodyText">
-        </h1> 
-        <div class="text-2xl  mt-16" v-if="currentState === 'question' && gameState !== 'wager'" v-html="statement"></div> <!--- Question Span -->
+        <SidebarIntro  v-if="currentState === 'board' && gameState !== 'choose' && gameState !== 'Xwinner' && gameState !== 'Owinner'" :sideBarBodyText="sideBarBodyText"/>
+        <SidebarWinner v-if="currentState ==='board' && (gameState === 'Xwinner' || gameState === 'Owinner')" :sideBarBodyText="sideBarBodyText"/>
+        <SidebarQuestion v-if="currentState === 'question' && gameState !== 'wager'" :statement = "statement"/>
         <!--- BONUS Span -->
-        <h1 class="font-bold mb-4 mt-16 text-2xl text-blue-600 text-center" v-if="showBonusPrep">Preparing Bonus Question</h1> 
-        <div class="mx-auto flex" v-if="showBonusPrep">
-          <svg
-            class="mx-auto animate-spin h-12 w-12 text-blue-700"
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-          >
-            <circle
-              class="opacity-25"
-              cx="12"
-              cy="12"
-              r="10"
-              stroke="currentColor"
-              stroke-width="4"
-            ></circle>
-            <path
-              class="opacity-75"
-              fill="currentColor"
-              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-            ></path>
-          </svg>
-        </div>
-        <div class="text-2xl mt-16 animate__animated animate__fadeIn text-center" v-if="currentState === 'question' && gameState == 'wager'" v-html="bonusQuestion"/> <!--- Question Span -->
-        <div  v-if="currentState === 'board' && gameState == 'choose'"> <!--- Selection Span -->
-          <span class="block text-center text-3xl  font-bold mt-24" v-html="sideBarBodyText"></span>
-        </div>
-        <div v-if="currentState === 'return'">
-          <div class="mt-16 text-3xl text-center text-blue-600 font-bold">
-            {{ responseText }}
-          </div>
-          <h1 class="mb-16 text-2xl text-center" v-html="resultHeader"/> 
-           <UiButton v-if="gameState !== 'wager'"
-            class="w-56 mx-auto"
-            @click.native="$store.commit('game/setState', 'computer'), $store.commit('game/setGameState', 'computer')"
-          >
-            NEXT
-          </UiButton>
-          <UiButton v-else
-            class="w-56 mx-auto"
-            @click.native="$store.commit('game/setState', 'gameover')"
-          >
-            NEXT
-          </UiButton>
-
-        </div>
-        <div v-if="currentState === 'computer' && winner !== 'O' && winner !=='X'" class="text-center">
-          <span class="block text-center text-3xl font-bold mt-24" v-html="sideBarBodyText"></span>
-          <div class="mx-auto flex">
-            <svg
-              class="mx-auto animate-spin h-12 w-12 text-blue-700"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-            >
-              <circle
-                class="opacity-25"
-                cx="12"
-                cy="12"
-                r="10"
-                stroke="currentColor"
-                stroke-width="4"
-              ></circle>
-              <path
-                class="opacity-75"
-                fill="currentColor"
-                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-              ></path>
-            </svg>
-          </div>
-        </div>
-        <div v-if="currentState === 'bonus'">
-          <div v-html="sideBarBodyText"/>
-          <UiWager v-if="gameState === 'wager'"/>
-        </div>
+       
+        <SidebarBonus v-if="currentState === 'bonus' || currentState == 'bonusQuestion'" :sideBarBodyText="sideBarBodyText"/>
+        <div class="text-2xl mt-16 animate__animated animate__fadeIn text-center" v-if="currentState === 'question' && gameState === 'wager'" v-html="bonusQuestion"/> 
+        <SidebarChoose v-if="currentState === 'board' && gameState == 'choose'"  :sideBarBodyText="sideBarBodyText" />
+        <SidebarReturn v-if="currentState === 'return'"/>
+        <SidebarComputer v-if="currentState === 'computer' && winner !== 'O' && winner !=='X'" :sideBarBodyText="sideBarBodyText"/>
       </div>
     </div>
     <div

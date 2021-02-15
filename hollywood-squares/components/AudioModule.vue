@@ -21,7 +21,6 @@ export default {
     },
     watch:{
         audioMode(audioMode){
-            console.log('saw it!')
             if(this.audioOn){
                 audioMode === 'play' ? this.playAudio() : 
                 audioMode ==='stop' ? this.killAudio() : null
@@ -30,7 +29,6 @@ export default {
     },
     methods:{
         playAudio(){
-            console.log('playing it!')
             this.audioId !== '' ? this.$nextTick(() => {
                 this.$refs[this.audioId][0].muted = false
                 this.$refs[this.audioId][0].play()
@@ -39,9 +37,10 @@ export default {
         },
         killAudio(){
             this.audioId !== '' ? this.$refs[this.audioId][0].muted = true : null 
+            this.$store.commit('audio/setAudioMode','')
         },
         toggleAudio(){
-            this.audioOn ? this.$store.dispatch('audio/handleAudio',{mode:'stop', audioId:'music'}) : null
+            this.audioOn ? this.$store.dispatch('audio/handleAudio', {mode:'stop', audioId:'music'}) : null
             this.$store.commit('audio/toggleAudio')
         }
     }

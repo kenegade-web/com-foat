@@ -59,6 +59,10 @@ export default {
                 path: '~/components/ui',
                 prefix: 'Ui',
             },
+            {
+                path: '~/components/sidebar-content',
+                prefix: 'Sidebar',
+            },
         ],
     },
     /*

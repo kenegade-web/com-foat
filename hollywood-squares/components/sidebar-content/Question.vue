@@ -1,0 +1,11 @@
+<template>
+        <div class="text-2xl  mt-16" v-html="statement"></div> <!--- Question Span -->
+</template>
+<script>
+
+export default {
+    props:{
+        statement:String
+    }
+}
+</script>

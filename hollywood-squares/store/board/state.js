@@ -9,7 +9,7 @@ export default () => ({
     cardSet: [{
             id: 1,
             name: 'DeShane',
-            title: 'Title',
+            title: 'NED',
             state: null,
             responses: {
                 1: {
@@ -61,7 +61,7 @@ export default () => ({
         {
             id: 2,
             name: 'Javier',
-            title: 'Title',
+            title: 'CENTRAL',
             state: null,
             responses: {
                 1: {
@@ -113,7 +113,7 @@ export default () => ({
         {
             id: 3,
             name: 'Jeff',
-            title: 'Title',
+            title: 'CENTRAL',
             state: null,
             responses: {
                 2: {
@@ -165,7 +165,7 @@ export default () => ({
         {
             id: 4,
             name: 'Vicki',
-            title: 'Title',
+            title: 'WEST',
             state: null,
             responses: {
                 2: {
@@ -217,7 +217,7 @@ export default () => ({
         {
             id: 5,
             name: 'Lucius',
-            title: 'Title',
+            title: 'NED',
             state: null,
             responses: {
                 3: {
@@ -269,7 +269,7 @@ export default () => ({
         {
             id: 6,
             name: 'Jose',
-            title: 'Title',
+            title: 'WEST',
             state: null,
             responses: {
                 3: {
@@ -321,7 +321,7 @@ export default () => ({
         {
             id: 7,
             name: 'Rhona',
-            title: 'Title',
+            title: 'HQ',
             state: null,
             responses: {
                 4: {
@@ -373,7 +373,7 @@ export default () => ({
         {
             id: 8,
             name: 'Jessica',
-            title: 'Title',
+            title: 'NED',
             state: null,
             responses: {
                 5: {
@@ -425,7 +425,7 @@ export default () => ({
         {
             id: 9,
             name: 'Jesus',
-            title: 'Title',
+            title: 'CENTRAL',
             state: null,
             responses: {
                 4: {
@@ -476,21 +476,21 @@ export default () => ({
             1: {
                 correct: {
                     1: {
-                        videoId: '501936651',
+                        videoId: '508982028',
                         text: 'DeShane says, “Adding in Care and Vendors, the right answer is about 30,000.”',
                     },
                     2: {
-                        videoId: '501936651',
+                        videoId: '508982028',
                         text: 'DeShane says, “Adding in Care and Vendors, the right answer is about 30,000.”',
                     }
                 },
                 incorrect: {
                     1: {
-                        videoId: '501936768',
+                        videoId: '508982280',
                         text: 'DeShane says, “Adding in Care, Tech, and other vendors, it’s about 50,000.”',
                     },
                     2: {
-                        videoId: '501936768',
+                        videoId: '508982280',
                         text: 'DeShane says, “Adding in Care, Tech, and other vendors, it’s about 50,000.”',
                     }
                 },
@@ -680,7 +680,7 @@ export default () => ({
         id: 8,
         questionId: 3,
         name: 'Jessica',
-        title: 'Title',
+        title: 'NED',
         state: null,
         responses: {
             1: {
