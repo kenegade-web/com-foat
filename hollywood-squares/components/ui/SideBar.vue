@@ -10,7 +10,7 @@
     </div>
     <div class="border-4 border-black w-full h-full p-4 z-10 relative">
       <img class="mt-2 mx-auto w-3/5" src="imgs/XandOs.svg" alt="" />
-      <div class="text-sm mt-3 mb-1 text-blue font-bold" v-html="eyebrowText"></div>
+      <SidebarEyebrow/>
       <div class="text-base font-light">
         <SidebarIntro  v-if="currentState === 'board' && gameState !== 'choose' && gameState !== 'Xwinner' && gameState !== 'Owinner'" :sideBarBodyText="sideBarBodyText"/>
         <SidebarWinner v-if="currentState ==='board' && (gameState === 'Xwinner' || gameState === 'Owinner')" :sideBarBodyText="sideBarBodyText"/>
@@ -46,7 +46,6 @@ export default {
     ...mapState({
       card: (state) => state.game.selectedCard,
       currentState: (state) => state.game.currentState,
-      eyebrow: (state) => state.game.eyebrowText,
       gameText: (state) => state.game.gameText,
       gameState: (state) => state.game.gameState,
       questions: (state) => state.game.questions,

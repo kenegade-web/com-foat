@@ -8,8 +8,10 @@ export default () => ({
     cards: [],
     cardSet: [{
             id: 1,
+            fullname: 'DeShane Hambrick',
             name: 'DeShane',
-            title: 'NED',
+            region: 'NED',
+            title: 'Senior Director, Xfinity Stores and Indirect Sales,<br>Keystone Region',
             state: null,
             responses: {
                 1: {
@@ -60,8 +62,10 @@ export default () => ({
         },
         {
             id: 2,
+            fullname: 'Javier Ruiz',
             name: 'Javier',
-            title: 'CENTRAL',
+            region: 'CENTRAL',
+            title: 'Director, IBS, Miramar',
             state: null,
             responses: {
                 1: {
@@ -112,8 +116,10 @@ export default () => ({
         },
         {
             id: 3,
+            fullname: 'Jeff Doswell',
             name: 'Jeff',
-            title: 'CENTRAL',
+            region: 'CENTRAL',
+            title: 'Director, IBS, Nashville',
             state: null,
             responses: {
                 2: {
@@ -164,8 +170,10 @@ export default () => ({
         },
         {
             id: 4,
+            fullname: 'Vicki Flowers',
             name: 'Vicki',
-            title: 'WEST',
+            region: 'WEST',
+            title: 'VP, Sales COE, West Division',
             state: null,
             responses: {
                 2: {
@@ -216,8 +224,10 @@ export default () => ({
         },
         {
             id: 5,
+            fullname: 'Lucius Williams',
             name: 'Lucius',
-            title: 'NED',
+            region: 'NED',
+            title: 'Senior Director, Inside Sales',
             state: null,
             responses: {
                 3: {
@@ -268,8 +278,10 @@ export default () => ({
         },
         {
             id: 6,
+            fullname: 'Jose Chahin Garcia',
             name: 'Jose',
-            title: 'WEST',
+            region: 'WEST',
+            title: 'Retail Store Manager, California Region ',
             state: null,
             responses: {
                 3: {
@@ -320,8 +332,10 @@ export default () => ({
         },
         {
             id: 7,
+            fullname: 'Rhona Bradshaw',
             name: 'Rhona',
-            title: 'HQ',
+            region: 'HQ',
+            title: 'SVP Consumer Experience Transformation Strategic Planning & Development',
             state: null,
             responses: {
                 4: {
@@ -372,8 +386,10 @@ export default () => ({
         },
         {
             id: 8,
+            fullname: 'Jessica Velasquez',
             name: 'Jessica',
-            title: 'NED',
+            region: 'NED',
+            title: 'Senior Manager, Field Sales Customer Service',
             state: null,
             responses: {
                 5: {
@@ -424,8 +440,10 @@ export default () => ({
         },
         {
             id: 9,
+            fullname: 'Jesus Alvarez',
             name: 'Jesus',
-            title: 'CENTRAL',
+            region: 'CENTRAL',
+            title: 'Operations Manager, Sales, Florida Region',
             state: null,
             responses: {
                 4: {
@@ -469,8 +487,10 @@ export default () => ({
     bonusCards: [{
         id: 1,
         questionId: 1,
+        fullname: 'DeShane Hambrick',
         name: 'DeShane',
-        title: 'Title',
+        region: 'NED',
+        title: 'Senior Director, Xfinity Stores and Indirect Sales,<br>Keystone Region',
         state: null,
         responses: {
             1: {
@@ -499,8 +519,10 @@ export default () => ({
     }, {
         id: 2,
         questionId: 3,
+        fullname: 'Javier Ruiz',
         name: 'Javier',
-        title: 'Title',
+        region: 'CENTRAL',
+        title: 'Director, IBS, Miramar',
         state: null,
         responses: {
             1: {
@@ -529,8 +551,10 @@ export default () => ({
     }, {
         id: 3,
         questionId: 2,
+        fullname: 'Jeff Doswell',
         name: 'Jeff',
-        title: 'Title',
+        region: 'CENTRAL',
+        title: 'Director, IBS, Nashville',
         state: null,
         responses: {
             1: {
@@ -559,8 +583,10 @@ export default () => ({
     }, {
         id: 4,
         questionId: 2,
+        fullname: 'Vicki Flowers',
         name: 'Vicki',
-        title: 'Title',
+        region: 'WEST',
+        title: 'VP, Sales COE, West Division',
         state: null,
         responses: {
             1: {
@@ -589,8 +615,10 @@ export default () => ({
     }, {
         id: 5,
         questionId: 2,
+        fullname: 'Lucius Williams',
         name: 'Lucius',
-        title: 'Title',
+        region: 'NED',
+        title: 'Senior Director, Inside Sales',
         state: null,
         responses: {
             1: {
@@ -619,8 +647,10 @@ export default () => ({
     }, {
         id: 6,
         questionId: 3,
+        fullname: 'Jose Chahin Garcia',
         name: 'Jose',
-        title: 'Title',
+        region: 'WEST',
+        title: 'Retail Store Manager, California Region ',
         state: null,
         responses: {
             1: {
@@ -649,8 +679,10 @@ export default () => ({
     }, {
         id: 7,
         questionId: 1,
+        fullname: 'Rhona Bradshaw',
         name: 'Rhona',
-        title: 'Title',
+        region: 'HQ',
+        title: 'SVP Consumer Experience Transformation Strategic Planning & Development',
         state: null,
         responses: {
             1: {
@@ -679,8 +711,10 @@ export default () => ({
     }, {
         id: 8,
         questionId: 3,
+        fullname: 'Jessica Velasquez',
         name: 'Jessica',
-        title: 'NED',
+        region: 'NED',
+        title: 'Senior Manager, Field Sales Customer Service',
         state: null,
         responses: {
             1: {

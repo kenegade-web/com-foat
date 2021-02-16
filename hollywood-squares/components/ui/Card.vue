@@ -11,18 +11,25 @@
     <img class="w-full" :src="`imgs/avatars/${card.id}.jpg`" :class="[card.state !== null && 'p-3', card.state == 'correct' ? 'bg-blue-600' : 'bg-gray-600']" />
     <div class="absolute bottom-0 flex w-full">
       <div
-        class="title flex relative mx-auto bg-white border-2 border-black leading-none py-1 px-3 text-center"
+        class="title flex relative mx-auto leading-none pb-1 px-4 text-center"
       >
-        <div v-if="!card.state" class="text-center w-32">
-          <div>{{ card.name }}</div>
-          <div class="italic text-sm">{{ card.title }}</div>
+        <div v-if="!card.state" class="text-center w-32 z-10">
+          <div class="text-1xl">{{ card.name }}</div>
+          <div class="italic text-sm">{{ card.region }}</div>
         </div>
-        <div v-else-if="card.state === 'correct'" class="w-32">
-          <img class="w-8 mx-auto" src="imgs/x.png" />
+        <div v-else-if="card.state === 'correct'" class="w-32 z-10">
+           <h1 class="font-bold text-5xl text-blue" 
+          style="margin-bottom: -10px;"
+          >X</h1>
         </div>
-        <div v-else-if="card.state === 'incorrect'" class="w-32">
-          <img class="w-8 mx-auto" src="imgs/o.png" />
+        <div v-else-if="card.state === 'incorrect'" class="w-32 z-10">
+          <h1 class="font-bold text-5xl text-gray-700" 
+          style="margin-bottom: -10px;"
+          >O</h1>
         </div>
+        <svg class="absolute bottom-0 left-0 w-full z-0" viewBox="0 0 229 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14.5644 64L2.4294 2H226.613L215.581 64H14.5644Z" fill="#FFF" stroke="#220652" stroke-width="4"/>
+        </svg>
       </div>
     </div>
   </div>

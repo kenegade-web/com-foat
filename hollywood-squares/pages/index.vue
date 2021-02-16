@@ -159,6 +159,7 @@ export default {
     },
     checkBoard(turnVariable){
                 // this.$store.state.moveCount>8 ? this.loser() : null
+                this.$refs.board.cards.find(element => element.state == null) ? null : this.$store.commit('game/setWinner', 'incorrect'), this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'game_fail'})
                 console.log('check '+turnVariable)
                 this.winCount = 0
                 //////////Horizontal Checks
