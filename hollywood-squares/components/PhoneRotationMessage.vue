@@ -1,9 +1,9 @@
 <template>
     <div class="overlay">
-      <img src="imgs/logo.png" alt="" class="flex mt-16 mx-auto w-56">
+      <img src="imgs/XandOs-wht.svg" alt="" class="flex mt-16 mx-auto w-56">
       <div class="iconContainer">
         <div class="phone"><i class="fa fa-repeat"></i></div>
-          <p class="text-white uppercase font-black text-2xl">Please Rotate your device</p>
+          <p class="text-white uppercase font-black text-2xl">This activity is best experienced on a larger device.</p>
         </div>
     </div>
 </template>
@@ -23,12 +23,12 @@
 }
 
 .iconContainer {
-    width: 200px;
+    width: 230px;
     height: 200px;
     position: absolute;
     left: 50%;
-    top: 50%;
-    margin-left: -100px;
+    top: 40%;
+    margin-left: -115px;
     margin-top: -100px;
     & p {
         display: inline-block;
@@ -59,7 +59,7 @@
     }
 }
 
-@media only screen and (max-width: 567px) {
+@media only screen and (max-width: 1000px) {
     .overlay {
         display: block;
     }

@@ -4,8 +4,8 @@ export default () => ({
     score: 150,
     wager: 0,
     gameText: {
-        intro: '<strong class="font-bold text-1xl"> X’ s & O’ s is easy to play and you can earn up to 300 miles! <br/> <br/> </strong> Just like the iconic NBC show Hollywood Squares, select a square and you’ll be given a question and a video answer from one of our experts. Just choose whether you AGREE or DISAGREE with the leader’s response. Answer correctly and X gets the square! But answer incorrectly, and O gets the square.',
-        instructions: '<strong class="font-bold text-1xl"> How to Win <br/> <br/> </strong>Each player starts with 150 miles, but you lose 25 miles for each wrong answer. Get 3 X’s in a row across, up/down or diagonally to win 75 miles, plus a bonus question to earn even more! But if you get 3 O’s first … well, that’s what second chances are for.',
+        intro: '<strong class="font-bold text-1xl"> X’ s & O’ s is easy to play and you can earn up to 300 miles! <br/> <br/> </strong> Just like the iconic NBC show <i>Hollywood Squares</i>, select a square and you’ll be given a question and a video answer from one of our experts. Just choose whether you AGREE or DISAGREE with the leader’s response. Answer correctly and X gets the square! But answer incorrectly, and O gets the square.',
+        instructions: '<strong class="font-bold text-1xl"> How to Win <br/> <br/> </strong>Each player starts with 150 miles, but you lose 25 miles for each wrong answer. <strong>Get 3 X’s in a row across, up/down or diagonally to win 75 miles, plus a bonus question to earn even more!</strong> But if you get 3 O’s first … well, that’s what second chances are for.',
         choose: 'It\'s your turn.<br/>Pick a square!',
         computer: 'Circle is taking<br>their turn.',
         gameWin: 'Play again to test your knowledge with new and different questions about XOE. Are you up for the eXperience?',
@@ -62,7 +62,7 @@ export default () => ({
         },
         {
             id: '8',
-            statement: 'True or False? XOE looks similar to what our customers would see online during their online shopping experience.  ',
+            statement: 'True or False? XOE looks similar to what our customers would see during their online shopping experience.  ',
         },
         {
             id: '9',
@@ -90,7 +90,6 @@ export default () => ({
             { text: 'eXcelsior! You got it!' },
         ],
         incorrect: [
-            { text: 'Incorrect. O gets the square.' },
             { text: 'X doesn’t mark the spot.' },
             { text: 'Not eXactly right!' },
             { text: 'Sorry. Show that answer the eXit.' },

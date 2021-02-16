@@ -4,7 +4,7 @@
       card.state == null &&
         currentState !== 'incorrect' &&
         'hover:border-blue-500 cursor-pointer',
-      'relative animate__animated animate__flipInY my-auto mx-auto w-36 lg:w-48 border-4  border-black bg-black',
+      'relative animate__animated animate__flipInY my-auto mx-auto lg:w-48 border-4  border-black bg-black',
     ]"
     @click="answerCard"
   >

@@ -30,7 +30,7 @@
           currentState === 'bonus'||
           currentState === 'bonusQuestion'
         "
-        class="w-1/3"
+        class="lg:w-1/3"
       />
       <UiBoard
         ref="board"
@@ -46,7 +46,7 @@
       <UiQuestion
         v-if="currentState === 'question' || currentState === 'return'"
         ref="question"
-        :class="'w-2/3 max-w-lg'"
+        :class="'lg:w-2/3 max-w-lg'"
       />
     </div>
     <div class="" v-if="currentState == 'gameover'">
@@ -90,7 +90,7 @@ export default {
       return this.score == 300 ? 'You won 300 miles for being a XOE eXpert!' : (this.winner == 'X' ? 'You won the game, but you only earned '+this.score + ' miles.<br> Ready to try again?' : 'Well, at least you got ' +this.score + ' miles.<br>Want to give it another shot?')
     },
     bodyText(){
-      return this.score == 300 ? 'Remember, you can earn up to 300 miles! So let’s take another shot and prove just how much of an XOE eXpert you can be. And don’t forget, the questions change with every game.' : 'Play again to test your knowledge with new and different questions about XOE. Are you up for the eXperience?'
+      return this.score == 300 ? 'Play again to test your knowledge with new and different questions about XOE. Are you up for the eXperience?' : 'Remember, you can earn up to 300 miles! So let’s take another shot and prove just how much of an XOE eXpert you can be. And don’t forget, the questions change with every game.'
     }
   },
   watch: {

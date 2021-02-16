@@ -335,7 +335,7 @@ export default () => ({
             fullname: 'Rhona Bradshaw',
             name: 'Rhona',
             region: 'HQ',
-            title: 'SVP Consumer Experience Transformation Strategic Planning & Development',
+            title: 'SVP, Consumer Experience Transformation, Strategic Planning & Development',
             state: null,
             responses: {
                 4: {
