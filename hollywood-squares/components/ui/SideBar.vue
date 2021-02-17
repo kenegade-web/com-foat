@@ -61,9 +61,7 @@ export default {
         (question) => question.id === this.card.randomQuestionId
       ).statement
     },
-    eyebrowText(){
-      return this.eyebrow[this.gameState]
-    },
+   
     sideBarBodyText(){
       return this.gameText[this.gameState]
     }

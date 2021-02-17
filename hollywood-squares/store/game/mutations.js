@@ -1,4 +1,7 @@
 export default {
+    setMoveCount(state) {
+        state.moveCount++
+    },
     setAnswerState(state, newState) {
         state.answerState = newState
     },
@@ -47,5 +50,6 @@ export default {
         state.wager = 0
         state.winner = ''
         state.gameState = 'choose'
+        state.moveCount = 0
     }
 }

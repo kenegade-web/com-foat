@@ -129,19 +129,17 @@ export default {
       const card = { ...this.card.card }
       let newState 
       if (answer === this.card.answerType) {
-        console.log('you guessed correctly')
         newState = 'correct'
         this.answerState = 'correct'
         this.gameState == 'wager' ? this.$store.commit('game/setScore', (currentScore + parseInt(this.wager))) : null
         this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'correct'})
       } else {
-        console.log('you guessed wrong')
         this.gameState == 'wager' ? this.$store.commit('game/setScore', (currentScore - parseInt(this.wager))) : this.$store.commit('game/setScore', currentScore - 25)
         newState = 'incorrect'
         this.answerState = 'incorrect'
         this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'incorrect'})
       }
-
+      this.$store.commit('game/setMoveCount')
       this.$store.commit('board/setBoardState', { newState })
       this.$store.commit('board/setCardState', { card, newState })
       this.$store.commit('game/setAnswerState', this.answerState)

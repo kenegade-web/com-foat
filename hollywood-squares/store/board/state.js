@@ -468,6 +468,50 @@ export default () => ({
                         },
                     },
                 },
+                6: {
+                    correct: {
+                        1: {
+                            videoId: '513093945',
+                            text: 'Jesus says. “False. XOE saves time by having the right equipment and promotions on the order itself.”',
+                        },
+                        2: {
+                            videoId: '513093945',
+                            text: 'Jesus says. “False. XOE saves time by having the right equipment and promotions on the order itself.”',
+                        },
+                    },
+                    incorrect: {
+                        1: {
+                            videoId: '513094349',
+                            text: 'Jesus says, “True. XOE only benefits salespeople.”',
+                        },
+                        2: {
+                            videoId: '513094349',
+                            text: 'Jesus says, “True. XOE only benefits salespeople.”',
+                        },
+                    },
+                },
+                9: {
+                    correct: {
+                        1: {
+                            videoId: '513093499',
+                            text: 'Jesus says, “False. XOE gives you the control to enter your orders and saves you time.”',
+                        },
+                        2: {
+                            videoId: '513093499',
+                            text: 'Jesus says, “False. XOE gives you the control to enter your orders and saves you time.”',
+                        },
+                    },
+                    incorrect: {
+                        1: {
+                            videoId: '513093801',
+                            text: 'Jesus says, “True. XOE is built totally separate from any of our other tools.”',
+                        },
+                        2: {
+                            videoId: '513093801',
+                            text: 'Jesus says, “True. XOE is built totally separate from any of our other tools.”',
+                        },
+                    },
+                },
             },
         },
     ],

@@ -81,6 +81,7 @@ export default {
       gameState: (state) => state.game.gameState,
       answerState: (state) => state.game.answerState,
       cards: (state) => state.board.cards,
+      moveCount: (state) => state.game.moveCount,
       score: (state) => state.game.score,
       gameText: (state) => state.game.gameText,
       winner: (state) => state.game.winner,
@@ -96,7 +97,6 @@ export default {
   watch: {
     currentState(newState) {
       if (newState === 'computer') {
-        console.log(this.$store.state.game.answerState)
         this.checkBoard(this.$store.state.game.answerState)
         const availableCards = this.cards.filter((card) => card.state == null)
         const randomCard = {
@@ -114,6 +114,7 @@ export default {
         if(this.winner !== 'O' && this.winner !=='X'){
           const self = this
           setTimeout(() => {
+            self.$store.commit('game/setMoveCount')
             self.$store.dispatch('board/selectRandomCard', randomCard)
             self.$store.commit('game/setState', 'board')
             self.$store.commit('game/setGameState', 'choose')
@@ -158,8 +159,8 @@ export default {
       this.winCount = 0
     },
     checkBoard(turnVariable){
-                // this.$store.state.moveCount>8 ? this.loser() : null
-                this.$refs.board.cards.find(element => element.state == null) ? null : this.$store.commit('game/setWinner', 'incorrect'), this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'game_fail'})
+      console.log(this.moveCount)
+                this.moveCount < 9  ? null : this.$store.commit('game/setWinner', 'incorrect'), this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'game_fail'})
                 console.log('check '+turnVariable)
                 this.winCount = 0
                 //////////Horizontal Checks

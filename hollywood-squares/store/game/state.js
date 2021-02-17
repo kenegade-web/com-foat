@@ -1,6 +1,7 @@
 export default () => ({
     currentState: 'loading',
     gameState: 'intro',
+    moveCount: 0,
     score: 150,
     wager: 0,
     gameText: {
@@ -76,7 +77,7 @@ export default () => ({
         },
         bonusHeaders: {
             correct: "YOU GOT THE BONUS!",
-            incorrect: "SORRY NO BONUS FOR YOU.",
+            incorrect: "SORRY, NO BONUS FOR YOU.",
         },
         correct: [
             { text: 'X gets the square!' },
