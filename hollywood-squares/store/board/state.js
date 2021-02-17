@@ -11,7 +11,7 @@ export default () => ({
             fullname: 'DeShane Hambrick',
             name: 'DeShane',
             region: 'NED',
-            title: 'Senior Director, Xfinity Stores and Indirect Sales,<br>Keystone Region',
+            title: 'Senior Director of Retail Sales<br>Keystone Region',
             state: null,
             responses: {
                 1: {
@@ -534,7 +534,7 @@ export default () => ({
         fullname: 'DeShane Hambrick',
         name: 'DeShane',
         region: 'NED',
-        title: 'Senior Director, Xfinity Stores and Indirect Sales,<br>Keystone Region',
+        title: 'Senior Director of Retail Sales<br>Keystone Region',
         state: null,
         responses: {
             1: {

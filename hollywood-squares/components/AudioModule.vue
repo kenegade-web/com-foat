@@ -21,26 +21,26 @@ export default {
     },
     watch:{
         audioMode(audioMode){
-            if(this.audioOn){
-                audioMode === 'play' ? this.playAudio() : 
-                audioMode ==='stop' ? this.killAudio() : null
+            if(this.audioOn && audioMode !== ''){
+                audioMode == 'play' ? this.playAudio() : 
+                audioMode == 'stop' ? this.killAudio() : null
+                this.$store.commit('audio/setAudioMode','')
             }
         },
     },
     methods:{
         playAudio(){
             this.audioId !== '' ? this.$nextTick(() => {
-                this.$refs[this.audioId][0].muted = false
+                this.$refs[this.audioId][0].volume = 1
                 this.$refs[this.audioId][0].play()
             }) : null 
-            this.$store.commit('audio/setAudioMode','')
         },
         killAudio(){
-            this.audioId !== '' ? this.$refs[this.audioId][0].muted = true : null 
-            this.$store.commit('audio/setAudioMode','')
+            this.$refs['music'][0].volume = 0
+            this.audioId !== '' ? this.$refs[this.audioId][0].volume = 0 : null 
         },
         toggleAudio(){
-            this.audioOn ? this.$store.dispatch('audio/handleAudio', {mode:'stop', audioId:'music'}) : null
+            this.audioOn ? this.killAudio() : null
             this.$store.commit('audio/toggleAudio')
         }
     }
