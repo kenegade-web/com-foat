@@ -139,10 +139,13 @@ export default {
       }
       if(newState === 'gameover'){
         this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'endGame'})
+        xurealEX.gameEventOver(this.score, this.moveCount);
+        this.pushGA()
       }
       if(newState === 'reset'){
 
         this.$store.commit('game/resetAll')
+        this.$store.commit('board/setBonusQuestion')
         this.$store.commit('game/setState', 'board')
         let self = this
         setTimeout(() => {
@@ -150,6 +153,7 @@ export default {
           self.$store.commit('board/resetCards')
           self.$store.commit('board/resetBoardState')
         }, 100);
+        xurealEX.gameEventStart()
           //this.$store.commit('board/setGameState', 'choose')
       }
     },
@@ -158,10 +162,21 @@ export default {
     resetWinCount(){
       this.winCount = 0
     },
+    startGame(){
+            xurealEX.gameEventStart();
+    },
+    pushGA(){
+          let results ={
+              event:'GameEnd',
+              gameId:'GameEnd - X0210320',
+              numCorrect: this.winner+" | "+this.moveCount,
+              value:this.score,
+            }
+            dataLayer.push(results)
+    },
     checkBoard(turnVariable){
       console.log(this.moveCount)
-                this.moveCount < 9  ? null : this.$store.commit('game/setWinner', 'incorrect'), this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'game_fail'})
-                console.log('check '+turnVariable)
+                 this.moveCount < 9  ? null : (this.$store.commit('game/setWinner', 'incorrect'), this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'game_fail'}))
                 this.winCount = 0
                 //////////Horizontal Checks
                 for(let n=0; n<3; n++){

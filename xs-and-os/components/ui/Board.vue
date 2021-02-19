@@ -1,6 +1,6 @@
 <template>
 <div class="relative">
-   <UiCover  v-if="gameState !== 'choose' && gameState !== 'computer' && gameState !== 'Owinner'&& gameState !== 'Xwinner' "/>
+   <UiCover  v-if="gameState !== 'choose' && gameState !== 'firstChoice' && gameState !== 'computer' && gameState !== 'Owinner'&& gameState !== 'Xwinner' "/>
   <div class="grid grid-cols-3 gap-2" v-else>
     <div 
       class="absolute border-4 border-red-600 cover h-full z-10" 

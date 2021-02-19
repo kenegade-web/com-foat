@@ -29,12 +29,10 @@ export default {
             },
         ],
         link: [{ rel: 'icon', type: 'image/x-icon', href: 'favicon.ico' }],
-        // script: [
-        //   {
-        //     src: 'https://elevuxdev.com/xureal-scripts/xureal-ext.js',
-        //     defer: true,
-        //   },
-        // ],
+        script: [{
+            src: 'https://elevuxdev.com/xureal-scripts/xureal-ext.js',
+            defer: true,
+        }, ],
     },
     /*
      ** Global CSS
@@ -83,7 +81,7 @@ export default {
      **use Content directory
      */
 
-    content: true,
+    content: false,
     vue: {
         config: {
             devtools: true
@@ -95,7 +93,7 @@ export default {
      */
     axios: {},
     router: {
-        base: process.env.NODE_ENV === 'production' ? '/hollywood-squares/game' : '/',
+        base: process.env.NODE_ENV === 'production' ? '/xs-and-os/game' : '/',
     },
     generate: {
         dir: 'game',

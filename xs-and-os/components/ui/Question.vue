@@ -110,6 +110,9 @@ export default {
       wager: (state) => state.game.wager,
       audioOn: (state) => state.audio.audioOn,
     }),
+    questionVersion(){
+      return this.card.randomSenarioId === 1 ? 'Correct Version' : 'Incorrect Version'
+    }
   },
   watch: {
     mode(newMode) {
@@ -139,6 +142,7 @@ export default {
         this.answerState = 'incorrect'
         this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'incorrect'})
       }
+      this.pushGA()
       this.$store.commit('game/setMoveCount')
       this.$store.commit('board/setBoardState', { newState })
       this.$store.commit('board/setCardState', { card, newState })
@@ -147,6 +151,16 @@ export default {
       this.mode = 'return'
       this.$store.commit('game/setState', 'return')
     },
+    pushGA(){
+      let data ={
+              event:'GameAnswer',
+              category:'XsandOs Answered',
+              qid:this.card.card.fullname + " | Question "+this.card.randomQuestionId +" | "+this.questionVersion,
+              response:this.answerState,
+              value: this.answerState === 'correct' ? 100 : 0,
+            }
+      dataLayer.push(data);
+    }
   },
 }
 </script>

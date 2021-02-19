@@ -93,11 +93,11 @@ export default () => ({
                 6: {
                     correct: {
                         1: {
-                            videoId: '501939071',
+                            videoId: '501939340',
                             text: 'Javier says, “False. XOE works with our tech and support channels to show the most accurate and up-to-date scheduling offers.”',
                         },
                         2: {
-                            videoId: '501939071',
+                            videoId: '501939340',
                             text: 'Javier says, “False. XOE works with our tech and support channels to show the most accurate and up-to-date scheduling offers.”',
                         },
                     },
@@ -116,7 +116,7 @@ export default () => ({
         },
         {
             id: 3,
-            fullname: 'Jeff Doswell',
+            fullname: 'Jeff Dowswell',
             name: 'Jeff',
             region: 'CENTRAL',
             title: 'Director, IBS, Nashville',
@@ -551,11 +551,11 @@ export default () => ({
                 incorrect: {
                     1: {
                         videoId: '508982280',
-                        text: 'DeShane says, “Adding in Care, Tech, and other vendors, it’s about 50,000.”',
+                        text: 'DeShane says, “Adding in Care, Tech, and other vendors, it’s about 5,000.”',
                     },
                     2: {
                         videoId: '508982280',
-                        text: 'DeShane says, “Adding in Care, Tech, and other vendors, it’s about 50,000.”',
+                        text: 'DeShane says, “Adding in Care, Tech, and other vendors, it’s about 5,000.”',
                     }
                 },
             }
@@ -595,7 +595,7 @@ export default () => ({
     }, {
         id: 3,
         questionId: 2,
-        fullname: 'Jeff Doswell',
+        fullname: 'Jeff Dowswell',
         name: 'Jeff',
         region: 'CENTRAL',
         title: 'Director, IBS, Nashville',

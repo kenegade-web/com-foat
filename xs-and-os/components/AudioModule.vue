@@ -33,6 +33,7 @@ export default {
             this.audioId !== '' ? this.$nextTick(() => {
                 this.$refs[this.audioId][0].volume = 1
                 this.$refs[this.audioId][0].play()
+                this.$store.commit('audio/setAudioId','')
             }) : null 
         },
         killAudio(){

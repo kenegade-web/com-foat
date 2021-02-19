@@ -4,7 +4,7 @@
         <span v-html="sideBarBodyText"></span>
         <UiButton
         class="w-56 mx-auto mt-16"
-        @click.native="$store.commit('game/setGameState','choose')" v-if="gameState == 'instructions'"
+        @click.native="gameStart" v-if="gameState == 'instructions'"
         >
         LET'S PLAY
         </UiButton>
@@ -26,6 +26,12 @@ export default {
         ...mapState({
             gameState: (state) => state.game.gameState,
         })
+    },
+    methods:{
+        gameStart(){
+            xurealEX.gameEventStart()
+            this.$store.commit('game/setGameState','choose')
+        }
     }
 }
 </script>
