@@ -13,7 +13,8 @@ export default () => ({
         gameLoss: 'Remember, you can earn up to 300 miles! So let’s take another shot and prove just how much of an XOE eXpert you can be. And don’t forget, the questions change with every game.',
         wager: '',
         Xwinner: 'X is the Winner!',
-        Owinner: 'Circle Takes the Game'
+        Owinner: 'Circle Takes the Game',
+        TIEwinner: 'It\'s a Tie'
     },
     responseText: 'This is the response text',
     answerState: '',

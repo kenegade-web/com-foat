@@ -12,8 +12,8 @@
       <img class="mt-2 mx-auto w-3/5" src="imgs/XandOs.svg" alt="" />
       <SidebarEyebrow/>
       <div class="text-base font-light">
-        <SidebarIntro  v-if="currentState === 'board' && gameState !== 'choose' && gameState !== 'Xwinner' && gameState !== 'Owinner'" :sideBarBodyText="sideBarBodyText"/>
-        <SidebarWinner v-if="currentState ==='board' && (gameState === 'Xwinner' || gameState === 'Owinner')" :sideBarBodyText="sideBarBodyText"/>
+        <SidebarIntro  v-if="currentState === 'board' && gameState !== 'choose' && gameState !== 'Xwinner' && gameState !== 'Owinner' && gameState !== 'TIEwinner'" :sideBarBodyText="sideBarBodyText"/>
+        <SidebarWinner v-if="currentState ==='board' && (gameState === 'Xwinner' || gameState === 'Owinner' || gameState === 'TIEwinner')" :sideBarBodyText="sideBarBodyText"/>
         <SidebarQuestion v-if="currentState === 'question' && gameState !== 'wager'" :statement = "statement"/>
         <!--- BONUS Span -->
        
@@ -77,7 +77,7 @@ export default {
           self.$store.commit('game/setGameState', 'wager')
         }, 4000)
       }
-      if(newState === 'O'){
+      if(newState === 'O'  || newState === 'TIE'){
         setTimeout(function () {
           self.$store.commit('game/setState', 'gameover')
         }, 4000)

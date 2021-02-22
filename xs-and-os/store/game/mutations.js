@@ -42,7 +42,8 @@ export default {
         state.showBonusPrep = payload
     },
     setWinner(state, payload) {
-        state.winner = payload == 'correct' ? 'X' : 'O'
+        state.winner = payload == 'correct' ? 'X' :
+            payload == 'incorrect' ? 'O' : 'TIE'
         state.gameState = state.winner + 'winner'
     },
     resetAll(state) {

@@ -1,5 +1,5 @@
 <template>
-        <div class="text-2xl  mt-16" v-html="statement"></div> <!--- Question Span -->
+        <div class="text-2xl  mt-12" v-html="statement"></div> <!--- Question Span -->
 </template>
 <script>
 

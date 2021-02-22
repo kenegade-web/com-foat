@@ -111,7 +111,7 @@ export default {
         this.$store.commit('board/setSelectedCardPosition', cardIndex)
         this.$store.commit('board/setBoardState',{newState:'incorrect'})
         ////
-        if(this.winner !== 'O' && this.winner !=='X'){
+        if(this.winner !== 'O' && this.winner !=='X' && this.winner !=='TIE'){
           const self = this
           setTimeout(() => {
             self.$store.commit('game/setMoveCount')
@@ -176,7 +176,7 @@ export default {
     },
     checkBoard(turnVariable){
       console.log(this.moveCount)
-                 this.moveCount < 9  ? null : (this.$store.commit('game/setWinner', 'incorrect'), this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'game_fail'}))
+                 this.moveCount < 9  ? null : (this.$store.commit('game/setWinner', 'tie'), this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'game_fail'}))
                 this.winCount = 0
                 //////////Horizontal Checks
                 for(let n=0; n<3; n++){
