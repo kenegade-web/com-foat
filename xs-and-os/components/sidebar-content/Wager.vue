@@ -23,17 +23,18 @@ import { mapState } from 'vuex'
 export default {
     data(){
         return {
-            wager:0,
             showError:false
         }
     },
     computed: {
         ...mapState({
-            score: (state) => state.game.score
+            score: (state) => state.game.score,
+            wager: (state) => state.game.wager
         }),
     },
     methods:{
         setWager(){
+            console.log(this.wager)
             if(this.wager >= 0 && this.wager <= this.score ){
                 this.$store.commit('game/setWager',this.wager)
                 this.$store.commit('game/setState','bonusQuestion')
