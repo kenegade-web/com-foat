@@ -23,7 +23,7 @@ import { mapState } from 'vuex'
 export default {
     data(){
         return {
-            wager:Number,
+            wager:0,
             showError:false
         }
     },
@@ -34,7 +34,7 @@ export default {
     },
     methods:{
         setWager(){
-            if(this.wager > 0 && this.wager <= this.score ){
+            if(this.wager >= 0 && this.wager <= this.score ){
                 this.$store.commit('game/setWager',this.wager)
                 this.$store.commit('game/setState','bonusQuestion')
             } else {
