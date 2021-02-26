@@ -69,58 +69,27 @@
             
             
             <div class=" px-10 mx-auto w-full h-full flex flex-col my-auto rounded-lg lg:px-20" style="max-height: 450px;">
-                    <div class= "w-1/2 mt-12 -mb-12 mx-auto bg-black  py-2 rounded-2xl z-20">
-                        <img   v-if="isCorrect" class="mx-auto z-20 py-2 rounded-full bg-green" style="max-width:350px;" src="imgs/checkmark.svg">
-                        <img  v-if="isIncorrect" class="w-2/5 mx-auto z-20" style="" src="imgs/titles/xfinity-stream.png">
+                    <div class= "-mb-12 bg-black bg-white border-4 mt-12 mx-auto border-orange-500 rounded-full z-20">
+                        <img   v-if="isCorrect" class="mx-auto z-20 rounded-full bg-green" style="max-width:100px;" src="imgs/checkmark.svg">
+                        <img  v-if="isIncorrect" class="mx-auto z-20 rounded-full bg-green" style="max-width:100px;" src="imgs/xmark.svg">
                     </div>
                 <div class="flex flex-wrap justify-center mx-auto lg:py-5 py-2 bg-white bg-opacity-50" style="border-radius:10px;">
-                    <div class="w-3/4 mt-16">
+                    <div class="w-3/4 mt-12">
                         <h1 class="text-2xl lg:text-3xl text-black text-center mx-auto font-bold">
                             <span v-if="isCorrect">You Know Your Stuff!</span>
                             <span v-if="isIncorrect">You Lost Your Points!</span>
                         </h1>
                         <p class="lg:text-1xl text-center leading-normal mt-2 text-black  mx-auto">
-                            <span v-if="renderedCategory == 'flex'">
-                                Time for a boost! Enter your bonus below (up to {{ wagerablePoints }}). Don’t get greedy! If you answer incorrectly those points are as gone as the days of limited entertainment options.
+                             <span v-if="isCorrect">
+                                You chose the right answer and gained {{ wager }} points! Keep going. At this rate you’re bound to earn all those miles.
                             </span>
-                            <span v-if="renderedCategory == 'x1'">
-                                Want bonus points? Just tell us how many (up to {{ wagerablePoints }}). Be careful! An incorrect answer will make those points disappear faster than a troll who meets a Bergen.
+                            <span v-if="isIncorrect">
+                                Oh no! You chose the wrong answer and lost {{ wager }} points! Shake it off. You have what it takes to finish the game strong. Keep going.
                             </span>
                         </p>
-                        <div class="w-full mx-auto text-black text-center relative">
-                            <h4 class="mt-4 text-2xl text-gray-800">ENTER POINTS</h4>
-                            <input v-model="wager"  type="number" min="0" ref="wagerInput" v-on:keydown="checkInput" :max="wagerablePoints" class="block border font-bold mb-2 mt-1 mx-auto pb-1 pt-1 px-5 rounded shadow text-2xl text-center text-gray-800 w-60" />
-                            <div class="text-red-800 w-4/5 lg:w-3/5 mx-auto rounded" v-if="showError">Sorry, you can only wager up to  {{ wagerablePoints }} points.</div>
+                        <div class="flex justify-around mx-auto w-full my-6">
+                            <button @click="nextClicked" class="mt-4 px-16 pill-button bg-orange hover:bg-light-orange">PLAY ON</button>
                         </div>
-
-                        <div class="flex justify-around mx-auto w-full">
-                            <button @click="setWager" class="mt-4 pill-button bg-orange hover:bg-light-orange">SUBMIT</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-
-
-
-           
-            <div class="w-5/6 px-10 mx-auto w-full h-full flex my-auto rounded-lg lg:px-20" style="max-height: 450px; max-width: 900px;">
-                <div class="flex flex-wrap mx-auto lg:py-5 py-2" style="align-items:baseline;">
-                      <h1 class="text-2xl lg:text-3xl text-black text-center mx-auto font-bold">
-                        <span v-if="isCorrect">You Know Your Stuff!</span>
-                        <span v-if="isIncorrect">You Lost Your Points!</span>
-                    </h1>
-                    
-                    <p class="w-full text-1xl lg:text-2xl text-center leading-normal mt-2 text-black  mx-auto">
-                        <span v-if="isCorrect">
-                            You chose the right answer and gained {{ wager }} points! Keep going. At this rate you’re bound to earn all those miles.
-                        </span>
-                        <span v-if="isIncorrect">
-                            Oh no! You chose the wrong answer and lost {{ wager }} points! Shake it off. You have what it takes to finish the game strong. Keep going.
-                        </span>
-                    </p>
-                      <div class="flex justify-around mx-auto w-full">
-                        <button @click="nextClicked" class="trailer pill-button bg-black">PLAY ON</button>
                     </div>
                 </div>
             </div>

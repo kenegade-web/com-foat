@@ -149,7 +149,7 @@
                 case "board":
                      this.$refs.audio.playAudio('music')
                     this.$refs.results.isHidden = true;
-                    this.timerPaused = false;
+                    // this.timerPaused = false;
                     this.$refs.board.isHidden = false;
                     this.$refs.intro.bgHide = true;
 
@@ -163,7 +163,7 @@
                     break;
 
                 case 'timesUp':
-                    this.$refs.audio.killAudio('music')
+                    // this.$refs.audio.killAudio('music')
                     this.$refs.board.hasTime = false;
                     this.$refs.board.isModal = true;
                     this.$refs.board.isQuestion = true;

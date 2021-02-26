@@ -10,7 +10,7 @@
             <div class="my-auto">
                 <img class="my-auto mx-auto" style="max-width: 140px;" src="imgs/title.png" />
             </div>
-            <div v-if="isStreaking" class="text-center my-auto text-white text-1xl lg:text-2xl leading-tight animated zoomIn rounded bg-green-500 px-4 pt-2">
+            <div v-if="isStreaking" class="animated bg-orange border-2 border-black leading-tight my-auto px-6 py-2 rounded rounded-2xl text-1xl text-center text-white zoomIn">
                 YOU'RE ON
                 <br>
                 A STREAK!  

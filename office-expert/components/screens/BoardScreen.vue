@@ -1,11 +1,11 @@
 <template>
 
      <div v-bind:class="{ hidden: isHidden }" class="flex-wrap flex h-full mx-auto w-full relative" style=" min-height: 375px;">
-        <UiHUD v-bind:class="{ invisible: isQuestion }" ref="hud" :isStreaking="isStreaking"/>
+        <UiHUD v-bind:class="{ invisible: isQuestion || !hasTime }" ref="hud" :isStreaking="isStreaking"/>
         <ScreensTimesUpScreen v-bind:class="{ hidden: hasTime }" ref="timesUpScreen" @trailerClick="onTrailerClick"></ScreensTimesUpScreen>
 
 
-        <div v-bind:class="{ invisible: isQuestion }" style="min-width: 550px;" class="grid grid-cols-5 gap-1 lg:text-2xl text-1xl text-center mx-auto px-8 lg:px-0 z-30">
+        <div v-bind:class="{ invisible: isQuestion || !hasTime }" style="min-width: 550px;" class="grid grid-cols-5 gap-1 lg:text-2xl text-1xl text-center mx-auto px-8 lg:px-0 z-30">
 
             <UiTile class="animated flip shadow" ref="tile" v-for="i in questions"  :key="questions[i]"  :renderedCategory="i.category"  :renderedQuestion="i.question" :renderedOptions="i.options" :renderedPoints="i.points" :renderedQid="i.qid" :renderedCorrect="i.answer" @clicked="onTileClick" />
 

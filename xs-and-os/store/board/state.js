@@ -522,10 +522,6 @@ export default () => ({
         {
             id: '2',
             statement: 'True or False? XOE is updated once per year.',
-        },
-        {
-            id: '3',
-            statement: 'True or False? XOE ONLY evolves based on our customers’ feedback.',
         }
     ],
     bonusCards: [{
@@ -556,38 +552,6 @@ export default () => ({
                     2: {
                         videoId: '508982280',
                         text: 'DeShane says, “Adding in Care, Tech, and other vendors, it’s about 5,000.”',
-                    }
-                },
-            }
-        },
-    }, {
-        id: 2,
-        questionId: 3,
-        fullname: 'Javier Ruiz',
-        name: 'Javier',
-        region: 'CENTRAL',
-        title: 'Director, IBS, Miramar',
-        state: null,
-        responses: {
-            1: {
-                correct: {
-                    1: {
-                        videoId: '510269591',
-                        text: 'Javier says, “False. XOE evolves based on employees’ feedback.”',
-                    },
-                    2: {
-                        videoId: '510269591',
-                        text: 'Javier says, “False. XOE evolves based on employees’ feedback.”',
-                    }
-                },
-                incorrect: {
-                    1: {
-                        videoId: '510269815',
-                        text: 'Javier says, “True. Customers tell us what they like and don’t like about XOE, and we fix it.”',
-                    },
-                    2: {
-                        videoId: '510269815',
-                        text: 'Javier says, “True. Customers tell us what they like and don’t like about XOE, and we fix it.”',
                     }
                 },
             }
@@ -689,38 +653,6 @@ export default () => ({
             }
         },
     }, {
-        id: 6,
-        questionId: 3,
-        fullname: 'Jose Chahin Garcia',
-        name: 'Jose',
-        region: 'WEST',
-        title: 'Retail Store Manager, California Region ',
-        state: null,
-        responses: {
-            1: {
-                correct: {
-                    1: {
-                        videoId: '510270847',
-                        text: 'Jose says, “False. XOE evolves based on the people who use it most – our employees.”',
-                    },
-                    2: {
-                        videoId: '510270847',
-                        text: 'Jose says, “False. XOE evolves based on the people who use it most – our employees.”',
-                    }
-                },
-                incorrect: {
-                    1: {
-                        videoId: '510271132',
-                        text: 'Jose says, “True. Customers tell us what they like and don’t like about XOE, and then we make changes.”',
-                    },
-                    2: {
-                        videoId: '510271132',
-                        text: 'Jose says, “True. Customers tell us what they like and don’t like about XOE, and then we make changes.”',
-                    }
-                },
-            }
-        },
-    }, {
         id: 7,
         questionId: 1,
         fullname: 'Rhona Bradshaw',
@@ -748,38 +680,6 @@ export default () => ({
                     2: {
                         videoId: '510269006',
                         text: 'Rhona says, “120,000, because everyone in Comcast will be using XOE.”',
-                    }
-                },
-            }
-        },
-    }, {
-        id: 8,
-        questionId: 3,
-        fullname: 'Jessica Velasquez',
-        name: 'Jessica',
-        region: 'NED',
-        title: 'Senior Manager, Field Sales Customer Service',
-        state: null,
-        responses: {
-            1: {
-                correct: {
-                    1: {
-                        videoId: '510270455',
-                        text: 'Jessica says, “False. XOE evolves based on our employees’ feedback.”',
-                    },
-                    2: {
-                        videoId: '510270455',
-                        text: 'Jessica says, “False. XOE evolves based on our employees’ feedback.”',
-                    }
-                },
-                incorrect: {
-                    1: {
-                        videoId: '510270733',
-                        text: 'Jessica says, “True. Customers tell us what they don’t like about XOE, and we fix it.”',
-                    },
-                    2: {
-                        videoId: '510270733',
-                        text: 'Jessica says, “True. Customers tell us what they don’t like about XOE, and we fix it.”',
                     }
                 },
             }

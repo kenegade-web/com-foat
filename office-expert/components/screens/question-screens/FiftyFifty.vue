@@ -5,7 +5,7 @@
                     <h1 class="font-bold font-atw-bold text-shadow text-black px-5 text-1xl lg:text-5xl mx-auto">{{ renderedPoints }} POINTS</h1>
                 </div>
                 <div class=" bg-white bg-opacity-50" style="border-radius:10px;">
-                    <div v-html="renderedQuestion" class="w-3/5 leading-snug mt-8 text-1xl lg:text-2xl text-black text-center mx-auto mb-16"></div>
+                    <div v-html="renderedQuestion" class="w-3/5 leading-snug mt-8 text-1xl lg:text-2xl text-black text-center mx-auto mb-8"></div>
                     <div class="flex justify-center mt-5 mx-auto pb-12" v-if="questionChosen" style="align-items:baseline;">
                         <button  v-for="(item, index) in renderedOptions" :key="item.name" class="text-center mx-2 lg:mx-5 animated" v-bind:class="{ 'mx-10 zoomInDown': !options4, 'zoomInUp mx-2 lg:mx-5': options4 }" @click="optionClicked" :data-index="index">
                             <div ref="icon" v-bind:style="{ 'background-image': 'url(imgs/questions/'+ item[0] + '.png)' }"  class="w-24 h-24 lg:w-36 lg:h-36 bg-center bg-cover mx-auto mb-2"></div>
