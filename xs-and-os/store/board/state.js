@@ -440,8 +440,8 @@ export default () => ({
         },
         {
             id: 9,
-            fullname: 'Jesus Alvarez',
-            name: 'Jesus',
+            fullname: 'Jessy Alvarez',
+            name: 'Jessy',
             region: 'WEST',
             title: 'Retail Operations Manager, California Region',
             state: null,
