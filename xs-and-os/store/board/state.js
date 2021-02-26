@@ -525,7 +525,7 @@ export default () => ({
         },
         {
             id: '3',
-            statement: 'True or False? XOE evolves based on our customers’ feedback.',
+            statement: 'True or False? XOE ONLY evolves based on our customers’ feedback.',
         }
     ],
     bonusCards: [{

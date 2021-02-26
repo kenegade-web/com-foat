@@ -1,8 +1,8 @@
 <template >
   <section class="h-full w-full bg-center bg-cover absolute overflow-x-hidden" style=" background-image: url('imgs/bg.jpg');">
           <div class="pb-12 h-full flex my-auto mx-auto  bg-cover bg-bottom" style="">
-            <div class="my-auto mx-10 h-screen lg:mx-auto w-11/12 max-w-6xl" style="max-height: 600px; max-width: 1000px;">
-              <ScreensIntroScreen class="lg:py-20" ref="intro"></ScreensIntroScreen>
+            <div class="my-auto mx-10 h-screen lg:mx-auto w-11/12 max-w-6xl action-area" style="max-height: 620px; max-width: 1100px;">
+              <ScreensIntroScreen ref="intro"></ScreensIntroScreen>
               <ScreensBoardScreen ref="board"></ScreensBoardScreen> 
               <ScreensResultsScreen ref="results"></ScreensResultsScreen> 
             </div>

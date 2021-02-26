@@ -1,26 +1,22 @@
 <template>
 
      <div v-bind:class="{ hidden: isHidden }" class="flex-wrap flex h-full mx-auto w-full relative" style=" min-height: 375px;">
- 
-        <img class="absolute top-0 lg:hidden z-20" style="max-width: 140px; pointer-events:none;  left: -7.5%; top: 70%; transform: translateY(-50%);" src="imgs/trolls/1.png" />
-        <img class="absolute top-0 lg:hidden z-20" style="max-width: 132px; pointer-events:none;  right: -8.5%; top: 70%; transform: translateY(-50%);" src="imgs/trolls/2.png" />
-
-
-        
         <UiHUD v-bind:class="{ invisible: isQuestion }" ref="hud" :isStreaking="isStreaking"/>
         <ScreensTimesUpScreen v-bind:class="{ hidden: hasTime }" ref="timesUpScreen" @trailerClick="onTrailerClick"></ScreensTimesUpScreen>
 
 
-        <div v-bind:class="{ invisible: isQuestion }" style="min-width: 550px;" class="justify-around flex flex-wrap lg:text-2xl text-1xl text-center w-10/12 lg:w-5/6 mx-auto px-8 lg:px-0">
+        <div v-bind:class="{ invisible: isQuestion }" style="min-width: 550px;" class="grid grid-cols-5 gap-1 lg:text-2xl text-1xl text-center mx-auto px-8 lg:px-0 z-30">
 
-            <UiTile class="animated flip" ref="tile" v-for="i in questions"  :key="questions[i]"  :renderedCategory="i.category"  :renderedQuestion="i.question" :renderedOptions="i.options" :renderedPoints="i.points" :renderedQid="i.qid" :renderedCorrect="i.answer" @clicked="onTileClick" />
+            <UiTile class="animated flip shadow" ref="tile" v-for="i in questions"  :key="questions[i]"  :renderedCategory="i.category"  :renderedQuestion="i.question" :renderedOptions="i.options" :renderedPoints="i.points" :renderedQid="i.qid" :renderedCorrect="i.answer" @clicked="onTileClick" />
 
         </div>
         
-        <div class="w-full mt-auto flex justify-center">
-                <img class="absolute top-0 lg:flex z-20 hidden" style="max-width: 300px; pointer-events:none; left: -16%; top: 70%; transform: translateY(-50%);" src="imgs/trolls/1.png" />
-                <img class="absolute top-0 lg:flex z-20 hidden" style="max-width: 300px; pointer-events:none; right: -19%; top: 68%; transform: translateY(-50%);" src="imgs/trolls/2.png" />
+        <div class="w-full mt-auto flex justify-center z-30">
                 <ScreensQuestionScreen v-bind:class="{ hidden: !isQuestion }" ref="questionScreen" @answerClick="onAnswerClick"></ScreensQuestionScreen>
+        </div>
+        <div class="absolute w-full h-full top-0 overflow-hidden z-10">
+            <img class="absolute lg:flex z-20 hidden" style="max-width: 260px; pointer-events:none; left: 0; top:59.7%; transform: translateY(-50%);" src="imgs/characters/andy-dwight.png" />
+            <img class="absolute top-0 lg:flex z-20 hidden" style="max-width: 230px; pointer-events:none; right: -3%; top: 64%; transform: translateY(-50%);" src="imgs/characters/pam-jim.png" />
         </div>
     </div> 
 </template>

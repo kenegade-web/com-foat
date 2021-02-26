@@ -1,5 +1,5 @@
 <template>
-     <div style="" class="tile lg:mb-2 board-tile bg-white bg-center bg-no-repeat bg-cover" :data-category = "renderedCategory" :data-qid = "renderedQid" v-bind:class="{'tileActive':tileActive, 'tilePlaying':tilePlaying}" @click="onTileClick"  :style="{ backgroundImage: `url('imgs/tiles/` + renderedCategory + `.png')` }" ></div> 
+     <div style="" class="tile lg:mb-2 board-tile bg-white bg-center bg-no-repeat bg-cover" :data-category = "renderedCategory" :data-qid = "renderedQid" v-bind:class="{'tileActive':tileActive, 'tilePlaying':tilePlaying}" @click="onTileClick"  :style="{ backgroundImage: `linear-gradient(160deg, rgb(247, 247, 247) 0%, rgba(255, 254, 255, 0) 22%, rgba(255, 255, 255, 0) 65%, rgb(247, 247, 247) 92%), url('imgs/tiles/` + renderedCategory + `.png')` }" ></div> 
 </template>
 
 <style lang="scss" scoped>

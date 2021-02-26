@@ -1,25 +1,22 @@
 <template>
     
-    <div v-bind:class="{ hidden: bgHide }"  class="relative flex-wrap flex h-full mx-auto w-full" style="">
-
-        <img class="absolute top-0 lg:flex z-20 hidden" style="max-width: 300px; pointer-events:none; left: -16%; top: 70%; transform: translateY(-50%);" src="imgs/trolls/1.png" />
-        <img class="absolute top-0 lg:flex z-20 hidden" style="max-width: 300px; pointer-events:none; right: -19%; top: 68%; transform: translateY(-50%);" src="imgs/trolls/2.png" />
-
-        <div class="mx-auto relative mt-6 rounded-lg lg:px-5 lg:py-1 " style="background: linear-gradient(63.21deg, #746EA4 40.48%, #AAA4D5 100%);">
-            <img class="mx-auto mt-5" style="max-width: 430px;" src="imgs/title.png" />
-            <img class="absolute top-0 lg:hidden" style="max-width: 87px; pointer-events:none; left: -70px; " src="imgs/trolls/1.png" />
-            <img class="absolute top-0 lg:hidden" style="max-width: 100px; pointer-events:none; right: -70px;" src="imgs/trolls/2.png" />
+    <div v-bind:class="{ hidden: bgHide }"  class="relative flex-wrap flex h-full mx-auto w-full">
+        <div class="absolute w-full h-full top-0 overflow-hidden z-10">
+            <img class="absolute lg:flex z-20 hidden" style="max-width: 290px; pointer-events:none; left: -0%; top: 58.5%; transform: translateY(-50%);" src="imgs/characters/michael.png" />
+            <img class="absolute top-0 lg:flex z-20 hidden" style="max-width: 800px; pointer-events:none; right: -2px; top: 83%; transform: translateY(-50%);" src="imgs/characters/michael-desk.png" />
         </div>
-
-        <div class="flex lg:text-2xl text-1xl max-w-3xl text-center  mt-4 lg:w-10/12 mx-auto">
-            It’s time to get your Trolls Trivia on! But don’t just race against the clock, correct answers earn you bonus points. You can also wager points for the chance to double your score! <br><br>Complete the game with a high score and earn up to 300 Miles.  
+        <div class="flex flex-col items-center justify-content-center  ml-76 text-center w-2/3 pt-2">
+            <img class="my-2" style="max-width: 230px;" src="imgs/title.png" />
+            <p class="my-3 lg:text-1xl">You don’t have to be an expert on The Office to ace this trivia!</p>
+            <p class="my-3 lg:text-1xl">The faster you answer, the more point you earn. But don’t rush too much, because only right answers earn you points. You’ll also get chances to wager points and double your score!</p>
+            <p class="my-3 lg:text-1xl">Complete the game with a high score to earn up to 300 Miles</p>
+            <div class="w-full flex justify-center mt-4 mb-32 z-20">
+                <button @click="buttonClick"  class='pill-button bg-orange hover:bg-light-orange'>
+                    PLAY THE GAME    
+                </button>
+            </div>
         </div>
         
-        <div class="w-full flex justify-center">
-            <button @click="buttonClick" style="background-color: #746EA4;" class='pill-button mb-3 ml-4'>
-                PLAY THE GAME    
-            </button>
-        </div>
     </div> 
 </template>
 

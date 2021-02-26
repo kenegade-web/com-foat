@@ -1,82 +1,117 @@
 <template>
     <div class="">
-        
-
-        <div v-bind:class="{ hidden: !isWager}" class="bg-cover lg:px-20 w-full h-full mx-auto flex flex-col absolute top-0 left-0 z-10" style="<!-- background-color: #201d27d9; -->">
-            <div class="w-5/6 px-10 mx-auto w-full h-full flex my-auto rounded-lg lg:px-20" style="max-height: 450px; max-width: 900px; background: linear-gradient(45.14deg, #AAA4D5 40.91%, #746EA4 78.24%);">
-                <div class="flex flex-wrap mx-auto lg:py-5 py-2">
-                    <div class="w-full ">
-                        <img  v-if="renderedCategory == 'flex'" class="w-2/5 mx-auto z-20" style="" src="imgs/titles/xfinity.png">
+        <div v-bind:class="{ hidden: !isWager}" class="bg-cover lg:px-20 w-full h-full mx-auto flex flex-col absolute top-0 left-0 z-10">
+            <div class=" px-10 mx-auto w-full h-full flex flex-col my-auto rounded-lg lg:px-20" style="max-height: 450px;">
+                    <div class= "w-1/2 mt-12 -mb-12 mx-auto bg-black  py-2 rounded-2xl z-20">
+                        <img  v-if="renderedCategory == 'flex'" class="mx-auto z-20 py-2" style="max-width:350px;" src="imgs/titles/xfinity.png">
                         <img  v-if="renderedCategory == 'stream'" class="w-2/5 mx-auto z-20" style="" src="imgs/titles/xfinity-stream.png">
-                        <img  v-if="renderedCategory == 'peacock'" class="w-2/5 mx-auto z-20" style="" src="imgs/titles/peacock.png">
-                        <img  v-if="renderedCategory == 'x1'" class="w-2/5 mx-auto z-20" style="max-width: 150px;" src="imgs/titles/trolls.png">
                     </div>
-                    <h1 class="text-2xl lg:text-3xl text-white text-center mx-auto font-bold">
-                        <span v-if="renderedCategory == 'flex'">
-                            You found the Flex BONUS POINTS!
-                        </span>
-                        <span v-if="renderedCategory == 'peacock' || renderedCategory == 'stream' ">
-                            You found the BONUS POINTS!
-                        </span>
-                        <span v-if="renderedCategory == 'x1'">
-                            You found the Trolls BONUS POINTS!
-                        </span>
-                    </h1>
-                    <p class="text-1xl lg:text-2xl leading-normal mt-2 text-white">
-                    </p>
-                    <p class="text-1xl lg:text-2xl text-center leading-normal mt-2 text-white  mx-auto">
-                        <span v-if="renderedCategory == 'flex'">
-                            Time for a boost! Enter your bonus below (up to {{ wagerablePoints }}). Don’t get greedy! If you answer incorrectly those points are as gone as the days of limited entertainment options.
-                        </span>
-                        <span v-if="renderedCategory == 'x1'">
-                            Want bonus points? Just tell us how many (up to {{ wagerablePoints }}). Be careful! An incorrect answer will make those points disappear faster than a troll who meets a Bergen.
-                        </span>
-                    </p>
-                    <div class="w-full  mx-auto text-white text-center mt-2 relative  mx-auto">
-                        <h4 class="h4">ENTER POINTS</h4>
-                        <input v-model="wager"  type="number" min="0" ref="wagerInput" v-on:keydown="checkInput" :max="wagerablePoints" class="block font-bold mx-auto px-5 h-12 text-1xl pt-2 mt-1 mb-2 text-center text-gray-900 w-76" />
-                        <div class="bg-blue-500 w-4/5 lg:w-3/5 mx-auto mb-3 rounded" v-if="showError">Sorry, you can only wager up to  {{ wagerablePoints }} points.</div>
-                    </div>
+                <div class="flex flex-wrap justify-center mx-auto lg:py-5 py-2 bg-white bg-opacity-50" style="border-radius:10px;">
+                    <div class="w-3/4 mt-16">
+                        <h1 class="text-1xl lg:text-2xl text-black text-center mx-auto font-bold">
+                            <span v-if="renderedCategory == 'flex'">
+                                You found the Flex BONUS POINTS!
+                            </span>
+                            <span v-if="renderedCategory == 'office'">
+                                You found the BONUS POINTS!
+                            </span>
+                            <span v-if="renderedCategory == 'x1'">
+                                You found the Trolls BONUS POINTS!
+                            </span>
+                        </h1>
+                        <p class="lg:text-1xl text-center leading-normal mt-2 text-black  mx-auto">
+                            <span v-if="renderedCategory == 'flex'">
+                                Time for a boost! Enter your bonus below (up to {{ wagerablePoints }}). Don’t get greedy! If you answer incorrectly those points are as gone as the days of limited entertainment options.
+                            </span>
+                            <span v-if="renderedCategory == 'x1'">
+                                Want bonus points? Just tell us how many (up to {{ wagerablePoints }}). Be careful! An incorrect answer will make those points disappear faster than a troll who meets a Bergen.
+                            </span>
+                        </p>
+                        <div class="w-full mx-auto text-black text-center relative">
+                            <h4 class="mt-4 text-2xl text-gray-800">ENTER POINTS</h4>
+                            <input v-model="wager"  type="number" min="0" ref="wagerInput" v-on:keydown="checkInput" :max="wagerablePoints" class="block border font-bold mb-2 mt-1 mx-auto pb-1 pt-1 px-5 rounded shadow text-2xl text-center text-gray-800 w-60" />
+                            <div class="text-red-800 w-4/5 lg:w-3/5 mx-auto rounded" v-if="showError">Sorry, you can only wager up to  {{ wagerablePoints }} points.</div>
+                        </div>
 
-                    <div class="flex justify-around mx-auto w-full">
-                        <button @click="setWager" class="trailer pill-button bg-black">SUBMIT</button>
+                        <div class="flex justify-around mx-auto w-full">
+                            <button @click="setWager" class="mt-4 pill-button bg-orange hover:bg-light-orange">SUBMIT</button>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div v-bind:class="{ hidden: isWager || isAnswer}" class="absolute top-0 left-0 h-full w-full mx-auto flex flex-col bg-center bg-no-repeat" style="background-size: 100%; background-image:url('imgs/ui/questions-bg.png')">
-            
+        <div v-bind:class="{ hidden: isWager || isAnswer}" class="left-0 h-full w-full mx-auto flex flex-col bg-center bg-no-repeat" >
+            <h1 class="font-bold font-sanvito text-black px-5 text-3xl lg:text-5xl mx-auto">{{ renderedPoints }} POINTS</h1>
             <div class="flex flex-wrap my-auto w-3/4 mx-auto">
-                <div class=" pt-1 mx-auto lg:mt-10 rounded-lg" style="background: linear-gradient(63.21deg, #746EA4 40.48%, #AAA4D5 100%);">
-                    <h1 class="font-bold font-sanvito text-white px-5 text-3xl lg:text-5xl mx-auto">{{ renderedPoints }} POINTS</h1>
+                <div class=" bg-white bg-opacity-50" style="border-radius:10px;">
+                    <div v-html="renderedQuestion" class="w-3/5 leading-snug mt-8 text-1xl lg:text-2xl text-black text-center mx-auto mb-8"></div>
+                    <div class="flex justify-center mt-5 mx-auto pb-12" v-if="questionChosen" style="align-items:baseline;">
+                         <button  v-for="(item, index) in renderedOptions" :key="item.name" class="text-center mx-2 animated flipInX" v-bind:class="{ 'mx-10': !options4, 'mx-2': options4 }" @click="onWagerClicked" :data-index="index">
+                            <div ref="icon" v-bind:style="{ 'background-image': 'url(imgs/questions/'+ item[0] + '.png)' }"  class="w-24 h-24 lg:w-36 lg:h-36 bg-center bg-cover mx-auto mb-2"></div>
+                            <div class="text-1xl lg:text-2xl text-black w-25 leading-none" v-html="item[1]"></div>
+                        </button>
+                    </div>
                 </div>
-                <div v-html="renderedQuestion" class="leading-snug mt-8 text-1xl lg:text-2xl text-blue w-10/12 text-center mx-auto"></div>
+                <!-- <div v-html="renderedQuestion" class="leading-snug mt-8 text-1xl lg:text-2xl text-blue w-10/12 text-center mx-auto"></div>
                 <div class="flex justify-center mt-5 mx-auto" v-if="questionChosen">
                     <button  v-for="(item, index) in renderedOptions" :key="item.name" class="text-center mx-2 animated flipInX" v-bind:class="{ 'mx-10': !options4, 'mx-2': options4 }" @click="onWagerClicked" :data-index="index">
                         <div v-bind:style="{ 'background-image': 'url(imgs/questions/'+ item[0] + '.png)' }"  class="w-24 h-24 lg:w-36 lg:h-36 bg-center bg-cover mx-auto mb-2" ref="icon"></div>
                         <div class="text-1xl lg:text-2xl text-blue w-25 leading-none" v-html="item[1]"></div>
                     </button>
-                </div>
+                </div> -->
             </div>
 
         </div>
        
        <div v-bind:class="{hidden: !isAnswer}" class="bg-cover py-10 lg:py-0 px-6 lg:px-20 w-full h-full mx-auto flex flex-col absolute top-0 left-0 z-10">
-            <div class="w-5/6 px-10 mx-auto w-full h-full flex my-auto rounded-lg lg:px-20" style="max-height: 450px; max-width: 900px; background: linear-gradient(45.14deg, #AAA4D5 40.91%, #746EA4 78.24%);">
-                <div class="flex flex-wrap mx-auto lg:py-5 py-2" style="align-items:baseline;">
-                    <div class="w-full ">
-                        <img  v-if="renderedCategory == 'flex'" class="w-2/5 mx-auto z-20" style="" src="imgs/titles/xfinity.png">
-                        <img  v-if="renderedCategory == 'stream'" class="w-2/5 mx-auto z-20" style="" src="imgs/titles/xfinity-stream.png">
-                        <img  v-if="renderedCategory == 'peacock'" class="w-2/5 mx-auto z-20" style="" src="imgs/titles/peacock.png">
-                        <img  v-if="renderedCategory == 'x1'" class="w-2/5 mx-auto z-20" style="max-width: 150px;" src="imgs/titles/trolls.png">
+            
+            
+            
+            <div class=" px-10 mx-auto w-full h-full flex flex-col my-auto rounded-lg lg:px-20" style="max-height: 450px;">
+                    <div class= "w-1/2 mt-12 -mb-12 mx-auto bg-black  py-2 rounded-2xl z-20">
+                        <img   v-if="isCorrect" class="mx-auto z-20 py-2 rounded-full bg-green" style="max-width:350px;" src="imgs/checkmark.svg">
+                        <img  v-if="isIncorrect" class="w-2/5 mx-auto z-20" style="" src="imgs/titles/xfinity-stream.png">
                     </div>
-                    <h1 class="text-2xl lg:text-3xl text-white text-center mx-auto font-bold">
+                <div class="flex flex-wrap justify-center mx-auto lg:py-5 py-2 bg-white bg-opacity-50" style="border-radius:10px;">
+                    <div class="w-3/4 mt-16">
+                        <h1 class="text-2xl lg:text-3xl text-black text-center mx-auto font-bold">
+                            <span v-if="isCorrect">You Know Your Stuff!</span>
+                            <span v-if="isIncorrect">You Lost Your Points!</span>
+                        </h1>
+                        <p class="lg:text-1xl text-center leading-normal mt-2 text-black  mx-auto">
+                            <span v-if="renderedCategory == 'flex'">
+                                Time for a boost! Enter your bonus below (up to {{ wagerablePoints }}). Don’t get greedy! If you answer incorrectly those points are as gone as the days of limited entertainment options.
+                            </span>
+                            <span v-if="renderedCategory == 'x1'">
+                                Want bonus points? Just tell us how many (up to {{ wagerablePoints }}). Be careful! An incorrect answer will make those points disappear faster than a troll who meets a Bergen.
+                            </span>
+                        </p>
+                        <div class="w-full mx-auto text-black text-center relative">
+                            <h4 class="mt-4 text-2xl text-gray-800">ENTER POINTS</h4>
+                            <input v-model="wager"  type="number" min="0" ref="wagerInput" v-on:keydown="checkInput" :max="wagerablePoints" class="block border font-bold mb-2 mt-1 mx-auto pb-1 pt-1 px-5 rounded shadow text-2xl text-center text-gray-800 w-60" />
+                            <div class="text-red-800 w-4/5 lg:w-3/5 mx-auto rounded" v-if="showError">Sorry, you can only wager up to  {{ wagerablePoints }} points.</div>
+                        </div>
+
+                        <div class="flex justify-around mx-auto w-full">
+                            <button @click="setWager" class="mt-4 pill-button bg-orange hover:bg-light-orange">SUBMIT</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+           
+            <div class="w-5/6 px-10 mx-auto w-full h-full flex my-auto rounded-lg lg:px-20" style="max-height: 450px; max-width: 900px;">
+                <div class="flex flex-wrap mx-auto lg:py-5 py-2" style="align-items:baseline;">
+                      <h1 class="text-2xl lg:text-3xl text-black text-center mx-auto font-bold">
                         <span v-if="isCorrect">You Know Your Stuff!</span>
                         <span v-if="isIncorrect">You Lost Your Points!</span>
                     </h1>
                     
-                    <p class="w-full text-1xl lg:text-2xl text-center leading-normal mt-2 text-white  mx-auto">
+                    <p class="w-full text-1xl lg:text-2xl text-center leading-normal mt-2 text-black  mx-auto">
                         <span v-if="isCorrect">
                             You chose the right answer and gained {{ wager }} points! Keep going. At this rate you’re bound to earn all those miles.
                         </span>

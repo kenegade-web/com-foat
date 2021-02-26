@@ -2,8 +2,20 @@
     background-color: $blue;
 }
 
+.bg-orange {
+    background-color: $orange;
+}
+
+.bg-light-orange {
+    background-color: lighten($orange, 10%);
+}
+
 .text-blue {
     color: $blue;
+}
+
+.text-shadow {
+    text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25)
 }
 
 .isIncorrect {
@@ -24,9 +36,9 @@ button,
 }
 
 .pill-button {
-    @apply text-1xl text-white w-2/5 pt-2 pb-1;
-    border-radius: 20px;
-    max-height: 40px;
+    @apply text-1xl text-white pt-2 pb-2 px-12;
+    max-height: 42px;
+    border-radius: 8px;
 }
 
 //Rotation Overaly

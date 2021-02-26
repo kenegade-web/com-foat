@@ -1,5 +1,6 @@
 <template>
-        <div v-bind:class="{border_red_700:isWrong}" class="border-12 bg-center w-full mx-auto flex flex-col mt-4" style="" >
+        <div v-bind:class="{border_red_700:isWrong}" class="absolute top-0 border-12 bg-center w-full mx-auto flex flex-col h-full items-center"  >
+             <img class="my-2" style="max-width: 175px;" src="imgs/title.png" />
             <QuestionsFiftyFifty v-bind:class="{ hidden: !isFiftyFifty}" class="animated fadeIn"  ref="fiftyQuestion" 
                 :renderedQuestion="questionText" 
                 :renderedPoints="points" 

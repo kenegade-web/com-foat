@@ -31,6 +31,7 @@ module.exports = {
             },
             fontSize: {
                 '1xl': '1.2em',
+                '1_5xl': '1.2em',
                 '7xl': '4.5em',
                 '8xl': '5em',
                 '9xl': '5.5em',
