@@ -1,0 +1,18 @@
+{
+    "audioTracks": [
+        { "name": "bonus", "file": "bonus.mp3", "id": 1, "loop": false },
+        { "name": "button_click", "file": "button_mixdown.mp3", "id": 1, "loop": false },
+        { "name": "correct", "file": "correct_bell.mp3", "id": 1, "loop": false },
+        { "name": "end-fanfare", "file": "end-fanfare.mp3", "id": 1, "loop": false },
+        { "name": "end_game", "file": "end_game.mp3", "id": 1, "loop": false },
+        { "name": "end_success", "file": "end_success.mp3", "id": 1, "loop": false },
+        { "name": "fail_1", "file": "fail_1.mp3", "id": 1, "loop": false },
+        { "name": "hit_streak", "file": "hit_streak.mp3", "id": 1, "loop": false },
+        { "name": "music", "file": "music_bed.mp3", "id": 1, "loop": true },
+        { "name": "shuffle", "file": "shuffle_mixdown.mp3", "id": 1, "loop": false },
+        { "name": "swoosh", "file": "low-gentle-swoosh.mp3", "id": 1, "loop": false },
+        { "name": "ting", "file": "ting_01.mp3", "id": 1, "loop": false },
+        { "name": "trill_up", "file": "trill_up_01.mp3", "id": 1, "loop": false },
+        { "name": "incorrect", "file": "incorrect.mp3", "id": 1, "loop": false }
+    ]
+}
