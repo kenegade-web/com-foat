@@ -26,6 +26,7 @@ module.exports = {
                 96: '24rem',
             },
             fontSize: {
+                'sm': '0.775rem',
                 'base': '17px',
                 '1xl': '1.2rem',
                 '7xl': '4.5rem',
