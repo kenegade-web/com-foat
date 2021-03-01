@@ -12,7 +12,7 @@
         </div>
         
         <div class="w-full mt-auto flex justify-center z-30">
-                <ScreensQuestionScreen v-bind:class="{ hidden: !isQuestion }" ref="questionScreen" @answerClick="onAnswerClick"></ScreensQuestionScreen>
+                <ScreensQuestionScreen v-bind:class="{ hidden: !isQuestion || !hasTime}" ref="questionScreen" @answerClick="onAnswerClick"></ScreensQuestionScreen>
         </div>
         <div class="absolute w-full h-full top-0 overflow-hidden z-10">
             <img class="absolute lg:flex z-20 hidden" style="max-width: 260px; pointer-events:none; left: 0; top:59.7%; transform: translateY(-50%);" src="imgs/characters/andy-dwight.png" />

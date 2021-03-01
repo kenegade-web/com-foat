@@ -1,27 +1,25 @@
 <template>
-        <div v-bind:class="{ hidden: isHidden }" class="bg-cover px-16 lg:px-20 w-full h-full mx-auto flex flex-col absolute top-0 left-0 z-10" style="background-color: #201d27d9;">
-            <div class="w-5/6 px-10 mx-auto w-full h-full flex my-auto rounded-lg lg:px-20" style="max-height: 450px; max-width: 900px; background: linear-gradient(45.22deg, #B3E9C5 40.91%, #E3EDE6 78.24%);">
-                <div class="relative flex flex-wrap mx-auto lg:py-5 py-2">
-                  <img class="absolute top-0 z-20 w-32 lg:w-48" style="pointer-events:none;  left: -23%; top: 70%; transform: translateY(-50%);" src="imgs/trolls/1.png" />
-                  <img class="absolute top-0 z-20 w-32 lg:w-48 " style="pointer-events:none;  right: -23%; top: 70%; transform: translateY(-50%);" src="imgs/trolls/2.png" />
-                    <div class="w-full text-white rounded-lg text-center py-3 font-bold text-3xl my-auto" style="background: linear-gradient(57.94deg, #746EA4 40.48%, #AAA4D5 100%);">
-                       FINAL SCORE: {{ this.$parent.finalPoints }} POINTS
+    <div v-bind:class="{ hidden: isHidden }"  class="relative flex-wrap flex h-full mx-auto w-full">
+        <div class="absolute w-full h-full top-0 overflow-hidden z-10">
+            <img class="absolute lg:flex z-20 hidden" style="max-width: 290px; pointer-events:none; left: -0%; top: 58.5%; transform: translateY(-50%);" src="imgs/characters/michael.png" />
+        </div>
+        <div class="flex flex-col items-center justify-content-center  ml-76 text-center w-2/3 pt-2">
+            <img class="my-2" style="max-width: 230px;" src="imgs/title.png" />
+            <div class="bg-white bg-opacity-50 flex-col rounded-lg mt-4 z-20">
+
+                <div class="w-3/5 mx-auto text-center py-3 font-bold text-4xl text-black font-atw-bold text-shadow my-auto">
+                        You finished the game with {{ this.$parent.finalPoints }} POINTS!
                     </div>
-                    <p class="text-1xl lg:text-2xl px-16 text-center leading-normal mt-2 mx-auto">
-                            <span v-if="this.$parent.totalPoints > 50">Way to go!</span> You finished the game with {{ $numberFormat.commatize(this.$parent.totalPoints) }} points! <span v-if="this.$parent.bonusPoints > 0"> Plus, you got a time bonus of {{ $numberFormat.commatize(this.$parent.bonusPoints) }} points for a final score of <strong>{{ $numberFormat.commatize(this.$parent.finalPoints) }} points</strong>!</span>  That earned you <strong>{{ this.$parent.achievement }} Miles</strong>. 
-                            <br>
-                            <br>
-                            We know you have the Xfinity knowledge it takes to earn all 300 Miles. Play again for a higher score!                      
-                    </p>
-                    <div class="w-full flex justify-center">
-                        <!-- <button @click="playAgain()" style="background-color: #746EA4;" class='text-1xl text-white w-2/5 pt-1 pb-2 my-auto ml-2 mb-3 text-white'> -->
-                        <button @click="$parent.changeState('reset')" style="background-color: #746EA4;" class='pill-button mb-3 text-white'>
-                            PLAY AGAIN
-                        </button>
-                    </div>
+                <p class="w-4/5 mx-auto my-3 lg:text-1xl"><span v-if="this.$parent.bonusPoints > 0"> Plus, you received a time bonus of {{ $numberFormat.commatize(this.$parent.bonusPoints) }} points! </span>  With a final score of <strong>{{ $numberFormat.commatize(this.$parent.finalPoints) }} points</strong>, you earned <strong>{{ this.$parent.achievement }} Miles</strong></p>
+                <p class="w-3/5 mx-auto my-3 lg:text-1xl">But did you know you can earn even more? Play again to see if you can get a higher score and earn all 300 Miles!</p>
+                <div class="w-full flex justify-center mt-4 mb-8 z-20">
+                    <button @click="$parent.changeState('reset')"  class='pill-button bg-orange hover:bg-light-orange'>
+                        PLAY AGAIN    
+                    </button>
                 </div>
             </div>
         </div>
+    </div> 
 </template>
 
 <script>

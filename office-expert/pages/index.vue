@@ -106,7 +106,7 @@
           } else {
             let results ={
               event:'GameEnd',
-              gameId:'GameEnd - TT200502',
+              gameId:'GameEnd - OE200502',
               numCorrect: this.numCorrect+"/"+this.questionsAnswered,
               timeleft:'Time Left:'+this.globalTimer,
               value:this.totalPoints,
@@ -116,6 +116,7 @@
         },
         startGame(){
             //xurealEX.gameEventStart();
+            this.$refs.board.generate();
             this.gameTimer = setInterval(this.updateGame, 1000);
         },
         updateGame(){
@@ -167,7 +168,7 @@
                     // this.$refs.audio.killAudio('music')
                     this.$refs.board.hasTime = false;
                     this.$refs.board.isModal = true;
-                    //this.$refs.board.isQuestion = true;
+                    this.$refs.board.isQuestion = true;
 
                     break;
 

@@ -71,7 +71,7 @@ export const state = () => ({
                 ["clock-1130", "At its usual time"],
                 ["clock-830", "Before it airs on live TV"]
             ],
-            "answer": 0,
+            "answer": 1,
             "points": 5
         },
         {
@@ -107,7 +107,7 @@ export const state = () => ({
                 ["dunder-mifflin", "Dunder Mifflin Infinity"],
                 ["pandora", "Pandora"]
             ],
-            "answer": 0,
+            "answer": 1,
             "points": 5
         },
         {
@@ -119,7 +119,7 @@ export const state = () => ({
                 ["5-month", "$5/month"],
                 ["15-month", "$15/month"]
             ],
-            "answer": 1,
+            "answer": 0,
             "points": 5
         },
 
@@ -153,10 +153,10 @@ export const state = () => ({
             "qid": "520TTQ13",
             "question": "With Peacock, Michael Scott can watch movies from the Fast & Furious franchise and more from studios like Dreamworks and _______.",
             "options": [
-                ["universal-pictures", "Universal Pictures"],
+                ["universal", "Universal Pictures"],
                 ["great-scott", "Great Scott! Productions"]
             ],
-            "answer": 1,
+            "answer": 0,
             "points": 5
         },
         {
@@ -168,7 +168,7 @@ export const state = () => ({
                 ["stapler", "Staplers"],
                 ["paper", "Paper"]
             ],
-            "answer": 0,
+            "answer": 1,
             "points": 5
         },
         {
@@ -182,7 +182,7 @@ export const state = () => ({
                 ["fundle-bundle", "Fundle Bundle"],
                 ["saved-by-the-bell", "Saved By The Bell"]
             ],
-            "answer": 0,
+            "answer": 2,
             "points": 10
         },
         {
@@ -221,7 +221,7 @@ export const state = () => ({
             "options": [
                 ["manage-xfinity-home", "Manage Xfinity Home Features"],
                 ["order-dinner", "Order Dinner"],
-                ["pause-wifi", "Pause their home wi-fi"],
+                ["pause-wifi", "Pause Their Home Wi-Fi"],
                 ["set-parental-controls", "Set Parental Controls"]
             ],
             "answer": 1,
@@ -257,32 +257,31 @@ export const state = () => ({
         }
     ],
     bonus: {
-        "ray": [{
-                "question": "How many Xfinity Flex streaming devices can Oscar from Accounting have on his account?",
-                "options": [
-                    ["1", "1"],
-                    ["2", "2"],
-                    ["3", "3"],
-                    ["4", "4"]
-                ],
-                "qid": "520TTQ23",
-                "answer": 2,
-                "points": 1,
-                "type": "flex"
-            },
-            {
-                "question": "Which two characters make up the longest running couple on The Office?",
-                "options": [
-                    ["holly-michael", "Jan & Michael"],
-                    ["jan-michael", "Jan & Michael"],
-                    ["karen-jim", "Karen & Jim"],
-                    ["pam-jim", "Pam & Jim"]
-                ],
-                "qid": "520TTQ24",
-                "answer": 3,
-                "points": 1,
-                "type": "ofice"
-            }
-        ]
+        "stream": [{
+            "question": "How many Xfinity Flex streaming devices can Oscar from Accounting have on his account?",
+            "options": [
+                ["1", "1"],
+                ["2", "2"],
+                ["3", "3"],
+                ["infinite", "infinite"]
+            ],
+            "qid": "520TTQ23",
+            "answer": 2,
+            "points": 1,
+            "type": "flex"
+        }],
+        "office": [{
+            "question": "Which two characters make up the longest running couple on The Office?",
+            "options": [
+                ["holly-michael", "Holly & Michael"],
+                ["michael-jan", "Michael & Jan"],
+                ["jim-karen", "Jim & Karen"],
+                ["jim-pam", "Jim & Pam"]
+            ],
+            "qid": "520TTQ24",
+            "answer": 3,
+            "points": 1,
+            "type": "ofice"
+        }]
     }
 })

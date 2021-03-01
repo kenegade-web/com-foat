@@ -4,10 +4,10 @@
   >
     <div
       class="w-5/6 px-10 mx-auto w-full h-full flex my-auto rounded-lg"
-      style="max-height: 450px; max-width: 900px; background: linear-gradient(45.14deg, #aaa4d5 40.91%, #746ea4 78.24%);"
+      style="max-height: 450px; max-width: 900px;"
     >
       <div class="flex flex-wrap mx-auto w-full py-auto">
-        <div class="w-full my-auto w-full lg:mt-8">
+        <div class="w-full my-auto w-full lg:mt-12">
           <iframe
             id="trailer"
             :class="{ hidden: hideVideo }"
@@ -24,8 +24,7 @@
         <div class="w-full flex justify-center">
           <button
             :class="{ hidden: isHidden }"
-            style="background-color: #746ea4;"
-            class="animated fadeInUp pill-button lg:mt-3"
+            class="animated fadeInUp pill-button bg-orange hover:bg-light-orange lg:mt-3"
             @click="nextClicked"
           >
             NEXT
@@ -50,7 +49,7 @@ export default {
       isHidden: true,
       hideVideo: true,
       player: Player,
-      videoId: 'https://player.vimeo.com/video/447581042',
+      videoId: 'https://player.vimeo.com/video/518287001',
     }
   },
   mounted() {},
@@ -66,7 +65,7 @@ export default {
       })
     },
     nextClicked(event) {
-      this.$parent.$parent.$parent.$refs.audio.playAudio('button_click');
+      //this.$parent.$parent.$parent.$refs.audio.playAudio('button_click');
       this.$emit('clicked')
       this.player.pause()
     },

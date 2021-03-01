@@ -9,7 +9,7 @@
                     <div class="flex justify-center mt-5 mx-auto pb-12" v-if="questionChosen" style="align-items:baseline;">
                         <button  v-for="(item, index) in renderedOptions" :key="item.name" class="text-center mx-2 lg:mx-5 animated" v-bind:class="{ 'mx-10 zoomInDown': !options4, 'zoomInUp mx-2 lg:mx-5': options4 }" @click="optionClicked" :data-index="index">
                             <div ref="icon" v-bind:style="{ 'background-image': 'url(imgs/questions/'+ item[0] + '.png)'}"  class="bg-black bg-center bg-no-repeat border-4 border-orange-500 h-24 lg:h-36 lg:w-36 mb-2 mx-auto rounded-full w-24"></div>
-                            <div class="text-1xl lg:text-2xl text-black w-25 leading-none" v-html="item[1]"></div>
+                            <div class="text-1xl  text-black w-25 leading-none" v-html="item[1]"></div>
                         </button>
                     </div>
                 </div>
@@ -47,13 +47,13 @@
                 let thisObj = this;
                 var index = this.$parent.correctAnswer;
                 if(selection != this.$parent.correctAnswer){
-                    this.$refs.icon[selection].classList.add('incorrecthighlight','animated','tada');
+                    this.$refs.icon[selection].classList.add('incorrecthighlight','animated','jello');
                     setTimeout(function(){ 
-                        thisObj.$refs.icon[selection].classList.remove('incorrecthighlight','animated','tada');
+                        thisObj.$refs.icon[selection].classList.remove('incorrecthighlight','animated','jello');
                     }, 900);
-                    this.$parent.$parent.$parent.$refs.audio.playAudio('incorrect');
+                    //this.$parent.$parent.$parent.$refs.audio.playAudio('incorrect');
                 } else{
-                    this.$parent.$parent.$parent.$refs.audio.playAudio('trill_up');
+                    //this.$parent.$parent.$parent.$refs.audio.playAudio('trill_up');
                 }
 
                 this.$refs.icon[index].classList.add('correcthighlight', 'animated','bounce');

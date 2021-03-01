@@ -1,13 +1,13 @@
 <template>
         <div class="bg-cover lg:px-20 w-full h-full mx-auto flex flex-col absolute top-0 left-0 z-40" >
             <div class=" px-10 mx-auto w-full h-full flex flex-col rounded-lg lg:px-20" style="max-height: 450px;">
-                <div class= "-mb-12 bg-black border-4 border-orange-500 mt-6 mx-auto p-4 rounded-full w-32  z-20">
-                    <img v-if="this.$parent.$parent.questionsAnswered > 19" class="mx-auto z-20 rounded-full bg-green" style="max-width:100px;" src="imgs/clock.svg">
-                    <img v-else src="imgs/clock.svg" class="bg-black mx-auto rounded-full z-20" style="width: 72px;">
+                <div class= "-mb-12 bg-black border-4 border-orange-500 mt-6 mx-auto p-4 rounded-full z-20">
+                    <img v-if="this.$parent.$parent.questionsAnswered > 19" class="mx-auto z-20 rounded-full bg-green" style="max-width:100px;" src="imgs/clock.png">
+                    <img v-else src="imgs/clock.png" class="bg-black mx-auto rounded-full z-20" style="width: 72px;">
                 </div>
                 <div class="flex flex-wrap justify-center mx-auto lg:py-5 py-2 bg-white bg-opacity-50" style="border-radius:10px;">
                     <div class="w-3/4 mt-5">
-                        <h1 class="text-3xl pt-4 lg:text-3xl text-white text-center mx-auto font-bold" v-if="this.$parent.$parent.questionsAnswered > 19">
+                        <h1 class="text-3xl pt-4 lg:text-4xl text-black font-atw-bold text-shadow text-center mx-auto font-bold" v-if="this.$parent.$parent.questionsAnswered > 19">
                             You Cleared the Board!
                         </h1>
                         <h1 class="text-5xl pt-4 lg:text-5xl text-black text-center mx-auto font-atw-bold" v-else>
@@ -41,6 +41,7 @@
                 wager:0,
                 showError:false,
                 letterKeyCodes:[69, 107, 188, 109, 190],
+                topics:['stream','office']
             }
         },
         computed:{
@@ -66,7 +67,9 @@
             },
             optionClicked(event){
                 if(this.setWager()){
-                    this.$emit('trailerClick', 'ray', parseFloat(this.wager) );
+                    const random = Math.round(Math.random())
+                    
+                    this.$emit('trailerClick', this.topics[random], parseFloat(this.wager) );
                     //this.$parent.$parent.$refs.audio.playAudio('button_click');
                 }
             },

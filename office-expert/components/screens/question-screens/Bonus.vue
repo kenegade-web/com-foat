@@ -2,13 +2,13 @@
     <div class="left-0 h-full w-full mx-auto flex flex-col bg-center bg-no-repeat" >
 
         <h1 class="font-atw-bold text-black px-5 text-3xl lg:text-5xl mx-auto">{{ renderedPoints }} POINTS</h1>
-            <div class="flex flex-wrap justify-center mx-auto lg:py-5 py-2 bg-white bg-opacity-50" style="border-radius:10px;">
-                <div class="w-4/5">
+            <div class="flex flex-wrap justify-center mx-auto py-2" style="border-radius:10px;">
+                <div class="bg-opacity-50 bg-white rounded-2xl w-4/5">
                     <div v-html="renderedQuestion" class="w-3/5 leading-snug mt-8 text-1xl lg:text-2xl text-black text-center mx-auto mb-8"></div>
                     <div class="flex justify-center mt-5 mx-auto pb-12 px-6" v-if="questionChosen" style="align-items:baseline;">
                         <button  v-for="(item, index) in renderedOptions" :key="item.name" class="text-center animated zoomInUp mx-2"  @click="optionClicked" :data-index="index">
-                            <div ref="icon" v-bind:style="{ 'background-image': 'url(imgs/questions/'+ item[0] + '.png)' }"  class="w-24 h-24 lg:w-36 lg:h-36 bg-center bg-cover mx-auto mb-2"></div>
-                            <div class="text-1xl lg:text-2xl text-blue w-25 leading-none" v-html="item[1]"></div>
+                            <div ref="icon" v-bind:style="{ 'background-image': 'url(imgs/questions/'+ item[0] + '.png)' }"  class="bg-black bg-center bg-no-repeat border-4 border-orange-500 h-24 lg:h-36 lg:w-36 mb-2 mx-auto rounded-full w-24"></div>
+                            <div class="text-1xl w-25 leading-none" v-html="item[1]"></div>
                         </button>
                     </div>
                 </div>

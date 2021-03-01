@@ -4,7 +4,8 @@
             <div class=" px-10 mx-auto w-full h-full flex flex-col my-auto rounded-lg lg:px-20" style="max-height: 450px;">
                 <div class= "w-1/2 mt-12 -mb-12 mx-auto bg-black  py-2 rounded-2xl z-20">
                     <img  v-if="renderedCategory == 'flex'" class="mx-auto z-20 py-2" style="max-width:350px;" src="imgs/titles/xfinity.png">
-                    <img  v-if="renderedCategory == 'stream'" class="w-2/5 mx-auto z-20" style="" src="imgs/titles/xfinity-stream.png">
+                    <img  v-if="renderedCategory == 'peacock'" class="w-2/5 mx-auto z-20" style="" src="imgs/titles/peacock.png">
+                    <img  v-if="renderedCategory == 'office'" class="w-2/5 mx-auto z-20" style="" src="imgs/titles/the-office-logo.png">
                 </div>
                 <div class="flex flex-wrap justify-center mx-auto lg:py-5 py-2 bg-white bg-opacity-50" style="border-radius:10px;">
                     <div class="w-3/4 mt-16">
@@ -13,18 +14,21 @@
                                 You found the Flex BONUS POINTS!
                             </span>
                             <span v-if="renderedCategory == 'office'">
-                                You found the BONUS POINTS!
+                                You found The Office BONUS POINTS!
                             </span>
-                            <span v-if="renderedCategory == 'x1'">
-                                You found the Trolls BONUS POINTS!
+                            <span v-if="renderedCategory == 'peacock'">
+                                You found the Peacock BONUS POINTS!
                             </span>
                         </h1>
                         <p class="lg:text-1xl text-center leading-normal mt-2 text-black  mx-auto">
                             <span v-if="renderedCategory == 'flex'">
                                 Time for a boost! Enter your bonus below (up to {{ wagerablePoints }}). Don’t get greedy! If you answer incorrectly those points are as gone as the days of limited entertainment options.
                             </span>
-                            <span v-if="renderedCategory == 'x1'">
-                                Want bonus points? Just tell us how many (up to {{ wagerablePoints }}). Be careful! An incorrect answer will make those points disappear faster than a troll who meets a Bergen.
+                            <span v-if="renderedCategory == 'peacock'">
+                                Want bonus points? Just tell us how many (up to {{ wagerablePoints }}). Be careful! An incorrect answer will make those points disappear faster than an Olympic sprinter.
+                            </span>
+                             <span v-if="renderedCategory == 'office'">
+                                Enter a point value in the box below (up to {{ wagerablePoints }}). Get it right, and that’s how many points you get. Be careful! Get it wrong, and those points will disappear faster than Michael the Magic.
                             </span>
                         </p>
                         <div class="w-full mx-auto text-black text-center relative">
@@ -48,8 +52,8 @@
                     <div v-html="renderedQuestion" class="w-3/5 leading-snug mt-8 text-1xl lg:text-2xl text-black text-center mx-auto mb-8"></div>
                     <div class="flex justify-center mt-5 mx-auto pb-12" v-if="questionChosen" style="align-items:baseline;">
                          <button  v-for="(item, index) in renderedOptions" :key="item.name" class="text-center mx-2 animated flipInX" v-bind:class="{ 'mx-10': !options4, 'mx-2': options4 }" @click="onWagerClicked" :data-index="index">
-                            <div ref="icon" v-bind:style="{ 'background-image': 'url(imgs/questions/'+ item[0] + '.png)' }"  class="w-24 h-24 lg:w-36 lg:h-36 bg-center bg-cover mx-auto mb-2"></div>
-                            <div class="text-1xl lg:text-2xl text-black w-25 leading-none" v-html="item[1]"></div>
+                            <div ref="icon" v-bind:style="{ 'background-image': 'url(imgs/questions/'+ item[0] + '.png)' }"  class="bg-black bg-center bg-no-repeat border-4 border-orange-500 h-24 lg:h-36 lg:w-36 mb-2 mx-auto rounded-full w-24"></div>
+                            <div class="text-1xl text-black w-25 leading-none" v-html="item[1]"></div>
                         </button>
                     </div>
                 </div>
@@ -203,9 +207,9 @@
                 this.$refs.icon[index].classList.add('correcthighlight','bounce');
                 
                 if(selection != this.$parent.correctAnswer){
-                    this.$refs.icon[selection].classList.add('incorrecthighlight','animated','tada');
+                    this.$refs.icon[selection].classList.add('incorrecthighlight','animated','jello');
                     setTimeout(function(){ 
-                        thisObj.$refs.icon[selection].classList.remove('incorrecthighlight','animated','tada');
+                        thisObj.$refs.icon[selection].classList.remove('incorrecthighlight','animated','jello');
                     }, 900);
                 }
 
