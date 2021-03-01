@@ -2,10 +2,10 @@
     <div class="">
         <div v-bind:class="{ hidden: !isWager}" class="bg-cover lg:px-20 w-full h-full mx-auto flex flex-col absolute top-0 left-0 z-10">
             <div class=" px-10 mx-auto w-full h-full flex flex-col my-auto rounded-lg lg:px-20" style="max-height: 450px;">
-                    <div class= "w-1/2 mt-12 -mb-12 mx-auto bg-black  py-2 rounded-2xl z-20">
-                        <img  v-if="renderedCategory == 'flex'" class="mx-auto z-20 py-2" style="max-width:350px;" src="imgs/titles/xfinity.png">
-                        <img  v-if="renderedCategory == 'stream'" class="w-2/5 mx-auto z-20" style="" src="imgs/titles/xfinity-stream.png">
-                    </div>
+                <div class= "w-1/2 mt-12 -mb-12 mx-auto bg-black  py-2 rounded-2xl z-20">
+                    <img  v-if="renderedCategory == 'flex'" class="mx-auto z-20 py-2" style="max-width:350px;" src="imgs/titles/xfinity.png">
+                    <img  v-if="renderedCategory == 'stream'" class="w-2/5 mx-auto z-20" style="" src="imgs/titles/xfinity-stream.png">
+                </div>
                 <div class="flex flex-wrap justify-center mx-auto lg:py-5 py-2 bg-white bg-opacity-50" style="border-radius:10px;">
                     <div class="w-3/4 mt-16">
                         <h1 class="text-1xl lg:text-2xl text-black text-center mx-auto font-bold">
@@ -65,9 +65,6 @@
         </div>
        
        <div v-bind:class="{hidden: !isAnswer}" class="bg-cover py-10 lg:py-0 px-6 lg:px-20 w-full h-full mx-auto flex flex-col absolute top-0 left-0 z-10">
-            
-            
-            
             <div class=" px-10 mx-auto w-full h-full flex flex-col my-auto rounded-lg lg:px-20" style="max-height: 450px;">
                     <div class= "-mb-12 bg-black bg-white border-4 mt-12 mx-auto border-orange-500 rounded-full z-20">
                         <img   v-if="isCorrect" class="mx-auto z-20 rounded-full bg-green" style="max-width:100px;" src="imgs/checkmark.svg">
@@ -94,7 +91,6 @@
                 </div>
             </div>
         </div>
-
     </div>
 </template>
 

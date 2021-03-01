@@ -1,22 +1,41 @@
 <template>
-    <div class="absolute top-0 left-0 h-full w-full mx-auto flex flex-col bg-center bg-no-repeat" style="background-size: 100%; background-image:url('imgs/ui/questions-bg.png')">
-            
-            <div class="flex flex-wrap my-auto w-3/4 mx-auto">
-                <div class=" pt-1 mx-auto lg:mt-10 rounded-lg" style="background: linear-gradient(63.21deg, #746EA4 40.48%, #AAA4D5 100%);">
-                    <h1 class="font-bold font-sanvito text-white px-5 text-3xl lg:text-5xl mx-auto">{{ renderedPoints }} POINTS</h1>
+    <div class="left-0 h-full w-full mx-auto flex flex-col bg-center bg-no-repeat" >
+
+        <h1 class="font-atw-bold text-black px-5 text-3xl lg:text-5xl mx-auto">{{ renderedPoints }} POINTS</h1>
+            <div class="flex flex-wrap justify-center mx-auto lg:py-5 py-2 bg-white bg-opacity-50" style="border-radius:10px;">
+                <div class="w-4/5">
+                    <div v-html="renderedQuestion" class="w-3/5 leading-snug mt-8 text-1xl lg:text-2xl text-black text-center mx-auto mb-8"></div>
+                    <div class="flex justify-center mt-5 mx-auto pb-12 px-6" v-if="questionChosen" style="align-items:baseline;">
+                        <button  v-for="(item, index) in renderedOptions" :key="item.name" class="text-center animated zoomInUp mx-2"  @click="optionClicked" :data-index="index">
+                            <div ref="icon" v-bind:style="{ 'background-image': 'url(imgs/questions/'+ item[0] + '.png)' }"  class="w-24 h-24 lg:w-36 lg:h-36 bg-center bg-cover mx-auto mb-2"></div>
+                            <div class="text-1xl lg:text-2xl text-blue w-25 leading-none" v-html="item[1]"></div>
+                        </button>
+                    </div>
                 </div>
-                <div v-html="renderedQuestion" class="leading-snug mt-8 text-1xl lg:text-2xl text-blue w-10/12 text-center mx-auto"></div>
+                <!-- <div v-html="renderedQuestion" class="leading-snug mt-8 text-1xl lg:text-2xl text-blue w-10/12 text-center mx-auto"></div>
                 <div class="flex justify-center mt-5 mx-auto" v-if="questionChosen">
-
-                <button  v-for="(item, index) in renderedOptions" :key="item.name" class="text-center mx-2 lg:mx-3 animated rotateInDownLeft"  @click="optionClicked" :data-index="index">
-                    <div v-bind:style="{ 'background-image': 'url(imgs/questions/' + item[0] + '.png)' }" class="w-24 h-24 lg:w-36 lg:h-36 bg-center bg-cover mx-auto mb-2" ref="icon"></div>
-                    <div class="text-1xl lg:text-2xl text-blue w-25 leading-none" v-html="item[1]"></div>
-                </button>
-                
-                </div>
+                    <button  v-for="(item, index) in renderedOptions" :key="item.name" class="text-center mx-2 animated flipInX" v-bind:class="{ 'mx-10': !options4, 'mx-2': options4 }" @click="onWagerClicked" :data-index="index">
+                        <div v-bind:style="{ 'background-image': 'url(imgs/questions/'+ item[0] + '.png)' }"  class="w-24 h-24 lg:w-36 lg:h-36 bg-center bg-cover mx-auto mb-2" ref="icon"></div>
+                        <div class="text-1xl lg:text-2xl text-blue w-25 leading-none" v-html="item[1]"></div>
+                    </button>
+                </div> -->
             </div>
+        <!-- <div class="flex flex-wrap my-auto w-3/4 mx-auto">
+            <div class=" pt-1 mx-auto lg:mt-10 rounded-lg" style="background: linear-gradient(63.21deg, #746EA4 40.48%, #AAA4D5 100%);">
+                <h1 class="font-bold font-sanvito text-white px-5 text-3xl lg:text-5xl mx-auto">{{ renderedPoints }} POINTS</h1>
+            </div>
+            <div v-html="renderedQuestion" class="leading-snug mt-8 text-1xl lg:text-2xl text-blue w-10/12 text-center mx-auto"></div>
+            <div class="flex justify-center mt-5 mx-auto" v-if="questionChosen">
 
-        </div>
+            <button  v-for="(item, index) in renderedOptions" :key="item.name" class="text-center mx-2 lg:mx-3 animated rotateInDownLeft"  @click="optionClicked" :data-index="index">
+                <div v-bind:style="{ 'background-image': 'url(imgs/questions/' + item[0] + '.png)' }" class="w-24 h-24 lg:w-36 lg:h-36 bg-center bg-cover mx-auto mb-2" ref="icon"></div>
+                <div class="text-1xl lg:text-2xl text-blue w-25 leading-none" v-html="item[1]"></div>
+            </button>
+            
+            </div>
+        </div> -->
+
+    </div>
 </template>
 
 <script>

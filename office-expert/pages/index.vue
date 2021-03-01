@@ -132,6 +132,7 @@
                         this.changeState('timesUp');
                         // this.$refs.audio.playAudio('end-fanfare')
                     }else if(this.questionsAnswered == 20){
+                      console.log('monkeys')
                         this.changeState('timesUp');
                         // this.$refs.audio.playAudio('end_game')
                     }
@@ -147,7 +148,7 @@
 
             switch(this.gameState){
                 case "board":
-                     this.$refs.audio.playAudio('music')
+                    //  this.$refs.audio.playAudio('music')
                     this.$refs.results.isHidden = true;
                     // this.timerPaused = false;
                     this.$refs.board.isHidden = false;
@@ -166,7 +167,7 @@
                     // this.$refs.audio.killAudio('music')
                     this.$refs.board.hasTime = false;
                     this.$refs.board.isModal = true;
-                    this.$refs.board.isQuestion = true;
+                    //this.$refs.board.isQuestion = true;
 
                     break;
 

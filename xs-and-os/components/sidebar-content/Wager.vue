@@ -2,7 +2,7 @@
 <div class="mt-3">
     <div class="bg-gray-100 flex items-center justify-around px-2 py-2 rounded">
         <label class="pt-1 text-blue-600 uppercase">Wager Amount:</label> 
-        <input type="number" class="block border-0 border-b border-blue-600 pt-1 text-2xl text-center text-gray-700 w-1/4" v-model="wager">  
+        <input type="number" class="block border-0 border-b border-blue-600 pt-1 text-2xl text-center text-gray-700 w-1/4" v-model="tempWager">  
         <label class="border-blue-600 pt-1 text-1xl text-black text-blue-600 uppercase">Miles</label>
     </div>
 
@@ -23,7 +23,8 @@ import { mapState } from 'vuex'
 export default {
     data(){
         return {
-            showError:false
+            showError:false,
+            tempWager:0
         }
     },
     computed: {
@@ -35,8 +36,8 @@ export default {
     methods:{
         setWager(){
             console.log(this.wager)
-            if(this.wager >= 0 && this.wager <= this.score ){
-                this.$store.commit('game/setWager',this.wager)
+            if(this.tempWager >= 0 && this.tempWager <= this.score ){
+                this.$store.commit('game/setWager',this.tempWager)
                 this.$store.commit('game/setState','bonusQuestion')
             } else {
                 this.showError = true

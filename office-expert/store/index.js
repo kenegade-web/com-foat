@@ -4,267 +4,284 @@ export const state = () => ({
         { "name": "button_click", "file": "button_mixdown.mp3", "id": 2, "loop": false }
     ],
     questions: [{
-            "category": "stream",
+            "category": "peacock",
             "type": "",
             "qid": "520TTQ1",
-            "question": "What can customers do with Xfinity Stream app to watch content offline?",
+            "question": "Which of these programs do X1 and Flex subscribers get every episode of with Peacock?",
             "options": [
-                ["download", "Download"],
-                ["stream", "Stream"]
+                ["the-office", "The Office"],
+                ["midnight", "Threat Level Midnight"]
             ],
             "answer": 0,
             "points": 5
         }, {
-            "category": "x1",
+            "category": "peacock",
             "type": "",
             "qid": "520TTQ2",
-            "question": "Guy Diamond can easily access which streaming service with X1 shortcuts?",
+            "question": "Kevin from Accounting just signed up for Performance Pro Internet with Xfinity Flex. That means he gets _______ included at no additional charge.",
             "options": [
-                ["netflix", "Netflix"],
-                ["trollcast", "Trollcast"]
+                ["premium", "Premium"],
+                ["premium-plus", "Premium Plus"]
             ],
             "answer": 0,
             "points": 5
-        }, {
-            "category": "x1",
+        },
+        {
+            "category": "peacock",
             "type": "",
             "qid": "520TTQ3",
-            "question": "Which is available for Queen Essence within the X1 Settings menu?",
+            "question": "Conveniently, Peacock subscribers like Receptionist Erin Hannon can watch programming on their TV, mobile device and ________.",
             "options": [
-                ["parental-controls", "Parental Controls"],
-                ["music-settings", "Music Settings"]
+                ["computer", "Computer"],
+                ["digital-frame", "Digital Picture Frame"]
             ],
             "answer": 0,
             "points": 5
-        }, {
+        },
+        {
             "category": "peacock",
             "type": "",
             "qid": "520TTQ4",
-            "question": "Peacock Premium will have how many minutes of ads per hour?",
+            "question": "To access Peacock with the Xfinity Voice Remote, Andy Bernard just needs to __________.",
             "options": [
-                ["5-min", "5 Minutes"],
-                ["15-min", "15 Minutes"]
+                ["show-me-peacock", "Say “Show me Peacock” "],
+                ["peacock-around-office", "Peacock around the Office"]
             ],
             "answer": 0,
             "points": 5
-        }, {
-            "category": "x1",
+        },
+        {
+            "category": "peacock",
             "type": "",
             "qid": "520TTQ5",
-            "question": "The X1 Voice Remote only recognizes when Tresillo speaks English.",
+            "question": "Peacock Premium subscribers have access to more than ______ hours of entertainment, updated every day!",
             "options": [
-                ["true", "True"],
-                ["false", "False"]
+                ["5000", "5,000"],
+                ["15000", "15,000"]
             ],
             "answer": 1,
             "points": 5
-        }, {
+        },
+        {
             "category": "peacock",
             "type": "",
             "qid": "520TTQ6",
-            "question": "Peacock Premium includes which popular content?",
+            "question": "With Peacock, early risers like Angela Martin can watch The Tonight Show Starring Jimmy Fallon ________.",
             "options": [
-                ["live-sports", "Live Sports"],
-                ["live-news", "Live News"]
+                ["usual-time", "At its usual time"],
+                ["before-it-airs", "Before it airs on live TV"]
             ],
             "answer": 0,
             "points": 5
-        }, {
-            "category": "x1",
+        },
+        {
+            "category": "flex",
             "type": "",
             "qid": "520TTQ7",
-            "question": "Which of these is a valid command for the Voice Remote?",
-            "options": [
-                ["yeehaw", "“Yee-haw!”"],
-                ["yodelayhehoo", "“Yodelayhehoo!”"]
-            ],
-            "answer": 0,
-            "points": 5
-        }, {
-            "category": "x1",
-            "type": "",
-            "qid": "520TTQ8",
-            "question": "Trollzart can get alerts when his favorite soccer team is playing using which of the following?",
-            "options": [
-                ["x1", "X1"],
-                ["xfi", "xFi"]
-            ],
-            "answer": 0,
-            "points": 5
-        }, {
-            "category": "x1",
-            "type": "",
-            "qid": "520TTQ9",
-            "question": "Poppy can quickly pull up 4K content through her X1 box by saying what into her Voice Remote?",
+            "question": "What is the highest resolution Xfinity Flex boxes currently deliver?",
             "options": [
                 ["4k", "4K"],
-                ["hair-we-go", "Hair We Go"]
+                ["1080p", "1080p"]
             ],
             "answer": 0,
             "points": 5
-        }, {
+        },
+        {
+            "category": "flex",
+            "type": "",
+            "qid": "520TTQ8",
+            "question": "X1 and Flex already support 200+ apps like Netflix, HBO Max, STARZ and more. What app will also be accessible via X1 and Flex very soon?",
+            "options": [
+                ["disney+", "Disney+"],
+                ["sabre-app", "The Sabre App"]
+            ],
+            "answer": 0,
+            "points": 5
+        },
+        {
+            "category": "flex",
+            "type": "",
+            "qid": "520TTQ9",
+            "question": "Warehouse Manager Darryl Philbin can stream Peacock and Netflix with X1 and Flex, and he can also access music apps like Spotify and ________.",
+            "options": [
+                ["dunder-mifflin", "Dunder Mifflin Infinity"],
+                ["pandora", "Pandora"]
+            ],
+            "answer": 0,
+            "points": 5
+        },
+        {
             "category": "flex",
             "type": "",
             "qid": "520TTQ10",
-            "question": "Guy Diamond is an X1 customer; he can also use a Flex box with his account.",
+            "question": "If Meredith Palmer wants to get additional Flex devices for her kids’ rooms, each additional box costs just _____.",
             "options": [
-                ["true", "True"],
-                ["false", "False"]
+                ["5-month", "$5/month"],
+                ["15-month", "$15/month"]
             ],
             "answer": 1,
             "points": 5
         },
 
         {
-            "category": "x1",
-            "type": "",
-            "qid": "520TTQ11",
-            "question": "Which of the following is free to Xfinity X1 customers?",
-            "options": [
-                ["netflix", "Netflix"],
-                ["peacock-prem", "Peacock Premium"]
-            ],
-            "answer": 1,
-            "points": 5
-        }, {
-            "category": "stream",
-            "type": "",
-            "qid": "520TTQ12",
-            "question": "What app does Poppy need to watch Xfinity TV with her own equipment instead of a Set Top Box?",
-            "options": [
-                ["xfi-app", "xFi App"],
-                ["stream-app", "Stream App"]
-            ],
-            "answer": 1,
-            "points": 5
-        }, {
-            "category": "stream",
-            "type": "",
-            "qid": "520TTQ13",
-            "question": "Which of these features can trolls take advantage of on both X1 and using the Stream App?",
-            "options": [
-                ["x1-voice-remote", "X1 Voice Remote"],
-                ["live-tv", "Live TV"]
-            ],
-            "answer": 1,
-            "points": 5
-        }, {
             "category": "flex",
             "type": "",
-            "qid": "520TTQ14",
-            "question": "Which of the following voice command phrases work on Flex?",
+            "qid": "520TTQ11",
+            "question": "X1 and Flex provide access to apps like Tubi, Pluto, Xumo, Cheddar, ESPN3, YouTube Kids and more for ______.",
             "options": [
-                ["poppys-playlist", "Poppy’s Playlist"],
-                ["barbs-jams", "Barb’s Jams "]
+                ["399", "$3.99/month"],
+                ["free", "Free"]
+            ],
+            "answer": 1,
+            "points": 5
+        },
+        {
+            "category": "flex",
+            "type": "",
+            "qid": "520TTQ12",
+            "question": "With Flex, Sales Rep Phillis Vance can access thousands of free movies, but she won’t be able to watch _________.",
+            "options": [
+                ["youtube", "YouTube"],
+                ["hgtv", "HGTV"]
+            ],
+            "answer": 1,
+            "points": 5
+        },
+        {
+            "category": "peacock",
+            "type": "",
+            "qid": "520TTQ13",
+            "question": "With Peacock, Michael Scott can watch movies from the Fast & Furious franchise and more from studios like Dreamworks and _______.",
+            "options": [
+                ["universal-pictures", "Universal Pictures"],
+                ["great-scott", "Great Scott! Productions"]
+            ],
+            "answer": 1,
+            "points": 5
+        },
+        {
+            "category": "office",
+            "type": "",
+            "qid": "520TTQ14",
+            "question": "Dunder-Mifflin, the company that employs the characters on The Office, makes what key office product?",
+            "options": [
+                ["stapler", "Staplers"],
+                ["paper", "Paper"]
             ],
             "answer": 0,
             "points": 5
-        }, {
+        },
+        {
             "category": "stream",
             "type": "",
             "qid": "520TTQ15",
-            "question": "Which of the following is best for customers who want to watch content offline?",
+            "question": "Peacock subscribers like Kelly Kapoor get access to a variety of Peacock Originals. Which of the below shows is NOT a Peacock Original? ",
             "options": [
-                ["xfinity-stream", "Xfinity Stream"],
-                ["flex", "Flex"],
-                ["peacock", "Peacock"],
-                ["xfinity-x1", "Xfinity X1"]
+                ["ap-bio", "A.P. Bio"],
+                ["departure", "Departure"],
+                ["fundle-bundle", "Fundle Bundle"],
+                ["saved-by-the-bell", "Saved By The Bell"]
             ],
             "answer": 0,
             "points": 10
-        }, {
-            "category": "x1",
-            "type": "",
-            "qid": "520TTQ16",
-            "question": "Which of the following services can Cooper watch in 4K with X1?",
-            "options": [
-                ["zone-ify", "Zone-ify"],
-                ["youtube", "YouTube"],
-                ["dazn", "DAZN"],
-                ["pandora", "Pandora"]
-            ],
-            "answer": 1,
-            "points": 10
-        }, {
+        },
+        {
             "category": "flex",
             "type": "",
-            "qid": "520TTQ17",
-            "question": "Chaz, a Streamer with Netflix and Xfinity Internet, is getting his first Flex box. How much will he have to pay a month?",
+            "qid": "520TTQ16",
+            "question": "Make sure you always discuss Flex with ________ customers.",
             "options": [
-                ["5-dollars", "$5"],
-                ["0-dollars", "$0"],
-                ["100-dollars", "$100"],
-                ["20-dollars", "$20"]
+                ["internet", "Internet Only"],
+                ["x1-internet-phone", "X1, Internet & Phone"],
+                ["X1-internet", "X1 & Internet"],
+                ["vance", "Vance Refrigeration"]
+            ],
+            "answer": 0,
+            "points": 10
+        },
+        {
+            "category": "office",
+            "type": "",
+            "qid": "520TTQ17",
+            "question": "On The Office, now available on Peacock, Assistant to the Regional Manager, Dwight K. Schrute, nearly always wears what color dress shirt?",
+            "options": [
+                ["chartreuse", "Chartreuse"],
+                ["gold", "Gold"],
+                ["pink", "Pink"],
+                ["red", "Red"]
             ],
             "answer": 1,
             "points": 10
-        }, {
+        },
+        {
             "category": "flex",
             "type": "",
             "qid": "520TTQ18",
-            "question": "Poppy just got her Flex box. What does she need to do to start watching?",
+            "question": "Flex devices integrate with xFi. Which of these can a customer NOT do through their Flex device?",
             "options": [
-                ["run-a-new-line", "Run a new line"],
-                ["plug-in-and-watch", "Plug in and watch"],
-                ["call-xfinity", "Call Xfinity"],
-                ["do-a-flash-mob", "Do a flash mob"]
+                ["manage-xfinity-home", "Manage Xfinity Home Features"],
+                ["order-dinner", "Order Dinner"],
+                ["pause-wifi", "Pause their home wi-fi"],
+                ["set-parental-controls", "Set Parental Controls"]
             ],
             "answer": 1,
             "points": 10
-        }, {
-            "category": "flex",
+        },
+        {
+            "category": "peacock",
             "type": "",
             "qid": "520TTQ21",
-            "question": "How many fabulous FREE movies and TV shows can Guy Diamond get with Flex?",
+            "question": "Which of these international sports won’t HR Rep Toby Flenderson currently be able to watch with Peacock? ",
             "options": [
-                ["1000", "1,000"],
-                ["200", "200"],
-                ["8", "8"],
-                ["10000", "10,000"]
+                ["soccer", "English Premier League Soccer"],
+                ["olympics", "Olympics & Paralympics"],
+                ["hurling", "Ulster Hurling Championship"],
+                ["us-open", "U.s. Open"]
             ],
-            "answer": 3,
+            "answer": 2,
             "points": 100
-        }, {
-            "category": "x1",
+        },
+        {
+            "category": "office",
             "type": "",
             "qid": "520TTQ22",
-            "question": "Which will Branch NOT see on the landing page for his favorite team, Bergen Town Union?",
+            "question": "Through most of the show’s nine seasons (all available on Peacock) the regional manager on The Office is played by ________.",
             "options": [
-                ["upcoming-games", "Upcoming games "],
-                ["news", "News"],
-                ["game-replays", "Game replays"],
-                ["tickets", "Tickets"]
+                ["rain-wilson", "Rain<br>Wilson"],
+                ["steve-carrell", "Steve<br>Carrell"],
+                ["creed-bratton", "Creed<br>Bratton"],
+                ["leslie-baker", "Leslie David<br>Baker"]
             ],
-            "answer": 3,
+            "answer": 1,
             "points": 100
         }
     ],
     bonus: {
         "ray": [{
-                "question": "What consumer group was flex built for?",
+                "question": "How many Xfinity Flex streaming devices can Oscar from Accounting have on his account?",
                 "options": [
-                    ["traditionalist", "Traditionalist"],
-                    ["trolls", "Trolls"],
-                    ["streamers", "Streamers"],
-                    ["bergens", "Bergens"]
+                    ["1", "1"],
+                    ["2", "2"],
+                    ["3", "3"],
+                    ["4", "4"]
                 ],
                 "qid": "520TTQ23",
                 "answer": 2,
                 "points": 1,
-                "type": "trolls"
+                "type": "flex"
             },
             {
-                "question": "What is the additional cost for Flex?",
+                "question": "Which two characters make up the longest running couple on The Office?",
                 "options": [
-                    ["5-dollars", "$5"],
-                    ["10-dollars", "$10"],
-                    ["2-dollars", "$2"],
-                    ["0-dollars", "$0"]
+                    ["holly-michael", "Jan & Michael"],
+                    ["jan-michael", "Jan & Michael"],
+                    ["karen-jim", "Karen & Jim"],
+                    ["pam-jim", "Pam & Jim"]
                 ],
                 "qid": "520TTQ24",
                 "answer": 3,
                 "points": 1,
-                "type": "flex"
+                "type": "ofice"
             }
         ]
     }

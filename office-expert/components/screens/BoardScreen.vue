@@ -32,7 +32,6 @@ import {mapState} from 'vuex'
                 hasTime: true,
                 hideStreak: false,
                 isHidden: true,
-                bonusQuestions: JSON,
                 bonusQuestion: JSON,
                 board: [],
                 tiles:[]
@@ -115,6 +114,7 @@ import {mapState} from 'vuex'
         computed:{
             ...mapState ({
                 questions: (state)=> state.questions,
+                bonusQuestions: (state)=> state.bonus,
             }),
             isStreaking: function(){
                 if(this.$parent.streakCount>2){
