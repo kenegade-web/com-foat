@@ -68,8 +68,8 @@ export const state = () => ({
             "qid": "520TTQ6",
             "question": "With Peacock, early risers like Angela Martin can watch The Tonight Show Starring Jimmy Fallon ________.",
             "options": [
-                ["usual-time", "At its usual time"],
-                ["before-it-airs", "Before it airs on live TV"]
+                ["clock-1130", "At its usual time"],
+                ["clock-830", "Before it airs on live TV"]
             ],
             "answer": 0,
             "points": 5

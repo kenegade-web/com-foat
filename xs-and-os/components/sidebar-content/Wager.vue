@@ -41,7 +41,7 @@ export default {
                 this.$store.commit('game/setState','bonusQuestion')
             } else {
                 this.showError = true
-                this.wager = this.score
+                this.tempWager = this.score
             }
         }
     }
