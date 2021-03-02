@@ -70,9 +70,9 @@
                     setTimeout(function(){ 
                         thisObj.$refs.icon[selection].classList.remove('incorrecthighlight','animated','tada');
                     }, 900);
-                    this.$parent.$parent.$parent.$refs.audio.playAudio('incorrect');
+                    //this.$parent.$parent.$parent.$refs.audio.playAudio('incorrect');
                 } else{
-                    this.$parent.$parent.$parent.$refs.audio.playAudio('trill_up');
+                   //this.$parent.$parent.$parent.$refs.audio.playAudio('trill_up');
                 }
 
                 this.$refs.icon[index].classList.add('correcthighlight', 'animated','bounce');

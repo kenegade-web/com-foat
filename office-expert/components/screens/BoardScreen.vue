@@ -86,6 +86,7 @@ import {mapState} from 'vuex'
                 }
             },
             onTrailerClick(category, value){
+                console.log(category + " , " + value)
                 this.bonusQuestion = this.bonusQuestions[category][this.qNum];
                 this.bonusQuestion.points = value;
                 this.bonusQuestion.category = category;

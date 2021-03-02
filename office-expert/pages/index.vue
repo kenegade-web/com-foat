@@ -133,7 +133,6 @@
                         this.changeState('timesUp');
                         // this.$refs.audio.playAudio('end-fanfare')
                     }else if(this.questionsAnswered == 20){
-                      console.log('monkeys')
                         this.changeState('timesUp');
                         // this.$refs.audio.playAudio('end_game')
                     }

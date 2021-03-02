@@ -18,7 +18,7 @@ export const state = () => ({
             "category": "peacock",
             "type": "",
             "qid": "520TTQ2",
-            "question": "Kevin from Accounting just signed up for Performance Pro Internet with Xfinity Flex. That means he gets _______ included at no additional charge.",
+            "question": "With Xfinity Flex, Kevin from Accounting gets _______ included at no additional charge.",
             "options": [
                 ["premium", "Premium"],
                 ["premium-plus", "Premium Plus"]
@@ -90,7 +90,7 @@ export const state = () => ({
             "category": "flex",
             "type": "",
             "qid": "520TTQ8",
-            "question": "X1 and Flex already support 200+ apps like Netflix, HBO Max, STARZ and more. What app will also be accessible via X1 and Flex very soon?",
+            "question": "X1 and Flex already support 200+ apps like Netflix, HBO Max, STARZ, and more. What app will also be accessible via X1 and Flex very soon?",
             "options": [
                 ["disney+", "Disney+"],
                 ["sabre-app", "The Sabre App"]
@@ -127,7 +127,7 @@ export const state = () => ({
             "category": "flex",
             "type": "",
             "qid": "520TTQ11",
-            "question": "X1 and Flex provide access to apps like Tubi, Pluto, Xumo, Cheddar, ESPN3, YouTube Kids and more for ______.",
+            "question": "X1 and Flex provide access to apps like Tubi, Pluto, Xumo, Cheddar, ESPN3, YouTube Kids, and more for ______.",
             "options": [
                 ["399", "$3.99/month"],
                 ["free", "Free"]
@@ -193,7 +193,7 @@ export const state = () => ({
             "options": [
                 ["internet", "Internet Only"],
                 ["x1-internet-phone", "X1, Internet & Phone"],
-                ["X1-internet", "X1 & Internet"],
+                ["x1-internet", "X1 & Internet"],
                 ["vance", "Vance Refrigeration"]
             ],
             "answer": 0,
@@ -236,10 +236,10 @@ export const state = () => ({
                 ["soccer", "English Premier League Soccer"],
                 ["olympics", "Olympics & Paralympics"],
                 ["hurling", "Ulster Hurling Championship"],
-                ["us-open", "U.s. Open"]
+                ["us-open", "U.S. Open"]
             ],
             "answer": 2,
-            "points": 100
+            "points": 10
         },
         {
             "category": "office",
@@ -253,7 +253,7 @@ export const state = () => ({
                 ["leslie-baker", "Leslie David<br>Baker"]
             ],
             "answer": 1,
-            "points": 100
+            "points": 10
         }
     ],
     bonus: {
@@ -263,7 +263,7 @@ export const state = () => ({
                 ["1", "1"],
                 ["2", "2"],
                 ["3", "3"],
-                ["infinite", "infinite"]
+                ["infinite", "Infinite"]
             ],
             "qid": "520TTQ23",
             "answer": 2,

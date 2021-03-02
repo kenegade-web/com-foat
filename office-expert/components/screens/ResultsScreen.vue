@@ -10,8 +10,12 @@
                 <div class="w-3/5 mx-auto text-center py-3 font-bold text-4xl text-black font-atw-bold text-shadow my-auto">
                         You finished the game with {{ this.$parent.finalPoints }} POINTS!
                     </div>
-                <p class="w-4/5 mx-auto my-3 lg:text-1xl"><span v-if="this.$parent.bonusPoints > 0"> Plus, you received a time bonus of {{ $numberFormat.commatize(this.$parent.bonusPoints) }} points! </span>  With a final score of <strong>{{ $numberFormat.commatize(this.$parent.finalPoints) }} points</strong>, you earned <strong>{{ this.$parent.achievement }} Miles</strong></p>
-                <p class="w-3/5 mx-auto my-3 lg:text-1xl">But did you know you can earn even more? Play again to see if you can get a higher score and earn all 300 Miles!</p>
+                <p class="w-4/5 mx-auto my-3 lg:text-1xl"><span v-if="this.$parent.bonusPoints > 0"> Plus, you received a time bonus of {{ $numberFormat.commatize(this.$parent.bonusPoints) }} points! </span>  With a final score of <strong>{{ $numberFormat.commatize(this.$parent.finalPoints) }} points</strong>, you earned <strong>{{ this.$parent.achievement }} Miles!</strong></p>
+
+                <p class="w-3/5 mx-auto my-3 lg:text-1xl">
+                <span v-if="this.$parent.finalPoints == 0">You know you can earn more, right?</span> 
+                <span v-else>But did you know you can earn even more?</span> 
+                Play again to see if you can get a higher score and earn all 300 Miles!</p>
                 <div class="w-full flex justify-center mt-4 mb-8 z-20">
                     <button @click="$parent.changeState('reset')"  class='pill-button bg-orange hover:bg-light-orange'>
                         PLAY AGAIN    

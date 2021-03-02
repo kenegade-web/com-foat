@@ -22,7 +22,7 @@
                         </h1>
                         <p class="lg:text-1xl text-center leading-normal mt-2 text-black  mx-auto">
                             <span v-if="renderedCategory == 'flex'">
-                                Time for a boost! Enter your bonus below (up to {{ wagerablePoints }}). Don’t get greedy! If you answer incorrectly those points are as gone as the days of limited entertainment options.
+                                Just tell us how much (up to {{wagerablePoints}}) you want to wager. If you get it right, you rack up all those points. But get it wrong, and those points will zip away faster than Gigabit Internet.
                             </span>
                             <span v-if="renderedCategory == 'peacock'">
                                 Want bonus points? Just tell us how many (up to {{ wagerablePoints }}). Be careful! An incorrect answer will make those points disappear faster than an Olympic sprinter.
@@ -82,10 +82,10 @@
                         </h1>
                         <p class="lg:text-1xl text-center leading-normal mt-2 text-black  mx-auto">
                              <span v-if="isCorrect">
-                                You chose the right answer and gained {{ wager }} points! Keep going. At this rate you’re bound to earn all those miles.
+                                You chose the right answer and gained {{wager}} points! Brains like yours should tag along with Oscar every trivia night. Keep going and rack up all the miles you can.
                             </span>
                             <span v-if="isIncorrect">
-                                Oh no! You chose the wrong answer and lost {{ wager }} points! Shake it off. You have what it takes to finish the game strong. Keep going.
+                               You chose the wrong answer and lost {{wager}} points! But we know you won’t quit. Keep going. Show that you’re just like the Einsteins and finish strong!
                             </span>
                         </p>
                         <div class="flex justify-around mx-auto w-full my-6">
@@ -214,7 +214,7 @@
                 }
 
                 setTimeout(function(){ 
-                    thisObj.$refs.icon[index].classList.remove('correcthighlight','bounce');
+                    thisObj.$refs.icon[index].classList.remove('correcthighlight','animated','bounce');
                     thisObj.isAnswer = true;
                 }, 900);
             },
