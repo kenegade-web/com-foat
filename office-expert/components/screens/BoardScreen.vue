@@ -7,7 +7,7 @@
 
         <div v-bind:class="{ invisible: isQuestion || !hasTime }" style="min-width: 550px;" class="grid grid-cols-5 gap-1 lg:text-2xl text-1xl text-center mx-auto px-8 lg:px-0 z-30">
 
-            <UiTile class="animated flip shadow" ref="tile" v-for="i in questions"  :key="questions[i]"  :renderedCategory="i.category"  :renderedQuestion="i.question" :renderedOptions="i.options" :renderedPoints="i.points" :renderedQid="i.qid" :renderedCorrect="i.answer" @clicked="onTileClick" />
+            <UiTile class="animated flip shadow" ref="tile" v-for="i in boardQuestions"  :key="boardQuestions[i]"  :renderedCategory="i.category"  :renderedQuestion="i.question" :renderedOptions="i.options" :renderedPoints="i.points" :renderedQid="i.qid" :renderedCorrect="i.answer" @clicked="onTileClick" />
 
         </div>
         
@@ -15,8 +15,8 @@
                 <ScreensQuestionScreen v-bind:class="{ hidden: !isQuestion || !hasTime}" ref="questionScreen" @answerClick="onAnswerClick"></ScreensQuestionScreen>
         </div>
         <div class="absolute w-full h-full top-0 overflow-hidden z-10">
-            <img class="absolute lg:flex z-20 hidden" style="max-width: 260px; pointer-events:none; left: 0; top:59.7%; transform: translateY(-50%);" src="imgs/characters/andy-dwight.png" />
-            <img class="absolute top-0 lg:flex z-20 hidden" style="max-width: 230px; pointer-events:none; right: -3%; top: 64%; transform: translateY(-50%);" src="imgs/characters/pam-jim.png" />
+            <img class="absolute md:flex z-20 hidden" style="max-width: 260px; pointer-events:none; left: 0; top:59.7%; transform: translateY(-50%);" src="imgs/characters/andy-dwight.png" />
+            <img class="absolute top-0 md:flex z-20 hidden" style="max-width: 230px; pointer-events:none; right: -3%; top: 64%; transform: translateY(-50%);" src="imgs/characters/pam-jim.png" />
         </div>
     </div> 
 </template>
@@ -32,7 +32,8 @@ import {mapState} from 'vuex'
                 hasTime: true,
                 hideStreak: false,
                 isHidden: true,
-                bonusQuestion: JSON,
+                bonusQuestion: {},
+                boardQuestions:[],
                 board: [],
                 tiles:[]
             }
@@ -48,7 +49,7 @@ import {mapState} from 'vuex'
                 return sourceArray;
             },
             generate(){
-                this.shuffle(this.questions);
+                this.boardQuestions = this.shuffle(this.questions);
             },
             onTileClick(qData, qType){
                 
@@ -88,9 +89,9 @@ import {mapState} from 'vuex'
             onTrailerClick(category, value){
                 console.log(category + " , " + value)
                 this.bonusQuestion = this.bonusQuestions[category][this.qNum];
-                this.bonusQuestion.points = value;
                 this.bonusQuestion.category = category;
                 this.bonusQuestion.correct = this.bonusQuestions[category][this.qNum].answer;
+                this.bonusQuestion.points = value;
                 this.$refs.questionScreen.videoCategory = category;
                 this.$refs.questionScreen.changeState('video');
                 this.$refs.questionScreen.setQuestion(this.bonusQuestion);
@@ -129,10 +130,7 @@ import {mapState} from 'vuex'
                 }
             },
             qNum:function(){
-                if(this.$parent.isTesting){
-                    return parseFloat(this.$parent.bonusNum);
-                }
-               return Math.round(Math.random(0,2));
+               return 0
             }
         },
         watch: {

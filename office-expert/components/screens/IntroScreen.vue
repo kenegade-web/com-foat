@@ -2,8 +2,8 @@
     
     <div v-bind:class="{ hidden: bgHide }"  class="relative flex-wrap flex h-full mx-auto w-full">
         <div class="absolute w-full h-full top-0 overflow-hidden z-10">
-            <img class="absolute lg:flex z-20 hidden" style="max-width: 290px; pointer-events:none; left: -0%; top: 58.5%; transform: translateY(-50%);" src="imgs/characters/michael.png" />
-            <img class="absolute top-0 lg:flex z-20 hidden" style="max-width: 800px; pointer-events:none; right: -2px; top: 83%; transform: translateY(-50%);" src="imgs/characters/michael-desk.png" />
+            <img class="absolute md:flex z-20 hidden" style="max-width: 290px; pointer-events:none; left: -0%; top: 58.5%; transform: translateY(-50%);" src="imgs/characters/michael.png" />
+            <img class="absolute top-0 md:flex z-10 hidden" style="max-width: 800px; pointer-events:none; right: -2px; top: 83%; transform: translateY(-50%);" src="imgs/characters/michael-desk.png" />
         </div>
         <div class="flex flex-col items-center justify-content-center  ml-76 text-center w-2/3 pt-2">
             <img class="my-2" style="max-width: 230px;" src="imgs/title.png" />

@@ -150,7 +150,7 @@
                 case "board":
                     //  this.$refs.audio.playAudio('music')
                     this.$refs.results.isHidden = true;
-                    // this.timerPaused = false;
+                    this.timerPaused = false;
                     this.$refs.board.isHidden = false;
                     this.$refs.intro.bgHide = true;
 
