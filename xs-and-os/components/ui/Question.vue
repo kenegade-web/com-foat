@@ -74,7 +74,8 @@ export default {
       randomQuestionId: null,
       randomSenarioId: null,
       answerType: null,
-      answerState:null
+      answerState:null,
+      playerReady:null
     }
   },
   computed: {
