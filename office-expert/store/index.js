@@ -135,6 +135,18 @@ export const state = () => ({
             "points": 5
         },
         {
+            "category": "peacock",
+            "type": "",
+            "qid": "520TTQ14",
+            "question": "Peacock Premium subscribers have access to more than ______ hours of entertainment, updated every day!",
+            "options": [
+                ["5000", "5,000"],
+                ["15000", "15000"]
+            ],
+            "answer": 1,
+            "points": 5
+        },
+        {
             "category": "stream",
             "type": "",
             "qid": "520TTQ15",
@@ -154,7 +166,7 @@ export const state = () => ({
             "qid": "520TTQ16",
             "question": "Make sure you always discuss Flex with ________ customers.",
             "options": [
-                ["internet", "Internet Only"],
+                ["internet", "Internet-Only"],
                 ["x1-internet-phone", "X1, Internet & Phone"],
                 ["x1-internet", "X1 & Internet"],
                 ["vance", "Vance Refrigeration"]
@@ -210,21 +222,7 @@ export const state = () => ({
             "qid": "520TTQ22",
             "question": "Through most of the show’s nine seasons (all available on Peacock) the regional manager on The Office is played by ________.",
             "options": [
-                ["rain-wilson", "Rain<br>Wilson"],
-                ["steve-carrell", "Steve<br>Carrell"],
-                ["creed-bratton", "Creed<br>Bratton"],
-                ["leslie-baker", "Leslie David<br>Baker"]
-            ],
-            "answer": 1,
-            "points": 10
-        },
-        {
-            "category": "office",
-            "type": "",
-            "qid": "520TTQ22",
-            "question": "Through most of the show’s nine seasons (all available on Peacock) the regional manager on The Office is played by ________.",
-            "options": [
-                ["rain-wilson", "Rain<br>Wilson"],
+                ["rain-wilson", "Rainn<br>Wilson"],
                 ["steve-carrell", "Steve<br>Carrell"],
                 ["creed-bratton", "Creed<br>Bratton"],
                 ["leslie-baker", "Leslie David<br>Baker"]
@@ -262,10 +260,10 @@ export const state = () => ({
         "office": [{
             "question": "What color belt does Jim say he earned in gift wrapping?",
             "options": [
-                ["black", "Black"],
-                ["brown", "Brown"],
-                ["green", "Green"],
-                ["yellow", "Yellow"]
+                ["black-belt", "Black"],
+                ["brown-belt", "Brown"],
+                ["green-belt", "Green"],
+                ["yellow-belt", "Yellow"]
             ],
             "qid": "520TTQ23",
             "answer": 0,
