@@ -88,9 +88,10 @@ import {mapState} from 'vuex'
             },
             onTrailerClick(category, value){
                 console.log(category + " , " + value)
-                this.bonusQuestion = this.bonusQuestions[category][this.qNum];
+                const randomNum = Math.round(Math.random())
+                this.bonusQuestion = this.bonusQuestions[category][randomNum];
                 this.bonusQuestion.category = category;
-                this.bonusQuestion.correct = this.bonusQuestions[category][this.qNum].answer;
+                this.bonusQuestion.correct = this.bonusQuestions[category][randomNum].answer;
                 this.bonusQuestion.points = value;
                 this.$refs.questionScreen.videoCategory = category;
                 this.$refs.questionScreen.changeState('video');

@@ -14,7 +14,7 @@
                             Time's Up
                         </h1>
                         <p class="text-1xl text-center leading-normal mt-2 mx-auto">
-                            But you’ve got one more chance to score big and prove you’re Dwight Schrute caliber Regional Manager material. The question is, how many of your {{ wagerablePoints }} points do you want to risk?
+                            But you’ve got one more chance to score big and prove you’re Dwight Schrute-caliber Regional Manager material. The question is, how many of your {{ wagerablePoints }} points do you want to risk?
                         </p>
                          <div class="w-full mx-auto text-black text-center relative">
                             <h4 class="mt-4 text-2xl text-gray-800">ENTER POINTS</h4>
@@ -41,7 +41,6 @@
                 wager:0,
                 showError:false,
                 letterKeyCodes:[69, 107, 188, 109, 190],
-                topics:['stream','office']
             }
         },
         computed:{
@@ -69,7 +68,7 @@
                 if(this.setWager()){
                     const random = Math.round(Math.random())
                     
-                    this.$emit('trailerClick', this.topics[random], parseFloat(this.wager) );
+                    this.$emit('trailerClick', 'office', parseFloat(this.wager) );
                     //this.$parent.$parent.$refs.audio.playAudio('button_click');
                 }
             },

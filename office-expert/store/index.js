@@ -257,29 +257,28 @@ export const state = () => ({
         }
     ],
     bonus: {
-        "stream": [{
-            "question": "How many Xfinity Flex streaming devices can Oscar from Accounting have on his account?",
+        "office": [{
+            "question": "What color belt does Jim say he earned in gift wrapping?",
             "options": [
-                ["1", "1"],
-                ["2", "2"],
-                ["3", "3"],
-                ["infinite", "Infinite"]
+                ["black", "Black"],
+                ["brown", "Brown"],
+                ["green", "Green"],
+                ["yellow", "Yellow"]
             ],
             "qid": "520TTQ23",
-            "answer": 2,
+            "answer": 0,
             "points": 1,
             "type": "flex"
-        }],
-        "office": [{
-            "question": "Which two characters make up the longest running couple on The Office?",
+        }, {
+            "question": "What items on Dwight’s desk does Jim wrap with red wrapping paper with Christmas trees on it?",
             "options": [
-                ["holly-michael", "Holly & Michael"],
-                ["michael-jan", "Michael & Jan"],
-                ["jim-karen", "Jim & Karen"],
-                ["jim-pam", "Jim & Pam"]
+                ["bobblehead", "Bobblehead & mouse"],
+                ["coffee-mug", "Coffee Mug & Desk Calendar"],
+                ["desk-chair", "Desk & Chair"],
+                ["lamp-tape", "Lamp & Tape Dispenser"]
             ],
             "qid": "520TTQ24",
-            "answer": 3,
+            "answer": 2,
             "points": 1,
             "type": "ofice"
         }]
