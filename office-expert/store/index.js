@@ -53,18 +53,6 @@ export const state = () => ({
         {
             "category": "peacock",
             "type": "",
-            "qid": "520TTQ5",
-            "question": "Peacock Premium subscribers have access to more than ______ hours of entertainment, updated every day!",
-            "options": [
-                ["5000", "5,000"],
-                ["15000", "15,000"]
-            ],
-            "answer": 1,
-            "points": 5
-        },
-        {
-            "category": "peacock",
-            "type": "",
             "qid": "520TTQ6",
             "question": "With Peacock, early risers like Angela Martin can watch The Tonight Show Starring Jimmy Fallon ________.",
             "options": [
@@ -113,36 +101,11 @@ export const state = () => ({
         {
             "category": "flex",
             "type": "",
-            "qid": "520TTQ10",
-            "question": "If Meredith Palmer wants to get additional Flex devices for her kids’ rooms, each additional box costs just _____.",
-            "options": [
-                ["5-month", "$5/month"],
-                ["15-month", "$15/month"]
-            ],
-            "answer": 0,
-            "points": 5
-        },
-
-        {
-            "category": "flex",
-            "type": "",
             "qid": "520TTQ11",
             "question": "X1 and Flex provide access to apps like Tubi, Pluto, Xumo, Cheddar, ESPN3, YouTube Kids, and more for ______.",
             "options": [
                 ["399", "$3.99/month"],
                 ["free", "Free"]
-            ],
-            "answer": 1,
-            "points": 5
-        },
-        {
-            "category": "flex",
-            "type": "",
-            "qid": "520TTQ12",
-            "question": "With Flex, Sales Rep Phillis Vance can access thousands of free movies, but she won’t be able to watch _________.",
-            "options": [
-                ["youtube", "YouTube"],
-                ["hgtv", "HGTV"]
             ],
             "answer": 1,
             "points": 5
@@ -254,6 +217,45 @@ export const state = () => ({
             ],
             "answer": 1,
             "points": 10
+        },
+        {
+            "category": "office",
+            "type": "",
+            "qid": "520TTQ22",
+            "question": "Through most of the show’s nine seasons (all available on Peacock) the regional manager on The Office is played by ________.",
+            "options": [
+                ["rain-wilson", "Rain<br>Wilson"],
+                ["steve-carrell", "Steve<br>Carrell"],
+                ["creed-bratton", "Creed<br>Bratton"],
+                ["leslie-baker", "Leslie David<br>Baker"]
+            ],
+            "answer": 1,
+            "points": 10
+        },
+        {
+            "category": "flex",
+            "question": "How many Xfinity Flex streaming devices can Oscar from Accounting have on his account?",
+            "options": [
+                ["1", "1"],
+                ["2", "2"],
+                ["3", "3"],
+                ["infinite", "Infinite"]
+            ],
+            "qid": "520TTQ23",
+            "answer": 2,
+            "points": 100,
+        }, {
+            "category": "office",
+            "question": "Which two characters make up the longest running couple on The Office?",
+            "options": [
+                ["holly-michael", "Holly & Michael"],
+                ["michael-jan", "Michael & Jan"],
+                ["jim-karen", "Jim & Karen"],
+                ["jim-pam", "Jim & Pam"]
+            ],
+            "qid": "520TTQ24",
+            "answer": 3,
+            "points": 100,
         }
     ],
     bonus: {
