@@ -79,27 +79,26 @@ export default {
     }
   },
   mounted(){
-    // setTimeout(() => {
-        setTimeout(() => {
-          this.$refs.player.pause()
-        }, 10);
-    //   const playPromise = this.$refs.player.play()
-    //     if (playPromise !== undefined && this.firstLoad) {
-    //         playPromise.then(() => {
-    //         // Automatic playback started!
-    //         // Show playing UI.
-    //         //this.$refs.player.pause()
-    //         console.log('its playing')
-    //       })
-    //       .catch(error => {
-    //         // Auto-play was prevented
-    //         // Show Play Button
-    //         this.firstLoad = false
+    setTimeout(() => {
 
-    //         console.log('ready to go')
-    //       });
-    //   }
-    // }, 1);
+      const playPromise = this.$refs.player.play()
+        if (playPromise !== undefined && this.firstLoad) {
+            playPromise.then(() => {
+            // Automatic playback started!
+            // Show playing UI.
+            this.$refs.player.pause()
+            console.log('its pausing')
+            this.firstLoad = false
+          })
+          .catch(error => {
+            // Auto-play was prevented
+            // Show Play Button
+            this.firstLoad = false
+
+            console.log('ready to go')
+          });
+      }
+    }, 1);
   },
   computed: {
     response() {
@@ -147,24 +146,24 @@ export default {
           // setTimeout(()=>{
           //   self.$refs.player.play()
           // }, 300)
-          if(this.firstLoad){
-            const playPromise = this.$refs.player.play()
-              if (playPromise !== undefined) {
-                playPromise.then(() => {
-                  // Automatic playback started!
-                  // Show playing UI.
-                  console.log('its playing')
-                })
-                .catch(error => {
-                  // Auto-play was prevented
-                  // Show Play Button
-                  this.firstLoad = false;
-                  console.log('nope failed')
-                });
-            }
-          } else {
-            this.$refs.player.play()
-          }
+          // if(this.firstLoad){
+          //   const playPromise = this.$refs.player.play()
+          //     if (playPromise !== undefined) {
+          //       playPromise.then(() => {
+          //         // Automatic playback started!
+          //         // Show playing UI.
+          //         console.log('its playing')
+          //       })
+          //       .catch(error => {
+          //         // Auto-play was prevented
+          //         // Show Play Button
+          //         this.firstLoad = false;
+          //         console.log('nope failed')
+          //       });
+          //   }
+          // } else {
+            this.playPromise
+         // }
         }
       },
     audioOn(){
