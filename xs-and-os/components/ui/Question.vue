@@ -15,7 +15,7 @@
     </div>
 
     <div
-      v-if="mode === 'statement'"
+      v-if="mode === 'statement' || mode === 'playVideo' " 
       class="flex absolute top-0 w-full h-full"
       style="width: 590px"
     >
@@ -29,21 +29,7 @@
       </div>
       
     </div>
-     <div
-      v-if="mode === 'loading'"
-      class="flex absolute top-0 w-full h-full"
-      style="width: 590px"
-    >
-      <div class="absolute bg-black w-full h-full opacity-75"></div>
-      <div class="px-12 relative z-10 mx-auto my-auto">
-        <div class="space-y-2 mt-5 text-2xl text-white animate animate-pulse">
-         LOADING
-        </div>
-      </div>
-      
-    </div>
-
-    <div
+       <div
       v-if="mode === 'answer'"
       class="flex absolute top-0 w-full h-full"
       style="width: 590px"
@@ -85,7 +71,7 @@ export default {
   data() {
     return {
       vimeoDimensions: 590,
-      mode: 'loading',
+      mode: 'statement',
       randomQuestionId: null,
       randomSenarioId: null,
       answerType: null,
@@ -93,27 +79,7 @@ export default {
     }
   },
   mounted(){
-    // setTimeout(() => {
-      setTimeout(() => {
-      const playPromise = this.$refs.player.play()
-        if (playPromise !== undefined) {
-          if(this.mode === 'statement' || this.mode === 'loading'){
-            playPromise.then(() => {
-            // Automatic playback started!
-            // Show playing UI.
-              this.$refs.player.setCurrentTime(0)
-              this.$refs.player.pause()
-              console.log('its mounted')
-            
-            }).catch(error => {
 
-            this.mode = 'statement'
-
-            console.log('ready to go')
-          });
-          }
-      }
-     }, 10);
   },
   computed: {
     response() {
@@ -167,11 +133,11 @@ export default {
                 .catch(error => {
                   // Auto-play was prevented
                   // Show Play Button
+                  this.mode = 'playVideo'
                   console.log('failing')
                   //this.$refs.player.play()
                 });
             }
-
         }
       },
     audioOn(){
