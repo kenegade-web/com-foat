@@ -27,6 +27,20 @@
           </UiButton>
         </div>
       </div>
+      
+    </div>
+     <div
+      v-if="mode === 'loading'"
+      class="flex absolute top-0 w-full h-full"
+      style="width: 590px"
+    >
+      <div class="absolute bg-black w-full h-full opacity-75"></div>
+      <div class="px-12 relative z-10 mx-auto my-auto">
+        <div class="space-y-2 mt-5 text-2xl">
+         LOADING
+        </div>
+      </div>
+      
     </div>
 
     <div
@@ -61,6 +75,7 @@
           <video preload="auto" muted autoplay class="w-full" :src="`imgs/mp4s/${card.card.id}/${answerState}.mp4`" />
       </div>
     </div>
+    
   </div>
 </template>
 <script>
@@ -70,7 +85,7 @@ export default {
   data() {
     return {
       vimeoDimensions: 590,
-      mode: 'statement',
+      mode: 'loading',
       randomQuestionId: null,
       randomSenarioId: null,
       answerType: null,
@@ -82,7 +97,7 @@ export default {
     setTimeout(() => {
 
       const playPromise = this.$refs.player.play()
-        if (playPromise !== undefined && this.firstLoad) {
+        if (playPromise !== undefined) {
             playPromise.then(() => {
             // Automatic playback started!
             // Show playing UI.
@@ -94,6 +109,7 @@ export default {
             // Auto-play was prevented
             // Show Play Button
             this.firstLoad = false
+            this.mode = 'statement'
 
             console.log('ready to go')
           });
