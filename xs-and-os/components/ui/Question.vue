@@ -119,8 +119,21 @@ export default {
     mode(newMode) {
       if (newMode === 'video') {
         this.audioOn ? this.$refs.player.unmute() : this.$refs.player.mute()
-        this.$refs.player.play()
+        //this.$refs.player.play()
+        const playPromise = this.$refs.player.play()
+        if (playPromise !== undefined) {
+          playPromise.then(() => {
+            // Automatic playback started!
+            // Show playing UI.
+            console.log('its playing')
+          })
+          .catch(error => {
+            // Auto-play was prevented
+            // Show Play Button
+            console.log('nope failed')
+          });
       }
+    }
     },
     audioOn(){
       this.audioOn ? this.$refs.player.unmute() : this.$refs.player.mute()
