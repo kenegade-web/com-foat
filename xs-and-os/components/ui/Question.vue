@@ -36,7 +36,7 @@
     >
       <div class="absolute bg-black w-full h-full opacity-75"></div>
       <div class="px-12 relative z-10 mx-auto my-auto">
-        <div class="space-y-2 mt-5 text-2xl">
+        <div class="space-y-2 mt-5 text-2xl text-white animated bounce">
          LOADING
         </div>
       </div>
@@ -158,7 +158,7 @@ export default {
         if (newMode === 'video') {
           this.audioOn ? this.$refs.player.unmute() : this.$refs.player.mute()
           //let self = this
-          //this.$refs.player.play()
+          this.$refs.player.play()
           // setTimeout(()=>{
           //   self.$refs.player.play()
           // }, 300)
@@ -178,7 +178,7 @@ export default {
           //       });
           //   }
           // } else {
-            this.playPromise
+            // this.playPromise
          // }
         }
       },
