@@ -79,23 +79,24 @@ export default {
     }
   },
   mounted(){
-    setTimeout(() => {
-      const playPromise = this.$refs.player.play()
-        if (playPromise !== undefined && this.firstLoad) {
-            playPromise.then(() => {
-            // Automatic playback started!
-            // Show playing UI.
-            this.$refs.player.pause()
-            console.log('its playing')
-          })
-          .catch(error => {
-            // Auto-play was prevented
-            // Show Play Button
-            this.firstLoad = false
-            console.log('ready to go')
-          });
-      }
-    }, 1);
+    // setTimeout(() => {
+    //   const playPromise = this.$refs.player.play()
+    //     if (playPromise !== undefined && this.firstLoad) {
+    //         playPromise.then(() => {
+    //         // Automatic playback started!
+    //         // Show playing UI.
+    //         //this.$refs.player.pause()
+    //         console.log('its playing')
+    //       })
+    //       .catch(error => {
+    //         // Auto-play was prevented
+    //         // Show Play Button
+    //         this.firstLoad = false
+
+    //         console.log('ready to go')
+    //       });
+    //   }
+    // }, 1);
   },
   computed: {
     response() {
@@ -138,25 +139,25 @@ export default {
     mode(newMode) {
         if (newMode === 'video') {
           this.audioOn ? this.$refs.player.unmute() : this.$refs.player.mute()
-          let self = this
-          setTimeout(()=>{
-            self.$refs.player.play()
-          }, 300)
-
+          //let self = this
           //this.$refs.player.play()
-          // const playPromise = this.$refs.player.play()
-          // if (playPromise !== undefined) {
-          //   playPromise.then(() => {
-          //     // Automatic playback started!
-          //     // Show playing UI.
-          //     console.log('its playing')
-          //   })
-          //   .catch(error => {
-          //     // Auto-play was prevented
-          //     // Show Play Button
-              
-          //     // console.log('nope failed')
-          //   });
+          // setTimeout(()=>{
+          //   self.$refs.player.play()
+          // }, 300)
+          const playPromise = this.$refs.player.play()
+          if (playPromise !== undefined) {
+            playPromise.then(() => {
+              // Automatic playback started!
+              // Show playing UI.
+              console.log('its playing')
+            })
+            .catch(error => {
+              // Auto-play was prevented
+              // Show Play Button
+              this.newMode = 'statement'
+              // console.log('nope failed')
+            });
+        }
         }
       },
     audioOn(){
