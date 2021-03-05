@@ -147,20 +147,24 @@ export default {
           // setTimeout(()=>{
           //   self.$refs.player.play()
           // }, 300)
-          const playPromise = this.$refs.player.play()
-          if (playPromise !== undefined) {
-            playPromise.then(() => {
-              // Automatic playback started!
-              // Show playing UI.
-              console.log('its playing')
-            })
-            .catch(error => {
-              // Auto-play was prevented
-              // Show Play Button
-              this.newMode = 'statement'
-              // console.log('nope failed')
-            });
-        }
+          if(this.firstLoad){
+            const playPromise = this.$refs.player.play()
+              if (playPromise !== undefined) {
+                playPromise.then(() => {
+                  // Automatic playback started!
+                  // Show playing UI.
+                  console.log('its playing')
+                })
+                .catch(error => {
+                  // Auto-play was prevented
+                  // Show Play Button
+                  this.firstLoad = false;
+                  console.log('nope failed')
+                });
+            }
+          } else {
+            this.$refs.player.play()
+          }
         }
       },
     audioOn(){
