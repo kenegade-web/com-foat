@@ -83,7 +83,7 @@ export default {
     content: false,
     vue: {
         config: {
-            devtools: false
+            devtools: true
         }
     },
     /*
