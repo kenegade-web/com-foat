@@ -85,7 +85,7 @@ export default {
   data() {
     return {
       vimeoDimensions: 590,
-      mode: 'loading',
+      mode: 'statement',
       randomQuestionId: null,
       randomSenarioId: null,
       answerType: null,
@@ -94,27 +94,27 @@ export default {
     }
   },
   mounted(){
-    setTimeout(() => {
+    // setTimeout(() => {
 
-      const playPromise = this.$refs.player.play()
-        if (playPromise !== undefined) {
-            playPromise.then(() => {
-            // Automatic playback started!
-            // Show playing UI.
+    //   const playPromise = this.$refs.player.play()
+    //     if (playPromise !== undefined) {
+    //         playPromise.then(() => {
+    //         // Automatic playback started!
+    //         // Show playing UI.
             
-            console.log('its pausing')
-            this.firstLoad = false
-          })
-          .catch(error => {
-            // Auto-play was prevented
-            // Show Play Button
-            this.firstLoad = false
-            this.mode = 'statement'
+    //         console.log('its pausing')
+    //         this.firstLoad = false
+    //       })
+    //       .catch(error => {
+    //         // Auto-play was prevented
+    //         // Show Play Button
+    //         this.firstLoad = false
+    //         this.mode = 'statement'
 
-            console.log('ready to go')
-          });
-      }
-    }, 1);
+    //         console.log('ready to go')
+    //       });
+    //   }
+    // }, 1);
   },
   computed: {
     response() {
@@ -173,8 +173,8 @@ export default {
                 .catch(error => {
                   // Auto-play was prevented
                   // Show Play Button
-                  this.mode = 'statement';
-                  console.log('nope failed')
+                  console.log('failing')
+                  this.$refs.player.play()
                 });
             }
           // } else {
