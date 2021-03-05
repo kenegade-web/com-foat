@@ -139,7 +139,7 @@ export default {
     mode(newMode) {
         if (newMode === 'video') {
           this.audioOn ? this.$refs.player.unmute() : this.$refs.player.mute()
-          //let self = this
+          let self = this
           //this.$refs.player.play()
           // setTimeout(()=>{
           //   self.$refs.player.play()
@@ -154,8 +154,8 @@ export default {
             .catch(error => {
               // Auto-play was prevented
               // Show Play Button
-              this.newMode = 'statement'
-              // console.log('nope failed')
+              this.mode = 'statement'
+              console.log('nope failed')
             });
         }
         }
