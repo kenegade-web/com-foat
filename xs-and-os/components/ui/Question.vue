@@ -101,7 +101,7 @@ export default {
             playPromise.then(() => {
             // Automatic playback started!
             // Show playing UI.
-            this.$refs.player.pause()
+            
             console.log('its pausing')
             this.firstLoad = false
           })
