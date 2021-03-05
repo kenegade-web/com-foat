@@ -91,10 +91,13 @@ export default {
       randomSenarioId: null,
       answerType: null,
       answerState:null,
+      playPromise: null
     }
   },
   mounted(){
-
+    this.$nextTick(()=>{
+      this.playPromise = this.$refs.player.play()
+    })
   },
   computed: {
     response() {
@@ -138,9 +141,9 @@ export default {
         if (newMode === 'video') {
           this.audioOn ? this.$refs.player.unmute() : this.$refs.player.mute()
 
-            const playPromise = this.$refs.player.play()
-              if (playPromise !== undefined) {
-                playPromise.then(() => {
+            // const playPromise = this.$refs.player.play()
+            //   if (playPromise !== undefined) {
+                this.playPromise.then(() => {
                   // Automatic playback started!
                   // Show playing UI.
                   //console.log('its playing')
@@ -153,25 +156,21 @@ export default {
                   console.log('failed!')
                   //this.$refs.player.play()
                 });
-            }
         }
         if (newMode === 'videoTry') {
-          const playPromise = this.$refs.player.play()
-              if (playPromise !== undefined) {
-                playPromise.then(() => {
+           this.playPromise.then(() => {
                   // Automatic playback started!
                   // Show playing UI.
-                  console.log('its playing')
-                })
-                .catch(error => {
-                  // Auto-play was prevented
-                  // Show Play Button
-                  console.log(error)
-                  
-                  console.log('still failing!')
-                  //this.$refs.player.play()
-                });
-            }
+                  //console.log('its playing')
+            })
+            .catch(error => {
+              // Auto-play was prevented
+              // Show Play Button
+              console.log(error)
+              
+              console.log('still failing')
+              //this.$refs.player.play()
+            });
         }
       },
     audioOn(){
