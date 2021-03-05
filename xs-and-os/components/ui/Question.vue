@@ -158,25 +158,25 @@ export default {
         if (newMode === 'video') {
           this.audioOn ? this.$refs.player.unmute() : this.$refs.player.mute()
           //let self = this
-          this.$refs.player.play()
-          // setTimeout(()=>{
-          //   self.$refs.player.play()
-          // }, 300)
-          // if(this.firstLoad){
-          //   const playPromise = this.$refs.player.play()
-          //     if (playPromise !== undefined) {
-          //       playPromise.then(() => {
-          //         // Automatic playback started!
-          //         // Show playing UI.
-          //         console.log('its playing')
-          //       })
-          //       .catch(error => {
-          //         // Auto-play was prevented
-          //         // Show Play Button
-          //         this.firstLoad = false;
-          //         console.log('nope failed')
-          //       });
-          //   }
+          // this.$refs.player.play()
+          // // setTimeout(()=>{
+          // //   self.$refs.player.play()
+          // // }, 300)
+          // // if(this.firstLoad){
+            const playPromise = this.$refs.player.play()
+              if (playPromise !== undefined) {
+                playPromise.then(() => {
+                  // Automatic playback started!
+                  // Show playing UI.
+                  console.log('its playing')
+                })
+                .catch(error => {
+                  // Auto-play was prevented
+                  // Show Play Button
+                  this.mode = 'statement';
+                  console.log('nope failed')
+                });
+            }
           // } else {
             // this.playPromise
          // }
