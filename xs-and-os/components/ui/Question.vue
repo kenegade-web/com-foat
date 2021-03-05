@@ -15,7 +15,22 @@
     </div>
 
     <div
-      v-if="mode === 'statement' || mode === 'playVideo' " 
+      v-if="mode === 'statement'" 
+      class="flex absolute top-0 w-full h-full"
+      style="width: 590px"
+    >
+      <div class="absolute bg-black w-full h-full opacity-75"></div>
+      <div class="px-12 relative z-10 mx-auto my-auto">
+        <div class="space-y-2 mt-5 text-2xl">
+          <UiButton class="w-56 mx-auto" @click.native="mode = 'videoTry'">
+            PLAY
+          </UiButton>
+        </div>
+      </div>
+      
+    </div>
+    <div
+      v-if="mode === 'playVideo' " 
       class="flex absolute top-0 w-full h-full"
       style="width: 590px"
     >
@@ -135,7 +150,25 @@ export default {
                   // Show Play Button
                   console.log(error)
                   this.mode = 'playVideo'
-                  console.log('failing!')
+                  console.log('failed!')
+                  //this.$refs.player.play()
+                });
+            }
+        }
+        if (newMode === 'videoTry') {
+          const playPromise = this.$refs.player.play()
+              if (playPromise !== undefined) {
+                playPromise.then(() => {
+                  // Automatic playback started!
+                  // Show playing UI.
+                  console.log('its playing')
+                })
+                .catch(error => {
+                  // Auto-play was prevented
+                  // Show Play Button
+                  console.log(error)
+                  
+                  console.log('still failing!')
                   //this.$refs.player.play()
                 });
             }
