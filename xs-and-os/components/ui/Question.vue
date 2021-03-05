@@ -22,7 +22,7 @@
       <div class="absolute bg-black w-full h-full opacity-75"></div>
       <div class="px-12 relative z-10 mx-auto my-auto">
         <div class="space-y-2 mt-5 text-2xl">
-          <UiButton class="w-56 mx-auto" @click.native="mode = 'videoTry'">
+          <UiButton class="w-56 mx-auto" @click.native="mode = 'video'">
             PLAY
           </UiButton>
         </div>
@@ -37,7 +37,7 @@
       <div class="absolute bg-black w-full h-full opacity-75"></div>
       <div class="px-12 relative z-10 mx-auto my-auto">
         <div class="space-y-2 mt-5 text-2xl">
-          <UiButton class="w-56 mx-auto" @click.native="mode = 'video'">
+          <UiButton class="w-56 mx-auto" @click.native="mode = 'videoTry'">
             PLAY
           </UiButton>
         </div>
