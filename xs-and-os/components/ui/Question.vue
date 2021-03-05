@@ -81,11 +81,11 @@ export default {
   mounted(){
     setTimeout(() => {
       const playPromise = this.$refs.player.play()
-        if (playPromise !== undefined && !this.firstLoad) {
+        if (playPromise !== undefined && this.firstLoad) {
             playPromise.then(() => {
             // Automatic playback started!
             // Show playing UI.
-            // this.$refs.player.pause()
+            this.$refs.player.pause()
             console.log('its playing')
           })
           .catch(error => {
