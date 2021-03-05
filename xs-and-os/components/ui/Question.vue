@@ -36,7 +36,7 @@
     >
       <div class="absolute bg-black w-full h-full opacity-75"></div>
       <div class="px-12 relative z-10 mx-auto my-auto">
-        <div class="space-y-2 mt-5 text-2xl text-white animated bounce">
+        <div class="space-y-2 mt-5 text-2xl text-white animate animate-pulse">
          LOADING
         </div>
       </div>
@@ -85,36 +85,35 @@ export default {
   data() {
     return {
       vimeoDimensions: 590,
-      mode: 'statement',
+      mode: 'loading',
       randomQuestionId: null,
       randomSenarioId: null,
       answerType: null,
       answerState:null,
-      firstLoad:true
     }
   },
   mounted(){
     // setTimeout(() => {
-
-    //   const playPromise = this.$refs.player.play()
-    //     if (playPromise !== undefined) {
-    //         playPromise.then(() => {
-    //         // Automatic playback started!
-    //         // Show playing UI.
+      setTimeout(() => {
+      const playPromise = this.$refs.player.play()
+        if (playPromise !== undefined) {
+          if(this.mode === 'statement' || this.mode === 'loading'){
+            playPromise.then(() => {
+            // Automatic playback started!
+            // Show playing UI.
+              this.$refs.player.setCurrentTime(0)
+              this.$refs.player.pause()
+              console.log('its mounted')
             
-    //         console.log('its pausing')
-    //         this.firstLoad = false
-    //       })
-    //       .catch(error => {
-    //         // Auto-play was prevented
-    //         // Show Play Button
-    //         this.firstLoad = false
-    //         this.mode = 'statement'
+            }).catch(error => {
 
-    //         console.log('ready to go')
-    //       });
-    //   }
-    // }, 1);
+            this.mode = 'statement'
+
+            console.log('ready to go')
+          });
+          }
+      }
+     }, 10);
   },
   computed: {
     response() {
@@ -157,29 +156,22 @@ export default {
     mode(newMode) {
         if (newMode === 'video') {
           this.audioOn ? this.$refs.player.unmute() : this.$refs.player.mute()
-          //let self = this
-          // this.$refs.player.play()
-          // // setTimeout(()=>{
-          // //   self.$refs.player.play()
-          // // }, 300)
-          // // if(this.firstLoad){
+
             const playPromise = this.$refs.player.play()
               if (playPromise !== undefined) {
                 playPromise.then(() => {
                   // Automatic playback started!
                   // Show playing UI.
-                  console.log('its playing')
+                  //console.log('its playing')
                 })
                 .catch(error => {
                   // Auto-play was prevented
                   // Show Play Button
                   console.log('failing')
-                  this.$refs.player.play()
+                  //this.$refs.player.play()
                 });
             }
-          // } else {
-            // this.playPromise
-         // }
+
         }
       },
     audioOn(){
