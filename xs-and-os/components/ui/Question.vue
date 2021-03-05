@@ -133,8 +133,9 @@ export default {
                 .catch(error => {
                   // Auto-play was prevented
                   // Show Play Button
+                  console.log(error)
                   this.mode = 'playVideo'
-                  console.log('failing')
+                  console.log('failing!')
                   //this.$refs.player.play()
                 });
             }
