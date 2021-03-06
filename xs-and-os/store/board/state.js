@@ -11,7 +11,7 @@ export default () => ({
             fullname: 'DeShane Hambrick',
             name: 'DeShane',
             region: 'NED',
-            title: 'Senior Director of Retail Sales<br>Keystone Region',
+            title: 'Vice President of Project Management & CX',
             state: null,
             responses: {
                 1: {
@@ -530,7 +530,7 @@ export default () => ({
         fullname: 'DeShane Hambrick',
         name: 'DeShane',
         region: 'NED',
-        title: 'Senior Director of Retail Sales<br>Keystone Region',
+        title: 'Vice President of Project Management & CX',
         state: null,
         responses: {
             1: {
