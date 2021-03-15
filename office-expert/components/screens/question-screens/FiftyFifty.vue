@@ -48,11 +48,13 @@
                 var index = this.$parent.correctAnswer;
                 if(selection != this.$parent.correctAnswer){
                     this.$refs.icon[selection].classList.add('incorrecthighlight','animated','jello');
+                    this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'incorrect'})
                     setTimeout(function(){ 
                         thisObj.$refs.icon[selection].classList.remove('incorrecthighlight','animated','jello');
                     }, 900);
                     //this.$parent.$parent.$parent.$refs.audio.playAudio('incorrect');
                 } else{
+                    this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'correct'})
                     //this.$parent.$parent.$parent.$refs.audio.playAudio('trill_up');
                 }
 

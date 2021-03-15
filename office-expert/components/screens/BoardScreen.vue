@@ -57,6 +57,7 @@ import {mapState} from 'vuex'
                 this.isModal = true;
                 this.$refs.questionScreen.changeState(qType);
                 this.$refs.questionScreen.setQuestion(qData);
+                this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'buttonClick'})
                 //this.$parent.$refs.audio.playAudio('ting');
                 //this.$parent.$refs.audio.muteAudio('music');
 
@@ -71,8 +72,10 @@ import {mapState} from 'vuex'
                     if(response == 'correct'){
                         this.$parent.streakCount++;
                         this.$el.getElementsByClassName('tilePlaying')[0].classList.add('isCorrect');
+                       
                     } else {
                         this.$parent.streakCount = 0;
+                        // this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'incorrect'})
                         this.$el.getElementsByClassName('tilePlaying')[0].classList.add('isIncorrect');
                     }
                         this.$el.getElementsByClassName('tilePlaying')[0].classList.toggle('tilePlaying');

@@ -49,6 +49,7 @@
             onTileClick(event){
                 if(this.tileActive){
                     this.$emit('clicked', this.qData, this.questionType);
+                    
                     this.tileActive = false;
                     this.tilePlaying = true;
                     console.log('got here');

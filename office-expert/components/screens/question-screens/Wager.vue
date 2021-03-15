@@ -152,7 +152,7 @@
         },
         methods:{
             setWager(){
-                this.$parent.$parent.$parent.$refs.audio.playAudio('button_click');
+                this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'buttonClick'})
                 if(this.wager>this.wagerablePoints){
                     this.showError = true;
                     this.theError = "Sorry, you can only wager up to "+  this.wagerablePoints + " points.";
@@ -208,9 +208,12 @@
                 
                 if(selection != this.$parent.correctAnswer){
                     this.$refs.icon[selection].classList.add('incorrecthighlight','animated','jello');
+                    this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'incorrect_bonus'})
                     setTimeout(function(){ 
                         thisObj.$refs.icon[selection].classList.remove('incorrecthighlight','animated','jello');
                     }, 900);
+                } else {
+                    this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'correct'})
                 }
 
                 setTimeout(function(){ 

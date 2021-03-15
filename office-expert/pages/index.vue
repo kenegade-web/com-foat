@@ -47,7 +47,7 @@
         anchor:0,
         gaData:{
           event:'GameAnswer',
-          category:'TT Questions Answered',
+          category:'OE Questions Answered',
           qid:'',
           response:'',
           value:0,
@@ -72,6 +72,7 @@
         });
       }
     },
+
     computed:{
         ...mapState ({
            questions: (state)=> state.questions,
@@ -148,7 +149,7 @@
 
             switch(this.gameState){
                 case "board":
-                    //  this.$refs.audio.playAudio('music')
+                    this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'shuffle'})
                     this.$refs.results.isHidden = true;
                     this.timerPaused = false;
                     this.$refs.board.isHidden = false;
@@ -165,6 +166,7 @@
 
                 case 'timesUp':
                     // this.$refs.audio.killAudio('music')
+                     this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'endGame'})
                     this.$refs.board.hasTime = false;
                     this.$refs.board.isModal = true;
                     this.$refs.board.isQuestion = true;
@@ -173,6 +175,7 @@
 
                 case 'results':
                     // this.$refs.audio.playAudio('end_success');
+                     this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'music'})
                     this.calculateResults();
                     this.pushGa();
                     this.$refs.results.isHidden = false;
@@ -240,17 +243,12 @@
           this.anchor = 0;
           this.$refs.board.isQuestion = false;
           this.$refs.board.isModal = false;
-          this.$refs.board.questions = [];
-          this.$refs.board.bonusQuestions = [];
           this.$refs.board.hasTime = true;
 
           this.$refs.board.$refs.hud.currentTime = 90;
-          this.$refs.board.questions = this.questions.questions;
-          this.$refs.board.bonusQuestions = this.questions.bonus;
           this.$refs.board.generate();
 
           this.$refs.board.resetTiles();
-           this.$refs.audio.playAudio('music')
         },
         calculateResults(){
               //Time Bonus Calcs

@@ -110,6 +110,7 @@
                             thisObj.$parent.$parent.numCorrect++
                             // this.gtm.push({'event':'tileClick','category':this.category, 'result':'correct', 'question':this.questionText , 'clicked':choice});
                             thisObj.$emit('answerClick', 'correct', thisObj.points);
+                             
                             thisObj.$parent.$parent.gaData.value = 1;
                         } else if(thisObj.isWager || thisObj.isBonus){
                             // this.gtm.push({'event':'tileClick','category':this.category, 'result':'incorrect', 'question':this.questionText, 'clicked':choice});
