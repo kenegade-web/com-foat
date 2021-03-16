@@ -4,7 +4,7 @@
             <img src="imgs/audio-off.svg" alt="" v-if="!this.audioOn">
             <img src="imgs/audio-on.svg" alt="" v-else>
         </div>
-        <audio v-for="audio in audioTracks" :ref="audio.name" :key="audio.id" :src="require('@/static/sfx/'+audio.file)" :loop="audio.loop"/>
+        <audio v-for="audio in audioTracks" :ref="audio.name"  :key="audio.id" :src="'@/static/sfx/'+audio.fileName" :loop="audio.loop"/>
     </div>
 </template>
 <script>
@@ -30,6 +30,7 @@ export default {
     },
     methods:{
         playAudio(){
+            console.log(this.audioId)
             this.audioId !== '' ? this.$nextTick(() => {
                 this.$refs[this.audioId][0].volume = 1
                 this.$refs[this.audioId][0].play()

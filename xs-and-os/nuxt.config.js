@@ -101,6 +101,7 @@ export default {
      ** Build configuration
      ** See https://nuxtjs.org/api/configuration-build/
      */
+
     build: {
         vendor: ['vue-vimeo-player'],
         extend(config, ctx) {

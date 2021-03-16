@@ -172,11 +172,11 @@
             onWagerClicked(event){
                  this.showCorrect(event.currentTarget.dataset.index);
                 if(event.currentTarget.dataset.index == this.$parent.correctAnswer){
-                    this.$parent.$parent.$parent.$refs.audio.playAudio('trill_up');
+                    this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'correct'})
                     this.isCorrect = true;
                     this.$parent.$parent.$parent.numCorrect++;
                 }  else {
-                    this.$parent.$parent.$parent.$refs.audio.playAudio('fail_1');
+                    this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'incorrect_bonus'})
                     this.isIncorrect = true;
                     //this.points = parseFloat(-this.points);
                    // this.$emit('answerClick', 'wrong', 0);
@@ -189,7 +189,7 @@
             },
             nextClicked(event){
                 // this.$emit('answerClick', 'correct', this.points);
-                this.$parent.$parent.$parent.$refs.audio.playAudio('button_click');
+                this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'buttonClick'})
                 if(this.isCorrect){
                     this.$parent.$emit('answerClick', 'correct', parseFloat(this.wager));
                 } else {

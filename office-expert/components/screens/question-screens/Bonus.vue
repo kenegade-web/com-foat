@@ -47,9 +47,6 @@
             renderedPoints: Number,
             renderedCorrect: Number,
         },
-        mounted() {
-
-        },
         data(){
             return {
                 questionChosen:false,

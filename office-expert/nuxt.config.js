@@ -140,6 +140,15 @@ module.exports = {
      ** See https://nuxtjs.org/api/configuration-build/
      */
     build: {
+        loaders: {
+            file: { esModule: false },
+            src: { esModule: false },
+            vue: {
+                transformAssetUrls: {
+                    audio: 'src'
+                }
+            }
+        },
         extend(config, ctx) {
             config.module.rules.push({
                 test: /\.(ogg|mp3|wav|mpe?g)$/i,
@@ -148,10 +157,6 @@ module.exports = {
                     name: '[path][name].[ext]'
                 }
             })
-        },
-        loaders: {
-            file: { esModule: false },
-            src: { esModule: false }
         },
         extractCSS: true,
         postcss: [

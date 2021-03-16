@@ -35,7 +35,6 @@ export default {
         playAudio(audioId){
             if(this.audioOn){
                 audioId !== '' ? this.$nextTick(() => {
-                    
                     this.$refs[audioId][0].play()
                     console.log(this.$refs[audioId][0])
             }) : null 
