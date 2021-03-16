@@ -4,7 +4,7 @@
             <img src="imgs/audio-off.svg" alt="" v-if="!this.audioOn">
             <img src="imgs/audio-on.svg" alt="" v-else>
         </div>
-        <audio v-for="audio in audioTracks" :ref="audio.name"  :key="audio.id" :src="'@/static/sfx/'+audio.fileName" :loop="audio.loop"/>
+        <audio v-for="audioItem in audioTracks" :ref="audioItem.name"  :key="audioItem.id" :src="require('~/static/sfx/'+audioItem.fileName)" :loop="audioItem.loop"/>
     </div>
 </template>
 <script>

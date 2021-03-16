@@ -72,7 +72,7 @@ module.exports = {
     passwordProtect: {
         formPath: '/locked',
         password: process.env.PASSWORD,
-        tokenSeed: 0101010,
+        tokenSeed: 0o10101,
         queryString: '_pw',
         cookieName: '_password',
         cookie: {
@@ -141,8 +141,6 @@ module.exports = {
      */
     build: {
         loaders: {
-            file: { esModule: false },
-            src: { esModule: false },
             vue: {
                 transformAssetUrls: {
                     audio: 'src'
@@ -154,8 +152,9 @@ module.exports = {
                 test: /\.(ogg|mp3|wav|mpe?g)$/i,
                 loader: 'file-loader',
                 options: {
-                    name: '[path][name].[ext]'
-                }
+                    name: '[path][name].[ext]',
+                    esModule: false,
+                },
             })
         },
         extractCSS: true,
