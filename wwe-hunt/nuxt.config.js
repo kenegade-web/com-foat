@@ -36,7 +36,7 @@ module.exports = {
             {
                 hid: 'description',
                 name: 'description',
-                content: 'The Future Of Awesome Tour Online | FOATO Hunt',
+                content: 'The Future Of Awesome Tour | Spot the Difference: WWE',
             },
         ],
         link: [{ rel: 'icon', type: 'image/x-icon', href: 'imgs/favicon.ico' }],

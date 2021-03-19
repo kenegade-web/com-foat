@@ -1,7 +1,7 @@
 <template>
 
     <div
-      class="flex bg-xfinity-blue w-full text-white footer z-10 lg:py-6"
+      class="flex bg-xfinity-red w-full text-white footer z-10 lg:py-6"
     >
       <div class="max-w-6xl mx-auto px-6 text-base text-white my-auto lg:text-2xl text-center" v-if="this.roundNew">LOADING THE NEXT HUNT<br>
         <ul class="flex justify-evenly w-48 mx-auto">

@@ -176,7 +176,9 @@ export const mutations = {
         payload.commit('ROUND_CHECK')
     },
     ERROR_SET_X_SPOT(state, payload) {
-        state.xspot = payload
+        // console.log(payload.x)
+        state.xspot.x = payload.x
+        state.xspot.y = payload.y
     },
     ERROR_SET_FRAMETOP(state, topVal) {
         state.frameTop = topVal + 20

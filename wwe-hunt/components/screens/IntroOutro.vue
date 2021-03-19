@@ -5,7 +5,7 @@
         <ScreensIntroInstructions class="z-10" v-if="this.stage == 2"/>
         <ScreensIntroFeature v-if="this.stage == 3"/>
         <ScreensOutroEnd v-if="this.stage == 5"/>
-        <div class="pill-button relative bg-xfinity-blue hover:bg-white hover:text-blue-500 mx-auto pt-2 pb-1 lg:pb-2 lg:pt-3 text-1xl lg:text-2xl text-center text-white uppercase w-2/6 z-20" @click="nextFrame">{{buttonText}}</div>
+        <div class="pill-button relative bg-xfinity-red hover:bg-white hover:text-blue-500 mx-auto pt-2 pb-1 lg:pb-2 lg:pt-3 text-1xl lg:text-2xl text-center text-white uppercase w-2/6 z-20 border" @click="nextFrame">{{buttonText}}</div>
     </div>
     
 </template>

@@ -5,7 +5,7 @@
         <div class="" v-if="this.perfectScore">
             <div class="flex justify-center text-white w-full" >
                 <div class="w-1/5 my-auto">
-                    <img class="magnifying-glass float-right mr-2"  src="imgs/magnify_check.svg" alt="magnify-check">
+                    <img class="magnifying-glass float-right mr-2"  src="imgs/championship-belt.png" alt="magnify-check">
                 </div>
                 <h3 class="w-1/3 text-5xl lg:text-6xl uppercase my-auto">You Did It!</h3>
             </div>
@@ -16,7 +16,7 @@
         <div class="" v-else>
             <div class="flex justify-center text-white w-full" >
                 <div class="my-auto w-full">
-                    <img class="mx-auto foat-logo" src="imgs/foato-logo.svg" alt="Xfinity Home">
+                    <img class="mx-auto foat-logo" src="imgs/spot-logo.svg" alt="Spot WWE">
                 </div>
             </div>
             <div class="flex flex-wrap justify-center text-white w-3/4 mx-auto text-center py-1 lg:py-8 " style="border-radius:20px" >
