@@ -120,7 +120,7 @@ module.exports = {
     axios: {},
     router: {
         base: process.env.NODE_ENV === 'production' ?
-            '/foato-hunt/game' : '/'
+            '/wwe-hunt/game' : '/'
     },
     generate: {
         dir: 'game',
