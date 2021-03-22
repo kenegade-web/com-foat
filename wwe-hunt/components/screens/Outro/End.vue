@@ -4,13 +4,13 @@
     >
         <div class="" v-if="this.perfectScore">
             <div class="flex justify-center text-white w-full" >
-                <div class="w-1/5 my-auto">
-                    <img class="magnifying-glass float-right mr-2"  src="imgs/championship-belt.png" alt="magnify-check">
+                <div class="my-auto">
+                    <img class="belt float-right mr-2"  src="imgs/championship-belt.png" alt="magnify-check">
                 </div>
-                <h3 class="w-1/3 text-5xl lg:text-6xl uppercase my-auto">You Did It!</h3>
+                <h3 class="text-3xl text-center lg:text-5xl uppercase my-auto">You Did It!</h3>
             </div>
-            <div class="flex justify-center text-white w-3/4 mx-auto text-center mt-4 lg:mt-10" >
-                <p class="xfinity-brown-light py-4 text-2xl lg:text-3xl" style="border-radius:20px">You found all of the hidden items in record time without using any hints. If anyone deserves 300 Miles, it’s you!</p>
+            <div class="flex justify-center text-white w-3/4 mx-auto text-center lg:mt-4" >
+                <p class="xfinity-brown-light pb-4 text-2xl lg:text-3xl" style="border-radius:20px">You found all of the hidden items in record time without using any hints. If anyone deserves 300 Miles, it’s you!</p>
             </div>
         </div>
         <div class="" v-else>
@@ -57,20 +57,15 @@
             max-width: 450px;
         }
 
-    .magnifying-glass{
-            max-width:140px;
+    .belt-glass{
+            max-width:300px;
         }
      @media screen and (max-height:400px) {
         .foat-logo{
-            max-width: 250px;
+            max-width: 210px;
         }
-        .magnifying-glass{
+        .belt{
             max-width:70px;
-        }
-    }
-    @media screen and (max-height:600px) {
-        .foat-logo{
-            max-width: 300px;
         }
     }
     

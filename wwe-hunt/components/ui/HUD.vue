@@ -16,9 +16,9 @@
             </div>
           </div>
           <div class="bg-black flex px-3 rounded-full text-center w-2/5">
-            <img @click = "showHint(1)" class="animated zoomIn mx-auto my-auto lg:w-10 cursor-pointer" :key="keyIndex.hint1" :class="{'opacity-25':keyIndex.hint1 == 1}" src="imgs/lucha-mask.svg" alt="">
-            <img @click = "showHint(2)" class="animated zoomIn mx-auto my-auto lg:w-10 cursor-pointer" :key="keyIndex.hint2" :class="{'opacity-25':keyIndex.hint2 == 6 }" src="imgs/lucha-mask.svg" alt="">
-            <img @click = "showHint(3)" class="animated zoomIn mx-auto my-auto lg:w-10 cursor-pointer" :key="keyIndex.hint3" :class="{'opacity-25':keyIndex.hint3== 11}" src="imgs/lucha-mask.svg" alt="">
+            <img @click = "showHint(1)" class="animated zoomIn mx-auto my-auto w-8 cursor-pointer" :key="keyIndex.hint1" :class="{'opacity-25':keyIndex.hint1 == 1}" src="imgs/lucha-mask.svg" alt="">
+            <img @click = "showHint(2)" class="animated zoomIn mx-auto my-auto w-8 cursor-pointer" :key="keyIndex.hint2" :class="{'opacity-25':keyIndex.hint2 == 6 }" src="imgs/lucha-mask.svg" alt="">
+            <img @click = "showHint(3)" class="animated zoomIn mx-auto my-auto w-8 cursor-pointer" :key="keyIndex.hint3" :class="{'opacity-25':keyIndex.hint3== 11}" src="imgs/lucha-mask.svg" alt="">
             <!-- <img @click = "showHint()" class="animated zoomIn mx-auto my-auto lg:w-10 cursor-pointer" v-if="this.hints < 1" src="imgs/red-x.svg" alt="">
             <img @click = "showHint()" class="animated zoomIn mx-auto my-auto lg:w-10 cursor-pointer" v-if="this.hints < 2" src="imgs/red-x.svg" alt="">
             <img @click = "showHint()" class="animated zoomIn mx-auto my-auto lg:w-10 cursor-pointer" v-if="this.hints < 3" src="imgs/red-x.svg" alt=""> -->
