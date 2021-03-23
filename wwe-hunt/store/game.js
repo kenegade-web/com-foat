@@ -149,7 +149,7 @@ export const mutations = {
             setTimeout(() => {
                 this.dispatch('game/changeGameState', 'roundReady')
                 commit('ROUND_RESET')
-            }, 5000);
+            }, 6000);
     },
     ROUND_RESET(state) {
         state.playing = false
@@ -200,7 +200,7 @@ export const mutations = {
         state.photoPool = photoData
         setTimeout(() => {
             this.dispatch('game/setPhotos')
-        }, 1000);
+        }, 2000);
     },
     SET_LOADINGBANK(state, index) {
         state.loadingBank.push(state.loadingPool[index])

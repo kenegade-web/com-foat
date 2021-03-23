@@ -62,6 +62,18 @@ module.exports = {
         'plugins/numberFormat.js',
         'plugins/arrayShuffler.js'
     ],
+
+    passwordProtect: {
+        formPath: '/locked',
+        password: process.env.PASSWORD,
+        tokenSeed: 0101010,
+        queryString: '_pw',
+        cookieName: '_password',
+        cookie: {
+            prefix: '',
+            expires: 5
+        }
+    },
     /*
      ** Auto import components
      ** See https://nuxtjs.org/api/configuration-components

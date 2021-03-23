@@ -2,7 +2,7 @@
     "photoBank": [{
             "file": "102020-01",
             "description": "Jason Mamoa dude",
-            "copy": "Peacock Premium subscribers can now watch live WWE Network PPV Events like Wrestlemania, Summerslam and Survivor Series.",
+            "copy": "Peacock Premium subscribers can now watch live WWE Network PPV Events like <i>WrestleMania</i>, <i>Summerslam</i> and <i>Survivor Series</i>.",
             "hitspots": {
                 "1": {
                     "id": 1,
@@ -73,8 +73,8 @@
         },
         {
             "file": "102020-02",
-            "description": "Kilty",
-            "copy": "In-ring shows like RAW, Smack Down and NXT are available to customers via Peacock, with episode replays up to 30 days.",
+            "description": "Kilty ",
+            "copy": "In-ring shows like <i>RAW</i>, <i>SmackDown</i> and <i>NXT</i> are available to customers via Peacock, with episode replays up to 30 days.",
             "hitspots": {
                 "1": {
                     "id": 1,
@@ -146,7 +146,7 @@
         {
             "file": "102020-03",
             "description": "Koko Beware",
-            "copy": "PPV Events like Summerslam and Tables, Ladders & Chairs, which could cost up to $70, are included with Peacock Premium at no additional cost.",
+            "copy": "PPV Events like <i>Summerslam</i> and <i>Tables, Ladders & Chairs</i>, which could cost up to $70, are included with Peacock Premium at no additional cost.",
             "hitspots": {
                 "1": {
                     "id": 1,
@@ -219,7 +219,7 @@
         {
             "file": "102020-04",
             "description": "Crotch Guy",
-            "copy": "In addition to WWE Network, Peacock brings customers hit movies and shows like The Office, exclusive Originals, live sports, and streaming channels.",
+            "copy": "In addition to WWE Network, Peacock brings customers hit movies and shows like <i>The Office</i>, exclusive Originals, live sports, and streaming channels.",
             "hitspots": {
                 "1": {
                     "id": 1,
@@ -291,7 +291,7 @@
         {
             "file": "102020-05",
             "description": "Stone Cold",
-            "copy": "WWE Originals that were only available with a WWE Network subscription, like Untold and Steve Austin: The Broken Skull Sessions are now available to Peacock subscribers.",
+            "copy": "WWE Originals that were only available with a WWE Network subscription, like <i>Untold</i> and <i>Steve Austin: The Broken Skull Sessions</i> are now available to Peacock subscribers.",
             "hitspots": {
                 "1": {
                     "id": 1,
@@ -507,7 +507,7 @@
         {
             "file": "102020-08",
             "description": "Rainbow hair",
-            "copy": "Peacock will also be home to WWE reality shows that air on other networks, like Total Bellas and Miz and Mrs.",
+            "copy": "Peacock will also be home to WWE reality shows that air on other networks, like <i>Total Bellas</i> and <i>Miz and Mrs.</i>",
             "hitspots": {
                 "1": {
                     "id": 1,

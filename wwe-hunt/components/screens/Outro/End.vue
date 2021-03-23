@@ -7,10 +7,10 @@
                 <div class="my-auto">
                     <img class="belt float-right mr-2"  src="imgs/championship-belt.png" alt="magnify-check">
                 </div>
-                <h3 class="text-3xl text-center lg:text-5xl uppercase my-auto">You Did It!</h3>
+                <h3 class="text-3xl text-center lg:text-5xl uppercase my-auto">The 300 Mile Title!</h3>
             </div>
             <div class="flex justify-center text-white w-3/4 mx-auto text-center lg:mt-4" >
-                <p class="xfinity-brown-light pb-4 text-2xl lg:text-3xl" style="border-radius:20px">You found all of the hidden items in record time without using any hints. If anyone deserves 300 Miles, it’s you!</p>
+                <p class="xfinity-brown-light pb-4 text-2xl lg:text-3xl" style="border-radius:20px">You spotted every difference in record time – and without using any hints. If anyone deserves the championship belt, it’s you.</p>
             </div>
         </div>
         <div class="" v-else>
@@ -21,7 +21,7 @@
             </div>
             <div class="flex flex-wrap justify-center text-white w-3/4 mx-auto text-center py-1 lg:py-8 " style="border-radius:20px" >
                 <h1 class="text-3xl lg:text-5xl uppercase">You earned {{this.score}} out of 300 Miles</h1>
-                <p class="xfinity-brown-light text-1xl lg:text-3xl">You got off to a great start, but you can get a higher score by finding more items, using fewer hints or finishing faster!<br><br>Play again to earn up to 300 Miles.</p>
+                <p class="xfinity-brown-light text-1xl lg:text-3xl">We don’t want to say you got slammed by these photos, but you didn’t win the title belt either.<br><br>HINT: You can get a higher score by finding items faster and using fewer hints!</p>
             </div>
         </div>
     </div>

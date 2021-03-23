@@ -10,7 +10,7 @@
       </div>
       <div class="flex lg:w-1/2 w-full">
         <div class="hidden lg:block w-1/5 lg:w-1/6 lg:pl-10 mt-16 lg:my-auto"><img src="imgs/lightbulb.svg" class="float-right" alt=""></div>
-        <div class="w-3/4 pl-5 lg:pr-24 lg:text-3xl text-xfinity-blue my-auto" v-html="this.copy"></div>
+        <div class="w-3/4 pl-5 lg:pr-24 lg:text-2xl text-xfinity-blue my-auto" v-html="this.copy"></div>
       </div>
     </div>
     
