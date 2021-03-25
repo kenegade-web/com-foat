@@ -2,7 +2,7 @@
     "photoBank": [{
             "file": "102020-01",
             "description": "Jason Mamoa dude",
-            "copy": "Peacock Premium subscribers can now watch live WWE Network PPV Events like <i>WrestleMania</i>, <i>Summerslam</i> and <i>Survivor Series</i>.",
+            "copy": "Peacock Premium subscribers can now watch live WWE Network PPV Events like <i>WrestleMania</i>, <i>SummerSlam</i> and <i>Survivor Series</i>.",
             "hitspots": {
                 "1": {
                     "id": 1,
@@ -146,7 +146,7 @@
         {
             "file": "102020-03",
             "description": "Koko Beware",
-            "copy": "PPV Events like <i>Summerslam</i> and <i>Tables, Ladders & Chairs</i>, which could cost up to $70, are included with Peacock Premium at no additional cost.",
+            "copy": "PPV Events like <i>SummerSlam</i> and <i>Tables, Ladders & Chairs</i>, which could cost up to $70, are included with Peacock Premium at no additional cost.",
             "hitspots": {
                 "1": {
                     "id": 1,
