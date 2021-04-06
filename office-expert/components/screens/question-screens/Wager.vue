@@ -157,7 +157,7 @@
                     this.showError = true;
                     this.theError = "Sorry, you can only wager up to "+  this.wagerablePoints + " points.";
                     this.wager = this.wagerablePoints;
-                } else if(this.wager<0){ 
+                } else if (this.wager<0){ 
                     this.showError = true;
                     this.theError = "Really? Wagering negative points? Interesting.  Let's make that "+this.wager+" a 0.";
                     this.wager = 0;

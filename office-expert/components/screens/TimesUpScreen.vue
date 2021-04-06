@@ -56,13 +56,19 @@
             setWager(){
                 if(this.wager>this.wagerablePoints){
                     this.showError = true;
+                    this.theError = "Sorry, you can only wager up to "+  this.wagerablePoints + " points.";
                     this.wager = this.wagerablePoints;
-                    return false;
+                } else if (this.wager<0){ 
+                    this.showError = true;
+                    this.theError = "Really? Wagering negative points? Interesting.  Let's make that "+this.wager+" a 0.";
+                    this.wager = 0;
                 } else {
+                    if(this.wager == ''){
+                        this.wager = 0;
+                    }
                      this.isWager = false; 
-                     this.$parent.$refs.questionScreen.points = parseFloat(this.wager);
-                     return true;
-                 }
+                     this.$parent.points = parseFloat(this.wager);
+                }
             },
             optionClicked(event){
                 if(this.setWager()){
