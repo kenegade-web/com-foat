@@ -68,6 +68,7 @@
                     }
                      this.isWager = false; 
                      this.$parent.points = parseFloat(this.wager);
+                     return true;
                 }
             },
             optionClicked(event){
