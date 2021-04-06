@@ -237,7 +237,7 @@ export const state = () => ({
                 ["1", "1"],
                 ["2", "2"],
                 ["3", "3"],
-                ["infinite", "Infinite"]
+                ["Infinite", "Infinite"]
             ],
             "qid": "520TTQ23",
             "answer": 2,
