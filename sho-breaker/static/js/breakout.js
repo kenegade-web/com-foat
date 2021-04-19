@@ -49,13 +49,13 @@ export default class Breakout extends Scene {
     preload() {
 
         this.load.image("ball", ball);
-        this.load.svg("paddle", "../assets/img/paddle.svg");
+        this.load.svg("paddle", "../game/assets/img/paddle.svg");
+        this.load.svg("yellow", "../game/assets/img/yellowbrick.svg");
         this.load.image("background", background);
         this.load.image("blue", blue);
         this.load.image("silver", silver);
         this.load.image("brown", brown);
         this.load.image("orange", orange);
-        this.load.svg("yellow", "../assets/img/yellowbrick.svg");
         this.load.image("white", white);
         this.load.image("hiddenImgOne", hiddenImgOne);
         this.load.image("hiddenImgTwo", hiddenImgTwo);
