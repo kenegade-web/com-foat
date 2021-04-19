@@ -79,7 +79,7 @@ export default {
     },
     router: {
         base: process.env.NODE_ENV === 'production' ?
-            '/maze-race/game' : '/'
+            '/sho-breaker/game' : '/'
     },
     generate: {
         dir: 'game',
