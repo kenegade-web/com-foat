@@ -9,7 +9,7 @@
         mounted() {
             console.log('Mounted ');
             this.$refs.overlay.isHidden = false;
-             this.$refs.overlay.response = "Our By the Gig and Unlimited data plans ensure we can meet each customer’s specific needs. This game challenges you to think fast to identify which plan is the best choice for each customer situation.<br> <br>Don’t rush! Only a perfect score will earn you all 300 Miles.";
+             this.$refs.overlay.response = "Our By the Gig and Unlimited data plans ensure we can meet each customer’s specific needs. This game challenges you to think fast to match the best choice for each customer situation.<br> <br>Don’t rush! Only a perfect score will earn you all 300 Miles.";
         },
         data(){
             return{
