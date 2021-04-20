@@ -3,7 +3,7 @@
     <div id="intro-screen" class="flex flex-col" v-if="introScreen" >
       <IntroOutro @goBreakout="startGame"/>
     </div>
-    <div id="main-container" v-if="isContainer" style="background-image: url('assets/img/bricks-bg.png') black; ">
+    <div id="main-container" v-if="isContainer" style="background: black url('assets/img/bricks-bg.png') no-repeat center center fixed; ">
       <Game />
       <div class="scoreboard">
         <img
