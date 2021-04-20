@@ -447,8 +447,6 @@ export default class Breakout extends Scene {
 
     hitBrick(ball, brick) {
         // Different bricks count setting for every level
-        this.emitter.emit("helloDeveloper")
-        console.log(this.emitter.emit('helloDeveloper'));
         var brickCount;
         if (this.round === 3 || this.round === 1) {
             brickCount = 1;
