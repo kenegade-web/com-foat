@@ -16,7 +16,7 @@
         <client-only>
             <vimeo-player
               ref="player"
-              player-height="500"
+              player-height="500" 
               :player-width="vimeoWidth"
               autoplay
               :video-id="vimeoId"
