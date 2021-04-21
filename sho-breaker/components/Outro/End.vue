@@ -3,14 +3,15 @@
       class="py-2 lg:py-6" 
     >
         <div class="" v-if="this.perfectScore">
-            <div class="flex justify-center text-white w-full" >
-                <div class="my-auto">
-                    <img class="belt float-right mr-2"  src="imgs/championship-belt.png" alt="magnify-check">
+            <div class="flex justify-center text-white w-full max-w-2xl mx-auto mt-16" >
+                <div class="my-auto w-full">
+                    <h3 class="text-3xl text-center lg:text-4xl font-bold uppercase my-auto">You Broke Out All the Shows!</h3>
                 </div>
-                <h3 class="text-3xl text-center lg:text-5xl uppercase my-auto">The 300 Mile Title!</h3>
             </div>
-            <div class="flex justify-center text-white w-3/4 mx-auto text-center lg:mt-4" >
-                <p class="xfinity-brown-light pb-4 text-2xl lg:text-3xl" style="border-radius:20px">You spotted every difference in record time – and without using any hints. If anyone deserves the championship belt, it’s you.</p>
+            <div class="flex flex-col justify-center text-white w-3/4 mx-auto text-center py-1 lg:py-8   max-w-2xl mx-auto" >
+            <hr class="max-w-md w-full mx-auto mb-4"/>
+                <p class="text-2xl lg:text-3xl mb-8">You did earn {{this.score}} out of 300 Miles</p>
+                <p class="xfinity-brown-light text-1xl lg:text-2xl">Try again to see if you can break out all the SHOWTIME Originals for Xfinity subscribers and earn all 300 Miles.</p>
             </div>
         </div>
         <div class="" v-else>
