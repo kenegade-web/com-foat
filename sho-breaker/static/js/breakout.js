@@ -1,13 +1,16 @@
 import { Scene } from 'phaser';
 import Phaser from 'phaser';
 import ball from "../assets/img/ball_5.png";
-// import paddle from "../assets/img/paddle.png";
 import background from "../assets/img/rectangle.png";
-// import blue from "../assets/img/blue-brick.png";
-// import silver from "../assets/img/silver-brick.png";
-// import brown from "../assets/img/brown-brick.png";
-// // import green from "../assets/img/green-brick.png";
-import white from "../assets/img/white-brick.png";
+
+import yellow from "../assets/img/yellowbrick.svg";
+// import gray from "../game/assets/img/graybrick.svg";
+// import red from "../game/assets/img/redbrick.svg";
+// import green from "../game/assets/img/greenbrick.svg";
+// import white from "../game/assets/img/whitebrick.svg";
+// import blue from "../game/assets/img/bluebrick.svg";
+
+
 import hiddenImgOne from "../assets/img/hidden-img-one.jpg";
 import hiddenImgTwo from "../assets/img/hidden-img-two.jpg";
 import hiddenImgThree from "../assets/img/hidden-img-three.jpg";
@@ -17,12 +20,12 @@ import hiddenImgSix from "../assets/img/hidden-img-six.png";
 import hiddenImgSeven from "../assets/img/hidden-img-seven.jpg";
 import hiddenImgEight from "../assets/img/hidden-img-eight.jpg";
 import hiddenImgNine from "../assets/img/hidden-img-nine.jpg";
+import paddle from "../assets/img/paddle.svg"
 
 
 
 
 export default class Breakout extends Scene {
-
     constructor() {
         super({ key: 'Breakout' })
         this.score = 0;
@@ -50,22 +53,25 @@ export default class Breakout extends Scene {
     }
 
     preload() {
-
         this.load.image("ball", ball);
 
-        this.load.svg("paddle", "../game/assets/img/paddle.svg");
-        this.load.svg("yellow", "../game/assets/img/yellowbrick.svg");
-        this.load.svg("gray", "../game/assets/img/graybrick.svg");
-        this.load.svg("red", "../game/assets/img/redbrick.svg");
-        this.load.svg("green", "../game/assets/img/greenbrick.svg");
-        this.load.svg("white", "../game/assets/img/whitebrick.svg");
-        this.load.svg("blue", "../game/assets/img/bluebrick.svg");
+        this.load.svg("paddle", paddle);
+        // this.load.svg("yellow", "../game/assets/img/yellowbrick.svg");
+        // this.load.svg("gray", "../game/assets/img/graybrick.svg");
+        // this.load.svg("red", "../game/assets/img/redbrick.svg");
+        // this.load.svg("green", "../game/assets/img/greenbrick.svg");
+        // this.load.svg("white", "../game/assets/img/whitebrick.svg");
+        // this.load.svg("blue", "../game/assets/img/bluebrick.svg");
+
+        this.load.svg("yellow", "../assets/img/yellowbrick.svg");
+        this.load.svg("gray", "../assets/img/graybrick.svg");
+        this.load.svg("red", "../assets/img/redbrick.svg");
+        this.load.svg("green", "../assets/img/greenbrick.svg");
+        this.load.svg("white", "../assets/img/whitebrick.svg");
+        this.load.svg("blue", "../assets/img/bluebrick.svg");
+
         this.load.image("background", background);
-        // this.load.image("blue", blue);
-        // this.load.image("silver", silver);
-        // this.load.image("brown", brown);
-        // this.load.image("green", green);
-        // this.load.image("white", white);
+
         this.load.image("hiddenImgOne", hiddenImgOne);
         this.load.image("hiddenImgTwo", hiddenImgTwo);
         this.load.image("hiddenImgThree", hiddenImgThree);
@@ -78,7 +84,6 @@ export default class Breakout extends Scene {
     }
 
     create() {
-        console.log(process.env.NODE_ENV)
         this.emitter = new Phaser.Events.EventEmitter();
 
         //  Enable world bounds, but disable the floor

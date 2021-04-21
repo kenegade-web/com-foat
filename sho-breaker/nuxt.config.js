@@ -19,18 +19,22 @@ export default {
                 content: "The Future Of Awesome Tour Online | ShoBreaker",
             },
         ],
-        link: [{ rel: 'icon', type: 'image/x-icon', href: 'favicon.ico' }]
-            // script: [{
-            //     src: 'https://elevuxdev.com/xureal-scripts/xureal-ext.js',
-            //     defer: true,
-            // }, ],
+        link: [{ rel: 'icon', type: 'image/x-icon', href: 'favicon.ico' }],
+        script: [{
+                src: 'js/eventpolyfill.js',
+                defer: true,
+            }, // {
+            //src: 'https://elevuxdev.com/xureal-scripts/xureal-ext.js',
+            //defer: true,
+            //},
+        ]
     },
 
     // Global CSS: https://go.nuxtjs.dev/config-css
     css: ['@/assets/scss/main.scss'],
 
     // Plugins to run before rendering page: https://go.nuxtjs.dev/config-plugins
-    plugins: [{ src: '~/plugins/gameLoader.js' }, { src: `~plugins/vimeo-player` }],
+    plugins: [{ src: '~/plugins/gameLoader.js' }, { src: `~/plugins/vimeo-player` }],
 
     passwordProtect: {
         formPath: '/locked',
