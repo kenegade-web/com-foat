@@ -56,19 +56,19 @@ export default class Breakout extends Scene {
         this.load.image("ball", ball);
 
         this.load.svg("paddle", paddle);
-        this.load.svg("yellow", "../game/assets/img/yellowbrick.svg");
-        this.load.svg("gray", "../game/assets/img/graybrick.svg");
-        this.load.svg("red", "../game/assets/img/redbrick.svg");
-        this.load.svg("green", "../game/assets/img/greenbrick.svg");
-        this.load.svg("white", "../game/assets/img/whitebrick.svg");
-        this.load.svg("blue", "../game/assets/img/bluebrick.svg");
+        // this.load.svg("yellow", "../game/assets/img/yellowbrick.svg");
+        // this.load.svg("gray", "../game/assets/img/graybrick.svg");
+        // this.load.svg("red", "../game/assets/img/redbrick.svg");
+        // this.load.svg("green", "../game/assets/img/greenbrick.svg");
+        // this.load.svg("white", "../game/assets/img/whitebrick.svg");
+        // this.load.svg("blue", "../game/assets/img/bluebrick.svg");
 
-        // this.load.svg("yellow", "../assets/img/yellowbrick.svg");
-        // this.load.svg("gray", "../assets/img/graybrick.svg");
-        // this.load.svg("red", "../assets/img/redbrick.svg");
-        // this.load.svg("green", "../assets/img/greenbrick.svg");
-        // this.load.svg("white", "../assets/img/whitebrick.svg");
-        // this.load.svg("blue", "../assets/img/bluebrick.svg");
+        this.load.svg("yellow", "../assets/img/yellowbrick.svg");
+        this.load.svg("gray", "../assets/img/graybrick.svg");
+        this.load.svg("red", "../assets/img/redbrick.svg");
+        this.load.svg("green", "../assets/img/greenbrick.svg");
+        this.load.svg("white", "../assets/img/whitebrick.svg");
+        this.load.svg("blue", "../assets/img/bluebrick.svg");
 
         this.load.image("background", background);
 
@@ -499,9 +499,9 @@ export default class Breakout extends Scene {
         if (this.round === 3 || this.round === 1) {
             brickCount = 1;
         } else if (this.round === 2) {
-            brickCount = 4;
+            brickCount = 5;
         }
-
+        console.log(this.bricks.countActive())
         if (this.bricks.countActive() === brickCount) {
             // Make player won text visible
             this.playerWonText.setVisible(true);
