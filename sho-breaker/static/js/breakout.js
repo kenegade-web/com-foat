@@ -487,7 +487,12 @@ export default class Breakout extends Scene {
     }
     hitBrick(ball, brick) {
         // Different bricks count setting for every level
-        this.score += 2;
+        if (this.round === 3 || this.round === 1) {
+            this.score += 2;
+        } else if (this.round === 2) {
+            this.score += 3;
+        }
+        this.score = this.score > 300 ? this.score = 300 : this.score
         document.getElementById("score_digit").innerHTML = this.score + " MILES";
 
         var brickCount;
