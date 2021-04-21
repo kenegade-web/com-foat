@@ -14,8 +14,12 @@
 
             <IntroStart v-if="this.stage == 1"/>
             <IntroInstructions class="z-10" v-if="this.stage == 2"/>
-            <ScreensOutroEnd v-if="this.stage == 5"/>
+            <OutroEnd v-if="this.stage == 3"/>
+            <div class="flex justify-evenly justify-items-center max-w-3xl mx-auto w-full">
+
             <div class="relative bg-black hover:bg-white hover:text-red-700 mx-auto mt-6 pt-2 pb-1 lg:pb-2 lg:pt-3 text-1xl lg:text-2xl text-center text-white uppercase w-76 z-20 cursor-pointer" @click="nextFrame">{{buttonText}}</div>
+            <div class="relative bg-gray-700 hover:bg-white hover:text-red-700 mx-auto mt-6 pt-2 pb-1 lg:pb-2 lg:pt-3 text-1xl lg:text-2xl text-center text-white uppercase w-76 z-20 cursor-pointer" @click="visitShoplace" v-if="this.stage==3">Visit ShoPlace</div>
+            </div>
           </div>
           <div id="brick-bottom" style="background: url('assets/img/bricks-top.png'); background-position: top;" class="pt-20 mt-16">
       
@@ -41,8 +45,8 @@
               case 2:
                 return "BREAK OUT THE SHOWS"
                 break;
-              case 4: 
-                return this.score == 300 ?  "PLAY AGAIN" : "PLAY AGAIN TO EARN 300 MILES"
+              case 3: 
+                return "PLAY AGAIN" 
                 break;
             }
           },
@@ -53,7 +57,10 @@
         },
         methods:{
           nextFrame(){
-            this.stage == 2 ? this.$emit('goBreakout') : this.stage++;  
+            this.stage > 1  ? this.$emit('goBreakout') : this.stage++;  
+          },
+          visitShoplace(){
+            window.open('https://www.sho.com/shoplace/comcast')
           }
         }
     }

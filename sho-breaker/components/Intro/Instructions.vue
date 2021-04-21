@@ -8,10 +8,10 @@
             </div>
             <div class="flex justify-center text-white w-full mx-auto" style="max-width:82rem;" >
                 <div class="flex flex-wrap my-auto w-full ">
-                   <div class=" animate__bounceInUp animated w-1/2 md:w-1/4 mt-4 animate__slow"><img class="instructions mx-auto px-10 lg:px-0" src="assets/img/instructions/block-1.png" alt=""></div>
-                   <div class="animate__bounceInUp animated w-1/2 md:w-1/4 mt-4 animate__slow"><img class="instructions mx-auto px-10 lg:px-0" src="assets/img/instructions/block-2.png" alt=""></div>
-                   <div class="animate__bounceInUp animated w-1/2 md:w-1/4 mt-4 animate__slow"><img class="instructions mx-auto px-10 lg:px-0" src="assets/img/instructions/block-3.png" alt=""></div>
-                   <div class="animate__bounceInUp animated w-1/2 md:w-1/4 mt-4 animate__slow"><img class="instructions mx-auto px-10 lg:px-0" src="assets/img/instructions/block-4.png" alt=""></div>
+                   <div class=" animate__bounceInUp animated mx-auto w-11/12 sm:w-1/2 md:w-1/4 mt-4 animate__slow"><img class="instructions mx-auto px-2 lg:px-0" src="assets/img/instructions/block-1.png" alt=""></div>
+                   <div class="animate__bounceInUp animated mx-auto w-11/12 sm:w-1/2 md:w-1/4 mt-4 animate__slow"><img class="instructions mx-auto px-2 lg:px-0" src="assets/img/instructions/block-2.png" alt=""></div>
+                   <div class="animate__bounceInUp animated mx-auto w-11/12 sm:w-1/2 md:w-1/4 mt-4 animate__slow"><img class="instructions mx-auto px-2 lg:px-0" src="assets/img/instructions/block-3.png" alt=""></div>
+                   <div class="animate__bounceInUp animated mx-auto w-11/12 sm:w-1/2 md:w-1/4 mt-4 animate__slow"><img class="instructions mx-auto px-2 lg:px-0" src="assets/img/instructions/block-4.png" alt=""></div>
                 </div>
             </div>
             <!-- <div class="flex justify-center text-white w-3/4 mx-auto text-center mt-10" >

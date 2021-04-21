@@ -30,7 +30,7 @@ export default {
     css: ['@/assets/scss/main.scss'],
 
     // Plugins to run before rendering page: https://go.nuxtjs.dev/config-plugins
-    plugins: [{ src: '~/plugins/gameLoader.js' }],
+    plugins: [{ src: '~/plugins/gameLoader.js' }, { src: `~plugins/vimeo-player` }],
 
     passwordProtect: {
         formPath: '/locked',
@@ -87,6 +87,7 @@ export default {
     // Build Configuration: https://go.nuxtjs.dev/config-build
     // Build Configuration (https://go.nuxtjs.dev/config-build)
     build: {
+        vendor: ['vue-vimeo-player'],
         extend(config, ctx) {
             config.module.rules.push({
                 test: /\.(ogg|mp3|wav|mpe?g)$/i,

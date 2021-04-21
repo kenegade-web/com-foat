@@ -1,10 +1,11 @@
 <template>
 <div class="home">
-    <div id="intro-screen" class="flex flex-col" v-if="introScreen" >
-      <IntroOutro @goBreakout="startGame"/>
+    <Modal v-show="showModal" @hideModal="hideModal" ref="modal"/>
+    <div id="intro-screen" class="flex flex-col" v-if="introScreen" style="background: #2b9cd8 url('assets/img/shobug-bg.png') center center fixed; ">
+      <IntroOutro @goBreakout="startGame"  ref="introOutro" />
     </div>
-    <div id="main-container" v-if="isContainer" style="background: black url('assets/img/bricks-bg.png') no-repeat center center fixed; ">
-      <Game />
+    <div id="main-container" v-if="isGame" style="background: black url('assets/img/bricks-bg.png') no-repeat center center fixed; ">
+      <Game @roundEnd="goModal" @gameOver="gameOver" ref='gameComponent'/>
       <div class="scoreboard">
         <img
           src="assets/img/score-board.png"
@@ -41,27 +42,53 @@ export default {
       breakButton: false,
       isDots: false,
       isPlay: false,
-      isContainer: false,
+      isGame: false,
       isMiddle: true,
       isText: true,
       buttonImg: true,
+      showModal: false,
+      vimeoIds:["539354697", "539354861", "539354861"],
+      score:0
     };
   },
   mounted() {
     this.introScreen = true;
     this.isPlay = false;
-    this.isContainer = false;
+    this.isGame = false;
 
     if (screen.width > 414) {
       this.breakButton = true;
       this.isDots = false;
     }
   },
+  computed:{
+    vimeoId(){
+      return this.vimeoIds[this.$refs.gameComponent.round-1]
+    }
+  },
   methods: {
     startGame(){
       this.introScreen = false;
       this.isPlay = false;
-      this.isContainer = true;
+      this.isGame = true;
+    },
+    goModal(){
+      this.showModal = true;
+      this.$refs.modal.isVideo = true;
+    },
+    hideModal(){
+      this.showModal = false
+        this.$refs.gameComponent.round !== 3 ? this.nextRound() : this.gameOver()
+    },  
+    nextRound(){
+      this.$refs.gameComponent.gameInstance.scene.getScenes()[0].resetLevel()
+    },
+    gameOver(){
+      this.introScreen = true
+      this.isGame = false
+      this.$nextTick(() => {
+        this.$refs.introOutro.stage = 3
+      })
     },
     showSlides(n) {
           console.log('log:' + n)

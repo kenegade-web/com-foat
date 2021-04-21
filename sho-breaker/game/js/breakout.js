@@ -3,20 +3,20 @@ import Phaser from 'phaser';
 import ball from "../assets/img/ball_5.png";
 // import paddle from "../assets/img/paddle.png";
 import background from "../assets/img/rectangle.png";
-import blue from "../assets/img/blue-brick.png";
-import silver from "../assets/img/silver-brick.png";
-import brown from "../assets/img/brown-brick.png";
-import orange from "../assets/img/orange-brick.png";
+// import blue from "../assets/img/blue-brick.png";
+// import silver from "../assets/img/silver-brick.png";
+// import brown from "../assets/img/brown-brick.png";
+// // import green from "../assets/img/green-brick.png";
 import white from "../assets/img/white-brick.png";
-import hiddenImgOne from "../assets/img/hidden-img-one.png";
-import hiddenImgTwo from "../assets/img/hidden-img-two.png";
-import hiddenImgThree from "../assets/img/hidden-img-three.png";
+import hiddenImgOne from "../assets/img/hidden-img-one.jpg";
+import hiddenImgTwo from "../assets/img/hidden-img-two.jpg";
+import hiddenImgThree from "../assets/img/hidden-img-three.jpg";
 import hiddenImgFour from "../assets/img/hidden-img-four.png";
 import hiddenImgFive from "../assets/img/hidden-img-five.png";
 import hiddenImgSix from "../assets/img/hidden-img-six.png";
-import hiddenImgSeven from "../assets/img/hidden-img-seven.png";
-import hiddenImgEight from "../assets/img/hidden-img-eight.png";
-import hiddenImgNine from "../assets/img/hidden-img-nine.png";
+import hiddenImgSeven from "../assets/img/hidden-img-seven.jpg";
+import hiddenImgEight from "../assets/img/hidden-img-eight.jpg";
+import hiddenImgNine from "../assets/img/hidden-img-nine.jpg";
 
 
 
@@ -42,7 +42,10 @@ export default class Breakout extends Scene {
         this.hiddenImage;
         this.gameOverText;
         this.playerWonText;
-        this.emitter = new Phaser.Events.EventEmitter();
+        this.emitter;
+        this.messages = ['Great Job', 'Nice Work', 'Well Played'];
+        this.gameEvent = new CustomEvent('gameEvent', { detail: {} });
+
 
     }
 
@@ -51,12 +54,25 @@ export default class Breakout extends Scene {
         this.load.image("ball", ball);
         this.load.svg("paddle", "../game/assets/img/paddle.svg");
         this.load.svg("yellow", "../game/assets/img/yellowbrick.svg");
+        this.load.svg("gray", "../game/assets/img/graybrick.svg");
+        this.load.svg("red", "../game/assets/img/redbrick.svg");
+        this.load.svg("green", "../game/assets/img/greenbrick.svg");
+        this.load.svg("white", "../game/assets/img/whitebrick.svg");
+        this.load.svg("blue", "../game/assets/img/bluebrick.svg");
+        // this.load.svg("paddle", "../assets/img/paddle.svg");
+        // this.load.svg("yellow", "../assets/img/yellowbrick.svg");
+        // this.load.svg("gray", "../assets/img/graybrick.svg");
+        // this.load.svg("red", "../assets/img/redbrick.svg");
+        // this.load.svg("green", "../assets/img/greenbrick.svg");
+        // this.load.svg("white", "../assets/img/whitebrick.svg");
+        // this.load.svg("blue", "../assets/img/bluebrick.svg");
+
         this.load.image("background", background);
-        this.load.image("blue", blue);
-        this.load.image("silver", silver);
-        this.load.image("brown", brown);
-        this.load.image("orange", orange);
-        this.load.image("white", white);
+        // this.load.image("blue", blue);
+        // this.load.image("silver", silver);
+        // this.load.image("brown", brown);
+        // this.load.image("green", green);
+        // this.load.image("white", white);
         this.load.image("hiddenImgOne", hiddenImgOne);
         this.load.image("hiddenImgTwo", hiddenImgTwo);
         this.load.image("hiddenImgThree", hiddenImgThree);
@@ -69,6 +85,9 @@ export default class Breakout extends Scene {
     }
 
     create() {
+        console.log(process.env.NODE_ENV)
+        this.emitter = new Phaser.Events.EventEmitter();
+
         //  Enable world bounds, but disable the floor
         this.physics.world.setBoundsCollision(true, true, true, false);
         // Adding background image
@@ -82,7 +101,7 @@ export default class Breakout extends Scene {
                 "hiddenImgThree",
             ];
             let img = Math.floor(Math.random() * this.hiddenImage.length);
-            this.add.tileSprite(200, 120, 245, 145, this.hiddenImage[img]);
+            this.add.tileSprite(207, 115, 0, 0, this.hiddenImage[img]).setScale(.77);;
         } else if (this.round === 2) {
             this.hiddenImage = [
                 "hiddenImgFour",
@@ -90,7 +109,8 @@ export default class Breakout extends Scene {
                 "hiddenImgSix",
             ];
             let img = Math.floor(Math.random() * this.hiddenImage.length);
-            this.add.tileSprite(205, 120, 245, 145, this.hiddenImage[img]);
+            this.add.tileSprite(207, 118, 0, 0, this.hiddenImage[img]).setScale(.79);
+            //this.add.tileSprite(205, 120, 245, 145, this.hiddenImage[img]);
         } else if (this.round === 3) {
             this.hiddenImage = [
                 "hiddenImgSeven",
@@ -98,7 +118,7 @@ export default class Breakout extends Scene {
                 "hiddenImgNine",
             ];
             let img = Math.floor(Math.random() * this.hiddenImage.length);
-            this.add.tileSprite(230, 125, 245, 160, this.hiddenImage[img]);
+            this.add.tileSprite(221, 120, 0, 0, this.hiddenImage[img]).setScale(.75);
         }
 
         // Round wise brick pattern display
@@ -114,7 +134,7 @@ export default class Breakout extends Scene {
             .image(360, 650, "ball")
             .setCollideWorldBounds(true)
             .setBounce(1, 1);
-        this.ball.setCircle(10);
+        this.ball.setCircle(9.5);
         this.ball.setData("onPaddle", true);
 
         this.paddle = this.physics.add
@@ -183,7 +203,7 @@ export default class Breakout extends Scene {
         this.playerWonText = this.add.text(
             this.physics.world.bounds.width / 2,
             this.physics.world.bounds.height / 2,
-            "You won!", {
+            this.messages[this.round - 1], {
                 fontFamily: "Xfinity Brown",
                 fontSize: "50px",
                 fill: "#fff",
@@ -218,17 +238,18 @@ export default class Breakout extends Scene {
 
                 // Disable ball
                 this.ball.disableBody(true, true);
+                this.broadcastEvent('gameOver')
 
                 // Delay to reset game level
-                this.time.delayedCall(3000, this.resetLevel, null, this);
+                // this.time.delayedCall(3000, this.resetLevel, null, this);
             }
         }
     }
 
     initBricks() {
         this.brickInfo = {
-            width: 40,
-            height: 19,
+            width: 43,
+            height: 20,
             count: {
                 row: 6,
                 col: 8,
@@ -239,14 +260,14 @@ export default class Breakout extends Scene {
             },
             padding: 0,
             color: {
-                first: ["blue", "blue", "silver", "silver", "brown", "brown"],
-                second: ["blue", "silver", "silver", "brown", "brown", "blue"],
-                third: ["silver", "silver", "brown", "brown", "blue", "blue"],
-                fourth: ["silver", "brown", "brown", "blue", "blue", "silver"],
-                fifth: ["brown", "brown", "blue", "blue", "silver", "silver"],
-                sixth: ["brown", "blue", "blue", "silver", "silver", "brown"],
-                seventh: ["blue", "blue", "silver", "silver", "brown", "brown"],
-                eighth: ["blue", "silver", "silver", "brown", "brown", "blue"],
+                first: ["blue", "blue", "gray", "gray", "red", "red"],
+                second: ["blue", "gray", "gray", "red", "red", "blue"],
+                third: ["gray", "gray", "red", "red", "blue", "blue"],
+                fourth: ["gray", "red", "red", "blue", "blue", "gray"],
+                fifth: ["red", "red", "blue", "blue", "gray", "gray"],
+                sixth: ["red", "blue", "blue", "gray", "gray", "red"],
+                seventh: ["blue", "blue", "gray", "gray", "red", "red"],
+                eighth: ["blue", "gray", "gray", "red", "red", "blue"],
             },
             name: [
                 "first",
@@ -284,8 +305,8 @@ export default class Breakout extends Scene {
 
     initBricksTwo() {
         this.brickInfo = {
-            width: 44,
-            height: 19.5,
+            width: 43,
+            height: 20,
             count: {
                 row: 6,
                 col: 8,
@@ -296,42 +317,42 @@ export default class Breakout extends Scene {
             },
             padding: 0,
             color: {
-                first: ["", "brown", "brown", "brown", "brown", ""],
+                first: ["", "red", "red", "red", "red", ""],
                 second: [
-                    "brown",
+                    "red",
                     "yellow",
                     "yellow",
                     "yellow",
                     "yellow",
-                    "brown",
+                    "red",
                 ],
                 third: [
-                    "brown",
+                    "red",
                     "yellow",
-                    "orange",
-                    "orange",
+                    "green",
+                    "green",
                     "yellow",
-                    "brown",
+                    "red",
                 ],
-                fourth: ["brown", "yellow", "blue", "blue", "yellow", "brown"],
-                fifth: ["brown", "yellow", "blue", "blue", "yellow", "brown"],
+                fourth: ["red", "yellow", "blue", "blue", "yellow", "red"],
+                fifth: ["red", "yellow", "blue", "blue", "yellow", "red"],
                 sixth: [
-                    "brown",
+                    "red",
                     "yellow",
-                    "orange",
-                    "orange",
+                    "green",
+                    "green",
                     "yellow",
-                    "brown",
+                    "red",
                 ],
                 seventh: [
-                    "brown",
+                    "red",
                     "yellow",
                     "yellow",
                     "yellow",
                     "yellow",
-                    "brown",
+                    "red",
                 ],
-                eighth: ["", "brown", "brown", "brown", "brown", ""],
+                eighth: ["", "red", "red", "red", "red", ""],
             },
             name: [
                 "first",
@@ -388,27 +409,27 @@ export default class Breakout extends Scene {
 
     initBricksThree() {
         this.brickInfo = {
-            width: 40,
+            width: 43,
             height: 20,
             count: {
                 row: 6,
-                col: 9,
+                col: 8,
             },
             offset: {
                 top: 50,
-                left: 130,
+                left: 110,
             },
             padding: 0,
             color: {
-                first: ["brown", "brown", "brown", "brown", "brown", "white"],
-                second: ["brown", "brown", "brown", "brown", "brown", "white"],
-                third: ["brown", "brown", "white", "white", "white", "white"],
-                fourth: ["brown", "brown", "white", "white", "white", "white"],
-                fifth: ["brown", "brown", "brown", "brown", "brown", "white"],
-                sixth: ["brown", "brown", "brown", "brown", "brown", "white"],
-                seventh: ["brown", "brown", "white", "white", "white", "white"],
-                eighth: ["brown", "brown", "white", "white", "white", "white"],
-                nineth: ["brown", "brown", "white", "white", "white", "white"],
+                first: ["red", "red", "red", "red", "red", "white"],
+                second: ["red", "red", "red", "red", "red", "white"],
+                third: ["red", "red", "white", "white", "white", "white"],
+                fourth: ["red", "red", "white", "white", "white", "white"],
+                fifth: ["red", "red", "red", "red", "red", "white"],
+                sixth: ["red", "red", "red", "red", "red", "white"],
+                seventh: ["red", "red", "white", "white", "white", "white"],
+                eighth: ["red", "red", "white", "white", "white", "white"],
+                nineth: ["red", "red", "white", "white", "white", "white"],
             },
             name: [
                 "first",
@@ -444,9 +465,33 @@ export default class Breakout extends Scene {
             }
         }
     }
+    broadcastEvent(event) {
+        if (event == 'roundWin') {
+            this.gameEvent = new CustomEvent('gameEvent', {
+                detail: {
+                    round: this.round,
+                    name: 'roundEnd',
+                    score: this.score
+                }
+            });
+        } else {
+            this.gameEvent = new CustomEvent('gameEvent', {
+                detail: {
+                    name: 'gameOver',
+                    score: this.score
+                }
+            });
+        }
 
+        setTimeout(() => {
+            document.dispatchEvent(this.gameEvent)
+        }, 1000)
+    }
     hitBrick(ball, brick) {
         // Different bricks count setting for every level
+        this.score += 2;
+        document.getElementById("score_digit").innerHTML = this.score + " MILES";
+
         var brickCount;
         if (this.round === 3 || this.round === 1) {
             brickCount = 1;
@@ -455,12 +500,6 @@ export default class Breakout extends Scene {
         }
 
         if (this.bricks.countActive() === brickCount) {
-            if (this.round != 3) {
-                this.round++;
-            } else if (this.round === 3) {
-                this.round = 1;
-            }
-
             // Make player won text visible
             this.playerWonText.setVisible(true);
 
@@ -468,11 +507,10 @@ export default class Breakout extends Scene {
             this.ball.disableBody(true, true);
 
             // Delay to reset game level
-            this.time.delayedCall(3000, this.resetLevel, null, this);
+            //this.time.delayedCall(3000, this.resetLevel, null, this);
+            this.broadcastEvent('roundWin')
         } else {
             brick.disableBody(true, true);
-            this.score += 2;
-            document.getElementById("score_digit").innerHTML = this.score + " MILES";
 
             // Velocity after hitting the brick
             if (brick.x == 50 || ball.body.touching.down) {
@@ -504,17 +542,45 @@ export default class Breakout extends Scene {
     }
 
     resetLevel() {
+        if (this.round != 3) {
+            this.round++;
+            this.resetBall();
+            if (this.gameOverText.setVisible(true)) {
+                this.gameOverText.setVisible(false);
+            }
+
+            document.getElementById("ball3").style.display = 'block';
+            document.getElementById("ball2").style.display = 'block';
+            document.getElementById("ball1").style.display = 'block';
+
+            // this.round = 1;
+            // this.score = 0;
+            document.getElementById("score_digit").innerHTML = this.score + " MILES";
+            this.lives = 3;
+            this.scene.restart();
+        } else {
+            this.gameEvent.detail = {
+                round: this.round,
+                name: 'gameEnd',
+                score: this.score
+            }
+            setTimeout(() => {
+                document.dispatchEvent(this.gameEvent)
+            }, 1000)
+            this.round = 1;
+        }
+    }
+
+    resetGame() {
         this.resetBall();
         if (this.gameOverText.setVisible(true)) {
             this.gameOverText.setVisible(false);
         }
 
-
-
         document.getElementById("ball3").style.display = 'block';
         document.getElementById("ball2").style.display = 'block';
         document.getElementById("ball1").style.display = 'block';
-        this.score = 0;
+
         this.round = 1;
         this.score = 0;
         document.getElementById("score_digit").innerHTML = this.score + " MILES";
@@ -524,7 +590,6 @@ export default class Breakout extends Scene {
 
     hitPaddle(ball, paddle) {
         var diff = 0;
-
         if (ball.x < paddle.x) {
             //  Ball is on the left-hand side of the paddle
             diff = paddle.x - ball.x;

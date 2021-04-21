@@ -12,6 +12,8 @@ export default {
       downloaded: false,
       gameInstance: null,
       containerId: "level-one",
+      event:null,
+      round: 1
     };
   },
   async mounted() {
@@ -21,11 +23,30 @@ export default {
       this.gameInstance = game.launch(this.containerId);
     });
   },
+  created(){
+    document.addEventListener('gameEvent', this.gameEvent, false);
+  },
   destroyed() {
     this.gameInstance.destroy(false);
   },
   methods:{ 
-
+    gameEvent(event){
+      console.log(event.detail)
+      switch(event.detail.name){
+        case 'brickkHit':
+          console.log('brickHit')
+          break;
+        case 'roundEnd':
+          this.$emit('roundEnd')
+          this.round = event.detail.round
+          this.$parent.score = event.detail.score
+          break
+        case 'gameOver':
+          this.$emit('gameOver')
+          this.$parent.score = event.detail.score
+          break
+      }
+    },
   }
 };
 </script>

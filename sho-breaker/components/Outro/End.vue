@@ -14,14 +14,15 @@
             </div>
         </div>
         <div class="" v-else>
-            <div class="flex justify-center text-white w-full" >
+            <div class="flex justify-center text-white w-full max-w-2xl mx-auto mt-16" >
                 <div class="my-auto w-full">
-                    <img class="mx-auto foat-logo" src="imgs/spot-logo.svg" alt="Spot WWE">
+                    <h3 class="text-3xl text-center lg:text-4xl font-bold uppercase my-auto">GASP! You Couldn't Break Out All the Shows!</h3>
                 </div>
             </div>
-            <div class="flex flex-wrap justify-center text-white w-3/4 mx-auto text-center py-1 lg:py-8 " style="border-radius:20px" >
-                <h1 class="text-3xl lg:text-5xl uppercase">You earned {{this.score}} out of 300 Miles</h1>
-                <p class="xfinity-brown-light text-1xl lg:text-3xl">We don’t want to say you got slammed by these photos, but you didn’t win the title belt either.<br><br>HINT: You can get a higher score by finding items faster and using fewer hints!</p>
+            <div class="flex flex-col justify-center text-white w-3/4 mx-auto text-center py-1 lg:py-8   max-w-2xl mx-auto" >
+            <hr class="max-w-md w-full mx-auto mb-4"/>
+                <p class="text-2xl lg:text-3xl mb-8">You did earn {{this.score}} out of 300 Miles</p>
+                <p class="xfinity-brown-light text-1xl lg:text-2xl">Try again to see if you can break out all the SHOWTIME Originals for Xfinity subscribers and earn all 300 Miles.</p>
             </div>
         </div>
     </div>
@@ -38,10 +39,10 @@
         },
         computed:{
             perfectScore(){
-                  return Math.round(this.$store.state.game.score.total) == 300 
+                  return Math.round(this.$parent.$parent.score) == 300 
             },
              score(){
-                 return Math.round(this.$store.state.game.score.total)
+                 return Math.round(this.$parent.$parent.score)
              }
         },
         watch:{
