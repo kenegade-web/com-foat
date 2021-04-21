@@ -52,20 +52,20 @@ export default class Breakout extends Scene {
     preload() {
 
         this.load.image("ball", ball);
-        this.load.svg("paddle", "../game/assets/img/paddle.svg");
-        this.load.svg("yellow", "../game/assets/img/yellowbrick.svg");
-        this.load.svg("gray", "../game/assets/img/graybrick.svg");
-        this.load.svg("red", "../game/assets/img/redbrick.svg");
-        this.load.svg("green", "../game/assets/img/greenbrick.svg");
-        this.load.svg("white", "../game/assets/img/whitebrick.svg");
-        this.load.svg("blue", "../game/assets/img/bluebrick.svg");
-        // this.load.svg("paddle", "../assets/img/paddle.svg");
-        // this.load.svg("yellow", "../assets/img/yellowbrick.svg");
-        // this.load.svg("gray", "../assets/img/graybrick.svg");
-        // this.load.svg("red", "../assets/img/redbrick.svg");
-        // this.load.svg("green", "../assets/img/greenbrick.svg");
-        // this.load.svg("white", "../assets/img/whitebrick.svg");
-        // this.load.svg("blue", "../assets/img/bluebrick.svg");
+        if (process.end.NODE_ENV == 'production') {
+
+            this.load.svg("paddle", "../game/assets/img/paddle.svg");
+            this.load.svg("yellow", "../game/assets/img/yellowbrick.svg");
+            this.load.svg("gray", "../game/assets/img/graybrick.svg");
+            this.load.svg("red", "../game/assets/img/redbrick.svg");
+            this.load.svg("green", "../game/assets/img/greenbrick.svg");
+            this.load.svg("white", "../game/assets/img/whitebrick.svg");
+            this.load.svg("blue", "../game/assets/img/bluebrick.svg");
+        } else {
+
+            [emerg] unexpected end of file, expecting ";"
+            or "}" in /etc/nginx / sites - enabled /
+        }
 
         this.load.image("background", background);
         // this.load.image("blue", blue);
