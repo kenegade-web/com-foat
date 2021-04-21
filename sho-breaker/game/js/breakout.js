@@ -28,12 +28,19 @@ import paddle from "../assets/img/paddle.svg"
 export default class Breakout extends Scene {
     constructor() {
         super({ key: 'Breakout' })
-        this.score = 0;
-        document.getElementById("score_digit").innerHTML = this.score + " MILES";
 
-        this.round = 1;
+
+        const urlString = window.location.search;
+        const urlParams = new URLSearchParams(urlString)
+        var roundParam = urlParams.get('round')
+        var scoreParam = urlParams.get('score')
+        console.log('round:' + roundParam)
+        this.round = roundParam !== null ? parseInt(roundParam) : 1
+            // this.round = 1;
         this.lives = 3;
-
+        this.score = scoreParam !== null ? parseInt(scoreParam) : 0
+            // this.score = 0;
+        document.getElementById("score_digit").innerHTML = this.score + " MILES";
 
         this.bricks;
         this.paddle;
@@ -56,19 +63,19 @@ export default class Breakout extends Scene {
         this.load.image("ball", ball);
 
         this.load.svg("paddle", paddle);
-        // this.load.svg("yellow", "../game/assets/img/yellowbrick.svg");
-        // this.load.svg("gray", "../game/assets/img/graybrick.svg");
-        // this.load.svg("red", "../game/assets/img/redbrick.svg");
-        // this.load.svg("green", "../game/assets/img/greenbrick.svg");
-        // this.load.svg("white", "../game/assets/img/whitebrick.svg");
-        // this.load.svg("blue", "../game/assets/img/bluebrick.svg");
+        this.load.svg("yellow", "../game/assets/img/yellowbrick.svg");
+        this.load.svg("gray", "../game/assets/img/graybrick.svg");
+        this.load.svg("red", "../game/assets/img/redbrick.svg");
+        this.load.svg("green", "../game/assets/img/greenbrick.svg");
+        this.load.svg("white", "../game/assets/img/whitebrick.svg");
+        this.load.svg("blue", "../game/assets/img/bluebrick.svg");
 
-        this.load.svg("yellow", "../assets/img/yellowbrick.svg");
-        this.load.svg("gray", "../assets/img/graybrick.svg");
-        this.load.svg("red", "../assets/img/redbrick.svg");
-        this.load.svg("green", "../assets/img/greenbrick.svg");
-        this.load.svg("white", "../assets/img/whitebrick.svg");
-        this.load.svg("blue", "../assets/img/bluebrick.svg");
+        // this.load.svg("yellow", "../assets/img/yellowbrick.svg");
+        // this.load.svg("gray", "../assets/img/graybrick.svg");
+        // this.load.svg("red", "../assets/img/redbrick.svg");
+        // this.load.svg("green", "../assets/img/greenbrick.svg");
+        // this.load.svg("white", "../assets/img/whitebrick.svg");
+        // this.load.svg("blue", "../assets/img/bluebrick.svg");
 
         this.load.image("background", background);
 
@@ -84,6 +91,8 @@ export default class Breakout extends Scene {
     }
 
     create() {
+
+
         this.emitter = new Phaser.Events.EventEmitter();
 
         //  Enable world bounds, but disable the floor
@@ -132,7 +141,7 @@ export default class Breakout extends Scene {
             .image(360, 650, "ball")
             .setCollideWorldBounds(true)
             .setBounce(1, 1);
-        this.ball.setCircle(9.5);
+        this.ball.setCircle(8);
         this.ball.setData("onPaddle", true);
 
         this.paddle = this.physics.add
