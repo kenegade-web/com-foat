@@ -5,7 +5,7 @@
         <div class="" v-if="this.perfectScore">
             <div class="flex justify-center text-white w-full max-w-2xl mx-auto mt-16" >
                 <div class="my-auto w-full">
-                    <h3 class="text-3xl text-center lg:text-4xl font-bold uppercase my-auto">You Broke Out Every Shows!</h3>
+                    <h3 class="text-3xl text-center lg:text-4xl font-bold uppercase my-auto">You Broke Out Every Show!</h3>
                 </div>
             </div>
             <div class="flex flex-col justify-center text-white w-3/4 mx-auto text-center py-1 lg:py-8   max-w-2xl mx-auto" >
