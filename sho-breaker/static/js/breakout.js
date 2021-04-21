@@ -63,8 +63,13 @@ export default class Breakout extends Scene {
             this.load.svg("blue", "../game/assets/img/bluebrick.svg");
         } else {
 
-            [emerg] unexpected end of file, expecting ";"
-            or "}" in /etc/nginx / sites - enabled /
+            this.load.svg("paddle", "../assets/img/paddle.svg");
+            this.load.svg("yellow", "../assets/img/yellowbrick.svg");
+            this.load.svg("gray", "../assets/img/graybrick.svg");
+            this.load.svg("red", "../assets/img/redbrick.svg");
+            this.load.svg("green", "../assets/img/greenbrick.svg");
+            this.load.svg("white", "../assets/img/whitebrick.svg");
+            this.load.svg("blue", "../assets/img/bluebrick.svg");
         }
 
         this.load.image("background", background);
