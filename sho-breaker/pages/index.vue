@@ -47,7 +47,7 @@ export default {
       isText: true,
       buttonImg: true,
       showModal: false,
-      vimeoIds:["539354697", "539354861", "539354861"],
+      vimeoIds:["539354861","539354697", "539354521"],
       score:0
     };
   },

@@ -9,7 +9,7 @@
             <strong>SHOWTIME</strong> Originals from viewers.
             </p>
             <p class="font-light text-1xl lg:text-2xl">
-            Original series, movies, sports, documentaries and more - only YOU can
+            Original series, movies, sports, documentaries and more &ndash; only YOU can
             break down the walls and reveal the wide array of boundary-pushing
             programming.
             </p>
