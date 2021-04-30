@@ -5,7 +5,7 @@
         
         <div class="max-w-2xl text-white text-center mx-auto">
             <p class="font-bold text-1xl lg:text-3xl">
-            Gasp! Some fiend has walled off a varity of
+            Oh no! Someone has walled off a variety of
             <strong>SHOWTIME</strong> Originals from viewers.
             </p>
             <p class="font-light text-1xl lg:text-2xl">

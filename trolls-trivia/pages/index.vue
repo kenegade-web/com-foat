@@ -37,7 +37,7 @@
     },
     data: function() {
       return {
-         audioTracks:JSON,
+        audioTracks:JSON,
         questions: JSON,
         state: 'intro',
         email:'',

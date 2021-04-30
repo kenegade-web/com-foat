@@ -59,4 +59,8 @@ export default {
   color: #fff;
   text-align: center;
 }
+canvas{
+  border-left:1px solid #444;
+  border-right:1px solid #444;
+}
 </style>

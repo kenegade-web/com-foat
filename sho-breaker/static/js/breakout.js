@@ -63,19 +63,20 @@ export default class Breakout extends Scene {
         this.load.image("ball", ball);
 
         this.load.svg("paddle", paddle);
+        // this.load.svg("yellow", "../game/assets/img/yellowbrick.svg");
+        // this.load.svg("gray", "../game/assets/img/graybrick.svg");
+        // this.load.svg("red", "../game/assets/img/redbrick.svg");
+        // this.load.svg("green", "../game/assets/img/greenbrick.svg");
+        // this.load.svg("white", "../game/assets/img/whitebrick.svg");
+        // this.load.svg("blue", "../game/assets/img/bluebrick.svg");
+
         this.load.svg("yellow", "../game/assets/img/yellowbrick.svg");
         this.load.svg("gray", "../game/assets/img/graybrick.svg");
         this.load.svg("red", "../game/assets/img/redbrick.svg");
         this.load.svg("green", "../game/assets/img/greenbrick.svg");
         this.load.svg("white", "../game/assets/img/whitebrick.svg");
         this.load.svg("blue", "../game/assets/img/bluebrick.svg");
-
-        // this.load.svg("yellow", "../assets/img/yellowbrick.svg");
-        // this.load.svg("gray", "../assets/img/graybrick.svg");
-        // this.load.svg("red", "../assets/img/redbrick.svg");
-        // this.load.svg("green", "../assets/img/greenbrick.svg");
-        // this.load.svg("white", "../assets/img/whitebrick.svg");
-        // this.load.svg("blue", "../assets/img/bluebrick.svg");
+        this.load.svg("black", "../game/assets/img/blackbrick.svg");
 
         this.load.image("background", background);
 
@@ -141,7 +142,7 @@ export default class Breakout extends Scene {
             .image(360, 650, "ball")
             .setCollideWorldBounds(true)
             .setBounce(1, 1);
-        this.ball.setCircle(8);
+        this.ball.setCircle(9);
         this.ball.setData("onPaddle", true);
 
         this.paddle = this.physics.add
@@ -420,7 +421,7 @@ export default class Breakout extends Scene {
             height: 20,
             count: {
                 row: 6,
-                col: 8,
+                col: 9,
             },
             offset: {
                 top: 50,
@@ -428,15 +429,24 @@ export default class Breakout extends Scene {
             },
             padding: 0,
             color: {
-                first: ["red", "red", "red", "red", "red", "white"],
-                second: ["red", "red", "red", "red", "red", "white"],
-                third: ["red", "red", "white", "white", "white", "white"],
-                fourth: ["red", "red", "white", "white", "white", "white"],
-                fifth: ["red", "red", "red", "red", "red", "white"],
-                sixth: ["red", "red", "red", "red", "red", "white"],
-                seventh: ["red", "red", "white", "white", "white", "white"],
-                eighth: ["red", "red", "white", "white", "white", "white"],
-                nineth: ["red", "red", "white", "white", "white", "white"],
+                first: ["white", "gray", "white", "white", "gray", "white"],
+                second: ["gray", "red", "black", "black", "red", "gray"],
+                third: ["gray", "black", "black", "black", "black", "gray"],
+                fourth: ["gray", "black", "red", "red", "black", "gray"],
+                fifth: ["white", "red", "white", "white", "red", "white"],
+                sixth: ["gray", "black", "red", "red", "black", "gray"],
+                seventh: ["gray", "black", "black", "black", "black", "gray"],
+                eighth: ["gray", "red", "black", "black", "red", "gray"],
+                nineth: ["white", "white", "gray", "gray", "white", "white"],
+                // first: ["red", "red", "red", "red", "red", "white"],
+                // second: ["red", "red", "red", "red", "red", "white"],
+                // third: ["red", "red", "white", "white", "white", "white"],
+                // fourth: ["red", "red", "white", "white", "white", "white"],
+                // fifth: ["red", "red", "red", "red", "red", "white"],
+                // sixth: ["red", "red", "red", "red", "red", "white"],
+                // seventh: ["red", "red", "white", "white", "white", "white"],
+                // eighth: ["red", "red", "white", "white", "white", "white"],
+                // nineth: ["red", "red", "white", "white", "white", "white"],
             },
             name: [
                 "first",
@@ -497,7 +507,7 @@ export default class Breakout extends Scene {
     hitBrick(ball, brick) {
         // Different bricks count setting for every level
         if (this.round === 3 || this.round === 1) {
-            this.score += 2;
+            this.score += 1;
         } else if (this.round === 2) {
             this.score += 3;
         }
@@ -554,7 +564,7 @@ export default class Breakout extends Scene {
     }
 
     resetLevel() {
-        if (this.round != 3) {
+        if (this.round !== 3) {
             this.round++;
             this.resetBall();
             if (this.gameOverText.setVisible(true)) {

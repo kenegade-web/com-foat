@@ -1,7 +1,7 @@
 <template>
 <div class="home">
-    <Modal v-show="showModal" @hideModal="hideModal" ref="modal"/>
-    <div id="intro-screen" class="flex flex-col" v-if="introScreen" style="background: #2b9cd8 url('assets/img/shobug-bg.png') center center fixed; ">
+    <Modal v-show="showModal" @hideModal="hideModal" ref="modal" :round="this.round"/>
+    <div id="intro-screen" class="flex flex-col" v-if="introScreen" style="background: #222 url('assets/img/shobug-bg.png') center center fixed; ">
       <IntroOutro @goBreakout="startGame"  ref="introOutro" />
     </div>
     <div id="main-container" v-if="isGame" style="background: black url('assets/img/bricks-bg.png') no-repeat center center fixed; ">
@@ -48,37 +48,42 @@ export default {
       buttonImg: true,
       showModal: false,
       vimeoIds:["539354861","539354697", "539354521"],
-      score:0
+      score:0,
+      round:1
     };
   },
   mounted() {
-    this.introScreen = true;
-    this.isPlay = false;
-    this.isGame = false;
-
+    this.introScreen = true
+    this.isPlay = false
+    this.isGame = false
     if (screen.width > 414) {
-      this.breakButton = true;
-      this.isDots = false;
+      this.breakButton = true
+      this.isDots = false
     }
   },
   computed:{
     vimeoId(){
       return this.vimeoIds[this.$refs.gameComponent.round-1]
-    }
+    },
+    // round(){
+    //   return this.$refs.gameComponent.round;
+    // }
   },
   methods: {
     startGame(){
+      this.$refs.modal.round = 1;
       this.introScreen = false;
       this.isPlay = false;
       this.isGame = true;
     },
     goModal(){
-      this.showModal = true;
-      this.$refs.modal.isVideo = true;
+      this.showModal = true
+      this.$refs.modal.isVideo = true
     },
     hideModal(){
       this.showModal = false
-        this.$refs.gameComponent.round !== 3 ? this.nextRound() : this.gameOver()
+      this.$refs.gameComponent.round !== 3 ? this.nextRound() : this.gameOver()
+      this.$refs.modal.round++
     },  
     nextRound(){
       this.$refs.gameComponent.gameInstance.scene.getScenes()[0].resetLevel()
