@@ -41,7 +41,7 @@
         },
         computed:{
             perfectScore(){
-                  return Math.round(this.$parent.$parent.score) == 300 
+                  return Math.round(this.$parent.$parent.score) >= 300 
             },
              score(){
                  return Math.round(this.$parent.$parent.score)

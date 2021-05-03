@@ -55,7 +55,7 @@ export default {
     modalCopy(){
       switch(this.round){
         case 1:
-          return 'SHOWTIME Originals like BILLIONS, THE CHI and CITY ON A HILL bring unique characters to life and keep fans of gritty dramas coming back for more'
+          return 'SHOWTIME Originals like BILLIONS, THE CHI and CITY ON A HILL bring unique characters to life and keep fans of gritty dramas coming back for more.'
           break;
         case 2: 
           return 'Fans of boundary-pushing comedy will love SHOWTIME Originals like SHAMELESS, BLACK MONDAY, DESUS AND MERO and more.'

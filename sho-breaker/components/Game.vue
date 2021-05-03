@@ -19,8 +19,15 @@ export default {
   async mounted() {
     const game = await import(/* webpackChunkName: "game" */ "@/static/js/game");
     this.downloaded = true;
+    
+    const urlString = window.location.search;
+    const urlParams = new URLSearchParams(urlString)
+    var roundParam = urlParams.get('round')
+    
     this.$nextTick(() => {
       this.gameInstance = game.launch(this.containerId);
+        console.log('round:' + roundParam)
+        this.round = roundParam !== null ? parseInt(roundParam) : 1
     });
   },
   created(){
