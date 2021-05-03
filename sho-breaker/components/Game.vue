@@ -63,4 +63,7 @@ canvas{
   border-left:1px solid #444;
   border-right:1px solid #444;
 }
+#level-one>canvas {
+  border:1px solid white;
+}
 </style>

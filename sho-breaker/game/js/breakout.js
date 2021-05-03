@@ -100,6 +100,9 @@ export default class Breakout extends Scene {
         this.physics.world.setBoundsCollision(true, true, true, false);
         // Adding background image
         this.add.tileSprite(300, 200, 600, 1100, "background");
+        let canvas = document.querySelector('canvas');
+        canvas.style.borderLeft = '4px double rgb(84 16 14)'
+        canvas.style.borderRight = '4px double rgb(84 16 14)'
 
         // random image behind the bricks
         if (this.round === 1) {
