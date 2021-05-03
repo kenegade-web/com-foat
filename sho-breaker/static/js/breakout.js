@@ -12,7 +12,7 @@ import yellow from "../assets/img/yellowbrick.svg";
 
 
 import hiddenImgOne from "../assets/img/hidden-img-one.jpg";
-import hiddenImgTwo from "../assets/img/hidden-img-two.jpg";
+import hiddenImgTwo from "../assets/img/hidden-img-2.jpg";
 import hiddenImgThree from "../assets/img/hidden-img-three.jpg";
 import hiddenImgFour from "../assets/img/hidden-img-four.png";
 import hiddenImgFive from "../assets/img/hidden-img-five.png";
