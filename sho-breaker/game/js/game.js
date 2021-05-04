@@ -1,5 +1,5 @@
 import Phaser from 'phaser'
-import Breakout from './breakout2'
+import Breakout from './breakout'
 
 
 function launch(containerId) {
