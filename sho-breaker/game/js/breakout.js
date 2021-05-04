@@ -431,7 +431,7 @@ export default class Breakout extends Scene {
             },
             offset: {
                 top: 50,
-                left: 110,
+                left: 109,
             },
             padding: 0,
             color: {
