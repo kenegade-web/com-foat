@@ -20,7 +20,6 @@ export default {
     const game = await import("@/static/js/game");
     this.downloaded = true;
     
-    
     const urlString = window.location.search;
     const urlParams = new URLSearchParams(urlString)
     var roundParam = urlParams.get('round')
