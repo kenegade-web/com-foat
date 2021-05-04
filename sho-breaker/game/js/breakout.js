@@ -437,7 +437,7 @@ export default class Breakout extends Scene {
             color: {
                 first: ["black", "red", "red", "red", "red", "black"],
                 second: ["black", "black", "gray", "gray", "black", "black"],
-                third: ["red", "black", "grey", "grey", "black", "red"],
+                third: ["red", "black", "gray", "gray", "black", "red"],
                 fourth: ["red", "gray", "black", "black", "gray", "red"],
                 fifth: ["red", "gray", "black", "black", "gray", "red"],
                 sixth: ["red", "black", "black", "black", "black", "red"],
