@@ -31,7 +31,7 @@ export default {
     });
   },
   created(){
-    document.addEventListener('gameEvent', this.gameEvent, false);
+    document.addEventListener('gameEvent', this.gameEvent, false); 
   },
   destroyed() {
     this.gameInstance.destroy(false);
