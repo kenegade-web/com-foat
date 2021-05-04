@@ -17,7 +17,7 @@ export default {
     };
   },
   async mounted() {
-    const game = await import(/* webpackChunkName: "game" */ "@/static/js/game");
+    const game = await import("@/static/js/game");
     this.downloaded = true;
     
     const urlString = window.location.search;

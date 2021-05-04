@@ -12,7 +12,7 @@ import yellow from "../assets/img/yellowbrick.svg";
 
 
 import hiddenImgOne from "../assets/img/hidden-img-one.jpg";
-import hiddenImg2 from "../assets/img/hidden-img-2.jpg";
+
 import hiddenImgThree from "../assets/img/hidden-img-three.jpg";
 import hiddenImgFour from "../assets/img/hidden-img-four.png";
 import hiddenImgFive from "../assets/img/hidden-img-five.png";
@@ -82,7 +82,7 @@ export default class Breakout extends Scene {
         this.load.image("background", background);
 
         this.load.image("hiddenImgOne", hiddenImgOne);
-        this.load.image("hiddenImg2", hiddenImg2);
+        this.load.image("hiddenImg2", "../game/assets/img/hidden-img-2.jpg");
         this.load.image("hiddenImgThree", hiddenImgThree);
         this.load.image("hiddenImgFour", hiddenImgFour);
         this.load.image("hiddenImgFive", hiddenImgFive);
