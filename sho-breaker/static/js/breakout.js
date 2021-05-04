@@ -12,7 +12,7 @@ import yellow from "../assets/img/yellowbrick.svg";
 
 
 import hiddenImgOne from "../assets/img/hidden-img-one.jpg";
-import hiddenImgTwo from "../assets/img/hidden-img-2.jpg";
+import hiddenImg2 from "../assets/img/hidden-img-2.jpg";
 import hiddenImgThree from "../assets/img/hidden-img-three.jpg";
 import hiddenImgFour from "../assets/img/hidden-img-four.png";
 import hiddenImgFive from "../assets/img/hidden-img-five.png";
@@ -82,7 +82,7 @@ export default class Breakout extends Scene {
         this.load.image("background", background);
 
         this.load.image("hiddenImgOne", hiddenImgOne);
-        this.load.image("hiddenImgTwo", hiddenImgTwo);
+        this.load.image("hiddenImg2", hiddenImg2);
         this.load.image("hiddenImgThree", hiddenImgThree);
         this.load.image("hiddenImgFour", hiddenImgFour);
         this.load.image("hiddenImgFive", hiddenImgFive);
@@ -109,7 +109,7 @@ export default class Breakout extends Scene {
         if (this.round === 1) {
             this.hiddenImage = [
                 "hiddenImgOne",
-                "hiddenImgTwo",
+                "hiddenImg2",
                 "hiddenImgThree",
             ];
             let img = Math.floor(Math.random() * this.hiddenImage.length);
