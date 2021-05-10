@@ -62,7 +62,7 @@ export default class Breakout extends Scene {
     preload() {
         this.load.image("ball", ball);
 
-        this.load.svg("paddle", paddle);
+        // this.load.svg("paddle", '../assets/img/paddle.svg');
         // this.load.svg("yellow", "../assets/img/yellowbrick.svg");
         // this.load.svg("gray", "../assets/img/graybrick.svg");
         // this.load.svg("red", "../assets/img/redbrick.svg");
@@ -71,6 +71,7 @@ export default class Breakout extends Scene {
         // this.load.svg("blue", "../assets/img/bluebrick.svg");
         // this.load.svg("black", "../assets/img/blackbrick.svg");
 
+        this.load.svg("paddle", '../game/assets/img/paddle.svg');
         this.load.svg("yellow", "../game/assets/img/yellowbrick.svg");
         this.load.svg("gray", "../game/assets/img/graybrick.svg");
         this.load.svg("red", "../game/assets/img/redbrick.svg");

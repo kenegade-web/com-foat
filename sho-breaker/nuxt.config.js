@@ -17,7 +17,7 @@ export default {
                 hid: 'description',
                 name: 'description',
                 content: "The Future Of Awesome Tour Online | ShoBreaker",
-            },
+            }
         ],
         link: [{ rel: 'icon', type: 'image/x-icon', href: 'favicon.ico' }],
         script: [{

@@ -10,6 +10,11 @@
           // background-image: url('~@imgs/bg_674204638.jpg');
       }
       
+      svg {
+          height: 100%;
+          width: 100%;
+      }
+      
       .bg-xfinity-blue {
           background: $blue;
       }

@@ -18,7 +18,7 @@ export default {
   },
   async mounted() {
     const game = await import("@/static/js/game");
-    this.downloaded = true;
+    this.downloaded = true; 
     
     const urlString = window.location.search;
     const urlParams = new URLSearchParams(urlString)
