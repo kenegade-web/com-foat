@@ -24,6 +24,11 @@ html {
   margin: 0;
 }
 
+body {
+  background: #000000;
+  background: linear-gradient(to top, #ffffff 0%, #e0e0e0 100%);
+}
+
 .button--green {
   display: inline-block;
   border-radius: 4px;
