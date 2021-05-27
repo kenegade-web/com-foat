@@ -1,0 +1,1 @@
+window.__NUXT__=(function(a){return {staticAssetsBase:"\u002Facronym-game\u002Fgame\u002F_nuxt\u002Fstatic\u002F1622138875",layout:"default",error:a,state:{},serverRendered:true,routePath:"\u002F",config:{_app:{basePath:"\u002Facronym-game\u002Fgame\u002F",assetsPath:"\u002Facronym-game\u002Fgame\u002F_nuxt\u002F",cdnURL:a}}}}(null));
