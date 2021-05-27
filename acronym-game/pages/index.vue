@@ -197,6 +197,10 @@ button.btn:active {
   height: 100vh;
 }
 
+#bgvid video {
+  max-width: 150%;
+}
+
 /**/
 
 @keyframes gradient {
