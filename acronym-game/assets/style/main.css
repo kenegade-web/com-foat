@@ -1,5 +1,5 @@
 @import './fonts.css';
-
+@import './animations.css';
 @media (max-width: 1024px) {
   .game {
     height: 760px !important;

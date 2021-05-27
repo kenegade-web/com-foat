@@ -1,13 +1,20 @@
 <template>
   <div class="chances grid grid-cols-3 gap-1">
-    <span class="chance"><span class="material-icons">favorite</span></span>
-    <span class="chance"><span class="material-icons">favorite</span></span>
-    <span class="chance"><span class="material-icons">favorite</span></span>
+    <span v-for="(chance, i) in chances" :key="i" class="chance"
+      ><img src="@/assets/imgs/heart.svg" alt=""
+    /></span>
   </div>
 </template>
 
 <script>
-export default {}
+export default {
+  data() {
+    return {
+      heart: '@/assets/imgs/heart.svg',
+    }
+  },
+  props: ['chances'],
+}
 </script>
 
 <style scoped>
@@ -23,8 +30,8 @@ export default {}
   margin-left: 1rem;
 }
 
-.chance span {
-  font-size: 2.5rem;
-  margin-bottom: -3px;
+.chance img {
+  width: 2.5rem;
+  margin-bottom: -4px;
 }
 </style>

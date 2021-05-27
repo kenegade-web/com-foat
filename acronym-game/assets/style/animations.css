@@ -1,0 +1,49 @@
+.floating {
+  animation-name: floating;
+  animation-duration: 3s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  margin-left: 30px;
+  margin-top: 5px;
+}
+
+.floating-plane {
+  animation-name: floating-plane;
+  animation-duration: 8s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  margin-left: 30px;
+  margin-top: 5px;
+}
+
+.floating:nth-child(odd) {
+  animation-delay: 1.5s;
+}
+
+.floating:nth-child(3n + 0) {
+  animation-delay: 0.75s;
+}
+
+@keyframes floating {
+  0% {
+    transform: translate(0, 0px);
+  }
+  50% {
+    transform: translate(-1px, 5px);
+  }
+  100% {
+    transform: translate(0, -0px);
+  }
+}
+
+@keyframes floating-plane {
+  0% {
+    transform: rotate(3deg) translate(0, 0px);
+  }
+  50% {
+    transform: rotate(2deg) translate(0, 8px);
+  }
+  100% {
+    transform: rotate(3deg) translate(0, -0px);
+  }
+}

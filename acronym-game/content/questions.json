@@ -1,7 +1,10 @@
 {
   "questions": {
-    "q0": "sos",
-    "a1": "",
-    "a2": ""
+    "word01": {
+      "q0": "omg",
+      "a1": "right answer",
+      "a2": "wrong answer",
+      "aa": "right answer"
+    }
   }
 }

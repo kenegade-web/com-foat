@@ -1,17 +1,26 @@
 <template>
   <div class="meter-border">
     <div class="meter grid grid-cols-10 gap-1">
-      <span class="active" /><span class="active" /><span class="active" /><span
-        class="active"
-      /><span class="active" /><span
-        class="active"
-      /><span /><span /><span /><span />
+      <span v-for="step in progress" :key="step + random" class="active" /><span
+        v-for="(step, i) in 10 - progress"
+        :key="step * i"
+      />
     </div>
   </div>
 </template>
 
 <script>
-export default {}
+export default {
+  props: ['progress'],
+  data() {
+    return {}
+  },
+  computed: {
+    random() {
+      return Math.random()
+    },
+  },
+}
 </script>
 
 <style scoped>

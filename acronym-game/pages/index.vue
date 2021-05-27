@@ -3,28 +3,86 @@
     <div class="game">
       <div class="game-grid grid grid-cols-4 gap-4 text-white">
         <span class="col-span-2">
-          <Meter />
+          <Meter :progress="progress" />
         </span>
         <span class="col-span-2">
-          <Chances />
+          <Chances :chances="chances" />
         </span>
-        <span class="current-word col-span-4">SOS</span>
+        <span class="current-word col-span-4">
+          <span
+            v-for="letter in question"
+            :key="letter"
+            class="floating letter"
+            >{{ letter }}</span
+          ></span
+        >
         <span class="option-1 col-span-4 lg:col-span-2"
-          ><button class="btn bg-gradient">save our ship</button></span
+          ><button
+            @click="handleClick"
+            class="btn bg-gradient"
+            :class="answer.a1"
+          >
+            {{ answer.a1 }}
+          </button></span
         >
         <span class="option-2 col-span-4 lg:col-span-2"
-          ><button class="btn bg-gradient">show over soon</button></span
+          ><button
+            @click="handleClick"
+            class="btn bg-gradient"
+            :class="answer.a2"
+          >
+            {{ answer.a2 }}
+          </button></span
         >
       </div>
-      <div class="game-bg-gradient"></div>
+      <!-- <div class="game-bg-gradient"></div> -->
+      <div id="bgvid">
+        <video playsinline="" autoplay="" loop="" muted="" nocontrols="">
+          <source
+            src="https://brand.xfinity.com/video/color-blend.mp4"
+            type="video/mp4"
+          />
+        </video>
+      </div>
       <div class="game-bg-tile"></div>
-      <div class="game-bg-plane"></div>
+      <div class="game-bg-plane floating-plane"></div>
     </div>
   </div>
 </template>
 
 <script>
-export default {}
+import json from '../content/questions.json'
+export default {
+  data() {
+    return {
+      question: json.questions.word01.q0.split(''),
+      answer: json.questions.word01,
+      chances: 3,
+      progress: 4,
+    }
+  },
+  methods: {
+    handleClick(event) {
+      if (event.srcElement.className.includes(this.answer.aa)) {
+        console.log('correct')
+        if (this.progress < 10) {
+          this.progress++
+        } else if (this.progress === 10) {
+          // change level (colors / patterns) reset to 0
+          this.progress = 0
+        }
+      } else {
+        console.log('incorrect')
+        if (this.chances > 0) {
+          this.chances--
+        } else if (this.chances === 0) {
+          // end game ?
+          this.chances = 3
+        }
+      }
+    },
+  },
+}
 </script>
 
 <style>
@@ -48,6 +106,9 @@ export default {}
   font-size: 15rem;
   letter-spacing: 0.5rem;
   text-shadow: 4px 4px 8px rgb(21 28 83 / 50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .game {
@@ -87,7 +148,7 @@ export default {}
 }
 
 .game-bg-tile {
-  background: url('https://assets.codepen.io/272923/bg0.png') repeat 0 0;
+  background: url('@/assets/imgs/texture.png') repeat 0 0;
   background-size: 100px;
   animation: bg-scrolling 10s infinite;
   animation-timing-function: linear;
@@ -125,6 +186,18 @@ button.btn:active {
   display: flex;
   justify-content: flex-end;
   margin-right: 5%;
+}
+
+.letter {
+  display: block;
+}
+
+#bgvid {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
 }
 
 /**/
