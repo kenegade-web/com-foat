@@ -150,7 +150,7 @@ export default {
   animation: bg-scrolling 10s infinite;
   animation-timing-function: linear;
   width: 100%;
-  opacity: 15%;
+  opacity: 0.15;
   transform: rotate(20deg);
 }
 
