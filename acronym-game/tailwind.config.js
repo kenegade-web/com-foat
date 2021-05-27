@@ -44,6 +44,17 @@ module.exports = {
         'bg-red-900': '#c53030',
       },
     },
+    screens: {
+      sm: '640px',
+
+      md: '768px',
+
+      lg: '1024px',
+
+      xl: '1150px',
+
+      '2xl': '1150px',
+    },
   },
   variants: {
     height: ['responsive', 'hover', 'focus'],

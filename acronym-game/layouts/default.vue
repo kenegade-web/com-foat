@@ -25,8 +25,7 @@ html {
 }
 
 body {
-  background: #000000;
-  background: linear-gradient(to top, #ffffff 0%, #e0e0e0 100%);
+  background: linear-gradient(to top, #000000 0%, #080808 100%);
 }
 
 .button--green {

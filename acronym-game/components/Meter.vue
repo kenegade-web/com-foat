@@ -1,5 +1,5 @@
 <template>
-  <div class="meter-border">
+  <div class="meter-border floating-hud">
     <div class="meter grid grid-cols-10 gap-1">
       <span v-for="step in progress" :key="step + random" class="active" /><span
         v-for="(step, i) in 10 - progress"

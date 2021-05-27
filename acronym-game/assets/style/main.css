@@ -1,13 +1,61 @@
 @import './fonts.css';
 @import './animations.css';
-@media (max-width: 1024px) {
+@media (max-width: 1150px) {
   .game {
     height: 760px !important;
   }
-}
-
-@media (max-width: 1280px) {
   button.btn {
     letter-spacing: 0.01rem !important;
+  }
+  .meter-border {
+    width: 80% !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .current-word {
+    font-size: 11rem !important;
+    letter-spacing: 0 !important;
+  }
+
+  .meter-border {
+    height: 70px !important;
+    width: 90% !important;
+  }
+
+  .meter {
+    height: 46px !important;
+  }
+
+  .chance {
+    width: 60px !important;
+    height: 60px !important;
+  }
+
+  .chance img {
+    width: 34px !important;
+    margin-bottom: -2px !important;
+  }
+
+  .game-bg-plane {
+    bottom: -110px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .current-word {
+    font-size: 10rem !important;
+  }
+
+  .meter-border {
+    width: 100% !important;
+  }
+
+  #bgvid video {
+    max-width: 200% !important;
+  }
+
+  .game-bg-plane {
+    bottom: -80px !important;
   }
 }

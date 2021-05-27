@@ -16,7 +16,7 @@
             >{{ letter }}</span
           ></span
         >
-        <span class="option-1 col-span-4 lg:col-span-2"
+        <span class="option-1 col-span-4 2xl:col-span-2"
           ><button
             @click="handleClick"
             class="btn bg-gradient"
@@ -25,7 +25,7 @@
             {{ answer.a1 }}
           </button></span
         >
-        <span class="option-2 col-span-4 lg:col-span-2"
+        <span class="option-2 col-span-4 2xl:col-span-2"
           ><button
             @click="handleClick"
             class="btn bg-gradient"
@@ -42,7 +42,7 @@
         </video>
       </div>
       <div class="game-bg-tile"></div>
-      <div class="game-bg-plane floating-plane"></div>
+      <div class="game-bg-plane"></div>
     </div>
   </div>
 </template>
@@ -93,8 +93,7 @@ export default {
 }
 
 .container {
-  background: #232323;
-  background: linear-gradient(to bottom, #ffffff 0%, #e0e0e0 100%);
+  background: linear-gradient(to bottom, #111111 0%, #121212 100%);
 }
 
 .current-word {
@@ -111,7 +110,7 @@ export default {
 .game {
   height: 680px;
   width: 100%;
-  margin: 1rem;
+  margin: 3rem;
   position: relative;
   overflow: hidden;
   border-radius: 8px;
@@ -187,6 +186,7 @@ button.btn:active {
 
 .letter {
   display: block;
+  margin: 0 15px;
 }
 
 #bgvid {

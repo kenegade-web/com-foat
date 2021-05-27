@@ -1,5 +1,5 @@
 <template>
-  <div class="chances grid grid-cols-3 gap-1">
+  <div class="chances grid grid-cols-3 gap-1 floating">
     <span v-for="(chance, i) in chances" :key="i" class="chance"
       ><img src="@/assets/imgs/heart.svg" alt=""
     /></span>
