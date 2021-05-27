@@ -38,10 +38,7 @@
       <!-- <div class="game-bg-gradient"></div> -->
       <div id="bgvid">
         <video playsinline="" autoplay="" loop="" muted="" nocontrols="">
-          <source
-            src="https://brand.xfinity.com/video/color-blend.mp4"
-            type="video/mp4"
-          />
+          <source src="@/assets/imgs/color-blend.mp4" type="video/mp4" />
         </video>
       </div>
       <div class="game-bg-tile"></div>
