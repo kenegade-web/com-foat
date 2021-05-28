@@ -84,7 +84,7 @@ export default {
       this.showModal = false
       this.$refs.gameComponent.round !== 3 ? this.nextRound() : this.gameOver()
       this.$refs.modal.round++
-    },  
+    },
     nextRound(){
       this.$refs.gameComponent.gameInstance.scene.getScenes()[0].resetLevel()
     },
@@ -93,6 +93,7 @@ export default {
       this.isGame = false
       this.$nextTick(() => {
         this.$refs.introOutro.stage = 3
+        xurealEX.gameEventOver(this.score);
       })
     },
     showSlides(n) {

@@ -18,14 +18,15 @@ export default {
   },
   async mounted() {
     const game = await import("@/static/js/game");
-    this.downloaded = true; 
-    
+    this.downloaded = true;
+
     const urlString = window.location.search;
     const urlParams = new URLSearchParams(urlString)
     var roundParam = urlParams.get('round')
-    
+
     this.$nextTick(() => {
       this.gameInstance = game.launch(this.containerId);
+        xurealEX.gameEventStart();
         console.log('round:' + roundParam)
         this.round = roundParam !== null ? parseInt(roundParam) : 1
     });
@@ -36,7 +37,7 @@ export default {
   destroyed() {
     this.gameInstance.destroy(false);
   },
-  methods:{ 
+  methods:{
     gameEvent(event){
       console.log(event.detail)
       switch(event.detail.name){
