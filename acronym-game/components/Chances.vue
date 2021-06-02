@@ -1,7 +1,7 @@
 <template>
   <div class="chances grid grid-cols-3 gap-1 floating">
-    <span v-for="(chance, i) in chances" :key="i" class="chance"
-      ><img src="@/assets/imgs/heart.svg" alt=""
+    <span v-for="(chance, i) in chances" :key="i" class="chance remove"
+      ><img src="@/assets/imgs/svg/heart.svg" alt=""
     /></span>
   </div>
 </template>
@@ -10,7 +10,7 @@
 export default {
   data() {
     return {
-      heart: '@/assets/imgs/heart.svg',
+      heart: '@/assets/imgs/svg/heart.svg',
     }
   },
   props: ['chances'],

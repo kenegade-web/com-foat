@@ -9,10 +9,8 @@ export default {
     ],
     link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
   },
-
   // Global CSS: https://go.nuxtjs.dev/config-css
-  css: ['@/assets/style/main.css'],
-
+  css: ['@/assets/style/main.scss'],
   // Plugins to run before rendering page: https://go.nuxtjs.dev/config-plugins
   plugins: [],
 
@@ -26,9 +24,9 @@ export default {
     // https://go.nuxtjs.dev/tailwindcss
     '@nuxtjs/tailwindcss',
   ],
-  router: {
-    base: '/acronym-game/game',
-  },
+  // router: {
+  //   base: '/acronym-game/game',
+  // },
   // Modules: https://go.nuxtjs.dev/config-modules
   modules: [
     // https://go.nuxtjs.dev/axios
@@ -57,7 +55,5 @@ export default {
       require('tailwindcss')('./tailwind.config.js'),
       require('autoprefixer'),
     ],
-
-    css: ['@/assets/scss/main.scss'],
   },
 }

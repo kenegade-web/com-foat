@@ -1,6 +1,4 @@
-@import './fonts.css';
-@import './animations.css';
-@media (max-width: 1150px) {
+@media (max-width: 1200px) {
   .game {
     height: 760px !important;
   }
@@ -9,6 +7,12 @@
   }
   .meter-border {
     width: 80% !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .game {
+    margin: 1.25rem !important;
   }
 }
 
@@ -25,6 +29,7 @@
 
   .meter {
     height: 46px !important;
+    width: 95% !important;
   }
 
   .chance {
@@ -47,12 +52,16 @@
     font-size: 10rem !important;
   }
 
+  .game {
+    min-width: 555px !important;
+  }
+
   .meter-border {
     width: 100% !important;
   }
 
-  #bgvid video {
-    max-width: 200% !important;
+  .game-bg-video video {
+    max-width: 220% !important;
   }
 
   .game-bg-plane {

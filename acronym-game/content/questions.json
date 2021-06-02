@@ -1,10 +1,10 @@
 {
   "questions": {
-    "word01": {
-      "q0": "omg",
-      "a1": "right answer",
-      "a2": "wrong answer",
-      "aa": "right answer"
+    "A001": {
+      "word": "omg",
+      "option1": "right answer",
+      "option2": "wrong answer",
+      "answer": "right answer"
     }
   }
 }

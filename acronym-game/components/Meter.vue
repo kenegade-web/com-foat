@@ -1,9 +1,13 @@
 <template>
   <div class="meter-border floating-hud">
     <div class="meter grid grid-cols-10 gap-1">
-      <span v-for="step in progress" :key="step + random" class="active" /><span
-        v-for="(step, i) in 10 - progress"
-        :key="step * i"
+      <span v-for="(step, i) in 10" :key="step * i" />
+    </div>
+    <div class="meter grid grid-cols-10 gap-1">
+      <span
+        v-for="step in progress"
+        :key="step + random"
+        class="active remove"
       />
     </div>
   </div>
@@ -11,7 +15,12 @@
 
 <script>
 export default {
-  props: ['progress'],
+  props: {
+    progress: {
+      type: Number,
+      default: 0,
+    },
+  },
   data() {
     return {}
   },
@@ -35,9 +44,10 @@ export default {
 
 .meter {
   height: 72px;
-  width: 100%;
+  width: 96%;
   overflow: hidden;
   border-radius: 40px;
+  position: absolute;
 }
 
 .meter span {

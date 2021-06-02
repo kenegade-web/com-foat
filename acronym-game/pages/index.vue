@@ -1,49 +1,42 @@
 <template>
-  <div class="container">
-    <div class="game">
-      <div class="game-grid grid grid-cols-4 gap-4 text-white">
-        <span class="col-span-2">
-          <Meter :progress="progress" />
-        </span>
-        <span class="col-span-2">
-          <Chances :chances="chances" />
-        </span>
-        <span class="current-word col-span-4">
-          <span
-            v-for="letter in question"
-            :key="letter"
-            class="floating letter"
-            >{{ letter }}</span
-          ></span
-        >
-        <span class="option-1 col-span-4 2xl:col-span-2"
-          ><button
-            @click="handleClick"
-            class="btn bg-gradient"
-            :class="answer.a1"
-          >
-            {{ answer.a1 }}
-          </button></span
-        >
-        <span class="option-2 col-span-4 2xl:col-span-2"
-          ><button
-            @click="handleClick"
-            class="btn bg-gradient"
-            :class="answer.a2"
-          >
-            {{ answer.a2 }}
-          </button></span
-        >
-      </div>
-      <!-- <div class="game-bg-gradient"></div> -->
-      <div id="bgvid">
-        <video playsinline="" autoplay="" loop="" muted="" nocontrols="">
-          <source src="@/assets/imgs/color-blend.mp4" type="video/mp4" />
-        </video>
-      </div>
-      <div class="game-bg-tile"></div>
-      <div class="game-bg-plane"></div>
+  <div class="game">
+    <div class="game-grid grid grid-cols-4 gap-4 text-white">
+      <span class="col-span-2">
+        <Meter :progress="progress" />
+      </span>
+      <span class="col-span-2">
+        <Chances :chances="chances" />
+      </span>
+      <span class="current-word col-span-4">
+        <span v-for="letter in letters" :key="letter" class="floating letter">{{
+          letter
+        }}</span></span
+      >
+      <span class="option-1 col-span-4 2xl:col-span-2"
+        ><button
+          class="btn gradient floating-buttons"
+          :class="word.option1"
+          @click="handleClick"
+          v-text="word.option1"
+        ></button
+      ></span>
+      <span class="option-2 col-span-4 2xl:col-span-2"
+        ><button
+          class="btn gradient floating-buttons"
+          :class="word.option2"
+          @click="handleClick"
+          v-text="word.option2"
+        ></button
+      ></span>
     </div>
+    <div class="game-bg-video">
+      <video playsinline="" autoplay="" loop="" muted="" nocontrols="">
+        <source src="@/assets/imgs/color-blend.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="game-bg-tile"></div>
+    <div class="game-bg-plane floating-plane"></div>
+    <FunShapes :is-active="isActive" :current-shape="currentShape" />
   </div>
 </template>
 
@@ -52,23 +45,72 @@ import json from '../content/questions.json'
 export default {
   data() {
     return {
-      question: json.questions.word01.q0.split(''),
-      answer: json.questions.word01,
+      word: json.questions.A001,
+      letters: json.questions.A001.word.split(''),
       chances: 3,
       progress: 4,
+      level: 0,
+      shapes: [
+        'square',
+        'circle',
+        'hexagon',
+        'pentagon',
+        'triangle',
+        'star',
+        'parallelogram',
+        'diamond',
+        'polygon',
+        'right-angle',
+      ],
+      currentShape: 'sqaure',
+      isActive: false,
     }
   },
   methods: {
     handleClick(event) {
-      if (event.srcElement.className.includes(this.answer.aa)) {
-        console.log('correct')
+      /* TODO: move most to FunShapes */
+      const allFloats = this.$el.querySelectorAll('.game-bg-shapes li.pause')
+      const video = this.$el.querySelector('.game-bg-video video')
+      const eventClass = event.srcElement.className
+
+      if (eventClass.includes(this.word.answer)) {
+        // if class name matches correct answer = correct
         if (this.progress < 10) {
           this.progress++
         } else if (this.progress === 10) {
           // change level (colors / patterns) reset to 0
+          this.isActive = !this.isActive
+          // if last shape in array / restart shapes
+          this.currentShape === 'right-angle' ? (this.level = 0) : this.level++
+          // reset progress ?
           this.progress = 0
+          // speed up video
+          video.playbackRate = 8
+          // this aint right
+          this.currentShape = this.shapes[this.level]
+          // chang eto isActive ?
+          allFloats.forEach((float) => {
+            float.style.animationPlayState = 'running'
+            float.style.animationIterationCount = '1'
+          })
+          // video speed slow down
+          setTimeout(() => {
+            video.playbackRate = 3
+          }, 5000)
+          setTimeout(() => {
+            video.playbackRate = 2
+          }, 10000)
+          // reset
+          setTimeout(() => {
+            allFloats.forEach((float) => {
+              this.isActive = false
+              float.style.animationPlayState = 'paused'
+              video.playbackRate = 1
+            })
+          }, 15500)
         }
       } else {
+        // incorrect
         console.log('incorrect')
         if (this.chances > 0) {
           this.chances--
@@ -83,19 +125,6 @@ export default {
 </script>
 
 <style>
-.container {
-  margin: 0 auto;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-}
-
-.container {
-  background: linear-gradient(to bottom, #111111 0%, #121212 100%);
-}
-
 .current-word {
   font-family: 'XfinityBrownWeb Bold Web', sans-serif;
   text-transform: uppercase;
@@ -110,10 +139,12 @@ export default {
 .game {
   height: 680px;
   width: 100%;
-  margin: 3rem;
+  margin: 2.5rem 5rem;
   position: relative;
   overflow: hidden;
   border-radius: 8px;
+  box-shadow: 0 0 60px 30px rgb(226 226 226 / 20%),
+    0 0 100px 60px rgb(0 128 255 / 25%), 0 0 120px 90px rgb(0 255 255 / 25%);
 }
 
 .game-grid {
@@ -123,7 +154,6 @@ export default {
   height: 100%;
 }
 
-.game-bg-gradient,
 .game-bg-tile {
   top: 0px;
   right: 0px;
@@ -133,16 +163,6 @@ export default {
   height: 100%;
 }
 
-.game-bg-gradient {
-  background: linear-gradient(130deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
-  background-size: 400% 400%;
-  animation: gradient 120s ease infinite;
-}
-
-.bg-gradient {
-  background: linear-gradient(180deg, #0853b4, #1765cc);
-}
-
 .game-bg-tile {
   background: url('@/assets/imgs/texture.png') repeat 0 0;
   background-size: 100px;
@@ -150,7 +170,7 @@ export default {
   animation-timing-function: linear;
   width: 100%;
   opacity: 0.15;
-  transform: rotate(20deg);
+  transform: rotate(4deg);
 }
 
 .game-bg-plane {
@@ -165,8 +185,7 @@ export default {
   box-shadow: -4px -4px 20px rgb(21 28 83 / 20%);
 }
 
-button.btn,
-button.btn:active {
+button.btn {
   font-size: 2.6rem;
   font-weight: bold;
   letter-spacing: 0.05em;
@@ -176,6 +195,14 @@ button.btn:active {
   margin-bottom: 1rem;
   border-radius: 10px;
   width: 90%;
+}
+
+.gradient {
+  background: linear-gradient(180deg, #0853b4, #1765cc);
+}
+
+button:focus {
+  outline: none;
 }
 
 .chances {
@@ -189,7 +216,7 @@ button.btn:active {
   margin: 0 15px;
 }
 
-#bgvid {
+.game-bg-video {
   position: absolute;
   left: 0;
   top: 0;
@@ -197,27 +224,7 @@ button.btn:active {
   height: 100vh;
 }
 
-#bgvid video {
+.game-bg-video video {
   max-width: 150%;
-}
-
-/**/
-
-@keyframes gradient {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-@keyframes bg-scrolling {
-  0% {
-    background-position: 100px 100px;
-  }
 }
 </style>

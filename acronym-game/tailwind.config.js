@@ -51,9 +51,9 @@ module.exports = {
 
       lg: '1024px',
 
-      xl: '1150px',
+      xl: '1200px',
 
-      '2xl': '1150px',
+      '2xl': '1200px',
     },
   },
   variants: {
