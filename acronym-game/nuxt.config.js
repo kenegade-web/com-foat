@@ -24,9 +24,9 @@ export default {
     // https://go.nuxtjs.dev/tailwindcss
     '@nuxtjs/tailwindcss',
   ],
-  // router: {
-  //   base: '/acronym-game/game',
-  // },
+  router: {
+    base: '/acronym-game/game',
+  },
   // Modules: https://go.nuxtjs.dev/config-modules
   modules: [
     // https://go.nuxtjs.dev/axios
