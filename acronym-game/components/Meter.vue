@@ -1,5 +1,5 @@
 <template>
-  <div class="meter-border floating-hud">
+  <div class="meter-border floating-hud" :class="{ ping: streak }">
     <div class="meter grid grid-cols-10 gap-1">
       <span v-for="(step, i) in 10" :key="step * i" />
     </div>
@@ -20,6 +20,7 @@ export default {
       type: Number,
       default: 0,
     },
+    streak: Boolean,
   },
   data() {
     return {}

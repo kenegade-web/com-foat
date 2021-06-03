@@ -1,8 +1,8 @@
 <template>
   <div class="game">
-    <div class="game-grid grid grid-cols-4 gap-4 text-white">
+    <div class="game-grid grid grid-cols-4 text-white">
       <span class="col-span-2">
-        <Meter :progress="progress" />
+        <Meter :progress="progress" :streak="streak" />
       </span>
       <span class="col-span-2">
         <Chances :chances="chances" />
@@ -35,7 +35,13 @@
       </video>
     </div>
     <div class="game-bg-tile"></div>
-    <div class="game-bg-plane floating-plane"></div>
+    <div class="game-bg-plane floating-plane">
+      <transition name="fade">
+        <span v-show="streak" class="message">
+          <span class="message-scroll">{{ streakText.repeat(12) }}</span>
+        </span>
+      </transition>
+    </div>
     <FunShapes :is-active="isActive" :current-shape="currentShape" />
   </div>
 </template>
@@ -50,6 +56,10 @@ export default {
       chances: 3,
       progress: 4,
       level: 0,
+      streak: false,
+      streakText: 'your on a streak! ... points are doubled! ... ',
+      currentShape: 'sqaure',
+      isActive: false,
       shapes: [
         'square',
         'circle',
@@ -62,8 +72,6 @@ export default {
         'polygon',
         'right-angle',
       ],
-      currentShape: 'sqaure',
-      isActive: false,
     }
   },
   mounted() {
@@ -83,6 +91,7 @@ export default {
         if (this.progress < 10) {
           this.progress++
         } else if (this.progress === 10) {
+          this.streak = true
           this.isActive = !this.isActive
           this.progress = 0
           // release the balloons!
@@ -99,6 +108,9 @@ export default {
           setTimeout(() => {
             video.playbackRate = 1
           }, 5000)
+          setTimeout(() => {
+            this.streak = false
+          }, 15000)
         }
       } else {
         // incorrect
@@ -240,5 +252,39 @@ button:focus {
 
 .game-bg-video video {
   max-width: 150%;
+}
+
+.message {
+  position: relative;
+  top: -42px;
+  overflow-x: hidden;
+  border: 4px solid white;
+  border-left: 0;
+  border-right: 0;
+  transform: rotate(3deg);
+}
+
+.message-scroll {
+  position: absolute;
+  font-size: 2rem;
+  line-height: 2.5rem;
+  text-transform: uppercase;
+  font-weight: bold;
+  font-style: italic;
+  white-space: nowrap;
+  will-change: transform;
+  color: #fff;
+  animation: marquee 38s linear infinite;
+  text-shadow: 4px 4px 12px rgb(21 28 83 / 35%);
+  background: rgb(6 72 158 / 30%);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
 }
 </style>
