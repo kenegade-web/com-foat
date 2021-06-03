@@ -66,48 +66,39 @@ export default {
       isActive: false,
     }
   },
+  mounted() {
+    this.handleShapes()
+  },
   methods: {
     handleClick(event) {
-      /* TODO: move most to FunShapes */
-      const allFloats = this.$el.querySelectorAll('.game-bg-shapes li.pause')
+      // TODO: move to FunShapes
+      const allPausedShapes = this.$el.querySelectorAll(
+        '.game-bg-shapes li.pause'
+      )
       const video = this.$el.querySelector('.game-bg-video video')
       const eventClass = event.srcElement.className
 
       if (eventClass.includes(this.word.answer)) {
-        // if class name matches correct answer = correct
+        // correct - if class name matches json correct answer
         if (this.progress < 10) {
           this.progress++
         } else if (this.progress === 10) {
-          // change level (colors / patterns) reset to 0
           this.isActive = !this.isActive
-          // if last shape in array / restart shapes
-          this.currentShape === 'right-angle' ? (this.level = 0) : this.level++
-          // reset progress ?
           this.progress = 0
-          // speed up video
-          video.playbackRate = 8
-          // this aint right
-          this.currentShape = this.shapes[this.level]
-          // chang eto isActive ?
-          allFloats.forEach((float) => {
+          // release the balloons!
+          allPausedShapes.forEach((float) => {
             float.style.animationPlayState = 'running'
             float.style.animationIterationCount = '1'
           })
-          // video speed slow down
+          // video speed up
+          video.playbackRate = 6
+          // video slow down
           setTimeout(() => {
             video.playbackRate = 3
+          }, 4000)
+          setTimeout(() => {
+            video.playbackRate = 1
           }, 5000)
-          setTimeout(() => {
-            video.playbackRate = 2
-          }, 10000)
-          // reset
-          setTimeout(() => {
-            allFloats.forEach((float) => {
-              this.isActive = false
-              float.style.animationPlayState = 'paused'
-              video.playbackRate = 1
-            })
-          }, 15500)
         }
       } else {
         // incorrect
@@ -115,9 +106,32 @@ export default {
         if (this.chances > 0) {
           this.chances--
         } else if (this.chances === 0) {
-          // end game ?
           this.chances = 3
         }
+      }
+    },
+    handleShapes() {
+      let index = 1
+      const allFirstShapes = this.$el.querySelectorAll(
+        '.game-bg-shapes li.first'
+      )
+      const allActiveShapes = this.$el.querySelectorAll(
+        '.game-bg-shapes li.active'
+      )
+      // on animation end
+      allActiveShapes[allActiveShapes.length - 1].onanimationend = () => {
+        // reset active
+        allFirstShapes.forEach((shape) => {
+          this.isActive = false
+          shape.classList.remove('active')
+        })
+        setTimeout(() => {
+          allFirstShapes.forEach((shape) => {
+            shape.classList.add('active')
+          })
+          // change current shape
+          this.currentShape = this.shapes[index++ % this.shapes.length]
+        }, 10)
       }
     },
   },
@@ -170,7 +184,7 @@ export default {
   animation-timing-function: linear;
   width: 100%;
   opacity: 0.15;
-  transform: rotate(4deg);
+  transform: rotate(6deg);
 }
 
 .game-bg-plane {

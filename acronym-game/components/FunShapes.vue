@@ -1,23 +1,9 @@
 <template>
   <ul class="game-bg-shapes">
-    <li :class="currentShape" class="active"></li>
-    <li :class="currentShape" class="active"></li>
-    <li :class="currentShape" class="active"></li>
-    <li :class="currentShape" class="active"></li>
-    <li :class="[{ active: isActive }, currentShape]" class="pause"></li>
-    <li :class="[{ active: isActive }, currentShape]" class="pause"></li>
-    <li :class="[{ active: isActive }, currentShape]" class="pause"></li>
-    <li :class="[{ active: isActive }, currentShape]" class="pause"></li>
-    <li :class="[{ active: isActive }, currentShape]" class="pause"></li>
-    <li :class="[{ active: isActive }, currentShape]" class="pause"></li>
-    <li :class="[{ active: isActive }, currentShape]" class="pause"></li>
-    <li :class="[{ active: isActive }, currentShape]" class="pause"></li>
-    <li :class="[{ active: isActive }, currentShape]" class="pause"></li>
-    <li :class="[{ active: isActive }, currentShape]" class="pause"></li>
-    <li :class="[{ active: isActive }, currentShape]" class="pause"></li>
-    <li :class="[{ active: isActive }, currentShape]" class="pause"></li>
-    <li :class="[{ active: isActive }, currentShape]" class="pause"></li>
-    <li :class="[{ active: isActive }, currentShape]" class="pause"></li>
+    <li :class="currentShape" class="active first"></li>
+    <li :class="currentShape" class="active first"></li>
+    <li :class="currentShape" class="active first"></li>
+    <li :class="currentShape" class="active first"></li>
     <li :class="[{ active: isActive }, currentShape]" class="pause"></li>
     <li :class="[{ active: isActive }, currentShape]" class="pause"></li>
     <li :class="[{ active: isActive }, currentShape]" class="pause"></li>

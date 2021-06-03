@@ -87,7 +87,7 @@
     transform: translateY(0);
   }
   100% {
-    transform: translateY(-900px) rotate(600deg);
+    transform: translateY(-1000px) rotate(600deg);
   }
 }
 
@@ -137,28 +137,24 @@
       width: 100px;
       height: 100px;
       animation-delay: 0s;
-      animation-duration: 50s;
     }
     &:nth-child(2) {
       left: 40%;
       width: 80px;
       height: 80px;
       animation-delay: 3s;
-      animation-duration: 30s;
     }
     &:nth-child(3) {
       left: 70%;
       width: 120px;
       height: 120px;
       animation-delay: 1s;
-      animation-duration: 25s;
     }
     &:nth-child(4) {
       left: 90%;
       width: 150px;
       height: 150px;
       animation-delay: 5s;
-      animation-duration: 40s;
     }
     /**/
     &:nth-child(5) {
@@ -186,7 +182,7 @@
       animation-play-state: paused;
     }
     &:nth-child(8) {
-      left: 80%;
+      left: 10%;
       width: 65px;
       height: 65px;
       animation-delay: 0.25s;
@@ -194,7 +190,7 @@
       animation-play-state: paused;
     }
     &:nth-child(9) {
-      left: 35%;
+      left: 25%;
       width: 95px;
       height: 95px;
       animation-delay: 0s;
@@ -234,7 +230,7 @@
       animation-play-state: paused;
     }
     &:nth-child(14) {
-      left: 82%;
+      left: 42%;
       width: 160px;
       height: 160px;
       animation-delay: 0.5s;
@@ -253,135 +249,16 @@
       left: 68%;
       width: 80px;
       height: 80px;
-      animation-delay: 1.5s;
-      animation-duration: 15s;
-      animation-play-state: paused;
-    }
-    &:nth-child(17) {
-      left: 58%;
-      width: 130px;
-      height: 130px;
-      animation-delay: 1.75s;
-      animation-duration: 18s;
-      animation-play-state: paused;
-    }
-    &:nth-child(18) {
-      left: 48%;
-      width: 100px;
-      height: 100px;
-      animation-delay: 1.25s;
-      animation-duration: 10s;
-      animation-play-state: paused;
-    }
-    &:nth-child(19) {
-      left: 0%;
-      width: 200px;
-      height: 200px;
       animation-delay: 0s;
-      animation-duration: 15s;
-      animation-play-state: paused;
-    }
-    &:nth-child(20) {
-      left: 28%;
-      width: 220px;
-      height: 220px;
-      animation-delay: 1s;
-      animation-duration: 5s;
-      animation-play-state: paused;
-    }
-
-    &:nth-child(21) {
-      left: -5%;
-      width: 80px;
-      height: 80px;
-      animation-delay: 2.5s;
-      animation-duration: 10s;
-      animation-play-state: paused;
-    }
-    &:nth-child(22) {
-      left: 0%;
-      width: 130px;
-      height: 130px;
-      animation-delay: 2.75s;
-      animation-duration: 8s;
-      animation-play-state: paused;
-    }
-    &:nth-child(23) {
-      left: 25%;
-      width: 160px;
-      height: 160px;
-      animation-delay: 2.25s;
-      animation-duration: 15s;
-      animation-play-state: paused;
-    }
-    &:nth-child(24) {
-      left: 5%;
-      width: 100px;
-      height: 100px;
-      animation-delay: 1s;
-      animation-duration: 10s;
-      animation-play-state: paused;
-    }
-    &:nth-child(25) {
-      left: 45%;
-      width: 80px;
-      height: 80px;
-      animation-delay: 1.5s;
-      animation-duration: 5s;
-      animation-play-state: paused;
-    }
-    &:nth-child(26) {
-      left: 55%;
-      width: 125px;
-      height: 125px;
-      animation-delay: 1s;
-      animation-duration: 5s;
-      animation-play-state: paused;
-    }
-    &:nth-child(27) {
-      left: 65%;
-      width: 190px;
-      height: 190px;
-      animation-delay: 2.5s;
-      animation-duration: 15s;
-      animation-play-state: paused;
-    }
-    &:nth-child(28) {
-      left: 70%;
-      width: 130px;
-      height: 130px;
-      animation-delay: 2.75s;
-      animation-duration: 18s;
-      animation-play-state: paused;
-    }
-    &:nth-child(29) {
-      left: 75%;
-      width: 140px;
-      height: 140px;
-      animation-delay: 2.25s;
-      animation-duration: 10s;
-      animation-play-state: paused;
-    }
-    &:nth-child(30) {
-      left: 80%;
-      width: 100px;
-      height: 100px;
-      animation-delay: 2.5s;
-      animation-duration: 15s;
+      animation-duration: 16s;
       animation-play-state: paused;
     }
   }
 }
 
-// @for $i from 5 through 40 {
-//   .game-bg-shapes li:nth-of-type(#{$i}) {
-//     animation-duration: $i * 5;
-//     transition-delay: random() + s;
-//     animation-delay: random() + s;
-//   }
-// }
 .game-bg-shapes li.active {
-  animation: release 20s infinite;
+  animation: release;
+  animation-duration: 18s;
   transition-timing-function: linear;
 }
 
