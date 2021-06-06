@@ -1,10 +1,88 @@
 {
-  "questions": {
-    "A001": {
-      "word": "omg",
-      "option1": "right answer",
-      "option2": "wrong answer",
-      "answer": "right answer"
+    "questions": {
+        "A001": {
+            "word": "BYOD",
+            "option1": "Bring Your Own Device",
+            "option2": "Bring Your Own Dog Day",
+            "answer": "Bring Your Own Device",
+            "category": "Corporate"
+        },
+        "A002": {
+            "word": "2p",
+            "option1": "2 person home",
+            "option2": "2 products",
+            "answer": "2 products",
+            "category": "Product"
+        },
+        "A003": {
+            "word": "D2D",
+            "option1": "Door to Door",
+            "option2": "2x Data",
+            "answer": "Door to Door",
+            "category": "Potpourri"
+        },
+        "A004": {
+            "word": "CCG",
+            "option1": "Computer Controlled GUI",
+            "option2": "Comcast Customer Guarantee",
+            "answer": "Comcast Customer Guarantee",
+            "category": "Potpourri"
+        },
+        "A005": {
+            "word": "AO",
+            "option1": "Additional Outlet",
+            "option2": "After Ours",
+            "answer": "Additional Outlet",
+            "category": "Technical"
+        },
+        "A006": {
+            "word": "3p",
+            "option1": "3rd party",
+            "option2": "3 products",
+            "answer": "3 products",
+            "category": "Product"
+        },
+        "A007": {
+            "word": "ACW",
+            "option1": "All-Comcast Wide",
+            "option2": "Average Call Wait",
+            "answer": "Average Call Wait",
+            "category": "Corporate"
+        },
+        "A008": {
+            "word": "BASIC",
+            "option1": "BAllance SYncronized Communication",
+            "option2": "Beginner's All-Purpose Symbolic Instruction Code",
+            "answer": "Beginner's All-Purpose Symbolic Instruction Code",
+            "category": "Technical"
+        },
+        "A009": {
+            "word": "BERT",
+            "option1": "Bit Error Rate Tester",
+            "option2": "An Orange Muppet",
+            "answer": "Bit Error Rate Tester",
+            "category": "Technical"
+        },
+        "A010": {
+            "word": "B1",
+            "option1": "Basic Cable",
+            "option2": "Bolt One",
+            "answer": "Basic Cable",
+            "category": "Product"
+        },
+        "A011": {
+            "word": "CIFA",
+            "option1": "Program for Travel Expenses",
+            "option2": "Central Integrated Finance Application",
+            "answer": "Program for Travel Expenses",
+            "category": "Corporate"
+        },
+        "A012": {
+            "word": "DL#",
+            "option1": "Designated Lease Number",
+            "option2": "Driver's License Number",
+            "answer": "Driver's License Number",
+            "category": "Potpourri"
+        }
     }
-  }
 }

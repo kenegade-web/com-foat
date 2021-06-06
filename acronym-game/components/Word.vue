@@ -1,0 +1,43 @@
+<template>
+    <span class="current-word col-span-4">
+        <span
+            v-for="(letter, i) in json[acronym].word.split('')"
+            :key="letter + i"
+            class="floating letter"
+            >{{ letter }}</span
+        >
+    </span>
+</template>
+
+<script>
+export default {
+    props: {
+        acronym: {
+            type: String,
+            default: 'A001',
+        },
+        json: {
+            type: Object,
+            default() {
+                return {}
+            },
+        },
+    },
+}
+</script>
+
+<style>
+.current-word {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 345px;
+    font-size: 15rem;
+    text-shadow: 4px 4px 8px rgb(21 28 83 / 50%);
+    overflow: hidden;
+}
+
+.current-word .letter {
+    margin: 0 5px 30px 5px;
+}
+</style>

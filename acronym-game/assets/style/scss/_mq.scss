@@ -1,0 +1,91 @@
+@media (max-width: 1200px) {
+    .game {
+        height: 760px !important;
+    }
+    button.btn {
+        letter-spacing: 0.01rem !important;
+    }
+    .meter-border {
+        width: 80% !important;
+    }
+}
+
+@media (max-width: 1024px) {
+    .current-word {
+        font-family: 'XfinityBrownWeb Bold Web', sans-serif;
+        font-size: 13rem !important;
+    }
+
+    .game {
+        margin: 1.25rem !important;
+    }
+
+    .intro-logo {
+        font-size: 6rem !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .current-word {
+        font-size: 11rem !important;
+    }
+
+    .intro-logo {
+        font-size: 5rem !important;
+    }
+
+    .meter-border {
+        height: 70px !important;
+        width: 90% !important;
+    }
+
+    .meter {
+        height: 46px !important;
+        width: 95% !important;
+    }
+
+    .chance {
+        width: 60px !important;
+        height: 60px !important;
+    }
+
+    .chance img {
+        width: 34px !important;
+        margin-bottom: -2px !important;
+    }
+
+    .game-bg-plane {
+        bottom: -110px !important;
+    }
+
+    button.btn {
+        font-size: 1.5rem !important;
+        line-height: 1.8rem !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .current-word {
+        font-size: 10rem !important;
+    }
+
+    .intro-logo {
+        font-size: 4rem !important;
+    }
+
+    .game {
+        min-width: 555px !important;
+    }
+
+    .meter-border {
+        width: 100% !important;
+    }
+
+    .game-bg-video video {
+        max-width: 220% !important;
+    }
+
+    .game-bg-plane {
+        bottom: -80px !important;
+    }
+}

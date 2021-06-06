@@ -1,0 +1,39 @@
+@import './fonts';
+@import './animations';
+@import './mq';
+
+button.btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 90%;
+    height: 100px;
+    padding: 0.8rem;
+    font-size: 1.9rem;
+    font-weight: bold;
+    line-height: 2.1rem;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, #0853b4, #1765cc);
+    border: 2px solid #06489e;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+button.btn.correct {
+    animation: correct 0.65s ease-out;
+}
+
+button.btn.incorrect {
+    animation: incorrect 0.65s ease-out;
+}
+
+button:focus {
+    outline: none;
+}
+
+.intro-logo,
+.current-word,
+.current-word .letter {
+    font-family: 'XfinityBrownWeb Bold Web', sans-serif;
+}
