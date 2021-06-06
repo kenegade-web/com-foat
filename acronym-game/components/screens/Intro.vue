@@ -57,12 +57,14 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
+    font-family: 'XfinityBrownWeb Bold Web', sans-serif;
     font-size: 9rem;
     text-transform: uppercase;
     text-shadow: 4px 4px 8px rgb(21 28 83 / 50%);
 }
 
 .intro-logo .letter {
+    font-family: 'XfinityBrownWeb Bold Web', sans-serif;
     margin: 0;
 }
 

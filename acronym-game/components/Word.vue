@@ -33,11 +33,13 @@ export default {
     align-items: center;
     height: 345px;
     font-size: 15rem;
+    font-family: 'XfinityBrownWeb Bold Web', sans-serif;
     text-shadow: 4px 4px 8px rgb(21 28 83 / 50%);
     overflow: hidden;
 }
 
 .current-word .letter {
+    font-family: 'XfinityBrownWeb Bold Web', sans-serif;
     margin: 0 5px 30px 5px;
 }
 </style>
