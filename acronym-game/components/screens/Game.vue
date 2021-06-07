@@ -7,7 +7,7 @@
             <Options :json="json" :acronym="acronym" />
         </div>
         <Background :json="json" :acronym="acronym" :streak="streak" />
-        <FunShapes :is-active="isActive" :current-shape="currentShape" />
+        <Shapes :shapes-active="shapesActive" />
     </div>
 </template>
 
@@ -30,20 +30,7 @@ export default {
             currentWord: 1,
             chances: 3,
             progress: 0,
-            currentShape: 'sqaure',
-            isActive: false,
-            shapes: [
-                'square',
-                'pentagon',
-                'hexagon',
-                'circle',
-                'triangle',
-                'star',
-                'parallelogram',
-                'diamond',
-                'polygon',
-                'right-angle',
-            ],
+            shapesActive: false,
         }
     },
     computed: {
@@ -53,14 +40,8 @@ export default {
             return 'A' + ('000' + this.currentWord).slice(-3) + ''
         },
     },
-    mounted() {
-        this.handleShapes()
-    },
     methods: {
         handleClick(event) {
-            const allPausedShapes = this.$el.querySelectorAll(
-                '.game-bg-shapes li.pause'
-            )
             const video = this.$el.querySelector('.game-bg-video video')
             const eventData = event.currentTarget.dataset.option
             if (eventData.includes(this.json[this.acronym].answer)) {
@@ -79,16 +60,11 @@ export default {
                     // change
                 } else if (this.progress === 9) {
                     this.progress++
-                    this.isActive = !this.isActive
+                    this.shapesActive = true
                     this.progress = 0
                     this.$parent.streak = true
-                    // dev
+                    // dev - repeat json
                     this.currentWord = 1
-                    // release the balloons!
-                    allPausedShapes.forEach((float) => {
-                        float.style.animationPlayState = 'running'
-                        float.style.animationIterationCount = '1'
-                    })
                     // video speed up
                     video.playbackRate = 6
                     // video slow down
@@ -101,8 +77,8 @@ export default {
                 }
             } else {
                 // incorrect
-                this.$parent.streak = false
                 event.srcElement.classList.add('incorrect')
+                this.$parent.streak = false
                 video.pause()
                 setTimeout(() => {
                     event.srcElement.classList.remove('incorrect')
@@ -117,36 +93,6 @@ export default {
                         this.chances = 3
                     }
                 }, 1000)
-            }
-        },
-        handleShapes() {
-            // TODO: vueify
-            let index = 1
-            const allFirstShapes = this.$el.querySelectorAll(
-                '.game-bg-shapes li.first'
-            )
-            const allActiveShapes = this.$el.querySelectorAll(
-                '.game-bg-shapes li.active'
-            )
-
-            if (allActiveShapes.length) {
-                // on animation end
-                allActiveShapes[allActiveShapes.length - 1].onanimationend =
-                    () => {
-                        // reset active
-                        allFirstShapes.forEach((shape) => {
-                            this.isActive = false
-                            shape.classList.remove('active')
-                        })
-                        setTimeout(() => {
-                            allFirstShapes.forEach((shape) => {
-                                shape.classList.add('active')
-                            })
-                            // change current shape
-                            this.currentShape =
-                                this.shapes[index++ % this.shapes.length]
-                        }, 10)
-                    }
             }
         },
     },
