@@ -39,23 +39,41 @@ export default {
 }
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 .meter-border {
-    height: 72px;
-    width: 60%;
+    height: 70px;
+    width: 100%;
     margin: 4% 0 0 5%;
     padding: 6px;
     border: 6px solid;
     border-radius: 46px;
     box-shadow: 4px 4px 8px rgb(21 28 83 / 10%);
+    @media (min-width: 640px) {
+        width: 90%;
+    }
+    @media (min-width: 768px) {
+        width: 80%;
+        height: 72px;
+    }
+    @media (min-width: 1024px) {
+        width: 60%;
+    }
 }
 
 .meter {
     position: absolute;
-    height: 48px;
-    width: 96%;
+    height: 46px;
+    width: 95%;
     border-radius: 40px;
     overflow: hidden;
+    @media (min-width: 768px) {
+        height: 48px;
+        width: 96%;
+    }
+    @media (min-width: 1024px) {
+        height: 48px;
+        width: 96%;
+    }
 }
 
 .meter span {

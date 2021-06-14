@@ -36,7 +36,7 @@ export default {
     },
 }
 </script>
-<style>
+<style lang="scss">
 .category {
     position: absolute;
     width: 100%;
@@ -64,7 +64,7 @@ export default {
 
 .game-bg-tile {
     position: absolute;
-    height: 100%;
+    height: 60%;
     width: 100%;
     top: 0px;
     right: 0px;
@@ -76,6 +76,11 @@ export default {
     animation-timing-function: linear;
     transform: rotate(6deg);
     opacity: 0.15;
+    // &:nth-child(2) {
+    //     animation: bg-scrolling 20s infinite;
+    //     background-size: 50px;
+    //     opacity: 0.05;
+    // }
 }
 
 .game-bg-video {
@@ -87,6 +92,9 @@ export default {
 }
 
 .game-bg-video video {
-    max-width: 150%;
+    max-width: 220%;
+    @media (min-width: 640px) {
+        max-width: 150%;
+    }
 }
 </style>

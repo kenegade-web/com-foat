@@ -34,18 +34,20 @@ export default {
         }
     },
     computed: {
-        // TODO: randomize
         acronym() {
             // parse currentWord number to json object name
             return 'A' + ('000' + this.currentWord).slice(-3) + ''
         },
+    },
+    mounted() {
+        this.currentWord = this.randomWord()
     },
     methods: {
         handleClick(event) {
             const video = this.$el.querySelector('.game-bg-video video')
             const eventData = event.currentTarget.dataset.option
             if (eventData.includes(this.json[this.acronym].answer)) {
-                // correct - if class name matches json correct answer
+                // correct - if class name matches json answer
                 if (this.progress < 9) {
                     event.srcElement.classList.add('correct')
                     video.pause()
@@ -53,7 +55,7 @@ export default {
                         event.srcElement.classList.remove('correct')
                     }, 1500)
                     setTimeout(() => {
-                        this.currentWord = +this.currentWord + 1
+                        this.currentWord++
                         this.progress++
                         video.play()
                     }, 1000)
@@ -63,8 +65,6 @@ export default {
                     this.shapesActive = true
                     this.progress = 0
                     this.$parent.streak = true
-                    // dev - repeat json
-                    this.currentWord = 1
                     // video speed up
                     video.playbackRate = 6
                     // video slow down
@@ -84,7 +84,7 @@ export default {
                     event.srcElement.classList.remove('incorrect')
                 }, 1500)
                 setTimeout(() => {
-                    this.currentWord = +this.currentWord + 1
+                    this.currentWord = this.randomWord()
                     video.play()
                     if (this.chances > 0) {
                         this.chances--
@@ -95,20 +95,31 @@ export default {
                 }, 1000)
             }
         },
+        randomWord() {
+            return Math.floor(Math.random() * 114)
+        },
     },
 }
 </script>
 
-<style>
+<style lang="scss">
 .game {
     position: relative;
-    height: 780px;
     width: 100%;
-    margin: 2.5rem 5rem;
+    min-width: 555px;
+    margin: 1.25rem;
+    height: 760px;
     border-radius: 8px;
     box-shadow: 0 0 60px 30px rgb(226 226 226 / 20%),
         0 0 100px 60px rgb(0 128 255 / 25%), 0 0 120px 90px rgb(0 255 255 / 25%);
     overflow: hidden;
+    @media (min-width: 768px) {
+        font-size: 11rem;
+    }
+    @media (min-width: 1200px) {
+        height: 780px;
+        margin: 2.5rem 5rem;
+    }
 }
 
 .game-grid {

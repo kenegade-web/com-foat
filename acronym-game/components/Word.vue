@@ -26,20 +26,29 @@ export default {
 }
 </script>
 
-<style>
+<style lang="scss">
 .current-word {
     display: flex;
     justify-content: center;
     align-items: center;
     height: 345px;
-    font-size: 15rem;
     font-family: 'XfinityBrownWeb Bold Web', sans-serif;
     text-shadow: 4px 4px 8px rgb(21 28 83 / 50%);
     overflow: hidden;
+    font-size: 10rem;
+    @media (min-width: 764px) {
+        font-size: 11rem;
+    }
+    @media (min-width: 1024px) {
+        font-size: 13rem;
+    }
+    @media (min-width: 1200px) {
+        font-size: 15rem;
+    }
 }
 
 .current-word .letter {
     font-family: 'XfinityBrownWeb Bold Web', sans-serif;
-    margin: 0 5px 30px 5px;
+    margin: 0 7.5px 30px 7.5px;
 }
 </style>

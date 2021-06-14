@@ -26,7 +26,7 @@ export default {
 }
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 .chances {
     display: flex;
     justify-content: flex-start;
@@ -40,17 +40,25 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 4.5rem;
-    height: 4.5rem;
+    width: 60px;
+    height: 60px;
     border: 6px solid white;
     border-radius: 50%;
     background: #1765cc;
     margin-left: 1rem;
     box-shadow: 4px 4px 8px rgb(21 28 83 / 10%);
+    @media (min-width: 768px) {
+        width: 4.5rem;
+        height: 4.5rem;
+    }
 }
 
 .chance img {
-    width: 2.5rem;
-    margin-bottom: -4px;
+    width: 34px;
+    margin-bottom: -2px;
+    @media (min-width: 768px) {
+        width: 2.5rem;
+        margin-bottom: -4px;
+    }
 }
 </style>

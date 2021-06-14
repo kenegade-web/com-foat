@@ -97,6 +97,12 @@
     }
 }
 
+@keyframes bg-scrolling-alt {
+    0% {
+        background-position: -50px -50px;
+    }
+}
+
 @keyframes marquee {
     from {
         transform: translateX(-50%);

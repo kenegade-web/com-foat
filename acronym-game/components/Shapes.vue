@@ -9,7 +9,7 @@
         ></li>
         <li
             v-for="last in 12"
-            :key="last"
+            :key="last + 4"
             ref="last"
             :class="[{ active: shapesActive }, currentShape]"
             class="last"

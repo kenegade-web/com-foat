@@ -52,15 +52,24 @@ export default {
 }
 </script>
 
-<style>
+<style lang="scss">
 .intro-logo {
     display: flex;
     justify-content: center;
     align-items: center;
     font-family: 'XfinityBrownWeb Bold Web', sans-serif;
-    font-size: 9rem;
+    font-size: 4rem;
     text-transform: uppercase;
     text-shadow: 4px 4px 8px rgb(21 28 83 / 50%);
+    @media (min-width: 640px) {
+        font-size: 5rem;
+    }
+    @media (min-width: 768px) {
+        font-size: 6rem;
+    }
+    @media (min-width: 1024px) {
+        font-size: 9rem;
+    }
 }
 
 .intro-logo .letter {
@@ -84,31 +93,23 @@ export default {
 .steps {
     display: flex;
     justify-content: center;
+    flex-direction: column;
+    @media (min-width: 1024px) {
+        flex-direction: row;
+    }
 }
 
 .step-1,
 .step-2,
 .step-3 {
-    width: 300px;
-    height: 500px;
+    width: 500px;
+    height: 300px;
     background: white;
     margin: 10px;
     border-radius: 8px;
-}
-
-@media (max-width: 1024px) {
-    .steps {
-        flex-direction: column;
-    }
-
-    .step-1,
-    .step-2,
-    .step-3 {
-        width: 500px;
-        height: 300px;
-        background: white;
-        margin: 10px;
-        border-radius: 8px;
+    @media (min-width: 1024px) {
+        width: 300px;
+        height: 500px;
     }
 }
 </style>
