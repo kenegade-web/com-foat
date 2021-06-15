@@ -27,6 +27,7 @@ body {
     background-color: #154acc;
     background-size: cover;
     background-position: 50% 100%;
+    user-select: none;
 }
 
 .container {

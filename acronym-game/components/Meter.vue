@@ -4,6 +4,7 @@
             <div class="meter grid grid-cols-10 gap-1">
                 <span v-for="(step, i) in 10" :key="step * i" />
             </div>
+
             <transition-group
                 name="flip"
                 tag="div"
@@ -15,6 +16,10 @@
                     class="active"
                 />
             </transition-group>
+            <div v-show="streak" class="meter streak-text">
+                <div class="text">you're on a streak!</div>
+                <!-- <div class="fire">🔥</div> -->
+            </div>
         </div>
     </span>
 </template>
@@ -26,7 +31,10 @@ export default {
             type: Number,
             default: 0,
         },
-        streak: Boolean,
+        streak: {
+            type: Boolean,
+            default: false,
+        },
     },
     data() {
         return {}
@@ -83,5 +91,37 @@ export default {
 .meter span.active {
     background: linear-gradient(180deg, #0853b4, #1765cc);
     margin-right: -1px;
+}
+
+.streak-text {
+    font-size: 1.5rem;
+    color: white;
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    font-weight: 900;
+    border-radius: 24px;
+    text-shadow: 2px 0px 6px rgb(21 28 83 / 0.15);
+}
+.text {
+    z-index: 20;
+}
+
+// .fire {
+//     position: absolute;
+//     left: -5px;
+//     font-size: 50px;
+//     z-index: 19;
+//     &:nth-child(2) {
+//         transform: scale(-1, 1);
+//         left: auto;
+//         right: -5px;
+//     }
+// }
+
+.ping .meter span:not(.active) {
+    opacity: 0.35;
 }
 </style>

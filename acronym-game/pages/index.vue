@@ -1,7 +1,7 @@
 <template>
     <div class="container">
-        <Streak :streak="streak" :streak-text="streakText" />
-        <ScreensGame v-show="!isIntro" :json="json" />
+        <!-- <Streak :streak="streak" :streak-text="streakText" /> -->
+        <ScreensGame v-show="!isIntro" :json="json" :streak="streak" />
         <ScreensIntro v-show="isIntro" />
     </div>
 </template>

@@ -72,14 +72,14 @@ export default {
     left: 0px;
     background: url('@/assets/imgs/bg-tile.png') repeat 0 0;
     background-size: 100px;
-    animation: bg-scrolling 10s infinite;
+    animation: bg-scrolling-fade 12s infinite;
     animation-timing-function: linear;
     transform: rotate(6deg);
     opacity: 0.15;
     // &:nth-child(2) {
-    //     animation: bg-scrolling 20s infinite;
-    //     background-size: 50px;
-    //     opacity: 0.05;
+    //     background: url('@/assets/imgs/bg-tile-1.png') repeat 0 0;
+    //     background-size: 100px;
+    //     animation: alt 10s infinite;
     // }
 }
 
