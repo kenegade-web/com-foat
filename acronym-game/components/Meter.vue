@@ -1,6 +1,6 @@
 <template>
     <span class="meter-row col-span-2">
-        <div class="meter-border floating-hud" :class="{ ping: streak }">
+        <div class="meter-border floating-hud" :class="{ ping: streakActive }">
             <div class="meter grid grid-cols-10 gap-1">
                 <span v-for="(step, i) in 10" :key="step * i" />
             </div>
@@ -11,14 +11,13 @@
                 class="meter grid grid-cols-10 gap-1"
             >
                 <span
-                    v-for="step in progress"
+                    v-for="step in streakProgress"
                     :key="step + random"
                     class="active"
                 />
             </transition-group>
-            <div v-show="streak" class="meter streak-text">
+            <div v-show="streakActive" class="meter streak-text">
                 <div class="text">you're on a streak!</div>
-                <!-- <div class="fire">🔥</div> -->
             </div>
         </div>
     </span>
@@ -27,11 +26,11 @@
 <script>
 export default {
     props: {
-        progress: {
+        streakProgress: {
             type: Number,
             default: 0,
         },
-        streak: {
+        streakActive: {
             type: Boolean,
             default: false,
         },
@@ -108,18 +107,6 @@ export default {
 .text {
     z-index: 20;
 }
-
-// .fire {
-//     position: absolute;
-//     left: -5px;
-//     font-size: 50px;
-//     z-index: 19;
-//     &:nth-child(2) {
-//         transform: scale(-1, 1);
-//         left: auto;
-//         right: -5px;
-//     }
-// }
 
 .ping .meter span:not(.active) {
     opacity: 0.35;

@@ -1,12 +1,19 @@
 <template>
     <div class="game">
         <div class="game-grid grid grid-cols-4 text-white">
-            <Meter :progress="progress" :streak="streak" />
+            <Meter
+                :streak-progress="streakProgress"
+                :streak-active="streakActive"
+            />
             <Chances :chances="chances" />
             <Word :json="json" :acronym="acronym" />
             <Options :json="json" :acronym="acronym" />
         </div>
-        <Background :json="json" :acronym="acronym" :streak="streak" />
+        <Background
+            :json="json"
+            :acronym="acronym"
+            :streak-active="streakActive"
+        />
         <Shapes :shapes-active="shapesActive" />
     </div>
 </template>
@@ -14,7 +21,7 @@
 <script>
 export default {
     props: {
-        streak: {
+        streakActive: {
             type: Boolean,
             default: false,
         },
@@ -28,8 +35,10 @@ export default {
     data() {
         return {
             currentWord: 1,
+            lastWord: [],
+            allWords: [...Array(114).keys()],
             chances: 3,
-            progress: 0,
+            streakProgress: 0,
             shapesActive: false,
         }
     },
@@ -40,7 +49,7 @@ export default {
         },
     },
     mounted() {
-        this.currentWord = this.randomWord()
+        this.handleWord()
     },
     methods: {
         handleClick(event) {
@@ -48,23 +57,25 @@ export default {
             const eventData = event.currentTarget.dataset.option
             if (eventData.includes(this.json[this.acronym].answer)) {
                 // correct - if class name matches json answer
-                if (this.progress < 9) {
+                if (this.streakProgress < 9) {
                     event.srcElement.classList.add('correct')
                     video.pause()
                     setTimeout(() => {
                         event.srcElement.classList.remove('correct')
                     }, 1500)
                     setTimeout(() => {
-                        this.currentWord++
-                        this.progress++
+                        this.handleWord()
+                        this.streakProgress++
+                        this.handlePoints()
                         video.play()
                     }, 1000)
                     // change
-                } else if (this.progress === 9) {
-                    this.progress++
+                } else if (this.streakProgress === 9) {
+                    this.streakProgress++
                     this.shapesActive = true
-                    this.progress = 0
-                    this.$parent.streak = true
+                    this.streakProgress = 0
+                    this.handlePoints()
+                    this.$parent.streakActive = true
                     // video speed up
                     video.playbackRate = 6
                     // video slow down
@@ -78,13 +89,13 @@ export default {
             } else {
                 // incorrect
                 event.srcElement.classList.add('incorrect')
-                this.$parent.streak = false
+                this.$parent.streakActive = false
                 video.pause()
                 setTimeout(() => {
                     event.srcElement.classList.remove('incorrect')
                 }, 1500)
                 setTimeout(() => {
-                    this.currentWord = this.randomWord()
+                    this.handleWord()
                     video.play()
                     if (this.chances > 0) {
                         this.chances--
@@ -95,8 +106,25 @@ export default {
                 }, 1000)
             }
         },
-        randomWord() {
-            return Math.floor(Math.random() * 114)
+        handleWord() {
+            const words = this.allWords
+            const newWord = words[Math.floor(Math.random() * words.length)]
+            this.allWords = this.allWords.filter((item) => item !== newWord)
+            this.currentWord = newWord
+            if (this.allWords.length <= 1) {
+                // reset
+                this.allWords = [...Array(114).keys()]
+            }
+        },
+        handlePoints() {
+            if (this.streakActive) {
+                this.$parent.totalPoints += 10
+            } else {
+                this.$parent.totalPoints += 5
+            }
+            if (this.$parent.totalPoints >= 300) {
+                this.$parent.handleEnd('win')
+            }
         },
     },
 }
@@ -110,8 +138,8 @@ export default {
     margin: 1.25rem;
     height: 760px;
     border-radius: 8px;
-    box-shadow: 0 0 60px 30px rgb(226 226 226 / 20%),
-        0 0 100px 60px rgb(0 128 255 / 25%), 0 0 120px 90px rgb(0 255 255 / 25%);
+    box-shadow: 0 0 60px 30px rgb(226 226 226 / 10%),
+        0 0 100px 60px rgb(0 128 255 / 10%), 0 0 120px 90px rgb(0 255 255 / 10%);
     overflow: hidden;
     @media (min-width: 768px) {
         font-size: 11rem;

@@ -23,10 +23,10 @@ html {
 }
 
 body {
-    background-image: url('~/assets/imgs/bg-page.jpg');
-    background-color: #154acc;
+    background-image: url('~/assets/imgs/bg-page.png');
+    /* background-color: #154acc;
     background-size: cover;
-    background-position: 50% 100%;
+    background-position: 50% 100%; */
     user-select: none;
 }
 
@@ -37,10 +37,12 @@ body {
     justify-content: center;
     align-items: center;
     text-align: center;
-    background: linear-gradient(
+    /* background: linear-gradient(
         to bottom,
-        rgb(34 174 245 / 50%) 0%,
-        rgb(6 72 158 / 5%) 70%
-    );
+        rgb(0 107 255/ 18%) 0%,
+        rgb(0 107 255 / 4%) 70%
+    ); */
+    /* background: #6138f5;
+    background: #8b6bff; */
 }
 </style>
