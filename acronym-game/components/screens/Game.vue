@@ -42,7 +42,8 @@ export default {
     data() {
         return {
             currentWord: 1,
-            allWords: [...Array(114).keys()],
+            // get length of json object -> total questions -> create array of numbers
+            allWords: [...Array(Object.keys(this.json).length).keys()],
             chances: 3,
             streakProgress: 0,
             shapesActive: false,
@@ -50,7 +51,7 @@ export default {
     },
     computed: {
         acronym() {
-            // parse currentWord number to json object name
+            // parse currentWord number to json object name (A010)
             return 'A' + ('000' + this.currentWord).slice(-3) + ''
         },
     },
@@ -62,7 +63,7 @@ export default {
             const video = this.$el.querySelector('.game-bg-video video')
             const eventData = event.currentTarget.dataset.option
             if (eventData.includes(this.json[this.acronym].answer)) {
-                // correct - if class name matches json answer
+                // correct! - if class name matches json answer
                 if (this.streakProgress < 9) {
                     event.srcElement.classList.add('correct')
                     video.pause()
@@ -96,7 +97,7 @@ export default {
                     }, 5000)
                 }
             } else {
-                // incorrect
+                // incorrect!
                 event.srcElement.classList.add('incorrect')
                 this.$parent.streakActive = false
                 video.pause()
@@ -107,6 +108,7 @@ export default {
                     this.handleWord()
                     video.play()
                     this.chances > 0 && this.chances--
+                    this.chances === 0 && this.$parent.handleEnd('lose')
                     this.streakProgress = 0
                 }, 1000)
             }
@@ -129,10 +131,6 @@ export default {
             }
             if (this.$parent.totalPoints >= 300) {
                 this.$parent.handleEnd('win')
-            }
-            // not working ?
-            if (this.chances === 0) {
-                this.$parent.handleEnd('lose')
             }
         },
     },
