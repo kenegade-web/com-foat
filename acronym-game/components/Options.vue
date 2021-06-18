@@ -1,6 +1,6 @@
 <template>
-    <span class="col-span-4">
-        <span class="option-1"
+    <span class="col-span-4 grid">
+        <span class="option" :style="{ order: order[0] }"
             ><button
                 class="btn"
                 :data-option="json[acronym].option1"
@@ -8,7 +8,7 @@
                 v-text="json[acronym].option1"
             ></button
         ></span>
-        <span class="option-2"
+        <span class="option" :style="{ order: order[1] }"
             ><button
                 class="btn"
                 :data-option="json[acronym].option2"
@@ -33,15 +33,29 @@ export default {
             },
         },
     },
+    data() {
+        return {
+            order: Array,
+        }
+    },
+    beforeUpdate() {
+        this.switchOrder()
+    },
+    methods: {
+        switchOrder() {
+            // shuffle array / style bind order
+            this.order = [1, 2].sort(() => Math.random() - 0.5)
+        },
+    },
 }
 </script>
 
-<style>
-.option-1,
-.option-2 {
+<style lang="scss">
+.option {
     display: flex;
     justify-content: center;
-    align-items: flex-end;
-    height: 120px;
+    align-items: center;
+    height: 100px;
+    margin-bottom: 5px;
 }
 </style>

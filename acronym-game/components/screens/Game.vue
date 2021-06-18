@@ -15,6 +15,13 @@
             :streak-active="streakActive"
         />
         <Shapes :shapes-active="shapesActive" />
+        <!-- dev -->
+        <span class="dev text-white text-white fixed top-4 right-4"
+            >Points: {{ $parent.totalPoints }}</span
+        >
+        <span class="dev text-white text-white fixed top-10 right-4"
+            >Progress: {{ streakProgress }}</span
+        >
     </div>
 </template>
 
@@ -35,7 +42,6 @@ export default {
     data() {
         return {
             currentWord: 1,
-            lastWord: [],
             allWords: [...Array(114).keys()],
             chances: 3,
             streakProgress: 0,
@@ -69,13 +75,16 @@ export default {
                         this.handlePoints()
                         video.play()
                     }, 1000)
-                    // change
                 } else if (this.streakProgress === 9) {
                     this.streakProgress++
                     this.shapesActive = true
                     this.streakProgress = 0
                     this.handlePoints()
                     this.$parent.streakActive = true
+                    event.srcElement.classList.add('correct')
+                    setTimeout(() => {
+                        event.srcElement.classList.remove('correct')
+                    }, 1500)
                     // video speed up
                     video.playbackRate = 6
                     // video slow down
@@ -97,12 +106,8 @@ export default {
                 setTimeout(() => {
                     this.handleWord()
                     video.play()
-                    if (this.chances > 0) {
-                        this.chances--
-                    } else if (this.chances === 0) {
-                        // dev
-                        this.chances = 3
-                    }
+                    this.chances > 0 && this.chances--
+                    this.streakProgress = 0
                 }, 1000)
             }
         },
@@ -124,6 +129,10 @@ export default {
             }
             if (this.$parent.totalPoints >= 300) {
                 this.$parent.handleEnd('win')
+            }
+            // not working ?
+            if (this.chances === 0) {
+                this.$parent.handleEnd('lose')
             }
         },
     },
@@ -181,5 +190,9 @@ export default {
 
 .gradient {
     background: linear-gradient(180deg, #0853b4, #1765cc);
+}
+
+.dev {
+    font-size: 16px;
 }
 </style>

@@ -1,15 +1,15 @@
 <template>
     <div class="container">
-        <ScreensGame
-            v-show="isGame"
-            :json="json"
-            :streak-active="streakActive"
-        />
         <ScreensIntro v-show="isIntro" />
         <ScreensEnd
             v-show="isEnd"
             :win-game="winGame"
             :total-points="totalPoints"
+        />
+        <ScreensGame
+            v-show="isGame"
+            :json="json"
+            :streak-active="streakActive"
         />
     </div>
 </template>
@@ -37,6 +37,9 @@ export default {
         handleEnd(val) {
             if (val === 'win') {
                 this.winGame = true
+            }
+            if (val === 'lose') {
+                this.winGame = false
             }
             this.isGame = false
             this.isEnd = true
