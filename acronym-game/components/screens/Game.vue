@@ -80,6 +80,7 @@ export default {
                     this.streakProgress++
                     this.shapesActive = true
                     this.streakProgress = 0
+                    this.handleWord()
                     this.handlePoints()
                     this.$parent.streakActive = true
                     event.srcElement.classList.add('correct')
