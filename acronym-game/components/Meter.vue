@@ -47,6 +47,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+@import '../assets/style/scss/colors';
 .meter-border {
     height: 70px;
     width: 100%;
@@ -88,7 +89,8 @@ export default {
 }
 
 .meter span.active {
-    background: linear-gradient(180deg, #0853b4, #1765cc);
+    // background: linear-gradient(180deg, #0853b4, #1765cc);
+    background: $gradient;
     margin-right: -1px;
 }
 

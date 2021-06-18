@@ -1,14 +1,17 @@
 <template>
     <div class="intro">
-        <div v-show="isIntro" class="intro-grid grid grid-rows-3 text-white">
-            <div class="intro-logo">
-                <span
-                    v-for="(letter, i) in title.split('')"
-                    :key="letter + i"
-                    class="floating letter"
-                    >{{ letter }}</span
-                >
-            </div>
+        <div class="intro-logo text-white">
+            <span
+                v-for="(letter, i) in title.split('')"
+                :key="letter + i"
+                class="floating letter"
+                >{{ letter }}</span
+            >
+        </div>
+        <div
+            v-show="isIntro"
+            class="intro-grid grid grid-rows-2 text-white py-14 my-1"
+        >
             <div class="intro-copy">
                 <p class="subtitle">{{ subtitle }}</p>
                 <p class="copy">
@@ -18,11 +21,11 @@
                     {{ copy2 }}
                 </p>
             </div>
-            <div class="intro-button -m-20">
+            <div class="intro-button mt-16">
                 <button class="btn" @click="isIntro = false">next</button>
             </div>
         </div>
-        <div v-show="!isIntro" class="instructions">
+        <div v-show="!isIntro" class="intro-grid grid grid-rows-2 text-white">
             <div class="steps">
                 <div class="step-1 grid grid-rows-3"></div>
                 <div class="step-2 grid grid-rows-3"></div>
@@ -117,7 +120,12 @@ export default {
 .intro-grid {
     justify-content: center;
     align-items: center;
-    padding: 5%;
+    width: 100%;
+}
+
+.intro-button {
+    display: flex;
+    align-items: center;
 }
 
 .intro-button .btn {
@@ -134,6 +142,7 @@ export default {
     display: flex;
     justify-content: center;
     flex-direction: column;
+    padding: 0.6rem 120px;
     @media (min-width: 1024px) {
         flex-direction: row;
     }
@@ -142,14 +151,10 @@ export default {
 .step-1,
 .step-2,
 .step-3 {
-    width: 500px;
+    width: 300px;
     height: 300px;
     background: white;
     margin: 10px;
     border-radius: 8px;
-    @media (min-width: 1024px) {
-        width: 300px;
-        height: 500px;
-    }
 }
 </style>

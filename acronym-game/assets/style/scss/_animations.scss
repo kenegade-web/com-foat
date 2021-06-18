@@ -1,3 +1,5 @@
+@import './colors';
+
 .floating {
     animation-name: floating;
     animation-duration: 3s;
@@ -120,7 +122,7 @@
 
 @keyframes correct {
     0% {
-        background: linear-gradient(180deg, #0853b4, #1765cc);
+        background: $gradient;
         border-color: #06489e;
     }
     25% {
@@ -128,7 +130,7 @@
         border-color: #069e70;
     }
     50% {
-        background: linear-gradient(180deg, #0853b4, #1765cc);
+        background: $gradient;
         border-color: #06489e;
     }
     100% {
@@ -139,7 +141,7 @@
 
 @keyframes incorrect {
     0% {
-        background: linear-gradient(180deg, #0853b4, #1765cc);
+        background: $gradient;
         border-color: #06489e;
     }
     25% {
@@ -147,7 +149,7 @@
         border-color: #9e0634;
     }
     50% {
-        background: linear-gradient(180deg, #0853b4, #1765cc);
+        background: $gradient;
         border-color: #06489e;
     }
     100% {

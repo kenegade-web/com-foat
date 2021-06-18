@@ -1,4 +1,5 @@
 @import './fonts';
+@import './colors';
 @import './animations';
 
 button.btn {
@@ -13,8 +14,10 @@ button.btn {
     font-weight: bold;
     letter-spacing: 0.01rem;
     text-transform: uppercase;
-    background: linear-gradient(180deg, #0853b4, #1765cc);
-    border: 2px solid #06489e;
+    // background: linear-gradient(180deg, #0853b4, #1765cc);
+    background: $gradient;
+
+    border: 2px solid #2c0891;
     border-radius: 10px;
     overflow: hidden;
     @media (min-width: 1200px) {

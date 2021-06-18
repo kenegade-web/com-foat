@@ -40,6 +40,12 @@ export default {
             this.isGame = false
             this.isEnd = true
         },
+        handleRestart() {
+            this.isIntro = false
+            this.isGame = true
+            this.isIntro = false
+            this.isEnd = false
+        },
     },
 }
 </script>

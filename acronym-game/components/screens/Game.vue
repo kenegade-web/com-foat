@@ -51,7 +51,7 @@ export default {
     },
     computed: {
         acronym() {
-            // parse currentWord number to json object name (A010)
+            // parse currentWord number to json object name -> A010
             return 'A' + ('000' + this.currentWord).slice(-3) + ''
         },
     },
@@ -63,7 +63,7 @@ export default {
             const video = this.$el.querySelector('.game-bg-video video')
             const eventData = event.currentTarget.dataset.option
             if (eventData.includes(this.json[this.acronym].answer)) {
-                // correct! - if class name matches json answer
+                // correct! -> if class name matches json answer
                 if (this.streakProgress < 9) {
                     event.srcElement.classList.add('correct')
                     video.pause()
@@ -102,15 +102,15 @@ export default {
                 this.$parent.streakActive = false
                 video.pause()
                 setTimeout(() => {
-                    event.srcElement.classList.remove('incorrect')
-                }, 1500)
-                setTimeout(() => {
-                    this.handleWord()
-                    video.play()
                     this.chances > 0 && this.chances--
-                    this.chances === 0 && this.$parent.handleEnd('lose')
                     this.streakProgress = 0
+                    video.play()
                 }, 1000)
+                setTimeout(() => {
+                    event.srcElement.classList.remove('incorrect')
+                    this.chances === 0 && this.$parent.handleEnd('lose')
+                    this.handleWord()
+                }, 1500)
             }
         },
         handleWord() {
@@ -119,7 +119,7 @@ export default {
             this.allWords = this.allWords.filter((item) => item !== newWord)
             this.currentWord = newWord
             if (this.allWords.length <= 1) {
-                // reset
+                // reset if no words left -> edge case ?
                 this.allWords = [...Array(114).keys()]
             }
         },
@@ -145,8 +145,8 @@ export default {
     margin: 1.25rem;
     height: 760px;
     border-radius: 8px;
-    box-shadow: 0 0 60px 30px rgb(226 226 226 / 10%),
-        0 0 100px 60px rgb(0 128 255 / 10%), 0 0 120px 90px rgb(0 255 255 / 10%);
+    box-shadow: 0 0 60px 30px rgb(47 73 138 / 15%),
+        0 0 100px 60px rgb(0 73 255 / 5%), 0 0 120px 90px rgb(255 255 255 / 10%);
     overflow: hidden;
     @media (min-width: 768px) {
         font-size: 11rem;

@@ -27,6 +27,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+@import '../assets/style/scss/colors';
 .chances {
     display: flex;
     justify-content: flex-start;
@@ -44,7 +45,8 @@ export default {
     height: 60px;
     border: 6px solid white;
     border-radius: 50%;
-    background: #1765cc;
+    // background: #1765cc;
+    background: $gradient;
     margin-left: 1rem;
     box-shadow: 4px 4px 8px rgb(21 28 83 / 10%);
     @media (min-width: 768px) {
