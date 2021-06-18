@@ -1,6 +1,6 @@
 <template>
     <span class="meter-row col-span-2">
-        <div class="meter-border floating-hud" :class="{ ping: streakActive }">
+        <div class="meter-border" :class="{ ping: streakActive }">
             <div class="meter grid grid-cols-10 gap-1">
                 <span v-for="(step, i) in 10" :key="step * i" />
             </div>
@@ -49,6 +49,7 @@ export default {
 <style lang="scss" scoped>
 @import '../assets/style/scss/colors';
 .meter-border {
+    position: relative;
     height: 70px;
     width: 100%;
     margin: 4% 0 0 5%;

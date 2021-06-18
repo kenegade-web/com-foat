@@ -3,7 +3,7 @@
         <span
             v-for="(letter, i) in json[acronym].word.split('')"
             :key="letter + i"
-            class="floating letter"
+            class="letter"
             >{{ letter }}</span
         >
     </span>
@@ -33,7 +33,7 @@ export default {
     align-items: center;
     height: 345px;
     font-family: 'XfinityBrownWeb Bold Web', sans-serif;
-    text-shadow: 4px 4px 8px rgb(21 28 83 / 50%);
+    text-shadow: 4px 4px 8px rgb(21 28 83 / 20%);
     overflow: hidden;
     font-size: 10rem;
     @media (min-width: 764px) {

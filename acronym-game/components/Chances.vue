@@ -3,7 +3,7 @@
         <transition-group
             name="bounce"
             tag="div"
-            class="chances grid grid-cols-3 gap-1 floating"
+            class="chances grid grid-cols-3 gap-1"
         >
             <span v-for="chance in chances" :key="chance" class="chance"
                 ><img src="@/assets/imgs/svg/heart.svg" alt=""

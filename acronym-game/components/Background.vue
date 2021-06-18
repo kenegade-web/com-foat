@@ -47,7 +47,6 @@ export default {
     font-weight: 500;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    transform: rotate(-3deg);
 }
 
 .game-bg-plane {
@@ -55,11 +54,10 @@ export default {
     width: 150%;
     height: 400px;
     right: -25%;
-    bottom: -100px;
+    bottom: -115px;
     left: -25%;
     background-color: rgb(255 255 255 / 98%);
-    transform: rotate(3deg);
-    box-shadow: -4px -4px 20px rgb(21 28 83 / 20%);
+    box-shadow: -4px -4px 20px rgb(21 28 83 / 10%);
 }
 
 .game-bg-tile {

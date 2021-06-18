@@ -78,14 +78,14 @@ export default {
                     }, 1000)
                 } else if (this.streakProgress === 9) {
                     this.streakProgress++
-                    this.shapesActive = true
                     this.streakProgress = 0
-                    this.handleWord()
-                    this.handlePoints()
+                    this.shapesActive = true
                     this.$parent.streakActive = true
                     event.srcElement.classList.add('correct')
+                    this.handlePoints()
                     setTimeout(() => {
                         event.srcElement.classList.remove('correct')
+                        this.handleWord()
                     }, 1500)
                     // video speed up
                     video.playbackRate = 6

@@ -62,13 +62,13 @@
 
 @keyframes floating-plane {
     0% {
-        transform: translate(0, 0px) rotate(3deg);
+        transform: translate(0, 0px);
     }
     50% {
-        transform: translate(0, 12px) rotate(3deg);
+        transform: translate(0, 12px);
     }
     100% {
-        transform: translate(0, -0px) rotate(3deg);
+        transform: translate(0, -0px);
     }
 }
 
