@@ -1,17 +1,17 @@
 <template>
     <div class="intro">
-        <div class="intro-logo text-white">
-            <span
-                v-for="(letter, i) in title.split('')"
-                :key="letter + i"
-                class="floating letter"
-                >{{ letter }}</span
-            >
-        </div>
         <div
             v-show="isIntro"
             class="intro-grid grid grid-rows-2 text-white py-14 my-1"
         >
+            <div class="intro-logo text-white">
+                <span
+                    v-for="(letter, i) in title.split('')"
+                    :key="letter + i"
+                    class="floating letter"
+                    >{{ letter }}</span
+                >
+            </div>
             <div class="intro-copy">
                 <p class="subtitle">{{ subtitle }}</p>
                 <p class="copy">
@@ -21,15 +21,29 @@
                     {{ copy2 }}
                 </p>
             </div>
-            <div class="intro-button mt-16">
+            <div class="intro-button mt-12">
                 <button class="btn" @click="isIntro = false">next</button>
             </div>
         </div>
         <div v-show="!isIntro" class="intro-grid grid grid-rows-2 text-white">
+            <div class="intro-logo text-white">
+                <span
+                    v-for="(letter, i) in title.split('')"
+                    :key="letter + i"
+                    class="floating letter"
+                    >{{ letter }}</span
+                >
+            </div>
             <div class="steps">
-                <div class="step-1 grid grid-rows-3"></div>
-                <div class="step-2 grid grid-rows-3"></div>
-                <div class="step-3 grid grid-rows-3"></div>
+                <div class="step-1">
+                    <img src="~/assets/imgs/step-1.png" alt="step one" />
+                </div>
+                <div class="step-2">
+                    <img src="~/assets/imgs/step-2.png" alt="step two" />
+                </div>
+                <div class="step-3">
+                    <img src="~/assets/imgs/step-3.png" alt="step three" />
+                </div>
             </div>
 
             <div class="intro-button">
@@ -67,6 +81,7 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
+    height: 200px;
     text-transform: uppercase;
     text-shadow: 4px 4px 8px rgb(21 28 83 / 50%);
 }
@@ -142,6 +157,8 @@ export default {
     display: flex;
     justify-content: center;
     flex-direction: column;
+    height: 550px;
+    margin-top: -7.5rem;
     padding: 0.6rem 120px;
     @media (min-width: 1024px) {
         flex-direction: row;
@@ -151,10 +168,11 @@ export default {
 .step-1,
 .step-2,
 .step-3 {
-    width: 300px;
-    height: 300px;
+    width: 350px;
+    height: 450px;
     background: white;
-    margin: 10px;
+    padding-top: 25px;
+    margin: 15px;
     border-radius: 8px;
 }
 </style>
