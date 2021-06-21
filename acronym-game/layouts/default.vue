@@ -23,7 +23,7 @@ html {
 }
 
 body {
-    background-image: url('~/assets/imgs/bg-page-1.png');
+    background-image: url('~/assets/imgs/bg-page-2.png');
     background-size: cover;
     /* background-color: #154acc;
 

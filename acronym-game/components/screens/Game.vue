@@ -45,6 +45,7 @@ export default {
             // get length of json object -> total questions -> create array of numbers
             allWords: [...Array(Object.keys(this.json).length).keys()],
             chances: 3,
+            inRow: 0,
             streakProgress: 0,
             shapesActive: false,
         }
@@ -71,8 +72,9 @@ export default {
                         event.srcElement.classList.remove('correct')
                     }, 1500)
                     setTimeout(() => {
-                        this.handleWord()
                         this.streakProgress++
+                        this.inRow++
+                        this.handleWord()
                         this.handlePoints()
                         video.play()
                     }, 1000)
@@ -80,6 +82,7 @@ export default {
                     this.streakProgress++
                     this.streakProgress = 0
                     this.shapesActive = true
+                    this.inRow++
                     this.$parent.streakActive = true
                     event.srcElement.classList.add('correct')
                     this.handlePoints()
@@ -102,9 +105,12 @@ export default {
                 event.srcElement.classList.add('incorrect')
                 this.$parent.streakActive = false
                 video.pause()
+                this.handleRow()
                 setTimeout(() => {
                     this.chances > 0 && this.chances--
                     this.streakProgress = 0
+
+                    this.inRow = 0
                     video.play()
                 }, 1000)
                 setTimeout(() => {
@@ -132,6 +138,12 @@ export default {
             }
             if (this.$parent.totalPoints >= 300) {
                 this.$parent.handleEnd('win')
+            }
+        },
+        handleRow() {
+            if (this.inRow > this.$parent.totalInRow) {
+                this.$parent.totalInRow = this.inRow
+                console.log(this.$parent.totalInRow)
             }
         },
     },

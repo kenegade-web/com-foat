@@ -6,7 +6,8 @@ export default {
             { charset: 'utf-8' },
             {
                 name: 'viewport',
-                content: 'width=device-width, initial-scale=1',
+                content:
+                    'width=device-width, initial-scale=0.6, maximum-scale=0.6, minimum-scale=0.6',
             },
             { hid: 'description', name: 'description', content: '' },
         ],
@@ -66,5 +67,8 @@ export default {
             require('autoprefixer'),
         ],
         css: ['@/assets/style/scss/main.scss'],
+    },
+    server: {
+        host: '0.0.0.0', // default: localhost
     },
 }
