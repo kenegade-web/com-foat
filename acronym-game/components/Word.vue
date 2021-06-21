@@ -3,7 +3,8 @@
         <span
             v-for="(letter, i) in json[acronym].word.split('')"
             :key="letter + i"
-            class="letter"
+            :class="{ flipInY: acronym }"
+            class="letter vivify duration-800"
             >{{ letter }}</span
         >
     </span>
