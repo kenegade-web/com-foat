@@ -54,7 +54,7 @@ export default {
     width: 150%;
     height: 400px;
     right: -25%;
-    bottom: -115px;
+    bottom: -125px;
     left: -25%;
     background-color: rgb(255 255 255 / 98%);
     box-shadow: -4px -4px 20px rgb(21 28 83 / 10%);
@@ -74,11 +74,6 @@ export default {
     animation-timing-function: linear;
     transform: rotate(6deg);
     opacity: 0.15;
-    // &:nth-child(2) {
-    //     background: url('@/assets/imgs/bg-tile-1.png') repeat 0 0;
-    //     background-size: 100px;
-    //     animation: alt 10s infinite;
-    // }
 }
 
 .game-bg-video {
