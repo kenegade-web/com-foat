@@ -6,11 +6,7 @@
             :win-game="winGame"
             :total-points="totalPoints"
         />
-        <ScreensGame
-            v-show="isGame"
-            :json="json"
-            :streak-active="streakActive"
-        />
+        <ScreensGame v-if="isGame" :json="json" :streak-active="streakActive" />
     </div>
 </template>
 

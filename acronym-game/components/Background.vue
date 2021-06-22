@@ -82,6 +82,8 @@ export default {
     top: 0;
     width: 100vw;
     height: 100vh;
+    background: url('@/assets/imgs/bg-game.png');
+    background-size: cover;
 }
 
 .game-bg-video video {

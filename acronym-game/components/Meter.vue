@@ -19,7 +19,7 @@
             <div v-show="streakActive" class="meter streak-text">
                 <div class="text">you're on a streak!</div>
             </div>
-            <div v-if="streakProgress > 1" class="inarow">
+            <div v-if="streakProgress > 1 || streakActive" class="inarow">
                 <span class="num">{{ $parent.inRow }}</span> in a row
             </div>
         </div>

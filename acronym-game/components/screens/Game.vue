@@ -15,13 +15,6 @@
             :streak-active="streakActive"
         />
         <Shapes :shapes-active="shapesActive" />
-        <!-- dev -->
-        <!-- <span class="dev text-white text-white fixed top-4 right-4"
-            >Points: {{ $parent.totalPoints }}</span
-        >
-        <span class="dev text-white text-white fixed top-10 right-4"
-            >Progress: {{ streakProgress }}</span
-        > -->
     </div>
 </template>
 
@@ -107,15 +100,18 @@ export default {
                 video.pause()
                 this.handleRow()
                 setTimeout(() => {
-                    this.chances > 0 && this.chances--
+                    if (this.chances > 0) {
+                        this.chances--
+                    } else if (this.chances === 0) {
+                        this.$parent.handleEnd('lose')
+                    }
                     this.streakProgress = 0
-
                     this.inRow = 0
                     video.play()
                 }, 1000)
                 setTimeout(() => {
                     event.srcElement.classList.remove('incorrect')
-                    this.chances === 0 && this.$parent.handleEnd('lose')
+
                     this.handleWord()
                 }, 1500)
             }
