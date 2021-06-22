@@ -1,9 +1,6 @@
 <template>
     <div class="intro">
-        <div
-            v-show="isIntro"
-            class="intro-grid grid grid-rows-2 text-white py-14 my-1"
-        >
+        <div v-show="isIntro" class="intro-grid grid grid-rows-3 text-white">
             <div class="intro-logo text-white">
                 <span
                     v-for="(letter, i) in title.split('')"
@@ -25,7 +22,7 @@
                 <button class="btn" @click="isIntro = false">next</button>
             </div>
         </div>
-        <div v-show="!isIntro" class="intro-grid grid grid-rows-2 text-white">
+        <div v-show="!isIntro" class="intro-grid grid grid-rows-3 text-white">
             <div class="intro-logo text-white">
                 <span
                     v-for="(letter, i) in title.split('')"
@@ -81,9 +78,12 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 200px;
+    height: 150px;
     text-transform: uppercase;
     text-shadow: 4px 4px 8px rgb(21 28 83 / 50%);
+    @media (min-width: 1024px) {
+        height: 150px;
+    }
 }
 
 .intro-logo .letter {
@@ -117,7 +117,6 @@ export default {
 
 .intro-copy {
     font-family: 'XfinityBrownWeb Regular Web', sans-serif;
-    margin-top: -5rem;
 }
 
 .subtitle {
@@ -133,35 +132,48 @@ export default {
 }
 
 .intro-grid {
+    display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+
     width: 100%;
+    @media (min-width: 1024px) {
+        display: grid;
+        height: 100vh;
+    }
 }
 
 .intro-button {
     display: flex;
     align-items: center;
+    margin: 3rem 0;
 }
 
 .intro-button .btn {
     width: 70%;
-    margin: 0 15%;
+    margin: 0 auto;
+    min-width: 350px;
     letter-spacing: 0.15rem;
     font-size: 2rem;
     padding: 1rem;
     background: #e64f00;
     border: 0;
+    @media (min-width: 1024px) {
+        margin: 0 15%;
+    }
 }
 
 .steps {
     display: flex;
     justify-content: center;
+    align-items: center;
     flex-direction: column;
-    height: 550px;
-    margin-top: -7.5rem;
+    height: auto;
     padding: 0.6rem 120px;
     @media (min-width: 1024px) {
         flex-direction: row;
+        height: 550px;
     }
 }
 
@@ -169,9 +181,9 @@ export default {
 .step-2,
 .step-3 {
     width: 350px;
-    height: 450px;
+    height: 440px;
     background: white;
-    padding-top: 25px;
+    padding-top: 15px;
     margin: 15px;
     border-radius: 8px;
 }

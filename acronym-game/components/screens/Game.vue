@@ -16,12 +16,12 @@
         />
         <Shapes :shapes-active="shapesActive" />
         <!-- dev -->
-        <span class="dev text-white text-white fixed top-4 right-4"
+        <!-- <span class="dev text-white text-white fixed top-4 right-4"
             >Points: {{ $parent.totalPoints }}</span
         >
         <span class="dev text-white text-white fixed top-10 right-4"
             >Progress: {{ streakProgress }}</span
-        >
+        > -->
     </div>
 </template>
 
