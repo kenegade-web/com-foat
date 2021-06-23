@@ -149,6 +149,7 @@ export default {
     @media (min-width: 1024px) {
         display: grid;
         height: 80vh;
+        min-height: 850px;
     }
 }
 
