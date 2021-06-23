@@ -197,6 +197,7 @@ export default {}
     justify-content: center;
     align-items: center;
     width: 600px;
+    margin: 0 auto;
 }
 
 select option:first-child {

@@ -57,5 +57,8 @@ export default {
     align-items: center;
     height: 100px;
     margin-bottom: 5px;
+    button.btn {
+        border-radius: 50px;
+    }
 }
 </style>

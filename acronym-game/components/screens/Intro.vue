@@ -11,14 +11,10 @@
             </div>
             <div class="intro-copy">
                 <p class="subtitle">{{ subtitle }}</p>
-                <p class="copy">
-                    {{ copy1 }}
-                </p>
-                <p class="copy">
-                    {{ copy2 }}
-                </p>
+                <p v-html="copy1" class="copy"></p>
+                <p v-html="copy2" class="copy"></p>
             </div>
-            <div class="intro-button mt-12">
+            <div class="intro-button mt-14">
                 <button class="btn" @click="isIntro = false">next</button>
             </div>
         </div>
@@ -32,20 +28,29 @@
                 >
             </div>
             <div class="steps">
-                <div class="step-1">
+                <div
+                    class="step-1 vivify duration-400"
+                    :class="{ fadeIn: !isIntro }"
+                >
                     <img src="~/assets/imgs/step-1.png" alt="step one" />
                 </div>
-                <div class="step-2">
+                <div
+                    class="step-2 vivify duration-400 delay-200"
+                    :class="{ fadeIn: !isIntro }"
+                >
                     <img src="~/assets/imgs/step-2.png" alt="step two" />
                 </div>
-                <div class="step-3">
+                <div
+                    class="step-3 vivify duration-400 delay-400"
+                    :class="{ fadeIn: !isIntro }"
+                >
                     <img src="~/assets/imgs/step-3.png" alt="step three" />
                 </div>
             </div>
 
             <div class="intro-button">
                 <button
-                    class="btn text-white mt-8"
+                    class="btn text-white mt-7"
                     @click="$parent.handleIntro"
                 >
                     next
@@ -61,8 +66,8 @@ export default {
         return {
             title: 'Acronymble',
             subtitle: 'Are you Acronymble or Acronot?',
-            copy1: 'An acronym is an abbreviation formed from this first letters or parts of other words, like FBI or ASAP.',
-            copy2: 'Can you correctly guess the definition for Comcast acronyms and other terms to earn up to 300 miles?',
+            copy1: 'An acronym is an abbreviation formed from this first letters or parts of other words, like <strong>FBI</strong> or <strong>ASAP</strong>.',
+            copy2: 'Can you correctly guess the definition for Comcast acronyms and other terms to earn up to <strong>300 MILES</strong>?',
             isIntro: true,
         }
     },
@@ -80,7 +85,7 @@ export default {
     align-items: center;
     height: 150px;
     text-transform: uppercase;
-    text-shadow: 4px 4px 8px rgb(21 28 83 / 50%);
+    text-shadow: 4px 4px 8px rgb(21 28 83 / 35%);
     @media (min-width: 1024px) {
         height: 150px;
     }
@@ -117,6 +122,7 @@ export default {
 
 .intro-copy {
     font-family: 'XfinityBrownWeb Regular Web', sans-serif;
+    height: 400px;
 }
 
 .subtitle {
@@ -140,28 +146,31 @@ export default {
     width: 100%;
     @media (min-width: 1024px) {
         display: grid;
-        height: 100vh;
+        height: 80vh;
     }
 }
 
 .intro-button {
+    height: 50%;
     display: flex;
-    align-items: center;
-    margin: 3rem 0;
+    align-items: flex-start;
+    justify-content: center;
 }
 
 .intro-button .btn {
     width: 70%;
-    margin: 0 auto;
-    min-width: 350px;
+    min-width: 200px;
+    max-width: 600px;
+    height: 80px;
     letter-spacing: 0.15rem;
     font-size: 2rem;
-    padding: 1rem;
+    line-height: 2rem;
+    padding: 1.5rem 1rem 1rem 1rem;
     background: #e64f00;
     border: 0;
-    @media (min-width: 1024px) {
-        margin: 0 15%;
-    }
+    // @media (min-width: 1024px) {
+    //     margin: 0 15%;
+    // }
 }
 
 .steps {
@@ -173,18 +182,19 @@ export default {
     padding: 0.6rem 120px;
     @media (min-width: 1024px) {
         flex-direction: row;
-        height: 550px;
+        height: 400px;
     }
 }
 
 .step-1,
 .step-2,
 .step-3 {
-    width: 350px;
-    height: 440px;
+    width: 325px;
+    height: 400px;
     background: white;
-    padding-top: 15px;
-    margin: 15px;
+    padding: 15px;
+    margin: 25px 35px;
     border-radius: 8px;
+    box-shadow: 4px 4px 12px rgb(21 28 83 / 35%);
 }
 </style>

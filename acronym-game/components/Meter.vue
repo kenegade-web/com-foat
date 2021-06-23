@@ -19,8 +19,15 @@
             <div v-show="streakActive" class="meter streak-text">
                 <div class="text">you're on a streak!</div>
             </div>
-            <div v-if="streakProgress > 1 || streakActive" class="inarow">
-                <span class="num">{{ $parent.inRow }}</span> in a row
+            <div class="inarow">
+                <span v-if="$parent.$parent.totalPoints > 0"
+                    ><span class="num">{{ $parent.$parent.totalPoints }}</span>
+                    points
+                </span>
+                <span v-if="streakProgress > 1 || streakActive"
+                    >&middot;&nbsp;<span class="num">{{ $parent.inRow }}</span>
+                    in a row</span
+                >
             </div>
         </div>
     </span>
@@ -125,6 +132,7 @@ export default {
     width: 100%;
     .num {
         font-family: 'XfinityBrownWeb Bold Web';
+        font-weight: 900;
     }
 }
 

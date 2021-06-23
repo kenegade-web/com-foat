@@ -153,7 +153,7 @@ export default {
     min-width: 555px;
     margin: 1.25rem;
     height: 760px;
-    border-radius: 8px;
+    border-radius: 50px 4px;
     box-shadow: 0 0 60px 30px rgb(47 73 138 / 15%),
         0 0 100px 60px rgb(0 73 255 / 5%), 0 0 120px 90px rgb(255 255 255 / 10%);
     overflow: hidden;
