@@ -57,7 +57,7 @@ export default {
             const video = this.$el.querySelector('.game-bg-video video')
             const eventData = event.currentTarget.dataset.option
             if (eventData.includes(this.json[this.acronym].answer)) {
-                // correct! -> if class name matches json answer
+                // correct! -> if data-object matches json answer
                 if (this.streakProgress < 9) {
                     event.srcElement.classList.add('correct')
                     video.pause()

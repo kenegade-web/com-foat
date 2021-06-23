@@ -11,8 +11,8 @@
             </div>
             <div class="intro-copy">
                 <p class="subtitle">{{ subtitle }}</p>
-                <p v-html="copy1" class="copy"></p>
-                <p v-html="copy2" class="copy"></p>
+                <p class="copy" v-html="copy1"></p>
+                <p class="copy" v-html="copy2"></p>
             </div>
             <div class="intro-button mt-14">
                 <button class="btn" @click="isIntro = false">next</button>
@@ -32,18 +32,21 @@
                     class="step-1 vivify duration-400"
                     :class="{ fadeIn: !isIntro }"
                 >
+                    <img src="~/assets/imgs/step-shdw.png" alt="step one" />
                     <img src="~/assets/imgs/step-1.png" alt="step one" />
                 </div>
                 <div
                     class="step-2 vivify duration-400 delay-200"
                     :class="{ fadeIn: !isIntro }"
                 >
+                    <img src="~/assets/imgs/step-shdw.png" alt="step three" />
                     <img src="~/assets/imgs/step-2.png" alt="step two" />
                 </div>
                 <div
                     class="step-3 vivify duration-400 delay-400"
                     :class="{ fadeIn: !isIntro }"
                 >
+                    <img src="~/assets/imgs/step-shdw.png" alt="step three" />
                     <img src="~/assets/imgs/step-3.png" alt="step three" />
                 </div>
             </div>
@@ -189,11 +192,21 @@ export default {
 .step-2,
 .step-3 {
     width: 325px;
-    height: 400px;
+    height: 410px;
     background: white;
-    padding: 15px;
+    padding: 15px 15px 25px 15px;
     margin: 25px 35px;
     border-radius: 8px;
-    box-shadow: 4px 4px 12px rgb(21 28 83 / 35%);
+    box-shadow: 0px 4px 18px rgb(21 28 83 / 40%);
+    img {
+        position: absolute;
+        width: 309px;
+        height: 384px;
+        margin: -7px 0 0 -7px;
+        &:first-child {
+            opacity: 0.8;
+            height: 394px;
+        }
+    }
 }
 </style>
