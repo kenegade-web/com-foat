@@ -18,7 +18,7 @@ export default {
         return {
             json: json.questions,
             streakActive: false,
-            totalPoints: 0,
+            totalPoints: 200,
             totalInRow: 0,
             isGame: false,
             isIntro: true,
@@ -42,10 +42,13 @@ export default {
             this.isEnd = true
         },
         handleRestart() {
-            this.isIntro = false
+            this.streakActive = false
+            this.totalPoints = 0
+            this.totalInRow = 0
             this.isGame = true
             this.isIntro = false
             this.isEnd = false
+            this.winGame = false
         },
     },
 }

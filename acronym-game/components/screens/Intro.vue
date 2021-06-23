@@ -122,7 +122,6 @@ export default {
 
 .intro-copy {
     font-family: 'XfinityBrownWeb Regular Web', sans-serif;
-    height: 400px;
 }
 
 .subtitle {
