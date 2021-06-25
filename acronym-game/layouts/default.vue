@@ -25,9 +25,7 @@ html {
 body {
     background-image: url('~/assets/imgs/bg-page-2.png');
     background-size: cover;
-    /* background-color: #154acc;
-
-    background-position: 50% 100%; */
+    overflow-x: hidden;
     user-select: none;
 }
 

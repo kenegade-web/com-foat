@@ -7,7 +7,11 @@
             />
             <Chances :chances="chances" />
             <Word :json="json" :acronym="acronym" />
-            <Options :json="json" :acronym="acronym" />
+            <Options
+                :json="json"
+                :acronym="acronym"
+                :button-disabled="buttonDisabled"
+            />
         </div>
         <Background
             :json="json"
@@ -41,6 +45,7 @@ export default {
             inRow: 0,
             streakProgress: 0,
             shapesActive: false,
+            buttonDisabled: false,
         }
     },
     computed: {
@@ -59,9 +64,11 @@ export default {
             if (eventData.includes(this.json[this.acronym].answer)) {
                 // correct! -> if data-object matches json answer
                 if (this.streakProgress < 9) {
+                    this.buttonDisabled = true
                     event.srcElement.classList.add('correct')
                     video.pause()
                     setTimeout(() => {
+                        this.buttonDisabled = false
                         event.srcElement.classList.remove('correct')
                     }, 1500)
                     setTimeout(() => {
@@ -77,9 +84,11 @@ export default {
                     this.shapesActive = true
                     this.inRow++
                     this.$parent.streakActive = true
+                    this.buttonDisabled = true
                     event.srcElement.classList.add('correct')
                     this.handlePoints()
                     setTimeout(() => {
+                        this.buttonDisabled = false
                         event.srcElement.classList.remove('correct')
                         this.handleWord()
                     }, 1500)
@@ -95,6 +104,7 @@ export default {
                 }
             } else {
                 // incorrect!
+                this.buttonDisabled = true
                 event.srcElement.classList.add('incorrect')
                 this.$parent.streakActive = false
                 video.pause()
@@ -110,6 +120,7 @@ export default {
                     video.play()
                 }, 1000)
                 setTimeout(() => {
+                    this.buttonDisabled = false
                     event.srcElement.classList.remove('incorrect')
 
                     this.handleWord()
@@ -197,9 +208,5 @@ export default {
 
 .gradient {
     background: linear-gradient(180deg, #0853b4, #1765cc);
-}
-
-.dev {
-    font-size: 16px;
 }
 </style>

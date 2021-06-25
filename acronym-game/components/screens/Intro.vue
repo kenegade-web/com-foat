@@ -14,7 +14,7 @@
                 <p class="copy" v-html="copy1"></p>
                 <p class="copy" v-html="copy2"></p>
             </div>
-            <div class="intro-button mt-14">
+            <div class="intro-button">
                 <button class="btn" @click="isIntro = false">next</button>
             </div>
         </div>
@@ -52,10 +52,7 @@
             </div>
 
             <div class="intro-button">
-                <button
-                    class="btn text-white mt-7"
-                    @click="$parent.handleIntro"
-                >
+                <button class="btn text-white" @click="$parent.handleIntro">
                     next
                 </button>
             </div>
@@ -85,19 +82,18 @@ export default {
 .intro-logo {
     display: flex;
     justify-content: center;
-    align-items: center;
-    height: 150px;
+    align-items: flex-end;
+    height: 125px;
+    margin: 0 0 50px 0;
     text-transform: uppercase;
     text-shadow: 4px 4px 8px rgb(21 28 83 / 35%);
-    @media (min-width: 1024px) {
-        height: 150px;
-    }
 }
 
 .intro-logo .letter {
     font-size: 4rem;
+    height: 125px;
     line-height: 12rem;
-    margin: 0;
+    height: auto;
     @media (min-width: 640px) {
         font-size: 5rem;
     }
@@ -106,6 +102,7 @@ export default {
     }
     @media (min-width: 1024px) {
         font-size: 9rem;
+        height: auto;
     }
 }
 
@@ -156,24 +153,22 @@ export default {
 .intro-button {
     height: 50%;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
+    margin: 5rem 0 3rem 0;
 }
 
 .intro-button .btn {
     width: 70%;
-    min-width: 200px;
-    max-width: 600px;
-    height: 80px;
+    min-width: 325px;
+    max-width: 450px;
+    height: 65px;
     letter-spacing: 0.15rem;
-    font-size: 2rem;
+    font-size: 1.6rem;
     line-height: 2rem;
     padding: 1.5rem 1rem 1rem 1rem;
     background: #e64f00;
     border: 0;
-    // @media (min-width: 1024px) {
-    //     margin: 0 15%;
-    // }
 }
 
 .steps {
@@ -182,6 +177,7 @@ export default {
     align-items: center;
     flex-direction: column;
     height: auto;
+    margin-bottom: 35px;
     padding: 0.6rem 120px;
     @media (min-width: 1024px) {
         flex-direction: row;
@@ -192,21 +188,29 @@ export default {
 .step-1,
 .step-2,
 .step-3 {
-    width: 325px;
-    height: 410px;
+    width: 300px;
+    height: 378px;
     background: white;
     padding: 15px 15px 25px 15px;
-    margin: 25px 35px;
+    margin: 25px 50px;
     border-radius: 8px;
     box-shadow: 0px 4px 18px rgb(21 28 83 / 40%);
+    &:first-child {
+        margin-left: 0;
+    }
+    &:last-child {
+        margin-right: 0;
+    }
     img {
         position: absolute;
-        width: 309px;
-        height: 384px;
-        margin: -7px 0 0 -7px;
+        width: 286px;
+        height: 348px;
+        margin: 7px 0 0 -7px;
         &:first-child {
             opacity: 0.8;
-            height: 394px;
+            width: 284px;
+            height: 362px;
+            margin: -7px 0 0 -7px;
         }
     }
 }

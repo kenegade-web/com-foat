@@ -352,9 +352,9 @@
         },
         "A051": {
             "word": "HDDVR",
-            "option1": "High Definition Video Recorder",
+            "option1": "High Definition Digital Video Recorder",
             "option2": "Historical Data Video Recorder",
-            "answer": "High Definition Video Recorder",
+            "answer": "High Definition Digital Video Recorder",
             "category": "Product"
         },
         "A052": {
