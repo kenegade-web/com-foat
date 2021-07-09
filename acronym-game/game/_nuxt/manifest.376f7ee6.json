@@ -1,7 +1,7 @@
 {
   "name": "acronym-game",
   "short_name": "acronym-game",
-  "description": "## Build Setup",
+  "description": "```bash\r # install dependencies\r $ npm install",
   "icons": [
     {
       "src": "/acronym-game/game/_nuxt/icons/icon_64x64.5f6a36.png",

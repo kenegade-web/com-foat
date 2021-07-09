@@ -6,8 +6,7 @@ export default {
             { charset: 'utf-8' },
             {
                 name: 'viewport',
-                content:
-                    'width=device-width, initial-scale=0.6, maximum-scale=0.6, minimum-scale=0.6',
+                content: 'width=device-width, initial-scale=0.6, maximum-scale=0.6, minimum-scale=0.6',
             },
             { hid: 'description', name: 'description', content: '' },
         ],
@@ -44,10 +43,28 @@ export default {
         '@nuxtjs/axios',
         // https://go.nuxtjs.dev/pwa
         '@nuxtjs/pwa',
+
+        '@nuxtjs/auth-next'
     ],
 
+    auth: {
+        strategies: {
+            'laravelSanctum': {
+                provider: 'laravel/sanctum',
+                url: 'http://foatapi.xcentercentral.com',
+                endpoints: {
+                    login: {
+                        url: '/api/login'
+                    },
+                }
+            }
+        }
+    },
+
     // Axios module configuration: https://go.nuxtjs.dev/config-axios
-    axios: {},
+    axios: {
+        withCredentials: true
+    },
 
     // PWA module configuration: https://go.nuxtjs.dev/pwa
     pwa: {
