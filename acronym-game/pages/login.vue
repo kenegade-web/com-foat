@@ -14,7 +14,7 @@ export default {
               this.$auth.loginWith('laravelSanctum', {
                   data: {
                       email: 'ken@getrenegade.com',
-                      password: '9EEr<z]rM7cut2,5',
+                      password: '9EEr<zrM7cut2',
                   }
               })
             // })
