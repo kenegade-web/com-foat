@@ -68,7 +68,8 @@ export default {
 
     // Axios module configuration: https://go.nuxtjs.dev/config-axios
     axios: {
-        withCredentials: true
+        withCredentials: true,
+        baseURL: 'https://foatapi.xcentercentral.com'
     },
     ssr: false,
     target: 'static',
