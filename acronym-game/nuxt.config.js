@@ -48,6 +48,7 @@ export default {
     ],
 
     auth: {
+        plugins: ['@plugins/axios.js'],
         strategies: {
             cookie: {
                 cookie: {
