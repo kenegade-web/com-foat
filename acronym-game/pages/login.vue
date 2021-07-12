@@ -1,6 +1,6 @@
 <template>
     <div class="container">
-        <a href="#" @click.prevent="login">Login</a>
+        <a href="#" @click.prevent="login">Login!</a>
     </div>
 </template>
 
