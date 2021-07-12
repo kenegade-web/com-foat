@@ -34,16 +34,12 @@ export default {
         // https://go.nuxtjs.dev/tailwindcss
         '@nuxtjs/tailwindcss',
     ],
-    router: {
-        base: '/acronym-game/game',
-    },
     // Modules: https://go.nuxtjs.dev/config-modules
     modules: [
         // https://go.nuxtjs.dev/axios
         '@nuxtjs/axios',
         // https://go.nuxtjs.dev/pwa
-        '@nuxtjs/pwa',
-
+        ['@nuxtjs/pwa', { workbox: false }],
         '@nuxtjs/auth-next'
     ],
 
@@ -72,7 +68,7 @@ export default {
             lang: 'en',
         },
     },
-    ssr: false,
+    //ssr: false,
     target: 'static',
     // Build Configuration: https://go.nuxtjs.dev/config-build
     build: {
