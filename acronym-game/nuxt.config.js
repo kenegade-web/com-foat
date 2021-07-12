@@ -61,6 +61,13 @@ export default {
     axios: {
         withCredentials: true
     },
+    router: {
+        base: process.env.NODE_ENV === 'production' ?
+            '/acronym-game/game' : '/'
+    },
+    generate: {
+        dir: 'game',
+    },
 
     // PWA module configuration: https://go.nuxtjs.dev/pwa
     pwa: {
@@ -68,7 +75,7 @@ export default {
             lang: 'en',
         },
     },
-    //ssr: false,
+    ssr: false,
     target: 'static',
     // Build Configuration: https://go.nuxtjs.dev/config-build
     build: {
@@ -77,12 +84,5 @@ export default {
             require('autoprefixer'),
         ],
         css: ['@/assets/style/scss/main.scss'],
-    },
-    router: {
-        base: process.env.NODE_ENV === 'production' ?
-            '/acronym-game/game' : '/'
-    },
-    generate: {
-        dir: 'game',
     },
 }
