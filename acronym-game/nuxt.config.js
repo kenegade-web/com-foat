@@ -48,7 +48,7 @@ export default {
     ],
 
     auth: {
-        plugins: ['@plugins/axios.js'],
+        //plugins: ['@plugins/axios.js'],
         strategies: {
             cookie: {
                 cookie: {
@@ -69,7 +69,7 @@ export default {
 
     // Axios module configuration: https://go.nuxtjs.dev/config-axios
     axios: {
-        withCredentials: true,
+        credentials: true,
         baseURL: 'https://foatapi.xcentercentral.com'
     },
     ssr: false,

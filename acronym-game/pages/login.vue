@@ -9,6 +9,7 @@ export default {
       methods: {
         login() {
           this.$axios.get('sanctum/csrf-cookie').then(res =>{
+            this.$axios.setHeader()
               console.log(res)
               this.$auth.loginWith('laravelSanctum', {
                   data: {
