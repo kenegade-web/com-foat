@@ -35,11 +35,11 @@
           </div>
           <div class="md:w-3/4">
             <input
-              id="first-name" 
-              name="first-name"  
-              class="bg-gray-100 appearance-none border border-gray-600 w-full pt-3 pb-2 px-4 text-gray-700 text-1xl leading-tight focus:outline-none focus:bg-white focus:border-gray-500" 
-              type="text" 
-              value="" 
+              id="first-name"
+              name="first-name"
+              class="bg-gray-100 appearance-none border border-gray-600 w-full pt-3 pb-2 px-4 text-gray-700 text-1xl leading-tight focus:outline-none focus:bg-white focus:border-gray-500"
+              type="text"
+              value=""
               v-model="form.firstName">
           </div>
         </div>
@@ -53,10 +53,10 @@
           </div>
           <div class="md:w-3/4">
             <input
-              id="last-name"  
-              name="last-name"  
-              class="bg-gray-100 appearance-none border border-gray-600 w-full pt-3 pb-2 px-4 text-gray-700 text-1xl leading-tight focus:outline-none focus:bg-white focus:border-gray-500" 
-              type="text" 
+              id="last-name"
+              name="last-name"
+              class="bg-gray-100 appearance-none border border-gray-600 w-full pt-3 pb-2 px-4 text-gray-700 text-1xl leading-tight focus:outline-none focus:bg-white focus:border-gray-500"
+              type="text"
               value=""
               v-model="form.lastName">
           </div>
@@ -71,10 +71,10 @@
             </div>
             <div class="md:w-3/4">
             <input
-                name="email"  
-                id="email"  
-                class="bg-gray-100 appearance-none border border-gray-600 w-full pt-3 pb-2 px-4 text-gray-700 text-1xl leading-tight focus:outline-none focus:bg-white focus:border-gray-500" 
-                type="email" 
+                name="email"
+                id="email"
+                class="bg-gray-100 appearance-none border border-gray-600 w-full pt-3 pb-2 px-4 text-gray-700 text-1xl leading-tight focus:outline-none focus:bg-white focus:border-gray-500"
+                type="email"
                 value=""
                 v-model="form.email">
             </div>
@@ -89,10 +89,10 @@
             </div>
             <div class="md:w-3/4">
             <input
-                name="position"  
-                id="position"  
-                class="bg-gray-100 appearance-none border border-gray-600 w-full pt-3 pb-2 px-4 text-gray-700 text-1xl leading-tight focus:outline-none focus:bg-white focus:border-gray-500" 
-                type="text" 
+                name="position"
+                id="position"
+                class="bg-gray-100 appearance-none border border-gray-600 w-full pt-3 pb-2 px-4 text-gray-700 text-1xl leading-tight focus:outline-none focus:bg-white focus:border-gray-500"
+                type="text"
                 value=""
                 v-model="form.position">
             </div>
@@ -127,9 +127,9 @@
             <div class="md:w-3/4">
             <input
                 id="location"
-                name="location"  
-                class="bg-gray-100 appearance-none border border-gray-600 w-full pt-3 pb-2 px-4 text-gray-700 text-1xl leading-tight focus:outline-none focus:bg-white focus:border-gray-500" 
-                type="text" 
+                name="location"
+                class="bg-gray-100 appearance-none border border-gray-600 w-full pt-3 pb-2 px-4 text-gray-700 text-1xl leading-tight focus:outline-none focus:bg-white focus:border-gray-500"
+                type="text"
                 value=""
                 v-model="form.location">
             </div>
@@ -223,7 +223,7 @@
                 }
           ,
           uploadVideo() {
-   
+
               this.formSubmit = true;
               var form = document.getElementById('form');
               let formData = new FormData(form)
@@ -272,12 +272,12 @@
                   this.$emit('fileUploaded', response.data.first_name)
                 }, 1500);
                 //response.data.status == 'success' ? this.$emit('fileUploaded', response.data.first_name) : null
-             
+
                // (this.theError = response, this.errors.push(response.errors[0]), this.formSubmit = false)
 
               }).catch(error=>{
                 this.formSubmit = false;
-                
+
                    this.theError = error.response.data.errors
                  if(error.response.data.errors.email){
                    this.errors.push(error.response.data.errors.email[0])
@@ -285,7 +285,7 @@
                    this.errors.push(error.response.data.errors.video[0])
                  }
               });
-          
+
         }
       }
   }

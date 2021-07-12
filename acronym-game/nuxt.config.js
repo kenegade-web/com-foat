@@ -34,13 +34,17 @@ export default {
         // https://go.nuxtjs.dev/tailwindcss
         '@nuxtjs/tailwindcss',
     ],
+    router: {
+        base: '/acronym-game/game',
+    },
     // Modules: https://go.nuxtjs.dev/config-modules
     modules: [
         // https://go.nuxtjs.dev/axios
         '@nuxtjs/axios',
         // https://go.nuxtjs.dev/pwa
-        ['@nuxtjs/pwa', { workbox: false }],
-        //'@nuxtjs/auth-next'
+        '@nuxtjs/pwa',
+
+        '@nuxtjs/auth-next'
     ],
 
     auth: {
@@ -61,6 +65,8 @@ export default {
     axios: {
         withCredentials: true
     },
+    ssr: false,
+    target: 'static',
     router: {
         base: process.env.NODE_ENV === 'production' ?
             '/acronym-game/game' : '/'
@@ -69,14 +75,14 @@ export default {
         dir: 'game',
     },
 
+
     // PWA module configuration: https://go.nuxtjs.dev/pwa
     pwa: {
         manifest: {
             lang: 'en',
         },
     },
-    ssr: false,
-    target: 'static',
+
     // Build Configuration: https://go.nuxtjs.dev/config-build
     build: {
         postcss: [
@@ -85,4 +91,7 @@ export default {
         ],
         css: ['@/assets/style/scss/main.scss'],
     },
+    // server: {
+    //     host: '0.0.0.0', // default: localhost
+    // },
 }

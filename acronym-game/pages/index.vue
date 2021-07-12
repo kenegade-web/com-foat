@@ -1,7 +1,7 @@
 <template>
     <div class="container">
-        <ScreensIntro v-if="isIntro" />
-        <ScreensEnd
+         <ScreensIntro v-if="isIntro" />
+       <ScreensEnd
             v-if="isEnd"
             :win-game="winGame"
             :total-points="totalPoints"
