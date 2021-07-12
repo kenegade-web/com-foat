@@ -6,6 +6,11 @@
 
 <script>
 export default {
+  mounted(){
+    this.$axios.get('/sanctum/csrf-cookie').then(res =>{
+      console.log(res)
+    })
+  },
     methods: {
         login() {
             this.$auth.loginWith('laravelSanctum', {
