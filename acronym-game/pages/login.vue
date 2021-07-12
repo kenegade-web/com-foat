@@ -10,24 +10,24 @@ export default {
         login() {
           this.$axios.get('sanctum/csrf-cookie').then(res =>{
               console.log(res)
-              // this.$auth.loginWith('laravelSanctum', {
-              //     data: {
-              //         email: 'ken@getrenegade.com',
-              //         password: '9EEr<z]rM7cut2,5',
-              //     },
-              //     headers: {
-              //         'X-XSRF-TOKEN': (() => {
-              //             const name = 'XSRF-TOKEN'
-              //             const cookies = '; ' + document.cookie
-              //             const parts = cookies.split('; ' + name + '=')
-              //             const value = parts.length == 2 ? parts.pop().split(';').shift() : null
+              this.$auth.loginWith('laravelSanctum', {
+                  data: {
+                      email: 'ken@getrenegade.com',
+                      password: '9EEr<z]rM7cut2,5',
+                  },
+                  headers: {
+                      'X-XSRF-TOKEN': (() => {
+                          const name = 'XSRF-TOKEN'
+                          const cookies = '; ' + document.cookie
+                          const parts = cookies.split('; ' + name + '=')
+                          const value = parts.length == 2 ? parts.pop().split(';').shift() : null
 
-              //             console.log('>>> XSRF-TOKEN', value)
+                          console.log('>>> XSRF-TOKEN', value)
 
-              //             return value
-              //         })(),
-              //     },
-              // })
+                          return value
+                      })(),
+                  },
+              })
             })
         },
     },
