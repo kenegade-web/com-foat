@@ -40,7 +40,7 @@ export default {
         '@nuxtjs/axios',
         // https://go.nuxtjs.dev/pwa
         ['@nuxtjs/pwa', { workbox: false }],
-        '@nuxtjs/auth-next'
+        //'@nuxtjs/auth-next'
     ],
 
     auth: {

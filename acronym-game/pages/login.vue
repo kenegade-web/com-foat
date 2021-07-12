@@ -8,12 +8,12 @@
 export default {
     methods: {
         login() {
-            this.$auth.loginWith('laravelSanctum', {
-                data: {
-                    email: 'ken@getrenegade.com',
-                    password: '9EEr<z]rM7cut2,5',
-                },
-            })
+            // this.$auth.loginWith('laravelSanctum', {
+            //     data: {
+            //         email: 'ken@getrenegade.com',
+            //         password: '9EEr<z]rM7cut2,5',
+            //     },
+            // })
         },
     },
 }
