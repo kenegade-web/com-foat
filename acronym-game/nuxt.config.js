@@ -51,7 +51,7 @@ export default {
         strategies: {
             'laravelSanctum': {
                 provider: 'laravel/sanctum',
-                url: 'http://foatapi.xcentercentral.com',
+                url: 'https://foatapi.xcentercentral.com',
                 endpoints: {
                     login: {
                         url: '/api/login'
