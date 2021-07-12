@@ -49,6 +49,11 @@ export default {
 
     auth: {
         strategies: {
+            cookie: {
+                cookie: {
+                    name: 'X-XSRF-TOKEN'
+                }
+            },
             'laravelSanctum': {
                 provider: 'laravel/sanctum',
                 url: 'https://foatapi.xcentercentral.com',
