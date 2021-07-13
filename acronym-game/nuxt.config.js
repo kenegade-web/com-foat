@@ -6,7 +6,8 @@ export default {
             { charset: 'utf-8' },
             {
                 name: 'viewport',
-                content: 'width=device-width, initial-scale=0.6, maximum-scale=0.6, minimum-scale=0.6',
+                content:
+                    'width=device-width, initial-scale=0.6, maximum-scale=0.6, minimum-scale=0.6',
             },
             { hid: 'description', name: 'description', content: '' },
         ],
@@ -44,7 +45,7 @@ export default {
         // https://go.nuxtjs.dev/pwa
         '@nuxtjs/pwa',
 
-        '@nuxtjs/auth-next'
+        '@nuxtjs/auth-next',
     ],
 
     auth: {
@@ -52,36 +53,35 @@ export default {
         strategies: {
             cookie: {
                 cookie: {
-                    name: 'XSRF-TOKEN'
-                }
+                    name: 'XSRF-TOKEN',
+                },
             },
-            'laravelSanctum': {
+            laravelSanctum: {
                 provider: 'laravel/sanctum',
                 url: 'https://foatapi.xcentercentral.com',
                 endpoints: {
                     login: {
-                        url: '/api/login'
+                        url: '/api/login',
                     },
-                }
-            }
-        }
+                },
+            },
+        },
     },
 
     // Axios module configuration: https://go.nuxtjs.dev/config-axios
     axios: {
         withCredentials: true,
-        baseURL: 'https://foatapi.xcentercentral.com'
+        baseURL: 'https://foatapi.xcentercentral.com/',
     },
     ssr: false,
     target: 'static',
     router: {
-        base: process.env.NODE_ENV === 'production' ?
-            '/acronym-game/game' : '/'
+        base:
+            process.env.NODE_ENV === 'production' ? '/acronym-game/game' : '/',
     },
     generate: {
         dir: 'game',
     },
-
 
     // PWA module configuration: https://go.nuxtjs.dev/pwa
     pwa: {

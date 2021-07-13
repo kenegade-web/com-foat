@@ -187,12 +187,8 @@
 
 <script>
 export default {
-    async mounted() {
-        const fetch = await this.$axios.get(
-            'https://foatapi.xcentercentral.com/api/highscore'
-        )
-        const data = await fetch.json()
-        this.highScore = data
+    mounted() {
+        this.fetchHighScore()
     },
     data() {
         return {
@@ -229,6 +225,13 @@ export default {
         handleSubmit(e) {
             e.preventDefault()
             console.log(this.highScore.email)
+        },
+        async fetchHighScore() {
+            const fetch = await this.$axios.get(
+                'https://foatapi.xcentercentral.com/api/highscore'
+            )
+            const data = await fetch.data
+            this.highScore = data.json()
         },
     },
 }
