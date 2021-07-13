@@ -17,7 +17,6 @@
                         Work Email
                     </label>
                     <input
-                        id="grid-email"
                         class="
                             appearance-none
                             block
@@ -33,6 +32,7 @@
                             focus:bg-white
                             focus:border-gray-500
                         "
+                        id="grid-email"
                         type="email"
                         placeholder="myname@email.com"
                     />
@@ -55,7 +55,6 @@
                         Acronmym
                     </label>
                     <input
-                        id="grid-acronym"
                         class="
                             appearance-none
                             block
@@ -71,6 +70,7 @@
                             focus:bg-white
                             focus:border-gray-500
                         "
+                        id="grid-acronym"
                         type="text"
                         placeholder="ASAP"
                     />
@@ -93,7 +93,6 @@
                         Correct Answer
                     </label>
                     <input
-                        id="grid-answer"
                         class="
                             appearance-none
                             block
@@ -109,6 +108,7 @@
                             focus:bg-white
                             focus:border-gray-500
                         "
+                        id="grid-answer"
                         type="text"
                         placeholder="As Soon As Possible"
                     />
@@ -131,7 +131,6 @@
                     </label>
                     <div class="relative">
                         <select
-                            id="grid-category"
                             class="
                                 block
                                 appearance-none
@@ -147,6 +146,7 @@
                                 focus:bg-white
                                 focus:border-gray-500
                             "
+                            id="grid-category"
                         >
                             <option>Potpourri</option>
                             <option>Technical/Equipment</option>
@@ -179,7 +179,9 @@
                 </div>
             </div>
             <span class="form-button"
-                ><button class="btn" @click="handleSubmit">Submit</button></span
+                ><button class="btn" @click="$parent.handleRestart">
+                    Submit
+                </button></span
             >
         </form>
     </div>
@@ -187,6 +189,11 @@
 
 <script>
 export default {
+    mounted() {
+        this.highScore = this.$axios.get(
+            'https://foatapi.xcentercentral.com/api/highscore'
+        )
+    },
     data() {
         return {
             highScore: Number,
@@ -206,11 +213,6 @@ export default {
             },
         }
     },
-    mounted() {
-        this.highScore = this.$axios.get(
-            'https://foatapi.xcentercentral.com/api/highscore'
-        )
-    },
     methods: {
         postAcronym() {
             this.$axios.post(
@@ -223,14 +225,6 @@ export default {
                 'https://foatapi.xcentercentral.com/api/highscore',
                 this.highscoreModel
             )
-        },
-        async handleSubmit(e) {
-            e.preventDefault()
-            const res = await this.$axios.get(
-                'https://foatapi.xcentercentral.com/api/highscore'
-            )
-            console.log(res)
-            this.postAcronym()
         },
     },
 }
