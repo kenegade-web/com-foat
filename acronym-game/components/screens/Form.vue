@@ -207,9 +207,9 @@ export default {
         }
     },
     mounted() {
-        // this.highScore = this.$axios.get(
-        //     'https://foatapi.xcentercentral.com/api/highscore'
-        // )
+        this.highScore = this.$axios.get(
+            'https://foatapi.xcentercentral.com/api/highscore'
+        )
     },
     methods: {
         postAcronym() {
@@ -230,7 +230,6 @@ export default {
                 'https://foatapi.xcentercentral.com/api/highscore'
             )
             console.log(res)
-            this.postHighScore()
             this.postAcronym()
         },
     },
