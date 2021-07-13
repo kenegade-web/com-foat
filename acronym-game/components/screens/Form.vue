@@ -224,7 +224,7 @@ export default {
         },
         handleSubmit(e) {
             e.preventDefault()
-            console.log(this.highScore)
+            console.log(this.highScore.email)
         },
         async fetchHighScore() {
             const fetch = await this.$axios.get(
