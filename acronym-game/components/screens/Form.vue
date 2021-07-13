@@ -231,7 +231,7 @@ export default {
                 'https://foatapi.xcentercentral.com/api/highscore'
             )
             const data = await fetch.data[0]
-            this.highScore = data
+            this.highScore = { ...data }
         },
     },
 }
