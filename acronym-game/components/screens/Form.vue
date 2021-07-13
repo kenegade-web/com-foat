@@ -179,9 +179,7 @@
                 </div>
             </div>
             <span class="form-button"
-                ><button class="btn" @click="$parent.handleRestart">
-                    Submit
-                </button></span
+                ><button class="btn" @click="handleSubmit">Submit</button></span
             >
         </form>
     </div>
@@ -225,6 +223,10 @@ export default {
                 'https://foatapi.xcentercentral.com/api/highscore',
                 this.highscoreModel
             )
+        },
+        handleSubmit(e) {
+            e.preventDefault()
+            console.log(this.highScore)
         },
     },
 }
