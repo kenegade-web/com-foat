@@ -226,12 +226,11 @@ export default {
             e.preventDefault()
             console.log(this.highScore)
         },
-        async fetchHighScore() {
-            const fetch = await this.$axios.get(
+        fetchHighScore() {
+            const fetch = this.$axios.get(
                 'https://foatapi.xcentercentral.com/api/highscore'
             )
-            const data = await fetch.data[0]
-            this.highScore = { ...data }
+            this.highScore = fetch.data[0]
         },
     },
 }
