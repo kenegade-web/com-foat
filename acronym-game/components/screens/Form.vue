@@ -188,8 +188,7 @@
 <script>
 export default {
     mounted() {
-        this.$axios.get('https://foatapi.xcentercentral.com/api/highscore')
-            .data[0]
+        this.fetchHighScore()
     },
     data() {
         return {
