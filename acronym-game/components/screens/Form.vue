@@ -229,7 +229,7 @@ export default {
         fetchHighScore() {
             this.$axios
                 .get('https://foatapi.xcentercentral.com/api/highscore')
-                .then((res) => (this.highScore = res.data))
+                .then((res) => (this.highScore = res.data.score))
         },
     },
 }
