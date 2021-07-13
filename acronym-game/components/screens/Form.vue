@@ -187,8 +187,8 @@
 
 <script>
 export default {
-    mounted() {
-        this.highScore = this.$axios.get(
+    async mounted() {
+        this.highScore = await this.$axios.get(
             'https://foatapi.xcentercentral.com/api/highscore'
         )
     },
