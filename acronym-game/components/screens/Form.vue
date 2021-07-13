@@ -188,7 +188,39 @@
 </template>
 
 <script>
-export default {}
+export default {
+    mounted(){
+        this.highScore = this.$axios.get('https://foatapi.xcentercentral.com/api/highscore')
+    },
+    data(){
+        return{
+            highScore:Number,
+            highscoreModel : {
+                'name':'Ken Hall',
+                'email':'ken@getrenegade.com',
+                'division':'NED',
+                'score': 20
+            },
+            acronymModel :{
+                'name':'Ken Hall',
+                'email':'ken@getrenegade.com',
+                'division':'NED',
+                'acronym':'ASAP',
+                'definition':'As soon as possible',
+                'category':'Monkeys'
+            }
+
+        }
+    },
+    methods:{
+        postAcronym(){
+            this.$axios.post('https://foatapi.xcentercentral.com/api/acronym',this.acronymModel)
+        },
+        postHighScore(){
+            this.$axios.post('https://foatapi.xcentercentral.com/api/highscore',this.highscoreModel)
+        },
+    }
+}
 </script>
 
 <style lang="scss" scoped>

@@ -14,6 +14,14 @@
 import json from '../content/questions.json'
 
 export default {
+    mounted(){
+      this.$auth.loginWith('laravelSanctum', {
+          data: {
+              email: 'ken@getrenegade.com',
+              password: '9EEr<zrM7cut2',
+          }
+      })
+    },
     data() {
         return {
             json: json.questions,
