@@ -230,7 +230,7 @@ export default {
             const fetch = await this.$axios.get(
                 'https://foatapi.xcentercentral.com/api/highscore'
             )
-            const data = await fetch.json()
+            const data = await fetch.data
             this.highScore = data
         },
     },
