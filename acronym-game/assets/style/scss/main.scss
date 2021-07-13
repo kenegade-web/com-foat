@@ -31,16 +31,10 @@ button.btn {
 
 button.btn.correct {
     animation: correct 0.65s ease-out;
-    pointer-events: none;
 }
 
 button.btn.incorrect {
     animation: incorrect 0.65s ease-out;
-    pointer-events: none;
-}
-
-button.btn.disabled {
-    pointer-events: none;
 }
 
 button:focus {

@@ -7,11 +7,7 @@
             />
             <Chances :chances="chances" />
             <Word :json="json" :acronym="acronym" />
-            <Options
-                :json="json"
-                :acronym="acronym"
-                :button-disabled="buttonDisabled"
-            />
+            <Options :json="json" :acronym="acronym" />
         </div>
         <Background
             :json="json"
@@ -40,12 +36,13 @@ export default {
         return {
             currentWord: 1,
             // get length of json object -> total questions -> create array of numbers
-            allWords: [...Array(Object.keys(this.json).length).keys()],
+            allWords: [
+                ...Array(Object.keys(this.json).length + 1).keys(),
+            ].filter((i) => i !== 0),
             chances: 3,
             inRow: 0,
             streakProgress: 0,
             shapesActive: false,
-            buttonDisabled: false,
         }
     },
     computed: {
@@ -60,15 +57,15 @@ export default {
     methods: {
         handleClick(event) {
             const video = this.$el.querySelector('.game-bg-video video')
+            const buttons = this.$el.querySelectorAll('.option button.btn')
             const eventData = event.currentTarget.dataset.option
+
             if (eventData.includes(this.json[this.acronym].answer)) {
                 // correct! -> if data-object matches json answer
                 if (this.streakProgress < 9) {
-                    this.buttonDisabled = true
                     event.srcElement.classList.add('correct')
                     video.pause()
                     setTimeout(() => {
-                        this.buttonDisabled = false
                         event.srcElement.classList.remove('correct')
                     }, 1500)
                     setTimeout(() => {
@@ -84,11 +81,9 @@ export default {
                     this.shapesActive = true
                     this.inRow++
                     this.$parent.streakActive = true
-                    this.buttonDisabled = true
                     event.srcElement.classList.add('correct')
                     this.handlePoints()
                     setTimeout(() => {
-                        this.buttonDisabled = false
                         event.srcElement.classList.remove('correct')
                         this.handleWord()
                     }, 1500)
@@ -104,7 +99,6 @@ export default {
                 }
             } else {
                 // incorrect!
-                this.buttonDisabled = true
                 event.srcElement.classList.add('incorrect')
                 this.$parent.streakActive = false
                 video.pause()
@@ -120,12 +114,15 @@ export default {
                     video.play()
                 }, 1000)
                 setTimeout(() => {
-                    this.buttonDisabled = false
                     event.srcElement.classList.remove('incorrect')
-
                     this.handleWord()
                 }, 1500)
             }
+            // disable buttons
+            buttons.forEach((btn) => (btn.disabled = true))
+            setTimeout(() => {
+                buttons.forEach((btn) => (btn.disabled = false))
+            }, 1500)
         },
         handleWord() {
             const words = this.allWords
