@@ -228,7 +228,7 @@ export default {
         },
         handleSubmit(e) {
             e.preventDefault()
-            console.log(this.highScore)
+            console.log(this.highScore.email)
         },
     },
 }
