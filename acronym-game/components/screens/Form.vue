@@ -224,14 +224,12 @@ export default {
         },
         handleSubmit(e) {
             e.preventDefault()
-            console.log(this.highScore.email)
+            console.log(this.highScore)
         },
         async fetchHighScore() {
-            const fetch = await this.$axios.get(
+            this.highScore = await this.$axios.get(
                 'https://foatapi.xcentercentral.com/api/highscore'
             )
-            const data = await fetch.data
-            this.highScore = data
         },
     },
 }
