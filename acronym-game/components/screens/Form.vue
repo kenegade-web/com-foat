@@ -1,6 +1,6 @@
 <template>
     <div class="form-grid">
-        <form v-show="$parent.newHighScore" class="w-full max-w-lg">
+        <form v-if="$parent.newHighScore" class="w-full max-w-lg">
             <div class="flex flex-wrap -mx-3 mb-6">
                 <div class="w-full px-3">
                     <label
@@ -161,7 +161,7 @@
             >
         </form>
 
-        <form v-show="!$parent.newHighScore" class="w-full max-w-lg">
+        <form v-else class="w-full max-w-lg">
             <div class="flex flex-wrap -mx-3 mb-6">
                 <div class="w-full px-3">
                     <label
