@@ -1,10 +1,11 @@
 <template>
     <div class="container">
-         <ScreensIntro v-if="isIntro" />
-       <ScreensEnd
+        <ScreensIntro v-if="isIntro" />
+        <ScreensEnd
             v-if="isEnd"
             :win-game="winGame"
             :total-points="totalPoints"
+            :total-in-row="totalInRow"
         />
         <ScreensGame v-if="isGame" :json="json" :streak-active="streakActive" />
     </div>
@@ -14,20 +15,20 @@
 import json from '../content/questions.json'
 
 export default {
-    mounted(){
-      this.$auth.loginWith('laravelSanctum', {
-          data: {
-              email: 'ken@getrenegade.com',
-              password: '9EEr<zrM7cut2',
-          }
-      })
+    mounted() {
+        this.$auth.loginWith('laravelSanctum', {
+            data: {
+                email: 'ken@getrenegade.com',
+                password: '9EEr<zrM7cut2',
+            },
+        })
     },
     data() {
         return {
             json: json.questions,
             streakActive: false,
             totalPoints: 0,
-            totalInRow: 0,
+            totalInRow: 90,
             isGame: false,
             isIntro: true,
             isEnd: false,

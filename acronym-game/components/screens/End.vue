@@ -1,6 +1,7 @@
 <template>
     <div class="end-screen">
-        <div class="high-score">
+        <div v-if="newHighScore" class="high-score">You've got the new High Score!</div>
+        <div v-else-if="highScore.name" class="high-score">
             <span class="text-white text-2xl font-bold uppercase"
                 >Current High Score:</span
             >
@@ -12,6 +13,7 @@
                 Row</span
             >
         </div>
+
         <ScreensForm v-if="isForm" />
         <div
             v-if="winGame && !isForm"
@@ -38,12 +40,14 @@
             <span>
                 <h1 class="end-title">{{ lostTitle }}</h1>
                 <p class="end-copy" v-html="lostCopy"></p>
-            </span>
-            <span class="end-button"
-                ><button class="btn" @click="$parent.handleRestart">
+            <span class="end-button grid grid-rows-2 grid-cols-2">
+                <button class="btn" @click="() => (isForm = true)">
+                    Submit Acronym!
+                </button>
+                <button class="btn" @click="$parent.handleRestart">
                     Play Again
-                </button></span
-            >
+                </button>
+            </span>
         </div>
     </div>
 </template>
@@ -59,6 +63,10 @@ export default {
             type: Number,
             default: 0,
         },
+        totalInRow: {
+            type: Number,
+            default: 0,
+        },
     },
     data() {
         return {
@@ -68,6 +76,7 @@ export default {
             lostTitle: `You're not Acronymble...yet`,
             lostCopy: `Seriously, some of those are pretty hard. Try again.<br/>And if you’re not sure of one, look it up or ask a teammate or supervisor. <br/>We know you’re Acronymble enough to earn these 300 miles!`,
             isForm: true,
+            newHighScore: false,
             highScore: {},
         }
     },
@@ -80,6 +89,9 @@ export default {
                 'https://foatapi.xcentercentral.com/api/highscore'
             )
             this.highScore = await data[0]
+            if (totalInRow > highScore.score) {
+                this.newHighScore = true
+            }
         },
     },
 }
