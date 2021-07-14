@@ -1,5 +1,5 @@
 <template>
-    <div v-if="loading" class="form-grid">
+    <div v-if="!loading" class="form-grid">
         <form v-if="$parent.newHighScore" class="w-full max-w-lg">
             <div class="flex flex-wrap -mx-3 mb-6">
                 <div class="w-full px-3">

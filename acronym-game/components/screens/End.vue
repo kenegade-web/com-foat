@@ -87,11 +87,11 @@ export default {
         }
     },
     mounted() {
+        this.loading = true
         this.fetchHighScore()
     },
     methods: {
         async fetchHighScore() {
-            this.loading = true
             const { data } = await this.$axios.get(
                 'https://foatapi.xcentercentral.com/api/highscore'
             )
