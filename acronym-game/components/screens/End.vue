@@ -1,11 +1,6 @@
 <template>
     <div class="end-screen">
-        <div v-if="newHighScore" class="high-score">
-            <span class="text-white text-2xl font-bold uppercase"
-                >You've got the new High Score!</span
-            >
-        </div>
-        <div v-else-if="highScore.name" class="high-score">
+        <div v-if="highScore.name" class="high-score">
             <span class="text-white text-2xl font-bold uppercase"
                 >Current High Score:</span
             >

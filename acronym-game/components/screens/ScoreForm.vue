@@ -1,164 +1,171 @@
 <template>
-    <form class="w-full max-w-lg">
-        <div class="flex flex-wrap -mx-3 mb-6">
-            <div class="w-full px-3">
-                <label
-                    class="
-                        block
-                        uppercase
-                        tracking-wide
-                        text-white text-md
-                        font-bold
-                        mb-2
-                    "
-                    for="grid-name"
-                >
-                    Full Name
-                </label>
-                <input
-                    id="grid-name"
-                    v-model.lazy="highScoreModel.name"
-                    class="
-                        appearance-none
-                        block
-                        w-full
-                        text-gray-700 text-2xl
-                        border border-gray-200
-                        rounded
-                        py-4
-                        px-6
-                        mb-3
-                        leading-tight
-                        focus:outline-none
-                        focus:bg-white
-                        focus:border-gray-500
-                    "
-                    type="email"
-                    placeholder="Full Name"
-                />
-            </div>
+    <div>
+        <div class="high-score">
+            <span class="text-white text-2xl font-bold uppercase"
+                >You've got the new High Score!</span
+            >
         </div>
+        <form class="w-full max-w-lg">
+            <div class="flex flex-wrap -mx-3 mb-6">
+                <div class="w-full px-3">
+                    <label
+                        class="
+                            block
+                            uppercase
+                            tracking-wide
+                            text-white text-md
+                            font-bold
+                            mb-2
+                        "
+                        for="grid-name"
+                    >
+                        Full Name
+                    </label>
+                    <input
+                        id="grid-name"
+                        v-model.lazy="highScoreModel.name"
+                        class="
+                            appearance-none
+                            block
+                            w-full
+                            text-gray-700 text-2xl
+                            border border-gray-200
+                            rounded
+                            py-4
+                            px-6
+                            mb-3
+                            leading-tight
+                            focus:outline-none
+                            focus:bg-white
+                            focus:border-gray-500
+                        "
+                        type="email"
+                        placeholder="Full Name"
+                    />
+                </div>
+            </div>
 
-        <div class="flex flex-wrap -mx-3 mb-6">
-            <div class="w-full px-3">
-                <label
-                    class="
-                        block
-                        uppercase
-                        tracking-wide
-                        text-white text-md
-                        font-bold
-                        mb-2
-                    "
-                    for="grid-email"
-                >
-                    Work Email
-                </label>
-                <input
-                    id="grid-email"
-                    v-model.lazy="highScoreModel.email"
-                    class="
-                        appearance-none
-                        block
-                        w-full
-                        text-gray-700 text-2xl
-                        border border-gray-200
-                        rounded
-                        py-4
-                        px-6
-                        mb-3
-                        leading-tight
-                        focus:outline-none
-                        focus:bg-white
-                        focus:border-gray-500
-                    "
-                    type="email"
-                    placeholder="myname@email.com"
-                />
+            <div class="flex flex-wrap -mx-3 mb-6">
+                <div class="w-full px-3">
+                    <label
+                        class="
+                            block
+                            uppercase
+                            tracking-wide
+                            text-white text-md
+                            font-bold
+                            mb-2
+                        "
+                        for="grid-email"
+                    >
+                        Work Email
+                    </label>
+                    <input
+                        id="grid-email"
+                        v-model.lazy="highScoreModel.email"
+                        class="
+                            appearance-none
+                            block
+                            w-full
+                            text-gray-700 text-2xl
+                            border border-gray-200
+                            rounded
+                            py-4
+                            px-6
+                            mb-3
+                            leading-tight
+                            focus:outline-none
+                            focus:bg-white
+                            focus:border-gray-500
+                        "
+                        type="email"
+                        placeholder="myname@email.com"
+                    />
+                </div>
             </div>
-        </div>
 
-        <div class="flex flex-wrap -mx-3 mb-6">
-            <div class="w-full px-3">
-                <label
-                    class="
-                        block
-                        uppercase
-                        tracking-wide
-                        text-white text-md
-                        font-bold
-                        mb-2
-                    "
-                    for="grid-division"
-                >
-                    Division
-                </label>
-                <input
-                    id="grid-division"
-                    v-model.lazy="highScoreModel.division"
-                    class="
-                        appearance-none
-                        block
-                        w-full
-                        text-gray-700 text-2xl
-                        border border-gray-200
-                        rounded
-                        py-4
-                        px-6
-                        mb-3
-                        leading-tight
-                        focus:outline-none
-                        focus:bg-white
-                        focus:border-gray-500
-                    "
-                    type="text"
-                    placeholder="NED"
-                />
+            <div class="flex flex-wrap -mx-3 mb-6">
+                <div class="w-full px-3">
+                    <label
+                        class="
+                            block
+                            uppercase
+                            tracking-wide
+                            text-white text-md
+                            font-bold
+                            mb-2
+                        "
+                        for="grid-division"
+                    >
+                        Division
+                    </label>
+                    <input
+                        id="grid-division"
+                        v-model.lazy="highScoreModel.division"
+                        class="
+                            appearance-none
+                            block
+                            w-full
+                            text-gray-700 text-2xl
+                            border border-gray-200
+                            rounded
+                            py-4
+                            px-6
+                            mb-3
+                            leading-tight
+                            focus:outline-none
+                            focus:bg-white
+                            focus:border-gray-500
+                        "
+                        type="text"
+                        placeholder="NED"
+                    />
+                </div>
             </div>
-        </div>
-        <div class="flex flex-wrap -mx-3 mb-6">
-            <div class="w-full px-3">
-                <label
-                    class="
-                        block
-                        uppercase
-                        tracking-wide
-                        text-white text-md
-                        font-bold
-                        mb-2
-                    "
-                    for="grid-acronym"
-                >
-                    Score
-                </label>
-                <input
-                    id="grid-acronym"
-                    v-model.lazy="highscoreModel.score"
-                    disabled
-                    class="
-                        appearance-none
-                        block
-                        w-full
-                        text-gray-700 text-2xl
-                        border border-gray-200
-                        rounded
-                        py-4
-                        px-6
-                        mb-3
-                        leading-tight
-                        focus:outline-none
-                        focus:bg-white
-                        focus:border-gray-500
-                    "
-                    type="text"
-                    :placeholder="$parent.totalInRow + ' in a row'"
-                />
+            <div class="flex flex-wrap -mx-3 mb-6">
+                <div class="w-full px-3">
+                    <label
+                        class="
+                            block
+                            uppercase
+                            tracking-wide
+                            text-white text-md
+                            font-bold
+                            mb-2
+                        "
+                        for="grid-acronym"
+                    >
+                        Score
+                    </label>
+                    <input
+                        id="grid-acronym"
+                        v-model.lazy="highscoreModel.score"
+                        disabled
+                        class="
+                            appearance-none
+                            block
+                            w-full
+                            text-gray-700 text-2xl
+                            border border-gray-200
+                            rounded
+                            py-4
+                            px-6
+                            mb-3
+                            leading-tight
+                            focus:outline-none
+                            focus:bg-white
+                            focus:border-gray-500
+                        "
+                        type="text"
+                        :placeholder="$parent.totalInRow + ' in a row'"
+                    />
+                </div>
             </div>
-        </div>
-        <span class="form-button"
-            ><button class="btn" @click="handleSubmit">Submit</button></span
-        >
-    </form>
+            <span class="form-button"
+                ><button class="btn" @click="handleSubmit">Submit</button></span
+            >
+        </form>
+    </div>
 </template>
 
 <script>
@@ -219,5 +226,11 @@ select option:first-child {
     margin-top: 5rem;
     background: #e64f00;
     border: 0;
+}
+.high-score {
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 </style>
