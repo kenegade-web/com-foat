@@ -317,6 +317,7 @@
                                 focus:outline-none
                                 focus:bg-white
                                 focus:border-gray-500
+                                uppercase
                             "
                             type="text"
                             placeholder="ASAP"
