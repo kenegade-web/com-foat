@@ -106,7 +106,7 @@ export default {
 }
 
 .streak-text {
-    font-size: 1.5rem;
+    font-size: 1.25rem;
     color: white;
     position: absolute;
     display: flex;
@@ -116,6 +116,9 @@ export default {
     font-weight: 900;
     border-radius: 24px;
     text-shadow: 2px 0px 6px rgb(21 28 83 / 0.15);
+    @media (min-width: 1024px) {
+        font-size: 1.5rem;
+    }
 }
 .text {
     z-index: 20;
@@ -123,16 +126,19 @@ export default {
 
 .inarow {
     position: absolute;
-    font-size: 1.5rem;
+    font-size: 1.25rem;
     bottom: -3rem;
     text-transform: uppercase;
     font-family: 'XfinityBrownWeb Regular Web';
-    left: -0.05rem;
+    left: -0.85rem;
     text-align: center;
-    width: 100%;
+    width: 110%;
     .num {
         font-family: 'XfinityBrownWeb Bold Web';
         font-weight: 900;
+    }
+    @media (min-width: 768px) {
+        font-size: 1.5rem;
     }
 }
 
