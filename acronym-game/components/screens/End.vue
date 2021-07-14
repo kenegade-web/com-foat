@@ -3,10 +3,12 @@
         <div class="high-score">
             <span class="text-white text-2xl font-bold uppercase"
                 >Current High Score:</span
-            >&nbsp;&nbsp;<span class="text-white text-2xl font-medium uppercase"
-                >{{ highScore.name
-                }}<span class="text-xorange">300</span> Points
-                <span class="text-xorange">{{ highScore.score }}</span> in a
+            >
+            &nbsp;
+            <span class="text-white text-2xl font-medium uppercase">
+                {{ highScore.name }} &nbsp;
+                <span class="text-xorange"> 300 </span> Points
+                <span class="text-xorange"> {{ highScore.score }} </span> in a
                 Row</span
             >
         </div>
