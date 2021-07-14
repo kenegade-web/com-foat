@@ -16,7 +16,7 @@
         <ScreensForm v-if="isForm" />
         <ScreensScoreForm v-if="isScoreForm" />
         <div
-            v-if="winGame && !isForm"
+            v-if="winGame && !isForm && !isScoreForm"
             class="end-grid grid grid-rows-2 text-white"
         >
             <span>
@@ -34,7 +34,7 @@
             </span>
         </div>
         <div
-            v-if="!winGame && !isForm"
+            v-if="!winGame && !isForm && !isScoreForm"
             class="end-grid grid grid-rows-2 text-white"
         >
             <span>
@@ -78,7 +78,6 @@ export default {
             lostCopy: `Seriously, some of those are pretty hard. Try again.<br/>And if you’re not sure of one, look it up or ask a teammate or supervisor. <br/>We know you’re Acronymble enough to earn these 300 miles!`,
             isForm: false,
             isScoreForm: false,
-            newHighScore: false,
             highScore: {},
         }
     },

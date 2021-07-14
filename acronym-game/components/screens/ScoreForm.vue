@@ -23,7 +23,7 @@
                     </label>
                     <input
                         id="grid-name"
-                        v-model.lazy="highScoreModel.name"
+                        v-model.lazy="highscoreModel.name"
                         class="
                             appearance-none
                             block
@@ -62,7 +62,7 @@
                     </label>
                     <input
                         id="grid-email"
-                        v-model.lazy="highScoreModel.email"
+                        v-model.lazy="highscoreModel.email"
                         class="
                             appearance-none
                             block
@@ -101,7 +101,7 @@
                     </label>
                     <input
                         id="grid-division"
-                        v-model.lazy="highScoreModel.division"
+                        v-model.lazy="highscoreModel.division"
                         class="
                             appearance-none
                             block
@@ -139,7 +139,7 @@
                     </label>
                     <input
                         id="grid-acronym"
-                        v-model.lazy="highscoreModel.score"
+                        v-model.lazy="$parent.totalInRow"
                         disabled
                         class="
                             appearance-none
@@ -157,7 +157,6 @@
                             focus:border-gray-500
                         "
                         type="text"
-                        :placeholder="$parent.totalInRow + ' in a row'"
                     />
                 </div>
             </div>
