@@ -281,10 +281,10 @@ export default {
         return {
             highScore: Number,
             highscoreModel: {
-                name: '',
+                name: 'test testerson',
                 email: 'ken@getrenegade.com',
                 division: 'NED',
-                score: 20,
+                score: 55,
             },
             acronymModel: {
                 name: '',
@@ -321,14 +321,21 @@ export default {
                 })
         },
         postHighScore() {
-            this.$axios.post(
-                'https://foatapi.xcentercentral.com/api/highscore',
-                this.highscoreModel
-            )
+            this.$axios
+                .post(
+                    'https://foatapi.xcentercentral.com/api/highscore',
+                    this.highscoreModel
+                )
+                .then((res) => {
+                    console.log(res.data)
+                })
+                .catch((error) => {
+                    console.log(error.res.data.error)
+                })
         },
         handleSubmit(e) {
             e.preventDefault()
-            this.postAcronym()
+            this.postHighScore()
         },
         async fetchHighScore() {
             const { data } = await this.$axios.get(
