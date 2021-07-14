@@ -14,7 +14,7 @@
                         "
                         for="grid-name"
                     >
-                        Full Name
+                        {{ highScore }}
                     </label>
                     <input
                         id="grid-name"
