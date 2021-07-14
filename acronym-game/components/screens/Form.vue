@@ -331,10 +331,10 @@ export default {
             this.postAcronym()
         },
         async fetchHighScore() {
-            const res = await this.$axios.get(
+            const { data } = await this.$axios.get(
                 'https://foatapi.xcentercentral.com/api/highscore'
             )
-            this.highScore = await res.data[0].score
+            this.highScore = await data[0].score
         },
     },
 }
