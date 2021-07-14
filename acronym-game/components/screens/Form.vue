@@ -35,7 +35,7 @@
                             focus:border-gray-500
                         "
                         type="email"
-                        placeholder="myname@email.com"
+                        placeholder="Full Name"
                     />
                 </div>
             </div>
