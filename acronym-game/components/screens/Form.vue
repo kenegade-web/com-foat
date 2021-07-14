@@ -138,7 +138,6 @@
                         </label>
                         <input
                             id="grid-acronym"
-                            v-model.lazy="$parent.totalInRow"
                             disabled
                             class="
                                 appearance-none
@@ -156,6 +155,7 @@
                                 focus:border-gray-500
                             "
                             type="text"
+                            :value="totalInRow"
                         />
                     </div>
                 </div>
@@ -460,6 +460,12 @@
 
 <script>
 export default {
+    props: {
+        totalInRow: {
+            type: Number,
+            default: 0,
+        },
+    },
     data() {
         return {
             scoreModel: {
@@ -530,19 +536,19 @@ export default {
                 this.postAcronym()
 
                 this.$parent.newHighScore = false
-
+                this.success = false
                 setTimeout(() => {
                     this.$parent.handleForm()
-                }, 2500)
+                }, 3500)
             }
             if (val === 'score') {
                 this.postScore()
 
                 this.$parent.newHighScore = false
-
+                this.success = false
                 setTimeout(() => {
                     this.$parent.handleForm()
-                }, 2500)
+                }, 3500)
             }
         },
     },
