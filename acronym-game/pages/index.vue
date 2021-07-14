@@ -23,7 +23,7 @@ export default {
             json: json.questions,
             streakActive: false,
             totalPoints: 0,
-            totalInRow: 99,
+            totalInRow: 0,
             isGame: false,
             isIntro: true,
             isEnd: false,
