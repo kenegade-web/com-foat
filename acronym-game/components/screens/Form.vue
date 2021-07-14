@@ -14,7 +14,7 @@
                         "
                         for="grid-name"
                     >
-                        {{ highScore }}
+                        Full Name
                     </label>
                     <input
                         id="grid-name"
@@ -113,7 +113,7 @@
                             focus:border-gray-500
                         "
                         type="text"
-                        placeholder="ASAP"
+                        placeholder="NED"
                     />
                 </div>
             </div>

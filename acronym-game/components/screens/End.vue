@@ -4,8 +4,10 @@
             <span class="text-white text-2xl font-bold uppercase"
                 >Current High Score:</span
             >&nbsp;&nbsp;<span class="text-white text-2xl font-medium uppercase"
-                >Jane Doe <span class="text-xorange">300</span> Points
-                <span class="text-xorange">28</span> in a Row</span
+                >{{ highScore.name
+                }}<span class="text-xorange">300</span> Points
+                <span class="text-xorange">{{ highScore.score }}</span> in a
+                Row</span
             >
         </div>
         <ScreensForm v-if="isForm" />
@@ -64,7 +66,19 @@ export default {
             lostTitle: `You're not Acronymble...yet`,
             lostCopy: `Seriously, some of those are pretty hard. Try again.<br/>And if you’re not sure of one, look it up or ask a teammate or supervisor. <br/>We know you’re Acronymble enough to earn these 300 miles!`,
             isForm: true,
+            highScore: {},
         }
+    },
+    mounted() {
+        this.fetchHighScore()
+    },
+    methods: {
+        async fetchHighScore() {
+            const { data } = await this.$axios.get(
+                'https://foatapi.xcentercentral.com/api/highscore'
+            )
+            this.highScore = await data[0]
+        },
     },
 }
 </script>

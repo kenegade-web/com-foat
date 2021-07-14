@@ -84,9 +84,12 @@ export default {
     justify-content: center;
     align-items: flex-end;
     height: 125px;
-    margin: 0 0 50px 0;
+    margin: 50px 0 0 0;
     text-transform: uppercase;
     text-shadow: 4px 4px 8px rgb(21 28 83 / 35%);
+    @media (min-width: 1024px) {
+        margin: 0 0 50px 0;
+    }
 }
 
 .intro-logo .letter {
@@ -196,10 +199,14 @@ export default {
     border-radius: 8px;
     box-shadow: 0px 4px 18px rgb(21 28 83 / 40%);
     &:first-child {
-        margin-left: 0;
+        @media (min-width: 1024px) {
+            margin-left: 0;
+        }
     }
     &:last-child {
-        margin-right: 0;
+        @media (min-width: 1024px) {
+            margin-right: 0;
+        }
     }
     img {
         position: absolute;
