@@ -6,7 +6,7 @@
             >
             &nbsp;
             <span class="text-white text-2xl font-medium uppercase">
-                {{ highScore.name }} &nbsp;
+                {{ highScore.name }}
                 <span class="text-xorange"> 300 </span> Points
                 <span class="text-xorange"> {{ highScore.score }} </span> in a
                 Row</span
@@ -147,6 +147,6 @@ export default {
 
 .text-xorange {
     // color: #ff5900;
-    font-weight: 700;
+    font-weight: 800;
 }
 </style>

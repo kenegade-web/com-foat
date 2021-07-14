@@ -281,10 +281,10 @@ export default {
         return {
             highScore: Number,
             highscoreModel: {
-                name: 'test testerson',
+                name: 'Ken Hall',
                 email: 'ken@getrenegade.com',
                 division: 'NED',
-                score: 55,
+                score: 61,
             },
             acronymModel: {
                 name: '',
