@@ -284,7 +284,7 @@ export default {
                 name: 'Ken Hall',
                 email: 'ken@getrenegade.com',
                 division: 'NED',
-                score: 61,
+                score: 62,
             },
             acronymModel: {
                 name: '',
