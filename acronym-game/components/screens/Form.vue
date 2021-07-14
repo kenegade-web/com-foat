@@ -1,6 +1,6 @@
 <template>
-    <div v-if="!$parent.loading" class="form-grid">
-        <form v-if="newHighScore" class="w-full max-w-lg">
+    <div v-if="loading" class="form-grid">
+        <form v-if="$parent.newHighScore" class="w-full max-w-lg">
             <div class="flex flex-wrap -mx-3 mb-6">
                 <div class="w-full px-3">
                     <label
@@ -439,7 +439,7 @@
 <script>
 export default {
     props: {
-        newHighScore: {
+        loading: {
             type: Boolean,
             default: false,
         },

@@ -18,7 +18,7 @@
             >
         </div>
 
-        <ScreensForm v-if="isForm" :new-high-score="newHighScore" />
+        <ScreensForm v-if="isForm" :loading="loading" />
         <div
             v-if="winGame && !isForm"
             class="end-grid grid grid-rows-2 text-white"
