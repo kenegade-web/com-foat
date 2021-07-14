@@ -42,12 +42,17 @@
                 <p class="end-copy" v-html="lostCopy"></p>
             </span>
             <span class="end-button grid grid-rows-2 grid-cols-2">
-                <button class="btn" @click="() => (isScoreForm = true)">
+                <button class="btn" @click="() => (isForm = true)">
                     Submit Acronym!
                 </button>
                 <button class="btn" @click="$parent.handleRestart">
                     Play Again
                 </button>
+                <a
+                    class="text-white onehundo"
+                    @click="() => (isScoreForm = true)"
+                    >💯</a
+                >
             </span>
         </div>
     </div>
@@ -161,5 +166,9 @@ export default {
 .text-xorange {
     // color: #ff5900;
     font-weight: 800;
+}
+
+.onehundo {
+    cursor: pointer;
 }
 </style>

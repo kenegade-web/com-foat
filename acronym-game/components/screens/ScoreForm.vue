@@ -5,7 +5,7 @@
                 >You've got the new High Score!</span
             >
         </div>
-        <form class="w-full max-w-lg">
+        <form class="w-full max-w-lg mx-auto">
             <div class="flex flex-wrap -mx-3 mb-6">
                 <div class="w-full px-3">
                     <label
