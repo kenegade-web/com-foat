@@ -1,7 +1,9 @@
 <template>
     <div class="end-screen">
         <div v-if="newHighScore" class="high-score">
-            You've got the new High Score!
+            <span class="text-white text-2xl font-bold uppercase"
+                >You've got the new High Score!</span
+            >
         </div>
         <div v-else-if="highScore.name" class="high-score">
             <span class="text-white text-2xl font-bold uppercase"
@@ -16,7 +18,7 @@
             >
         </div>
 
-        <ScreensForm v-if="isForm" />
+        <ScreensForm v-if="isForm" :new-high-score="newHighScore" />
         <div
             v-if="winGame && !isForm"
             class="end-grid grid grid-rows-2 text-white"

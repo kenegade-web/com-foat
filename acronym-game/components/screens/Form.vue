@@ -1,6 +1,6 @@
 <template>
     <div class="form-grid">
-        <form v-if="$parent.newHighScore" class="w-full max-w-lg">
+        <form v-if="newHighScore" class="w-full max-w-lg">
             <div class="flex flex-wrap -mx-3 mb-6">
                 <div class="w-full px-3">
                     <label
@@ -154,119 +154,6 @@
                         type="text"
                         :placeholder="$parent.totalInRow + ' in a row'"
                     />
-                </div>
-            </div>
-            <div class="flex flex-wrap -mx-3 mb-6">
-                <div class="w-full px-3">
-                    <label
-                        class="
-                            block
-                            uppercase
-                            tracking-wide
-                            text-white text-md
-                            font-bold
-                            mb-2
-                        "
-                        for="grid-definition"
-                    >
-                        Correct Definition
-                    </label>
-                    <input
-                        id="grid-definition"
-                        v-model.lazy="acronymModel.definition"
-                        class="
-                            appearance-none
-                            block
-                            w-full
-                            text-gray-700 text-2xl
-                            border border-gray-200
-                            rounded
-                            py-4
-                            px-6
-                            mb-3
-                            leading-tight
-                            focus:outline-none
-                            focus:bg-white
-                            focus:border-gray-500
-                        "
-                        type="text"
-                        placeholder="As Soon As Possible"
-                    />
-                </div>
-            </div>
-            <div class="flex flex-wrap -mx-3 mb-2">
-                <div class="w-full px-3">
-                    <label
-                        class="
-                            block
-                            uppercase
-                            tracking-wide
-                            text-white text-md
-                            font-bold
-                            mb-2
-                        "
-                        for="grid-category"
-                    >
-                        Category
-                    </label>
-                    <div class="relative">
-                        <select
-                            id="grid-category"
-                            v-model="acronymModel.category"
-                            class="
-                                block
-                                appearance-none
-                                w-full
-                                border border-gray-200
-                                text-gray-700 text-2xl
-                                py-4
-                                px-6
-                                pr-8
-                                rounded
-                                leading-tight
-                                focus:outline-none
-                                focus:bg-white
-                                focus:border-gray-500
-                            "
-                        >
-                            <option
-                                value=""
-                                disabled
-                                selected
-                                style="color: rgba(55, 65, 81, 25%) !important"
-                            >
-                                Select Category
-                            </option>
-                            <option
-                                v-for="(option, i) in options"
-                                :key="i"
-                                :value="option"
-                            >
-                                {{ option }}
-                            </option>
-                        </select>
-                        <div
-                            class="
-                                pointer-events-none
-                                absolute
-                                inset-y-0
-                                right-0
-                                flex
-                                items-center
-                                px-2
-                                text-gray-700 text-2xl
-                            "
-                        >
-                            <svg
-                                class="fill-current h-4 w-4"
-                                viewBox="0 0 20 20"
-                            >
-                                <path
-                                    d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"
-                                />
-                            </svg>
-                        </div>
-                    </div>
                 </div>
             </div>
             <span class="form-button"
@@ -551,6 +438,12 @@
 
 <script>
 export default {
+    props: {
+        newHighScore: {
+            type: Boolean,
+            default: false,
+        },
+    },
     data() {
         return {
             highScore: Number,
