@@ -18,7 +18,7 @@
             >
         </div>
 
-        <ScreensForm v-if="isForm" :loading="loading" />
+        <ScreensForm v-if="isForm" />
         <div
             v-if="winGame && !isForm"
             class="end-grid grid grid-rows-2 text-white"
@@ -87,7 +87,6 @@ export default {
         }
     },
     mounted() {
-        this.loading = true
         this.fetchHighScore()
     },
     methods: {
@@ -99,7 +98,6 @@ export default {
             if (this.totalInRow > this.highScore.score) {
                 this.newHighScore = true
             }
-            this.loading = false
         },
     },
 }

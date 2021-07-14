@@ -1,5 +1,5 @@
 <template>
-    <div v-if="!loading" class="form-grid">
+    <div v-if="loaded" class="form-grid">
         <form v-if="$parent.newHighScore" class="w-full max-w-lg">
             <div class="flex flex-wrap -mx-3 mb-6">
                 <div class="w-full px-3">
@@ -438,12 +438,6 @@
 
 <script>
 export default {
-    props: {
-        loading: {
-            type: Boolean,
-            default: false,
-        },
-    },
     data() {
         return {
             highScore: Number,
@@ -468,7 +462,13 @@ export default {
                 'Product',
                 'Unknown',
             ],
+            loaded: false,
         }
+    },
+    mounted() {
+        setTimeout(() => {
+            this.loaded = true
+        }, 1250)
     },
     methods: {
         postAcronym() {
