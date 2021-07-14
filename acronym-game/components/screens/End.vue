@@ -83,6 +83,7 @@ export default {
             isForm: true,
             newHighScore: false,
             highScore: {},
+            loading: false,
         }
     },
     mounted() {
@@ -90,6 +91,7 @@ export default {
     },
     methods: {
         async fetchHighScore() {
+            this.loading = true
             const { data } = await this.$axios.get(
                 'https://foatapi.xcentercentral.com/api/highscore'
             )
@@ -97,6 +99,7 @@ export default {
             if (this.totalInRow > this.highScore.score) {
                 this.newHighScore = true
             }
+            this.loading = false
         },
     },
 }
