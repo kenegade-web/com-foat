@@ -12,11 +12,13 @@
                             font-bold
                             mb-2
                         "
-                        for="grid-email"
+                        for="grid-name"
                     >
-                        Work Email
+                        Full Name
                     </label>
                     <input
+                        id="grid-name"
+                        v-model.lazy="acronymModel.name"
                         class="
                             appearance-none
                             block
@@ -32,7 +34,6 @@
                             focus:bg-white
                             focus:border-gray-500
                         "
-                        id="grid-email"
                         type="email"
                         placeholder="myname@email.com"
                     />
@@ -50,11 +51,13 @@
                             font-bold
                             mb-2
                         "
-                        for="grid-acronym"
+                        for="grid-email"
                     >
-                        Acronmym
+                        Work Email
                     </label>
                     <input
+                        id="grid-email"
+                        v-model.lazy="acronymModel.email"
                         class="
                             appearance-none
                             block
@@ -70,9 +73,8 @@
                             focus:bg-white
                             focus:border-gray-500
                         "
-                        id="grid-acronym"
-                        type="text"
-                        placeholder="ASAP"
+                        type="email"
+                        placeholder="myname@email.com"
                     />
                 </div>
             </div>
@@ -88,11 +90,13 @@
                             font-bold
                             mb-2
                         "
-                        for="grid-answer"
+                        for="grid-division"
                     >
-                        Correct Answer
+                        Division
                     </label>
                     <input
+                        id="grid-division"
+                        v-model.lazy="acronymModel.division"
                         class="
                             appearance-none
                             block
@@ -108,7 +112,82 @@
                             focus:bg-white
                             focus:border-gray-500
                         "
-                        id="grid-answer"
+                        type="text"
+                        placeholder="ASAP"
+                    />
+                </div>
+            </div>
+            <div class="flex flex-wrap -mx-3 mb-6">
+                <div class="w-full px-3">
+                    <label
+                        class="
+                            block
+                            uppercase
+                            tracking-wide
+                            text-white text-md
+                            font-bold
+                            mb-2
+                        "
+                        for="grid-acronym"
+                    >
+                        Acronym
+                    </label>
+                    <input
+                        id="grid-acronym"
+                        v-model.lazy="acronymModel.acronym"
+                        class="
+                            appearance-none
+                            block
+                            w-full
+                            text-gray-700 text-2xl
+                            border border-gray-200
+                            rounded
+                            py-4
+                            px-6
+                            mb-3
+                            leading-tight
+                            focus:outline-none
+                            focus:bg-white
+                            focus:border-gray-500
+                        "
+                        type="text"
+                        placeholder="ASAP"
+                    />
+                </div>
+            </div>
+            <div class="flex flex-wrap -mx-3 mb-6">
+                <div class="w-full px-3">
+                    <label
+                        class="
+                            block
+                            uppercase
+                            tracking-wide
+                            text-white text-md
+                            font-bold
+                            mb-2
+                        "
+                        for="grid-definition"
+                    >
+                        Correct Definition
+                    </label>
+                    <input
+                        id="grid-definition"
+                        v-model.lazy="acronymModel.definition"
+                        class="
+                            appearance-none
+                            block
+                            w-full
+                            text-gray-700 text-2xl
+                            border border-gray-200
+                            rounded
+                            py-4
+                            px-6
+                            mb-3
+                            leading-tight
+                            focus:outline-none
+                            focus:bg-white
+                            focus:border-gray-500
+                        "
                         type="text"
                         placeholder="As Soon As Possible"
                     />
@@ -131,6 +210,8 @@
                     </label>
                     <div class="relative">
                         <select
+                            id="grid-category"
+                            v-model="acronymModel.category"
                             class="
                                 block
                                 appearance-none
@@ -146,12 +227,22 @@
                                 focus:bg-white
                                 focus:border-gray-500
                             "
-                            id="grid-category"
                         >
-                            <option>Potpourri</option>
-                            <option>Technical/Equipment</option>
-                            <option>Corporate</option>
-                            <option>Product</option>
+                            <option
+                                value=""
+                                disabled
+                                selected
+                                style="color: rgba(55, 65, 81, 25%) !important"
+                            >
+                                Select Category
+                            </option>
+                            <option
+                                v-for="(option, i) in options"
+                                :key="i"
+                                :value="option"
+                            >
+                                {{ option }}
+                            </option>
                         </select>
                         <div
                             class="
@@ -167,7 +258,6 @@
                         >
                             <svg
                                 class="fill-current h-4 w-4"
-                                xmlns="http://www.w3.org/2000/svg"
                                 viewBox="0 0 20 20"
                             >
                                 <path
@@ -187,34 +277,48 @@
 
 <script>
 export default {
-    mounted() {
-        this.fetchHighScore()
-    },
     data() {
         return {
             highScore: Number,
             highscoreModel: {
-                name: 'Ken Hall',
+                name: '',
                 email: 'ken@getrenegade.com',
                 division: 'NED',
                 score: 20,
             },
             acronymModel: {
-                name: 'Ken Hall',
-                email: 'ken@getrenegade.com',
-                division: 'NED',
-                acronym: 'ASAP',
-                definition: 'As soon as possible',
-                category: 'Monkeys',
+                name: '',
+                email: '',
+                division: '',
+                acronym: '',
+                definition: '',
+                category: '',
             },
+            options: [
+                'Potpourri',
+                'Technical/Equipment',
+                'Corporate',
+                'Product',
+                'Unknown',
+            ],
         }
+    },
+    mounted() {
+        this.fetchHighScore()
     },
     methods: {
         postAcronym() {
-            this.$axios.post(
-                'https://foatapi.xcentercentral.com/api/acronym',
-                this.acronymModel
-            )
+            this.$axios
+                .post(
+                    'https://foatapi.xcentercentral.com/api/acronym',
+                    this.acronymModel
+                )
+                .then((res) => {
+                    console.log(res.data)
+                })
+                .catch((error) => {
+                    console.log(error.res.data.error)
+                })
         },
         postHighScore() {
             this.$axios.post(
@@ -224,7 +328,7 @@ export default {
         },
         handleSubmit(e) {
             e.preventDefault()
-            console.log(this.highScore)
+            this.postAcronym()
         },
         async fetchHighScore() {
             const res = await this.$axios.get(
