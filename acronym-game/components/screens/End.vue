@@ -1,40 +1,40 @@
 <template>
     <div class="end-screen">
-        <div v-if="highScore.name && !isForm" class="high-score">
-            <span class="text-white text-2xl font-bold uppercase"
-                >Current High Score:</span
-            >
-            &nbsp;
+        <div v-if="isForm && newHighScore" class="high-score">
+            <span class="text-white text-3xl font-bold uppercase">
+                You've got the new High Score!
+            </span>
+        </div>
+        <div v-if="!isForm" class="high-score">
+            <span class="text-white text-3xl font-bold uppercase block w-full">
+                Current High Score:
+            </span>
             <span class="text-white text-2xl font-medium uppercase">
                 {{ highScore.name }}
                 <span class="text-xorange"> 300 </span> Points
                 <span class="text-xorange"> {{ highScore.score }} </span> in a
-                Row</span
-            >
+                Row
+            </span>
         </div>
-
         <ScreensForm v-if="isForm" />
-        <ScreensScoreForm v-if="isScoreForm" />
         <div
-            v-if="winGame && !isForm && !isScoreForm"
+            v-if="!isForm && $parent.winGame"
             class="end-grid grid grid-rows-2 text-white"
         >
             <span>
                 <h1 class="win-title uppercase">{{ winPoints }}</h1>
                 <h1 class="end-title uppercase">{{ winTitle }}</h1>
-                <p class="end-copy w-100p pt-12" v-html="winCopy"></p
-            ></span>
+                <p class="end-copy w-100p pt-12" v-html="winCopy"></p>
+            </span>
             <span class="end-button grid grid-rows-2 grid-cols-2">
-                <button class="btn" @click="() => (isForm = true)">
-                    Submit Acronym!
-                </button>
+                <button class="btn" @click="handleForm">Submit Acronym!</button>
                 <button class="btn" @click="$parent.handleRestart">
                     Play Again
                 </button>
             </span>
         </div>
         <div
-            v-if="!winGame && !isForm && !isScoreForm"
+            v-if="!isForm && !$parent.winGame"
             class="end-grid grid grid-rows-2 text-white"
         >
             <span>
@@ -42,17 +42,10 @@
                 <p class="end-copy" v-html="lostCopy"></p>
             </span>
             <span class="end-button grid grid-rows-2 grid-cols-2">
-                <button class="btn" @click="() => (isForm = true)">
-                    Submit Acronym!
-                </button>
+                <button class="btn" @click="handleForm">Submit Acronym!</button>
                 <button class="btn" @click="$parent.handleRestart">
                     Play Again
                 </button>
-                <a
-                    class="text-white onehundo"
-                    @click="() => (isScoreForm = true)"
-                    >💯</a
-                >
             </span>
         </div>
     </div>
@@ -60,29 +53,15 @@
 
 <script>
 export default {
-    props: {
-        winGame: {
-            type: Boolean,
-            default: false,
-        },
-        totalPoints: {
-            type: Number,
-            default: 0,
-        },
-        totalInRow: {
-            type: Number,
-            default: 0,
-        },
-    },
     data() {
         return {
-            winPoints: `${this.totalPoints} Points!`,
+            winPoints: `${this.$parent.totalPoints} Points!`,
             winTitle: 'Congratulations!',
             winCopy: `<p>YOU GOT <strong>28</strong> IN A ROW!</p><br/>This is no small feat. Some of our terms are pretty dang tough. <br/><strong>Be proud</strong> – you just earned yourself <strong>300 miles!</strong>`,
             lostTitle: `You're not Acronymble...yet`,
             lostCopy: `Seriously, some of those are pretty hard. Try again.<br/>And if you’re not sure of one, look it up or ask a teammate or supervisor. <br/>We know you’re Acronymble enough to earn these 300 miles!`,
             isForm: false,
-            isScoreForm: false,
+            newHighScore: false,
             highScore: {},
         }
     },
@@ -95,9 +74,13 @@ export default {
                 'https://foatapi.xcentercentral.com/api/highscore'
             )
             this.highScore = await data[0]
-            if (this.totalInRow > this.highScore.score) {
-                this.isScoreForm = true
+            if (this.$parent.totalInRow > this.highScore.score) {
+                this.newHighScore = true
+                this.handleForm()
             }
+        },
+        handleForm() {
+            this.isForm = !this.isForm
         },
     },
 }
@@ -137,12 +120,16 @@ export default {
 .win-title {
     font-family: 'XfinityBrownWeb Bold Web', sans-serif;
     font-size: 6.5rem;
+    line-height: 6.5rem;
+    margin: 4rem 0;
     margin-bottom: -2rem;
 }
 
 .end-title {
     font-family: 'XfinityBrownWeb Bold Web', sans-serif;
     font-size: 4.5rem;
+    line-height: 4.5rem;
+    margin: 4rem 0;
 }
 
 .end-copy {
@@ -157,18 +144,14 @@ export default {
 }
 
 .high-score {
-    height: 120px;
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-wrap: wrap;
 }
 
 .text-xorange {
     // color: #ff5900;
     font-weight: 800;
-}
-
-.onehundo {
-    cursor: pointer;
 }
 </style>

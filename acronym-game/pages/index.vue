@@ -1,12 +1,7 @@
 <template>
     <div class="container">
         <ScreensIntro v-if="isIntro" />
-        <ScreensEnd
-            v-if="isEnd"
-            :win-game="winGame"
-            :total-points="totalPoints"
-            :total-in-row="totalInRow"
-        />
+        <ScreensEnd v-if="isEnd" />
         <ScreensGame v-if="isGame" :json="json" :streak-active="streakActive" />
     </div>
 </template>
@@ -28,7 +23,7 @@ export default {
             json: json.questions,
             streakActive: false,
             totalPoints: 0,
-            totalInRow: 0,
+            totalInRow: 99,
             isGame: false,
             isIntro: true,
             isEnd: false,
