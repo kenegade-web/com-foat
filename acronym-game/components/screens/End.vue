@@ -42,7 +42,7 @@
                 <p class="end-copy" v-html="lostCopy"></p>
             </span>
             <span class="end-button grid grid-rows-2 grid-cols-2">
-                <button class="btn" @click="() => (isForm = true)">
+                <button class="btn" @click="() => (isScoreForm = true)">
                     Submit Acronym!
                 </button>
                 <button class="btn" @click="$parent.handleRestart">
