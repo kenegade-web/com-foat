@@ -1,6 +1,8 @@
 <template>
     <div class="end-screen">
-        <div v-if="newHighScore" class="high-score">You've got the new High Score!</div>
+        <div v-if="newHighScore" class="high-score">
+            You've got the new High Score!
+        </div>
         <div v-else-if="highScore.name" class="high-score">
             <span class="text-white text-2xl font-bold uppercase"
                 >Current High Score:</span
@@ -40,6 +42,7 @@
             <span>
                 <h1 class="end-title">{{ lostTitle }}</h1>
                 <p class="end-copy" v-html="lostCopy"></p>
+            </span>
             <span class="end-button grid grid-rows-2 grid-cols-2">
                 <button class="btn" @click="() => (isForm = true)">
                     Submit Acronym!
@@ -89,7 +92,7 @@ export default {
                 'https://foatapi.xcentercentral.com/api/highscore'
             )
             this.highScore = await data[0]
-            if (totalInRow > highScore.score) {
+            if (this.totalInRow > this.highScore.score) {
                 this.newHighScore = true
             }
         },

@@ -134,8 +134,8 @@
                     </label>
                     <input
                         id="grid-acronym"
-                        disabled
                         v-model.lazy="highscoreModel.score"
+                        disabled
                         class="
                             appearance-none
                             block
@@ -152,7 +152,7 @@
                             focus:border-gray-500
                         "
                         type="text"
-                        :value="$parent.totalInRow + ' in a row'"
+                        :placeholder="$parent.totalInRow + ' in a row'"
                     />
                 </div>
             </div>
