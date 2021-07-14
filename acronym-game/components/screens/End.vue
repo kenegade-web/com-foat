@@ -18,7 +18,8 @@
             >
         </div>
 
-        <ScreensForm v-if="isForm && loaded" />
+        <ScreensForm v-if="isForm" />
+        <ScreensScoreForm v-if="isScoreForm" />
         <div
             v-if="winGame && !isForm"
             class="end-grid grid grid-rows-2 text-white"
@@ -80,10 +81,10 @@ export default {
             winCopy: `<p>YOU GOT <strong>28</strong> IN A ROW!</p><br/>This is no small feat. Some of our terms are pretty dang tough. <br/><strong>Be proud</strong> – you just earned yourself <strong>300 miles!</strong>`,
             lostTitle: `You're not Acronymble...yet`,
             lostCopy: `Seriously, some of those are pretty hard. Try again.<br/>And if you’re not sure of one, look it up or ask a teammate or supervisor. <br/>We know you’re Acronymble enough to earn these 300 miles!`,
-            isForm: true,
+            isForm: false,
+            isScoreForm: false,
             newHighScore: false,
             highScore: {},
-            loaded: false,
         }
     },
     mounted() {
@@ -96,9 +97,8 @@ export default {
             )
             this.highScore = await data[0]
             if (this.totalInRow > this.highScore.score) {
-                this.newHighScore = true
+                this.isScoreForm = true
             }
-            this.loaded = true
         },
     },
 }
