@@ -95,10 +95,11 @@ export default {
     },
     computed: {
         firstLast() {
-            return `${this.highScore.firstName} ${this.highScore.lastName.slice(
-                0,
-                1
-            )}`
+            return `${this.highScore.firstName} ${
+                this.highScore.lastName
+                    ? this.highScore.lastName.slice(0, 1)
+                    : ''
+            }`
         },
     },
     mounted() {
