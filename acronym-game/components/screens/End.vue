@@ -51,12 +51,6 @@
                     Play Again
                 </button>
             </span>
-            <a
-                href="#"
-                class="text-md ml-auto text-right"
-                @click="handleForm('score')"
-                >⌘</a
-            >
         </div>
         <div
             v-if="!isForm && !$parent.winGame"
@@ -81,12 +75,6 @@
                     Play Again
                 </button>
             </span>
-            <a
-                href="#"
-                class="text-md ml-auto text-right"
-                @click="handleForm('score')"
-                >⌘</a
-            >
         </div>
     </div>
 </template>
