@@ -59,7 +59,7 @@
             <span>
                 <h1 class="end-title">{{ lostTitle }}</h1>
                 <p class="end-copy" v-html="lostCopy"></p>
-                <p class="text-2xl py-6 mt-6 mx-auto -mb-6">
+                <p class="text-2xl p-6 mt-6 mx-auto -mb-6">
                     Have an Comcast or cable-related acronym that would be a
                     great addition to our list?
                     <br /><span class="font-bold"
@@ -98,7 +98,7 @@ export default {
             return `${this.highScore.firstName} ${
                 this.highScore.lastName
                     ? this.highScore.lastName.slice(0, 1)
-                    : ''
+                    : ' '
             }`
         },
     },
