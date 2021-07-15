@@ -1,7 +1,9 @@
 <template>
     <div class="end-screen">
-        <div v-if="isForm" class="close" @click="handleForm">&#10005;</div>
-        <div v-if="newHighScore && !loading" class="high-score">
+        <div v-if="isForm && !isResponse" class="close" @click="handleForm">
+            &#10005;
+        </div>
+        <div v-if="newHighScore && !loading && !isResponse" class="high-score">
             <span class="text-white text-3xl font-bold uppercase w-full">
                 You've got the Longest Streak!
             </span>
@@ -15,7 +17,7 @@
                 </button>
             </span>
         </div>
-        <div v-if="!newHighScore && !loading" class="high-score">
+        <div v-if="!newHighScore && !loading && !isResponse" class="high-score">
             <span class="text-white text-3xl font-bold uppercase block w-full">
                 Longest Streak
             </span>
@@ -36,7 +38,7 @@
                 <h1 class="end-title uppercase">{{ winTitle }}</h1>
                 <p class="end-copy w-100p pt-12" v-html="winCopy"></p>
                 <p class="text-2xl py-6 mt-6 mx-auto -mb-6">
-                    Have an Comcast or cable-related acronym that would be a
+                    Have a Comcast or cable-related acronym that would be a
                     great addition to our list?
                     <br /><span class="font-bold"
                         >Click the button below to submit new acronyms.</span
@@ -60,7 +62,7 @@
                 <h1 class="end-title">{{ lostTitle }}</h1>
                 <p class="end-copy" v-html="lostCopy"></p>
                 <p class="text-2xl p-6 mt-6 mx-auto -mb-6">
-                    Have an Comcast or cable-related acronym that would be a
+                    Have a Comcast or cable-related acronym that would be a
                     great addition to our list?
                     <br /><span class="font-bold"
                         >Click the button below to submit new acronyms.</span
@@ -91,6 +93,7 @@ export default {
             isForm: false,
             newHighScore: false,
             loading: false,
+            isResponse: false,
             highScore: {},
         }
     },
@@ -129,6 +132,7 @@ export default {
                 this.newHighScore = true
             }
             this.isForm = !this.isForm
+            this.isResponse = false
         },
     },
 }

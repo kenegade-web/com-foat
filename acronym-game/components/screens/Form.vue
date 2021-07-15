@@ -694,8 +694,10 @@ export default {
                 ) {
                     this.postAcronym()
                     this.$parent.newHighScore = false
+                    this.$parent.isResponse = true
                     this.success = false
                     setTimeout(() => {
+                        this.$parent.isResponse = true
                         this.$parent.handleForm()
                     }, 3500)
                 } else if (
@@ -720,6 +722,7 @@ export default {
                 ) {
                     this.postScore()
                     this.$parent.newHighScore = false
+                    this.$parent.isResponse = true
                     this.success = false
                     setTimeout(() => {
                         this.$parent.handleForm()
