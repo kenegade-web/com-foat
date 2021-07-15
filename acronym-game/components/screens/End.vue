@@ -1,5 +1,6 @@
 <template>
     <div class="end-screen">
+        <div v-if="isForm" class="close" @click="handleForm">&#851;</div>
         <div v-if="newHighScore" class="high-score">
             <span class="text-white text-3xl font-bold uppercase w-full">
                 You've got the Longest Streak!
@@ -221,5 +222,11 @@ export default {
 .text-xorange {
     // color: #ff5900;
     font-weight: 800;
+}
+
+.end-screen .close {
+    margin-left: 100%;
+    color: #fff;
+    font-size: 1.5rem;
 }
 </style>
