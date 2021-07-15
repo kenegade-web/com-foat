@@ -1,24 +1,28 @@
 <template>
     <div class="end-screen">
-        <div v-if="isForm && newHighScore" class="high-score">
+        <div v-if="newHighScore" class="high-score">
             <span class="text-white text-3xl font-bold uppercase w-full">
                 You've got the Longest Streak!
             </span>
-            <span class="text-white text-2xl font-medium uppercase">
+            <span class="text-white text-2xl font-medium uppercase w-full py-1">
                 <span class="text-xorange"> {{ $parent.totalInRow }} </span> in
                 a Row
             </span>
-            <button class="btn" @click="handleForm">Enter High Score</button>
+            <span v-if="!isForm" class="score-button">
+                <button class="btn score" @click="handleForm('score')">
+                    Enter High Score
+                </button>
+            </span>
         </div>
-        <div v-if="!isForm" class="high-score">
+        <div v-if="!newHighScore" class="high-score">
             <span class="text-white text-3xl font-bold uppercase block w-full">
-                Longest Streak:
+                Longest Streak
             </span>
             <span class="text-white text-2xl font-medium uppercase">
-                {{ firstLast }} |
-                <span class="text-xorange"> {{ highScore.division }} | </span>
-                <span class="text-xorange"> {{ highScore.score }} </span> in a
-                Row
+                <span> {{ firstLast }} </span> &middot;
+                {{ highScore.division }} &middot;
+                <span class="font-bold"> {{ highScore.score }} </span>
+                <span>in a Row</span>
             </span>
         </div>
         <ScreensForm v-if="isForm" />
@@ -30,15 +34,28 @@
                 <h1 class="win-title uppercase">{{ winPoints }}</h1>
                 <h1 class="end-title uppercase">{{ winTitle }}</h1>
                 <p class="end-copy w-100p pt-12" v-html="winCopy"></p>
+                <p class="text-2xl py-6 mt-6 mx-auto -mb-6">
+                    Have an Comcast or cable-related acronym that would be a
+                    great addition to our list?
+                    <br /><span class="font-bold"
+                        >Click the button below to submit new acronyms.</span
+                    >
+                </p>
             </span>
             <span class="end-button grid grid-rows-2 grid-cols-2">
-                <button class="btn col-span-2" @click="handleForm">
-                    Submit Acronym!
+                <button class="btn col-span-2" @click="handleForm('acronym')">
+                    Submit Acronym
                 </button>
                 <button class="btn" @click="$parent.handleRestart">
                     Play Again
                 </button>
             </span>
+            <a
+                href="#"
+                class="text-md ml-auto text-right"
+                @click="handleForm('score')"
+                >⌘</a
+            >
         </div>
         <div
             v-if="!isForm && !$parent.winGame"
@@ -47,13 +64,28 @@
             <span>
                 <h1 class="end-title">{{ lostTitle }}</h1>
                 <p class="end-copy" v-html="lostCopy"></p>
+                <p class="text-2xl py-6 mt-6 mx-auto -mb-6">
+                    Have an Comcast or cable-related acronym that would be a
+                    great addition to our list?
+                    <br /><span class="font-bold"
+                        >Click the button below to submit new acronyms.</span
+                    >
+                </p>
             </span>
             <span class="end-button grid grid-rows-2 grid-cols-2">
-                <button class="btn" @click="handleForm">Submit Acronym!</button>
+                <button class="btn" @click="handleForm('acronym')">
+                    Submit Acronym
+                </button>
                 <button class="btn" @click="$parent.handleRestart">
                     Play Again
                 </button>
             </span>
+            <a
+                href="#"
+                class="text-md ml-auto text-right"
+                @click="handleForm('score')"
+                >⌘</a
+            >
         </div>
     </div>
 </template>
@@ -77,7 +109,7 @@ export default {
             return `${this.highScore.firstName} ${this.highScore.lastName.slice(
                 0,
                 1
-            )}.`
+            )}`
         },
     },
     mounted() {
@@ -95,7 +127,13 @@ export default {
                 this.newHighScore = true
             }
         },
-        handleForm() {
+        handleForm(val) {
+            if (val === 'acronym') {
+                this.newHighScore = false
+            }
+            if (val === 'score') {
+                this.newHighScore = true
+            }
             this.isForm = !this.isForm
         },
     },
@@ -129,8 +167,22 @@ export default {
     line-height: 2rem;
     margin: 0 1.5rem;
     padding: 1rem;
+    color: #fff;
     background: #e64f00;
     border: 0;
+}
+
+.score-button .btn {
+    width: 200px;
+    height: 45px;
+    letter-spacing: 0.05rem;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    margin-top: 1rem;
+    padding: 0.5rem;
+    color: #fff;
+    background: transparent;
+    border: 2px solid;
 }
 
 .win-title {
