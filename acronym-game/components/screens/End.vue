@@ -1,7 +1,7 @@
 <template>
     <div class="end-screen">
         <div v-if="isForm" class="close" @click="handleForm">&#10005;</div>
-        <div v-if="newHighScore" class="high-score">
+        <div v-if="newHighScore && !loading" class="high-score">
             <span class="text-white text-3xl font-bold uppercase w-full">
                 You've got the Longest Streak!
             </span>
@@ -15,7 +15,7 @@
                 </button>
             </span>
         </div>
-        <div v-if="!newHighScore" class="high-score">
+        <div v-if="!newHighScore && !loading" class="high-score">
             <span class="text-white text-3xl font-bold uppercase block w-full">
                 Longest Streak
             </span>
@@ -90,6 +90,7 @@ export default {
             lostCopy: `Seriously, some of those are pretty hard. Try again.<br/>And if you’re not sure of one, look it up or ask a teammate or supervisor. <br/>We know you’re Acronymble enough to earn these <strong>300 miles!</strong>`,
             isForm: false,
             newHighScore: false,
+            loading: false,
             highScore: {},
         }
     },
@@ -98,11 +99,12 @@ export default {
             return `${this.highScore.firstName} ${
                 this.highScore.lastName
                     ? this.highScore.lastName.slice(0, 1)
-                    : 'Z'
+                    : ' '
             }`
         },
     },
     mounted() {
+        this.loading = true
         this.fetchHighScore()
     },
     methods: {
@@ -116,6 +118,8 @@ export default {
             if (this.$parent.totalInRow > this.highScore.score) {
                 this.newHighScore = true
             }
+
+            this.loading = false
         },
         handleForm(val) {
             if (val === 'acronym') {
