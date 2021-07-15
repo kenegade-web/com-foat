@@ -74,6 +74,8 @@ export default {
                 'https://foatapi.xcentercentral.com/api/highscore'
             )
             this.highScore = await data[0]
+
+            // new high score
             if (this.$parent.totalInRow > this.highScore.score) {
                 this.newHighScore = true
                 this.handleForm()
