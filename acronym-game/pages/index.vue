@@ -1,7 +1,7 @@
 <template>
     <div class="container">
         <ScreensIntro v-if="isIntro" />
-        <ScreensEnd v-if="isEnd" :total-in-row="totalInRow" />
+        <ScreensEnd v-if="isEnd" />
         <ScreensGame v-if="isGame" :json="json" :streak-active="streakActive" />
     </div>
 </template>

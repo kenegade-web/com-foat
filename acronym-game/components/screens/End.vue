@@ -2,7 +2,11 @@
     <div class="end-screen">
         <div v-if="isForm && newHighScore" class="high-score">
             <span class="text-white text-3xl font-bold uppercase">
-                You've got the new High Score!
+                You've got the Longest Streak!
+            </span>
+            <span class="text-white text-2xl font-medium uppercase">
+                <span class="text-xorange"> {{ $parent.totalInRow }} </span> in
+                a Row
             </span>
         </div>
         <div v-if="!isForm" class="high-score">
@@ -10,8 +14,8 @@
                 Current High Score:
             </span>
             <span class="text-white text-2xl font-medium uppercase">
-                {{ highScore.name }}
-                <span class="text-xorange"> 300 </span> Points
+                {{ firstLast }} |
+                <span class="text-xorange"> {{ highScore.division }} | </span>
                 <span class="text-xorange"> {{ highScore.score }} </span> in a
                 Row
             </span>
@@ -27,7 +31,9 @@
                 <p class="end-copy w-100p pt-12" v-html="winCopy"></p>
             </span>
             <span class="end-button grid grid-rows-2 grid-cols-2">
-                <button class="btn" @click="handleForm">Submit Acronym!</button>
+                <button class="btn col-span-2" @click="handleForm">
+                    Submit Acronym!
+                </button>
                 <button class="btn" @click="$parent.handleRestart">
                     Play Again
                 </button>
@@ -64,6 +70,14 @@ export default {
             newHighScore: false,
             highScore: {},
         }
+    },
+    computed: {
+        firstLast() {
+            return `${this.highScore.firstName} ${this.highScore.lastName.slice(
+                0,
+                1
+            )}.`
+        },
     },
     mounted() {
         this.fetchHighScore()

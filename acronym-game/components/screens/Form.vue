@@ -6,7 +6,7 @@
         >
             <form>
                 <div class="flex flex-wrap -mx-3 mb-6">
-                    <div class="w-full px-3">
+                    <div class="w-6/12 px-3">
                         <label
                             class="
                                 block
@@ -16,13 +16,13 @@
                                 font-bold
                                 mb-2
                             "
-                            for="grid-name"
+                            for="grid-first-name"
                         >
-                            Full Name
+                            First Name
                         </label>
                         <input
-                            id="grid-name"
-                            v-model.lazy="scoreModel.name"
+                            id="grid-first-name"
+                            v-model.lazy="scoreModel.firstName"
                             class="
                                 appearance-none
                                 block
@@ -39,7 +39,43 @@
                                 focus:border-gray-500
                             "
                             type="email"
-                            placeholder="Full Name"
+                            placeholder="First Name"
+                        />
+                    </div>
+                    <div class="w-6/12 px-3">
+                        <label
+                            class="
+                                block
+                                uppercase
+                                tracking-wide
+                                text-white text-md
+                                font-bold
+                                mb-2
+                            "
+                            for="grid-last-name"
+                        >
+                            Last Name
+                        </label>
+                        <input
+                            id="grid-last-name"
+                            v-model.lazy="scoreModel.lastName"
+                            class="
+                                appearance-none
+                                block
+                                w-full
+                                text-gray-700 text-2xl
+                                border border-gray-200
+                                rounded
+                                py-4
+                                px-6
+                                mb-3
+                                leading-tight
+                                focus:outline-none
+                                focus:bg-white
+                                focus:border-gray-500
+                            "
+                            type="email"
+                            placeholder="Last Name"
                         />
                     </div>
                 </div>
@@ -98,27 +134,41 @@
                         >
                             Division
                         </label>
-                        <input
+                        <select
                             id="grid-division"
                             v-model.lazy="scoreModel.division"
                             class="
-                                appearance-none
                                 block
+                                appearance-none
                                 w-full
-                                text-gray-700 text-2xl
                                 border border-gray-200
-                                rounded
+                                text-gray-700 text-2xl
                                 py-4
                                 px-6
-                                mb-3
+                                pr-8
+                                rounded
                                 leading-tight
                                 focus:outline-none
                                 focus:bg-white
                                 focus:border-gray-500
                             "
-                            type="text"
-                            placeholder="NED"
-                        />
+                        >
+                            <option
+                                value=""
+                                disabled
+                                selected
+                                style="color: rgba(55, 65, 81, 25%) !important"
+                            >
+                                Select Division
+                            </option>
+                            <option
+                                v-for="(option, i) in divisionOptions"
+                                :key="i"
+                                :value="option"
+                            >
+                                {{ option }}
+                            </option>
+                        </select>
                     </div>
                 </div>
                 <div class="flex flex-wrap -mx-3 mb-6">
@@ -155,7 +205,7 @@
                                 focus:border-gray-500
                             "
                             type="text"
-                            :value="totalInRow"
+                            :value="$parent.$parent.totalInRow"
                         />
                     </div>
                 </div>
@@ -171,7 +221,7 @@
         <div v-else-if="!success" class="acronym-form w-full max-w-lg">
             <form>
                 <div class="flex flex-wrap -mx-3 mb-6">
-                    <div class="w-full px-3">
+                    <div class="w-6/12 px-3">
                         <label
                             class="
                                 block
@@ -181,12 +231,12 @@
                                 font-bold
                                 mb-2
                             "
-                            for="grid-name"
+                            for="grid-first-name"
                         >
-                            Full Name
+                            First Name
                         </label>
                         <input
-                            id="grid-name"
+                            id="grid-first-name"
                             v-model.lazy="acronymModel.name"
                             class="
                                 appearance-none
@@ -204,7 +254,43 @@
                                 focus:border-gray-500
                             "
                             type="email"
-                            placeholder="Full Name"
+                            placeholder="First Name"
+                        />
+                    </div>
+                    <div class="w-6/12 px-3">
+                        <label
+                            class="
+                                block
+                                uppercase
+                                tracking-wide
+                                text-white text-md
+                                font-bold
+                                mb-2
+                            "
+                            for="grid-last-name"
+                        >
+                            Last Name
+                        </label>
+                        <input
+                            id="grid-last-name"
+                            v-model.lazy="acronymModel.lastName"
+                            class="
+                                appearance-none
+                                block
+                                w-full
+                                text-gray-700 text-2xl
+                                border border-gray-200
+                                rounded
+                                py-4
+                                px-6
+                                mb-3
+                                leading-tight
+                                focus:outline-none
+                                focus:bg-white
+                                focus:border-gray-500
+                            "
+                            type="email"
+                            placeholder="Last Name"
                         />
                     </div>
                 </div>
@@ -263,27 +349,45 @@
                         >
                             Division
                         </label>
-                        <input
-                            id="grid-division"
-                            v-model.lazy="acronymModel.division"
-                            class="
-                                appearance-none
-                                block
-                                w-full
-                                text-gray-700 text-2xl
-                                border border-gray-200
-                                rounded
-                                py-4
-                                px-6
-                                mb-3
-                                leading-tight
-                                focus:outline-none
-                                focus:bg-white
-                                focus:border-gray-500
-                            "
-                            type="text"
-                            placeholder="NED"
-                        />
+                        <div class="relative">
+                            <select
+                                id="grid-division"
+                                v-model.lazy="acronymModel.division"
+                                class="
+                                    block
+                                    appearance-none
+                                    w-full
+                                    border border-gray-200
+                                    text-gray-700 text-2xl
+                                    py-4
+                                    px-6
+                                    pr-8
+                                    rounded
+                                    leading-tight
+                                    focus:outline-none
+                                    focus:bg-white
+                                    focus:border-gray-500
+                                "
+                            >
+                                <option
+                                    value=""
+                                    disabled
+                                    selected
+                                    style="
+                                        color: rgba(55, 65, 81, 25%) !important;
+                                    "
+                                >
+                                    Select Division
+                                </option>
+                                <option
+                                    v-for="(option, i) in divisionOptions"
+                                    :key="i"
+                                    :value="option"
+                                >
+                                    {{ option }}
+                                </option>
+                            </select>
+                        </div>
                     </div>
                 </div>
                 <div class="flex flex-wrap -mx-3 mb-6">
@@ -409,7 +513,7 @@
                                     Select Category
                                 </option>
                                 <option
-                                    v-for="(option, i) in options"
+                                    v-for="(option, i) in categoryOptions"
                                     :key="i"
                                     :value="option"
                                 >
@@ -462,35 +566,38 @@
 
 <script>
 export default {
-    props: {
-        totalInRow: {
-            type: Number,
-            default: 0,
-        },
-    },
     data() {
         return {
             scoreModel: {
-                name: '',
+                firstName: '',
+                lastName: '',
                 email: '',
                 division: '',
-                score: this.totalInRow,
+                score: this.$parent.$parent.totalInRow,
             },
             acronymModel: {
-                name: '',
-                email: '',
+                firstName: '',
+                lastName: '',
                 division: '',
                 acronym: '',
                 definition: '',
                 category: '',
             },
-            options: [
+            categoryOptions: [
                 'Potpourri',
                 'Technical/Equipment',
                 'Corporate',
                 'Product',
                 'Unknown',
             ],
+            divisionOptions: [
+                'Northeast Division',
+                'West Division',
+                'Central Division',
+                'HQ, National COE',
+                '3rd Party Partner',
+            ],
+
             success: false,
             error: '',
             message: 'Thanks you for your submission.',
@@ -536,7 +643,11 @@ export default {
         handleSubmit(event, val) {
             event.preventDefault()
             if (val === 'acronym') {
-                if (this.acronymModel.name && this.acronymModel.email) {
+                if (
+                    this.acronymModel.firstName &&
+                    this.acronymModel.lastName &&
+                    this.acronymModel.email
+                ) {
                     this.postAcronym()
                     this.$parent.newHighScore = false
                     this.success = false
@@ -544,27 +655,40 @@ export default {
                         this.$parent.handleForm()
                     }, 3500)
                 } else if (
-                    !this.acronymModel.name &&
-                    !this.acronymModel.email
+                    !this.acronymModel.firstName ||
+                    (!this.acronymModel.lastName && !this.acronymModel.email)
                 ) {
                     this.error = 'Name is Required! - Email is Required!'
-                } else if (!this.acronymModel.name) {
+                } else if (
+                    !this.acronymModel.firstName ||
+                    !this.acronymModel.lastName
+                ) {
                     this.error = 'Name is Required!'
                 } else if (!this.acronymModel.email) {
                     this.error = 'Email is Required!'
                 }
             }
             if (val === 'score') {
-                if (this.scoreModel.name && this.scoreModel.email) {
+                if (
+                    this.scoreModel.firstName &&
+                    this.scoreModel.lastName &&
+                    this.scoreModel.email
+                ) {
                     this.postScore()
                     this.$parent.newHighScore = false
                     this.success = false
                     setTimeout(() => {
                         this.$parent.handleForm()
                     }, 3500)
-                } else if (!this.scoreModel.name && !this.scoreModel.email) {
+                } else if (
+                    !this.scoreModel.firstName ||
+                    (!this.scoreModel.lastName && !this.scoreModel.email)
+                ) {
                     this.error = 'Name is Required! - Email is Required!'
-                } else if (!this.scoreModel.name) {
+                } else if (
+                    !this.scoreModel.firstName ||
+                    !this.scoreModel.lastName
+                ) {
                     this.error = 'Name is Required!'
                 } else if (!this.scoreModel.email) {
                     this.error = 'Email is Required!'
