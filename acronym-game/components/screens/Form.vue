@@ -258,7 +258,7 @@
                         </label>
                         <input
                             id="grid-first-name"
-                            v-model.lazy="acronymModel.name"
+                            v-model.lazy="acronymModel.firstName"
                             class="
                                 appearance-none
                                 block
