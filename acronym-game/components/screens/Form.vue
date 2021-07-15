@@ -700,7 +700,9 @@ export default {
                         this.$parent.handleForm()
                     }, 3500)
                 } else if (
-                    !this.acronymModel.firstName || !this.acronymModel.lastName && !this.acronymModel.email
+                    (!this.acronymModel.firstName &&
+                        !this.acronymModel.email) ||
+                    (!this.acronymModel.lastName && !this.acronymModel.email)
                 ) {
                     this.error = 'Name is Required! - Email is Required!'
                 } else if (
@@ -726,7 +728,8 @@ export default {
                         this.$parent.handleForm()
                     }, 3500)
                 } else if (
-                    !this.scoreModel.firstName || !this.scoreModel.lastName && !this.scoreModel.email
+                    (!this.scoreModel.firstName && !this.scoreModel.email) ||
+                    (!this.scoreModel.lastName && !this.scoreModel.email)
                 ) {
                     this.error = 'Name is Required! - Email is Required!'
                 } else if (
