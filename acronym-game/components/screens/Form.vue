@@ -656,7 +656,7 @@ export default {
                 )
                 .then((res) => {
                     this.success = true
-                    this.message = 'Thank you for your acronym submission.'
+                    this.message = 'Thank you for submitting.'
                     console.log(res.data)
                 })
                 .catch((error) => {
@@ -674,7 +674,7 @@ export default {
                 )
                 .then((res) => {
                     this.success = true
-                    this.message = `Thank you for submitting. You're the new high score.`
+                    this.message = `Thank you for submitting.`
                     console.log(res.data)
                 })
                 .catch((error) => {
