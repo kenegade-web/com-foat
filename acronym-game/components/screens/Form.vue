@@ -159,6 +159,7 @@
                         />
                     </div>
                 </div>
+                <span v-show="error" class="error">{{ error }}</span>
                 <span class="form-button"
                     ><button class="btn" @click="handleSubmit($event, 'score')">
                         Submit
@@ -439,8 +440,9 @@
                         </div>
                     </div>
                 </div>
-                <span class="form-button"
-                    ><button
+                <span v-show="error" class="error">{{ error }}</span>
+                <span class="form-button">
+                    <button
                         class="btn"
                         @click="handleSubmit($event, 'acronym')"
                     >
@@ -469,10 +471,10 @@ export default {
     data() {
         return {
             scoreModel: {
-                name: 'Ken Hall',
-                email: 'ken@getrenegade.com',
-                division: 'NED',
-                score: 62,
+                name: '',
+                email: '',
+                division: '',
+                score: Number,
             },
             acronymModel: {
                 name: '',
@@ -490,6 +492,7 @@ export default {
                 'Unknown',
             ],
             success: false,
+            error: '',
             message: 'Thanks you for your submission.',
         }
     },
@@ -533,22 +536,39 @@ export default {
         handleSubmit(event, val) {
             event.preventDefault()
             if (val === 'acronym') {
-                this.postAcronym()
-
-                this.$parent.newHighScore = false
-                this.success = false
-                setTimeout(() => {
-                    this.$parent.handleForm()
-                }, 3500)
+                if (this.acronymModel.name && this.acronymModel.email) {
+                    this.postAcronym()
+                    this.$parent.newHighScore = false
+                    this.success = false
+                    setTimeout(() => {
+                        this.$parent.handleForm()
+                    }, 3500)
+                } else if (
+                    !this.acronymModel.name &&
+                    !this.acronymModel.email
+                ) {
+                    this.error = 'Name is Required! - Email is Required!'
+                } else if (!this.acronymModel.name) {
+                    this.error = 'Name is Required!'
+                } else if (!this.acronymModel.email) {
+                    this.error = 'Email is Required!'
+                }
             }
             if (val === 'score') {
-                this.postScore()
-
-                this.$parent.newHighScore = false
-                this.success = false
-                setTimeout(() => {
-                    this.$parent.handleForm()
-                }, 3500)
+                if (this.scoreModel.name && this.scoreModel.email) {
+                    this.postScore()
+                    this.$parent.newHighScore = false
+                    this.success = false
+                    setTimeout(() => {
+                        this.$parent.handleForm()
+                    }, 3500)
+                } else if (!this.scoreModel.name && !this.scoreModel.email) {
+                    this.error = 'Name is Required! - Email is Required!'
+                } else if (!this.scoreModel.name) {
+                    this.error = 'Name is Required!'
+                } else if (!this.scoreModel.email) {
+                    this.error = 'Email is Required!'
+                }
             }
         },
     },
@@ -578,5 +598,17 @@ select option:first-child {
     margin-top: 5rem;
     background: #e64f00;
     border: 0;
+}
+
+.error {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 3.5rem;
+    padding: 1rem 0;
+    margin-bottom: -4rem;
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    color: #e64f00;
 }
 </style>
