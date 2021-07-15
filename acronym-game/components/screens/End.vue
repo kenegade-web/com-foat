@@ -1,17 +1,18 @@
 <template>
     <div class="end-screen">
         <div v-if="isForm && newHighScore" class="high-score">
-            <span class="text-white text-3xl font-bold uppercase">
+            <span class="text-white text-3xl font-bold uppercase w-full">
                 You've got the Longest Streak!
             </span>
             <span class="text-white text-2xl font-medium uppercase">
                 <span class="text-xorange"> {{ $parent.totalInRow }} </span> in
                 a Row
             </span>
+            <button class="btn" @click="handleForm">Enter High Score</button>
         </div>
         <div v-if="!isForm" class="high-score">
             <span class="text-white text-3xl font-bold uppercase block w-full">
-                Current High Score:
+                Longest Streak:
             </span>
             <span class="text-white text-2xl font-medium uppercase">
                 {{ firstLast }} |
@@ -92,7 +93,6 @@ export default {
             // new high score
             if (this.$parent.totalInRow > this.highScore.score) {
                 this.newHighScore = true
-                this.handleForm()
             }
         },
         handleForm() {

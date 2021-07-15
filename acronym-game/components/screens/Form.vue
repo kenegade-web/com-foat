@@ -12,7 +12,7 @@
                                 block
                                 uppercase
                                 tracking-wide
-                                text-white text-md
+                                text-white text-md text-left
                                 font-bold
                                 mb-2
                             "
@@ -48,7 +48,7 @@
                                 block
                                 uppercase
                                 tracking-wide
-                                text-white text-md
+                                text-white text-md text-left
                                 font-bold
                                 mb-2
                             "
@@ -87,7 +87,7 @@
                                 block
                                 uppercase
                                 tracking-wide
-                                text-white text-md
+                                text-white text-md text-left
                                 font-bold
                                 mb-2
                             "
@@ -126,7 +126,7 @@
                                 block
                                 uppercase
                                 tracking-wide
-                                text-white text-md
+                                text-white text-md text-left
                                 font-bold
                                 mb-2
                             "
@@ -169,6 +169,27 @@
                                 {{ option }}
                             </option>
                         </select>
+                        <div
+                            class="
+                                pointer-events-none
+                                absolute
+                                inset-y-0
+                                right-0
+                                flex
+                                items-center
+                                px-2
+                                text-gray-700 text-2xl
+                            "
+                        >
+                            <svg
+                                class="fill-current h-4 w-4"
+                                viewBox="0 0 20 20"
+                            >
+                                <path
+                                    d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"
+                                />
+                            </svg>
+                        </div>
                     </div>
                 </div>
                 <div class="flex flex-wrap -mx-3 mb-6">
@@ -178,7 +199,7 @@
                                 block
                                 uppercase
                                 tracking-wide
-                                text-white text-md
+                                text-white text-md text-left
                                 font-bold
                                 mb-2
                             "
@@ -227,7 +248,7 @@
                                 block
                                 uppercase
                                 tracking-wide
-                                text-white text-md
+                                text-white text-md text-left
                                 font-bold
                                 mb-2
                             "
@@ -263,7 +284,7 @@
                                 block
                                 uppercase
                                 tracking-wide
-                                text-white text-md
+                                text-white text-md text-left
                                 font-bold
                                 mb-2
                             "
@@ -302,7 +323,7 @@
                                 block
                                 uppercase
                                 tracking-wide
-                                text-white text-md
+                                text-white text-md text-left
                                 font-bold
                                 mb-2
                             "
@@ -341,7 +362,7 @@
                                 block
                                 uppercase
                                 tracking-wide
-                                text-white text-md
+                                text-white text-md text-left
                                 font-bold
                                 mb-2
                             "
@@ -397,7 +418,7 @@
                                 block
                                 uppercase
                                 tracking-wide
-                                text-white text-md
+                                text-white text-md text-left
                                 font-bold
                                 mb-2
                             "
@@ -436,7 +457,7 @@
                                 block
                                 uppercase
                                 tracking-wide
-                                text-white text-md
+                                text-white text-md text-left
                                 font-bold
                                 mb-2
                             "
@@ -474,7 +495,7 @@
                                 block
                                 uppercase
                                 tracking-wide
-                                text-white text-md
+                                text-white text-md text-left
                                 font-bold
                                 mb-2
                             "
@@ -591,13 +612,15 @@ export default {
                 'Unknown',
             ],
             divisionOptions: [
-                'Northeast Division',
+                'Advertising',
+                'Business Partners',
+                'Central Divsion',
+                'Corporate',
+                'Headquarters',
+                'Northeast Divsion',
+                'Spectacor',
                 'West Division',
-                'Central Division',
-                'HQ, National COE',
-                '3rd Party Partner',
             ],
-
             success: false,
             error: '',
             message: 'Thanks you for your submission.',
@@ -715,11 +738,12 @@ select option:first-child {
 .form-button .btn {
     width: 100%;
     min-width: 100px;
-    height: 80px;
-    letter-spacing: -0.05rem;
-    font-size: 1.8rem;
-    color: #fff;
-    margin-top: 5rem;
+    height: 65px;
+    letter-spacing: 0.05rem;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    margin: 5rem 1.5rem 0 1.5rem;
+    padding: 1rem;
     background: #e64f00;
     border: 0;
 }
