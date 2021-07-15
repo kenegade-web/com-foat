@@ -474,7 +474,7 @@ export default {
                 name: '',
                 email: '',
                 division: '',
-                score: Number,
+                score: this.totalInRow,
             },
             acronymModel: {
                 name: '',

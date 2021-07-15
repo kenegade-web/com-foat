@@ -10,6 +10,18 @@
 import json from '../content/questions.json'
 
 export default {
+    data() {
+        return {
+            json: json.questions,
+            streakActive: false,
+            totalPoints: 0,
+            totalInRow: 90,
+            isGame: false,
+            isIntro: true,
+            isEnd: false,
+            winGame: false,
+        }
+    },
     mounted() {
         this.$auth.loginWith('laravelSanctum', {
             data: {
@@ -17,18 +29,6 @@ export default {
                 password: '9EEr<zrM7cut2',
             },
         })
-    },
-    data() {
-        return {
-            json: json.questions,
-            streakActive: false,
-            totalPoints: 0,
-            totalInRow: 0,
-            isGame: false,
-            isIntro: true,
-            isEnd: false,
-            winGame: false,
-        }
     },
     methods: {
         handleIntro() {
