@@ -68,7 +68,11 @@
                         </p>
                     </span>
                     <p class="end-copy w-100p pt-6" v-html="winCopy"></p>
-
+                    <span class="end-button">
+                        <button class="btn" @click="$parent.handleRestart">
+                            Play Again
+                        </button>
+                    </span>
                     <p class="text-2xl py-6 mt-6 mx-auto -mb-6">
                         Have a Comcast or cable-related acronym that would be a
                         great addition to our list?
@@ -78,15 +82,9 @@
                         >
                     </p>
                 </span>
-                <span class="end-button grid grid-rows-2 grid-cols-2">
-                    <button
-                        class="btn col-span-2"
-                        @click="handleForm('acronym')"
-                    >
+                <span class="end-button">
+                    <button class="btn" @click="handleForm('acronym')">
                         Submit Acronym
-                    </button>
-                    <button class="btn" @click="$parent.handleRestart">
-                        Play Again
                     </button>
                 </span>
             </div>
@@ -111,6 +109,11 @@
                         </p>
                     </span>
                     <p class="end-copy" v-html="lostCopy"></p>
+                    <span class="end-button">
+                        <button class="btn" @click="$parent.handleRestart">
+                            Play Again
+                        </button>
+                    </span>
                     <p class="text-2xl p-6 mt-6 mx-auto -mb-6">
                         Have a Comcast or cable-related acronym that would be a
                         great addition to our list?
@@ -120,12 +123,12 @@
                         >
                     </p>
                 </span>
-                <span class="end-button grid grid-rows-2 grid-cols-2">
-                    <button class="btn" @click="handleForm('acronym')">
+                <span class="end-button">
+                    <button
+                        class="btn acronym-button"
+                        @click="handleForm('acronym')"
+                    >
                         Submit Acronym
-                    </button>
-                    <button class="btn" @click="$parent.handleRestart">
-                        Play Again
                     </button>
                 </span>
             </div>
@@ -146,13 +149,13 @@ export default {
             newHighScore: false,
             loading: false,
             isResponse: false,
-            highScore: {},
-            // highScore: {
-            //     firstName: 'Jesse',
-            //     lastName: 'Wells',
-            //     division: 'digital',
-            //     score: '22',
-            // },
+            // highScore: {},
+            highScore: {
+                firstName: 'Jesse',
+                lastName: 'Wells',
+                division: 'digital',
+                score: '2',
+            },
         }
     },
     computed: {
@@ -169,11 +172,11 @@ export default {
         this.fetchHighScore()
     },
     methods: {
-        async fetchHighScore() {
-            const { data } = await this.$axios.get(
-                'https://foatapi.xcentercentral.com/api/highscore'
-            )
-            this.highScore = await data[0]
+        fetchHighScore() {
+            // const { data } = await this.$axios.get(
+            //     'https://foatapi.xcentercentral.com/api/highscore'
+            // )
+            // this.highScore = await data[0]
 
             // new high score
             if (this.$parent.totalInRow > this.highScore.score) {
@@ -224,7 +227,7 @@ export default {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 5rem auto 3rem auto;
+    margin: 3rem auto 2rem auto;
 }
 
 .end-button .btn {
@@ -252,7 +255,9 @@ export default {
     padding: 0.5rem;
     color: #fff;
     background: transparent;
-    border: 2px solid;
+    border: 1px solid;
+    border-radius: 0;
+    font-weight: 400;
 }
 
 .win-title {
@@ -311,5 +316,12 @@ export default {
         letter-spacing: 0.05rem;
         background: rgb(61 52 160 / 35%);
     }
+}
+
+.acronym-button.btn {
+    background: transparent;
+    border: 2px solid white;
+    margin-top: -1rem;
+    font-weight: 600;
 }
 </style>

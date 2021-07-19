@@ -240,8 +240,12 @@
         </div>
         <!-- -->
         <div v-else-if="!success" class="acronym-form w-full max-w-lg">
-            <p class="text-white text-2xl py-6 -mt-9 mb-3 uppercase">
-                Add your Comcast or cable-related acronym to our list.
+            <p class="text-white text-2xl py-6 -mt-9 mb-3">
+                <span class="font-semibold uppercase"
+                    >Share your acronym knowledge.</span
+                ><br />
+                Submit a Comcast or cable acronym, so we can add it to
+                ACRONYMBLE!
             </p>
             <form>
                 <div class="flex flex-wrap -mx-3 mb-6">
