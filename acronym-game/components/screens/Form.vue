@@ -240,82 +240,10 @@
         </div>
         <!-- -->
         <div v-else-if="!success" class="acronym-form w-full max-w-lg">
+            <p class="text-white text-2xl py-6 -mt-9 mb-3 uppercase">
+                Add your Comcast or cable-related acronym to our list.
+            </p>
             <form>
-                <div class="flex flex-wrap -mx-3 mb-6">
-                    <div class="w-6/12 px-3">
-                        <label
-                            class="
-                                block
-                                uppercase
-                                tracking-wide
-                                text-white text-md text-left
-                                font-bold
-                                mb-2
-                            "
-                            for="grid-first-name"
-                        >
-                            First Name
-                        </label>
-                        <input
-                            id="grid-first-name"
-                            v-model.lazy="acronymModel.firstName"
-                            class="
-                                appearance-none
-                                block
-                                w-full
-                                text-gray-700 text-2xl
-                                border border-gray-200
-                                rounded
-                                py-4
-                                px-6
-                                mb-3
-                                leading-tight
-                                focus:outline-none
-                                focus:bg-white
-                                focus:border-gray-500
-                            "
-                            type="email"
-                            placeholder="First Name"
-                        />
-                    </div>
-                    <div class="w-6/12 px-3">
-                        <label
-                            class="
-                                block
-                                uppercase
-                                tracking-wide
-                                text-white text-md text-left
-                                font-bold
-                                mb-2
-                            "
-                            for="grid-last-name"
-                        >
-                            Last Name
-                        </label>
-                        <input
-                            id="grid-last-name"
-                            v-model.lazy="acronymModel.lastName"
-                            class="
-                                appearance-none
-                                block
-                                w-full
-                                text-gray-700 text-2xl
-                                border border-gray-200
-                                rounded
-                                py-4
-                                px-6
-                                mb-3
-                                leading-tight
-                                focus:outline-none
-                                focus:bg-white
-                                focus:border-gray-500
-                            "
-                            type="email"
-                            placeholder="Last Name"
-                        />
-                    </div>
-                </div>
-
                 <div class="flex flex-wrap -mx-3 mb-6">
                     <div class="w-full px-3">
                         <label
@@ -352,84 +280,6 @@
                             type="email"
                             placeholder="myname@email.com"
                         />
-                    </div>
-                </div>
-
-                <div class="flex flex-wrap -mx-3 mb-6">
-                    <div class="w-full px-3">
-                        <label
-                            class="
-                                block
-                                uppercase
-                                tracking-wide
-                                text-white text-md text-left
-                                font-bold
-                                mb-2
-                            "
-                            for="grid-division"
-                        >
-                            Division
-                        </label>
-                        <div class="relative">
-                            <select
-                                id="grid-division"
-                                v-model.lazy="acronymModel.division"
-                                class="
-                                    block
-                                    appearance-none
-                                    w-full
-                                    border border-gray-200
-                                    text-gray-700 text-2xl
-                                    py-4
-                                    px-6
-                                    pr-8
-                                    rounded
-                                    leading-tight
-                                    focus:outline-none
-                                    focus:bg-white
-                                    focus:border-gray-500
-                                "
-                            >
-                                <option
-                                    value=""
-                                    disabled
-                                    selected
-                                    style="
-                                        color: rgba(55, 65, 81, 25%) !important;
-                                    "
-                                >
-                                    Select Division
-                                </option>
-                                <option
-                                    v-for="(option, i) in divisionOptions"
-                                    :key="i"
-                                    :value="option"
-                                >
-                                    {{ option }}
-                                </option>
-                            </select>
-                            <div
-                                class="
-                                    pointer-events-none
-                                    absolute
-                                    inset-y-0
-                                    right-0
-                                    flex
-                                    items-center
-                                    px-2
-                                    text-gray-700 text-2xl
-                                "
-                            >
-                                <svg
-                                    class="fill-current h-4 w-4"
-                                    viewBox="0 0 20 20"
-                                >
-                                    <path
-                                        d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"
-                                    />
-                                </svg>
-                            </div>
-                        </div>
                     </div>
                 </div>
                 <div class="flex flex-wrap -mx-3 mb-6">
@@ -630,7 +480,7 @@ export default {
                 'Technical/Equipment',
                 'Corporate',
                 'Product',
-                'Unknown',
+                'Not Sure',
             ],
             divisionOptions: [
                 'Advertising',
