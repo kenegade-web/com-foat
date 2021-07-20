@@ -149,13 +149,13 @@ export default {
             newHighScore: false,
             loading: false,
             isResponse: false,
-            // highScore: {},
-            highScore: {
-                firstName: 'Jesse',
-                lastName: 'Wells',
-                division: 'digital',
-                score: '2',
-            },
+            highScore: {},
+            // highScore: {
+            //     firstName: 'Jesse',
+            //     lastName: 'Wells',
+            //     division: 'digital',
+            //     score: '2',
+            // },
         }
     },
     computed: {
@@ -172,11 +172,11 @@ export default {
         this.fetchHighScore()
     },
     methods: {
-        fetchHighScore() {
-            // const { data } = await this.$axios.get(
-            //     'https://foatapi.xcentercentral.com/api/highscore'
-            // )
-            // this.highScore = await data[0]
+        async fetchHighScore() {
+            const { data } = await this.$axios.get(
+                'https://foatapi.xcentercentral.com/api/highscore'
+            )
+            this.highScore = await data[0]
 
             // new high score
             if (this.$parent.totalInRow > this.highScore.score) {
