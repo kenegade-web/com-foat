@@ -83,7 +83,10 @@
                     </p>
                 </span>
                 <span class="end-button">
-                    <button class="btn" @click="handleForm('acronym')">
+                    <button
+                        class="btn acronym-button"
+                        @click="handleForm('acronym')"
+                    >
                         Submit Acronym
                     </button>
                 </span>
