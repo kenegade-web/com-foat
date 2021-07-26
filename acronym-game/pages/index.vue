@@ -35,7 +35,7 @@ export default {
     handleIntro () {
       this.isIntro = false
       this.isGame = true
-      this.$store.dispatch('audio/handleAudio', {mode:'play',audioId:'music'})
+      this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'music'})
     },
     handleEnd (val) {
       if (val === 'win') {
