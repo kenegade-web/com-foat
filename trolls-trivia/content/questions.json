@@ -77,8 +77,8 @@
             "qid": "520TTQ7",
             "question": "Which of these is a valid command for the Voice Remote?",
             "options": [
-                ["yeehaw", "‚ÄúYee-haw!‚Äù"],
-                ["yodelayhehoo", "‚ÄúYodelayhehoo!‚Äù"]
+                ["yeehaw", "ìYee-haw!î"],
+                ["yodelayhehoo", "ìYodelayhehoo!î"]
             ],
             "answer": 0,
             "points": 5
@@ -162,8 +162,8 @@
             "qid": "520TTQ14",
             "question": "Which of the following voice command phrases work on Flex?",
             "options": [
-                ["poppys-playlist", "Poppy‚Äôs Playlist"],
-                ["barbs-jams", "Barb‚Äôs Jams "]
+                ["poppys-playlist", "Poppyís Playlist"],
+                ["barbs-jams", "Barbís Jams "]
             ],
             "answer": 0,
             "points": 5
