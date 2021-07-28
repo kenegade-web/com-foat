@@ -472,8 +472,6 @@ export default {
                 score: this.$parent.$parent.totalInRow,
             },
             acronymModel: {
-                firstName: '',
-                lastName: '',
                 division: '',
                 acronym: '',
                 definition: '',
@@ -542,8 +540,6 @@ export default {
             event.preventDefault()
             if (val === 'acronym') {
                 if (
-                    this.acronymModel.firstName &&
-                    this.acronymModel.lastName &&
                     this.acronymModel.email
                 ) {
                     this.postAcronym()
@@ -553,17 +549,6 @@ export default {
                     setTimeout(() => {
                         this.$parent.handleForm()
                     }, 3500)
-                } else if (
-                    (!this.acronymModel.firstName &&
-                        !this.acronymModel.email) ||
-                    (!this.acronymModel.lastName && !this.acronymModel.email)
-                ) {
-                    this.error = 'Name is Required! - Email is Required!'
-                } else if (
-                    !this.acronymModel.firstName ||
-                    !this.acronymModel.lastName
-                ) {
-                    this.error = 'Name is Required!'
                 } else if (!this.acronymModel.email) {
                     this.error = 'Email is Required!'
                 }
