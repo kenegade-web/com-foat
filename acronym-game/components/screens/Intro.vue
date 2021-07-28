@@ -66,7 +66,7 @@ export default {
         return {
             title: 'Acronymble',
             subtitle: 'Are you Acronymble or Acronot?',
-            copy1: 'An acronym is an abbreviation formed from this first letters or parts of other words, like <strong>FBI</strong> or <strong>ASAP</strong>. At Comcast, we have a lot of acronyms.  It can be a bit overwhelming, so we created this activity to help you get more familiar with them.  Plus, you can earn up to <strong>300 MILES</strong>!',
+            copy1: 'An acronym is an abbreviation formed from the first letters or parts of other words, like <strong>FBI</strong> or <strong>ASAP</strong>. At Comcast, we have a lot of acronyms.  It can be a bit overwhelming, so we created this activity to help you get more familiar with them.  Plus, you can earn up to <strong>300 MILES</strong>!',
             copy2: 'Test your skills and you\'ll even have a chance to submit your own acronyms for us to use in the future!',
             isIntro: true,
         }
