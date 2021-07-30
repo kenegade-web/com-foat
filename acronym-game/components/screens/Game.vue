@@ -62,6 +62,8 @@ export default {
 
             if (eventData.includes(this.json[this.acronym].answer)) {
                 // correct! -> if data-object matches json answer
+                this.payload = {'acronym': this.json[this.acronym].word, 'category': this.json[this.acronym].category, value: 1}
+                this.$store.dispatch('game/questionClick', this.payload)
                 if (this.streakProgress < 9) {
                     event.srcElement.classList.add('correct')
                     video.pause()
@@ -99,6 +101,7 @@ export default {
                 }
             } else {
                 // incorrect!
+                this.payload = {'acronym': this.json[this.acronym].word, 'category': this.json[this.acronym].category, value: 0}
                 event.srcElement.classList.add('incorrect')
                 this.$parent.streakActive = false
                 video.pause()

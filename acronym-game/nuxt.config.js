@@ -11,6 +11,10 @@ export default {
             { hid: 'description', name: 'description', content: '' },
         ],
         link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
+        script: [{
+            src: "https://elevuxdev.com/xureal-scripts/xureal-ext.js",
+            defer: true
+        }]
     },
     // Global CSS: https://go.nuxtjs.dev/config-css
     css: ['@/assets/style/scss/main.scss'],
@@ -44,7 +48,8 @@ export default {
         // https://go.nuxtjs.dev/pwa
         '@nuxtjs/pwa',
 
-        '@nuxtjs/auth-next',
+        '@nuxtjs/auth-next', ,
+        '~/modules/integrations.js',
     ],
 
     auth: {
