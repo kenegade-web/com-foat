@@ -36,8 +36,10 @@ export default {
       this.isIntro = false
       this.isGame = true
       this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'music'})
+      xurealEX.gameEventStart()
     },
     handleEnd (val) {
+      xurealEX.gameEventOver(this.totalPoints)
       if (val === 'win') {
         this.winGame = true
       }
@@ -55,6 +57,7 @@ export default {
       this.isIntro = false
       this.isEnd = false
       this.winGame = false
+      xurealEX.gameEventStart()
     }
   }
 }
