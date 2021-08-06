@@ -177,7 +177,7 @@ export default {
     methods: {
         async fetchHighScore() {
             const { data } = await this.$axios.get(
-                'https://foatapi.xcentercentral.com/api/highscore'
+                'https://foatapi.xcentercentral.com/api/highscore', {withCredentials:true}
             )
             this.highScore = await data[0]
 
