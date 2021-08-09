@@ -75,7 +75,7 @@ export default {
     // Axios module configuration: https://go.nuxtjs.dev/config-axios
     axios: {
         withCredentials: true,
-        baseURL: 'https://api.futureofawesometour.com/',
+        baseURL: 'https://games.futureofawesometour.com/',
     },
     ssr: false,
     target: 'static',
