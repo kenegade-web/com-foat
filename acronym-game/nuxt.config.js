@@ -62,7 +62,7 @@ export default {
             },
             laravelSanctum: {
                 provider: 'laravel/sanctum',
-                url: 'https://foatapi.xcentercentral.com',
+                url: 'https://api.futureofawesometour.com',
                 endpoints: {
                     login: {
                         url: '/api/login',
@@ -75,7 +75,7 @@ export default {
     // Axios module configuration: https://go.nuxtjs.dev/config-axios
     axios: {
         withCredentials: true,
-        baseURL: 'https://foatapi.xcentercentral.com/',
+        baseURL: 'https://api.futureofawesometour.com/',
     },
     ssr: false,
     target: 'static',
