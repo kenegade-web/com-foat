@@ -521,7 +521,7 @@ export default {
         postScore() {
             this.$axios
                 .post(
-                    'https://foatapi.xcentercentral.com/api/highscore',
+                    'https://api.futureofawesometour.com/api/highscore',
                     this.scoreModel
                 )
                 .then((res) => {
