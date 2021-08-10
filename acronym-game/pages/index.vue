@@ -24,13 +24,31 @@ export default {
     }
   },
   mounted () {
-    this.$auth.loginWith('laravelSanctum', {
-      data: {
+    // this.$auth.loginWith('laravelSanctum', {
+    //   data: {
+    //     email: 'ken@getrenegade.com',
+    //     password: '9EEr<zrM7cut2'
+    //   }
+    // })
+  this.$axios.get('https://api.futureofawesometour.com/sanctum/csrf-cookie').then(() => {
+    this.$axios.post('https://api.futureofawesometour.com/api/login', {
         email: 'ken@getrenegade.com',
         password: '9EEr<zrM7cut2'
-      }
-    })
+    }, {
+        headers: {
+            'X-XSRF-TOKEN': (() => {
+                const name = 'XSRF-TOKEN'
+                const cookies = '; ' + document.cookie
+                const parts = cookies.split('; ' + name + '=')
+                const value = parts.length == 2 ? parts.pop().split(';').shift() : null
 
+                console.log('>>> XSRF-TOKEN', value)
+
+                return value
+            })(),
+        },
+    })
+})
   },
   methods: {
     handleIntro () {
