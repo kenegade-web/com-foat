@@ -26,7 +26,7 @@ export default {
   mounted () {
     this.$auth.loginWith('laravelSanctum', {
       data: {
-        email: 'ken@getrenegade.com',
+        email: 'api@futureofawesometour.com',
         password: '9EEr<zrM7cut2'
       }
     })
