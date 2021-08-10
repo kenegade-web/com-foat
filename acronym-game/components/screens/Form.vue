@@ -503,7 +503,7 @@ export default {
         postAcronym() {
             this.$axios
                 .post(
-                    'https://foatapi.xcentercentral.com/api/acronym',
+                    'https://api.futureofawesometour.com/api/acronym',
                     this.acronymModel
                 )
                 .then((res) => {
