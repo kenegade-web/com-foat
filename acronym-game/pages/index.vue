@@ -30,6 +30,7 @@ export default {
         password: '9EEr<zrM7cut2'
       }
     })
+
   },
   methods: {
     handleIntro () {

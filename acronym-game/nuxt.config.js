@@ -77,6 +77,12 @@ export default {
         withCredentials: true,
         baseURL: 'https://games.futureofawesometour.com/',
     },
+    proxy: {
+        '/laravel': {
+            target: 'https://games.futureofawesometour.com',
+            pathRewrite: { '^laravel': '/' }
+        }
+    },
     ssr: false,
     target: 'static',
     router: {
