@@ -11,6 +11,7 @@
 import json from '../content/questions.json'
 
 export default {
+  middleware:['password-protect'],
   data () {
     return {
       json: json.questions,

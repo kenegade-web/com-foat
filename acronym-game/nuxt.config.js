@@ -47,11 +47,21 @@ export default {
         '@nuxtjs/axios',
         // https://go.nuxtjs.dev/pwa
         '@nuxtjs/pwa',
-
+        'nuxt-password-protect',
         '@nuxtjs/auth-next', ,
         '~/modules/integrations.js',
     ],
-
+    passwordProtect: {
+        formPath: '/locked',
+        password: '59dje!r',
+        tokenSeed: 10101010,
+        queryString: '_pw',
+        cookieName: '_password',
+        cookie: {
+            prefix: '',
+            expires: 5
+        }
+    },
     auth: {
         plugins: ['@plugins/axios.js'],
         strategies: {
