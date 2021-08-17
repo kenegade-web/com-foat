@@ -144,6 +144,7 @@ export default {
                 this.$parent.totalPoints += 5
             }
             if (this.$parent.totalPoints >= 300) {
+                this.$parent.totalPoints = 300;
                 this.$parent.handleEnd('win')
             }
         },
