@@ -20,6 +20,7 @@
   import { gsap, Power4 } from "gsap";
 
   export default {
+    middleware:['password-protect'],
     data() {
       return {
         gameState: 'intro',
