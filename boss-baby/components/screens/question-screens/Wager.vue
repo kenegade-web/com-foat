@@ -36,7 +36,7 @@
                         </h1>
                         <p class="lg:text-1xl text-center leading-normal mt-2 text-black  mx-auto">
                             <span v-if="renderedCategory == 'flex'">
-                                Just tell us how much (up to {{wagerablePoints}}) you want to wager. If you get it right, you rack up all those points. But get it wrong, and those points will zip away faster than Gigabit Internet.
+                                This is so easy a baby could do it. Type how much you want to wager (up to {{wagerablePoints}}). Get it right and you get the points. Get it wrong, and you may want to cry when you lose all those points.
                             </span>
                             <span v-if="renderedCategory == 'peacock'">
                                 Want bonus points? Just tell us how many (up to {{ wagerablePoints }}). Be careful! An incorrect answer will make those points disappear faster than an Olympic sprinter.
@@ -97,10 +97,10 @@
                         </h1>
                         <p class="lg:text-1xl text-center leading-normal mt-2 text-black  mx-auto">
                              <span v-if="isCorrect">
-                                You chose the right answer and gained {{wager}} points! Brains like yours should tag along with Oscar every trivia night. Keep going and rack up all the miles you can.
+                                You chose the right answer and gained {{wager}} points! Are you sure you’re only in Pre-K? With a brain like yours, you’re going places.
                             </span>
                             <span v-if="isIncorrect">
-                               You chose the wrong answer and lost {{wager}} points! But we know you won’t quit. Keep going. Show that you’re just like the Einsteins and finish strong!
+                               You chose the wrong answer and lost {{wager}} points! But you’re still a boss in our eyes. Now go prove it!
                             </span>
                         </p>
                         <div class="flex justify-around mx-auto w-full my-6">

@@ -16,7 +16,7 @@ export const state = () => ({
             "points": 5
         },
         {
-            "category": "x1",
+            "category": "peacock",
             "type": "",
             "qid": "520TTQ2",
             "question": "Peacock Premium will have how many minutes of ads per hour?",
@@ -28,7 +28,7 @@ export const state = () => ({
             "points": 5
         },
         {
-            "category": "x1",
+            "category": "stream",
             "type": "",
             "qid": "520TTQ3",
             "question": "What app does Tim need to watch Xfinity TV with his own equipment instead of a set-top box?",
@@ -40,7 +40,7 @@ export const state = () => ({
             "points": 5
         },
         {
-            "category": "peacock",
+            "category": "stream",
             "type": "",
             "qid": "520TTQ4",
             "question": "Which of these features can the Triplets take advantage of on both X1 and using the Stream app?",
@@ -64,7 +64,7 @@ export const state = () => ({
             "points": 5
         },
         {
-            "category": "peacock",
+            "category": "x1",
             "type": "",
             "qid": "520TTQ6",
             "question": "Which is available for Carol within the X1 Settings menu?",
@@ -79,7 +79,7 @@ export const state = () => ({
             "category": "x1",
             "type": "",
             "qid": "520TTQ7",
-            "question": "Tabitha is an X1 customer. She can also use a Flex box with her account",
+            "question": "Tabitha is an X1 customer. She can also use a Flex box with her account.",
             "options": [
                 ["true", "True"],
                 ["false", "False"]
@@ -88,7 +88,7 @@ export const state = () => ({
             "points": 5
         },
         {
-            "category": "x1",
+            "category": "flex",
             "type": "",
             "qid": "520TTQ8",
             "question": "Which of the following voice command phrases work on Flex?",
@@ -112,7 +112,7 @@ export const state = () => ({
             "points": 5
         },
         {
-            "category": "flex",
+            "category": "x1",
             "type": "",
             "qid": "520TTQ10",
             "question": "Janice can quickly pull up 4K content through her X1 box by saying what into her Voice Remote?",
@@ -149,7 +149,7 @@ export const state = () => ({
             "points": 5
         },
         {
-            "category": "stream",
+            "category": "peacock",
             "type": "",
             "qid": "520TTQ13",
             "question": "True or False: Peacock is available for non-Xfinity customers.",
@@ -161,7 +161,7 @@ export const state = () => ({
             "points": 5
         },
         {
-            "category": "flex",
+            "category": "x1",
             "type": "",
             "qid": "520TTQ14",
             "question": "Someone just rang Tim's doorbell. Which voice command phrase will show him a live feed of his porch?",
@@ -173,10 +173,10 @@ export const state = () => ({
             "points": 5
         },
         {
-            "category": "stream",
+            "category": "peacock",
             "type": "",
             "qid": "520TTQ15",
-            "question": "Where can X1 and Flex customers stream The Boss Baby: Family Business at no additional cost?",
+            "question": "Where can X1 and Flex customers stream <i>The Boss Baby: Family Business</i> at no additional cost?",
             "options": [
                 ["hulu", "Hulu"],
                 ["peacock", "Peacock Premium"],
@@ -255,36 +255,36 @@ export const state = () => ({
             ],
             "answer": 1,
             "points": 100
-        }
+        },
+        {
+            "category": "x1",
+            "question": "What consumer group was flex built for?",
+            "options": [
+                ["traditionalists", "Traditionalist"],
+                ["gamers", "Gamers"],
+                ["streamers", "Streamers"],
+                ["babies", "Babies"]
+            ],
+            "qid": "520TTQ23",
+            "answer": 2,
+            "points": 100,
+        },
+        {
+            "category": "flex",
+            "question": "What is the additional cost for Flex?",
+            "options": [
+                ["0-dollars", "$0"]
+                ["2-dollars", "$2"],
+                ["5-dollars", "$5"],
+                ["10-dollars", "$10"],
+            ],
+            "qid": "520TTQ24",
+            "answer": 0,
+            "points": 100,
+        },
     ],
     "bonus": {
         "boss": [{
-                "question": "What consumer group was flex built for?",
-                "options": [
-                    ["traditionalists", "Traditionalist"],
-                    ["gamers", "Gamers"],
-                    ["streamers", "Streamers"],
-                    ["babies", "Babies"]
-                ],
-                "qid": "520TTQ23",
-                "answer": 2,
-                "points": 1,
-                "type": "flex"
-            },
-            {
-                "question": "What is the additional cost for Flex?",
-                "options": [
-                    ["0-dollars", "$0"]
-                    ["2-dollars", "$2"],
-                    ["5-dollars", "$5"],
-                    ["10-dollars", "$10"],
-                ],
-                "qid": "520TTQ24",
-                "answer": 0,
-                "points": 1,
-                "type": "flex"
-            },
-            {
                 "question": "How many hours of content are available to Peacock Premium Subscribers?",
                 "options": [
                     ["2000", "2,000"],

@@ -42,10 +42,10 @@ import {mapState} from 'vuex'
                     sourceArray[j] = sourceArray[i];
                     sourceArray[i] = temp;
                 }
-                return sourceArray;
+                return sourceArray.slice(0, 20);
             },
             generate(){
-                this.boardQuestions = this.shuffle(this.questions);
+                this.boardQuestions = this.shuffle(this.questions)
             },
             onTileClick(qData, qType){
                 

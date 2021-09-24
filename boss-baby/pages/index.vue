@@ -1,11 +1,12 @@
 <template >
   <section class="h-full w-full bg-center bg-cover absolute overflow-x-hidden xfinity-brown" style=" background-image: url('imgs/bg.jpg');">
-          <div class="pb-12 h-full flex my-auto mx-auto  bg-cover bg-bottom" style="">
-            <div class="my-auto mx-10 h-screen lg:mx-auto w-11/12 max-w-6xl action-area" style="max-height: 620px; max-width: 1100px;">
+          <div class="pb-12 h-full flex flex-col my-auto mx-auto bg-cover bg-bottom  -mt-8" style="">
+            <div class="my-auto mx-10 h-screen lg:mx-auto w-11/12 max-w-6xl action-area mb-10 " style="max-height: 620px; max-width: 1100px;">
               <ScreensIntroScreen ref="intro"></ScreensIntroScreen>
               <ScreensBoardScreen ref="board"></ScreensBoardScreen> 
               <ScreensResultsScreen ref="results"></ScreensResultsScreen> 
             </div>
+            <div class="bg-yellow pt-2 text-1xl text-center w-1/2 mx-auto"><p class="text-black">Stream Boss Baby 2: Family Business on Peacock now!</p></div>
           </div>
             <UiAudioModule/>
           <!-- <img class="absolute top-0 z-20" style="max-width: 90px;" src="/imgs/utility/corner-cut.png"> -->
