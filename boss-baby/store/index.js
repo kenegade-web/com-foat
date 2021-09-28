@@ -253,7 +253,7 @@ export const state = () => ({
             "points": 100
         },
         {
-            "category": "x1",
+            "category": "flex",
             "question": "What consumer group was flex built for?",
             "options": [
                 ["traditionalists", "Traditionalist"],
@@ -269,10 +269,10 @@ export const state = () => ({
             "category": "flex",
             "question": "What is the additional cost for Flex?",
             "options": [
-                ["0-dollars", "$0"]
+                ["0-dollars", "$0"],
                 ["2-dollars", "$2"],
                 ["5-dollars", "$5"],
-                ["10-dollars", "$10"],
+                ["10-dollars", "$10"]
             ],
             "qid": "520TTQ24",
             "answer": 0,
