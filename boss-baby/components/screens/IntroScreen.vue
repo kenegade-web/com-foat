@@ -8,7 +8,7 @@
         <div class="flex flex-col items-center justify-center mx-auto pt-12 text-center z-20">
             <img class="mt-4 mb-8" style="max-width: 460px;" src="imgs/title.png" />
             <div class="" v-if="stage=='intro1'">
-                <p class="lg:text-2xl max-w-2xl">Our latest quiz lets you prove you’re the boss<br>– the Video/Entertainment Boss!</p>
+                <p class="lg:text-2xl max-w-2xl">Our latest quiz lets you prove you’re the boss<br>– the Video Boss!</p>
                  <div class="w-full flex justify-center mt-12 mb-32 z-20">
                     <button @click="buttonClick"  class='pill-button cursor-pointer bg-yellow hover:bg-light-orange'>
                             START
