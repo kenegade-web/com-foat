@@ -1,8 +1,4 @@
 export const state = () => ({
-    audioTracks: [
-        { "name": "bonus", "file": "bonus.mp3", "id": 1, "loop": false },
-        { "name": "button_click", "file": "button_mixdown.mp3", "id": 2, "loop": false }
-    ],
     questions: [{
             "category": "stream",
             "type": "",

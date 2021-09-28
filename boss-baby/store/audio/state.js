@@ -1,7 +1,7 @@
 export default () => ({
     audioOn: true,
     audioTracks: [
-        { "name": "music", "fileName": "theme_music.mp3", "id": 1, "loop": false },
+        { "name": "music", "fileName": "theme_music.mp3", "id": 1, "loop": true },
         { "name": "buttonClick", "fileName": "button_mixdown.mp3", "id": 2, "loop": false },
         { "name": "endGame", "fileName": "end_game.mp3", "id": 3, "loop": false },
         { "name": "incorrect", "fileName": "fail_1.mp3", "id": 4, "loop": false },

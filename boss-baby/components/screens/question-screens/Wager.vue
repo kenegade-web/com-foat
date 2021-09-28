@@ -10,7 +10,7 @@
                 </div>
                 <div class="z-20" v-else-if="renderedCategory == 'peacock'">
                     <div class= "-mb-8 -mt-32 bg-black mx-auto rounded-2xl w-2/5 z-20 relative">
-                        <img  class="mx-auto z-20 py-2" src="imgs/titles/xfinity.png">
+                        <img  class="mx-auto z-20 py-2" src="imgs/titles/peacock.png">
                     </div>
                     <img src="imgs/questions/flex-bonus-header.png" class="-mb-24 mx-auto py-2 z-10" style="max-width: 420px;">
                 </div>
@@ -65,7 +65,7 @@
                 <div class=" bg-white bg-opacity-50" style="border-radius:10px;">
                     <div v-html="renderedQuestion" class="w-3/5 leading-snug mt-8 text-1xl lg:text-2xl text-black text-center mx-auto mb-8"></div>
                     <div class="flex justify-center mt-5 mx-auto pb-12" v-if="questionChosen" style="align-items:baseline;">
-                         <button  v-for="(item, index) in renderedOptions" :key="item.name" class="text-center mx-2 animated flipInX" v-bind:class="{ 'mx-10': !options4, 'mx-2': options4 }" @click="onWagerClicked" :data-index="index">
+                         <button  v-for="(item, index) in renderedOptions" :key="index" class="text-center mx-2 animated flipInX" v-bind:class="{ 'mx-10': !options4, 'mx-2': options4 }" @click="onWagerClicked" :data-index="index">
                             <div ref="icon" v-bind:style="{ 'background-image': 'url(imgs/questions/'+ item[0] + '.png)' }"  class="bg-contain lg:bg-auto bg-black bg-center bg-no-repeat border-4 border-orange-500 h-24 lg:h-36 lg:w-36 mb-2 mx-auto rounded-full w-24"></div>
                             <div class="text-1xl text-black w-25 leading-none" v-html="item[1]"></div>
                         </button>
