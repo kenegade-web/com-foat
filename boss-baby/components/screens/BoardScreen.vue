@@ -86,7 +86,7 @@ import {mapState} from 'vuex'
                 }
             },
             onTrailerClick(category, value){
-                const randomNum = Math.round(Math.random()*this.$store.state.bonus[category].length)
+                const randomNum = Math.round(Math.random())
                 this.bonusQuestion = this.bonusQuestions[category][randomNum];
                 this.bonusQuestion.category = category;
                 this.bonusQuestion.correct = this.bonusQuestions[category][randomNum].answer;
