@@ -180,7 +180,7 @@ export const state = () => ({
                 ["baby-tv", "Baby TV"]
             ],
             "answer": 1,
-            "points": 10
+            "points": 100
         },
         {
             "category": "x1",
