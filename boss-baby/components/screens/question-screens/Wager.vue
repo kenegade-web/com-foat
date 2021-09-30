@@ -12,13 +12,13 @@
                     <div class= "-mb-8 -mt-32 bg-black mx-auto rounded-2xl w-2/5 z-20 relative">
                         <img  class="mx-auto z-20 py-2" src="imgs/titles/peacock.png">
                     </div>
-                    <img src="imgs/questions/flex-bonus-header.png" class="-mb-24 mx-auto py-2 z-10" style="max-width: 420px;">
+                    <img src="imgs/questions/peacock-bonus-header.png" class="-mb-24 mx-auto py-2 z-10" style="max-width: 420px;">
                 </div>
                 <div class="z-20" v-else-if="renderedCategory == 'x1'">
                     <div class= "-mb-8 -mt-32 bg-black mx-auto rounded-2xl w-2/5 z-20 relative">
                         <img  class="mx-auto z-20 py-2" src="imgs/titles/xfinity-x1.png">
                     </div>
-                    <img src="imgs/questions/flex-bonus-header.png" class="-mb-24 mx-auto py-2 z-10" style="max-width: 420px;">
+                    <img src="imgs/questions/x1-bonus-header.png" class="-mb-24 mx-auto py-2 z-10" style="max-width: 420px;">
                 </div>
 
                 <div class="flex flex-wrap justify-center mx-auto lg:py-5 py-2 bg-white bg-opacity-50 px-16" style="border-radius:10px;">
