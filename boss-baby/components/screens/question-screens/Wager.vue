@@ -97,10 +97,26 @@
                         </h1>
                         <p class="lg:text-1xl text-center leading-normal mt-2 text-black  mx-auto">
                              <span v-if="isCorrect">
-                               You chose the right answer and gained {{wager}} points! Looks like someone’s getting double dessert tonight.  
+                               <span v-if="renderedCategory == 'flex'">
+                                    You chose the right answer and gained {{wager}} points! Are you sure you’re only in Pre-K? With a brain like yours, you’re going places.
+                                </span>
+                                <span v-if="renderedCategory == 'x1'">
+                                    You chose the right answer and gained {{wager}} points! Looks like someone’s getting double dessert tonight.  
+                                </span>
+                                <span v-if="renderedCategory == 'peacock'">
+                                    You chose the right answer and gained {{wager}} points! Way to stay on top of things.    
+                                </span>
                             </span>
                             <span v-if="isIncorrect">
-                               You chose the wrong answer and lost {{wager}} points! But you’re still a boss in our eyes. Now go prove it!
+                                <span v-if="renderedCategory == 'flex'">
+                                    You chose the right answer and gained {{wager}} points! But you’re still a boss in our eyes. Now go prove it!
+                                </span>
+                                <span v-if="renderedCategory == 'x1'">
+                                    You chose the wrong answer and lost {{wager}} points! Keep playing … and we’ll slide a cookie under the door later.
+                                </span>
+                                <span v-if="renderedCategory == 'peacock'">
+                                    You chose the wrong answer and lost {{wager}} points! No time for tears, though. Pick yourself up and get back at it!
+                                </span>
                             </span>
                         </p>
                         <div class="flex justify-around mx-auto w-full my-6">
