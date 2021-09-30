@@ -12,7 +12,7 @@
                     <div class= "-mb-8 -mt-32 bg-black mx-auto rounded-2xl w-2/5 z-20 relative">
                         <img  class="mx-auto z-20 py-2" src="imgs/titles/peacock.png">
                     </div>
-                    <img src="imgs/questions/peacock-bonus-header.png" class="-mb-24 mx-auto py-2 z-10" style="max-width: 420px;">
+                    <img src="imgs/questions/peacock-bonus-header.png" class="-mb-24 mx-auto py-2 z-10 w-1/2" style="max-width: 420px;">
                 </div>
                 <div class="z-20" v-else-if="renderedCategory == 'x1'">
                     <div class= "-mb-8 -mt-32 bg-black mx-auto rounded-2xl w-2/5 z-20 relative">
@@ -42,7 +42,7 @@
                                 Enter how many points you want to wager (up to {{ wagerablePoints }}). Get the answer right, and you get the points. If you’re wrong, no points and you go to bed without dessert (just kidding about that second part).
                             </span>
                             <span v-if="renderedCategory == 'peacock'">
-                                Enter how many points you want to wager (up to {{ wagerablePoints }}). Get the answer right, and you get the points. If you’re wrong, no points and you go to bed without dessert (just kidding about that second part).
+                                Enter how many points you want to wager (up to {{ wagerablePoints }}). But don't get caught napping. If you’re wrong, no points and that's no fun.
                             </span>
                         </p>
                         <div class="w-full mx-auto text-black text-center relative">
@@ -109,7 +109,7 @@
                             </span>
                             <span v-if="isIncorrect">
                                 <span v-if="renderedCategory == 'flex'">
-                                    You chose the right answer and gained {{wager}} points! But you’re still a boss in our eyes. Now go prove it!
+                                    You chose the wrong answer and lost {{wager}} points! But you’re still a boss in our eyes. Now go prove it!
                                 </span>
                                 <span v-if="renderedCategory == 'x1'">
                                     You chose the wrong answer and lost {{wager}} points! Keep playing … and we’ll slide a cookie under the door later.
