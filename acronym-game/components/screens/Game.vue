@@ -109,8 +109,10 @@ export default {
                 setTimeout(() => {
                     if (this.chances > 0) {
                         this.chances--
-                    } else if (this.chances === 0) {
+                    } else if (this.chances === 0 && this.$parent.totalPoints !== 300) {
                         this.$parent.handleEnd('lose')
+                    } else if (this.chances === 0){
+                      this.$parent.handleEnd('win')
                     }
                     this.streakProgress = 0
                     this.inRow = 0
@@ -134,7 +136,8 @@ export default {
             this.currentWord = newWord
             if (this.allWords.length <= 1) {
                 // reset if no words left -> edge case ?
-                this.allWords = [...Array(114).keys()]
+                this.$parent.handleEnd('win')
+                // this.allWords = [...Array(114).keys()]
             }
         },
         handlePoints() {
@@ -144,8 +147,7 @@ export default {
                 this.$parent.totalPoints += 5
             }
             if (this.$parent.totalPoints >= 300) {
-                this.$parent.totalPoints = 300;
-                this.$parent.handleEnd('win')
+                this.$parent.totalPoints = 300
             }
         },
         handleRow() {
