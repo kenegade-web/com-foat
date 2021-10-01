@@ -298,7 +298,7 @@ export const state = () => ({
                 "options": [
                     ["live-news", "Live News & Sports"],
                     ["movies", "Movies"],
-                    ["same-day", "Same-day Theatrical Releases"],
+                    ["same-day", "Free Movie Tickets"],
                     ["timeless", "Timeless & Original Series"]
                 ],
                 "qid": "520TTQ26",
