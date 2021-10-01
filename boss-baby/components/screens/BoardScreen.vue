@@ -96,6 +96,7 @@ import {mapState} from 'vuex'
                 this.$refs.questionScreen.setQuestion(this.bonusQuestion);
                 this.isQuestion = true;
                 this.hasTime = true;
+                
             },
             resetTiles(){
                this.tiles =  this.$el.getElementsByClassName('tile');

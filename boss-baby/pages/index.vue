@@ -8,7 +8,7 @@
             </div>
             <div class="bg-yellow pt-2 text-1xl text-center w-1/2 mx-auto"><p class="text-black">Stream <i>Boss Baby 2: Family Business</i> on Peacock now!</p></div>
           </div>
-            <UiAudioModule/>
+            <UiAudioModule ref="audio"/>
           <!-- <img class="absolute top-0 z-20" style="max-width: 90px;" src="/imgs/utility/corner-cut.png"> -->
   </section>
 
