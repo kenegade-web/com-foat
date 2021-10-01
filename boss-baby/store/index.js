@@ -297,8 +297,8 @@ export const state = () => ({
                 "question": "Which of the following is NOT currently available via Peacock?",
                 "options": [
                     ["live-news", "Live News & Sports"],
-                    ["same-day", "Movies"],
-                    ["movies", "Free Movie Tickets"],
+                    ["movies", "Movies"],
+                    ["same-day", "Free Movie Tickets"],
                     ["timeless", "Timeless & Original Series"]
                 ],
                 "qid": "520TTQ26",
