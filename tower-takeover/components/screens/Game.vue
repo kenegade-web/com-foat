@@ -12,9 +12,9 @@ export default {
     methods: {
         preloadImages(val) {
             let imgs = []
-            val.forEach((img) => imgs = [...imgs, `../_nuxt/assets/img/${img}`])
-            imgs.forEach((path) => new Image().src = path)
-        }
+            val.forEach((img) => (imgs = [...imgs, `/img/${img}`]))
+            imgs.forEach((path) => (new Image().src = path))
+        },
     },
 }
 </script>

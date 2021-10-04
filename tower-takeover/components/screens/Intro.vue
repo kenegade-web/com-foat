@@ -97,13 +97,13 @@ export default {
             position: absolute
             width: 100%
             height: 100%
-            background-image: url('~assets/img/screen-shadow.png')
+            background-image: url('/img/screen-shadow.png')
             background-size: 100% 100%
         .screen-grid
             position: absolute
             width: 100%
             height: 100%
-            background-image: url('~assets/img/screen-grid-dark.png')
+            background-image: url('/img/screen-grid-dark.png')
             background-size: 65%
         .screen-glow
             position: absolute
@@ -115,7 +115,7 @@ export default {
             animation: glowFade2 4s infinite
     .bottom
         grid-area: 3 / 1 / 5 / 6
-        background-image: url('~assets/img/bg-stage.png')
+        background-image: url('/img/bg-stage.png')
         background-size: cover
         button
             border: 2px solid $tt-white
@@ -126,7 +126,7 @@ export default {
         position: absolute
         width: 100%
         height: 100%
-        background-image: url('~assets/img/crowd-far.png')
+        background-image: url('/img/crowd-far.png')
         background-size: 100%
         background-repeat: no-repeat
         background-position: bottom
@@ -139,7 +139,7 @@ export default {
         background: lighten($tt-gray, 2)
     .left,.right
         position: relative
-        background-image: url('~assets/img/bg-blue.jpg')
+        background-image: url('/img/bg-blue.jpg')
         background-size: cover
         background-position: 51% 0
         border: 8px solid rgb(0 0 0 / 50%)
@@ -150,7 +150,7 @@ export default {
             position: absolute
             width: 100%
             height: 100%
-            background-image: url('~assets/img/bg-blue-glow.png')
+            background-image: url('/img/bg-blue-glow.png')
             background-size: cover
             background-position: 51% 0
             filter: url(#glow2)
@@ -160,7 +160,7 @@ export default {
 .view-2
     @include screen-grid
     .crowd
-        background-image: url('~assets/img/crowd-close.png')
+        background-image: url('/img/crowd-close.png')
 #beams-glow
     position: absolute
     height: 100%
