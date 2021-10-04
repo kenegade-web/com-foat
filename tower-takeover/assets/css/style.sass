@@ -1,0 +1,76 @@
+@font-face
+    font-family: 'XfinityBrownWeb Bold Web'
+    src: url('@/assets/fonts/XfinityBrownWeb-Bold.eot')
+    src: url('@/assets/fonts/XfinityBrownWeb-Bold.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Bold.woff2') format('woff2')
+@mixin flex-center
+    display: flex
+    justify-content: center
+    align-items: center
+    text-align: center
+@mixin x-font
+    font-family: 'XfinityBrownWeb Bold Web', sans-serif
+    font-size: 2rem
+    font-weight: bold
+@mixin screen-grid
+    display: grid
+    grid-template-columns: 0.75fr 2fr 2fr 2fr 0.75fr
+    grid-template-rows: 2fr 2fr 0.75fr 0.75fr
+    width: 100%
+    height: 100vh
+
+// animations
+    
+@keyframes glowFade
+    0%
+        opacity:1
+    50%
+        opacity:0.65
+    100%
+        opacity:1
+@keyframes glowFade2
+    0%
+        opacity:1
+    50%
+        opacity:0.35
+    100%
+        opacity:1
+@keyframes glowFade3
+    0%
+        opacity:0.5
+    50%
+        opacity:0
+    100%
+        opacity:0.5
+@keyframes fadeIn
+    0%
+        opacity:1
+    100%
+        opacity:0
+.fadeOut-enter-active,.fadeOut-leave-active
+    position: absolute
+    animation: fadeIn 1s 
+
+.fadeIn-enter-active,.fadeIn-leave-active
+    position: absolute
+    animation: fadeIn 1s reverse
+
+// colors
+
+$tt-gray: #242124
+$tt-white: #fdfff5
+
+// xfinty roygbiv
+$x-red: #e6004d
+$x-orange: #e64f00
+$x-yellow: #ffaa00 
+$x-green: #008558 
+$x-blue: #1f69ff
+$x-violet: #6138f5
+
+//helpers
+
+.hidden
+    display: none
+svg
+    height: 100%
+
