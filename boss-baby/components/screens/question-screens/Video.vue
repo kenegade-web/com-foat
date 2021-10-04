@@ -62,11 +62,13 @@ export default {
       obj.player = new Player(iframe)
       obj.player.on('play', function () {
         console.log('Im playing!!')
+        obj.$parent.$parent.$parent.$refs.audio.muteAudio()
       })
     },
     nextClicked(event) {
       //this.$parent.$parent.$parent.$refs.audio.playAudio('button_click');
       this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'buttonClick'})
+      this.$parent.$parent.$parent.$refs.audio.unmuteAudio()
       this.$emit('clicked')
       this.player.pause()
     },

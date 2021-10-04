@@ -1,8 +1,4 @@
 export const state = () => ({
-    audioTracks: [
-        { "name": "bonus", "file": "bonus.mp3", "id": 1, "loop": false },
-        { "name": "button_click", "file": "button_mixdown.mp3", "id": 2, "loop": false }
-    ],
     questions: [{
             "category": "stream",
             "type": "",
@@ -184,7 +180,7 @@ export const state = () => ({
                 ["baby-tv", "Baby TV"]
             ],
             "answer": 1,
-            "points": 10
+            "points": 100
         },
         {
             "category": "x1",
@@ -257,7 +253,7 @@ export const state = () => ({
             "points": 100
         },
         {
-            "category": "x1",
+            "category": "flex",
             "question": "What consumer group was flex built for?",
             "options": [
                 ["traditionalists", "Traditionalist"],
@@ -273,10 +269,10 @@ export const state = () => ({
             "category": "flex",
             "question": "What is the additional cost for Flex?",
             "options": [
-                ["0-dollars", "$0"]
+                ["0-dollars", "$0"],
                 ["2-dollars", "$2"],
                 ["5-dollars", "$5"],
-                ["10-dollars", "$10"],
+                ["10-dollars", "$10"]
             ],
             "qid": "520TTQ24",
             "answer": 0,
@@ -302,7 +298,7 @@ export const state = () => ({
                 "options": [
                     ["live-news", "Live News & Sports"],
                     ["movies", "Movies"],
-                    ["same-day", "Same-day Theatrical Releases"],
+                    ["same-day", "Free Movie Tickets"],
                     ["timeless", "Timeless & Original Series"]
                 ],
                 "qid": "520TTQ26",

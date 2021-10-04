@@ -12,7 +12,7 @@ function launch(containerId) {
             mode: Phaser.Scale.FIT
         },
         physics: {
-            default: 'arcade',
+            default: 'arcade'
         },
         scene: [Breakout],
 
