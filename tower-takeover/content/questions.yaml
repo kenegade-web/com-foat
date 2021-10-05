@@ -1,0 +1,87 @@
+plan:
+  easy:
+    1:
+      text: How often can a customer change their data plan?
+      options:
+        1: On the start of a Billing Cycle
+        2: On the end of a Billing Cycle
+        3: Anytime
+        4: Anytime for Unlimited Only
+      correct: 3
+      reponse: We make it easy for customers to change data options - anytime!
+    2:
+      text: What are Xfinity Mobile’s two data options?
+      options:
+        1: By the Gig & Unlimited
+        2: By the Ounce & Unlimited
+        3: By the Gig &All You Can Eat
+        4: None of These
+      correct: 1
+      reponse: XM offers flexible By the Gig plans, shared Mobile data or Unlimited.
+    3:
+      text: How much does Xfinity charge for 5G per month?
+      options:
+        1: $5.99
+        2: $2.99
+        3: $1.99
+        4: There is no fee for 5G
+      correct: 4
+      reponse: Xfinity Mobile offers the most reliable 5G at no cost.
+    4:
+      text: What are AT&T's two data plan options?
+      options:
+        1: 5G & Unlimited
+        2: High Speed & Unlimited
+        3: Prepaid & Unlimited
+        4: Low Speed & Unlimited
+      correct: 3
+      reponse: Xfinity offers Flexible and low cost By the Gig and Unlimited plans.
+    5:
+      text: Xfinity Mobile offers 1 line on the Unlimited plan for how much per month?
+      options:
+        1: $45
+        2: $65
+        3: $75
+        4: $85
+      correct: 1
+      reponse: Save even more with additional lines added to your Xfinity Mobile plan.
+  medium:
+    1:
+      text: Xfinity Mobile includes which of the following?
+      options:
+        1: Unlimited Data
+        2: Paperless Billing
+        3: No Activation Fee
+        4: All of the these
+      correct: 4
+      reponse: Review the Xfinity Mobile Competitive Cards to see how Xfinity wins.
+    2:
+      text: Get Unlimited data for $30/mo. per line when you get ___ lines with Xfinity Mobile.
+      options:
+        1: 2
+        2: 4
+        3: 6
+        4: 8
+      correct: 2
+    3:
+      text: Mix Shared and Unlimited data options, start at $75 a month.
+      options:
+        1: True
+        2: False
+      correct: 2
+    4:
+      text: By the Gig Shared data starting at 1 GB for
+      options:
+        1: $15
+        2: $25
+        3: $60
+        4: $45
+      correct: 1
+    5:
+      text: What data options are available with Xfinity By the Gig plans?
+      options:
+        1: 1 GB, 5 GB, 10 GB
+        2: 5 GB, 10 GB, 20 GB
+        3: 1 GB, 3 GB, 10 GB
+        4: 1 GB, 10 GB, 100 GB
+      correct: 3
