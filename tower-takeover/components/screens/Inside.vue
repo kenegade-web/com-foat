@@ -1,5 +1,6 @@
 <template lang='pug'>
 .inside-screen
+    HowTo(v-if='view === "howto"')
     .view
         .center
             .screen.shdw

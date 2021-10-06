@@ -1,5 +1,5 @@
 <template lang='pug'>
-.towers-screen(:class='{ first: showintro }')
+.towers-screen
     include ../assets/html/svg
     mixin tower
         #beams-glow
@@ -27,10 +27,7 @@
 </template>
 
 <script>
-import { mapState } from 'vuex'
-export default {
-    computed: { ...mapState(['showIntro']) },
-}
+export default {}
 </script>
 
 <style lang='sass' scoped>

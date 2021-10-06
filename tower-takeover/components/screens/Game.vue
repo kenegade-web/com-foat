@@ -1,10 +1,10 @@
 <template lang="pug">
 .game-screen
     Overlay
+    Button
     transition(name='fade')
         ScreensOutside(v-if='view === "start"')
-    transition(name='fade')
-        ScreensInside(v-if='view === "intro"')
+        ScreensInside(v-else)
 </template>
 
 <script>

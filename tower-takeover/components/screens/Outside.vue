@@ -10,44 +10,15 @@
                 .screen.border.glow
                 Towers
             .bottom
-                button(@click='zoomIn') Take The Towers
-                button.glow Take The Towers
                 Stadium.stage
             .side.left
             .side.right
 </template>
 
 <script>
-import gsap from 'gsap'
-import { mapState } from 'vuex'
 export default {
     mounted() {
         this.$parent.preloadImages(['crowd-close.png', 'bg-stage.png'])
-    },
-    computed: { ...mapState(['view', 'step']) },
-    methods: {
-        zoomIn() {
-            gsap.to('.view.outside', {
-                scale: 1,
-                y: '11%',
-                duration: 1.5,
-                scale: 1.6,
-                ease: 'circ.out',
-                // ease: 'expoScale(1, 1.65. power2.inOut)',
-                onComplete: () => {
-                    this.handleView('next-intro')
-                },
-            })
-            gsap.to('.stage', {
-                y: '-2%',
-                width: '80%',
-                duration: 1.5,
-                ease: 'circ.out',
-            })
-        },
-        handleView(val) {
-            this.$store.commit('handleView', val)
-        },
     },
 }
 </script>
@@ -101,19 +72,6 @@ export default {
         grid-area: 3 / 1 / 4 / 4
         background-image: url('~assets/img/bg-stage.png')
         background-size: cover
-        button
-            position: absolute
-            border: 6px solid
-            text-transform: uppercase
-            border-radius: 50px
-            padding: 1rem 2.5rem 0.8rem 2.5rem
-            margin-top: 8%
-            animation: colors 8s infinite
-            background: transparentize($tt-black, 0.8)
-            z-index: 10
-            &.glow
-                filter: url(#glow)
-                pointer-events: none
     .side
         position: relative
         background-image: url('~assets/img/bg-blue.jpg')

@@ -2,7 +2,6 @@ import data from '@/content/data.yaml'
 
 export const state = () => ({
   data: data,
-  delay: false,
   view: 'start',
 })
 
@@ -16,8 +15,17 @@ export const mutations = {
       case 'next-intro':
         state.view = 'intro'
         break
+      case 'next-howto':
+        state.view = 'howto'
+        break
     }
   },
+  // handleButton(state) {
+  //   switch (state.view) {
+  //     case 'start':
+  //       break
+  //   }
+  // },
 }
 
 export const actions = {
