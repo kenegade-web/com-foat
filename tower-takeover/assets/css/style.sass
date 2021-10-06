@@ -19,7 +19,7 @@
     height: 100vh
 
 // animations
-    
+
 @keyframes glowFade
     0%
         opacity:1
@@ -48,7 +48,7 @@
         opacity:0
 .fadeOut-enter-active,.fadeOut-leave-active
     position: absolute
-    animation: fadeIn 1s 
+    animation: fadeIn 1s
 
 .fadeIn-enter-active,.fadeIn-leave-active
     position: absolute
@@ -62,8 +62,8 @@ $tt-white: #fdfff5
 // xfinty roygbiv
 $x-red: #e6004d
 $x-orange: #e64f00
-$x-yellow: #ffaa00 
-$x-green: #008558 
+$x-yellow: #ffaa00
+$x-green: #008558
 $x-blue: #1f69ff
 $x-violet: #6138f5
 
@@ -73,4 +73,41 @@ $x-violet: #6138f5
     display: none
 svg
     height: 100%
+
+@keyframes correct
+    0%
+        background: $tt-gray
+        border-color: #06489e
+
+    25%
+        background: linear-gradient(180deg, #08b469, #17cd7e)
+        border-color: #069e70
+
+    50%
+        background: $x-green
+        border-color: #06489e
+
+    100%
+        background: linear-gradient(180deg, #08b469, #17cd7e)
+        border-color: #069e70
+
+
+
+@keyframes incorrect
+    0%
+        background: $tt-gray
+        border-color: #06489e
+
+    25%
+        background: linear-gradient(180deg, #b40853, #cd1766)
+        border-color: #9e0634
+
+    50%
+        background: $x-red
+        border-color: #06489e
+
+    100%
+        background: linear-gradient(180deg, #b40853, #cd1766)
+        border-color: #9e0634
+
 
