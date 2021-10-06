@@ -1,7 +1,7 @@
 <template lang="pug">
 .game-screen
     Overlay
-    ScreensIntro
+    ScreensOutside
 </template>
 
 <script>
