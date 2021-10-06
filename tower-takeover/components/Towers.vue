@@ -38,7 +38,7 @@ export default {
     display: flex
     flex-flow: row nowrap
     justify-content: space-around
-    width: 100%
+    width: 80%
     margin-bottom: -7%
     z-index: 5
     div
