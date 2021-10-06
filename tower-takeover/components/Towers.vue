@@ -1,5 +1,5 @@
 <template lang='pug'>
-.towers-screen
+.towers-screen(:class='{ first: showintro }')
     include ../assets/html/svg
     mixin tower
         #beams-glow
@@ -27,10 +27,9 @@
 </template>
 
 <script>
+import { mapState } from 'vuex'
 export default {
-    data() {
-        return {}
-    },
+    computed: { ...mapState(['showIntro']) },
 }
 </script>
 
@@ -40,12 +39,15 @@ export default {
     flex-flow: row nowrap
     justify-content: space-around
     width: 100%
+    margin-bottom: -8%
     z-index: 5
     div
         width: 20%
         display: flex
+        justify-content: center
+        align-items: flex-start
     svg
-        height: 70%
+        height: 60%
 #beams-glow
     position: absolute
     height: 100%
@@ -81,4 +83,9 @@ export default {
 .tower-5
     #beams-glow svg, #beams-shape svg
         fill: $x-yellow
+.view.inside .towers-screen
+    svg
+        height: 70%
+        margin-top: -20%
+        margin-left: 1%
 </style>
