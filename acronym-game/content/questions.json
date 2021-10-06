@@ -797,6 +797,237 @@
             "option2": "Western Institute of Cable Telephony",
             "answer": "Women in Cable Telecommunications",
             "category": "Potpourri"
+        },
+        "A115": {
+            "word": "DC",
+            "option1": "Direct Current",
+            "option2": "Digital Current",
+            "answer": "Direct Current",
+            "category": "Technical"
+        },
+        "A116": {
+            "word": "SFP",
+            "option1": "Small Form-Factor Pluggable",
+            "option2": "Significant Fragment Feature Protection",
+            "answer": "Small Form-Factor Pluggable",
+            "category": "Technical"
+        },
+        "A117": {
+            "word": "NWT",
+            "option1": "National Weather Transmission",
+            "option2": "National Watchtower",
+            "answer": "National Watchtower",
+            "category": "Technical"
+        },
+        "A118": {
+            "word": "CM",
+            "option1": "Cable Modem",
+            "option2": "Coax Master",
+            "answer": "Cable Modem",
+            "category": "Technical"
+        },
+        "A119": {
+            "word": "NSA",
+            "option1": "Non-Service Affecting",
+            "option2": "Natural Signal Affecting Service",
+            "answer": "Non-Service Affecting",
+            "category": "Technical"
+        },
+        "A120": {
+            "word": "SMR",
+            "option1": "Serviceable Maintenance Requisition",
+            "option2": "Schedule Maintenance Request",
+            "answer": "Schedule Maintenance Request",
+            "category": "Technical"
+        },
+        "A121": {
+            "word": "MW",
+            "option1": "Motivation Window",
+            "option2": "Maintenance Window",
+            "answer": "Maintenance Window",
+            "category": "Technical"
+        },
+        "A122": {
+            "word": "DAA",
+            "option1": "Deleted Access Architecture",
+            "option2": "Distributed Access Architecture",
+            "answer": "Distributed Access Architecture",
+            "category": "Technical"
+        },
+        "A123": {
+            "word": "LASER",
+            "option1": "Light Amplification by Stimulated Emission of Radiation",
+            "option2": "Last Amplification of Saturated Emission of Radiation",
+            "answer": "Light Amplification by Stimulated Emission of Radiation",
+            "category": "Technical"
+        },
+        "A124": {
+            "word": "SPCC",
+            "option1": "Service Prevention Capture and Countermeasure",
+            "option2": "Spill Prevention Control and Countermeasure",
+            "answer": "Spill Prevention Control and Countermeasure",
+            "category": "Technical"
+        },
+        "A125": {
+            "word": "PM",
+            "option1": "Preventative Maintenance",
+            "option2": "Passive Maintenance",
+            "answer": "Preventative Maintenance",
+            "category": "Technical"
+        },
+        "A126": {
+            "word": "DM",
+            "option1": "Demand Maintenance",
+            "option2": "Demonstration Manager",
+            "answer": "Demand Maintenance",
+            "category": "Technical"
+        },
+        "A127": {
+            "word": "TVRO",
+            "option1": "Television Receive-Only",
+            "option2": "Telephone Record-only",
+            "answer": "Television Receive-Only",
+            "category": "Technical"
+        },
+        "A128": {
+            "word": "OTDR",
+            "option1": "Optical Transmission Domain Reflectometer",
+            "option2": "Optical Time Domain Reflectometer",
+            "answer": "Optical Time Domain Reflectometer",
+            "category": "Technical"
+        },
+        "A129": {
+            "word": "DWDM",
+            "option1": "Dense Wavelength Decibel  Measurement",
+            "option2": "Dense Wavelength Division Multiplexing",
+            "answer": "Dense Wavelength Division Multiplexing",
+            "category": "Technical"
+        },
+        "A130": {
+            "word": "OCEF",
+            "option1": "Optical Cable Entrance Facility",
+            "option2": "Outdated Coax Entrance Form",
+            "answer": "Optical Cable Entrance Facility",
+            "category": "Technical"
+        },
+        "A131": {
+            "word": "PPE",
+            "option1": "Personal Protective Equipment",
+            "option2": "Professional Performance Evaluation ",
+            "answer": "Personal Protective Equipment",
+            "category": "Technical"
+        },
+        "A132": {
+            "word": "CI",
+            "option1": "Capital Interface",
+            "option2": "Critical Infrastructure",
+            "answer": "Critical Infrastructure",
+            "category": "Technical"
+        },
+        "A133": {
+            "word": "AC",
+            "option1": "Alternating Current",
+            "option2": "Aggressive Current",
+            "answer": "Alternating Current",
+            "category": "Technical"
+        },
+        "A134": {
+            "word": "HVAC",
+            "option1": "Heating  Ventilation and Air Conditioning",
+            "option2": "Heating Vacuum and Air Currents",
+            "answer": "Heating  Ventilation and Air Conditioning",
+            "category": "Technical"
+        },
+        "A135": {
+            "word": "SD-WAN",
+            "option1": "Super Dial West Application Nexus",
+            "option2": "Software Defined Wide Area Network",
+            "answer": "Software Defined Wide Area Network",
+            "category": "Technical"
+        },
+        "A136": {
+            "word": "PIF",
+            "option1": "Paid in Full",
+            "option2": "Purchase in Future",
+            "answer": "Paid in Full",
+            "category": "Product"
+        },
+        "A137": {
+            "word": "ECC",
+            "option1": "Extra Credit Check",
+            "option2": "External Credit Check ",
+            "answer": "External Credit Check ",
+            "category": "Product"
+        },
+        "A138": {
+            "word": "GSK",
+            "option1": "Getting Started Kit",
+            "option2": "General Service Kit",
+            "answer": "Getting Started Kit",
+            "category": "Product"
+        },
+        "A139": {
+            "word": "BAU",
+            "option1": "Business as Usual",
+            "option2": "Behind a Unicorn",
+            "answer": "Business as Usual",
+            "category": "Corporate"
+        },
+        "A140": {
+            "word": "ACSR",
+            "option1": "Advanced Customer Service Representative",
+            "option2": "Assistant Customer Service Representative",
+            "answer": "Advanced Customer Service Representative",
+            "category": "Corporate"
+        },
+        "A141": {
+            "word": "GSR",
+            "option1": "Generic Service Record",
+            "option2": "General Sales Revenue ",
+            "answer": "General Sales Revenue",
+            "category": "Corporate"
+        },
+        "A142": {
+            "word": "AAICR",
+            "option1": "Agent Assisted Initial Contact Resolution",
+            "option2": "Automatic Application in Contact Resolution",
+            "answer": "Agent Assisted Initial Contact Resolution",
+            "category": "Corporate"
+        },
+        "A143": {
+            "word": "NED",
+            "option1": "Northeast Division",
+            "option2": "Northwest Division",
+            "answer": "Northeast Division",
+            "category": "Corporate"
+        },
+        "A144": {
+            "word": "EEP",
+            "option1": "Employee Engagement Promoters",
+            "option2": "Employee Engagement Parties",
+            "answer": "Employee Engagement Promoters",
+            "category": "Potpourri"
+        },
+        "A145": {
+            "word": "ACR",
+            "option1": "Account Change Request",
+            "option2": "Average Customer Receipt ",
+            "answer": "Account Change Request",
+            "category": "Potpourri"
+        },
+        "A146": {
+            "word": "OCA",
+            "option1": "Office Calibration Architecture",
+            "option2": "Outside Collection Agency",
+            "answer": "Outside Collection Agency",
+            "category": "Potpourri"
+        },
+        "A147": {
+            "word": "SSA",
+            "option1": "Store Service Associate ",
+            "option2": "Single Store Associate",
+            "answer": "Store Service Associate ",
+            "category": "Potpourri"
         }
     }
 }
