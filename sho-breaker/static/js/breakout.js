@@ -82,7 +82,6 @@ export default class Breakout extends Scene {
 
         this.load.image("background", background);
 
-
         this.load.image("hiddenImgOne", hiddenImgOne);
         this.load.image("hiddenImgTwo", hiddenImgTwo);
         this.load.image("hiddenImgThree", hiddenImgThree);

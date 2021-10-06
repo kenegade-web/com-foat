@@ -15,7 +15,7 @@
     position: absolute
     width: 100%
     height: 100%
-    
+
 // colors
 
 $tt-gray: #242124
@@ -25,13 +25,13 @@ $tt-white: #fdfff5
 // xfinty roygbiv
 $x-red: #e6004d
 $x-orange: #e64f00
-$x-yellow: #ffaa00 
-$x-green: #008558 
+$x-yellow: #ffaa00
+$x-green: #008558
 $x-blue: #1f69ff
 $x-purple: #6138f5
 
 // animations
-    
+
 @keyframes glowFade
     0%
         opacity:1
@@ -65,21 +65,22 @@ $x-purple: #6138f5
     opacity: 0
 
 .fadeOut-enter-active,.fadeOut-leave-active
-    animation: fadeIn 1s 
+    position: absolute
+    animation: fadeIn 1s
 
 .fadeIn-enter-active,.fadeIn-leave-active
     animation: fadeIn 0.5s reverse
 
-@keyframes colors
-    0%
-        color: #50a6ff
-        fill: #50a6ff 
-    50%
-        color: $tt-white
-        fill: $tt-white
-    100%
-        color: #50a6ff 
-        fill: #50a6ff 
+$tt-gray: #242124
+$tt-white: #fdfff5
+
+// xfinty roygbiv
+$x-red: #e6004d
+$x-orange: #e64f00
+$x-yellow: #ffaa00
+$x-green: #008558
+$x-blue: #1f69ff
+$x-violet: #6138f5
 
 //helpers
 
@@ -87,4 +88,41 @@ $x-purple: #6138f5
     display: none
 svg
     height: 100%
+
+@keyframes correct
+    0%
+        background: $tt-gray
+        border-color: #06489e
+
+    25%
+        background: linear-gradient(180deg, #08b469, #17cd7e)
+        border-color: #069e70
+
+    50%
+        background: $x-green
+        border-color: #06489e
+
+    100%
+        background: linear-gradient(180deg, #08b469, #17cd7e)
+        border-color: #069e70
+
+
+
+@keyframes incorrect
+    0%
+        background: $tt-gray
+        border-color: #06489e
+
+    25%
+        background: linear-gradient(180deg, #b40853, #cd1766)
+        border-color: #9e0634
+
+    50%
+        background: $x-red
+        border-color: #06489e
+
+    100%
+        background: linear-gradient(180deg, #b40853, #cd1766)
+        border-color: #9e0634
+
 
