@@ -4,7 +4,7 @@
   >
     <div
       class="modal-overlay absolute w-full h-full bg-gray-900 opacity-50"
-     
+
     ></div>
 
     <div
@@ -18,8 +18,8 @@
         <client-only>
             <vimeo-player
               ref="player"
-              player-height="400" 
-              
+              player-height="400"
+
               autoplay
               :video-id="vimeoId"
               v-if="isVideo"
@@ -55,10 +55,10 @@ export default {
     modalCopy(){
       switch(this.round){
         case 1:
-          return 'SHOWTIME Originals like BILLIONS, THE CHI and CITY ON A HILL bring unique characters to life and keep fans of gritty dramas coming back for more.'
+          return 'SHOWTIME Originals like DEXTER: NEW BLOOD, AMERICAN RUST and BILLIONS deliver compelling characters and stories that fans just can\'t get enough of'
           break;
-        case 2: 
-          return 'Fans of boundary-pushing comedy will love SHOWTIME Originals like SHAMELESS, BLACK MONDAY, DESUS AND MERO and more.'
+        case 2:
+          return 'Fans of boundary-pushing comedy will love SHOWTIME Originals like BLACK MONDAY, BACK TO LIFE, WORK IN PROGRESS and more.'
           break;
         case 3:
           return 'With SHOWTIME On Demand, catch up on past and current series, limited series events, SHOWTIME Original movies and documentaries, and even more.'
