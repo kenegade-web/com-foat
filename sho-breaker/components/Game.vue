@@ -13,8 +13,7 @@ export default {
       gameInstance: null,
       containerId: "level-one",
       event:null,
-      round: 1,
-      forceRefresh:10
+      round: 1
     };
   },
   async mounted() {

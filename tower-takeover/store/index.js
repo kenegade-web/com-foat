@@ -6,7 +6,7 @@ export const state = () => ({
 })
 
 export const getters = {
-  test: (state) => state.data.test.msg,
+  martin: (state) => state.data.martin.name,
 }
 
 export const mutations = {
@@ -30,4 +30,5 @@ export const mutations = {
 
 export const actions = {
   handleView: ({ commit }, val) => commit('handleView', val),
+  handleDelay: ({ commit }) => commit('handleDelay'),
 }
