@@ -114,7 +114,7 @@ export default class Breakout extends Scene {
                 "hiddenImgTwo",
                 "hiddenImgThree",
             ];
-            let img = Math.floor(Math.random() * this.hiddenImage.length);
+            let img = Math.floor(Math.random() * 3);
             this.add.tileSprite(207, 115, 0, 0, this.hiddenImage[img]).setScale(.77);;
         } else if (this.round === 2) {
             this.hiddenImage = [
@@ -122,7 +122,7 @@ export default class Breakout extends Scene {
                 "hiddenImgFive",
                 "hiddenImgSix",
             ];
-            let img = Math.floor(Math.random() * this.hiddenImage.length);
+            let img = Math.floor(Math.random() * 3);
             this.add.tileSprite(207, 118, 0, 0, this.hiddenImage[img]).setScale(.79);
             //this.add.tileSprite(205, 120, 245, 145, this.hiddenImage[img]);
         } else if (this.round === 3) {
@@ -131,7 +131,7 @@ export default class Breakout extends Scene {
                 "hiddenImgEight",
                 "hiddenImgNine",
             ];
-            let img = Math.floor(Math.random() * this.hiddenImage.length);
+            let img = Math.floor(Math.random() * 3);
             this.add.tileSprite(221, 120, 0, 0, this.hiddenImage[img]).setScale(.75);
         }
 
