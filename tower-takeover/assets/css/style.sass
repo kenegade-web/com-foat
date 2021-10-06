@@ -11,15 +11,12 @@
     font-family: 'XfinityBrownWeb Bold Web', sans-serif
     font-size: 2rem
     font-weight: bold
-@mixin screen-grid
-    display: grid
-    grid-template-columns: 0.5fr 4fr 0.5fr
-    grid-template-rows: 0 1.6fr 1fr
+@mixin full
+    position: absolute
     width: 100%
-    height: 100vh
-    max-height: 1150px
-
-    // colors
+    height: 100%
+    
+// colors
 
 $tt-gray: #242124
 $tt-black: #12181b
@@ -61,13 +58,18 @@ $x-purple: #6138f5
         opacity:1
     100%
         opacity:0
+
+.fade-enter-active, .fade-leave-active
+    transition: opacity 1s
+.fade-enter, .fade-leave-to
+    opacity: 0
+
 .fadeOut-enter-active,.fadeOut-leave-active
-    position: absolute
     animation: fadeIn 1s 
 
 .fadeIn-enter-active,.fadeIn-leave-active
-    position: absolute
-    animation: fadeIn 1s reverse
+    animation: fadeIn 0.5s reverse
+
 @keyframes colors
     0%
         color: #50a6ff

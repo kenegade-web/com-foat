@@ -1,7 +1,7 @@
 <template lang='pug'>
 .outside-screen
     transition(name='fadeOut')
-        .view.outside(v-show='!showIntro')
+        .view.outside
             .top
             .center
                 .screen.shdw
@@ -15,18 +15,6 @@
                 Stadium.stage
             .side.left
             .side.right
-    transition(name='fadeIn')
-        .view.inside(v-show='showIntro')
-            .top
-            .center
-                .screen.shdw
-                .screen.grid
-                .screen.glow
-                Towers
-            .bottom
-                img(src='~assets/img/crowd-close.png')
-            .side.left
-            .side.right
 </template>
 
 <script>
@@ -36,14 +24,14 @@ export default {
     mounted() {
         this.$parent.preloadImages(['crowd-close.png', 'bg-stage.png'])
     },
-    computed: { ...mapState(['showIntro']) },
+    computed: { ...mapState(['view', 'step']) },
     methods: {
         zoomIn() {
             gsap.to('.view.outside', {
                 scale: 1,
-                y: '11.8%',
-                duration: 2.5,
-                scale: 1.61,
+                y: '11%',
+                duration: 1.5,
+                scale: 1.6,
                 ease: 'circ.out',
                 // ease: 'expoScale(1, 1.65. power2.inOut)',
                 onComplete: () => {
@@ -51,9 +39,9 @@ export default {
                 },
             })
             gsap.to('.stage', {
-                y: '-3%',
+                y: '-2%',
                 width: '80%',
-                duration: 2.5,
+                duration: 1.5,
                 ease: 'circ.out',
             })
         },
@@ -66,9 +54,7 @@ export default {
 
 <style lang='sass' scoped>
 .outside-screen
-    position: relative
-    width: 100%
-    height: 100%
+    @include full
 .view
     display: grid
     grid-template-columns: 1fr 2fr 1fr

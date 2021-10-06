@@ -3,27 +3,23 @@ import data from '@/content/data.yaml'
 export const state = () => ({
   data: data,
   delay: false,
-  showIntro: false,
+  view: 'start',
 })
 
 export const getters = {
-  martin: (state) => state.data.martin.name,
+  test: (state) => state.data.test.msg,
 }
 
 export const mutations = {
   handleView(state, val) {
     switch (val) {
       case 'next-intro':
-        state.showIntro = true
+        state.view = 'intro'
         break
     }
-  },
-  handleDelay(state) {
-    state.delay = true
   },
 }
 
 export const actions = {
   handleView: ({ commit }, val) => commit('handleView', val),
-  handleDelay: ({ commit }) => commit('handleDelay'),
 }

@@ -39,7 +39,7 @@ export default {
     flex-flow: row nowrap
     justify-content: space-around
     width: 100%
-    margin-bottom: -8%
+    margin-bottom: -7%
     z-index: 5
     div
         width: 20%
@@ -83,9 +83,8 @@ export default {
 .tower-5
     #beams-glow svg, #beams-shape svg
         fill: $x-yellow
-.view.inside .towers-screen
+.inside-screen .towers-screen
     svg
-        height: 70%
-        margin-top: -20%
-        margin-left: 1%
+        height: 68%
+        margin-top: -14%
 </style>
