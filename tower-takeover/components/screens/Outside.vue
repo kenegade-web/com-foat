@@ -24,7 +24,7 @@
                 .screen.glow
                 Towers
             .bottom
-                img(src='/img/crowd-close.png')
+                img(src='~assets/img/crowd-close.png')
             .side.left
             .side.right
 </template>
@@ -86,9 +86,9 @@ export default {
             height: 100%
             background-size: 100% 100%
             &.shadow
-                background-image: url('/img/screen-shadow.png')
+                background-image: url('~assets/img/screen-shadow.png')
             &.grid
-                background-image: url('/img/screen-grid-dark.png')
+                background-image: url('~assets/img/screen-grid-dark.png')
                 background-size: 65%
             &.border
                 border: 2px solid
@@ -98,7 +98,7 @@ export default {
     .top
         grid-area: 1 / 2 / 2 / 3
         position: relative
-        background-image: url('/img/bg-blue.jpg')
+        background-image: url('~assets/img/bg-blue.jpg')
         background-size: 850px
         background-position: -1px 0px
         &:after
@@ -106,14 +106,14 @@ export default {
             position: absolute
             width: 100%
             height: 100%
-            background-image: url('/img/bg-blue-glow.png')
+            background-image: url('~assets/img/bg-blue-glow.png')
             background-size: 850px
             background-position: -1px 0px
             filter: url(#glow2)
             animation: glowFade3 8s infinite
     .bottom
         grid-area: 3 / 1 / 4 / 4
-        background-image: url('/img/bg-stage.png')
+        background-image: url('~assets/img/bg-stage.png')
         background-size: cover
         button
             position: absolute
@@ -121,6 +121,7 @@ export default {
             text-transform: uppercase
             border-radius: 50px
             padding: 1rem 2.5rem 0.8rem 2.5rem
+            margin-top: 8%
             animation: colors 8s infinite
             background: transparentize($tt-black, 0.8)
             z-index: 10
@@ -129,7 +130,7 @@ export default {
                 pointer-events: none
     .side
         position: relative
-        background-image: url('/img/bg-blue.jpg')
+        background-image: url('~assets/img/bg-blue.jpg')
         background-size: 850px
         background-position: 1px 0px
         &:after
@@ -137,7 +138,7 @@ export default {
             position: absolute
             width: 100%
             height: 100%
-            background-image: url('/img/bg-blue-glow.png')
+            background-image: url('~assets/img/bg-blue-glow.png')
             background-size: 850px
             background-position: -1px 0px
             filter: url(#glow2)
@@ -163,7 +164,7 @@ export default {
             background-position: 1px 3px
         .side
             position: relative
-            background-image: url('/img/bg-blue.jpg')
+            background-image: url('~assets/img/bg-blue.jpg')
             background-size: 1400px
             background-position: 1px 0px
             &:after
@@ -171,7 +172,7 @@ export default {
                 position: absolute
                 width: 100%
                 height: 100%
-                background-image: url('/img/bg-blue-glow.png')
+                background-image: url('~assets/img/bg-blue-glow.png')
                 background-size: 1400px
                 background-position: -1px 0px
                 filter: url(#glow2)

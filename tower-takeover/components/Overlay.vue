@@ -21,6 +21,6 @@ export default {
         width: 100%
         height: 100%
     .shadow
-        background-image: url(/img/overlay-1.png)
+        background-image: url(~assets/img/overlay-1.png)
         background-size: cover
 </style>
