@@ -20,12 +20,6 @@ export const mutations = {
         break
     }
   },
-  // handleButton(state) {
-  //   switch (state.view) {
-  //     case 'start':
-  //       break
-  //   }
-  // },
 }
 
 export const actions = {
