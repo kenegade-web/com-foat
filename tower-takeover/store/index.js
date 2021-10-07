@@ -1,15 +1,31 @@
 import data from '@/content/data.yaml'
 
 export const state = () => ({
-  data: data,
+  data,
+  questions: data.questions,
   view: 'start',
+  currentCategory: 'category-1',
+  currentQuestion: {},
+  levels: ['easy', 'medium', 'hard'],
+  currentLevel: 0,
+  currentIndex: 1,
+  randomIndex: 0,
 })
 
 export const getters = {
   categories: (state) => state.data.categories,
+  currentQuestion: (state) => state.currentQuestion,
 }
 
 export const mutations = {
+  handleQuestion(state) {
+    state.currentQuestion =
+      state.questions[state.currentCategory][state.levels[state.currentLevel]][
+        state.randomIndex
+      ]
+    console.log(state.currentQuestion)
+    state.currentLevel < 2 ? state.currentLevel++ : (state.currentLevel = 0)
+  },
   handleView(state, val) {
     switch (val) {
       case 'next-intro':
@@ -43,9 +59,18 @@ export const mutations = {
         break
     }
   },
+  randomizeIndex(state) {
+    let questionSet =
+      state.questions[state.currentCategory][state.levels[state.currentLevel]]
+    state.randomIndex = Math.floor(Math.random() * questionSet.length)
+  },
 }
 
 export const actions = {
   handleView: ({ commit }, val) => commit('handleView', val),
-  handleDelay: ({ commit }) => commit('handleDelay'),
+  handleQuestion: ({ commit }) => {
+    commit('randomizeIndex')
+    commit('handleQuestion')
+  },
+  randomizer: ({ commit }) => commit('randomizeIndex'),
 }

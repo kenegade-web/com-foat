@@ -44,10 +44,11 @@ export default {
                 height: 100%
                 background-size: 100% 100%
                 &.shadow
-                    background-image: url('~assets/img/screen-shadow.png')
+                    background-image: url('~assets/img/screen-shadow2.png')
                 &.grid
-                    background-image: url('~assets/img/screen-grid-dark.png')
+                    background-image: url('~assets/img/screen-grid-dark2.png')
                     background-size: 65%
+                    opacity: 0.85
                 &.border
                     border: 2px solid
                     animation: colors 8s infinite

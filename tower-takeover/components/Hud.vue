@@ -1,13 +1,19 @@
 <template lang='pug'>
 .hud-screen(:class='{ hud: view === "select" }')
     template(v-if='view === "select"')
-        .button(v-for='(category, i) in data', :class='`category-${i + 1}`')
+        .button(
+            v-for='(category, i) in data.categories',
+            :class='`category-${i + 1}`'
+        )
             button(@click='handleButton(`category-${i + 1}`)') {{ category }}
             button.glow {{ category }}
     template(v-else-if='view === "question"')
-        .button(v-for='(category, i) in data', :class='`category-${i + 1}`')
-            button(@click='handleButton(`category-${i + 1}`)') {{ category }}
-            button.glow {{ category }}
+        .button.letter(
+            v-for='(letter, i) in data.letterArray',
+            :class='currentCategory'
+        )
+            button(@click='handleButton(`category-${i + 1}`)') {{ letter }}
+            button.glow {{ letter }}
     template(v-else)
         .button.main
             button(@click='handleButton') Take the Towers
@@ -15,12 +21,11 @@
 </template>
 
 <script>
-import { mapState, mapGetters } from 'vuex'
+import { mapState } from 'vuex'
 import gsap from 'gsap'
 export default {
     computed: {
-        ...mapState(['view']),
-        ...mapGetters({ data: 'categories' }),
+        ...mapState(['data', 'view', 'currentCategory']),
     },
     methods: {
         handleButton(val) {
@@ -108,7 +113,7 @@ export default {
     .button
         flex: auto
         display: flex
-        max-width: 285px
+        max-width: 300px
         height: 100%
         justify-content: center
         align-items: center
@@ -127,11 +132,15 @@ export default {
         &.category-5
             button
                 border-color: $x-blue
+        &.letter
+            button
+                padding: 1rem 2.5rem 0.6rem 2.5rem
+                font-size: 2rem
         button
             position: absolute
             display: block
-            width: 220px
-            font-size: 1rem
+            width: 270px
+            font-size: 1.3rem
             border: 6px solid
             text-transform: uppercase
             border-radius: 50px
@@ -141,6 +150,7 @@ export default {
             &.glow
                 filter: url(#glow)
                 pointer-events: none
+
         &.main
             position: absolute
             top: -50%
