@@ -1,11 +1,12 @@
 <template lang='pug'>
 .hud-screen(:class='{ hud: view === "select" }')
     template(v-if='view === "select"')
-        .button(
-            v-for='(category, i) in data',
-            :class='category.split(" ").join("-").toLowerCase()'
-        )
-            button(@click='handleButton') {{ category }}
+        .button(v-for='(category, i) in data', :class='`category-${i + 1}`')
+            button(@click='handleButton(`category-${i + 1}`)') {{ category }}
+            button.glow {{ category }}
+    template(v-else-if='view === "question"')
+        .button(v-for='(category, i) in data', :class='`category-${i + 1}`')
+            button(@click='handleButton(`category-${i + 1}`)') {{ category }}
             button.glow {{ category }}
     template(v-else)
         .button.main
@@ -20,12 +21,9 @@ export default {
     computed: {
         ...mapState(['view']),
         ...mapGetters({ data: 'categories' }),
-        className(val) {
-            return val.split(' ').join('-').toLocaleLowerCase()
-        },
     },
     methods: {
-        handleButton() {
+        handleButton(val) {
             this.view === 'start'
                 ? this.zoomIn()
                 : this.view === 'intro'
@@ -33,6 +31,7 @@ export default {
                 : this.view === 'howto'
                 ? this.stepOut()
                 : null
+            val && this.handleView(val)
         },
         handleView(val) {
             this.$store.commit('handleView', val)
@@ -46,7 +45,7 @@ export default {
                 ease: 'circ.out',
                 // ease: 'expoScale(1, 1.65. power2.inOut)',
                 onComplete: () => {
-                    this.handleView('next-intro')
+                    this.handleView('next-howto')
                 },
             })
             gsap.to('.stage', {
@@ -64,7 +63,7 @@ export default {
         stepOut() {
             gsap.to('.howto-screen .step', {
                 opacity: 0,
-                stagger: 0.15,
+                stagger: 0.25,
                 ease: 'circ.inOut',
                 onComplete: () => {
                     this.handleView('next-select')
@@ -78,7 +77,7 @@ export default {
             gsap.to('.hud-screen', {
                 bottom: '-10px',
                 duration: 0.5,
-                delay: 1.25,
+                delay: 0.75,
                 ease: 'circ.inOut',
             })
         },
@@ -113,6 +112,21 @@ export default {
         height: 100%
         justify-content: center
         align-items: center
+        &.category-1
+            button
+                border-color: $x-orange
+        &.category-2
+            button
+                border-color: $x-red
+        &.category-3
+            button
+                border-color: $x-purple
+        &.category-4
+            button
+                border-color: $x-green
+        &.category-5
+            button
+                border-color: $x-blue
         button
             position: absolute
             display: block
@@ -122,7 +136,6 @@ export default {
             text-transform: uppercase
             border-radius: 50px
             padding: 0.8rem 0.5rem 0.7rem 0.5rem
-            animation: colors 8s infinite
             background: transparentize(black, 0.85)
             z-index: 10
             &.glow

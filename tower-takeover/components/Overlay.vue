@@ -1,8 +1,6 @@
 <template lang='pug'>
 .overlay-screen
     .shadow
-    transition(name='fade')
-        .backdrop(v-show='view === "howto"')
 </template>
 
 <script>
@@ -25,6 +23,4 @@ export default {
     .shadow
         background-image: url(~assets/img/overlay-1.png)
         background-size: cover
-    .backdrop
-        background: rgb(0 0 0 / 0.5)
 </style>

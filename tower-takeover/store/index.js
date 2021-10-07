@@ -21,6 +21,26 @@ export const mutations = {
       case 'next-select':
         state.view = 'select'
         break
+      case 'category-1':
+        state.view = 'question'
+        console.log('one!')
+        break
+      case 'category-2':
+        state.view = 'question'
+        console.log('two!')
+        break
+      case 'category-3':
+        state.view = 'question'
+        console.log('three!')
+        break
+      case 'category-4':
+        state.view = 'question'
+        console.log('four!')
+        break
+      case 'category-5':
+        state.view = 'question'
+        console.log('five!')
+        break
     }
   },
 }

@@ -4,6 +4,7 @@
         .step
         .step
         .step
+    .backdrop
 </template>
 
 <script>
@@ -19,7 +20,8 @@ export default {
         stepIn() {
             gsap.to('.step', {
                 opacity: 1,
-                stagger: 0.35,
+                delay: 0.75,
+                stagger: 0.25,
                 ease: 'circ.inOut',
             })
         },
@@ -31,13 +33,13 @@ export default {
 .howto-screen
     @include flex-center
     @include full
-    z-index: 9
     .steps
         width: 60%
         height: 600px
         display: flex
         justify-content: space-between
         align-items: flex-start
+        z-index: 10
         .step
             flex: 0 30%
             height: 450px
@@ -45,4 +47,9 @@ export default {
             border-radius: 12px
             box-shadow: 0 0 22px 2px rgb(0 0 0 / 0.22)
             opacity: 0
+    .backdrop
+        @include full
+        inset: 0
+        z-index: 8
+        background: rgb(0 0 0 / 0.5)
 </style>

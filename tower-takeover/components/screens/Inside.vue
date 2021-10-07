@@ -1,13 +1,15 @@
 <template lang='pug'>
 .inside-screen
-    HowTo(v-if='view === "howto"')
+    transition(name='fade')
+        HowTo(v-show='view === "howto"')
     .view
         .center
             .screen.shdw
             .screen.grid
             .screen.border
             .screen.border.glow
-            Towers
+            Towers(v-if='view !== "question"')
+            ScreensQuestion(v-else)
         .top
         .bottom
             img(src='~assets/img/crowd-close.png')

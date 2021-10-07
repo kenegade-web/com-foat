@@ -59,7 +59,17 @@ $x-purple: #6138f5
         opacity:1
     100%
         opacity:0
-
+@keyframes colors
+    0%
+        color: #b5d9ff 
+        fill: #b5d9ff 
+    50%
+        color: $tt-white
+        fill: $tt-white
+    100%
+        color: #b5d9ff 
+        fill: #b5d9ff 
+        
 .fade-enter-active, .fade-leave-active
     transition: opacity 1s
 .fade-enter, .fade-leave-to
@@ -85,20 +95,20 @@ $x-violet: #6138f5
 
 //helpers
 
-.mobile-plan
-    color: $x-orange
+.mobile-plan 
+    border-color: $x-orange
     fill: $x-orange
-.mobile-network
-    color: $x-red
+.mobile-network 
+    border-color: $x-red
     fill: $x-red
-.mobile-advantages
-    color: $x-purple
+.mobile-advantages 
+    border-color: $x-purple
     fill: $x-purple
-.mobile-xfinity-perks
-    color: $x-green
+.xfinity-perks 
+    border-color: $x-green
     fill: $x-green
 .category-x
-    color: $x-blue
+    border-color: $x-blue
     fill: $x-blue
 
 .hidden
