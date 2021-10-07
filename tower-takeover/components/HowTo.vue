@@ -12,6 +12,9 @@ export default {
     mounted() {
         this.stepIn()
     },
+    beforeUnmount() {
+        this.stepOut()
+    },
     methods: {
         stepIn() {
             gsap.to('.step', {
@@ -28,7 +31,7 @@ export default {
 .howto-screen
     @include flex-center
     @include full
-    z-index: 10
+    z-index: 9
     .steps
         width: 60%
         height: 600px

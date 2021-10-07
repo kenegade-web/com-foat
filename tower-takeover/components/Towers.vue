@@ -37,7 +37,6 @@ export default {}
     justify-content: space-around
     width: 80%
     margin-bottom: -7%
-    z-index: 5
     div
         width: 20%
         display: flex
@@ -50,6 +49,7 @@ export default {}
     height: 100%
     filter: url(#glow)
     animation: glowFade 4s infinite
+    z-index: 8
 #beams-shape
     position: absolute
     height: 100%

@@ -6,7 +6,7 @@ export const state = () => ({
 })
 
 export const getters = {
-  martin: (state) => state.data.martin.name,
+  categories: (state) => state.data.categories,
 }
 
 export const mutations = {
@@ -17,6 +17,9 @@ export const mutations = {
         break
       case 'next-howto':
         state.view = 'howto'
+        break
+      case 'next-select':
+        state.view = 'select'
         break
     }
   },

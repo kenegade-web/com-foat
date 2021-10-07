@@ -1,7 +1,7 @@
 <template lang="pug">
 .game-screen
     Overlay
-    Button
+    Hud
     transition(name='fade')
         ScreensOutside(v-if='view === "start"')
         ScreensInside(v-else)
