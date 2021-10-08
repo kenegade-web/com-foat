@@ -6,7 +6,7 @@
               <ScreensBoardScreen ref="board"></ScreensBoardScreen> 
               <ScreensResultsScreen ref="results"></ScreensResultsScreen> 
             </div>
-            <div class="bg-yellow pt-2 text-1xl text-center w-1/2 mx-auto"><p class="text-black">Stream <i>Boss Baby 2: Family Business</i> on Peacock now!</p></div>
+            <div class="bg-yellow pt-2 text-1xl text-center w-1/2 mx-auto"><p class="text-black">Stream <i>The Boss Baby: Family Business</i> on Peacock now!</p></div>
           </div>
             <UiAudioModule ref="audio"/>
           <!-- <img class="absolute top-0 z-20" style="max-width: 90px;" src="/imgs/utility/corner-cut.png"> -->
@@ -49,7 +49,7 @@
         anchor:0,
         gaData:{
           event:'GameAnswer',
-          category:'OE Questions Answered',
+          category:'Boss Baby Questions Answered',
           qid:'',
           response:'',
           value:0,
@@ -107,20 +107,20 @@
     methods:{
         pushGa(){
           if(this.gameState == 'board' || this.gameState == 'reset' ){
-            //dataLayer.push(this.gaData);
+            dataLayer.push(this.gaData);
           } else {
             let results ={
               event:'GameEnd',
-              gameId:'GameEnd - OE200502',
+              gameId:'GameEnd - BB102021',
               numCorrect: this.numCorrect+"/"+this.questionsAnswered,
               timeleft:'Time Left:'+this.globalTimer,
               value:this.totalPoints,
             }
-            //dataLayer.push(results);
+            dataLayer.push(results);
           }
         },
         startGame(){
-            //xurealEX.gameEventStart();
+            xurealEX.gameEventStart();
             this.$refs.board.generate();
             this.gameTimer = setInterval(this.updateGame, 1000);
         },
@@ -183,11 +183,7 @@
                     this.calculateResults();
                     this.pushGa();
                     this.$refs.results.isHidden = false;
-                    //xurealEX.gameEventOver(this.achievement, this.numCorrect, 21);
-                    // this.$refs.reportingComponent.total.score = this.finalPoints;
-                    // this.$refs.reportingComponent.total.result = this.result;
-                    // this.$refs.reportingComponent.total.achievement = this.achievement;
-                    // this.$refs.reportingComponent.reportFinal();
+                    xurealEX.gameEventOver(this.achievement, this.numCorrect, 21);
 
                     break;
 
