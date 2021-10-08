@@ -6,10 +6,11 @@
         .center
             .screen.shdw
             .screen.grid
-            .screen.border
+            .screen.border(:class='currentCategory')
             .screen.border.glow
-            Towers(v-if='view !== "question"')
-            ScreensQuestion(v-else)
+            transition(name='fade')
+                Towers(v-if='view !== "question"')
+                ScreensQuestion(v-else)
         .top
         .bottom
             img(src='~assets/img/crowd-close.png')
@@ -20,7 +21,7 @@
 <script>
 import { mapState } from 'vuex'
 export default {
-    computed: { ...mapState(['view']) },
+    computed: { ...mapState(['view', 'currentCategory']) },
 }
 </script>
 
@@ -43,12 +44,14 @@ export default {
                 width: 100%
                 height: 100%
                 background-size: 100% 100%
-                &.shadow
+                &.shdw
                     background-image: url('~assets/img/screen-shadow2.png')
+                    z-index: 4
                 &.grid
                     background-image: url('~assets/img/screen-grid-dark2.png')
                     background-size: 65%
                     opacity: 0.85
+                    z-index: 5
                 &.border
                     border: 2px solid
                     animation: colors 8s infinite

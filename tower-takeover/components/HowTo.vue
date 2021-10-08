@@ -23,6 +23,7 @@ export default {
                 delay: 0.75,
                 stagger: 0.25,
                 ease: 'circ.inOut',
+                onComplete: () => this.$store.commit('handleFreeze'),
             })
         },
     },
@@ -50,6 +51,6 @@ export default {
     .backdrop
         @include full
         inset: 0
-        z-index: 8
+        z-index: 9
         background: rgb(0 0 0 / 0.5)
 </style>

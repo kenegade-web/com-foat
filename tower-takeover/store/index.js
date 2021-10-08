@@ -10,6 +10,7 @@ export const state = () => ({
   currentLevel: 0,
   currentIndex: 1,
   randomIndex: 0,
+  freeze: false,
 })
 
 export const getters = {
@@ -64,6 +65,9 @@ export const mutations = {
       state.questions[state.currentCategory][state.levels[state.currentLevel]]
     state.randomIndex = Math.floor(Math.random() * questionSet.length)
   },
+  handleFreeze(state) {
+    state.freeze = !state.freeze
+  },
 }
 
 export const actions = {
@@ -73,4 +77,5 @@ export const actions = {
     commit('handleQuestion')
   },
   randomizer: ({ commit }) => commit('randomizeIndex'),
+  handlefreeze: ({ commit }) => commit('handleFreeze'),
 }

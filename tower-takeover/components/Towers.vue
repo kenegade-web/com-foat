@@ -38,7 +38,6 @@ export default {}
     width: 80%
     min-width: 680px
     margin-bottom: -7%
-    z-index: 7
     div
         width: 20%
         display: flex
@@ -55,6 +54,7 @@ export default {}
 #beams-shape
     position: absolute
     height: 100%
+    z-index: 8
 #tower-glow
     position: absolute
     height: 100%

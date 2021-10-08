@@ -8,10 +8,12 @@
 </template>
 
 <script>
+import gsap from 'gsap'
 import { mapState } from 'vuex'
 export default {
     mounted() {
         this.preloadImages(['crowd-far.png'])
+        this.fadeIn()
     },
     computed: { ...mapState(['view']) },
     methods: {
@@ -23,6 +25,13 @@ export default {
             let imgs = []
             val.forEach((img) => (imgs = [...imgs, `${dir}${img}`]))
             imgs.forEach((path) => (new Image().src = path))
+        },
+        fadeIn() {
+            gsap.fromTo(
+                '.game-screen',
+                { opacity: 0 },
+                { opacity: 1, delay: 1, duration: 1 }
+            )
         },
     },
 }

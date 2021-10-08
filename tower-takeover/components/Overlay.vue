@@ -1,6 +1,6 @@
 <template lang='pug'>
 .overlay-screen
-    .shadow
+    .shadow(:class='view')
 </template>
 
 <script>
@@ -21,6 +21,6 @@ export default {
         width: 100%
         height: 100%
     .shadow
-        background-image: url(~assets/img/overlay-1.png)
+        background-image: url(~assets/img/overlay-2.png)
         background-size: cover
 </style>
