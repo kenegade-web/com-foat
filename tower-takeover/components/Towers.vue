@@ -43,17 +43,19 @@ export default {
     methods: {
         status() {
             this.categoryComplete.forEach((n) => {
-                gsap.to(
-                    `.category-${n} #tower-shape svg, .category-${n} #tower-glow svg, .category-${n} #beams-shape svg, .category-${n} #beams-glow svg`,
-                    {
-                        fill:
-                            this.categories.includes(`category-${n}`) &&
-                            this.colors[
-                                this.categories.indexOf(`category-${n}`)
-                            ],
-                        zIndex: 12,
-                    }
-                )
+                gsap.set(`.category-${n} #tower-shape`, {
+                    zIndex: 12,
+                }),
+                    gsap.to(
+                        `.category-${n} #tower-shape svg, .category-${n} #tower-glow svg, .category-${n} #beams-shape svg, .category-${n} #beams-glow svg`,
+                        {
+                            fill:
+                                this.categories.includes(`category-${n}`) &&
+                                this.colors[
+                                    this.categories.indexOf(`category-${n}`)
+                                ],
+                        }
+                    )
             }),
                 this.categoryIncomplete.forEach((n) => {
                     gsap.to(
