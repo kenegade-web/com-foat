@@ -61,8 +61,7 @@ export const mutations = {
         ...state.categoryComplete,
         state.categories.indexOf(state.currentCategory) + 1,
       ]
-    }
-    if (state.currentLevel === 3 && state.levelProgress < 3) {
+    } else if (state.currentLevel === 3) {
       state.categoryIncomplete = [
         ...state.categoryIncomplete,
         state.categories.indexOf(state.currentCategory) + 1,
