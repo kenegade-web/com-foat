@@ -18,7 +18,7 @@
         .button.main
             button(@click='handleNext()') Next Question
             button.glow Next Question
-    template(v-else-if='view === "question" && showInfo')
+    template(v-else-if='view === "question" && showResponse && showInfo')
         .button.main
             button(@click='handleButton("nextCategory")') Choose Category
             button.glow Choose Category
@@ -38,6 +38,7 @@ export default {
             'view',
             'currentCategory',
             'currentQuestion',
+            'currentLevel',
             'freeze',
             'showResponse',
             'showInfo',
@@ -103,7 +104,14 @@ export default {
             }
 
             setTimeout(() => {
-                this.$store.commit('toggleResponse')
+                if (this.currentLevel === 3) {
+                    this.$store.commit('toggleFreeze')
+                    this.$store.commit('toggleInfo')
+                    this.$store.commit('toggleResponse')
+                    this.infoSlide()
+                } else {
+                    this.$store.commit('toggleResponse')
+                }
             }, 2000)
         },
         handleNext() {
@@ -225,6 +233,14 @@ export default {
                 onComplete: () => {
                     this.$store.commit('toggleFreeze')
                 },
+            })
+        },
+        infoSlide() {
+            gsap.to('.info-screen', {
+                top: 0,
+                duration: 3,
+                ease: 'back.inOut',
+                onComplete: () => this.$store.commit('toggleFreeze'),
             })
         },
     },

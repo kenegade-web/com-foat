@@ -41,18 +41,7 @@ export const mutations = {
     } else {
       state.currentLevel = 0
       state.showResponse = false
-      state.showInfo = true
-    }
-    if (state.currentLevel === 3 && state.levelProgress === 2) {
-      state.categoryComplete = [
-        ...state.categoryComplete,
-        state.categories.indexOf(state.currentCategory) + 1,
-      ]
-    } else if (state.currentLevel === 3 && state.levelProgress < 3) {
-      state.categoryIncomplete = [
-        ...state.categoryIncomplete,
-        state.categories.indexOf(state.currentCategory) + 1,
-      ]
+      state.levelProgress = 0
     }
 
     // dev
@@ -78,20 +67,24 @@ export const mutations = {
       ? (state.currentScore += 20)
       : (state.currentScore = state.currentScore)
     state.levelProgress < 3 ? state.levelProgress++ : (state.levelProgress = 0)
-    state.levelProgress >= 3 && (state.showInfo = true)
-    console.table({
-      question: state.currentQuestion && state.currentQuestion.text,
-      category: state.currentCategory,
-      categoryComplete: state.categoryComplete + '',
-      categoryIncomplete: state.categoryIncomplete + '',
-      level: state.currentLevel,
-      levelProgress: state.levelProgress,
-      score: state.currentScore,
-      showInfo: state.showInfo,
-    })
+
+    if (state.currentLevel === 3 && state.levelProgress === 3) {
+      state.categoryComplete = [
+        ...state.categoryComplete,
+        state.categories.indexOf(state.currentCategory) + 1,
+      ]
+    } else if (state.currentLevel === 3 && state.levelProgress < 3) {
+      state.categoryIncomplete = [
+        ...state.categoryIncomplete,
+        state.categories.indexOf(state.currentCategory) + 1,
+      ]
+    }
   },
   toggleResponse(state) {
     state.showResponse = !state.showResponse
+  },
+  toggleInfo(state) {
+    state.showInfo = !state.showInfo
   },
   handleView(state, val) {
     switch (val) {
@@ -105,6 +98,8 @@ export const mutations = {
         state.view = 'select'
         state.showInfo = false
         state.showResponse = false
+        state.currentLevel = 0
+        state.levelProgress = 0
         break
       case 'category-1':
         state.view = 'question'
@@ -148,4 +143,5 @@ export const actions = {
   randomizer: ({ commit }) => commit('randomizeIndex'),
   toggleFreeze: ({ commit }) => commit('toggleFreeze'),
   toggleResponse: ({ commit }) => commit('toggleResponse'),
+  toggleInfo: ({ commit }) => commit('toggleInfo'),
 }

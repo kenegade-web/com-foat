@@ -4,7 +4,6 @@
 </template>
 
 <script>
-import gsap from 'gsap'
 import { mapState } from 'vuex'
 export default {
     computed: { ...mapState(['questions']) },
@@ -17,8 +16,9 @@ export default {
     @include flex-center
     background: RGB(255 255 255 / 75%)
     color: $tt-blue
-    top: -50%
-    z-index: 13
+    height: 50%
+    top: -100%
+    z-index: 18
     p
         margin-top: 25%
 </style>

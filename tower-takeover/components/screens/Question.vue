@@ -138,6 +138,7 @@ export default {
         align-items: center
         .question
             font-size: 2.75rem
+            width: 100%
             text-align: left
             line-height: 3rem
             margin: 1rem 0
