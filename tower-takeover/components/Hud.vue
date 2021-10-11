@@ -44,6 +44,7 @@ export default {
             'showInfo',
             'categories',
             'colors',
+            'dev',
         ]),
     },
     methods: {

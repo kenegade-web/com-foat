@@ -43,18 +43,6 @@ export const mutations = {
       state.showResponse = false
       state.levelProgress = 0
     }
-
-    // dev
-    console.table({
-      question: state.currentQuestion && state.currentQuestion.text,
-      category: state.currentCategory,
-      categoryComplete: state.categoryComplete + '',
-      categoryIncomplete: state.categoryIncomplete + '',
-      level: state.currentLevel,
-      levelProgress: state.levelProgress,
-      score: state.currentScore,
-      showInfo: state.showInfo,
-    })
   },
   handleAnswer(state) {
     state.currentLevel === 1
@@ -73,7 +61,8 @@ export const mutations = {
         ...state.categoryComplete,
         state.categories.indexOf(state.currentCategory) + 1,
       ]
-    } else if (state.currentLevel === 3 && state.levelProgress < 3) {
+    }
+    if (state.currentLevel === 3 && state.levelProgress < 3) {
       state.categoryIncomplete = [
         ...state.categoryIncomplete,
         state.categories.indexOf(state.currentCategory) + 1,
