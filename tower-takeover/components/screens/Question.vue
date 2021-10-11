@@ -1,22 +1,44 @@
 <template lang='pug'>
 .question-screen(:class='currentCategory')
-    include ../../assets/html/svg
-    .top(:class='currentCategory')
+    #border
+    .top
+        .background
         h2 Category
         h1 {{ questions[currentCategory].title }}
     .bottom
-        .options
+        .background
+        .response(v-if='showResponse')
+            span
+                h3 {{ currentQuestion.result }}
+        .options(v-else)
             .question {{ currentQuestion.text }}
             .option(v-for='(option, id) in currentQuestion.options')
-                span(:class='currentCategory', :id='`id-${id}`') {{ data.letterArray[id] }}
+                span(:id='`id-${id}`') {{ data.letterArray[id] }}
                 span {{ option }}
+    transition(name='fade')
+        Meter(v-show='loaded')
+    .screen
 </template>
 
 <script>
+import gsap from 'gsap'
 import { mapState } from 'vuex'
 export default {
     mounted() {
         this.$store.dispatch('handleQuestion')
+        this.fixButtonColor()
+    },
+    data() {
+        return {
+            loaded: false,
+        }
+    },
+    updated: function () {
+        this.$nextTick(function () {
+            setTimeout(() => {
+                this.loaded = true
+            }, 1000)
+        })
     },
     computed: {
         ...mapState([
@@ -25,7 +47,21 @@ export default {
             'currentCategory',
             'currentQuestion',
             'questions',
+            'showResponse',
+            'categories',
+            'colors',
         ]),
+    },
+    methods: {
+        fixButtonColor() {
+            const categories = this.categories
+            const colors = this.colors
+            categories.forEach((category, i) => {
+                gsap.set(`${category}.letter button`, {
+                    borderColor: colors[i],
+                })
+            })
+        },
     },
 }
 </script>
@@ -33,10 +69,40 @@ export default {
 <style lang='sass' scoped>
 .question-screen
     @include flex-center
-    background-image: url('~assets/img/question-bg-0.jpg')
-    background-size: cover
     width: 100%
     height: 100%
+    #border
+        &:before
+            content: ''
+            @include full
+            border: 2px solid rgb(255 255 255 / 0.85)
+            top: 0
+            left: 0
+            z-index: 11
+        &:after
+            content: ''
+            @include full
+            border: 2px solid
+            top: 0
+            left: 0
+            z-index: 12
+            filter: url(#glow2)
+        &.correct
+            &:before, &:after
+                animation: correct 2s ease infinite
+        &.incorrect
+            &:before, &:after
+                animation: incorrect 2s ease infinite
+    .screen
+        @include full
+        background-image: url('~assets/img/question-bg-0.jpg')
+        background-size: cover
+        &:after
+            content: ''
+            @include full
+            background-image: url('~assets/img/question-bg-0.jpg')
+            top: 0
+            left: 100%
     .top
         position: absolute
         display: flex
@@ -44,7 +110,7 @@ export default {
         justify-content: center
         text-transform: uppercase
         border-bottom: 4px solid $tt-white
-        background: rgb(255 255 255 / 0.6)
+        text-shadow: 0 0 30px rgb(255 255 255 / 2%)
         height: 25%
         width: 100%
         top: 0
@@ -53,28 +119,36 @@ export default {
             font-weight: 500
             font-size: 2rem
             height: 2rem
-            z-index: 4
+            z-index: 12
         h1
             font-size: 5rem
             height: 5.5rem
-            z-index: 4
+            z-index: 12
+        .background
+            @include full
+            background: rgb(255 255 255 / 0.6)
+            opacity: 0.9
+            z-index: 1
     .bottom
         position: absolute
         width: 100%
         height: 75%
-        background: rgb(4 38 66 / 0.6)
         bottom: 0
         display: flex
         align-items: center
         .question
             font-size: 2.75rem
+            text-align: left
             line-height: 3rem
             margin: 1rem 0
             padding-left: 3rem
-            z-index: 9
+            z-index: 12
+            text-shadow: 0 0 30px rgb(255 255 255 / 35%)
         .options
             display: flex
             flex-flow: row wrap
+            max-width: 90%
+            max-height: 100%
             padding: 0 4rem
             > .option
                 display: flex
@@ -83,7 +157,8 @@ export default {
                 align-items: center
                 text-align: left
                 width: 50%
-                min-height: 180px
+                height: 100%
+                min-height: 135px
                 span
                     padding-top: 8px
                 span:first-child
@@ -94,7 +169,7 @@ export default {
                     font-size: 3rem
                     box-shadow: 0 0 50px 2px rgb(255 255 255 / 15%)
                     border: 6px solid transparent
-                    z-index: 3
+                    z-index: 6
                     &.correct
                         animation: correct-bg 2s ease infinite
                     &.incorrect
@@ -104,31 +179,29 @@ export default {
                     align-items: center
                     text-align: left
                     width: 80%
-                    z-index: 9
+                    z-index: 12
                     text-shadow: 0 0 50px rgb(0 13 40 / 25%)
+        .response
+            @include full
+            @include flex-center
+            z-index: 12
+            span
+                width: 70%
+                h3
+                    font-size: 3.25rem
+        .background
+            @include full
+            background: rgb(4 38 66 / 0.6)
+            opacity: 0.9
+            z-index: 1
 .category-1
-    background-color: $x-orange
-    &.top
-        color: $x-orange
+    @include currentColorQuestion($x-orange)
 .category-2
-    background-color: $x-red
+    @include currentColorQuestion($x-red)
 .category-3
-    background-color: $x-purple
+    @include currentColorQuestion($x-purple)
 .category-4
-    background-color: $x-green
+    @include currentColorQuestion($x-green)
 .category-5
-    background-color: $x-blue
-.question-screen
-    &:before
-        content: ''
-        @include full
-        border: 2px solid rgb(255 255 255 / 0.5)
-        z-index: 9
-        z-index: 9
-    &:after
-        content: ''
-        @include full
-        border: 2px solid
-        z-index: 9
-        filter: url(#glow2)
+    @include currentColorQuestion($x-blue)
 </style>

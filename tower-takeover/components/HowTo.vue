@@ -1,10 +1,16 @@
 <template lang='pug'>
 .howto-screen
+    .title How to Play
     .steps
         .step
+            .inner
+                img(src='~assets/img/step-1.png')
         .step
+            .inner
+                img(src='~assets/img/step-2.png')
         .step
-    .backdrop
+            .inner
+                img(src='~assets/img/step-3.png')
 </template>
 
 <script>
@@ -18,13 +24,21 @@ export default {
     },
     methods: {
         stepIn() {
-            gsap.to('.step', {
+            gsap.to('.howto-screen .step', {
                 opacity: 1,
-                delay: 0.75,
+                duration: 1,
+                delay: 1.25,
                 stagger: 0.25,
                 ease: 'circ.inOut',
-                onComplete: () => this.$store.commit('handleFreeze'),
-            })
+                onComplete: () => {
+                    this.$store.commit('toggleFreeze')
+                },
+            }),
+                gsap.to('.howto-screen .title', {
+                    opacity: 1,
+                    duration: 0.25,
+                    delay: 2.25,
+                })
         },
     },
 }
@@ -33,24 +47,45 @@ export default {
 <style lang='sass' scoped>
 .howto-screen
     @include flex-center
+    @include x-font
     @include full
+    flex-direction: column
+    .title
+        font-size: 4rem
+        color: $tt-white
+        text-transform: uppercase
+        letter-spacing: 3px
+        text-shadow: 0 0 30px transparentize($tt-white, 0.35)
+        opacity: 0
+        z-index: 15
     .steps
-        width: 60%
+        max-width: 70%
         height: 600px
         display: flex
         justify-content: space-between
         align-items: flex-start
-        z-index: 10
+        z-index: 15
         .step
-            flex: 0 30%
-            height: 450px
+            flex: 1
+            margin: 2%
             background: $tt-blue
             border-radius: 12px
-            box-shadow: 0 0 22px 2px rgb(0 0 0 / 0.22)
+            box-shadow: 0 2px 30px 0 transparentize(darken($tt-blue,10%), 0.5 )
             opacity: 0
-    .backdrop
-        @include full
-        inset: 0
-        z-index: 9
-        background: rgb(0 0 0 / 0.5)
+            .inner
+                display: flex
+                position: relative
+                width: 100%
+                height: 100%
+                border: 3px solid transparentize($tt-white, 0)
+                border-radius: 10px
+                &:after
+                    content: ''
+                    position: absolute
+                    width: 100%
+                    height: 100%
+                    border: 1px solid $tt-white
+                    border-radius: 10px
+                    pointer-events: none
+                    filter: url(#glow2)
 </style>

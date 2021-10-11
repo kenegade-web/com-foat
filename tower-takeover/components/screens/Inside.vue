@@ -2,6 +2,8 @@
 .inside-screen
     transition(name='fade')
         HowTo(v-show='view === "howto"')
+    transition(name='fade')
+        Info(v-show='showInfo')
     .view
         .center
             .screen.shdw
@@ -13,15 +15,41 @@
                 ScreensQuestion(v-else)
         .top
         .bottom
-            img(src='~assets/img/crowd-close.png')
+            img(
+                v-if='view === "question" || view === "howto" || view === "select"',
+                src='~assets/img/crowd-close-dark.png'
+            )
+            img(v-else, src='~assets/img/crowd-close.png')
         .side.left
         .side.right
+        .backdrop(v-show='view === "howto"')
 </template>
 
 <script>
 import { mapState } from 'vuex'
+import gsap from 'gsap'
 export default {
-    computed: { ...mapState(['view', 'currentCategory']) },
+    mounted() {
+        this.removeColor()
+    },
+    computed: { ...mapState(['view', 'currentCategory', 'showInfo']) },
+    methods: {
+        removeColor() {
+            gsap.to('.inside-screen #beams-shape svg', {
+                fill: '#fdfff5',
+                opacity: 0.65,
+                duration: 2,
+                delay: 1,
+                ease: 'power2.out',
+            }),
+                gsap.to('.inside-screen #beams-glow svg', {
+                    opacity: 0,
+                    duration: 2,
+                    delay: 1,
+                    ease: 'power2.out',
+                })
+        },
+    },
 }
 </script>
 
@@ -46,12 +74,12 @@ export default {
                 background-size: 100% 100%
                 &.shdw
                     background-image: url('~assets/img/screen-shadow2.png')
-                    z-index: 4
+                    z-index: 5
                 &.grid
                     background-image: url('~assets/img/screen-grid-dark2.png')
                     background-size: 65%
-                    opacity: 0.85
-                    z-index: 5
+                    opacity: 0.5
+                    z-index: 6
                 &.border
                     border: 2px solid
                     animation: colors 8s infinite
@@ -82,7 +110,7 @@ export default {
                 position: absolute
                 height: auto
                 bottom: 0
-                z-index: 4
+                z-index: 12
         .side
             position: relative
             background-image: url('~assets/img/bg-blue.jpg')
@@ -104,4 +132,9 @@ export default {
                 animation: glowFade3 8s infinite
         > div
             @include flex-center
+    .backdrop
+        @include full
+        background: transparentize(darken($tt-blue, 8%), 0.35)
+        top: 0
+        z-index: 14
 </style>

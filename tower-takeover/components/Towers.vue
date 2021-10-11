@@ -1,6 +1,5 @@
 <template lang='pug'>
 .towers-screen
-    include ../assets/html/svg
     mixin tower
         #beams-glow
             svg
@@ -14,20 +13,65 @@
         #tower-shape
             svg
                 use(xlink:href='#tower')
-    .tower-1
+    .category-1
         +tower
-    .tower-2
+    .category-2
         +tower
-    .tower-3
+    .category-3
         +tower
-    .tower-4
+    .category-4
         +tower
-    .tower-5
+    .category-5
         +tower
 </template>
 
 <script>
-export default {}
+import { mapState } from 'vuex'
+import gsap from 'gsap'
+export default {
+    mounted() {
+        this.status()
+    },
+    computed: {
+        ...mapState([
+            'categoryComplete',
+            'categoryIncomplete',
+            'categories',
+            'colors',
+        ]),
+    },
+    methods: {
+        status() {
+            this.categoryComplete.forEach((n) => {
+                gsap.to(
+                    `.category-${n} #tower-shape svg, .category-${n} #tower-glow svg, .category-${n} #beams-shape svg, .category-${n} #beams-glow svg`,
+                    {
+                        fill:
+                            this.categories.includes(`category-${n}`) &&
+                            this.colors[
+                                this.categories.indexOf(`category-${n}`)
+                            ],
+                        zIndex: 12,
+                    }
+                )
+            }),
+                this.categoryIncomplete.forEach((n) => {
+                    gsap.to(
+                        `.category-${n} #tower-shape svg, .category-${n} #tower-glow svg, .category-${n} #beams-shape svg, .category-${n} #beams-glow svg`,
+                        {
+                            fill: 'gray',
+                        }
+                    ),
+                        gsap.to(
+                            `.category-${n} #beams-shape svg, .category-${n} #beams-glow svg`,
+                            {
+                                opacity: 0.35,
+                            }
+                        )
+                })
+        },
+    },
+}
 </script>
 
 <style lang='sass' scoped>
@@ -50,40 +94,42 @@ export default {}
     height: 100%
     filter: url(#glow)
     animation: glowFade 4s infinite
-    z-index: 8
+    z-index: 12
 #beams-shape
     position: absolute
     height: 100%
-    z-index: 8
+    z-index: 12
 #tower-glow
     position: absolute
     height: 100%
     filter: url(#glow2)
     opacity: 0.35
+    z-index: 6
     svg
         fill: $tt-white
 #tower-shape
     position: absolute
     height: 100%
+    z-index: 6
     svg
         fill: $tt-white
-.tower-1
+.category-1
     #beams-glow svg, #beams-shape svg
         fill: $x-orange
-.tower-2
+.category-2
     #beams-glow svg, #beams-shape svg
         fill: $x-red
-.tower-3
+.category-3
     #beams-glow svg, #beams-shape svg
         fill: $x-purple
-.tower-4
+.category-4
     #beams-glow svg, #beams-shape svg
         fill: $x-green
-.tower-5
+.category-5
     #beams-glow svg, #beams-shape svg
         fill: $x-yellow
 .inside-screen .towers-screen
     svg
         height: 68%
-        margin-top: -14%
+        margin-top: -13%
 </style>

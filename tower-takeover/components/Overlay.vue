@@ -15,7 +15,7 @@ export default {
     position: absolute
     inset: 0
     pointer-events: none
-    z-index: 8
+    z-index: 12
     & > div
         position: absolute
         width: 100%

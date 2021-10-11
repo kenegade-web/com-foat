@@ -1,20 +1,27 @@
 <template lang='pug'>
 .hud-screen(:class='{ freeze }')
-    include ../assets/html/svg
     template(v-if='view === "select"')
         .button(
             v-for='(category, i) in data.categories',
             :class='`category-${i + 1}`'
         )
-            button(@click='handleButton(`category-${i + 1}`)') {{ category }}
-            button.glow {{ category }}
-    template(v-else-if='view === "question"')
+            button.select(@click='handleButton(`category-${i + 1}`)') {{ category }}
+            button.select.glow {{ category }}
+    template(v-else-if='view === "question" && !showResponse')
         .button.letter(
-            v-for='(letter, i) in data.letterArray',
+            v-for='(option, i) in currentQuestion.options',
             :class='currentCategory'
         )
-            button(@click='handleAnswer($event)', :id='i') {{ letter }}
-            button.glow {{ letter }}
+            button(@click='handleAnswer($event)', :id='i') {{ data.letterArray[i] }}
+            button.glow {{ data.letterArray[i] }}
+    template(v-else-if='view === "question" && showResponse && !showInfo')
+        .button.main
+            button(@click='handleNext()') Next Question
+            button.glow Next Question
+    template(v-else-if='view === "question" && showInfo')
+        .button.main
+            button(@click='handleButton("nextCategory")') Choose Category
+            button.glow Choose Category
     template(v-else)
         .button.main
             button(@click='handleButton') Take the Towers
@@ -32,6 +39,10 @@ export default {
             'currentCategory',
             'currentQuestion',
             'freeze',
+            'showResponse',
+            'showInfo',
+            'categories',
+            'colors',
         ]),
     },
     methods: {
@@ -44,84 +55,160 @@ export default {
                 ? this.stepOut()
                 : this.view === 'select'
                 ? this.selectOut(val)
+                : val === 'nextCategory'
+                ? this.handleView('next-select') && this.handleNext()
                 : null
         },
         handleAnswer(event) {
             const el = event.target
             const id = el.id
-            const option = document.querySelector(`#id-${id}`) // smells 🦨
+            const option = document.querySelector(`#id-${id}`)
+            const border = document.querySelector('#border')
+
+            // // Correct
             if (id === this.currentQuestion.correct + '') {
+                // animate
                 el.classList.add('correct')
                 option.classList.add('correct')
-                this.$store.commit('handleFreeze')
+                border.classList.add('correct')
+                // diable button
+                this.$store.commit('toggleFreeze')
                 setTimeout(() => {
+                    // stop animate
                     el.classList.remove('correct')
                     option.classList.remove('correct')
-                    this.$store.commit('handleFreeze')
+                    border.classList.remove('correct')
+                    // enable button
+                    this.$store.commit('toggleFreeze')
                 }, 2000)
+                this.$store.commit('handleAnswer')
             }
+
+            // // Incorrect
             if (id !== this.currentQuestion.correct + '') {
+                // animate
                 el.classList.add('incorrect')
                 option.classList.add('incorrect')
-                this.$store.commit('handleFreeze')
+                border.classList.add('incorrect')
+                // diable button
+                this.$store.commit('toggleFreeze')
                 setTimeout(() => {
+                    // stop animate
                     el.classList.remove('incorrect')
                     option.classList.remove('incorrect')
-                    this.$store.commit('handleFreeze')
+                    border.classList.remove('incorrect')
+                    // enable button
+                    this.$store.commit('toggleFreeze')
                 }, 2000)
             }
+
+            setTimeout(() => {
+                this.$store.commit('toggleResponse')
+            }, 2000)
+        },
+        handleNext() {
+            this.$store.commit('handleQuestion')
+            setTimeout(() => {
+                this.$store.commit('toggleResponse')
+            }, 5)
         },
         handleView(val) {
             this.$store.commit('handleView', val)
         },
         zoomIn() {
-            this.$store.commit('handleFreeze')
-            gsap.to('.view.outside', {
+            this.$store.commit('toggleFreeze')
+            gsap.to('.outside-screen', {
                 scale: 1,
                 y: '11%',
                 duration: 1.5,
                 scale: 1.6,
-                ease: 'circ.out',
-                // ease: 'expoScale(1, 1.65. power2.inOut)',
-                onComplete: () => this.handleView('next-howto'),
+                ease: 'power2.inOut',
             })
-            gsap.to('.stage', {
+            gsap.to('.stadium-screen', {
                 y: '-2%',
-                width: '80%',
+                scale: 0.8,
                 duration: 1.5,
-                ease: 'circ.out',
+                ease: 'power4.inOut',
+                onComplete: () => {
+                    this.handleView('next-howto')
+                },
             })
             gsap.to('.button.main', {
                 top: '35%',
                 duration: 1.5,
-                ease: 'circ.out',
+                ease: 'power2.inOut',
             })
         },
         stepOut() {
-            this.$store.commit('handleFreeze')
+            const categories = this.categories
+            const colors = this.colors
+
+            this.$store.commit('toggleFreeze')
             gsap.to('.howto-screen .step', {
                 opacity: 0,
                 stagger: 0.25,
                 ease: 'circ.inOut',
                 onComplete: () => {
                     this.handleView('next-select')
+                    setTimeout(() => {
+                        gsap.set(' button.select', {
+                            borderColor: '#fdfff5',
+                        }),
+                            gsap.set(' button.select.glow', {
+                                opacity: 0,
+                            })
+                    }, 5)
+                    setTimeout(() => {
+                        categories.forEach((cat, i) => {
+                            gsap.to(`.${cat} button.select`, {
+                                borderColor: colors[i],
+                                duration: 0.5,
+                                delay: i / 4,
+                            }),
+                                gsap.to(`.${cat} button.select.glow`, {
+                                    opacity: 1,
+                                    borderColor: colors[i],
+                                    duration: 0.5,
+                                    delay: i / 4,
+                                }),
+                                gsap.to(`.${cat} #beams-shape svg`, {
+                                    opacity: 1,
+                                    fill: colors[i],
+                                    duration: 0.5,
+                                    delay: i / 4,
+                                }),
+                                gsap.to(`.${cat} #beams-glow svg`, {
+                                    opacity: 1,
+                                    fill: colors[i],
+                                    duration: 0.5,
+                                    delay: i / 4,
+                                })
+                        })
+                    }, 500)
                 },
             }),
+                gsap.to('.howto-screen .title', {
+                    opacity: 0,
+                    duration: 0.25,
+                    delay: 0.75,
+                }),
                 gsap.to('.hud-screen', {
                     bottom: '-500px',
                     duration: 0.5,
                     ease: 'circ.inOut',
+                }),
+                gsap.to('.hud-screen', {
+                    bottom: '-10px',
+                    duration: 0.5,
+                    delay: 0.75,
+                    ease: 'circ.inOut',
+                    onComplete: () => {
+                        this.$store.commit('toggleFreeze')
+                    },
                 })
-            gsap.to('.hud-screen', {
-                bottom: '-10px',
-                duration: 0.5,
-                delay: 0.75,
-                ease: 'circ.inOut',
-                onComplete: () => this.$store.commit('handleFreeze'),
-            })
         },
         selectOut(val) {
-            this.$store.commit('handleFreeze')
+            this.$store.commit('toggleFreeze')
             gsap.to('.hud-screen', {
                 bottom: '-500px',
                 duration: 0.5,
@@ -136,7 +223,7 @@ export default {
                 delay: 0.75,
                 ease: 'circ.inOut',
                 onComplete: () => {
-                    this.$store.commit('handleFreeze')
+                    this.$store.commit('toggleFreeze')
                 },
             })
         },
@@ -154,7 +241,7 @@ export default {
     flex-wrap: wrap
     justify-content: center
     width: 100%
-    z-index: 10
+    z-index: 19
     &:after
         content: ''
         position: absolute
@@ -201,7 +288,7 @@ export default {
             border: 6px solid
             text-transform: uppercase
             border-radius: 50px
-            padding: 0.8rem 0.5rem 0.7rem 0.5rem
+            padding: 1.4rem 0.5rem 1.3rem 0.5rem
             background: rgb(0 15 30 / 15%)
             z-index: 10
             &.correct

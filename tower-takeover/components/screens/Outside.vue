@@ -1,18 +1,17 @@
 <template lang='pug'>
 .outside-screen
-    transition(name='fadeOut')
-        .view.outside
-            .top
-            .center
-                .screen.shdw
-                .screen.grid
-                .screen.border
-                .screen.border.glow
-                Towers
-            .bottom
-                Stadium.stage
-            .side.left
-            .side.right
+    .view
+        .top
+        .center
+            .screen.shdw
+            .screen.grid
+            .screen.border
+            .screen.border.glow
+            Towers
+        .bottom
+            Stadium
+        .side.left
+        .side.right
 </template>
 
 <script>
@@ -56,16 +55,15 @@ export default {
         grid-area: 1 / 2 / 2 / 3
         position: relative
         background-image: url('~assets/img/bg-blue.jpg')
-        background-size: 850px
-        background-position: -1px 0px
+        background-size: 1014px
+        background-position: 0px 0px
         &:after
             content: ''
             position: absolute
             width: 100%
             height: 100%
             background-image: url('~assets/img/bg-blue-glow.png')
-            background-size: 850px
-            background-position: -1px 0px
+            background-size: 1014px
             filter: url(#glow2)
             animation: glowFade3 8s infinite
     .bottom
@@ -75,22 +73,23 @@ export default {
     .side
         position: relative
         background-image: url('~assets/img/bg-blue.jpg')
-        background-size: 850px
-        background-position: 1px 0px
+        background-size: 1014px
         &:after
             content: ''
             position: absolute
             width: 100%
             height: 100%
             background-image: url('~assets/img/bg-blue-glow.png')
-            background-size: 850px
-            background-position: -1px 0px
+            background-size: 1014px
+            background-position: 1px 0
             filter: url(#glow2)
             animation: glowFade3 8s infinite
         &.left
             grid-area: 1 / 1 / 3 / 2
+            background-position: 1px 0
         &.right
             grid-area: 1 / 3 / 3 / 4
+            background-position: -1px 0
     > div
         @include flex-center
     &.inside

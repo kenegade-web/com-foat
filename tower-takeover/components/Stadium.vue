@@ -1,6 +1,5 @@
 <template lang='pug'>
-figure.stadium-screen
-    include ../assets/html/svg
+.stadium-screen
     #stadium
         svg
             use(xlink:href='#stadium')
@@ -37,8 +36,6 @@ export default {
             fill: $tt-white
             width: 100%
             height: 100%
-            transform: scaleX(1.02)
-            top: -1%
             animation: colors 8s infinite
         &.glow
             filter: url(#glow2)

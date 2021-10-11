@@ -4,28 +4,94 @@ export const state = () => ({
   data,
   questions: data.questions,
   view: 'start',
-  currentCategory: 'category-1',
+  currentCategory: '',
+  categories: [
+    'category-1',
+    'category-2',
+    'category-3',
+    'category-4',
+    'category-5',
+  ],
+  colors: ['#e64f00', '#e6004d', '#6138f5', '#008558', '#1f69ff'],
   currentQuestion: {},
-  levels: ['easy', 'medium', 'hard'],
   currentLevel: 0,
-  currentIndex: 1,
+  currentScore: 0,
+  levels: ['easy', 'medium', 'hard'],
+  levelProgress: 0,
+  categoryComplete: [],
+  categoryIncomplete: [],
   randomIndex: 0,
   freeze: false,
+  showResponse: false,
+  showInfo: false,
 })
 
 export const getters = {
   categories: (state) => state.data.categories,
-  currentQuestion: (state) => state.currentQuestion,
 }
 
 export const mutations = {
   handleQuestion(state) {
-    state.currentQuestion =
-      state.questions[state.currentCategory][state.levels[state.currentLevel]][
-        state.randomIndex
+    if (state.currentLevel < 3) {
+      state.currentQuestion =
+        state.questions[state.currentCategory][
+          state.levels[state.currentLevel]
+        ][state.randomIndex]
+      state.currentLevel++
+    } else {
+      state.currentLevel = 0
+      state.showResponse = false
+      state.showInfo = true
+    }
+    if (state.currentLevel === 3 && state.levelProgress === 2) {
+      state.categoryComplete = [
+        ...state.categoryComplete,
+        state.categories.indexOf(state.currentCategory) + 1,
       ]
-    console.log(state.currentQuestion)
-    state.currentLevel < 2 ? state.currentLevel++ : (state.currentLevel = 0)
+    } else if (state.currentLevel === 3 && state.levelProgress < 3) {
+      state.categoryIncomplete = [
+        ...state.categoryIncomplete,
+        state.categories.indexOf(state.currentCategory) + 1,
+      ]
+    }
+
+    // dev
+    console.table({
+      question: state.currentQuestion && state.currentQuestion.text,
+      category: state.currentCategory,
+      categoryComplete: state.categoryComplete + '',
+      categoryIncomplete: state.categoryIncomplete + '',
+      level: state.currentLevel,
+      levelProgress: state.levelProgress,
+      score: state.currentScore,
+      showInfo: state.showInfo,
+    })
+  },
+  handleAnswer(state) {
+    state.currentLevel === 1
+      ? (state.currentScore += 5)
+      : state.currentLevel === 2
+      ? (state.currentScore += 10)
+      : state.currentLevel === 3 && state.levelProgress === 3
+      ? (state.currentScore += 25)
+      : state.currentLevel === 3
+      ? (state.currentScore += 20)
+      : (state.currentScore = state.currentScore)
+    state.levelProgress < 3 ? state.levelProgress++ : (state.levelProgress = 0)
+    state.levelProgress >= 3 && (state.showInfo = true)
+    console.table({
+      question: state.currentQuestion && state.currentQuestion.text,
+      category: state.currentCategory,
+      categoryComplete: state.categoryComplete + '',
+      categoryIncomplete: state.categoryIncomplete + '',
+      level: state.currentLevel,
+      levelProgress: state.levelProgress,
+      score: state.currentScore,
+      showInfo: state.showInfo,
+    })
+  },
+  toggleResponse(state) {
+    state.showResponse = !state.showResponse
   },
   handleView(state, val) {
     switch (val) {
@@ -37,26 +103,28 @@ export const mutations = {
         break
       case 'next-select':
         state.view = 'select'
+        state.showInfo = false
+        state.showResponse = false
         break
       case 'category-1':
         state.view = 'question'
-        console.log('one!')
+        state.currentCategory = state.categories[0]
         break
       case 'category-2':
         state.view = 'question'
-        console.log('two!')
+        state.currentCategory = state.categories[1]
         break
       case 'category-3':
         state.view = 'question'
-        console.log('three!')
+        state.currentCategory = state.categories[2]
         break
       case 'category-4':
         state.view = 'question'
-        console.log('four!')
+        state.currentCategory = state.categories[3]
         break
       case 'category-5':
         state.view = 'question'
-        console.log('five!')
+        state.currentCategory = state.categories[4]
         break
     }
   },
@@ -65,7 +133,7 @@ export const mutations = {
       state.questions[state.currentCategory][state.levels[state.currentLevel]]
     state.randomIndex = Math.floor(Math.random() * questionSet.length)
   },
-  handleFreeze(state) {
+  toggleFreeze(state) {
     state.freeze = !state.freeze
   },
 }
@@ -76,6 +144,8 @@ export const actions = {
     commit('randomizeIndex')
     commit('handleQuestion')
   },
+  handleAnswer: ({ commit }, val) => commit('handleAnswer', val),
   randomizer: ({ commit }) => commit('randomizeIndex'),
-  handlefreeze: ({ commit }) => commit('handleFreeze'),
+  toggleFreeze: ({ commit }) => commit('toggleFreeze'),
+  toggleResponse: ({ commit }) => commit('toggleResponse'),
 }

@@ -1,5 +1,6 @@
 <template lang="pug">
 .game-screen
+    include ../../assets/html/svg
     Overlay
     Hud
     transition(name='fade')
@@ -41,7 +42,7 @@ export default {
 .game-screen
     @include flex-center
     @include full
-    @include x-font
+    @include x-font-bold
     background: $tt-gray
     color: $tt-white
 </style>
