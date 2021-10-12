@@ -25,6 +25,8 @@
     .flash.eleven(v-if='showFlash')
         img(src='~/assets/img/flash.svg')
     .flash.twelve(v-if='showFlash')
+        img(src='~/assets/img/flash.svg')
+    .flash.zero(v-if='showFlash')
         img(src='~/assets/img/flash.svg') 
     .shadow(:class='view')
 </template>
@@ -42,6 +44,7 @@ export default {
         this.stadiumlights()
         this.sideLights()
         this.flashes()
+        this.screenScroll()
     },
     computed: {
         ...mapState(['view', 'playLights', 'showFlash']),
@@ -52,13 +55,13 @@ export default {
             let lightsLeft = gsap.to('.lights.left', {
                 rotation: '360',
                 duration: 3,
-                ease: 'power2.easOut',
+                ease: 'power2.out',
                 transformOrigin: '50% 50%',
             })
             let lightsRight = gsap.to('.lights.right', {
                 rotation: '-360',
                 duration: 3,
-                ease: 'power2.easOut',
+                ease: 'power2.out',
                 transformOrigin: '50% 50%',
             })
             lightsLeft.pause()
@@ -136,14 +139,24 @@ export default {
             gsap.to('.light.left', {
                 rotation: '225',
                 duration: 3,
-                ease: 'power2.easOut',
+                ease: 'power2.out',
                 transformOrigin: '50% 50%',
             })
             gsap.to('.light.right', {
                 rotation: '-225',
                 duration: 3,
-                ease: 'power2.easOut',
+                ease: 'power2.out',
                 transformOrigin: '50% 50%',
+            })
+        },
+        screenScroll() {
+            gsap.to('.outside-screen .screen.background', {
+                backgroundPositionX: '100%',
+                backgroundSize: '175%',
+                duration: 18,
+                yoyo: true,
+                repeat: -1,
+                ease: 'none',
             })
         },
     },
@@ -164,6 +177,11 @@ export default {
         height: 70px
         z-index: 13
         opacity: 0
+        &.zero
+            width: 60px
+            height: 60px
+            bottom: 7%
+            left: 7%
         &.one
             bottom: 10%
             left: 20%

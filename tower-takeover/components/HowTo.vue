@@ -56,6 +56,7 @@ export default {
         text-transform: uppercase
         letter-spacing: 3px
         text-shadow: 0 0 30px transparentize($tt-white, 0.35)
+        margin-bottom: 2rem
         opacity: 0
         z-index: 15
     .steps

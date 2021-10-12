@@ -3,21 +3,24 @@
     #border
     .top
         .background
-        h2 Category
-        h1 {{ questions[currentCategory].title }}
+        transition(name='fade')
+            h2(v-show='!showInfo') Category
+        transition(name='fade')
+            h1(v-show='!showInfo') {{ questions[currentCategory].title }}
     .bottom
         .background
-        .response(v-if='showResponse')
-            span
-                h3 {{ currentQuestion.result }}
-        .options(v-else)
-            .question {{ currentQuestion.text }}
-            .option(v-for='(option, id) in currentQuestion.options')
-                span(:id='`id-${id}`') {{ data.letterArray[id] }}
-                span {{ option }}
+        transition(name='fade')
+            .response(v-if='showResponse')
+                span
+                    h3 {{ currentQuestion.result }}
+            .options(v-else)
+                .question {{ currentQuestion.text }}
+                .option(v-for='(option, id) in currentQuestion.options')
+                    span(:id='`id-${id}`') {{ data.letterArray[id] }}
+                    span {{ option }}
     transition(name='fade')
         Meter(v-show='loaded')
-    .screen
+    .screen(:class='currentCategory')
 </template>
 
 <script>
@@ -48,6 +51,7 @@ export default {
             'currentQuestion',
             'questions',
             'showResponse',
+            'showInfo',
             'categories',
             'colors',
         ]),
@@ -95,14 +99,34 @@ export default {
                 animation: incorrect 2s ease infinite
     .screen
         @include full
-        background-image: url('~assets/img/question-bg-0.jpg')
+        background-image: url('~assets/img/screen-cat-1.jpg')
         background-size: cover
         &:after
             content: ''
             @include full
-            background-image: url('~assets/img/question-bg-0.jpg')
             top: 0
             left: 100%
+        &.category-1
+            background-image: url('~assets/img/screen-cat-1.jpg')
+            &:after
+                background-image: url('~assets/img/screen-cat-2.jpg')
+        &.category-2
+            background-image: url('~assets/img/screen-cat-2.jpg')
+            &:after
+                background-image: url('~assets/img/screen-cat-3.jpg')
+        &.category-3
+            background-image: url('~assets/img/screen-cat-3.jpg')
+            &:after
+                background-image: url('~assets/img/screen-cat-4.jpg')
+        &.category-4
+            background-image: url('~assets/img/screen-cat-4.jpg')
+            &:after
+                background-image: url('~assets/img/screen-cat-5.jpg')
+        &.category-5
+            background-image: url('~assets/img/screen-cat-5.jpg')
+            &:after
+                background-image: url('~assets/img/screen-cat-1.jpg')
+
     .top
         position: absolute
         display: flex
