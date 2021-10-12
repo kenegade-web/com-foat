@@ -68,6 +68,12 @@ export default {
                                 this.colors[
                                     this.categories.indexOf(`category-${n}`)
                                 ],
+                            onComplete: () => {
+                                const btn = document.querySelector(
+                                    `.category-${n} button.select`
+                                )
+                                btn.classList.add('freeze')
+                            },
                         }
                     )
             }),
@@ -78,6 +84,12 @@ export default {
                             fill: 'gray',
                             borderColor: 'gray',
                             color: 'gray',
+                            onComplete: () => {
+                                const btn = document.querySelector(
+                                    `.category-${n} button.select`
+                                )
+                                btn.classList.add('freeze')
+                            },
                         }
                     ),
                         gsap.to(
