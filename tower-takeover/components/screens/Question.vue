@@ -133,7 +133,6 @@ export default {
         flex-direction: column
         justify-content: center
         text-transform: uppercase
-        border-bottom: 4px solid $tt-white
         text-shadow: 0 0 30px rgb(255 255 255 / 2%)
         height: 25%
         width: 100%
@@ -151,7 +150,7 @@ export default {
         .background
             @include full
             background: rgb(255 255 255 / 0.6)
-            opacity: 0.9
+            opacity: 0.6
             z-index: 1
     .bottom
         position: absolute
@@ -188,10 +187,10 @@ export default {
                     padding-top: 8px
                 span:first-child
                     @include flex-center
-                    height: 115px
-                    width: 115px
+                    height: 80px
+                    width: 80px
                     margin: 0 5%
-                    font-size: 3rem
+                    font-size: 2.5rem
                     box-shadow: 0 0 50px 2px rgb(255 255 255 / 15%)
                     border: 6px solid transparent
                     z-index: 6
@@ -203,6 +202,7 @@ export default {
                     display: flex
                     align-items: center
                     text-align: left
+                    line-height: 1.2
                     width: 80%
                     z-index: 12
                     text-shadow: 0 0 50px rgb(0 13 40 / 25%)
@@ -213,11 +213,12 @@ export default {
             span
                 width: 70%
                 h3
-                    font-size: 3.25rem
+                    font-size: 2.5rem
+                    line-height: 1.25
         .background
             @include full
             background: rgb(4 38 66 / 0.6)
-            opacity: 0.9
+            opacity: 0.7
             z-index: 1
 .category-1
     @include currentColorQuestion($x-orange)
@@ -228,5 +229,5 @@ export default {
 .category-4
     @include currentColorQuestion($x-green)
 .category-5
-    @include currentColorQuestion($x-blue)
+    @include currentColorQuestion($x-yellow)
 </style>

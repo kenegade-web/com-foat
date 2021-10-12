@@ -18,7 +18,11 @@
 <script>
 export default {
     mounted() {
-        this.$parent.preloadImages(['crowd-close.png', 'bg-stage.png'])
+        this.$parent.preloadImages([
+            'crowd-close.png',
+            'bg-stage.png',
+            'screen-1.jpg',
+        ])
     },
 }
 </script>

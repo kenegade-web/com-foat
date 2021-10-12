@@ -235,7 +235,7 @@ questions:
           - 5g
           - LTE
         correct: 0
-        result: In the US, Verizon, US Cellular, and the old Sprint network (now owned by T-Mobile) use CDMA. AT&T and T-Mobile use\_GSM. Most of the rest of the world uses GSM.
+        result: In the US, Verizon, US Cellular, and the old Sprint network (now owned by T-Mobile) use CDMA. AT&T and T-Mobile use GSM. Most of the rest of the world uses GSM.
       - text: What network does XM use?
         options:
           - GSM
@@ -255,7 +255,7 @@ questions:
     facttitle: Mobile Might!
     facts:
       - Xfinity Mobile has the best customer service rating among full-service Mobile Virtual network Operators.
-      - Xfinity Mobile customers connect to the most reliable [5G] network nationwide.
+      - 'Xfinity Mobile customers connect to the most reliable [5G] network nationwide.'
       - Xfinity Mobile Hotspots are a great tool to help customers stay connected.
       - Key benefits of 5G include smoother steaming and faster downloads.
   category-3:
@@ -335,7 +335,7 @@ questions:
           - $10 per day
           - Not an option
         correct: 0
-        result: Xfinity WiFi is included at no additional charge for all Xfinity Mobile\_customers, as well as eligible* Xfinity Internet customers.
+        result: Xfinity WiFi is included at no additional charge for all Xfinity Mobile customers, as well as eligible* Xfinity Internet customers.
     hard:
       - text: Even with their low-cost options Verizon is still priced higher than XfinityMobile.
         options:
@@ -365,7 +365,7 @@ questions:
           - 1 GB
         correct: 0
         result: There are no data caps when using Xfinity Hotpots.
-      - text: What information can I access on\_fastclaim.com/xfinitymobile?
+      - text: What information can I access on fastclaim.com/xfinitymobile?
         options:
           - Complete or track an XM Protection Plan claim
           - Phone plan
