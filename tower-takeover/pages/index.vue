@@ -1,5 +1,6 @@
 <template lang="pug">
 ScreensGame
+
 </template>
 
 <script>
