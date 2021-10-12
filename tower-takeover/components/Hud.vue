@@ -128,8 +128,8 @@ export default {
         },
         zoomIn() {
             this.$store.commit('toggleFreeze')
+            this.$store.commit('toggleLights')
             gsap.to('.outside-screen', {
-                scale: 1,
                 y: '11%',
                 duration: 1.5,
                 scale: 1.6,
@@ -149,6 +149,19 @@ export default {
                 duration: 1.5,
                 ease: 'power2.inOut',
             })
+            gsap.to('.suv', {
+                left: '-5%',
+                scale: 1.4,
+                duration: 1.5,
+                ease: 'power2.inOut',
+            })
+            gsap.to('.car', {
+                right: '-5%',
+                scale: 1.4,
+                duration: 1.5,
+                ease: 'power2.inOut',
+            })
+            this.$store.commit('toggleFlash')
         },
         stepOut() {
             const categories = this.categories

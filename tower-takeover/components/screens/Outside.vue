@@ -83,7 +83,7 @@ export default {
             background-size: 1014px
             background-position: 1px 0
             filter: url(#glow2)
-            animation: glowFade3 8s infinite
+            animation: glowFade3 6s infinite
         &.left
             grid-area: 1 / 1 / 3 / 2
             background-position: 1px 0

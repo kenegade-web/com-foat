@@ -24,6 +24,8 @@ export const state = () => ({
   freeze: false,
   showResponse: false,
   showInfo: false,
+  playLights: false,
+  showFlash: true,
 })
 
 export const getters = {
@@ -73,6 +75,12 @@ export const mutations = {
   },
   toggleInfo(state) {
     state.showInfo = !state.showInfo
+  },
+  toggleLights(state) {
+    state.playLights = !state.playLights
+  },
+  toggleFlash(state) {
+    state.showFlash = !state.showFlash
   },
   handleView(state, val) {
     switch (val) {
@@ -132,4 +140,6 @@ export const actions = {
   toggleFreeze: ({ commit }) => commit('toggleFreeze'),
   toggleResponse: ({ commit }) => commit('toggleResponse'),
   toggleInfo: ({ commit }) => commit('toggleInfo'),
+  toggleLights: ({ commit }) => commit('toggleLights'),
+  toggleFlash: ({ commit }) => commit('toggleFlash'),
 }
