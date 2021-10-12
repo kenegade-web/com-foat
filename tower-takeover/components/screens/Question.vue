@@ -3,9 +3,7 @@
     #border
     .top
         .background
-        transition(name='fade')
             h2(v-show='!showInfo') Category
-        transition(name='fade')
             h1(v-show='!showInfo') {{ questions[currentCategory].title }}
     .bottom
         .background
@@ -56,13 +54,20 @@ export default {
             'colors',
         ]),
     },
+    watch: {
+        currentCategory() {
+            this.fixButtonColor()
+        },
+    },
     methods: {
         fixButtonColor() {
+            console.log('works!!')
             const categories = this.categories
             const colors = this.colors
             categories.forEach((category, i) => {
-                gsap.set(`${category}.letter button`, {
+                gsap.set(`.${category}.letter button`, {
                     borderColor: colors[i],
+                    color: '#fdfff5',
                 })
             })
         },
@@ -149,9 +154,8 @@ export default {
             z-index: 12
         .background
             @include full
-            background: rgb(255 255 255 / 0.6)
-            opacity: 0.6
-            z-index: 1
+            background: transparentize($tt-white, 0.2)
+            z-index: 2
     .bottom
         position: absolute
         width: 100%
@@ -160,10 +164,10 @@ export default {
         display: flex
         align-items: center
         .question
-            font-size: 2.75rem
+            font-size: 2.5rem
             width: 100%
             text-align: left
-            line-height: 3rem
+            line-height: 1.2
             margin: 1rem 0
             padding-left: 3rem
             z-index: 12
@@ -177,7 +181,7 @@ export default {
             > .option
                 display: flex
                 justify-content: space-around
-                font-size: 2.25rem
+                font-size: 2rem
                 align-items: center
                 text-align: left
                 width: 50%

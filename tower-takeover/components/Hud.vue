@@ -57,7 +57,7 @@ export default {
                 : this.view === 'select'
                 ? this.selectOut(val)
                 : val === 'next-category'
-                ? this.handleView('next-select')
+                ? this.nextCategory()
                 : null
         },
         handleAnswer(event) {
@@ -113,7 +113,6 @@ export default {
                     this.$store.commit('toggleFreeze')
                     this.$store.commit('toggleInfo')
                     this.$store.commit('toggleResponse')
-                    this.infoSlide()
                 } else {
                     this.$store.commit('toggleResponse')
                 }
@@ -124,7 +123,18 @@ export default {
             this.$store.commit('toggleResponse')
         },
         handleView(val) {
-            this.$store.commit('handleView', val)
+            if (this.showInfo) {
+                this.$store.commit('toggleInfo')
+                setTimeout(() => {
+                    this.$store.commit('handleView', val)
+                }, 250)
+            } else {
+                this.$store.commit('handleView', val)
+            }
+        },
+        nextCategory() {
+            this.$store.commit('handleProgress')
+            this.handleView('next-category')
         },
         zoomIn() {
             this.$store.commit('toggleFreeze')

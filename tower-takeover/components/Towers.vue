@@ -38,7 +38,16 @@ export default {
             'categoryIncomplete',
             'categories',
             'colors',
+            'view',
         ]),
+    },
+    watch: {
+        categoryComplete() {
+            this.status()
+        },
+        categoryIncomplete() {
+            this.status()
+        },
     },
     methods: {
         status() {
@@ -47,21 +56,30 @@ export default {
                     zIndex: 12,
                 }),
                     gsap.to(
-                        `.category-${n} #tower-shape svg, .category-${n} #tower-glow svg, .category-${n} #beams-shape svg, .category-${n} #beams-glow svg`,
+                        `.category-${n} #tower-shape svg, .category-${n} #tower-glow svg, .category-${n} #beams-shape svg, .category-${n} #beams-glow svg, .category-${n} button.select, .category-${n} button.select.glow`,
                         {
                             fill:
                                 this.categories.includes(`category-${n}`) &&
                                 this.colors[
                                     this.categories.indexOf(`category-${n}`)
                                 ],
+                            color:
+                                this.categories.includes(`category-${n}`) &&
+                                this.colors[
+                                    this.categories.indexOf(`category-${n}`)
+                                ],
+                            pointerEvents: 'none',
                         }
                     )
             }),
                 this.categoryIncomplete.forEach((n) => {
                     gsap.to(
-                        `.category-${n} #tower-shape svg, .category-${n} #tower-glow svg, .category-${n} #beams-shape svg, .category-${n} #beams-glow svg`,
+                        `.category-${n} #tower-shape svg, .category-${n} #tower-glow svg, .category-${n} #beams-shape svg, .category-${n} #beams-glow svg, .category-${n} button.select, .category-${n} button.select.glow`,
                         {
                             fill: 'gray',
+                            borderColor: 'gray',
+                            color: 'gray',
+                            pointerEvents: 'none',
                         }
                     ),
                         gsap.to(

@@ -56,8 +56,8 @@ export const mutations = {
       : state.currentLevel === 3
       ? (state.currentScore += 20)
       : (state.currentScore = state.currentScore)
-    state.levelProgress < 3 ? state.levelProgress++ : (state.levelProgress = 0)
-
+  },
+  handleProgress(state) {
     if (state.currentLevel === 3 && state.levelProgress < 3) {
       state.categoryIncomplete = [
         ...state.categoryIncomplete,
@@ -68,6 +68,10 @@ export const mutations = {
         ...state.categoryComplete,
         state.categories.indexOf(state.currentCategory) + 1,
       ]
+    } else {
+      state.levelProgress < 3
+        ? state.levelProgress++
+        : (state.levelProgress = 0)
     }
   },
   toggleResponse(state) {
@@ -92,10 +96,14 @@ export const mutations = {
         break
       case 'next-select':
         state.view = 'select'
-        state.showInfo = false
         state.showResponse = false
         state.currentLevel = 0
         state.levelProgress = 0
+        break
+      case 'next-category':
+        state.view = 'select'
+        state.showResponse = false
+        state.currentLevel = 0
         break
       case 'category-1':
         state.view = 'question'
@@ -135,7 +143,11 @@ export const actions = {
     commit('randomizeIndex')
     commit('handleQuestion')
   },
-  handleAnswer: ({ commit }, val) => commit('handleAnswer', val),
+  handleAnswer: ({ commit }, val) => {
+    commit('handleProgress', val)
+    commit('handleAnswer', val)
+  },
+  handleProgress: ({ commit }) => commit('handleProgress'),
   randomizer: ({ commit }) => commit('randomizeIndex'),
   toggleFreeze: ({ commit }) => commit('toggleFreeze'),
   toggleResponse: ({ commit }) => commit('toggleResponse'),

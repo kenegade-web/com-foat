@@ -3,7 +3,7 @@
     transition(name='fade')
         HowTo(v-show='view === "howto"')
     transition(name='fade')
-        Info(v-show='showInfo')
+        Info
     .view
         .center
             .screen.shdw
@@ -102,9 +102,8 @@ export default {
                     opacity: 0.75
                     .topbar
                         width: 100%
-                        height: 25%
+                        height: 24%
                         background-color: $x-purple
-                        border-bottom: 6px solid transparentize($tt-blue, 0.85)
                 &.title
                     font-size: 5rem
                     margin-top: 2.5rem

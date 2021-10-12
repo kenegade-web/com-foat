@@ -26,18 +26,18 @@ export default {
         stepIn() {
             gsap.to('.howto-screen .step', {
                 opacity: 1,
-                duration: 1,
-                delay: 1.25,
-                stagger: 0.25,
-                ease: 'circ.inOut',
+                duration: 0.5,
+                delay: 1,
+                stagger: 0.35,
+                ease: 'none',
                 onComplete: () => {
                     this.$store.commit('toggleFreeze')
                 },
             }),
                 gsap.to('.howto-screen .title', {
                     opacity: 1,
-                    duration: 0.25,
-                    delay: 2.25,
+                    duration: 0.35,
+                    delay: 1.5,
                 })
         },
     },

@@ -30,18 +30,26 @@ export default {
     computed: { ...mapState(['showInfo', 'currentCategory']) },
     watch: {
         showInfo() {
-            gsap.set('.info-screen', { top: '-100%' })
-            this.showInfo && this.infoSlide()
+            this.showInfo ? this.slideInfo('down') : this.slideInfo('up')
         },
     },
     methods: {
-        infoSlide() {
-            gsap.to('.info-screen', {
+        slideInfo(val) {
+            console.log(val)
+            let down = gsap.to('.info-screen', {
                 top: '-30%',
                 duration: 2.25,
                 ease: 'back.out',
                 onComplete: () => this.$store.commit('toggleFreeze'),
             })
+            let up = gsap.to('.info-screen', {
+                top: '-100%',
+                duration: 1.25,
+                ease: 'back.in',
+            })
+            down.pause()
+            up.pause()
+            val === 'down' ? down.play() : up.play()
         },
     },
 }

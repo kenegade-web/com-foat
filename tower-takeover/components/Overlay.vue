@@ -44,7 +44,7 @@ export default {
         this.stadiumlights()
         this.sideLights()
         this.flashes()
-        this.screenScroll()
+        this.view === 'start' && this.screenScroll()
     },
     computed: {
         ...mapState(['view', 'playLights', 'showFlash']),
