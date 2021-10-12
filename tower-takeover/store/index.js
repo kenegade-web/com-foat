@@ -12,7 +12,7 @@ export const state = () => ({
     'category-4',
     'category-5',
   ],
-  colors: ['#e64f00', '#e6004d', '#6138f5', '#008558', '#1f69ff'],
+  colors: ['#e64f00', '#e6004d', '#6138f5', '#008558', '#ffaa00'],
   currentQuestion: {},
   currentLevel: 0,
   currentScore: 0,
@@ -56,14 +56,14 @@ export const mutations = {
       : (state.currentScore = state.currentScore)
     state.levelProgress < 3 ? state.levelProgress++ : (state.levelProgress = 0)
 
-    if (state.currentLevel === 3 && state.levelProgress === 3) {
-      state.categoryComplete = [
-        ...state.categoryComplete,
-        state.categories.indexOf(state.currentCategory) + 1,
-      ]
-    } else if (state.currentLevel === 3) {
+    if (state.currentLevel === 3 && state.levelProgress < 3) {
       state.categoryIncomplete = [
         ...state.categoryIncomplete,
+        state.categories.indexOf(state.currentCategory) + 1,
+      ]
+    } else if (state.currentLevel === 3 && state.levelProgress === 3) {
+      state.categoryComplete = [
+        ...state.categoryComplete,
         state.categories.indexOf(state.currentCategory) + 1,
       ]
     }

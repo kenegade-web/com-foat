@@ -31,7 +31,12 @@ import { mapState } from 'vuex'
 import gsap from 'gsap'
 export default {
     computed: {
-        ...mapState(['currentCategory', 'levelProgress']),
+        ...mapState([
+            'currentCategory',
+            'levelProgress',
+            'categories',
+            'colors',
+        ]),
     },
     watch: {
         levelProgress() {
@@ -42,31 +47,51 @@ export default {
                         '#fill2',
                         'M214.59,885.05H361.74l15.08,4.42H199.51Z'
                     )
-                    console.log('fill 1 ' + this.levelProgress)
                 }, 750)
             } else if (this.levelProgress === 2) {
                 this.fill('#fill3', 'M232.29,781.9H344l14.33,4.29H218Z')
                 setTimeout(() => {
                     this.fill('#fill4', 'M251.08,682.68h74.17L340.67,687h-105Z')
-                    console.log('fill 2 ' + this.levelProgress)
                 }, 750)
             } else if (this.levelProgress === 3) {
                 this.fill('#fill5', 'M268.9,578.88h38.53l14.45,2.94H254.45Z')
                 setTimeout(() => {
                     this.fill('#fill6', 'M288.16,475l15.9,7H272.27Z')
-                    console.log('fill 3 ' + this.levelProgress)
                 }, 750)
             }
         },
     },
     methods: {
         fill(val, path) {
+            let currentColor =
+                this.categories.includes(this.currentCategory) &&
+                this.colors[this.categories.indexOf(this.currentCategory)]
+            console.log(currentColor)
+
             gsap.set(val, { opacity: 1 })
             gsap.from(val, {
                 attr: { d: path },
                 duration: 0.75,
                 ease: 'sine.inOut',
-            }),
+            })
+            if (this.levelProgress === 3) {
+                gsap.to('.meter-screen #beams-shape svg', {
+                    fill: currentColor,
+                })
+                gsap.fromTo(
+                    '.meter-screen #beams-glow svg',
+                    {
+                        opacity: 0,
+                        fill: currentColor,
+                    },
+                    {
+                        opacity: 1,
+                        fill: currentColor,
+                        yoyo: true,
+                        repeat: 4,
+                    }
+                )
+            } else {
                 gsap.fromTo(
                     '.meter-screen #beams-glow svg',
                     {
@@ -78,9 +103,13 @@ export default {
                         repeat: 3,
                     }
                 )
+            }
         },
-        empty(val) {
-            gsap.set(val, { opacity: 0 })
+        glow(val) {
+            gsap.to(
+                '.meter-screen #beams-shape svg, .meter-screen #beams-glow svg',
+                { fill: val }
+            )
         },
     },
 }

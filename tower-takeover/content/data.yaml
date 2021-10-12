@@ -133,6 +133,12 @@ questions:
           - $30/yr.
         correct: 1
         result: There are no fees to use 5G with Xfinity Mobile.
+    facttitle: Tower Power
+    facts:
+      - AT&T customers can save up to $480 annually by switching to Xfinity Mobile.
+      - Verizon's 5G Ultra Wideband costs $10/mo. There are no fees to use 5G with Xfinity Mobile.
+      - You can mix and match Unlimited and By the Gig data plans with Xfinity Mobile, but not with “The Big 3.”
+      - Don’t forget to review the Xfinity Mobile Competitive Cards to see all the ways Xfinity wins.
   category-2:
     title: Mobile Network
     easy:
@@ -246,6 +252,12 @@ questions:
           - Mobile Virtual Net Operator
         correct: 3
         result: Verizon’s 5G and 4G LTE network, plus access to more than 20 million Xfinity Wi-Fi hotspots.
+    facttitle: Mobile Might!
+    facts:
+      - Xfinity Mobile has the best customer service rating among full-service Mobile Virtual network Operators.
+      - Xfinity Mobile customers connect to the most reliable [5G] network nationwide.
+      - Xfinity Mobile Hotspots are a great tool to help customers stay connected.
+      - Key benefits of 5G include smoother steaming and faster downloads.
   category-3:
     title: Mobile Advantages
     easy:
@@ -361,6 +373,12 @@ questions:
           - Texting history
         correct: 0
         result: Our fastclaim.com/xfinitymobile site is your one-stop access point to all the information you need to file, complete or track an Xfinity Mobile Protection Plan claim.
+    facttitle: Climb To The Top!
+    facts:
+      - AT&T, Verizon, and T-Mobile charge activation fees. You know who doesn’t – Xfinity.
+      - T-Mobile Unlimited customers with 2 lines can save up to $60/mo. by switching to Xfinity Mobile.
+      - Xfinity Mobile still costs less than Verizon, even with Verizon’s low-cost options.
+      - Non-Xfinity Mobile customers can switch for $0 with no activation or phone line access fees.
   category-4:
     title: Xfinity Perks
     easy:
@@ -476,6 +494,12 @@ questions:
           - To protect your network
         correct: 1
         result: The Xfinity Mobile Protection Plan helps protect your device, helps yousolve technical issues, and optimizes device performance. For only $7, $12,or $15 (per month, depending on device) you can rest assured that should theunexpected occur, you can avoid costly replacements and get back up andrunning quickly.
+    facttitle: Be a Tower Legend
+    facts:
+      - Xfinity Mobile has lower pricing than AT&T no matter how many lines you need on your plan.
+      - AT&T customers with 1 line can save up to $40/mo. when they switch to Xfinity Mobile.
+      - XM customers can switch and save to only pay for the data they need. “The Big 3” don’t let you do that.
+      - Xfinity Mobile customers can save over Verizon, AT&T and T-Mobile.
   category-5:
     title: Category X
     easy:
@@ -595,3 +619,9 @@ questions:
           - False
         correct: 1
         result: We accept phone numbers from all carriers.
+    facttitle: Bring The X-Factor
+    facts:
+      - Xfinity Mobile was rated #1 in network Quality and Reliability!
+      - Be sure to let customers know about all the ways they can save when they switch to Xfinity Mobile.
+      - You can transfer a number from a previous carrier or get a new number through Xfinity Mobile My Account.
+      - When transferring service, we accept phone numbers from all carriers.

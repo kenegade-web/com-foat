@@ -13,14 +13,14 @@
             :class='currentCategory'
         )
             button(@click='handleAnswer($event)', :id='i') {{ data.letterArray[i] }}
-            button.glow {{ data.letterArray[i] }}
+            button#glow.glow {{ data.letterArray[i] }}
     template(v-else-if='view === "question" && showResponse && !showInfo')
         .button.main
             button(@click='handleNext()') Next Question
             button.glow Next Question
     template(v-else-if='view === "question" && showResponse && showInfo')
         .button.main
-            button(@click='handleButton("nextCategory")') Choose Category
+            button(@click='handleButton("next-category")') Choose Category
             button.glow Choose Category
     template(v-else)
         .button.main
@@ -56,21 +56,23 @@ export default {
                 ? this.stepOut()
                 : this.view === 'select'
                 ? this.selectOut(val)
-                : val === 'nextCategory'
+                : val === 'next-category'
                 ? this.handleView('next-select') && this.handleNext()
                 : null
         },
         handleAnswer(event) {
             const el = event.target
             const id = el.id
+            const glow = el.nextElementSibling
             const option = document.querySelector(`#id-${id}`)
             const border = document.querySelector('#border')
-
+            console.log(event)
             // // Correct
             if (id === this.currentQuestion.correct + '') {
                 // animate
                 el.classList.add('correct')
                 option.classList.add('correct')
+                glow.classList.add('correct')
                 border.classList.add('correct')
                 // diable button
                 this.$store.commit('toggleFreeze')
@@ -78,6 +80,7 @@ export default {
                     // stop animate
                     el.classList.remove('correct')
                     option.classList.remove('correct')
+                    glow.classList.remove('correct')
                     border.classList.remove('correct')
                     // enable button
                     this.$store.commit('toggleFreeze')
@@ -90,6 +93,7 @@ export default {
                 // animate
                 el.classList.add('incorrect')
                 option.classList.add('incorrect')
+                glow.classList.add('incorrect')
                 border.classList.add('incorrect')
                 // diable button
                 this.$store.commit('toggleFreeze')
@@ -97,6 +101,7 @@ export default {
                     // stop animate
                     el.classList.remove('incorrect')
                     option.classList.remove('incorrect')
+                    glow.classList.remove('incorrect')
                     border.classList.remove('incorrect')
                     // enable button
                     this.$store.commit('toggleFreeze')
@@ -116,9 +121,7 @@ export default {
         },
         handleNext() {
             this.$store.commit('handleQuestion')
-            setTimeout(() => {
-                this.$store.commit('toggleResponse')
-            }, 5)
+            this.$store.commit('toggleResponse')
         },
         handleView(val) {
             this.$store.commit('handleView', val)
@@ -233,14 +236,6 @@ export default {
                 onComplete: () => {
                     this.$store.commit('toggleFreeze')
                 },
-            })
-        },
-        infoSlide() {
-            gsap.to('.info-screen', {
-                top: 0,
-                duration: 3,
-                ease: 'back.inOut',
-                onComplete: () => this.$store.commit('toggleFreeze'),
             })
         },
     },
