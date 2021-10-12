@@ -7,5 +7,8 @@ export default {
     },
     setAudioMode(state, payload) {
         state.audioMode = payload
+    },
+    setVolume(state, payload) {
+        payload == 'volume-down' ? state.volume = .25 : state.volume = 1
     }
 }

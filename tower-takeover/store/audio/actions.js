@@ -1,6 +1,11 @@
 export default {
     async handleAudio({ commit }, payload) {
         await commit('setAudioId', payload.audioId)
-        await commit('setAudioMode', payload.mode)
+        if (payload.mode === 'volume-up' || payload.mode === 'volume-down') {
+            console.log('volume!')
+            await commit('setVolume', payload.mode)
+        } else {
+            await commit('setAudioMode', payload.mode)
+        }
     }
 }

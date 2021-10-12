@@ -49,16 +49,17 @@ export default {
     methods: {
         handleButton(val) {
             this.view === 'start'
-                ? this.zoomIn()
+                ? (this.zoomIn(), this.handleAudio('play','music'))
                 : this.view === 'intro'
                 ? this.handleView('next-howto')
                 : this.view === 'howto'
-                ? this.stepOut()
+                ? (this.handleAudio('volume-down','music'), this.stepOut())
                 : this.view === 'select'
-                ? this.selectOut(val)
+                ? (this.selectOut(val), this.handleAudio('play','fly_in'))
                 : val === 'next-category'
                 ? this.handleView('next-select')
                 : null
+                //play audio
         },
         handleAnswer(event) {
             const el = event.target
@@ -76,8 +77,10 @@ export default {
                 border.classList.add('correct')
                 // diable button
                 this.$store.commit('toggleFreeze')
+                //play audio
+                this.handleAudio('play','correct')
                 setTimeout(() => {
-                    // stop animate
+                  // stop animate
                     el.classList.remove('correct')
                     option.classList.remove('correct')
                     glow.classList.remove('correct')
@@ -86,6 +89,8 @@ export default {
                     this.$store.commit('toggleFreeze')
                 }, 2000)
                 this.$store.commit('handleAnswer')
+                //play audio
+              this.handleAudio('play','correct')
             }
 
             // // Incorrect
@@ -106,6 +111,8 @@ export default {
                     // enable button
                     this.$store.commit('toggleFreeze')
                 }, 2000)
+                //play audio
+                this.handleAudio('play','incorrect')
             }
 
             setTimeout(() => {
@@ -125,6 +132,10 @@ export default {
         },
         handleView(val) {
             this.$store.commit('handleView', val)
+        },
+        handleAudio(mode, id){
+          console.log('mode:' + mode + "; id: "+ id)
+          this.$store.dispatch('audio/handleAudio', {mode:mode, audioId:id})
         },
         zoomIn() {
             this.$store.commit('toggleFreeze')
@@ -214,6 +225,8 @@ export default {
                                 })
                         })
                     }, 500)
+                      this.handleAudio('play','button_light_up')
+
                 },
             }),
                 gsap.to('.howto-screen .title', {
