@@ -56,6 +56,8 @@ export const mutations = {
       : state.currentLevel === 3
       ? (state.currentScore += 20)
       : (state.currentScore = state.currentScore)
+
+    state.levelProgress < 3 ? state.levelProgress++ : (state.levelProgress = 0)
   },
   handleProgress(state) {
     if (state.currentLevel === 3 && state.levelProgress < 3) {
@@ -68,11 +70,8 @@ export const mutations = {
         ...state.categoryComplete,
         state.categories.indexOf(state.currentCategory) + 1,
       ]
-    } else {
-      state.levelProgress < 3
-        ? state.levelProgress++
-        : (state.levelProgress = 0)
     }
+    state.levelProgress < 3 ? state.levelProgress++ : (state.levelProgress = 0)
   },
   toggleResponse(state) {
     state.showResponse = !state.showResponse
@@ -143,10 +142,7 @@ export const actions = {
     commit('randomizeIndex')
     commit('handleQuestion')
   },
-  handleAnswer: ({ commit }, val) => {
-    commit('handleProgress', val)
-    commit('handleAnswer', val)
-  },
+  handleAnswer: ({ commit }) => commit('handleAnswer'),
   handleProgress: ({ commit }) => commit('handleProgress'),
   randomizer: ({ commit }) => commit('randomizeIndex'),
   toggleFreeze: ({ commit }) => commit('toggleFreeze'),

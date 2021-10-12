@@ -68,7 +68,6 @@ export default {
                                 this.colors[
                                     this.categories.indexOf(`category-${n}`)
                                 ],
-                            pointerEvents: 'none',
                         }
                     )
             }),
@@ -79,7 +78,6 @@ export default {
                             fill: 'gray',
                             borderColor: 'gray',
                             color: 'gray',
-                            pointerEvents: 'none',
                         }
                     ),
                         gsap.to(

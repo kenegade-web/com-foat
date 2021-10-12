@@ -54,11 +54,6 @@ export default {
             'colors',
         ]),
     },
-    watch: {
-        currentCategory() {
-            this.fixButtonColor()
-        },
-    },
     methods: {
         fixButtonColor() {
             console.log('works!!')
