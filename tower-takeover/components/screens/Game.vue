@@ -6,6 +6,7 @@
     transition(name='fade')
         ScreensOutside(v-if='view === "start"')
         ScreensInside(v-else)
+    AudioModule
 </template>
 
 <script>
