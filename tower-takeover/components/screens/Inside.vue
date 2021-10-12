@@ -10,6 +10,11 @@
             .screen.grid
             .screen.border(:class='currentCategory')
             .screen.border.glow
+            .screen.background
+                transition(name='fade')
+                    .topbar(v-show='view === "select"')
+            transition(name='fade')
+                .screen.title(v-show='view === "select"') Choose Your Tower
             transition(name='fade')
                 Towers(v-if='view !== "question"')
                 ScreensQuestion(v-else)
@@ -31,6 +36,7 @@ import gsap from 'gsap'
 export default {
     mounted() {
         this.removeColor()
+        this.screenScroll()
     },
     computed: { ...mapState(['view', 'currentCategory', 'showInfo']) },
     methods: {
@@ -49,6 +55,16 @@ export default {
                     ease: 'power2.out',
                 })
         },
+        screenScroll() {
+            gsap.to('.inside-screen .screen.background', {
+                backgroundPositionX: '100%',
+                backgroundSize: '225%',
+                duration: 32,
+                yoyo: true,
+                repeat: -1,
+                ease: 'none',
+            })
+        },
     },
 }
 </script>
@@ -66,7 +82,6 @@ export default {
         .center
             position: relative
             grid-area: 2 / 2 / 3 / 3
-            background: lighten($tt-gray, 10)
             .screen
                 position: absolute
                 width: 100%
@@ -80,9 +95,24 @@ export default {
                     background-size: 65%
                     opacity: 0.5
                     z-index: 6
+                &.background
+                    background-image: url(~assets/img/screen-1.jpg)
+                    background-size: 175%
+                    background-position: 25% 0
+                    opacity: 0.75
+                    .topbar
+                        width: 100%
+                        height: 25%
+                        background-color: $x-purple
+                        border-bottom: 6px solid transparentize($tt-blue, 0.85)
+                &.title
+                    font-size: 5rem
+                    margin-top: 2.5rem
+                    z-index: 9
                 &.border
                     border: 2px solid
                     animation: colors 8s infinite
+                    z-index: 5
                     &.glow
                         filter: url(#glow)
         .top

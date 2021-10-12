@@ -7,6 +7,7 @@
             .screen.grid
             .screen.border
             .screen.border.glow
+            .screen.background
             Towers
         .bottom
             Stadium
@@ -43,14 +44,26 @@ export default {
             background-size: 100% 100%
             &.shadow
                 background-image: url('~assets/img/screen-shadow.png')
+                z-index: 3
             &.grid
-                background-image: url('~assets/img/screen-grid-dark.png')
+                background-image: url('~assets/img/screen-grid-dark2.png')
                 background-size: 65%
+                opacity: 0.5
+                z-index: 2
+            &.background
+                background-image: url(~assets/img/screen-1.jpg)
+                background-size: 150%
+                background-position: 0 25%
+                opacity: 0.75
+                z-index: 1
             &.border
                 border: 2px solid
                 animation: colors 8s infinite
+                z-index: 2
+                opacity: 0.5
                 &.glow
                     filter: url(#glow)
+                    opacity: 1
     .top
         grid-area: 1 / 2 / 2 / 3
         position: relative

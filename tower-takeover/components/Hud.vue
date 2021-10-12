@@ -160,7 +160,12 @@ export default {
                 scale: 1.4,
                 duration: 1.5,
                 ease: 'power2.inOut',
-            })
+            }),
+                gsap.to('.stadium-screen .title', {
+                    top: '-10%',
+                    duration: 1.5,
+                    ease: 'power2.inOut',
+                })
             this.$store.commit('toggleFlash')
         },
         stepOut() {
