@@ -14,7 +14,7 @@ import gsap from 'gsap'
 import { mapState } from 'vuex'
 export default {
     mounted() {
-        this.preloadImages(['crowd-far.png'])
+        this.preloadImages(['crowd-far.png', 'bg-blue.jpg', 'title-top.png'])
         this.fadeIn()
     },
     computed: { ...mapState(['view']) },

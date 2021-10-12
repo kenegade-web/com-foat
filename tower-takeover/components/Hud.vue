@@ -57,7 +57,7 @@ export default {
                 : this.view === 'select'
                 ? this.selectOut(val)
                 : val === 'next-category'
-                ? this.handleView('next-select') && this.handleNext()
+                ? this.handleView('next-select')
                 : null
         },
         handleAnswer(event) {
@@ -162,7 +162,7 @@ export default {
                 ease: 'power2.inOut',
             }),
                 gsap.to('.stadium-screen .title', {
-                    top: '-10%',
+                    y: '-6%',
                     duration: 1.5,
                     ease: 'power2.inOut',
                 })
@@ -303,7 +303,7 @@ export default {
                 border-color: $x-green
         &.category-5
             button
-                border-color: $x-blue
+                border-color: $x-yellow
         &.letter
             max-width: 330px
             button
