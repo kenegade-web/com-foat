@@ -18,7 +18,7 @@ export const state = () => ({
   currentScore: 0,
   levels: ['easy', 'medium', 'hard'],
   levelProgress: 0,
-  categoryComplete: [1, 2, 3, 4],
+  categoryComplete: [],
   categoryIncomplete: [],
   randomIndex: 0,
   freeze: false,

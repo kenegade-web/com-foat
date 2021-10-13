@@ -150,7 +150,10 @@ export default {
                 ...this.categoryIncomplete,
             ].sort()
             const allCategories = [1, 2, 3, 4, 5]
-            if (allComplete.every((n) => allCategories.includes(n))) {
+            if (
+                allComplete === 5 &&
+                allComplete.every((n) => allCategories.includes(n))
+            ) {
                 this.handleView('next-result')
             } else {
                 this.handleView('next-category')
