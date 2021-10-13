@@ -173,6 +173,7 @@ export default {
             max-width: 90%
             max-height: 100%
             padding: 0 4rem
+            z-index: 100
             > .option
                 display: flex
                 justify-content: space-around

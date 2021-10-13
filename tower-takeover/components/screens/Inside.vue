@@ -111,7 +111,7 @@ export default {
                 &.title
                     font-size: 5rem
                     margin-top: 2.5rem
-                    z-index: 9
+                    z-index: 13
                 &.border
                     border: 2px solid
                     animation: colors 8s infinite

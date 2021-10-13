@@ -13,7 +13,7 @@
         #tower-shape
             svg
                 use(xlink:href='#tower')
-    .category-1
+    .category-1.left_1
         +tower
     .category-2
         +tower
@@ -129,6 +129,7 @@ export default {
     filter: url(#glow)
     animation: glowFade 4s infinite
     z-index: 12
+
 #beams-shape
     position: absolute
     height: 100%
