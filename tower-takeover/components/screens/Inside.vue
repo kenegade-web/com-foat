@@ -3,6 +3,8 @@
     transition(name='fade')
         HowTo(v-show='view === "howto"')
     transition(name='fade')
+        Result(v-show='showResult')
+    transition(name='fade')
         Info
     .view
         .center
@@ -27,7 +29,7 @@
             img(v-else, src='~assets/img/crowd-close.png')
         .side.left
         .side.right
-        .backdrop(v-show='view === "howto"')
+        .backdrop(v-show='view === "howto" || showResult')
 </template>
 
 <script>
@@ -38,7 +40,9 @@ export default {
         this.removeColor()
         this.screenScroll()
     },
-    computed: { ...mapState(['view', 'currentCategory', 'showInfo']) },
+    computed: {
+        ...mapState(['view', 'currentCategory', 'showInfo', 'showResult']),
+    },
     methods: {
         removeColor() {
             gsap.to('.inside-screen #beams-shape svg', {

@@ -69,10 +69,12 @@ export default {
                                     this.categories.indexOf(`category-${n}`)
                                 ],
                             onComplete: () => {
-                                const btn = document.querySelector(
-                                    `.category-${n} button.select`
-                                )
-                                btn.classList.add('freeze')
+                                if (this.view === 'select') {
+                                    const btn = document.querySelector(
+                                        `.category-${n} button.select`
+                                    )
+                                    btn.classList.add('freeze')
+                                }
                             },
                         }
                     )
@@ -85,10 +87,12 @@ export default {
                             borderColor: 'gray',
                             color: 'gray',
                             onComplete: () => {
-                                const btn = document.querySelector(
-                                    `.category-${n} button.select`
-                                )
-                                btn.classList.add('freeze')
+                                if (this.view === 'select') {
+                                    const btn = document.querySelector(
+                                        `.category-${n} button.select`
+                                    )
+                                    btn.classList.add('freeze')
+                                }
                             },
                         }
                     ),

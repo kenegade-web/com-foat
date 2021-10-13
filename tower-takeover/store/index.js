@@ -18,7 +18,7 @@ export const state = () => ({
   currentScore: 0,
   levels: ['easy', 'medium', 'hard'],
   levelProgress: 0,
-  categoryComplete: [],
+  categoryComplete: [1, 2, 3, 4],
   categoryIncomplete: [],
   randomIndex: 0,
   freeze: false,
@@ -26,6 +26,7 @@ export const state = () => ({
   showInfo: false,
   playLights: false,
   showFlash: true,
+  showResult: false,
 })
 
 export const getters = {
@@ -60,12 +61,24 @@ export const mutations = {
     state.levelProgress < 3 ? state.levelProgress++ : (state.levelProgress = 0)
   },
   handleProgress(state) {
-    if (state.currentLevel === 3 && state.levelProgress < 3) {
+    if (
+      state.currentLevel === 3 &&
+      state.levelProgress < 3 &&
+      !state.categoryIncomplete.includes(
+        state.categories.indexOf(state.currentCategory) + 1
+      )
+    ) {
       state.categoryIncomplete = [
         ...state.categoryIncomplete,
         state.categories.indexOf(state.currentCategory) + 1,
       ]
-    } else if (state.currentLevel === 3 && state.levelProgress === 3) {
+    } else if (
+      state.currentLevel === 3 &&
+      state.levelProgress === 3 &&
+      !state.categoryComplete.includes(
+        state.categories.indexOf(state.currentCategory) + 1
+      )
+    ) {
       state.categoryComplete = [
         ...state.categoryComplete,
         state.categories.indexOf(state.currentCategory) + 1,
@@ -103,6 +116,11 @@ export const mutations = {
         state.view = 'select'
         state.showResponse = false
         state.currentLevel = 0
+        break
+      case 'next-result':
+        state.view = 'select'
+        state.showResponse = false
+        state.showResult = true
         break
       case 'category-1':
         state.view = 'question'

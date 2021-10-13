@@ -38,6 +38,8 @@ export default {
             'view',
             'currentCategory',
             'currentQuestion',
+            'categoryComplete',
+            'categoryIncomplete',
             'currentLevel',
             'freeze',
             'showResponse',
@@ -49,17 +51,17 @@ export default {
     methods: {
         handleButton(val) {
             this.view === 'start'
-                ? (this.zoomIn(), this.handleAudio('play','music'))
+                ? (this.zoomIn(), this.handleAudio('play', 'music'))
                 : this.view === 'intro'
                 ? this.handleView('next-howto')
                 : this.view === 'howto'
-                ? (this.handleAudio('volume-down','music'), this.stepOut())
+                ? (this.handleAudio('volume-down', 'music'), this.stepOut())
                 : this.view === 'select'
-                ? (this.selectOut(val), this.handleAudio('play','fly_in'))
+                ? (this.selectOut(val), this.handleAudio('play', 'fly_in'))
                 : val === 'next-category'
                 ? this.nextCategory()
                 : null
-                //play audio
+            //play audio
         },
         handleAnswer(event) {
             const el = event.target
@@ -78,9 +80,9 @@ export default {
                 // diable button
                 this.$store.commit('toggleFreeze')
                 //play audio
-                this.handleAudio('play','correct')
+                this.handleAudio('play', 'correct')
                 setTimeout(() => {
-                  // stop animate
+                    // stop animate
                     el.classList.remove('correct')
                     option.classList.remove('correct')
                     glow.classList.remove('correct')
@@ -90,7 +92,7 @@ export default {
                 }, 2000)
                 this.$store.commit('handleAnswer')
                 //play audio
-              this.handleAudio('play','correct')
+                this.handleAudio('play', 'correct')
             }
 
             // // Incorrect
@@ -112,7 +114,7 @@ export default {
                     this.$store.commit('toggleFreeze')
                 }, 2000)
                 //play audio
-                this.handleAudio('play','incorrect')
+                this.handleAudio('play', 'incorrect')
             }
 
             setTimeout(() => {
@@ -141,11 +143,25 @@ export default {
         },
         nextCategory() {
             this.$store.commit('handleProgress')
-            this.handleView('next-category')
+            // TODO: check for final result
+
+            const allComplete = [
+                ...this.categoryComplete,
+                ...this.categoryIncomplete,
+            ].sort()
+            const allCategories = [1, 2, 3, 4, 5]
+            if (allComplete.every((n) => allCategories.includes(n))) {
+                this.handleView('next-result')
+            } else {
+                this.handleView('next-category')
+            }
         },
-        handleAudio(mode, id){
-          console.log('mode:' + mode + "; id: "+ id)
-          this.$store.dispatch('audio/handleAudio', {mode:mode, audioId:id})
+        handleAudio(mode, id) {
+            console.log('mode:' + mode + '; id: ' + id)
+            this.$store.dispatch('audio/handleAudio', {
+                mode: mode,
+                audioId: id,
+            })
         },
         zoomIn() {
             this.$store.commit('toggleFreeze')
@@ -235,8 +251,7 @@ export default {
                                 })
                         })
                     }, 500)
-                      this.handleAudio('play','button_light_up')
-
+                    this.handleAudio('play', 'button_light_up')
                 },
             }),
                 gsap.to('.howto-screen .title', {
