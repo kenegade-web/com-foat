@@ -20,6 +20,7 @@ export const state = () => ({
   levelProgress: 0,
   categoryComplete: [],
   categoryIncomplete: [],
+  result: '',
   randomIndex: 0,
   freeze: false,
   showResponse: false,
@@ -31,6 +32,7 @@ export const state = () => ({
 
 export const getters = {
   categories: (state) => state.data.categories,
+  results: (state) => state.questions.results,
 }
 
 export const mutations = {
@@ -86,6 +88,14 @@ export const mutations = {
     }
     state.levelProgress < 3 ? state.levelProgress++ : (state.levelProgress = 0)
   },
+  handleResult(state, val) {
+    state.result = val
+  },
+  handleRestart(state) {
+    state.view = 'start'
+    state.result = false
+    // todo: clear state etc
+  },
   toggleResponse(state) {
     state.showResponse = !state.showResponse
   },
@@ -116,6 +126,7 @@ export const mutations = {
         state.view = 'select'
         state.showResponse = false
         state.currentLevel = 0
+        state.levelProgress = 0
         break
       case 'next-result':
         state.view = 'select'
@@ -162,6 +173,8 @@ export const actions = {
   },
   handleAnswer: ({ commit }) => commit('handleAnswer'),
   handleProgress: ({ commit }) => commit('handleProgress'),
+  handleResult: ({ commit }) => commit('handleResult', val),
+  handleRestart: ({ commit }) => commit('handleRestart'),
   randomizer: ({ commit }) => commit('randomizeIndex'),
   toggleFreeze: ({ commit }) => commit('toggleFreeze'),
   toggleResponse: ({ commit }) => commit('toggleResponse'),

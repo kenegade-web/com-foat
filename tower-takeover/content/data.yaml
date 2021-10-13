@@ -9,6 +9,7 @@ letterArray:
   - B
   - C
   - D
+
 questions:
   category-1:
     title: Mobile Plan
@@ -625,3 +626,14 @@ questions:
       - Be sure to let customers know about all the ways they can save when they switch to Xfinity Mobile.
       - You can transfer a number from a previous carrier or get a new number through Xfinity Mobile My Account.
       - When transferring service, we accept phone numbers from all carriers.
+  results:
+    win:
+      title: Tower Takeover
+      head: You Took Over Every Tower!
+      subhead: You earned 300 miles! Great job – those towers (and our competitors) can’t stand up to your mighty Xfinity Mobile knowledge.
+      button: Play Again
+    lose:
+      title: Tower Takeover
+      head: You Earned <span class='miles'></span> Miles!
+      subhead: Not bad, but did you know you can earn up to 300 miles? Brush up on your XM knowledge, and see if you can take over every tower. Good luck!
+      button: Play Again

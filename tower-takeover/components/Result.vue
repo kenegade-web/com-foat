@@ -1,11 +1,22 @@
 <template lang='pug'>
 .result-screen
     div
-        p Result Works!
+        h1 {{ data[result].title }}
+        h3(v-html='data[result].head')
+        p {{ data[result].subhead }}
+        button(@click='handleRestart()') {{ data[result].button }}
 </template>
 
 <script>
-export default {}
+import { mapState, mapGetters } from 'vuex'
+export default {
+    computed: { ...mapState(['result']), ...mapGetters({ data: 'results' }) },
+    methods: {
+        handleRestart() {
+            this.$store.commit('handleRestart')
+        },
+    },
+}
 </script>
 
 <style lang='sass' scoped>
@@ -16,11 +27,30 @@ export default {}
     z-index: 19
     div
         @include flex-center
+        flex-direction: column
         width: 50%
-        height: 50%
+        padding: 4rem
         background: $tt-blue
         border: 3px solid
         border-radius: 12px
-    p
-        color: $tt-white
+        > *
+            margin-bottom: 2rem
+        h1
+            font-size: 4rem
+            text-transform: uppercase
+        h3
+            font-size: 2.25rem
+            text-transform: uppercase
+        p
+            font-size: 1.5rem
+        button
+            border: 6px solid
+            text-transform: uppercase
+            border-radius: 50px
+            padding: 1rem 2.5rem 0.6rem 2.5rem
+            margin-top: 2rem
+            margin-bottom: 0.5rem
+            font-size: 2rem
+            background: rgb(0 15 30 / 15%)
+            z-index: 10
 </style>

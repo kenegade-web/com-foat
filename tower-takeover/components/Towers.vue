@@ -138,13 +138,13 @@ export default {
     height: 100%
     filter: url(#glow2)
     opacity: 0.35
-    z-index: 6
+    z-index: 5
     svg
         fill: $tt-white
 #tower-shape
     position: absolute
     height: 100%
-    z-index: 6
+    z-index: 5
     svg
         fill: $tt-white
 .category-1

@@ -3,7 +3,7 @@
     transition(name='fade')
         HowTo(v-show='view === "howto"')
     transition(name='fade')
-        Result(v-show='showResult')
+        Result(v-if='showResult')
     transition(name='fade')
         Info
     .view

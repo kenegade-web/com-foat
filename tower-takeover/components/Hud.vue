@@ -151,9 +151,16 @@ export default {
             ].sort()
             const allCategories = [1, 2, 3, 4, 5]
             if (
-                allComplete === 5 &&
+                allComplete.length === 5 &&
                 allComplete.every((n) => allCategories.includes(n))
             ) {
+                this.$store.commit('handleResult', 'win')
+                this.handleView('next-result')
+            } else if (
+                allComplete.length !== 5 &&
+                !allComplete.every((n) => allCategories.includes(n))
+            ) {
+                this.$store.commit('handleResult', 'lose')
                 this.handleView('next-result')
             } else {
                 this.handleView('next-category')
