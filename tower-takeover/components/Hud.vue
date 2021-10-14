@@ -120,7 +120,6 @@ export default {
             setTimeout(() => {
                 if (this.currentLevel === 3) {
                     this.$store.commit('handleProgress')
-                    this.$store.commit('toggleFreeze')
                     this.$store.commit('handleView', 'next-select')
                     this.$store.commit('toggleInfo')
                     this.$store.commit('toggleResponse')
