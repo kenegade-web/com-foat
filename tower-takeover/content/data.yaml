@@ -630,10 +630,12 @@ questions:
     win:
       title: Tower Takeover
       head: You Took Over Every Tower!
-      subhead: You earned 300 miles! Great job – those towers (and our competitors) can’t stand up to your mighty Xfinity Mobile knowledge.
+      score: You Earned
+      subhead: Miles! Great job – those towers (and our competitors) can’t stand up to your mighty Xfinity Mobile knowledge.
       button: Play Again
     lose:
       title: Tower Takeover
-      head: You Earned <span class='miles'></span> Miles!
+      score: You Earned
+      head: Miles!
       subhead: Not bad, but did you know you can earn up to 300 miles? Brush up on your XM knowledge, and see if you can take over every tower. Good luck!
       button: Play Again

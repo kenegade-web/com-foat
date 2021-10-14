@@ -36,11 +36,20 @@ export default {
     methods: {
         slideInfo(val) {
             console.log(val)
+            gsap.set('.button button.category', {
+                opacity: 0,
+            })
             let down = gsap.to('.info-screen', {
-                top: '-30%',
+                top: '-24%',
                 duration: 2.25,
+                delay: 1,
                 ease: 'back.out',
-                onComplete: () => this.$store.commit('toggleFreeze'),
+                onComplete: () => {
+                    gsap.to('.button button.category', {
+                        opacity: 1,
+                    })
+                    this.$store.commit('toggleFreeze')
+                },
             })
             let up = gsap.to('.info-screen', {
                 top: '-100%',

@@ -36,6 +36,7 @@ export default {
         ...mapState([
             'categoryComplete',
             'categoryIncomplete',
+            'showInfo',
             'categories',
             'colors',
             'view',
@@ -46,6 +47,9 @@ export default {
             this.status()
         },
         categoryIncomplete() {
+            this.status()
+        },
+        showInfo() {
             this.status()
         },
     },
