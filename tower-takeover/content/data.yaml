@@ -9,7 +9,6 @@ letterArray:
   - B
   - C
   - D
-
 questions:
   category-1:
     title: Mobile Plan
@@ -338,7 +337,7 @@ questions:
         correct: 0
         result: Xfinity WiFi is included at no additional charge for all Xfinity Mobile customers, as well as eligible* Xfinity Internet customers.
     hard:
-      - text: Even with their low-cost options Verizon is still priced higher than XfinityMobile.
+      - text: Even with their low-cost options Verizon is still priced higher than Xfinity Mobile.
         options:
           - True
           - False

@@ -17,6 +17,10 @@ export default {
     methods: {
         handleRestart() {
             this.$store.commit('handleRestart')
+            this.$store.dispatch('audio/handleAudio', {
+                mode: 'stop',
+                audioId: 'music',
+            })
         },
     },
 }
