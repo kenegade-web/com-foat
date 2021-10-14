@@ -1,6 +1,6 @@
 <template lang='pug'>
 .hud-screen(:class='{ freeze }')
-    template(v-if='view === "select"')
+    template(v-if='view === "select" && !showInfo')
         .button(
             v-for='(category, i) in data.categories',
             :class='`category-${i + 1}`'
@@ -18,10 +18,10 @@
         .button.main
             button(@click='handleNext()') Next Question
             button.glow Next Question
-    template(v-else-if='view === "question" && showResponse && showInfo')
+    template(v-else-if='view === "select" && showResponse && showInfo')
         .button.main
-            button(@click='handleButton("next-category")') Choose Category
-            button.glow Choose Category
+            button.category(@click='handleButton("next-category")') Choose Category
+            button.category.glow Choose Category
     template(v-else)
         .button.main
             button(@click='handleButton') Take the Towers
@@ -119,9 +119,12 @@ export default {
 
             setTimeout(() => {
                 if (this.currentLevel === 3) {
+                    this.$store.commit('handleProgress')
                     this.$store.commit('toggleFreeze')
+                    this.$store.commit('handleView', 'next-select')
                     this.$store.commit('toggleInfo')
                     this.$store.commit('toggleResponse')
+                    this.nextCategory()
                 } else {
                     this.$store.commit('toggleResponse')
                 }
@@ -142,24 +145,17 @@ export default {
             }
         },
         nextCategory() {
-            this.$store.commit('handleProgress')
-            // TODO: check for final result
-
             const allComplete = [
                 ...this.categoryComplete,
                 ...this.categoryIncomplete,
             ].sort()
+            const complete = [...this.categoryComplete].sort()
             const allCategories = [1, 2, 3, 4, 5]
-            if (
-                allComplete.length === 5 &&
-                allComplete.every((n) => allCategories.includes(n))
-            ) {
+            console.log(allComplete)
+            if (allComplete.length === 5 && complete.length === 5) {
                 this.$store.commit('handleResult', 'win')
                 this.handleView('next-result')
-            } else if (
-                allComplete.length !== 5 &&
-                !allComplete.every((n) => allCategories.includes(n))
-            ) {
+            } else if (allComplete.length === 5 && complete.length !== 5) {
                 this.$store.commit('handleResult', 'lose')
                 this.handleView('next-result')
             } else {
@@ -218,7 +214,6 @@ export default {
         stepOut() {
             const categories = this.categories
             const colors = this.colors
-
             this.$store.commit('toggleFreeze')
             gsap.to('.howto-screen .step', {
                 opacity: 0,

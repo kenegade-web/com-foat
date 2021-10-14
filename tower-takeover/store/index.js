@@ -18,7 +18,7 @@ export const state = () => ({
   currentScore: 0,
   levels: ['easy', 'medium', 'hard'],
   levelProgress: 0,
-  categoryComplete: [],
+  categoryComplete: [5, 2, 3, 4],
   categoryIncomplete: [],
   result: '',
   randomIndex: 0,
@@ -91,11 +91,6 @@ export const mutations = {
   handleResult(state, val) {
     state.result = val
   },
-  handleRestart(state) {
-    state.view = 'start'
-    state.result = false
-    // todo: clear state etc
-  },
   toggleResponse(state) {
     state.showResponse = !state.showResponse
   },
@@ -136,22 +131,33 @@ export const mutations = {
       case 'category-1':
         state.view = 'question'
         state.currentCategory = state.categories[0]
+        state.showResponse = false
+        state.currentLevel = 0
+        state.levelProgress = 0
         break
       case 'category-2':
         state.view = 'question'
         state.currentCategory = state.categories[1]
+        state.currentLevel = 0
+        state.levelProgress = 0
         break
       case 'category-3':
         state.view = 'question'
         state.currentCategory = state.categories[2]
+        state.currentLevel = 0
+        state.levelProgress = 0
         break
       case 'category-4':
         state.view = 'question'
         state.currentCategory = state.categories[3]
+        state.currentLevel = 0
+        state.levelProgress = 0
         break
       case 'category-5':
         state.view = 'question'
         state.currentCategory = state.categories[4]
+        state.currentLevel = 0
+        state.levelProgress = 0
         break
     }
   },
@@ -162,6 +168,23 @@ export const mutations = {
   },
   toggleFreeze(state) {
     state.freeze = !state.freeze
+  },
+  handleRestart(state) {
+    state.view = 'start'
+    state.currentLevel = 0
+    state.levelProgress = 0
+    state.currentCategory = ''
+    state.categoryComplete = []
+    state.categoryIncomplete = []
+    state.result = ''
+    state.randomIndex = 0
+    state.currentQuestion = {}
+    state.freeze = false
+    state.showResponse = false
+    state.showInfo = false
+    state.playLights = true
+    state.showFlash = true
+    state.showResult = false
   },
 }
 
@@ -181,4 +204,5 @@ export const actions = {
   toggleInfo: ({ commit }) => commit('toggleInfo'),
   toggleLights: ({ commit }) => commit('toggleLights'),
   toggleFlash: ({ commit }) => commit('toggleFlash'),
+  handleRestart: ({ commit }) => commit('handeRestart'),
 }

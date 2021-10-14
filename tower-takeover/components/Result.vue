@@ -2,7 +2,7 @@
 .result-screen
     div
         h1 {{ data[result].title }}
-        h3(v-html='data[result].head')
+        h3 {{ data[result].score }} {{ result === "win" ? "300" : currentScore }} {{ data[result].head }}
         p {{ data[result].subhead }}
         button(@click='handleRestart()') {{ data[result].button }}
 </template>
@@ -10,7 +10,10 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapState(['result']), ...mapGetters({ data: 'results' }) },
+    computed: {
+        ...mapState(['result', 'currentScore']),
+        ...mapGetters({ data: 'results' }),
+    },
     methods: {
         handleRestart() {
             this.$store.commit('handleRestart')
