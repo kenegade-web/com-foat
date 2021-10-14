@@ -18,7 +18,7 @@
         .button.main
             button(@click='handleNext()') Next Question
             button.glow Next Question
-    template(v-else-if='view === "select" && showResponse && showInfo')
+    template(v-else-if='view === "select" && showInfo')
         .button.main
             button.category(@click='handleButton("next-category")') Choose Category
             button.category.glow Choose Category
@@ -120,9 +120,12 @@ export default {
             setTimeout(() => {
                 if (this.currentLevel === 3) {
                     this.$store.commit('handleProgress')
+                    this.$store.commit('toggleFreeze')
                     this.$store.commit('handleView', 'next-select')
-                    this.$store.commit('toggleInfo')
                     this.$store.commit('toggleResponse')
+                    setTimeout(() => {
+                        this.$store.commit('toggleInfo')
+                    }, 5)
                     this.nextCategory()
                 } else {
                     this.$store.commit('toggleResponse')
