@@ -73,16 +73,16 @@ questions:
         result: Save with each additional line you add to your Xfinity plan.
       - text: Mix Shared and Unlimited data options, start at $75 a month.
         options:
-          - true
-          - false
+          - True
+          - False
         correct: 1
         result: Mix and match data plans start at $15 a month and the lowest price for 1 line of Unlimited.
       - text: By the Gig Shared data starting at 1 GB for
         options:
           - $15
           - $25
-          - $60
           - $45
+          - $60
         correct: 0
         result: 1 GB for $15 per month - our lowest price.
       - text: What data options are available with Xfinity By the Gig plans?
