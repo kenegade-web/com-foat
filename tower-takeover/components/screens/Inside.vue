@@ -107,6 +107,7 @@ export default {
                     .topbar
                         width: 100%
                         height: 24%
+                        min-height: 145px
                         background-color: $x-purple
                 &.title
                     font-size: 5rem
