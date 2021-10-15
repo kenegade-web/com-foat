@@ -18,6 +18,8 @@
             transition(name='fade')
                 .screen.title(v-show='view === "select"') Choose Your Tower
             transition(name='fade')
+                .screen.below(v-show='view === "select"') See How We Stack Up Against the Competition
+            transition(name='fade')
                 Towers(v-if='view !== "question"')
                 ScreensQuestion(v-else)
         .top
@@ -108,11 +110,32 @@ export default {
                         width: 100%
                         height: 24%
                         min-height: 145px
+                        font-size: 2.25rem
                         background-color: $x-purple
                 &.title
-                    font-size: 5rem
-                    margin-top: 2.5rem
+                    @include flex-center
+                    width: 100%
+                    height: 24%
+                    min-height: 145px
+                    font-size: 4.25rem
+                    top: 0
                     z-index: 13
+                &.below
+                    @include flex-center
+                    @include x-font
+                    width: 100%
+                    top: 24%
+                    height: 80px
+                    padding-top: 10px
+                    letter-spacing: 1px
+                    font-size: 2.25rem
+                    text-transform: uppercase
+                    font-weight: 400
+                    background: transparentize($x-blue, 0.85)
+                    z-index: 13
+                    span
+                        @include x-font-bold
+                        font-size: 2.75rem
                 &.border
                     border: 2px solid
                     animation: colors 8s infinite

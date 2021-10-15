@@ -149,6 +149,8 @@ export default {
             z-index: 12
         .background
             @include full
+            @include flex-center
+            flex-direction: column
             background: transparentize($tt-white, 0.2)
             z-index: 2
     .bottom
