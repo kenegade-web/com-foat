@@ -108,15 +108,13 @@ export default {
                     opacity: 0.75
                     .topbar
                         width: 100%
-                        height: 24%
-                        min-height: 145px
+                        height: 145px
                         font-size: 2.25rem
                         background-color: $x-purple
                 &.title
                     @include flex-center
                     width: 100%
-                    height: 24%
-                    min-height: 145px
+                    height: 145px
                     font-size: 4.25rem
                     top: 0
                     z-index: 13
@@ -124,7 +122,7 @@ export default {
                     @include flex-center
                     @include x-font
                     width: 100%
-                    top: 24%
+                    top: 145px
                     height: 80px
                     padding-top: 10px
                     letter-spacing: 1px
@@ -194,4 +192,7 @@ export default {
         background: transparentize(darken($tt-blue, 8%), 0.35)
         top: 0
         z-index: 14
+    @media (max-width:1200px)
+        .view .center .screen.below
+            height: 120px
 </style>
