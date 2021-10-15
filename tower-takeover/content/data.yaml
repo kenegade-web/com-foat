@@ -72,11 +72,11 @@ questions:
         result: Save with each additional line you add to your Xfinity plan.
       - text: Mix Shared and Unlimited data options, start at $75 a month.
         options:
-          - True
-          - False
+          - 'True'
+          - 'False'
         correct: 1
         result: Mix and match data plans start at $15 a month and the lowest price for 1 line of Unlimited.
-      - text: By the Gig Shared data starting at 1 GB for
+      - text: By the Gig Shared data starting at 1 GB for ___.
         options:
           - $15
           - $25
@@ -144,8 +144,8 @@ questions:
     easy:
       - text: WiFi Hotspot data counts against a customer’s data usage.
         options:
-          - True
-          - False
+          - 'True'
+          - 'False'
         correct: 1
         result: Xfinity Mobile Hotspots are a great tool to help customers stay connected.
       - text: Which of these is NOT a benefit of 5G?
@@ -174,15 +174,15 @@ questions:
         result: Nationwide 5G coverage to keep you connected.
       - text: Xfinity’s Coverage Checker lets customers search for coverage in specific zip codes.
         options:
-          - True
-          - False
+          - 'True'
+          - 'False'
         correct: 0
         result: You’re covered nationwide with 5G, 4G LTE, and millions of secure Xfinity WiFi hotspots.
     medium:
       - text: Xfinity Mobile customers have to pay an additional fee for 5G.
         options:
-          - True
-          - False
+          - 'True'
+          - 'False'
         correct: 1
         result: The best coverage in and out of home on the most reliable network.
       - text: T-Mobile recently merged with what other mobile carrier?
@@ -195,14 +195,14 @@ questions:
         result: Xfinity Mobile offers the most reliable nationwide 5G.
       - text: With Xfinity, customers are covered nationwide with 5G, 4G LTE, and millions of hotspots.
         options:
-          - True
-          - False
+          - 'True'
+          - 'False'
         correct: 0
         result: Nationwide coverage with 5G, 4G LTE, & millions of secure Xfinity WiFi hotspots.
       - text: Hotspot usage counts against the monthly data usage allowance.
         options:
-          - True
-          - False
+          - 'True'
+          - 'False'
         correct: 1
         result: Hotspot usage doesn’t count against the monthly data usage allowance for Xfinity Internet customers.
       - text: When in range of a hotspot, look for these network names.
@@ -216,8 +216,8 @@ questions:
     hard:
       - text: Xfinity currently has over 40 million secure WiFi hotspots.
         options:
-          - True
-          - False
+          - 'True'
+          - 'False'
         correct: 1
         result: Over 20 million secure Xfinity WiFi hotspots to save money on data.
       - text: Unlimited is available on any Xfinity Mobile line, whether customers have a phone or ______.
@@ -232,7 +232,7 @@ questions:
         options:
           - GSM
           - CDMA
-          - 5g
+          - 5G
           - LTE
         correct: 0
         result: In the US, Verizon, US Cellular, and the old Sprint network (now owned by T-Mobile) use CDMA. AT&T and T-Mobile use GSM. Most of the rest of the world uses GSM.
@@ -250,11 +250,11 @@ questions:
           - Mobile Virtual Network Operator
           - Mobile Visual Network Operator
           - Mobile Virtual Net Operator
-        correct: 3
+        correct: 1
         result: Verizon’s 5G and 4G LTE network, plus access to more than 20 million Xfinity Wi-Fi hotspots.
     facttitle: Mobile Might!
     facts:
-      - Xfinity Mobile has the best customer service rating among full-service Mobile Virtual network Operators.
+      - Xfinity Mobile has the best customer service rating among full-service mobile virtual network operators.
       - 'Xfinity Mobile customers connect to the most reliable [5G] network nationwide.'
       - Xfinity Mobile Hotspots are a great tool to help customers stay connected.
       - Key benefits of 5G include smoother steaming and faster downloads.
@@ -265,26 +265,26 @@ questions:
         options:
           - XM has Unlimited for $30/mo.
           - 'Fast, most reliable network'
-          - 5G included-no additional cost
+          - 5G included – no additional cost
           - All of the above
         correct: 3
         result: Switch for $0 with no activation or phone line access fees
       - text: Xfinity Mobile's network includes millions of secure WiFi hotspots.
         options:
-          - True
-          - False
+          - 'True'
+          - 'False'
         correct: 0
         result: Hotspots allow you to not use data from your mobile plan.
       - text: The more Unlimited lines on a customer’s account, the lower their monthlycost per line.
         options:
-          - True
-          - False
+          - 'True'
+          - 'False'
         correct: 0
         result: Get Unlimited 5G for $30/mo per line when you get four lines with our new plan pricing.
       - text: Xfinity Mobile offers customers the new iPhone 12.
         options:
-          - True
-          - False
+          - 'True'
+          - 'False'
         correct: 0
         result: Xfinity Mobile is selling the 5G-compatible Apple iPhone 12 as well as several 5G Android phones.
       - text: Can anyone get Xfinity Mobile?
@@ -312,7 +312,7 @@ questions:
           - On weekends
         correct: 1
         result: Switch between Unlimited and By the Gig data anytime and only pay for whatyou need.
-      - text: AT&T, Verizon, and T-Mobile charge activation fees. Does Xfinity also chargea an activation fee?
+      - text: AT&T, Verizon, and T-Mobile charge activation fees. Does Xfinity also charge an activation fee?
         options:
           - Yes
           - No
@@ -339,8 +339,8 @@ questions:
     hard:
       - text: Even with their low-cost options Verizon is still priced higher than Xfinity Mobile.
         options:
-          - True
-          - False
+          - 'True'
+          - 'False'
         correct: 0
         result: Save with Xfinity Mobile plans.
       - text: Xfinity Mobile prices are lower than ______.
@@ -351,10 +351,10 @@ questions:
           - AT&T, T-Mobile & Comcast
         correct: 2
         result: Get the best value when you add Unlimited lines with Xfinity Mobile.
-      - text: A customer just buy Xfinity hotspot.
+      - text: A customer can just buy Xfinity hotspot.
         options:
-          - True
-          - False
+          - 'True'
+          - 'False'
         correct: 0
         result: There's no need to purchase separate wireless coverage for every device in your home when Comcast offers a comprehensive service with Xfinity Internet.
       - text: Is there a cap on Xfinity hotspot?
@@ -408,21 +408,21 @@ questions:
         result: Xfinity has lower pricing no matter how many lines you need on your plan.
       - text: If a customer cancels Xfinity Internet Service, they can keep using Xfinity Mobile.
         options:
-          - True
-          - False
+          - 'True'
+          - 'False'
         correct: 0
         result: 'Yes, you can keep using Xfinity Mobile if you cancel Xfinity Internet. A $25 per line monthly charge applies if at least one of the following post-pay subscriptions are not maintained on the account: Xfinity TV, Internet or Voice service.'
       - text: Xfinity Mobile does not charge an activation fee.
         options:
-          - True
-          - False
+          - 'True'
+          - 'False'
         correct: 0
         result: There is no fee to switch to Xfinity Mobile.
     medium:
       - text: Xfinity Mobile does not charge an activation fee.
         options:
-          - True
-          - False
+          - 'True'
+          - 'False'
         correct: 0
         result: There is no fee to switch to Xfinity Mobile.
       - text: 'Bringing your own device includes many perks like:'
@@ -451,12 +451,12 @@ questions:
         result: If you go over your chosen amount, just keep using data at an additional $15/GB or adjust your minimum shared data.
       - text: Xfinity Mobile requires Xfinity Internet.
         options:
-          - True
-          - False
+          - 'True'
+          - 'False'
         correct: 0
         result: Xfinity Mobile is available to Xfinity Internet customers.
     hard:
-      - text: Xfinity Mobile was named #1 in all of the following EXCEPT…
+      - text: 'Xfinity Mobile was named #1 in all of the following EXCEPT…'
         options:
           - Value
           - Call Quality
@@ -474,8 +474,8 @@ questions:
         result: Switching to Xfinity Mobile can save you money.
       - text: Most iPhones, Galaxy phones, and Pixels are compatible with Xfinity Mobile.
         options:
-          - True
-          - False
+          - 'True'
+          - 'False'
         correct: 0
         result: Switch to Xfinity Mobile with the Bring Your Own Phone option.
       - text: Should I use my private WiFi network or Xfinity WiFi when I am at home?
@@ -527,7 +527,7 @@ questions:
           - Text store
         correct: 0
         result: You can switch between Unlimited and By the Gig in your account. If you have By the Gig, you can also change to a different shared data amount when your needs change.
-      - text: Whats the Unlimited cost if a customers has 4 lines with XM?
+      - text: "What's the Unlimited cost if a customers has 4 lines with XM?"
         options:
           - $45
           - $80
@@ -537,8 +537,8 @@ questions:
         result: Unlimited data starts at just $45/line per month, and you can have four lines of Unlimited data for just $120 per month – the best value available. Each additional line after the first four is just $20 per month.
       - text: There are no term contracts or credit checks on a customer’s first two lines.
         options:
-          - True
-          - False
+          - 'True'
+          - 'False'
         correct: 0
         result: There are no term contracts or credit check on your first two lines.
     medium:
@@ -552,8 +552,8 @@ questions:
         result: Simply use the Xfinity Mobile App to add a Global Travel Pass before your next trip.
       - text: By the Gig plans provide HD quality resolution for video streaming.
         options:
-          - True
-          - False
+          - 'True'
+          - 'False'
         correct: 0
         result: Includes high-definition streaming (720p on phones and 1080p on tablets) and 4G LTE personal hotspots.
       - text: Xfinity Mobile customers may get a maximum of 10 lines on a phone, watch, or a _____.
@@ -581,7 +581,7 @@ questions:
         correct: 2
         result: Whether you're transferring a number from your previous carrier or getting a new number, we've made the activation process simpleand you can do it all online, using Xfinity Mobile My Account.
     hard:
-      - text: Xfinity is rated #1 in customer satisfaction and _______.
+      - text: 'Xfinity is rated #1 in customer satisfaction and _______.'
         options:
           - Value
           - Mobile phone options
@@ -615,13 +615,13 @@ questions:
         result: Tablets are eligible for By the Gig data and Unlimited data.
       - text: A customer cannot transfer their old number to Xfinity Mobile.
         options:
-          - True
-          - False
+          - 'True'
+          - 'False'
         correct: 1
         result: We accept phone numbers from all carriers.
     facttitle: Bring The X-Factor
     facts:
-      - Xfinity Mobile was rated #1 in network Quality and Reliability!
+      - 'Xfinity Mobile was rated #1 in network Quality and Reliability!'
       - Be sure to let customers know about all the ways they can save when they switch to Xfinity Mobile.
       - You can transfer a number from a previous carrier or get a new number through Xfinity Mobile My Account.
       - When transferring service, we accept phone numbers from all carriers.
@@ -630,11 +630,12 @@ questions:
       title: Tower Takeover
       head: You Took Over Every Tower!
       score: You Earned
-      subhead: Miles! Great job – those towers (and our competitors) can’t stand up to your mighty Xfinity Mobile knowledge.
+      score2: Miles!
+      subhead: Great job – those towers (and our competitors) can’t stand up to your mighty Xfinity Mobile knowledge.
       button: Play Again
     lose:
       title: Tower Takeover
+      head:
       score: You Earned
-      head: Miles!
-      subhead: Not bad, but did you know you can earn up to 300 miles? Brush up on your XM knowledge, and see if you can take over every tower. Good luck!
+      subhead: Miles! Not bad, but did you know you can earn up to 300 miles? Brush up on your XM knowledge, and see if you can take over every tower. Good luck!
       button: Play Again

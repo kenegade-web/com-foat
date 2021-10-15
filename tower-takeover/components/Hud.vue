@@ -381,4 +381,19 @@ export default {
                 padding: 1rem 2.5rem 0.8rem 2.5rem
                 font-size: 2rem
                 width: auto
+
+@media (max-width: 1370px)
+    .hud-screen .button
+        max-width: 255px
+        button
+            width: 230px
+            font-size: 1.15rem
+@media (max-width: 1270px)
+    .hud-screen
+        height: 250px
+        padding-bottom: 50px
+@media (max-width: 768px)
+    .hud-screen
+        height: 335px
+        padding-bottom: 50px
 </style>

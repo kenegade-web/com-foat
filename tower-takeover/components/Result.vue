@@ -1,10 +1,15 @@
 <template lang='pug'>
 .result-screen
-    div
-        h1 {{ data[result].title }}
-        h3 {{ data[result].score }} {{ result === "win" ? "300" : currentScore }} {{ data[result].head }}
-        p {{ data[result].subhead }}
-        button(@click='handleRestart()') {{ data[result].button }}
+    div(v-if='result === "win"')
+        h1 Tower Takeover
+        h3 You Took Over Every Tower!
+        p You earned 300 MILES! Great job – those towers (and our competitors) can’t stand up to your mighty Xfinity Mobile knowledge.
+        button(@click='handleRestart()') Play Again
+    div(v-if='result === "lose"')
+        h1 Tower Takeover
+        h3 You Earned {{ currentScore }} Miles!
+        p Not bad, but did you know you can earn up to 300 miles? Brush up on your XM knowledge, and see if you can take over every tower. Good luck!
+        button(@click='handleRestart()') Play Again
 </template>
 
 <script>

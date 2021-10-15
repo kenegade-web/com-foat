@@ -3,23 +3,23 @@
     .background
         img(
             v-show='currentCategory === "category-1"',
-            src='~/assets/img/fact-1.png'
+            src=`~/assets/img/fact-1-${((Math.random() * 4) | 0) + 1}.png`
         )
         img(
             v-show='currentCategory === "category-2"',
-            src='~/assets/img/fact-2.png'
+            src=`~/assets/img/fact-2-${((Math.random() * 4) | 0) + 1}.png`
         )
         img(
             v-show='currentCategory === "category-3"',
-            src='~/assets/img/fact-3.png'
+            src=`~/assets/img/fact-3-${((Math.random() * 4) | 0) + 1}.png`
         )
         img(
             v-show='currentCategory === "category-4"',
-            src='~/assets/img/fact-4.png'
+            src=`~/assets/img/fact-4-${((Math.random() * 4) | 0) + 1}.png`
         )
         img(
             v-show='currentCategory === "category-5"',
-            src='~/assets/img/fact-5.png'
+            src=`~/assets/img/fact-5-${((Math.random() * 4) | 0) + 1}.png`
         )
 </template>
 
@@ -27,7 +27,12 @@
 import { mapState } from 'vuex'
 import gsap from 'gsap'
 export default {
-    computed: { ...mapState(['showInfo', 'currentCategory']) },
+    computed: {
+        ...mapState(['showInfo', 'currentCategory']),
+        index() {
+            return (Math.random() * 5) | 0
+        },
+    },
     watch: {
         showInfo() {
             this.showInfo ? this.slideInfo('down') : this.slideInfo('up')

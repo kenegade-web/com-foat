@@ -230,4 +230,10 @@ export default {
     @include currentColorQuestion($x-green)
 .category-5
     @include currentColorQuestion($x-yellow)
+@media (max-height: 850px)
+    .question-screen .bottom
+        .question
+            font-size: 2rem
+        .options > .option
+            min-height: 100px
 </style>

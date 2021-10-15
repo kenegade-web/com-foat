@@ -173,6 +173,7 @@ export const mutations = {
     state.view = 'start'
     state.currentLevel = 0
     state.levelProgress = 0
+    state.currentScore = 0
     state.currentCategory = ''
     state.categoryComplete = []
     state.categoryIncomplete = []
