@@ -210,6 +210,6 @@ export default {
             height: 100%
         .meter
             height: 60%
-            top: 76%
+            top: 62%
             right: -8%
 </style>

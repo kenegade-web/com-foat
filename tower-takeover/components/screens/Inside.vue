@@ -215,4 +215,9 @@ export default {
             .view
                 grid-template-columns: 0 4fr 0
                 grid-template-rows: 0 minMax(1000px, 3fr) 1fr
+@media (max-height: 600px)
+    .inside-screen
+        .view
+            .center
+                top: -30%
 </style>

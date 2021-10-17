@@ -272,7 +272,7 @@ export default {
                     ease: 'circ.inOut',
                 }),
                 gsap.to('.hud-screen', {
-                    bottom: '-10px',
+                    bottom: '2%',
                     duration: 0.5,
                     delay: 0.75,
                     ease: 'circ.inOut',
@@ -292,7 +292,7 @@ export default {
                 },
             })
             gsap.to('.hud-screen', {
-                bottom: '-10px',
+                bottom: '2%',
                 duration: 0.5,
                 delay: 0.75,
                 ease: 'circ.inOut',
@@ -403,7 +403,7 @@ export default {
 @media (max-width: 745px)
     .hud-screen
         height: 30%
-        margin-bottom: 5%
+        bottom: 0
         .button.main
             top: 50%
         &.question
