@@ -203,15 +203,13 @@ export default {
     svg
         height: 68%
         margin-top: -14%
-
-// .category-1
-//     @include currentColorMeter($x-orange)
-// .category-2
-//     @include currentColorMeter($x-red)
-// .category-3
-//     @include currentColorMeter($x-purple)
-// .category-4
-//     @include currentColorMeter($x-green)
-// .category-5
-//     @include currentColorMeter($x-blue)
+@media (max-width: 745px)
+    .meter-screen
+        svg
+            width: 100%
+            height: 100%
+        .meter
+            height: 60%
+            top: 76%
+            right: -8%
 </style>

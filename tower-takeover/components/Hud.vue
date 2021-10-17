@@ -1,6 +1,6 @@
 <template lang='pug'>
-.hud-screen(:class='{ freeze }')
-    template(v-if='view === "select" && !showInfo')
+.hud-screen(:class='({ freeze }, view)')
+    template(v-if='view === "select" && !showInfo && !showResult')
         .button(
             v-for='(category, i) in data.categories',
             :class='`category-${i + 1}`'
@@ -153,7 +153,6 @@ export default {
                 ...this.categoryIncomplete,
             ].sort()
             const complete = [...this.categoryComplete].sort()
-            const allCategories = [1, 2, 3, 4, 5]
             console.log(allComplete)
             if (allComplete.length === 5 && complete.length === 5) {
                 this.$store.commit('handleResult', 'win')
@@ -191,18 +190,18 @@ export default {
                 },
             })
             gsap.to('.button.main', {
-                top: '35%',
+                bottom: '50%',
                 duration: 1.5,
                 ease: 'power2.inOut',
             })
             gsap.to('.suv', {
-                left: '-5%',
+                x: '-150%',
                 scale: 1.4,
                 duration: 1.5,
                 ease: 'power2.inOut',
             })
             gsap.to('.car', {
-                right: '-5%',
+                x: '150%',
                 scale: 1.4,
                 duration: 1.5,
                 ease: 'power2.inOut',
@@ -308,7 +307,7 @@ export default {
 
 <style lang='sass' scoped>
 .hud-screen
-    position: absolute
+    position: fixed
     max-width: 100%
     height: 200px
     bottom: 0
@@ -383,17 +382,35 @@ export default {
                 width: auto
 
 @media (max-width: 1370px)
-    .hud-screen .button
-        max-width: 255px
-        button
-            width: 230px
-            font-size: 1.15rem
+    .hud-screen
+        width: 74%
+        .button
+            max-width: 255px
+            button
+                width: 230px
+                font-size: 1.15rem
 @media (max-width: 1270px)
     .hud-screen
         height: 250px
         padding-bottom: 50px
+@media (max-width: 900px)
+    .hud-screen
+        width: 100%
 @media (max-width: 768px)
     .hud-screen
         height: 335px
         padding-bottom: 50px
+@media (max-width: 745px)
+    .hud-screen
+        height: 30%
+        margin-bottom: 5%
+        .button.main
+            top: 50%
+        &.question
+            width: 85%
+            margin-right: 25%
+            .button.letter
+                max-width: 45%
+                button
+                    width: 220px
 </style>

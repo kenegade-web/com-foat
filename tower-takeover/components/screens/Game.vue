@@ -46,4 +46,7 @@ export default {
     @include x-font-bold
     background: $tt-gray
     color: $tt-white
+    @media(max-width: 745px)
+        min-height: 1400px
+        max-height: 1400px
 </style>

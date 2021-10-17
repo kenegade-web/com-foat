@@ -62,7 +62,7 @@ export default {
                 z-index: 1
             &.border
                 border: 2px solid
-                animation: colors 8s infinite
+                // animation: colors 8s infinite
                 z-index: 2
                 opacity: 0.5
                 &.glow
@@ -82,7 +82,8 @@ export default {
             background-image: url('~assets/img/bg-blue-glow.png')
             background-size: 1014px
             filter: url(#glow2)
-            animation: glowFade3 8s infinite
+            opacity: 0.2
+            // animation: glowFade3 8s infinite
     .bottom
         grid-area: 3 / 1 / 4 / 4
         background-image: url('~assets/img/bg-stage.png')
@@ -100,7 +101,8 @@ export default {
             background-size: 1014px
             background-position: 1px 0
             filter: url(#glow2)
-            animation: glowFade3 6s infinite
+            opacity: 0.2
+            // animation: glowFade3 6s infinite
         &.left
             grid-area: 1 / 1 / 3 / 2
             background-position: 1px 0
@@ -136,5 +138,10 @@ export default {
                 background-size: 1400px
                 background-position: -1px 0px
                 filter: url(#glow2)
-                animation: glowFade3 8s infinite
+                opacity: 0.2
+                // animation: glowFade3 8s infinite
+@media (max-width: 745px)
+    .view
+        display: grid
+        grid-template-rows: 1fr 2.5fr 2.5fr
 </style>

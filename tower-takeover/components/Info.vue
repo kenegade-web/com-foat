@@ -44,6 +44,7 @@ export default {
             gsap.set('.button button.category', {
                 opacity: 0,
             })
+            gsap.set('.info-screen', { opacity: 1 })
             let down = gsap.to('.info-screen', {
                 top: '-24%',
                 duration: 2.25,
@@ -60,6 +61,9 @@ export default {
                 top: '-100%',
                 duration: 1.25,
                 ease: 'back.in',
+                onComplete: () => {
+                    gsap.set('.info-screen', { opacity: 0 })
+                },
             })
             down.pause()
             up.pause()
@@ -75,6 +79,7 @@ export default {
     color: $tt-blue()
     top: -100%
     z-index: 18
+    opacity: 0
     img
         width: 100%
 </style>

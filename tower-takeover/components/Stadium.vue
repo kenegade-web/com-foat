@@ -33,6 +33,7 @@ export default {}
     width: 100%
     height: 100%
     bottom: 0
+    left: 0
     z-index: 5
     #stadium
         position: absolute
@@ -40,23 +41,29 @@ export default {}
         height: 100%
         bottom: -10%
         z-index: 5
+        @media (max-width: 745px)
+            bottom: 0
         svg
-            fill: $tt-white
+            fill: #b4eaff
             width: 100%
             height: 100%
         &.glow
             filter: url(#glow2)
         &.flashes
             fill: red !important
+    .title img
+        width: 100%
+        object-fit: cover
+        max-height: 380px
     .suv
         position: absolute
         width: 300px
-        top: 44%
+        top: 42%
         left: 14%
     .car
         position: absolute
         width: 300px
-        top: 45%
+        top: 43%
         right: 14%
     .light
         position: absolute
@@ -75,4 +82,32 @@ export default {}
             top: -1400px
             left: -55px
             opacity: 0.25
+
+@media (max-width:1200px)
+    .stadium-screen
+        .title img
+            max-width: 1200px
+            margin: 0 auto
+        .suv
+            left: -5%
+        .car
+            right: -5%
+@media (max-width:745px)
+    .stadium-screen
+        #stadium
+            bottom: -8%
+        .title img
+            height: 325px
+        .suv
+            left: -20%
+            top: 47%
+        .car
+            right: -20%
+            top: 48%
+        .light.left
+            top: -1300px
+            left: -1300px
+        .light.right
+            top: -1300px
+            right: -1300px
 </style>

@@ -41,7 +41,7 @@ export default {
         setTimeout(() => {
             this.$store.commit('toggleLights')
         }, 3000)
-        this.stadiumlights()
+        // this.stadiumlights()
         this.sideLights()
         this.flashes()
         this.view === 'start' && this.screenScroll()
@@ -51,7 +51,6 @@ export default {
     },
     watch: {
         playLights() {
-            console.log('works!')
             let lightsLeft = gsap.to('.lights.left', {
                 rotation: '360',
                 duration: 3,
@@ -79,15 +78,6 @@ export default {
     },
     methods: {
         stadiumlights() {
-            let colors = [
-                '#e6004d',
-                '#e64f00',
-                '#ffaa00',
-                '#008558',
-                '#1f69ff',
-                '#6138f5',
-            ]
-
             let tl = gsap.timeline({
                 repeat: 5,
                 onComplete: () =>
@@ -152,10 +142,9 @@ export default {
         screenScroll() {
             gsap.to('.outside-screen .screen.background', {
                 backgroundPositionX: '100%',
-                backgroundSize: '175%',
                 duration: 18,
                 yoyo: true,
-                repeat: -1,
+                repeat: 1,
                 ease: 'none',
             })
         },
@@ -258,4 +247,8 @@ export default {
         background-image: url(~assets/img/overlay-2.png)
         background-size: cover
         z-index: 12
+@media (max-width: 745px)
+    .overlay-screen
+        .shadow
+            opacity: 0.65
 </style>

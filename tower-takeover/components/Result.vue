@@ -65,4 +65,6 @@ export default {
             font-size: 2rem
             background: rgb(0 15 30 / 15%)
             z-index: 10
+        @media (max-width:745px)
+            width: 90%
 </style>

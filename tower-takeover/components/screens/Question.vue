@@ -101,32 +101,16 @@ export default {
         @include full
         background-image: url('~assets/img/screen-cat-1.jpg')
         background-size: cover
-        &:after
-            content: ''
-            @include full
-            top: 0
-            left: 100%
         &.category-1
             background-image: url('~assets/img/screen-cat-1.jpg')
-            &:after
-                background-image: url('~assets/img/screen-cat-2.jpg')
         &.category-2
             background-image: url('~assets/img/screen-cat-2.jpg')
-            &:after
-                background-image: url('~assets/img/screen-cat-3.jpg')
         &.category-3
             background-image: url('~assets/img/screen-cat-3.jpg')
-            &:after
-                background-image: url('~assets/img/screen-cat-4.jpg')
         &.category-4
             background-image: url('~assets/img/screen-cat-4.jpg')
-            &:after
-                background-image: url('~assets/img/screen-cat-5.jpg')
         &.category-5
             background-image: url('~assets/img/screen-cat-5.jpg')
-            &:after
-                background-image: url('~assets/img/screen-cat-1.jpg')
-
     .top
         position: absolute
         display: flex
@@ -238,4 +222,27 @@ export default {
             font-size: 2rem
         .options > .option
             min-height: 100px
+@media (max-height: 1200px)
+    .inside-screen
+        grid-template-columns: 0 4fr 0 !important
+        grid-template-rows: 0 3fr 1fr !important
+@media (max-width: 745px)
+    .question-screen
+        .top
+            h1
+                height: auto
+                line-height: 0.85
+            h2
+                height: auto
+        .bottom
+            .question
+                padding-left: 25px
+            .options
+                position: absolute
+                top: 0
+                padding: 0
+                > .option
+                    width: 100%
+                    height: 100%
+                    min-height: 80px
 </style>

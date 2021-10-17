@@ -49,8 +49,11 @@ export default {
     @include flex-center
     @include x-font
     @include full
-    flex-direction: column
+    flex-wrap: wrap
+    height: auto
+    top: 5vh
     .title
+        width: 100%
         font-size: 4rem
         color: $tt-white
         text-transform: uppercase
@@ -60,8 +63,7 @@ export default {
         opacity: 0
         z-index: 15
     .steps
-        max-width: 70%
-        height: 600px
+        max-width: 100vh
         display: flex
         justify-content: space-between
         align-items: flex-start
@@ -89,4 +91,14 @@ export default {
                     border-radius: 10px
                     pointer-events: none
                     filter: url(#glow2)
+@media(max-width: 745px)
+    .howto-screen
+        justify-content: flex-start
+        .steps
+            flex-flow: row wrap
+            justify-content: center
+            margin: 0 auto
+            width: 80%
+            .step
+                flex: 0 46%
 </style>

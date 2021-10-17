@@ -118,7 +118,7 @@ export default {
     flex-flow: row nowrap
     justify-content: space-around
     width: 80%
-    min-width: 680px
+    min-width: 630px
     margin-bottom: -7%
     div
         width: 20%

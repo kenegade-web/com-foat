@@ -9,5 +9,5 @@ export default {}
 <style lang="sass">
 body
     overflow: hidden
-    background: $tt-gray
+    background: #031323
 </style>

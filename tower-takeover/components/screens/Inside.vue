@@ -1,11 +1,10 @@
 <template lang='pug'>
-.inside-screen
+.inside-screen(:class='view')
     transition(name='fade')
         HowTo(v-show='view === "howto"')
     transition(name='fade')
         Result(v-if='showResult')
-    transition(name='fade')
-        Info
+    Info
     .view
         .center
             .screen.shdw
@@ -64,10 +63,9 @@ export default {
         screenScroll() {
             gsap.to('.inside-screen .screen.background', {
                 backgroundPositionX: '100%',
-                backgroundSize: '225%',
                 duration: 32,
                 yoyo: true,
-                repeat: -1,
+                repeat: 1,
                 ease: 'none',
             })
         },
@@ -78,10 +76,11 @@ export default {
 <style lang='sass' scoped>
 .inside-screen
     @include full
+    background: #031323
     .view
         display: grid
         grid-template-columns: 0.5fr 4fr 0.5fr
-        grid-template-rows: 0 1.5fr 1fr
+        grid-template-rows: 0 minMax(500px, 1.5fr) 1fr
         width: 100%
         height: 100vh
         max-height: 1150px
@@ -136,7 +135,6 @@ export default {
                         font-size: 2.75rem
                 &.border
                     border: 2px solid
-                    animation: colors 8s infinite
                     z-index: 5
                     &.glow
                         filter: url(#glow)
@@ -155,7 +153,8 @@ export default {
                 background-size: 850px
                 background-position: -1px 0px
                 filter: url(#glow2)
-                animation: glowFade3 8s infinite
+                opacity: 0.2
+                // animation: glowFade3 8s infinite
         .bottom
             grid-area: 3 / 1 / 4 / 4
             background-image: url('~assets/img/bg-stage.png')
@@ -184,7 +183,8 @@ export default {
                 background-size: 1400px
                 background-position: -1px 0px
                 filter: url(#glow2)
-                animation: glowFade3 8s infinite
+                opacity: 0.2
+                // animation: glowFade3 8s infinite
         > div
             @include flex-center
     .backdrop
@@ -195,4 +195,24 @@ export default {
     @media (max-width:1200px)
         .view .center .screen.below
             height: 120px
+@media (max-width: 745px)
+    .inside-screen
+        .view
+            .center
+                .screen
+                    &.title
+                        font-size: 3.75rem
+                    &.below
+                        font-size: 1.75rem
+                    &.background
+                        background-size: cover !important
+            .towers-screen
+                min-width: 620px
+                margin-bottom: -30%
+                div
+                    width: 30%
+        &.question
+            .view
+                grid-template-columns: 0 4fr 0
+                grid-template-rows: 0 minMax(1000px, 3fr) 1fr
 </style>
