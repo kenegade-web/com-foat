@@ -1,5 +1,5 @@
 <template lang='pug'>
-.hud-screen(:class='{ freeze, view }')
+.hud-screen(:class='[{ freeze }, view]')
     template(v-if='view === "select" && !showInfo && !showResult')
         .button(
             v-for='(category, i) in data.categories',
