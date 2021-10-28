@@ -83,7 +83,6 @@
          }),
         answeredAll:function(){
             if(this.questionsAnswered == 20){
-                //this.changeState('timesUp');
                 return true;
             }
         },
