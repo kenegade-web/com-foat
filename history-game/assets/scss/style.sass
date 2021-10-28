@@ -1,0 +1,195 @@
+@font-face
+    font-family: 'XfinityBrownWeb Bold Web'
+    src: url('@/assets/fonts/XfinityBrownWeb-Bold.eot')
+    src: url('@/assets/fonts/XfinityBrownWeb-Bold.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Bold.woff2') format('woff2')
+
+@font-face
+    font-family: 'XfinityBrownWeb Regular Web'
+    src: url('@/assets/fonts/XfinityBrownWeb-Regular.eot')
+    src: url('@/assets/fonts/XfinityBrownWeb-Regular.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Regular.woff2') format('woff2')
+
+// colors
+
+$tt-gray: #242124
+$tt-black: #12181b
+$tt-white: #fdfff5
+$tt-blue: #042642
+
+$tt-right: #00d435
+$tt-wrong: #da0000
+// xfinty roygbiv
+$x-red: #e6004d
+$x-orange: #e64f00
+$x-yellow: #ffaa00
+$x-green: #00bb5d
+$x-blue: #1f69ff
+$x-purple: #683eff
+
+
+$hist-red:#cc002d
+// mixins
+@mixin flex-center
+    display: flex
+    justify-content: center
+    align-items: center
+    text-align: center
+@mixin x-font
+    font-family: 'XfinityBrownWeb Regular Web', sans-serif
+    font-size: 1.8rem
+    font-weight:300
+@mixin x-font-bold
+    font-family: 'XfinityBrownWeb Bold Web', sans-serif
+    font-size: 1.8rem
+    font-weight: bold
+@mixin full
+    position: absolute
+    width: 100%
+    height: 100%
+
+@mixin currentColorQuestion($val)
+    .options
+        .option
+            &:nth-child(3), &:nth-child(5)
+                span:first-child
+                    background-color: transparentize($val, 0.15)
+            span:first-child
+                background-color: #{$val}
+    .top
+        color: #{$val}
+
+@mixin currentColorMeter($val)
+    #beams-glow svg, #beams-shape svg
+        fill: #{$val}
+
+
+// animations
+
+@keyframes glowFade
+    0%
+        opacity:1
+    50%
+        opacity:0.85
+    100%
+        opacity:1
+@keyframes glowFade2
+    0%
+        opacity:1
+    50%
+        opacity:0.35
+    100%
+        opacity:1
+@keyframes glowFade3
+    0%
+        opacity:0.25
+    50%
+        opacity:0
+    100%
+        opacity:0.25
+@keyframes fadeIn
+    0%
+        opacity:1
+    100%
+        opacity:0
+@keyframes colors
+    0%
+        color: #b5d9ff
+        fill: #b5d9ff
+    50%
+        color: $tt-white
+        fill: $tt-white
+    100%
+        color: #b5d9ff
+        fill: #b5d9ff
+
+.fade-enter-active, .fade-leave-active
+    // position: absolute
+    opacity: 1 !important
+    transition: opacity 1s
+
+.fade-enter, .fade-out
+    opacity: 0
+    transition: opacity 1s
+
+.fadeOut-enter-active,.fadeOut-leave-active
+    // position: absolute
+    animation: fadeIn 1s
+
+.fadeIn-enter-active,.fadeIn-leave-active
+    animation: fadeIn 0.5s reverse
+
+@keyframes correct
+    0%
+        border-color: $x-green
+    12.5%
+        border-color: $tt-right
+    25%
+        border-color: $x-green
+    37.5%
+        border-color: $tt-right
+    50%
+        border-color: $x-green
+    62.5%
+        border-color: $tt-right
+    75%
+        border-color: $x-green
+    87.5%
+        border-color: $tt-right
+
+    100%
+        border-color: $x-green
+
+@keyframes incorrect
+    0%
+        border-color: $tt-wrong
+    25%
+        border-color: $x-red
+    50%
+        border-color: $tt-wrong
+    75%
+        border-color: $x-red
+    100%
+        border-color: $tt-wrong
+
+@keyframes correct-bg
+    0%
+        background: $x-green
+    12.5%
+        background: $tt-right
+    25%
+        background: $x-green
+    37.5%
+        background: $tt-right
+    50%
+        background: $x-green
+    62.5%
+        background: $tt-right
+    75%
+        background: $x-green
+    87.5%
+        background: $tt-right
+    100%
+        background: $x-green
+
+@keyframes incorrect-bg
+    0%
+        background: $tt-wrong
+    25%
+        background: $x-red
+    50%
+        background: $tt-wrong
+    75%
+        background: $x-red
+    100%
+        background: $tt-wrong
+
+//helpers
+
+.x
+    display: none
+svg
+    height: 100%
+.freeze
+    pointer-events: none
+button
+    cursor: pointer
+    z-index: 22

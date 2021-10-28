@@ -1,0 +1,82 @@
+<template lang='pug'>
+.category-screen
+    .title Your Quiz Categories
+    .steps(class="w-full")
+        .category
+          img(src='/img/category-toys.png', class="mx-auto w-full")
+        .category.pt-3
+          img(src='/img/category-winter.png', class="mx-auto w-full")
+        .category.pt-5
+          img(src='/img/category-innovation.png', class="mx-auto w-full")
+</template>
+
+<script>
+import gsap from 'gsap'
+export default {
+    mounted() {
+        this.stepIn()
+    },
+    beforeUnmount() {
+        this.stepOut()
+    },
+    methods: {
+        stepIn() {
+            gsap.to('.category-screen .category', {
+                opacity: 1,
+                duration: 0.5,
+                delay: 1,
+                stagger: 0.35,
+                ease: 'none',
+                onComplete: () => {
+                    this.$store.commit('toggleFreeze')
+                },
+            }),
+                gsap.to('.category-screen .title', {
+                    opacity: 1,
+                    duration: 0.35,
+                    delay: 1.5,
+                })
+        },
+    },
+}
+</script>
+
+<style lang='sass' scoped>
+.category-screen
+    @include flex-center
+    @include x-font
+    @include full
+    flex-wrap: wrap
+    height: auto
+    top: 20vh
+    .title
+        width: 100%
+        font-size: 4rem
+        color: $tt-white
+        text-transform: capitalize
+        letter-spacing: 3px
+        margin-bottom: 2rem
+        opacity: 0
+        z-index: 15
+    .steps
+        max-width: 75vw
+        display: flex
+        justify-content: space-between
+        align-items: flex-start
+        z-index: 15
+        .category
+            flex: 1
+            margin: 0 1%
+            opacity: 0
+
+@media(max-width: 745px)
+    .category-screen
+        justify-content: flex-start
+        .steps
+            flex-flow: row wrap
+            justify-content: center
+            margin: 0 auto
+            width: 80%
+            .category
+                flex: 0 46%
+</style>

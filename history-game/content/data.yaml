@@ -1,0 +1,76 @@
+categories:
+  - Toys The Built America
+  - Winter Wonderland
+  - Innovation in Action
+questions:
+  category-1:
+    title: Must Have Toys
+    questions:
+    - text: Fast internet and WiFi with Xfinity Internet will help customers searching for 2021’s hottest toy. Tickle Me Elmo, the hottest toy of 1996, started out as a toy called what?
+      options:
+        - Shaky the Clown
+        - Tazmanian Tickler
+        - Oscar the Grouch
+        - Tickles the Chimp
+      correct: 3
+      result: Tyco struck a licensing deal with Sesame Street to create the hit toy
+    - text: The most popular holiday toy in 1934 was a doll named for which Hollywood star?
+      options:
+        - Judy Garland
+        - Mickey Rooney
+        - George "Spanky" McFarland
+        - Shirley Temple
+      correct: 3
+      result: The 6-year-old star already had 20 movies under her belt.
+    - text: his simple toy invented by a mechanical engineer in 1945 has sold more than 300 million units. Which is it?
+      options:
+        - Slinky
+        - Etch a Sketch
+        - Battleship
+        - Hula Hoop
+      correct: 0
+      result: Richard James stumbled on the idea when he dropped a box of "walking" springs.
+    - text: Which of these popular toys was the first to have its own TV commercial in 1952?
+      options:
+        - LEGO
+        - Play-Doh
+        - Mr. and Mrs. Potato Head
+        - Red Ryder BB Gun
+      correct: 2
+      result: The original toy had kids stick the facial features into real potatoes.
+    - text: Ruth Handler, cofounder of Mattel, named this wildly popular doll, released in 1959, after her daughter. Which is it?
+      options:
+        - Unlimited Data
+        - Paperless Billing
+        - No Activation Fee
+        - All of the these
+      correct: 3
+      result: Named after Barbara, Barbie has sold more than 1 billion units.
+    - text: Who invented Cabbage Patch Kids, the toy sensation that hit stores in 1983?
+      options:
+        - 2
+        - 4
+        - 6
+        - 8
+      correct: 1
+      result: Each doll was signed by Roberts and came with adoption papers.
+    - text: Which movie-themed action figure from the 1970s recently sold at Sotheby's for $25,000?
+      options:
+        - 'True'
+        - 'False'
+      correct: 1
+      result: The toy, complete with a telescoping lightsaber, was one of only 20 in existence. Today, customers can catch tons of Star Wars movies and shows on Disney+, which they can access via X1 and Flex.
+  results:
+    win:
+      title: Tower Takeover
+      head: You Took Over Every Tower!
+      score: You Earned
+      score2: Miles!
+      subhead: Great job – those towers (and our competitors) can’t stand up to your mighty Xfinity Mobile knowledge.
+      button: Play Again
+    lose:
+      title: Tower Takeover
+      head:
+      score: You Earned
+      subhead: Miles! Not bad, but did you know you can earn up to 300 miles? Brush up on your XM knowledge, and see if you can take over every tower. Good luck!
+      button: Play Again
