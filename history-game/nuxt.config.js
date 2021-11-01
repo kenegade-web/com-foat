@@ -98,7 +98,7 @@ export default {
         },
     },
     router: {
-        base: process.env.NODE_ENV === 'production' ? '/tower-takeover/game' : '/',
+        base: process.env.NODE_ENV === 'production' ? '/history-game/game' : '/',
     },
     generate: {
         dir: 'game',
