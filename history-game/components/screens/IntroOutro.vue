@@ -1,24 +1,30 @@
 <template lang='pug'>
 .outside-screen
+    transition(name="slide-fade")
+      ScreensFacts(v-if="showModal")
     ScreensHowTo(v-if='view === "how-to"')
     ScreensCategories(v-if='view === "categories"')
+
     .view
-        .top(v-if='view === "start"')
-         img(src='/img/logo.svg', class="mt-32", style={maxWidth:'420px'})
-        .center(v-if='view === "start"')
+        .top(v-if='view === "start" || view === "result"')
+         img(src='/img/logo.svg', class="logo")
+        .center(v-if='view === "start" || view === "result"')
             .copyblock(class="w-9/12")
-              p A hacker is trying to delete all the world’s history. We need you to save as many facts as you can before they’re gone. Correctly answer the following questions before these facts are lost forever. <br><br>The HISTORY® Channel, the premier destination for historical storytelling, is available with X1 and with Choice TV packages.
-            .screen.shdw
-            .screen.grid
-            .screen.background
+              p(v-html='data.copyblocks.intro' v-if='view === "start"')
+              .results(v-if='view === "result"')
+                h3.capitalize You got {{currentScore}} correct and  earned {{miles}} miles
+                h2.text-yellow-400(v-html='data.questions.results[result].head')
+                p.max-w-4xl.mx-auto(v-html='data.questions.results[result].subhead')
+            //- .screen.shdw
+            //- .screen.background
         .bottom
-          img(src='/img/history-logo.svg', class="absolute bottom-0 left-0 ml-24 mb-24", style={maxWidth:'100px'})
+          img(src='/img/history-logo.svg', class="history-logo absolute", style={maxWidth:'100px'})
 </template>
 
 <script>
 import { mapState } from 'vuex'
 export default {
-    computed: { ...mapState(['view']) },
+    computed: { ...mapState(['view','data','result', 'miles', 'currentScore','gameOver','showModal']) },
     mounted() {
         this.$parent.preloadImages([
             'crowd-close.png',
@@ -30,6 +36,19 @@ export default {
 </script>
 
 <style lang='sass' scoped>
+
+.slide-fade-enter-active
+  transition: all .3s ease
+
+.slide-fade-leave-active
+  transition: all .3s cubic-bezier(1.0, 0.5, 0.8, 1.0)
+
+.slide-fade-enter, .slide-fade-leave-to
+  transform: translateY(100px)
+  opacity: 0
+.logo
+  max-width:420px
+  margin-top:7rem
 .outside-screen
     @include full
     background-image: url('/img/book-bg.jpg')
@@ -40,10 +59,15 @@ export default {
     width: 100%
     height: 100vh
     max-height: 1150px
+    h2
+      font-size: 3.75rem
+    h3
+      font-size: 2.75rem
     .top
         grid-area: 1 / 2 / 2 / 3
         position: relative
         background: none
+
     .center
         position: relative
         grid-area: 2/1/3/4
@@ -76,17 +100,10 @@ export default {
         background-size: cover
 
     .side
-        position: relative
-
-        background-size: 1014px
-
-            // animation: glowFade3 6s infinite
         &.left
             grid-area: 1 / 1 / 3 / 2
-            background-position: 1px 0
         &.right
             grid-area: 1 / 3 / 3 / 4
-            background-position: -1px 0
     > div
         @include flex-center
     &.inside
@@ -104,10 +121,52 @@ export default {
             background-position: 1px 3px
         .side
             position: relative
+    .history-logo
+      bottom: 0
+      left: 0
+      //width:75px
+      margin-left: 6%
+      margin-bottom: 6%
 
                 // animation: glowFade3 8s infinite
 @media (max-width: 745px)
     .view
         display: grid
         grid-template-rows: 1fr 2.5fr 2.5fr
+
+@media (max-width: 1200px)
+    .history-logo
+      bottom: 0
+      left: 0
+      //width:75px
+      margin-left: 6%
+      margin-bottom: 15%
+
+@media (max-height: 650px)
+    .logo
+        max-width:280px
+        margin-top:3rem
+    .view
+      h2
+        font-size: 2.75rem
+      h3
+        font-size: 2.25rem
+
+
+@media (max-height: 375px)
+    .logo
+        max-width:200px
+        margin-top:1rem
+    .view
+      h2
+        font-size: 1.5rem
+      h3
+        font-size: 1.75rem
+    .history-logo
+      top: 0
+      left: 0
+      width:75px
+      margin-left: 15px
+      margin-top: 15px
+
 </style>

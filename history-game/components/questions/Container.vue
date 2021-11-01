@@ -1,13 +1,13 @@
 <template lang='pug'>
-.question-screen(:class='currentCategory')
+.question-screen.max-w-6xl(:class='currentCategory')
     .top
-        h2.ml-24.text-left.text-white.capitalize(v-show='!showInfo') {{ questions[currentCategory].title }}
+        h2.ml-24.text-left.text-white.capitalize(v-show='!showOptions && !showResponse') {{ questions[currentCategory].title }}
     .bottom
-        img(src='/img/history-logo.svg', class="absolute bottom-0 left-0 ml-24 mb-24 z-10", style={maxWidth:'100px'})
-        //- QuestionsOverlayQuestion
+        img(src='/img/history-logo.svg', class="history-logo absolute", style={maxWidth:'100px'})
+        QuestionsOverlayResponse(v-if='!showOptions && showResponse')
+        QuestionsOverlayQuestion(v-if='!showOptions && !showResponse')
         .background
-        transition(name='fade')
-        QuestionsDropper
+        QuestionsDropper(v-if='showOptions')
     .screen(:class='currentCategory')
 </template>
 
@@ -20,13 +20,16 @@ export default {
             loaded: false,
         }
     },
-    updated: function () {
-        this.$nextTick(function () {
-            setTimeout(() => {
-                this.loaded = true
-            }, 1000)
-        })
+    mounted(){
+      gsap.fromTo(
+          '.question-screen',
+          { opacity: 0, marginTop: '50vh' },
+          { opacity: 1, marginTop: 0, delay: .25, duration: 1 }
+      )
     },
+    // updated: function () {
+
+    // },
     computed: {
         ...mapState([
             'data',
@@ -37,11 +40,11 @@ export default {
             'questionNumber',
             'showResponse',
             'showInfo',
+            'showOptions',
             'categories',
-            'colors',
         ]),
     },
-}
+  }
 </script>
 
 <style lang='sass' scoped>
@@ -49,42 +52,17 @@ export default {
     @include flex-center
     width: 100%
     height: 100%
-    #border
-        &:before
-            content: ''
-            @include full
-            border: 2px solid rgb(255 255 255 / 0.85)
-            top: 0
-            left: 0
-            z-index: 11
-        &:after
-            content: ''
-            @include full
-            border: 2px solid
-            top: 0
-            left: 0
-            z-index: 12
-            filter: url(#glow2)
-        &.correct
-            &:before, &:after
-                animation: correct 2s ease infinite
-        &.incorrect
-            &:before, &:after
-                animation: incorrect 2s ease infinite
     .screen
         @include full
         background-image: url('/img/toy-bg.jpg')
         background-size: cover
+        background-position: center
         &.category-1
             background-image: url('/img/toy-bg.jpg')
         &.category-2
-            background-image: url('/img/screen-cat-2.jpg')
+            background-image: url('/img/winter-bg.jpg')
         &.category-3
-            background-image: url('/img/screen-cat-3.jpg')
-        &.category-4
-            background-image: url('/img/screen-cat-4.jpg')
-        &.category-5
-            background-image: url('/img/screen-cat-5.jpg')
+            background-image: url('/img/innovation-bg.jpg')
     .top
         position: absolute
         display: flex
@@ -115,6 +93,13 @@ export default {
         height: 85%
         bottom: 0
         display: flex
+        .history-logo
+            bottom: 0
+            left: 0
+            width:75px
+            margin-left: 15px
+            margin-bottom: 15px
+            z-index: 50
         .options
             display: flex
             flex-flow: row wrap
@@ -166,18 +151,10 @@ export default {
         .background
             @include full
             background: black
-            opacity: 0.8
+            opacity: .5
             z-index: 1
-.category-1
-    @include currentColorQuestion($x-orange)
-.category-2
-    @include currentColorQuestion($x-red)
-.category-3
-    @include currentColorQuestion($x-purple)
-.category-4
-    @include currentColorQuestion($x-green)
-.category-5
-    @include currentColorQuestion($x-yellow)
+
+
 @media (max-height: 850px)
     .question-screen .bottom
         .question
@@ -207,4 +184,31 @@ export default {
                     width: 100%
                     height: 100%
                     min-height: 80px
+@media (max-height: 376px)
+   .question-screen
+        .top
+            h1
+                height: auto
+                line-height: 0.85
+            h2
+              font-size: 1.3rem
+                height: auto
+        .bottom
+            .question
+                padding-left: 25px
+            .options
+                position: absolute
+                top: 0
+                padding: 0
+                > .option
+                    width: 100%
+                    height: 100%
+                    min-height: 80px
+            .history-logo
+              top: 0
+              left: 0
+              width:75px
+              margin-left: 15px
+              margin-top: 15px
+
 </style>

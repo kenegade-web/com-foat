@@ -18,7 +18,7 @@ export default {
                 content: 'The Future Of Awesome Tour Online',
             },
         ],
-        link: [{ rel: 'icon', type: 'image/x-icon', href: 'imgs/favicon.ico' }],
+        link: [{ rel: 'icon', type: 'image/x-icon', href: 'imgs/favicon.ico' }, { rel: 'stylesheet', href: 'https://use.typekit.net/bec7jan.css' }],
         // script: [{
         //     src: "https://elevuxdev.com/xureal-scripts/xureal-ext.js",
         //     defer: true
@@ -33,7 +33,19 @@ export default {
     },
 
     // Plugins to run before rendering page: https://go.nuxtjs.dev/config-plugins
-    plugins: [],
+    plugins: ['plugins/arrayShuffler.js'],
+
+    passwordProtect: {
+        formPath: '/locked',
+        password: process.env.PASSWORD,
+        tokenSeed: 1101010,
+        queryString: '_pw',
+        cookieName: '_password',
+        cookie: {
+            prefix: '',
+            expires: 5
+        }
+    },
 
     // Auto import components: https://go.nuxtjs.dev/config-components
     components: true,

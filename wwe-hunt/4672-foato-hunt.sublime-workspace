@@ -1,0 +1,558 @@
+{
+	"auto_complete":
+	{
+		"selected_items":
+		[
+			[
+				"term_",
+				"term_list"
+			],
+			[
+				"commercial-",
+				"commercial-distribution"
+			],
+			[
+				"strc",
+				"strcmp"
+			],
+			[
+				"havtech",
+				"havtechlocations"
+			],
+			[
+				"array_",
+				"array_filter"
+			],
+			[
+				"align-",
+				"align-self\tproperty"
+			],
+			[
+				"mvpdoption",
+				"mvpdoptionHeader"
+			],
+			[
+				"newitiner",
+				"newitineraries"
+			],
+			[
+				"additional",
+				"additionalExpense"
+			],
+			[
+				"additionalExp",
+				"additionalExpenses"
+			],
+			[
+				"paddin",
+				"padding-top"
+			],
+			[
+				"get_defined_",
+				"get_defined_vars"
+			],
+			[
+				"telemn",
+				"Telemundo"
+			],
+			[
+				"text-",
+				"text-shadow"
+			],
+			[
+				"StarzEntry",
+				"StarzEntryController"
+			],
+			[
+				"strto",
+				"strtolower"
+			],
+			[
+				"hover",
+				"glyphicon-option-vertical\tcontent"
+			],
+			[
+				"fa",
+				"fa-cube\t<i>"
+			],
+			[
+				"line-",
+				"line-through"
+			],
+			[
+				"text",
+				"text-transform"
+			],
+			[
+				"get_defined",
+				"get_defined_vars"
+			],
+			[
+				"get_define",
+				"get_defined_vars"
+			],
+			[
+				"expense",
+				"expense_code"
+			],
+			[
+				"tr",
+				"transition"
+			],
+			[
+				"Itinerary",
+				"itinerary"
+			],
+			[
+				"get_",
+				"get_defined_vars"
+			],
+			[
+				"addtional",
+				"additionalGuest"
+			],
+			[
+				"bp",
+				"mdi-bookmark-plus"
+			],
+			[
+				"questNum",
+				"questionNum"
+			],
+			[
+				"e",
+				"el-video\t<i>"
+			],
+			[
+				"survey",
+				"surveypull"
+			],
+			[
+				"get_def",
+				"get_defined_vars"
+			],
+			[
+				"diner",
+				"mdi-decimal-increase\t<i>"
+			],
+			[
+				"border-bottom",
+				"mdi-border-bottom"
+			],
+			[
+				"getd",
+				"get_defined_vars"
+			]
+		]
+	},
+	"buffers":
+	[
+	],
+	"build_system": "",
+	"build_system_choices":
+	[
+	],
+	"build_varint": "",
+	"command_palette":
+	{
+		"height": 357.0,
+		"last_filter": "",
+		"selected_items":
+		[
+			[
+				"Package Control: ",
+				"Package Control: Install Package"
+			],
+			[
+				"Gr\t",
+				"Grunt"
+			],
+			[
+				"Git:Pull",
+				"Git: Pull"
+			],
+			[
+				"Git:Push",
+				"Git: Push"
+			],
+			[
+				"Git:commit",
+				"Git: Commit"
+			],
+			[
+				"Git:Add all",
+				"Git: Add All"
+			],
+			[
+				"commit ",
+				"Git: Commit"
+			],
+			[
+				"Git: ",
+				"Git: Push"
+			],
+			[
+				"Git: commit ",
+				"Git: Commit"
+			],
+			[
+				"",
+				"Git: Add..."
+			],
+			[
+				"Package Control:",
+				"Package Control: List Packages"
+			],
+			[
+				"git:",
+				"Git: Commit history"
+			],
+			[
+				"Install Packa",
+				"Package Control: Install Package"
+			],
+			[
+				"inst",
+				"npm: Install Package"
+			],
+			[
+				"grunt",
+				"Grunt"
+			],
+			[
+				"GRUN",
+				"Grunt"
+			],
+			[
+				"install",
+				"Package Control: Install Package"
+			],
+			[
+				"Grunt",
+				"Git: Reset (unstage) All"
+			],
+			[
+				"GIT:Push",
+				"Git: Push"
+			],
+			[
+				"GIT:pull",
+				"Git: Pull"
+			],
+			[
+				"GIT:commit",
+				"Git: Commit history"
+			],
+			[
+				":AD\t",
+				"Git: Add All"
+			],
+			[
+				"git",
+				"Git: Commit"
+			],
+			[
+				"Them",
+				"UI: Select Theme"
+			],
+			[
+				"Package Control:In",
+				"Package Control: Install Package"
+			]
+		],
+		"width": 438.0
+	},
+	"console":
+	{
+		"height": 130.0,
+		"history":
+		[
+		]
+	},
+	"distraction_free":
+	{
+		"menu_visible": true,
+		"show_minimap": false,
+		"show_open_files": false,
+		"show_tabs": false,
+		"side_bar_visible": false,
+		"status_bar_visible": false
+	},
+	"file_history":
+	[
+		"/C/wamp64/www/_clients/comcast/20comcas4672-foat-game-repo/wwe-hunt/components/screens/PhotoFrame.vue",
+		"/C/wamp64/www/_clients/comcast/20comcas4672-foat-game-repo/wwe-hunt/components/screens/GameScreen.vue",
+		"/C/wamp64/www/_clients/comcast/20comcas4672-foat-game-repo/tower-takeover/assets/css/style.sass",
+		"/C/wamp64/www/_clients/showtime/21show4908-0002-perfectpairs/.env",
+		"/C/wamp64/www/_clients/showtime/21show4908-0002-perfectpairs/package.json",
+		"/C/wamp64/www/_clients/showtime/21show4908-0002-perfectpairs/resources/js/components/screens/IntroScreen.vue",
+		"/C/wamp64/www/_clients/showtime/21show4937-forensic-expert/21show4937-forensic-expert/webpack.mix.js",
+		"/C/wamp64/www/_clients/comcast/20comcas4672-foat-game-repo/tower-takeover/components/screens/Question.vue",
+		"/C/wamp64/www/_clients/comcast/20comcas4672-foat-game-repo/history-game/content/data.yaml",
+		"/C/wamp64/www/_clients/comcast/20comcas4672-foat-game-repo/wwe-hunt/nuxt.config.js",
+		"/C/wamp64/www/_clients/comcast/20comcas4672-foat-game-repo/wwe-hunt/package.json",
+		"/C/wamp64/www/_clients/comcast/20comcas4672-foat-game-repo/wwe-hunt/pages/index.vue",
+		"/C/Users/khall/Downloads/uhsm-renewal-email-template_2021-10-26T151513.928084/uhsm-renewal-template.html",
+		"/C/Users/khall/Downloads/uhsm-renewal-email-template_2021-10-26T151513.928084/uhsm-renewal-email-template.html",
+		"/C/Users/khall/Downloads/package (1).json",
+		"/C/wamp64/www/_clients/comcast/20comcas4672-foat-game-repo/history-game/package.json",
+		"/C/wamp64/www/_clients/showtime/21show4908-0002-perfectpairs/webpack.mix.js",
+		"/C/wamp64/www/_clients/showtime/21show4937-forensic-expert/21show4937-forensic-expert/package.json",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/havtech.com/templates/building-solution-template1.php",
+		"/C/wamp64/www/_clients/showtime/showtime-nio-project/2021/Q4/Affiliate Emails/Show_2021Q4_NIO_AffEmailLastChance_01.html",
+		"/C/wamp64/www/_clients/comcast/20comcas4672-foat-game-repo/tower-takeover/nuxt.config.js",
+		"/C/wamp64/www/_clients/comcast/20comcas4672-foat-game-repo/boss-baby/nuxt.config.js",
+		"/C/Users/khall/Downloads/showtime-retention-base-email-q4_2021-10-01T210039.530693.html",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/aceshvac.com/assets/css/index.php",
+		"/C/wamp64/www/_clients/comcast/20comcas4672-foat-game-repo/tower-takeover/assets/html/svg.pug",
+		"/C/wamp64/www/_clients/showtime/21show4908-0002-perfectpairs/resources/js/store/index.js",
+		"/C/wamp64/www/_clients/comcast/20comcas4672-foat-game-repo/history-game/components/Tutorial.vue",
+		"/C/wamp64/www/_clients/showtime/21show4908-0002-perfectpairs/resources/js/components/screens/GameScreen.vue",
+		"/C/Users/khall/Downloads/show-items.blade.php_ra7b69131-rmaster.patch",
+		"/C/Users/khall/Downloads/philo-and-sophie-welcome_2021-10-07T171050.315758.html",
+		"/C/wamp64/www/_clients/comcast/20comcas4672-foat-game-repo/acronym-game/components/screens/Game.vue",
+		"/C/wamp64/www/_clients/comcast/20comcas4672-foat-game-repo/acronym-game/pages/index.vue",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/aceshvac.com/assets/css/responsive-style@1-10-20.css",
+		"/C/Users/khall/Downloads/site-archive-livelegatus-live-1628245908-mF6ielMJsvavJQlKr8hY8HXkXbhrjnrUbxjK/wp-content/mysql_mod.sql",
+		"/C/wamp64/www/_clients/showtime/21show4908-0002-perfectpairs/resources/js/data/index.yml",
+		"/C/wamp64/www/_clients/legatus/Module_3-ChapterEvents/event.php",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/temp/temphav/event.php",
+		"/C/wamp64/www/_clients/legatus/Module_3-ChapterEvents/title.php",
+		"/C/wamp64/www/_clients/renegade/202x-renegadecommunications/templates/contact/index.html",
+		"/C/wamp64/www/_clients/renegade/202x-renegadecommunications/templates/contact-new/index.html",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/thermaltech.com/header.php",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/havtech.com/header.php",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/havtech.com/single-news.php",
+		"/C/wamp64/www/_clients/comcast/21comcas4890-olympicvillage/pages/index.vue",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/havtech.com/assets/css/responsive-style.css",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/aceshvac.com/assets/css/style.css",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/havtech.com/archive-news.php",
+		"/C/wamp64/www/_clients/showtime/21show4760-nio-portal/webpack.mix.js",
+		"/C/wamp64/www/_clients/starz/21starz4809-verizon/.env",
+		"/C/wamp64/www/_clients/starz/19starz4555-starzxfinity/resources/views/partials/post/_takeaction.blade.php",
+		"/C/wamp64/www/_clients/starz/19starz4555-starzxfinity/resources/views/partials/post/_calloutbox.blade.php",
+		"/C/wamp64/www/_clients/nbcu/20nbcu4692-rogers-go-dark/app/resources/views/partials/take-action.blade.php",
+		"/C/wamp64/www/_clients/nbcu/20nbcu4692-rogers-go-dark/app/resources/views/partials/supporting/_popswitch.blade.php",
+		"/C/wamp64/www/_clients/nbcu/20nbcu4692-rogers-go-dark/app/resources/views/partials/supporting/_popaction.blade.php",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/aceshvac.com/assets/css/responsive-style.css",
+		"/C/wamp64/www/_clients/showtime/showtime-nio-project/2021/Q4/Affiliate Emails/Show_2021Q4_NIO_AffEmailOrderNow_01.html",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/thermaltech.com/assets/css/responsive-style.css",
+		"/C/wamp64/www/_clients/showtime/21show4760-nio-portal/showniossh.pub",
+		"/C/wamp64/www/_clients/showtime/21show4760-nio-portal/shownio.pub",
+		"/C/Users/khall/Downloads/823985-repo (1).pub",
+		"/C/wamp64/www/_clients/starz/18starz4385-KeepStarz/resources/views/partials/post/_takeaction.blade.php",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/aceshvac.com/templates/home-page.php",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/havtech.com/templates/home-page.php",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/thermaltech.com/assets/css/style.css",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/aceshvac.com/archive-news.php",
+		"/C/wamp64/www/_clients/comcast/20comcas4672-foat-game-repo/acronym-game/nuxt.config.js",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/havtech.com/plugins/the-events-calendar/src/views/v2/list/title.php",
+		"/C/wamp64/www/_clients/showtime/21show4760-nio-portal/shownio",
+		"/C/wamp64/www/_clients/showtime/21showrebate-redux/rebatedev",
+		"/C/wamp64/www/_clients/showtime/21show4760-nio-portal/showniodev.ppk",
+		"/C/wamp64/www/_clients/showtime/21showrebate-redux/rebatedev.ppk",
+		"/C/wamp64/www/_clients/showtime/21showrebate-redux/rebatedev.pub",
+		"/C/wamp64/www/_clients/AE/21aeFubotTV/resources/views/partials/take-action.blade.php",
+		"/C/wamp64/www/_clients/comcast/21comcast4844-olyparapickem/web/modules/custom/olympickem/templates/countdown.html.twig",
+		"/C/wamp64/www/_clients/showtime/21showrebate-redux/.env",
+		"/C/wamp64/www/_clients/comcast/21comcast4844-olyparapickem/web/modules/custom/olympickem/olympickem.module",
+		"/C/wamp64/www/_clients/AE/21aeFubotTV/resources/views/partials/supporting/_switch-widget.blade.php",
+		"/C/wamp64/www/_clients/AE/21aeFubotTV/resources/views/home.blade.php",
+		"/C/wamp64/www/_clients/AE/21aeFubotTV/resources/views/layouts/app.blade.php",
+		"/C/wamp64/www/_clients/AE/21aeFubotTV/public/js/main.js",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/thermaltech.com/archive-news.php",
+		"/C/wamp64/www/_clients/nbcu/20nbcu4692-rogers-go-dark/app/resources/views/partials/supporting/_switch-widget.blade.php",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/mstb.com/templates/page.php",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/mstb.com/templates/content.php",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/mstb.com/templates/single.php",
+		"/C/wamp64/www/_clients/showtime/21show4760-nio-portal/resources/views/backend/csrif/edit.blade.php",
+		"/C/wamp64/www/_clients/comcast/20comcas4672-foat-game-repo/nascar-jumble/nuxt.config.js",
+		"/C/wamp64/www/_clients/comcast/20comcas4672-foat-game-repo/nascar-jumble/.env",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/aceshvac.com/templates/about-us-page.php",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/thermaltech.com/templates/building-solution-template1.php",
+		"/C/wamp64/www/_clients/nbcu/16nbcu3948-04-meme-generator/src/js/main.js",
+		"/C/wamp64/www/_clients/showtime/21show4760-nio-portal/database/migrations/2021_008_16_060805_add_additional_disclaimer_in_order_items_table.php",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/mstb.com/templates/about-us-page.php",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/mstb.com/templates/contact-us-page.php",
+		"/C/wamp64/www/_clients/showtime/21show4760-nio-portal/database/migrations/2021_08_26_125257_create_csrif_table.php",
+		"/C/wamp64/www/_clients/showtime/21show4760-nio-portal/app/Helpers/Global/GeneralHelper.php",
+		"/C/wamp64/www/_clients/showtime/21show4760-nio-portal/app/Domains/CSRIF/Http/Controllers/Backend/CSRIFController.php",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/thermaltech.com/templates/home-page.php",
+		"/C/wamp64/www/_clients/showtime/21show4821-0003-thinkfast/public/js/timer.js",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/havtech.com/plugins/the-events-calendar/src/views/v2/list/event/.env",
+		"/C/wamp64/www/_clients/showtime/18show4346-q4shameless-glue/resources/src/js/timer.js",
+		"/C/wamp64/www/_clients/showtime/21show4821-0003-thinkfast/resources/sass/_form.scss",
+		"/C/wamp64/www/_clients/showtime/21show4821-0003-thinkfast/resources/sass/_components.scss",
+		"/C/wamp64/www/_clients/showtime/21show4797-bad-decision-bingo/resources/views/layouts/master.blade.php",
+		"/C/wamp64/www/_clients/showtime/21show4821-0003-thinkfast/resources/js/components/screens/FormScreen.vue",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/havtech.com/plugins/the-events-calendar/src/views/v2/list/event/informer.js",
+		"/C/wamp64/www/_clients/showtime/21show4821-0003-thinkfast/public/js/informer.js",
+		"/C/wamp64/www/_clients/showtime/21show4821-0003-thinkfast/resources/views/layouts/master.blade.php",
+		"/C/wamp64/www/_clients/showtime/21show4821-0003-thinkfast/resources/sass/_ui.scss",
+		"/C/wamp64/www/_clients/showtime/21show4821-0003-thinkfast/resources/sass/app.scss",
+		"/C/wamp64/www/_clients/showtime/18sho4397-showtimeland/public/js/app.js",
+		"/C/wamp64/www/_clients/showtime/18sho4397-showtimeland/resources/js/components/Video.vue",
+		"/C/wamp64/www/_clients/showtime/18sho4397-showtimeland/resources/js/components/Intro.vue",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/havtech.com/templates/template-news.php",
+		"/C/wamp64/www/_clients/havtech/havtech-sites/havtech.com/assets/css/style.css",
+		"/C/wamp64/www/_clients/comcast/21comcas4890-olympicvillage/package.json",
+		"/C/wamp64/www/_clients/comcast/21comcas4890-olympicvillage/nuxt.config.js",
+		"/C/wamp64/www/_clients/comcast/20comcas4672-foat-game-repo/foato-hunt/nuxt.config.js",
+		"/C/wamp64/www/_clients/comcast/20comcas4672-foat-game-repo/wwe-hunt/.env",
+		"/C/wamp64/www/_clients/showtime/19show4497-0001-scavengerhunt/.env",
+		"/C/wamp64/www/_clients/showtime/21show4821-0003-thinkfast/.env",
+		"/C/wamp64/www/_clients/showtime/21show4760-nio-portal/package.json",
+		"/C/wamp64/www/_clients/showtime/19show4561-showtimerebate/resources/js/frontend/app.js",
+		"/C/wamp64/www/_clients/showtime/19show4561-showtimerebate/resources/views/backend/dashboard.blade.php",
+		"/C/wamp64/www/_clients/comcast/20comcas4672-foat-game-repo/acronym-game/integrations/gtm.client.js",
+		"/C/wamp64/www/_clients/comcast/20comcas4672-foat-game-repo/starz-quiz/components/screens/QuestionScreen.vue",
+		"/C/wamp64/www/_clients/comcast/20comcas4672-foat-game-repo/starz-quiz/store/game.js",
+		"/C/wamp64/www/_clients/renegade/202x-renegadecommunications/templates/work/_index.html"
+	],
+	"find":
+	{
+		"height": 27.0
+	},
+	"find_in_files":
+	{
+		"height": 162.0,
+		"where_history":
+		[
+		]
+	},
+	"find_state":
+	{
+		"case_sensitive": false,
+		"find_history":
+		[
+		],
+		"highlight": true,
+		"in_selection": false,
+		"preserve_case": false,
+		"regex": false,
+		"replace_history":
+		[
+		],
+		"reverse": false,
+		"scrollbar_highlights": true,
+		"show_context": true,
+		"use_buffer2": true,
+		"use_gitignore": true,
+		"whole_word": false,
+		"wrap": true
+	},
+	"groups":
+	[
+		{
+			"sheets":
+			[
+			]
+		}
+	],
+	"incremental_find":
+	{
+		"height": 27.0
+	},
+	"input":
+	{
+		"height": 48.0
+	},
+	"layout":
+	{
+		"cells":
+		[
+			[
+				0,
+				0,
+				1,
+				1
+			]
+		],
+		"cols":
+		[
+			0.0,
+			1.0
+		],
+		"rows":
+		[
+			0.0,
+			1.0
+		]
+	},
+	"menu_visible": true,
+	"output.find_results":
+	{
+		"height": 0.0
+	},
+	"pinned_build_system": "",
+	"project": "4672-foato-hunt.sublime-project",
+	"replace":
+	{
+		"height": 50.0
+	},
+	"save_all_on_build": true,
+	"select_file":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"select_project":
+	{
+		"height": 501.0,
+		"last_filter": "",
+		"selected_items":
+		[
+			[
+				"",
+				"C:\\wamp64\\www\\_clients\\showtime\\19show4561-showtimerebate\\19show4561-showtimerebate.sublime-project"
+			],
+			[
+				"showtime",
+				"C:\\wamp64\\www\\_clients\\showtime\\18sho4397-showtimeland\\18sho4397-showtimeland.sublime-project"
+			],
+			[
+				"elite",
+				"C:\\wamp64\\www\\_clients\\comcast\\17com4087-2018registration\\EliteRegistry2018.sublime-project"
+			],
+			[
+				"quar",
+				"C:\\wamp64\\www\\_clients\\comcast\\18ren4257-2-elite-getaway\\18com41802-EliteQuarterly.sublime-workspace"
+			],
+			[
+				"qua",
+				"C:\\wamp64\\www\\_clients\\comcast\\18ren4257-2-elite-getaway\\18com41802-EliteQuarterly.sublime-workspace"
+			],
+			[
+				"scrat",
+				"C:\\wamp64\\www\\_clients\\comcast\\18com4371-scratchoffs\\18com4371-ScratchOff.sublime-project"
+			]
+		],
+		"width": 380.0
+	},
+	"select_symbol":
+	{
+		"height": 0.0,
+		"last_filter": "",
+		"selected_items":
+		[
+		],
+		"width": 0.0
+	},
+	"selected_group": 0,
+	"settings":
+	{
+	},
+	"show_minimap": false,
+	"show_open_files": true,
+	"show_tabs": true,
+	"side_bar_visible": true,
+	"side_bar_width": 272.0,
+	"status_bar_visible": true,
+	"template_settings":
+	{
+	}
+}

@@ -3,28 +3,32 @@ import data from '@/content/data.yaml'
 export const state = () => ({
     data,
     buttonText: 'GET STARTED',
+    button2Text: '',
     questions: data.questions,
     view: 'start',
-    currentCategory: '',
+    currentCategory: 'category-1',
     categories: [
         'category-1',
         'category-2',
         'category-3',
     ],
-    colors: ['#e64f00', '#e6004d', '#683eff', '#00bb5d', '#ffaa00'],
     currentQuestion: {},
     currentLevel: 0,
-    currentScore: 0,
     levelProgress: 0,
-    result: '',
+    currentScore: 0,
+    timesUp: false,
+    result: 'lose',
     randomIndex: 0,
-    freeze: false,
+    freeze: true,
+    gameOver: false,
     showResponse: false,
-    showInfo: false,
-    playLights: false,
-    showFlash: true,
+    showModal: false,
     showResult: false,
-    questionNumber: 1
+    showOptions: false,
+    responseEval: null,
+    questionNumber: 0,
+    questionBank: {},
+    miles: 0,
 })
 
 export const getters = {
@@ -34,72 +38,68 @@ export const getters = {
 
 export const mutations = {
     handleQuestion(state) {
-        if (state.currentLevel < 3) {
-            state.currentQuestion =
-                state.questions[state.currentCategory][
+        state.questionNumber++
+            if (state.currentLevel < 3) {
+                state.currentQuestion =
+                    state.questionBank[state.currentCategory][
+                        'questions'
+                    ]
+                    [state.randomIndex]
+                state.questionBank[state.currentCategory][
                     'questions'
-                ]
-                [state.randomIndex]
-            state.currentLevel++
-        } else {
-            state.currentLevel = 0
-            state.showResponse = false
-            state.levelProgress = 0
-        }
+                ].splice(state.randomIndex, 1)
+            } else {
+                state.showResponse = false
+            }
     },
-    handleAnswer(state) {
-        state.currentLevel === 1 ?
-            (state.currentScore += 5) :
-            state.currentLevel === 2 ?
-            (state.currentScore += 10) :
-            state.currentLevel === 3 && state.levelProgress === 3 ?
-            (state.currentScore += 25) :
-            state.currentLevel === 3 ?
-            (state.currentScore += 20) :
-            (state.currentScore = state.currentScore)
-
-        state.levelProgress < 3 ? state.levelProgress++ : (state.levelProgress = 0)
+    correctAnswer(state) {
+        state.currentScore++
+            state.responseEval = true
+        state.showResponse = true
+    },
+    incorrectAnswer(state) {
+        state.responseEval = false
+        state.showResponse = true
     },
     handleProgress(state) {
+        state.levelProgress++
+            console.log(state.currentLevel + ', ' + state.levelProgress)
         if (
-            state.currentLevel === 3 &&
-            state.levelProgress < 3 &&
-            !state.categoryIncomplete.includes(
-                state.categories.indexOf(state.currentCategory) + 1
-            )
+            (state.currentLevel === 0 &&
+                state.levelProgress === 5) || (state.currentLevel === 1 &&
+                state.levelProgress === 4)
         ) {
-            state.categoryIncomplete = [
-                ...state.categoryIncomplete,
-                state.categories.indexOf(state.currentCategory) + 1,
-            ]
-        } else if (
-            state.currentLevel === 3 &&
-            state.levelProgress === 3 &&
-            !state.categoryComplete.includes(
-                state.categories.indexOf(state.currentCategory) + 1
-            )
+            state.currentLevel++
+                state.currentCategory = state.categories[state.currentLevel]
+            state.levelProgress = 0
+        } else
+        if (
+            state.currentLevel === 2 &&
+            state.levelProgress === 3
         ) {
-            state.categoryComplete = [
-                ...state.categoryComplete,
-                state.categories.indexOf(state.currentCategory) + 1,
-            ]
+            state.gameOver = true
+            state.miles = state.currentScore * 30
+            state.miles == 300 ? state.result = 'win' : state.result = 'lose'
         }
-        state.levelProgress < 3 ? state.levelProgress++ : (state.levelProgress = 0)
     },
     handleResult(state, val) {
         state.result = val
     },
+    toggleModal(state) {
+        state.showModal = !state.showModal
+    },
     toggleResponse(state) {
         state.showResponse = !state.showResponse
     },
-    toggleInfo(state) {
-        state.showInfo = !state.showInfo
+    toggleOptions(state) {
+        state.showOptions = !state.showOptions
+        state.buttonText = 'NEXT'
     },
-    toggleLights(state) {
-        state.playLights = !state.playLights
+    toggleDrop(state) {
+        state.timesUp = true
     },
-    toggleFlash(state) {
-        state.showFlash = !state.showFlash
+    toggleTimesUp(state) {
+        state.timesUp = false
     },
     handleButtonText(state, val) {
         state.buttonText = val
@@ -119,12 +119,11 @@ export const mutations = {
                 break
             case 'next-questions':
                 state.view = 'questions'
-                state.currentCategory = state.categories[0]
                 state.showResponse = false
-                state.currentLevel = 0
+                state.responseEval = null
                 break
             case 'next-result':
-                state.view = 'select'
+                state.view = 'result'
                 state.showResponse = false
                 state.showResult = true
                 break
@@ -132,63 +131,52 @@ export const mutations = {
                 state.view = 'question'
                 state.currentCategory = state.categories[0]
                 state.showResponse = false
-                state.currentLevel = 0
                 break
             case 'category-2':
                 state.view = 'question'
                 state.currentCategory = state.categories[1]
-                state.currentLevel = 0
                 break
             case 'category-3':
                 state.view = 'question'
                 state.currentCategory = state.categories[2]
-                state.currentLevel = 0
-                break
-            case 'category-4':
-                state.view = 'question'
-                state.currentCategory = state.categories[3]
-                state.currentLevel = 0
-                state.levelProgress = 0
-                break
-            case 'category-5':
-                state.view = 'question'
-                state.currentCategory = state.categories[4]
-                state.currentLevel = 0
-                state.levelProgress = 0
                 break
         }
     },
     randomizeIndex(state) {
-        let questionSet =
-            state.questions[state.currentCategory]['questions']
+        let questionSet = state.questionBank[state.currentCategory]['questions']
         state.randomIndex = Math.floor(Math.random() * questionSet.length)
+    },
+    setUpQuestions(state) {
+        state.questionBank = state.questions
     },
     toggleFreeze(state) {
         state.freeze = !state.freeze
     },
     handleRestart(state) {
         state.view = 'start'
+        state.buttonText = 'GET STARTED'
         state.currentLevel = 0
         state.levelProgress = 0
         state.currentScore = 0
-        state.currentCategory = ''
-        state.categoryComplete = []
-        state.categoryIncomplete = []
-        state.result = ''
+        state.currentCategory = 'category-1'
+        state.gameOver = false
+        state.result = 'lose'
         state.randomIndex = 0
         state.currentQuestion = {}
-        state.freeze = false
+        state.freeze = true
         state.showResponse = false
-        state.showInfo = false
-        state.playLights = true
-        state.showFlash = true
+        state.showModal = false
         state.showResult = false
+        state.questionNumber = 0
+        state.miles = 0
+        state.questionBank = state.questions
     },
 }
 
 export const actions = {
     handleView: ({ commit }, val) => commit('handleView', val),
     handleQuestion: ({ commit }) => {
+        commit('handleProgress')
         commit('randomizeIndex')
         commit('handleQuestion')
     },
@@ -201,7 +189,7 @@ export const actions = {
     toggleResponse: ({ commit }) => commit('toggleResponse'),
     toggleInfo: ({ commit }) => commit('toggleInfo'),
     toggleLights: ({ commit }) => commit('toggleLights'),
-    toggleFlash: ({ commit }) => commit('toggleFlash'),
     handleRestart: ({ commit }) => commit('handeRestart'),
     handleButtonText: ({ commit }) => commit('handleButtonText', val),
+    setUpQuestions: ({ commit }) => commit('setUpQuestions')
 }
