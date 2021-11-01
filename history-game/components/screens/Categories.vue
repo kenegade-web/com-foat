@@ -3,11 +3,11 @@
     .title Your Quiz Categories
     .steps(class="w-full")
         .category
-          img(src='/img/category-toys.png', class="mx-auto w-full")
+          img(src='img/category-toys.png', class="mx-auto w-full")
         .category.pt-3
-          img(src='/img/category-winter.png', class="mx-auto w-full")
+          img(src='img/category-winter.png', class="mx-auto w-full")
         .category.pt-5
-          img(src='/img/category-innovation.png', class="mx-auto w-full")
+          img(src='img/category-innovation.png', class="mx-auto w-full")
 </template>
 
 <script>

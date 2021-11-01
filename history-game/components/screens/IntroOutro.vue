@@ -7,7 +7,7 @@
 
     .view
         .top(v-if='view === "start" || view === "result"')
-         img(src='/img/logo.svg', class="logo")
+         img(src='img/logo.svg', class="logo")
         .center(v-if='view === "start" || view === "result"')
             .copyblock(class="w-9/12")
               p(v-html='data.copyblocks.intro' v-if='view === "start"')
@@ -18,20 +18,13 @@
             //- .screen.shdw
             //- .screen.background
         .bottom
-          img(src='/img/history-logo.svg', class="history-logo absolute", style={maxWidth:'100px'})
+          img(src='img/history-logo.svg', class="history-logo absolute", style={maxWidth:'100px'})
 </template>
 
 <script>
 import { mapState } from 'vuex'
 export default {
-    computed: { ...mapState(['view','data','result', 'miles', 'currentScore','gameOver','showModal']) },
-    mounted() {
-        this.$parent.preloadImages([
-            'crowd-close.png',
-            'bg-stage.png',
-            'screen-1.jpg',
-        ])
-    },
+    computed: { ...mapState(['view','data','result', 'miles', 'currentScore','gameOver','showModal']) }
 }
 </script>
 

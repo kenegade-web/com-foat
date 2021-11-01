@@ -3,11 +3,11 @@
     .title How to Play
     .steps(class="w-2/3")
         .step
-          img(src='/img/step-1.svg', class="mx-auto w-full")
+          img(src='img/step-1.svg', class="mx-auto w-full")
         .step
-          img(src='/img/step-2.svg', class="mx-auto w-full")
+          img(src='img/step-2.svg', class="mx-auto w-full")
         .step
-          img(src='/img/step-3.svg', class="mx-auto w-full")
+          img(src='img/step-3.svg', class="mx-auto w-full")
 </template>
 
 <script>
