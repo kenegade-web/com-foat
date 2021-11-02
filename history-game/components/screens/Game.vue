@@ -10,7 +10,7 @@ import gsap from 'gsap'
 import { mapState } from 'vuex'
 export default {
     mounted() {
-        this.preloadImages(['toy-box-bg.png','winter-box-bg.png', 'innovation-box-bg.png',  'toy-bg.jpg','winter-bg.jpg', 'innovation-bg.jpg','title-top.png'])
+        // this.preloadImages(['toy-box-bg.png','winter-box-bg.png', 'innovation-box-bg.png',  'toy-bg.jpg','winter-bg.jpg', 'innovation-bg.jpg','title-top.png'])
         this.fadeIn()
         this.$store.commit('setUpQuestions')
     },
@@ -20,7 +20,7 @@ export default {
             let dir =
                 process.env.NODE_ENV === 'production'
                     ? '/history-game/game/img/'
-                    : '/img/'
+                    : 'img/'
             let imgs = []
             val.forEach((img) => (imgs = [...imgs, `${dir}${img}`]))
             imgs.forEach((path) => (new Image().src = path))

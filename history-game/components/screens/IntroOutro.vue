@@ -70,9 +70,6 @@ export default {
             width: 100%
             height: 100%
             background-size: 100% 100%
-            &.shadow
-                background-image: url('/img/screen-shadow.png')
-                z-index: 3
             &.grid
 
                 background-size: 65%

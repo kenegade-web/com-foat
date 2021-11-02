@@ -3,7 +3,7 @@
     .top
         h2.ml-24.text-left.text-white.capitalize(v-show='!showOptions && !showResponse') {{ questions[currentCategory].title }}
     .bottom
-        img(src='/img/history-logo.svg', class="history-logo absolute", style={maxWidth:'100px'})
+        img(src='img/history-logo.svg', class="history-logo absolute", style={maxWidth:'100px'})
         QuestionsOverlayResponse(v-if='!showOptions && showResponse')
         QuestionsOverlayQuestion(v-if='!showOptions && !showResponse')
         .background
