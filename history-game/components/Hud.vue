@@ -2,7 +2,10 @@
 .hud-screen(:class='[view]')
     template()
         .button.main
-            button(@click='handleButton').fade-enter.fade-enter-active {{buttonText}}
+            button(@click='handleButton', v-show='!this.showOptions && view !== `result`').fade-enter.fade-enter-active {{buttonText}}
+            button(@click="endButtons('restart')", v-if="view === 'result'").mx-3.fade-enter.fade-enter-active {{data.questions.results[result].button1}}
+            button(@click="endButtons('modal')", v-if="view === 'result'").mx-3.fade-enter.fade-enter-active {{data.questions.results[result].button2}}
+        h3.tune-in.bg-yellow-400.text-black(class="md:w-3/4 xl:w-auto" v-if="currentCategory === 'category-1'") Watch The Toys That Built America 9PM EST on HISTORY or anytime On Demand.
 </template>
 
 <script>
@@ -17,12 +20,14 @@ export default {
             'currentQuestion',
             'showResponse',
             'showResult',
-            'showInfo',
-            'buttonText'
+            'showOptions',
+            'buttonText',
+            'gameOver',
+            'result'
         ]),
     },
     methods: {
-        handleButton(event, val) {
+        handleButton(event) {
             const el = event.target
             el.classList.remove('fade-enter-active')
             setTimeout(() => {
@@ -30,7 +35,7 @@ export default {
               }, 1000)
               setTimeout(() => {
                 el.classList.add('fade-enter-active')
-              }, 4000);
+              }, 3000);
 
             this.view === 'start'
                 ? this.handleView('next-howto')
@@ -38,42 +43,22 @@ export default {
                 ? this.handleView('next-categories')
                 : this.view === 'categories'
                 ? this.handleView('next-questions')
+                : this.view === 'questions' && !this.showOptions && !this.showResponse
+                ? this.$store.commit('toggleOptions')
+                : this.view === 'questions' && this.showResponse && !this.gameOver
+                ? this.handleView('next-questions')
+                : this.view === 'questions' && this.showResponse && this.gameOver
+                ? this.handleView('next-result')
                 : null
 
             //play audio
         },
-        handleAnswer(event) {
-            const el = event.target
-            const id = el.id
-            const option = document.querySelector(`#id-${id}`)
-            console.log(event)
-            // // Correct
-            if (id === this.currentQuestion.correct + '') {
-                // animate
-                el.classList.add('correct')
-                option.classList.add('correct')
-                // diable button
-                this.$store.commit('handleAnswer')
-                //play audio
-                // this.handleAudio('play', 'correct')
-            }
-
-            // // Incorrect
-            if (id !== this.currentQuestion.correct + '') {
-                // animate
-                el.classList.add('incorrect')
-                option.classList.add('incorrect')
-
-                // diable button
-                setTimeout(() => {
-                    // stop animate
-                    el.classList.remove('incorrect')
-                    option.classList.remove('incorrect')
-                }, 2000)
-                //play audio
-                // this.handleAudio('play', 'incorrect')
-            }
-
+        endButtons(action) {
+          if(action ==='restart'){
+            this.$store.commit('handleRestart')
+          } else {
+            this.$store.commit('toggleModal')
+          }
         },
         handleNext() {
             this.$store.commit('handleQuestion')
@@ -84,13 +69,16 @@ export default {
         },
         handleButtonText(val) {
           let text = ''
-          this.view === 'how-to' ? text = 'NEXT' :
-          this.view === 'categories' ? text = 'LET\'S SAVE HISTORY' : null
+          this.view === 'how-to'
+          ? text = 'NEXT'
+          : this.view === 'categories'
+          ? text = 'LET\'S SAVE HISTORY'
+          : this.view === 'questions'
+          ? text = 'I\'M READY'
+          :null
           this.$store.commit('handleButtonText', text)
         },
-        nextCategory() {
-                this.handleView('next-category')
-        },
+
         handleAudio(mode, id) {
             console.log('mode:' + mode + '; id: ' + id)
             // this.$store.dispatch('audio/handleAudio', {
@@ -112,54 +100,37 @@ export default {
     flex-wrap: wrap
     justify-content: center
     width: 100%
-    z-index: 19
-    &:after
-        content: ''
-        position: absolute
-        display: block
-        background: darken($tt-blue, 10%)
-        border-radius: 12px 12px 0 0
-        box-shadow: 0 0 60px darken($tt-blue, 10%)
-        width: 100%
-        height: 100%
-        filter: url(#glow2)
-        opacity: 0.2
+    z-index: 100
     .button
         flex: auto
         display: flex
         max-width: 300px
         width: 100%
         justify-content: center
-        align-items: center
-        &.letter
-            max-width: 330px
-            button
-                padding: 1rem 2.5rem 0.6rem 2.5rem
-                font-size: 2rem
+        align-items: baseline
         button
-            position: absolute
+            // position: absolute
             display: block
             width: 270px
             font-size: 1.3rem
             text-transform: uppercase
-            padding: 1.4rem 0.5rem 1.3rem 0.5rem
+            padding: 1.0rem 0.5rem .9rem 0.5rem
             background: $hist-red
             z-index: 10
-            &.correct
-                animation: correct 2s ease infinite
-            &.incorrect
-                animation: incorrect 2s ease infinite
-            &.glow
-                filter: url(#glow)
-                pointer-events: none
         &.main
-            position: absolute
+            position: relative
             width: 100%
             max-width: 100%
             button
-                padding: 1rem 2.5rem 0.8rem 2.5rem
-                font-size: 2rem
+                padding: .6rem 2.5rem 0.4rem 2.5rem
+                font-size: 1.8rem
                 width: auto
+    .tune-in
+      font-size:1.4rem
+      line-height: 1.2
+      padding: 10px 20px
+      height:45px
+
 
 @media (max-width: 1370px)
     .hud-screen
@@ -169,6 +140,11 @@ export default {
             button
                 width: 230px
                 font-size: 1.15rem
+        .tune-in
+          font-size:1.4rem
+          line-height: 1.2
+          padding: 10px
+          height:67px
 @media (max-width: 1270px)
     .hud-screen
         height: 250px
@@ -189,8 +165,16 @@ export default {
         &.question
             width: 85%
             margin-right: 25%
-            .button.letter
-                max-width: 45%
-                button
-                    width: 220px
+@media (max-height: 376px)
+    .hud-screen
+      height: 105px
+      padding-bottom: 0px
+      .tune-in
+        font-size:1rem
+        padding: 10px
+        height:40px
+      .button.main
+          button
+            width: 310px
+            font-size: 1rem
 </style>

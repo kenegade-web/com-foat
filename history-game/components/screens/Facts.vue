@@ -1,0 +1,113 @@
+<template lang='pug'>
+.modal-screen
+    .closer.bg-red-700.closer.cursor-pointer.h-12.rounded-full.w-12.absolute.right-0.top-0.mt-6.mr-6.z-50(class="hover:bg-red-600" @click="$store.commit('toggleModal')") X
+    .title Discover More History
+    .sub-title Take a deeper dive into the topics covered in runaway history by clicking the links below.
+    .categories(class="w-full")
+        .category
+          img(src='img/toys-box-title.png', class="mx-auto w-full")
+          .fact-container.bg-gray-900.rounded-2xl.bg-opacity-75.p-5
+            .fact-link.underline(v-for="fact in data.facts.category1")
+              a(:href="fact.link" target="_blank") {{fact.text}}
+        .category.pt-3
+          img(src='img/winter-box-title.png', class="mx-auto w-full")
+          .fact-container.bg-gray-900.rounded-2xl.bg-opacity-75.p-5
+            .fact-link.underline(v-for="fact in data.facts.category2")
+              a(:href="fact.link" target="_blank") {{fact.text}}
+        .category.pt-5
+          img(src='img/innovation-box-title.png', class="mx-auto w-full")
+          .fact-container.bg-gray-900.rounded-2xl.bg-opacity-75.p-5
+            .fact-link.underline(v-for="fact in data.facts.category3")
+              a(:href="fact.link" target="_blank") {{fact.text}}
+</template>
+
+<script>
+import gsap from 'gsap'
+import {mapState} from 'vuex'
+export default {
+    mounted() {
+        this.stepIn()
+    },
+    beforeUnmount() {
+        this.stepOut()
+    },
+    methods: {
+        stepIn() {
+            gsap.to('.modal-screen .category', {
+                opacity: 1,
+                duration: 0.35,
+                delay: .5,
+                stagger: 0.25,
+                ease: 'none',
+            })
+        //         gsap.to('.modal-screen .title', {
+        //             opacity: 1,
+        //             duration: 0.35,
+        //             delay: 1.5,
+        //         })
+        },
+    },
+    computed:{
+      ...mapState(['data'])
+    }
+}
+</script>
+
+<style lang='sass' scoped>
+.modal-screen
+    @include flex-center
+    @include x-font
+    @include full
+    flex-wrap: wrap
+    height: 100%
+    background: rgba(0,0,0,.95)
+    z-index: 110
+    padding-top: 9vh
+    padding-bottom: 30vh
+    .title
+        width: 100%
+        font-size: 4rem
+        color: $tt-white
+        text-transform: capitalize
+        letter-spacing: 3px
+        margin-bottom: 0rem
+        opacity: 1
+        z-index: 15
+    .sub-title
+      margin-bottom: 75px
+    .categories
+        max-width: 75vw
+        display: flex
+        justify-content: space-between
+        align-items: flex-start
+        z-index: 15
+        .category
+            flex: 1
+            margin: 0 1%
+            opacity: 0
+        img
+          max-width:217px
+          margin: 0 auto 20px
+    .fact-link
+      font-size:1.5rem
+      margin: 3% auto
+    .closer
+      padding-top:5px
+
+@media(max-width: 745px)
+    .modal-screen
+        justify-content: flex-start
+        .steps
+            flex-flow: row wrap
+            justify-content: center
+            margin: 0 auto
+            width: 80%
+            .category
+                flex: 0 46%
+@media (max-height: 376px)
+  .modal-screen
+    top: 3vh
+    .title
+        font-size: 2rem
+        margin-bottom: .2rem
+</style>

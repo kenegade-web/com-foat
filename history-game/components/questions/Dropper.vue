@@ -1,12 +1,17 @@
 <template lang='pug'>
-  .question-wrap.mx-auto.z-30.-mt-24(class="w-3/4")
-    h1.text-left.text-2xl  {{ currentQuestion.text }}
-    .options.justify-around
-      .option.pt-5(:class="currentCategory", v-for='(option, id) in currentQuestion.options', :ref='`option`+id')
+  .question-wrap.max-w-5xl.mx-auto.z-30.-mt-24(class="w-3/4")
+    h1.text-left.text-3xl.mb-3  {{ currentQuestion.text }}
+    .options#options.justify-around
+      .option.pt-5(:class="freeze ? currentCategory+` frozen`: currentCategory+``",
+        v-for='(option, id) in currentQuestion.options',
+        :ref='`option`+id',
+        :data-optionPos='id',
+        @click='handleAnswer($event)')
         span {{ option }}
     .holders.flex
       .holder-left
       .holder-right
+    Timer(v-if='!timesUp').mt-4
 
 </template>
 
@@ -15,14 +20,26 @@ import gsap from 'gsap'
 import { mapState } from 'vuex'
 export default {
     mounted() {
-        this.$store.dispatch('handleQuestion')
+      this.$nextTick(()=>{
+        this.options = Array.prototype.slice.call( document.getElementById('options').children )
+        this.$store.commit('toggleTimesUp')
+        this.optionChecker = setInterval(() => {
+          this.watchAnswers()
+        }, 700);
+      })
     },
     computed: {
         ...mapState([
             'currentCategory',
             'currentQuestion',
             'questionNumber',
-        ]),
+            'questionNumber',
+            'showResponse',
+            'timesUp',
+            'timesUp',
+            'freeze'
+        ])
+
     },
     data(){
       return {
@@ -32,69 +49,98 @@ export default {
           16.5,
           18.5
         ],
-        options:{
-          el1:Object,
-          el2:Object,
-          el3:Object,
-          el4:Object,
-        }
+        options:[],
+        timerSetting:30,
+        optionChecker:Object
       }
     },
     methods:{
       goFlippers(){
         gsap.to(
                 '.holder-left',
-                { rotation: '90deg', transformOrigin: '3% 26%', duration: .5, ease:'power2.inOut'},
+                { rotation: '90deg', transformOrigin: '0% 11%', duration: .5, ease:'power2.inOut'},
             )
         gsap.to(
                 '.holder-right',
-                { rotation: '-90deg', transformOrigin: '96% 50%', duration: .5, ease:'power2.inOut'},
+                { rotation: '-90deg', transformOrigin: '100% 14%', duration: .5, ease:'power2.inOut'},
             )
+        this.transitions = this.$arrayShuffle.shuffle(this.transitions)
+        setTimeout(()=>{
+          this.dropAnswers()
+        }, 500)
       },
       dropAnswers(){
+        this.options.forEach((value, index)=>{
           gsap.to(
-                this.$refs.option0[0],
-                { top: '100vh', duration: this.transitions[0], ease:'none'},
+                value,
+                { top: '100vh', duration: this.transitions[index], ease:'none'},
             )
-          gsap.to(
-                this.$refs.option1[0],
-                { top: '100vh', duration: this.transitions[1], ease:'none'},
-            )
-          gsap.to(
-                this.$refs.option2[0],
-                { top: '100vh', duration: this.transitions[2], ease:'none'},
-            )
-          gsap.to(
-                this.$refs.option3[0],
-                { top: '100vh', duration: this.transitions[3], ease:'none'},
-            )
-          // this.el1 = this.$refs.option0[0]
-          // this.el1.style.transition = this.transitions[0] + 's ease-in'
-          // this.el1.style.top = '100vh'
-          // this.el2 = this.$refs.option1[0]
-          // this.el2.style.transition = this.transitions[1] + 's ease-in'
-          // this.el2.style.top = '100vh'
-          // this.el3 = this.$refs.option2[0]
-          // this.el3.style.transition = this.transitions[2] + 's ease-in'
-          // this.el3.style.top = '100vh'
-          // this.el4 = this.$refs.option3[0]
-          // this.el4.style.transition = this.transitions[3] + 's ease-in'
-          // this.el4.style.top = '100vh'
+        })
       },
       speedAnswers(){
           this.transitions = this.transitions.map((val)=>{return val/4})
+          this.options.forEach((value, index)=>{
+           gsap.killTweensOf(value)
+          })
           this.dropAnswers()
-      }
+      },
+      handleAnswer(event) {
+            const el = event.target
+            const selection = el.dataset.optionpos
+            const selectionIndex = this.options.indexOf(el)
+            // // // Correct
+            if (selection == this.currentQuestion.correct) {
+              // disable button
+                this.$store.commit('toggleOptions')
+                this.$store.commit('toggleFreeze')
+                this.$store.commit('correctAnswer')
+
+                clearInterval(this.optionChecker)
+            }
+
+            // // // // Incorrect
+            if (selection != this.currentQuestion.correct) {
+              this.options.splice(selectionIndex, 1)
+              gsap.to(
+                el,
+                { top: '100vh', duration: .5, ease:'none', onComplete:(()=>{
+                   gsap.killTweensOf(el)
+                })},
+              )
+              this.speedAnswers()
+            }
+        },
+        handleFail(){
+          clearInterval(this.optionChecker)
+          this.$store.commit('incorrectAnswer')
+          this.$store.commit('toggleOptions')
+          this.$store.commit('handleProgress')
+          this.$store.commit('toggleFreeze')
+        },
+        watchAnswers(){
+          let optionTop = this.options[0].offsetTop
+          const windowHeight = window.innerHeight
+          Math.round(optionTop+20) > windowHeight
+          ? this.handleFail() : console.log('Going')
+        }
+    },
+    watch:{
+      timesUp:function(val){
+        val ? (this.goFlippers(), this.$store.commit('toggleFreeze')) : null
+      },
     }
 
 }
 </script>
 
 <style lang='sass' scoped>
+.question-wrap
+  z-index:100
 .options
     display: flex
     flex-flow: row wrap
     z-index: 100
+    margin-bottom: 5px
     > .option
         display: flex
         justify-content: space-around
@@ -105,30 +151,56 @@ export default {
         width: 22%
         height: 100%
         min-height: 122px
+        cursor: pointer
+        &.frozen
+          pointer-events: none
         span
+            @include type-font-bold
+            padding-right: 5px
+            padding-left: 5px
             text-align: center
             align-items: center
             line-height: 1.2
             width: 100%
             z-index: 12
+            pointer-events: none
             .category-1 &
               color: black
+            .category-2 &
+              color: white
+            .category-3 &
+              @include x-font
+              font-size: 1.4rem
         &.category-1
-          background: url('/img/toy-box-bg.png')
+          background: url('~assets/img/toy-box-bg.png')
           background-size: contain
           background-repeat: no-repeat
+          background-position: center
           color: black
+        &.category-2
+          background: url('~assets/img/winter-box-bg.png')
+          background-size: contain
+          background-repeat: no-repeat
+          background-position: center
+          color: white
+        &.category-3
+          background: url('~assets/img/innovation-box-bg.png')
+          background-size: contain
+          background-repeat: no-repeat
+          background-position: center
+          color: white
 .holders
-  width: 108%
-  margin-left: -4%
+  width: 100%
   .holder-left,.holder-right
-    background: url(/img/pinball-bumper-l.svg)
-    min-height: 49px
+    background: url(~assets/img/pinball-bumper-l.svg)
+    min-height: 3vw
     width: 50%
     background-size: contain
     background-repeat: no-repeat
+    background-position: left
   .holder-right
-    background-image: url(/img/pinball-bumper-r.svg)
+    background-image: url(~assets/img/pinball-bumper-r.svg)
+    background-position: right
 .response
     @include full
     @include flex-center

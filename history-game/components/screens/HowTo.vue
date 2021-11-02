@@ -3,11 +3,11 @@
     .title How to Play
     .steps(class="w-2/3")
         .step
-          img(src='/img/step-1.svg', class="mx-auto w-full")
+          img(src='img/step-1.svg', class="mx-auto w-full")
         .step
-          img(src='/img/step-2.svg', class="mx-auto w-full")
+          img(src='img/step-2.svg', class="mx-auto w-full")
         .step
-          img(src='/img/step-3.svg', class="mx-auto w-full")
+          img(src='img/step-3.svg', class="mx-auto w-full")
 </template>
 
 <script>
@@ -27,15 +27,12 @@ export default {
                 delay: 1,
                 stagger: 0.35,
                 ease: 'none',
-                onComplete: () => {
-                    this.$store.commit('toggleFreeze')
-                },
             }),
-                gsap.to('.howto-screen .title', {
-                    opacity: 1,
-                    duration: 0.35,
-                    delay: 1.5,
-                })
+            gsap.to('.howto-screen .title', {
+                opacity: 1,
+                duration: 0.35,
+                delay: .5,
+            })
         },
     },
 }
@@ -54,7 +51,6 @@ export default {
         font-size: 4rem
         color: $tt-white
         text-transform: capitalize
-        letter-spacing: 3px
         margin-bottom: 2rem
         opacity: 0
         z-index: 15
@@ -79,4 +75,10 @@ export default {
             width: 80%
             .step
                 flex: 0 46%
+@media (max-height: 376px)
+  .howto-screen
+    top: 3vh
+    .title
+        font-size: 2rem
+        margin-bottom: .2rem
 </style>

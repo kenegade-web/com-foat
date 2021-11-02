@@ -1,7 +1,10 @@
 categories:
-  - Toys The Built America
+  - Must Have Toys
   - Winter Wonderland
   - Innovation in Action
+copyblocks:
+  intro: A hacker is trying to delete all the world’s history. We need you to save as many facts as you can before they’re gone. Correctly answer the following questions before these facts are lost forever. <br>The HISTORY<sup>®</sup> Channel, the premier destination for historical storytelling, is available with X1 and with Choice TV packages.
+
 questions:
   category-1:
     title: Must Have Toys
@@ -13,7 +16,7 @@ questions:
         - Oscar the Grouch
         - Tickles the Chimp
       correct: 3
-      result: Tyco struck a licensing deal with Sesame Street to create the hit toy
+      result: The toy was originally a monkey with a computer chip inside that made it laugh when tickled.
     - text: The most popular holiday toy in 1934 was a doll named for which Hollywood star?
       options:
         - Judy Garland
@@ -21,15 +24,15 @@ questions:
         - George "Spanky" McFarland
         - Shirley Temple
       correct: 3
-      result: The 6-year-old star already had 20 movies under her belt.
-    - text: his simple toy invented by a mechanical engineer in 1945 has sold more than 300 million units. Which is it?
+      result: Shirley, the six-year-old star, already had 20 movies under her belt.
+    - text: This simple toy invented by a mechanical engineer in 1945 has sold more than 300 million units. Which is it?
       options:
         - Slinky
         - Etch a Sketch
         - Battleship
         - Hula Hoop
       correct: 0
-      result: Richard James stumbled on the idea when he dropped a box of "walking" springs.
+      result: Richard James stumbled on the idea for the Slinky when he dropped a box of “walking springs.”
     - text: Which of these popular toys was the first to have its own TV commercial in 1952?
       options:
         - LEGO
@@ -37,40 +40,193 @@ questions:
         - Mr. and Mrs. Potato Head
         - Red Ryder BB Gun
       correct: 2
-      result: The original toy had kids stick the facial features into real potatoes.
+      result: The original Potato Head toy had kids stick the facial features into real potatoes.
     - text: Ruth Handler, cofounder of Mattel, named this wildly popular doll, released in 1959, after her daughter. Which is it?
       options:
-        - Unlimited Data
-        - Paperless Billing
-        - No Activation Fee
-        - All of the these
+        - G.I. Joe
+        - Raggedy Ann
+        - American Girl
+        - Barbie
       correct: 3
       result: Named after Barbara, Barbie has sold more than 1 billion units.
     - text: Who invented Cabbage Patch Kids, the toy sensation that hit stores in 1983?
       options:
-        - 2
-        - 4
-        - 6
-        - 8
-      correct: 1
-      result: Each doll was signed by Roberts and came with adoption papers.
+        - Xavier Roberts
+        - Reuben Klamer
+        - Peter Cabbage
+        - Richard Knerr
+      correct: 0
+      result: Each doll was signed by Xavier Roberts and came with adoption papers.
     - text: Which movie-themed action figure from the 1970s recently sold at Sotheby's for $25,000?
       options:
-        - 'True'
-        - 'False'
+        - Jaws
+        - Luke Skywalker
+        - Willy Wonka
+        - Bruce Lee
       correct: 1
-      result: The toy, complete with a telescoping lightsaber, was one of only 20 in existence. Today, customers can catch tons of Star Wars movies and shows on Disney+, which they can access via X1 and Flex.
+      result: The Luke Skywalker toy, complete with a telescoping lightsaber, was one of only 20 in existence. Today, customers can catch tons of Star Wars movies and shows on Disney+, which they can access via X1 and Flex.
+  category-2:
+    title: Winter Wonderland
+    questions:
+    - text: During this hedonistic Roman holiday celebrated on the Winter solstice, masters served their slaves. Which was it?
+      options:
+        - Floralia
+        - Volcanalia
+        - Saturnalia
+        - Quinquatria
+      correct: 2
+      result: Saturnalia was the biggest Roman festival of the year.
+    - text: Where was the site of the first Winter Olympics in 1924?
+      options:
+        - Lake Placid, USA
+        - Oslo, NOR
+        - Chamonix, FRA
+        - Vancouver, CAN
+      correct: 2
+      result: Unlike today's Winter Olympics, broadcast across the NBCUniversal family of networks and Peacock, there was no alpine skiing event in Chamonix, FRA, in 1924.
+    - text: As of 2021, which country has won the most medals in the Winter Olympics?
+      options:
+        - Norway
+        - Germany
+        - United States
+        - Canada
+      correct: 0
+      result: Norway has taken home 368 medals followed by the United States with 305.
+    - text: In 1777, George Washington and the Continental Army passed a brutal six months at what winter camp?
+      options:
+        - Yorktown
+        - Bunker Hill
+        - Valley Forge
+        - Quebec
+      correct: 2
+      result: The historic Valley Forge camp is located just 22 miles outside of Philadelphia, Comcast's hometown.
+    - text: The deadliest winter storm in United States history dumped more than 55 inches of snow in March 1888. How many people died in the storm?
+      options:
+        - '100'
+        - '200'
+        - '300'
+        - '400+'
+      correct: 3
+      result: New York City decided to build its underground subway after the storm crippled public transportation and more than 400 people died.
+    - text: The "Miracle on Ice," America's underdog victory over the Soviet hockey team, happened in which Winter Olympics?
+      options:
+        - 1952 Oslo
+        - 1960 Squaw Valley
+        - 1980 Lake Placid
+        - 2014 Sochi
+      correct: 2
+      result: If you knew the “Miracle on Ice” took place during the 1980 Olympics, then you might also know Comcast Spectacor owns the Philadelphia Flyers.
+  category-3:
+    title: Innovation in Action
+    questions:
+    - text: ARPANET, the Defense Department's earliest version of what became the internet, became operational in what year?
+      options:
+        - 1951
+        - 1969
+        - 1983
+        - 1990
+      correct: 1
+      result: 1969 was also the year American Cable Systems was renamed Comcast.
+    - text: The first message sent through this revolutionary communication technology was "What hath God wrought?"
+      options:
+        - Telegraph
+        - Telephone
+        - Television
+        - Internet
+      correct: 0
+      result: Samuel Morse demonstrated his telegraph to Congress in 1838.
+    - text: Comcast first used the name Xfinity to describe its "anytime, anytime" digital offerings in what year?
+      options:
+        - 1991
+        - 2000
+        - 2010
+        - 2015
+      correct: 2
+      result: When it launched in 2010, the service was called Fancast XFINITY TV.
+    - text: In what year did Comcast launch its digital Video On Demand service?
+      options:
+        - 1997
+        - 2003
+        - 2007
+        - 2013
+      correct: 1
+      result: 2003 was the year VOD debuted and Comcast.net was launched.
+    - text: Vinton Cerf and Robert Kahn cocreated which innovative protocol for sending packets of information across the internet?
+      options:
+        - World Wide Web
+        - Netscape Browser
+        - ICANN
+        - TCP/IP
+      correct: 3
+      result: Although Cerf and Kahn developed TCP/IP in the 1970s, they won the Turing Award for their role in creating the internet in 2004.
+    - text: Which local cable TV network was the first "superstation" broadcast nationwide?
+      options:
+        - TBS
+        - ESPN
+        - C-SPAN
+        - MTV
+      correct: 0
+      result: Atlanta-based TBS used satellites to distribute its signal to other cable systems.
+    - text: The first call from a mobile phone was made with an 80-pound car phone in what year?
+      options:
+        - 1926
+        - 1946
+        - 1966
+        - 1986
+      correct: 1
+      result: 42 years after that first mobile call, Comcast entered the cellular telephone industry in 1988, and today Xfinity Mobile is now /#1 in Customer satisfaction!*<br><small style="font-size:1.3rem; display:inline-block; line-height:1.5;">*Customer satisfaction compared to all measured full service providers in the 2021 American Customer Satisfaction Index® (ACSI) survey of customers rating their own wireless service provider’s performance.</small>
   results:
     win:
-      title: Tower Takeover
-      head: You Took Over Every Tower!
-      score: You Earned
-      score2: Miles!
-      subhead: Great job – those towers (and our competitors) can’t stand up to your mighty Xfinity Mobile knowledge.
-      button: Play Again
+      head: History Thanks You!
+      subhead: These vital facts are safe thanks to you! Play again to rescue more facts, or return next month for all new categories.
+      button1: Play Again
+      button2: Amazing Facts
     lose:
-      title: Tower Takeover
-      head:
-      score: You Earned
-      subhead: Miles! Not bad, but did you know you can earn up to 300 miles? Brush up on your XM knowledge, and see if you can take over every tower. Good luck!
-      button: Play Again
+      head: Is Our History Truly Lost?
+      subhead: No way! History is never truly lost if we can remember it. And lucky for you, you can play again to save the facts you missed.
+      button1: Save History Again
+      button2: Brush Up On Your History
+facts:
+  category1:
+    fact-1:
+      text: Shirley Temple Doll
+      link: https://www.history.com/news/10-christmas-toys-through-the-decades
+    fact-2:
+      text: The Invention of the Slinky
+      link: https://www.history.com/news/10-christmas-toys-through-the-decades
+    fact-3:
+      text: Mr. and Mrs. Potato Head
+      link: https://www.history.com/news/10-christmas-toys-through-the-decades
+    fact-4:
+      text: Barbie Makes Her Debut
+      link: https://www.history.com/this-day-in-history/barbie-makes-her-debut
+    fact-5:
+      text: Cabbage Patch Kids
+      link: https://www.history.com/news/the-history-of-must-have-holiday-toys
+  category2:
+    fact-1:
+      text: The Festival of Saturnalia
+      link: https://www.history.com/topics/natural-disasters-and-environment/winter-solstice
+    fact-2:
+      text: The First Winter Olympics
+      link: https://www.history.com/news/the-first-winter-olympics
+    fact-3:
+      text: Continental Army Winters at Valley Forge
+      link: https://www.history.com/this-day-in-history/continental-army-enters-winter-camp-at-valley-forge
+    fact-4:
+      text: Great Blizzard of ‘88 Hits East Coast
+      link: https://www.history.com/this-day-in-history/great-blizzard-of-88-hits-east-coast
+    fact-5:
+      text: The US Olympic Hockey “Miracle on Ice”
+      link: https://www.history.com/news/miracle-on-ice-hockey-olympic-game
+  category3:
+    fact-1:
+      text: ARPANET Becomes the Internet
+      link: https://www.history.com/news/who-invented-the-internet
+    fact-2:
+      text: Morse demonstrates the telegraph
+      link: https://www.history.com/this-day-in-history/morse-demonstrates-telegraph
+    fact-3:
+      text: Cerf and Kahn Develop TCP/IP
+      link: https://www.history.com/news/who-invented-the-internet
+

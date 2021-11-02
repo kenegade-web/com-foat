@@ -3,11 +3,11 @@
     .title Your Quiz Categories
     .steps(class="w-full")
         .category
-          img(src='/img/category-toys.png', class="mx-auto w-full")
+          img(src='img/category-toys.png', class="mx-auto w-full")
         .category.pt-3
-          img(src='/img/category-winter.png', class="mx-auto w-full")
+          img(src='img/category-winter.png', class="mx-auto w-full")
         .category.pt-5
-          img(src='/img/category-innovation.png', class="mx-auto w-full")
+          img(src='img/category-innovation.png', class="mx-auto w-full")
 </template>
 
 <script>
@@ -16,9 +16,9 @@ export default {
     mounted() {
         this.stepIn()
     },
-    beforeUnmount() {
-        this.stepOut()
-    },
+    // beforeUnmount() {
+    //     this.stepOut()
+    // },
     methods: {
         stepIn() {
             gsap.to('.category-screen .category', {
@@ -27,15 +27,12 @@ export default {
                 delay: 1,
                 stagger: 0.35,
                 ease: 'none',
-                onComplete: () => {
-                    this.$store.commit('toggleFreeze')
-                },
             }),
-                gsap.to('.category-screen .title', {
-                    opacity: 1,
-                    duration: 0.35,
-                    delay: 1.5,
-                })
+            gsap.to('.category-screen .title', {
+                opacity: 1,
+                duration: 0.35,
+                delay: 1.5,
+            })
         },
     },
 }
@@ -48,7 +45,7 @@ export default {
     @include full
     flex-wrap: wrap
     height: auto
-    top: 20vh
+    top: 15vh
     .title
         width: 100%
         font-size: 4rem
@@ -79,4 +76,10 @@ export default {
             width: 80%
             .category
                 flex: 0 46%
+@media (max-height: 376px)
+  .category-screen
+    top: 3vh
+    .title
+        font-size: 2rem
+        margin-bottom: .2rem
 </style>
