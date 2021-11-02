@@ -172,19 +172,19 @@ export default {
               @include x-font
               font-size: 1.4rem
         &.category-1
-          background: url('/img/toy-box-bg.png')
+          background: url('~assets/img/toy-box-bg.png')
           background-size: contain
           background-repeat: no-repeat
           background-position: center
           color: black
         &.category-2
-          background: url('/img/winter-box-bg.png')
+          background: url('~assets/img/winter-box-bg.png')
           background-size: contain
           background-repeat: no-repeat
           background-position: center
           color: white
         &.category-3
-          background: url('/img/innovation-box-bg.png')
+          background: url('~assets/img/innovation-box-bg.png')
           background-size: contain
           background-repeat: no-repeat
           background-position: center
@@ -192,14 +192,14 @@ export default {
 .holders
   width: 100%
   .holder-left,.holder-right
-    background: url(/img/pinball-bumper-l.svg)
+    background: url(~assets/img/pinball-bumper-l.svg)
     min-height: 3vw
     width: 50%
     background-size: contain
     background-repeat: no-repeat
     background-position: left
   .holder-right
-    background-image: url(/img/pinball-bumper-r.svg)
+    background-image: url(~assets/img/pinball-bumper-r.svg)
     background-position: right
 .response
     @include full
