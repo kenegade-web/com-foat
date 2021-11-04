@@ -15,9 +15,9 @@ questions:
             - 1
             - 1
           # - match
-          # - multiply
-          # - second match
-          # - second multiply
+          # - amount
+          # - match 2
+          # - amount 2
       - 2:
           id: 2
           copy: Making lots of mistakes

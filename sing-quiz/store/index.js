@@ -30,12 +30,13 @@ export const mutations = {
     state.currentQuestion++
   },
   handleScore(state, val) {
-    console.log(val[1])
-    // if multiple
+    // val = [match, amount, match2, amount2]
+    // if match2
     if (val[2]) {
       state.score[val[2] - 1] += val[3]
       state.score[val[0] - 1] += val[1]
     } else {
+      // match array position - plus amount
       state.score[val[0] - 1] += val[1]
     }
   },
