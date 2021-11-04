@@ -2,7 +2,7 @@
 .modal-screen
     .closer.bg-red-700.closer.cursor-pointer.h-12.rounded-full.w-12.absolute.right-0.top-0.mt-6.mr-6.z-50(class="hover:bg-red-600" @click="$store.commit('toggleModal')") X
     .title Discover More History
-    .sub-title Take a deeper dive into the topics covered in runaway history by clicking the links below.
+    .sub-title Take a deeper dive into the topics covered in Catching History by clicking the links below.
     .categories(class="w-full")
         .category
           img(src='img/toys-box-title.png', class="mx-auto w-full")
@@ -83,7 +83,7 @@ export default {
         z-index: 15
         .category
             flex: 1
-            margin: 0 1%
+            margin: 0 2%
             opacity: 0
         img
           max-width:217px
