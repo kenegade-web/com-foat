@@ -62,25 +62,37 @@ export const mutations = {
         state.showResponse = true
     },
     handleProgress(state) {
-        state.levelProgress++
-            console.log(state.currentLevel + ', ' + state.levelProgress)
-        if (
-            (state.currentLevel === 0 &&
-                state.levelProgress === 5) || (state.currentLevel === 1 &&
-                state.levelProgress === 4)
-        ) {
-            state.currentLevel++
-                state.currentCategory = state.categories[state.currentLevel]
-            state.levelProgress = 0
-        } else
-        if (
-            state.currentLevel === 2 &&
-            state.levelProgress === 3
-        ) {
+        // state.levelProgress++
+        console.log(state.currentLevel + ', ' + state.questionNumber)
+        if (state.questionNumber > 9) {
             state.gameOver = true
             state.miles = state.currentScore * 30
-            state.miles == 300 ? state.result = 'win' : state.result = 'lose'
+            state.miles > 299 ? (state.result = 'win', state.miles = 300) : state.result = 'lose'
+        } else if (state.questionNumber > 6) {
+            state.currentLevel = 2
+            state.currentCategory = state.categories[state.currentLevel]
+        } else if (state.questionNumber > 3) {
+            state.currentLevel = 1
+            state.currentCategory = state.categories[state.currentLevel]
+        } else {
+            state.currentLevel = 0
+            state.currentCategory = state.categories[state.currentLevel]
         }
+        // if (
+        //     (state.currentLevel === 0 &&
+        //         state.levelProgress === 5) || (state.currentLevel === 1 &&
+        //         state.levelProgress === 2)
+        // ) {
+        //     state.currentLevel++
+        //     state.levelProgress = 0
+        // } else
+        // if (
+        //     state.currentLevel === 2 &&
+        //     state.levelProgress === 1
+        // ) {
+
+        //
+        // }
     },
     handleResult(state, val) {
         state.result = val
@@ -153,8 +165,8 @@ export const mutations = {
         state.freeze = !state.freeze
     },
     handleRestart(state) {
-        state.view = 'start'
-        state.buttonText = 'GET STARTED'
+        state.view = 'questions'
+        state.buttonText = "I'M READY"
         state.currentLevel = 0
         state.levelProgress = 0
         state.currentScore = 0

@@ -2,10 +2,10 @@
 .hud-screen(:class='[view]')
     template()
         .button.main
-            button(@click='handleButton', v-show='!this.showOptions && view !== `result`').fade-enter.fade-enter-active {{buttonText}}
+            button(@click='handleButton', :class="{'invisible': this.showOptions || view == `result`}").fade-enter.fade-enter-active {{buttonText}}
             button(@click="endButtons('restart')", v-if="view === 'result'").mx-3.fade-enter.fade-enter-active {{data.questions.results[result].button1}}
             button(@click="endButtons('modal')", v-if="view === 'result'").mx-3.fade-enter.fade-enter-active {{data.questions.results[result].button2}}
-        h3.tune-in.bg-yellow-400.text-black(class="md:w-3/4 xl:w-auto" v-if="currentCategory === 'category-1'") Watch The Toys That Built America 9PM EST on HISTORY or anytime On Demand.
+        h3.tune-in.bg-yellow-400.text-black(class="md:w-3/4 xl:w-auto" v-if="currentCategory === 'category-1' && view === 'questions'") Watch The Toys That Built America 9PM EST on The HISTORY<sup>&reg;</sup> Channel or anytime On Demand.
 </template>
 
 <script>
@@ -126,7 +126,7 @@ export default {
                 font-size: 1.8rem
                 width: auto
     .tune-in
-      font-size:1.4rem
+      font-size:1.3rem
       line-height: 1.2
       padding: 10px 20px
       height:45px
@@ -141,10 +141,10 @@ export default {
                 width: 230px
                 font-size: 1.15rem
         .tune-in
-          font-size:1.4rem
+          font-size:1.3rem
           line-height: 1.2
           padding: 10px
-          height:67px
+          height:45px
 @media (max-width: 1270px)
     .hud-screen
         height: 250px
