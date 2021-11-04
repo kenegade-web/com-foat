@@ -1,24 +1,53 @@
 <template lang='pug'>
-.intro-screen.fadeIn.duration-1000
+.intro-screen(@click='handleView')
     header
-        .logo
+        .logo(:class='fade()') 
             img(src='img/logo.png')
-        .hero
+        .hero(:class='bounce()')
             img(:src='data.image')
     section
-        h1 {{ data.head }}
-        p {{ data.copy }}
-        button(@click='handleView') {{ data.button }}
+        h1(:class='fade()') {{ data.head }}
+        p(:class='fade()') {{ data.copy }}
+        button(:class='fade()') {{ data.button }}
     footer
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
+    mounted() {
+        setTimeout(() => {
+            this.$store.commit('preloadImages', [
+                'img-question-1.png',
+                'img-question-2.png',
+                'img-question-3.png',
+                'img-question-4.png',
+                'img-question-5.png',
+                'img-question-6.png',
+                'img-question-7.png',
+                'img-question-8.png',
+                'img-question-9.png',
+                'img-question-10.png',
+            ])
+        }, 1000)
+    },
     computed: { ...mapGetters({ data: 'intro' }), ...mapState([]) },
     methods: {
-        handleView() {
-            this.$store.commit('handleView', 'question')
+        handleView(event) {
+            let el = event.srcElement
+            // wait for animation complete
+            el.classList.add('selected')
+            setTimeout(() => {
+                el.classList.remove('selected')
+                this.$store.commit('handleView', 'question')
+                this.$store.commit('handleScroll', 0)
+            }, 600)
+        },
+        bounce() {
+            return !this.isFade && ['ball', 'duration-1250']
+        },
+        fade() {
+            return !this.isFade && ['fadeIn', 'duration-1250']
         },
     },
 }
@@ -51,7 +80,10 @@ export default {
             font-size: 2rem
             padding: 2rem 4rem
             min-height: 350px
+        button
+            font-size: 2.25rem
+            height: 100px
     footer
         width: 100%
-        height: 100px
+        height: 300px
 </style>

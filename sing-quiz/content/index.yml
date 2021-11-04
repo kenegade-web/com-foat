@@ -160,19 +160,19 @@ questions:
     options:
       - 1:
           id: 1
-          copy: “Chop Suey” <span>by System of a Down</span>
+          copy: Chop Suey<br/><span>by System of a Down</span>
           value:
             - 1
             - 1
       - 2:
           id: 2
-          copy: “My Way” <span>by Frank Sinatra</span>
+          copy: My Way<br/><span>by Frank Sinatra</span>
           value:
             - 2
             - 1
       - 3:
           id: 3
-          copy: “I’m Still Standing” <span>by Elton John</span>
+          copy: I’m Still Standing<br/><span>by Elton John</span>
           value:
             - 3
             - 3
@@ -180,7 +180,7 @@ questions:
             - 1
       - 4:
           id: 4
-          copy: “This Girl Is on Fire” <span>by Rhianna</span>
+          copy: This Girl Is on Fire<br/><span>by Rhianna</span>
           value:
             - 4
             - 1
@@ -304,24 +304,24 @@ questions:
             - 1
             - 5
             - 1
-result:
-  ash:
-    head: You’re the Superstar
+results:
+  # ash
+  - head: You’re the Superstar
     image: /img/img-result-1.png
-    copy: You have a unique style, and you’ve proven you can do anything. You’re on the cutting edge, but you love the classics. You’re a solo star, but you’re awesome in a duet. Your stubbornness can get you in sticky situations, but also help you get out of them. See if Ash can save the day in SING 2, in theaters December 22.
-  buster:
-    head: You’re the Big Dreamer
+    copy: <p>You have a unique style, and you’ve proven you can do anything.</p><p>You’re on the cutting edge, but you love the classics. You’re a solo star, but you’re awesome in a duet. Your stubbornness can get you in sticky situations, but also help you get out of them.</p><p>See if Ash can save the day in SING 2, in theaters December 22.</p>
+  # buster
+  - head: You’re the Big Dreamer
     image: /img/img-result-2.png
-    copy: Always ready for the next big thing, nothing can hold you back. A showman, with the sales hustle to match, you’ve got guts, stamina, and a lot of faith. But be careful. Sometimes your larger-than-life dreams can cause you to bite off more than you can chew. See if Buster can do it again in SING 2, in theaters December 22.
-  johnny:
-    head: You’re the Experimenter
+    copy: <p>Always ready for the next big thing, nothing can hold you back.</p><p>A showman, with the sales hustle to match, you’ve got guts, stamina, and a lot of faith. But be careful. Sometimes your larger-than-life dreams can cause you to bite off more than you can chew.</p><p>See if Buster can do it again in SING 2, in theaters December 22.</p>
+  # johnny
+  - head: You’re the Experimenter
     image: /img/img-result-3.png
-    copy: You’re always willing to improve and try new things. You’re eager to learn and grow from whoever is willing to teach you. But trying and failing can kill your co-fidence. Fortunately, you’re a quick study, so it’s rarely too long before you succeed. See if what Johnny does for an encore in SING 2, in theaters December 22.
-  nooshy:
-    head: You’re the Self-Made Star
+    copy: <p>You’re always willing to improve and try new things.</p><p>You’re eager to learn and grow from whoever is willing to teach you. But trying and failing can kill your co-fidence. Fortunately, you’re a quick study, so it’s rarely too long before you succeed.</p><p>See if what Johnny does for an encore in SING 2, in theaters December 22.</p>
+  # nooshy
+  - head: You’re the Self-Made Star
     image: /img/img-result-4.png
-    copy: Everything you need to know, you learned on your own. Street-hardened and fearless. Kind and compassionate. You have the skills, but you’re not sure you’re ready for the big-time. You need that little push to go from the streets to the stratosphere. Watch Nooshy reach for the stars in SING 2, in theaters December 22.
-  rosita:
-    head: You’re the Overcomer
+    copy: <p>Everything you need to know, you learned on your own.</p><p>Street-hardened and fearless. Kind and compassionate. You have the skills, but you’re not sure you’re ready for the big-time. You need that little push to go from the streets to the stratosphere.</p><p>Watch Nooshy reach for the stars in SING 2, in theaters December 22.</p>
+  # rosita
+  - head: You’re the Overcomer
     image: /img/img-result-5.png
-    copy: You face challenges head on and prove you can take on anything. Every day you show the world how courageous you are. That doesn’t mean you don’t ever get scared, but conquering your fears lets you show the world what you’re truly capable of. See if Rosita can overcome her fears in SING 2, in theaters December 22.
+    copy: <p>You face challenges head on and prove you can take on anything.</p><p>Every day you show the world how courageous you are. That doesn’t mean you don’t ever get scared, but conquering your fears lets you show the world what you’re truly capable of.</p><p>See if Rosita can overcome her fears in SING 2, in theaters December 22.</p>

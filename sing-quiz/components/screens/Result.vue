@@ -1,47 +1,58 @@
 <template lang='pug'>
 .result-screen
     header
+        h1 {{ data[highScore].head }}
+        .hero(:class='fadeIn()')
+            img(:src='data[highScore].image')
     section
-        p result works!
+        p(v-html='data[highScore].copy')
+        button Play Again
     footer
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({}), ...mapState([]) },
+    computed: {
+        ...mapGetters({ data: 'results' }),
+        ...mapState(['highScore']),
+    },
+    methods: {
+        fadeIn() {
+            return this.isFade
+                ? ['fadeOut', 'duration-1000', 'delay-200']
+                : ['ball', 'duration-1000']
+        },
+        handleRestart() {
+            this.$store.commit('handleView', 'restart')
+        },
+    },
 }
 </script>
 
 <style lang='sass' scoped>
 .result-screen
     header
-        height: 435px
+        height: 550px
         h1
             font-size: 2.75rem
             line-height: 1
             padding: 0 2rem
             font-weight: 700
-            margin: 3rem 0
+            margin: 3rem 0 0 0
             height: 100px
         .hero
             margin: 0 auto 0 auto
             width: 650px
+            border: 2px solid transparentize(darken($x-gray, 2%), 0.2)
+            box-shadow: 0 0 60px rgb(255 255 255 / 0.35), 0 8px 16px rgb(0 0 0 / 0.9)
     section
         width: 100%
-        padding-top: 100px
+        padding-top: 125px
         background-image: url(/img/bg-fade.png)
         background-size: contain
         background-repeat: no-repeat
         background-position: top
-        button
-            width: 90%
-            height: 120px
-            font-size: 1.9rem
-            padding: 1rem 0.5rem
-            margin: 0 0 3rem 0
-            &.selected
-                animation: selected 1s
         h1
             font-size: 3.5rem
             padding: 0 1rem
@@ -49,9 +60,18 @@ export default {
             margin-top: 2rem
         p
             font-family: open-sans, sans-serif
+            text-align: left
             font-size: 2rem
-            padding: 2rem 4rem
+            line-height: 1.25
+            padding: 2rem 2.5rem 2rem 3rem
             min-height: 350px
+        button
+            width: 90%
+            height: 110px
+            font-size: 1.9rem
+            padding: 1rem 0.5rem
+            margin: 0 0 3rem 0
+            box-shadow: 0 0 40px rgb(255 255 255 / 0.2), 0 6px 16px rgb(0 0 0 / 0.6)
     footer
         width: 100%
         height: 300px
