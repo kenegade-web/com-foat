@@ -63,9 +63,9 @@ export const state = () => ({
             "category": "x1",
             "type": "",
             "qid": "1021BBQ6",
-            "question": "Which is available for Carol within the X11021BBings menu?",
+            "question": "Which is available for Carol within the X1 settings menu?",
             "options": [
-                ["music1021BBings", "Music1021BBings"],
+                ["music-settings", "Music Settings"],
                 ["parental-controls", "Parental Controls"]
             ],
             "answer": 1,
