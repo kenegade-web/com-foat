@@ -46,8 +46,8 @@ export default {
         transitions:[
           18,
           17,
-          16.5,
-          18.5
+          16,
+          15
         ],
         options:[],
         timerSetting:30,
