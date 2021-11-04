@@ -1,13 +1,15 @@
 <template lang='pug'>
 .game-screen
     main
-        ScreensIntro
+        ScreensIntro(v-if='view === "intro"')
+        ScreensQuestion(v-if='view === "question"')
+        ScreensResult(v-if='view === "result"')
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({}), ...mapState([]) },
+    computed: { ...mapGetters({}), ...mapState(['view']) },
 }
 </script>
 
@@ -15,7 +17,7 @@ export default {
 .game-screen
     @include flex-center
     main
-        width: 800px
+        width: 690px
         font-family: museo-sans, sans-serif
         color: $x-white
         background-color: $x-gray
