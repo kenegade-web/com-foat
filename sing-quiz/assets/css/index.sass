@@ -1,4 +1,5 @@
 @import '~/assets/css/fonts.css'
+@import '~/assets/css/vivify.css'
 
 $x-purple: #683EFF
 $x-gray: #343434
@@ -51,6 +52,22 @@ button
     font-weight: 700
     border-radius: 6px
     background: $x-purple
-    transition: opacity 0.35s ease
+    transition: background 0.35s ease
+    span
+        font-size: 1.5rem
+        font-weight: 500
+        pointer-events: none
     &:hover
-        opacity: 0.9
+        background: lighten($x-purple, 4%)
+
+@keyframes selected
+    0%
+        background: $x-purple
+    25%
+        background: lighten($x-purple, 4%)
+    50%
+        background: $x-purple
+    75%
+        background: lighten($x-purple, 4%)
+    100%
+        background: $x-purple

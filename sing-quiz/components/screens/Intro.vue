@@ -1,12 +1,14 @@
 <template lang='pug'>
-.intro-screen
+.intro-screen.fadeIn.duration-1000
     header
-        img(src='img/logo.png')
+        .logo
+            img(src='img/logo.png')
+        .hero
+            img(:src='data.image')
     section
-        img(:src='data.image')
         h1 {{ data.head }}
         p {{ data.copy }}
-        button {{ data.button }}
+        button(@click='handleView') {{ data.button }}
     footer
 </template>
 
@@ -14,39 +16,42 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: { ...mapGetters({ data: 'intro' }), ...mapState([]) },
+    methods: {
+        handleView() {
+            this.$store.commit('handleView', 'question')
+        },
+    },
 }
 </script>
 
 <style lang='sass' scoped>
 .intro-screen
     header
-        align-items: flex-start
-        justify-content: center
-        height: 600px
-        img
-            width: 40%
+        height: 400px
+        .logo
+            margin: 0.25rem auto
+            width: 200px
+        .hero
+            margin: -170px auto 0 auto
+            width: 650px
     section
         width: 100%
+        padding-top: 150px
         background-image: url(/img/bg-fade.png)
         background-size: contain
         background-repeat: no-repeat
         background-position: top
-        flex-direction: column
-        img
-            margin-top: -500px
-            padding: 0 1rem
         h1
-            font-size: 3.65rem
+            font-size: 3.5rem
+            padding: 0 1rem
             font-weight: 700
             margin-top: 2rem
         p
             font-family: open-sans, sans-serif
             font-size: 2rem
             padding: 2rem 4rem
-            min-height: 400px
+            min-height: 350px
     footer
         width: 100%
         height: 100px
-    > *
-        @include flex-center
 </style>

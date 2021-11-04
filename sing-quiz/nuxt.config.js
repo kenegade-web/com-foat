@@ -7,7 +7,7 @@ export default {
 
   // Global page headers: https://go.nuxtjs.dev/config-head
   head: {
-    title: 'tower-takeover',
+    title: 'Sing2 Quiz',
     htmlAttrs: {
       lang: 'en',
     },
