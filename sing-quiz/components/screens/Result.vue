@@ -42,12 +42,15 @@ export default {
             font-weight: 700
             margin: 3rem 0 0 0
             height: 100px
+            text-transform: uppercase
         .hero
             margin: 0 auto 0 auto
             width: 650px
             border: 2px solid transparentize(darken($x-gray, 2%), 0.2)
             box-shadow: 0 0 60px rgb(255 255 255 / 0.35), 0 8px 16px rgb(0 0 0 / 0.9)
     section
+        @include flex-center
+        flex-flow: row wrap
         width: 100%
         padding-top: 125px
         background-image: url(~assets/img/bg-fade.png)
@@ -64,7 +67,7 @@ export default {
             text-align: left
             font-size: 2rem
             line-height: 1.25
-            padding: 2rem 2.5rem 2rem 3rem
+            padding: 1rem 2.5rem 1rem 3rem
             min-height: 350px
         button
             width: 90%

@@ -1,7 +1,7 @@
 <template lang='pug'>
 .question-screen
     header
-        h1(:class='fadeIn()') {{ data[currentQuestion].copy }}
+        h1(:class='fadeIn()', v-html='data[currentQuestion].copy')
         .hero(:class='fadeLeft()')
             img(:src='data[currentQuestion].image')
     section(:class='{ freeze: isFreeze }')
@@ -99,6 +99,8 @@ export default {
             margin: 0 auto 0 auto
             width: 650px
     section
+        @include flex-center
+        flex-flow: row wrap
         width: 100%
         padding-top: 100px
         background-image: url(~assets/img/bg-fade.png)
@@ -115,4 +117,20 @@ export default {
     footer
         width: 100%
         height: 300px
+@media (min-width: 1080px)
+    .question-screen
+        header
+            height: 335px
+            h1
+                height: 50px
+                padding: 0 5rem
+        section
+            width: 100%
+            justify-content: space-between
+            background-size: cover
+            background-position: bottom
+            padding: 150px 4%
+            button
+                max-width: 48%
+                margin: 0 0 1.5rem 0
 </style>

@@ -2,7 +2,7 @@ import data from '@/content/index.yml'
 
 export const state = () => ({
   data,
-  view: 'intro',
+  view: 'result',
   currentQuestion: 0,
   score: [0, 0, 0, 0, 0], // score = [Ash, Buster, Johnny, Nooshy, Rosita]
   highScore: 0,

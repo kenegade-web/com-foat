@@ -60,11 +60,13 @@ export default {
             margin: 0.25rem auto
             width: 200px
         .hero
-            margin: -170px auto 0 auto
-            width: 650px
+            margin: -150px auto 0 auto
+            width: 600px
     section
+        @include flex-center
+        flex-direction: column
         width: 100%
-        padding-top: 150px
+        padding-top: 65px
         background-image: url(~assets/img/bg-fade.png)
         background-size: contain
         background-repeat: no-repeat
@@ -77,12 +79,11 @@ export default {
         p
             font-family: open-sans, sans-serif
             font-size: 2rem
-            padding: 2rem 4rem
-            min-height: 350px
+            padding: 2rem 4rem 4rem 4rem
         button
             font-size: 2.25rem
             height: 100px
     footer
         width: 100%
-        height: 300px
+        height: 355px
 </style>

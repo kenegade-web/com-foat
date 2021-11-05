@@ -18,8 +18,11 @@ export default {
     @include flex-center
     main
         width: 690px
+        height: 100%
         font-family: museo-sans, sans-serif
         color: $x-white
         background-color: $x-gray
         box-shadow: 0 0 16px rgb(0 0 0 / 40%), 0 0 160px rgb(0 0 0 / 70%)
+        @media (min-width: 1080px)
+            width: 1080px
 </style>
