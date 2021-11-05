@@ -203,7 +203,7 @@ export const mutations = {
         state.showResult = false
     },
     GA_DATAPUSH(state, payload) {
-        state.gaData.category = 'Tower-Mobile | ' + state.currentCategory
+        state.gaData.category = 'Tower-Mobile | ' + state.questions[state.currentCategory].title
         state.gaData.question = payload.question
         state.gaData.choice = payload.choice
         state.gaData.value = payload.value
