@@ -174,7 +174,7 @@ questions:
         - 1966
         - 1986
       correct: 1
-      result: 42 years after that first mobile call, Comcast entered the cellular telephone industry in 1988, and today Xfinity Mobile is now /#1 in Customer satisfaction!*<br><small style="font-size:1.3rem; display:inline-block; line-height:1.5;">*Customer satisfaction compared to all measured full service providers in the 2021 American Customer Satisfaction Index® (ACSI) survey of customers rating their own wireless service provider’s performance.</small>
+      result: 42 years after that first mobile call, Comcast entered the cellular telephone industry in 1988, and today Xfinity Mobile is now number 1 in Customer satisfaction!*<br><small style="font-size:1.3rem; display:inline-block; line-height:1.5;">*Customer satisfaction compared to all measured full service providers in the 2021 American Customer Satisfaction Index® (ACSI) survey of customers rating their own wireless service provider’s performance.</small>
   results:
     win:
       head: History Thanks You!
