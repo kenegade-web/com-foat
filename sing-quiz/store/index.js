@@ -63,7 +63,8 @@ export const mutations = {
     state.isFade = val
   },
   preloadImages(state, val) {
-    let dir = '/img/'
+    let dir =
+      process.env.NODE_ENV === 'production' ? '/sing-quiz/game/img/' : 'img/'
     let imgs = []
     val.forEach((img) => (imgs = [...imgs, `${dir}${img}`]))
     imgs.forEach((path) => (new Image().src = path))
