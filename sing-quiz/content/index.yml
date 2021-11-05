@@ -1,7 +1,7 @@
 intro:
   head: What Makes You a Star?
   image: img/img-intro.png
-  copy: The performers at the Moon Theater are dreamers destined for stardom! What makes you a superstar? Are you fearless? Do you never quit? Find out in this fun quiz.
+  copy: The performers at the Moon Theater are dreamers destined for stardom! What makes you a superstar? Are you fearless? <br/>Do you never quit? <br/>Find out in this fun quiz.
   button: Hit the Stage!
 questions:
   - id: 1
@@ -44,25 +44,25 @@ questions:
     options:
       - 1:
           id: 1
-          copy: Dream On<br/><span>by Aerosmith</span>
+          copy: '"Dream On"<br/><span>by Aerosmith</span>'
           value:
             - 1
             - 1
       - 2:
           id: 2
-          copy: There’s Nothing Holding Me Back<br/><span>by Shawn Mendes</span>
+          copy: '"There’s Nothing Holding Me Back"<br/><span>by Shawn Mendes</span>'
           value:
             - 3
             - 1
       - 3:
           id: 3
-          copy: Low</br><span>by Flo-Rida</span>
+          copy: '"Low"</br><span>by Flo-Rida</span>'
           value:
             - 4
             - 1
       - 4:
           id: 4
-          copy: Shake It Off<br/><span>by Taylor Swift</span>
+          copy: '"Shake It Off"<br/><span>by Taylor Swift</span>'
           value:
             - 5
             - 3
@@ -126,7 +126,7 @@ questions:
             - 1
   - id: 5
     image: img/img-question-5.png
-    copy: A new show is coming to your town. What role would you want?
+    copy: 'A new show is coming to your town. <br/>What role would you want?'
     options:
       - 1:
           id: 1
@@ -160,19 +160,19 @@ questions:
     options:
       - 1:
           id: 1
-          copy: Chop Suey<br/><span>by System of a Down</span>
+          copy: '"Chop Suey"<br/><span>by System of a Down</span>'
           value:
             - 1
             - 1
       - 2:
           id: 2
-          copy: My Way<br/><span>by Frank Sinatra</span>
+          copy: '"My Way"<br/><span>by Frank Sinatra</span>'
           value:
             - 2
             - 1
       - 3:
           id: 3
-          copy: I’m Still Standing<br/><span>by Elton John</span>
+          copy: '"I’m Still Standing"<br/><span>by Elton John</span>'
           value:
             - 3
             - 3
@@ -180,7 +180,7 @@ questions:
             - 1
       - 4:
           id: 4
-          copy: This Girl Is on Fire<br/><span>by Rhianna</span>
+          copy: '"This Girl Is on Fire"<br/><span>by Rhianna</span>'
           value:
             - 4
             - 1
@@ -250,7 +250,7 @@ questions:
     options:
       - 1:
           id: 1
-          copy: I’ve got the eye of the tiger
+          copy: '"I’ve got the eye of the tiger"'
           value:
             - 1
             - 1
@@ -258,19 +258,19 @@ questions:
             - 3
       - 2:
           id: 2
-          copy: Sugar, we’re going down
+          copy: '"Sugar, we’re going down"'
           value:
             - 2
             - 1
       - 3:
           id: 3
-          copy: What doesn’t kill you makes you stronger
+          copy: '"What doesn’t kill you makes you stronger"'
           value:
             - 3
             - 1
       - 4:
           id: 4
-          copy: I’m holding out for a hero
+          copy: '"I’m holding out for a hero"'
           value:
             - 5
             - 1
@@ -308,20 +308,20 @@ results:
   # ash
   - head: You’re the Superstar
     image: img/img-result-1.png
-    copy: <p>You have a unique style, and you’ve proven you can do anything.</p><p>You’re on the cutting edge, but you love the classics. You’re a solo star, but you’re awesome in a duet. Your stubbornness can get you in sticky situations, but also help you get out of them.</p><p>See if Ash can save the day in SING 2, in theaters December 22.</p>
+    copy: <p>You have a unique style, and you’ve proven you can do anything.</p><p>You’re on the cutting edge, but you love the classics. You’re a solo star, but you’re awesome in a duet. Your stubbornness can get you in sticky situations, but also help you get out of them.</p><p>See if Ash can save the day in SING 2, <br/>in theaters December 22.</p>
   # buster
   - head: You’re the Big Dreamer
     image: img/img-result-2.png
-    copy: <p>Always ready for the next big thing, nothing can hold you back.</p><p>A showman, with the sales hustle to match, you’ve got guts, stamina, and a lot of faith. But be careful. Sometimes your larger-than-life dreams can cause you to bite off more than you can chew.</p><p>See if Buster can do it again in SING 2, in theaters December 22.</p>
+    copy: <p>Always ready for the next big thing, nothing can hold you back.</p><p>A showman, with the sales hustle to match, you’ve got guts, stamina, and a lot of faith. But be careful. Sometimes your larger-than-life dreams can cause you to bite off more than you can chew.</p><p>See if Buster can do it again in SING 2, <br/>in theaters December 22.</p>
   # johnny
   - head: You’re the Experimenter
     image: img/img-result-3.png
-    copy: <p>You’re always willing to improve and try new things.</p><p>You’re eager to learn and grow from whoever is willing to teach you. But trying and failing can kill your co-fidence. Fortunately, you’re a quick study, so it’s rarely too long before you succeed.</p><p>See if what Johnny does for an encore in SING 2, in theaters December 22.</p>
+    copy: <p>You’re always willing to improve and try new things.</p><p>You’re eager to learn and grow from whoever is willing to teach you. But trying and failing can kill your co-fidence. Fortunately, you’re a quick study, so it’s rarely too long before you succeed.</p><p>See if what Johnny does for an encore in SING 2, <br/>in theaters December 22.</p>
   # nooshy
   - head: You’re the Self-Made Star
     image: img/img-result-4.png
-    copy: <p>Everything you need to know, you learned on your own.</p><p>Street-hardened and fearless. Kind and compassionate. You have the skills, but you’re not sure you’re ready for the big-time. You need that little push to go from the streets to the stratosphere.</p><p>Watch Nooshy reach for the stars in SING 2, in theaters December 22.</p>
+    copy: <p>Everything you need to know, you learned on your own.</p><p>Street-hardened and fearless. Kind and compassionate. You have the skills, but you’re not sure you’re ready for the big-time. You need that little push to go from the streets to the stratosphere.</p><p>Watch Nooshy reach for the stars in SING 2, <br/>in theaters December 22.</p>
   # rosita
   - head: You’re the Overcomer
     image: img/img-result-5.png
-    copy: <p>You face challenges head on and prove you can take on anything.</p><p>Every day you show the world how courageous you are. That doesn’t mean you don’t ever get scared, but conquering your fears lets you show the world what you’re truly capable of.</p><p>See if Rosita can overcome her fears in SING 2, in theaters December 22.</p>
+    copy: <p>You face challenges head on and prove you can take on anything.</p><p>Every day you show the world how courageous you are. That doesn’t mean you don’t ever get scared, but conquering your fears lets you show the world what you’re truly capable of.</p><p>See if Rosita can overcome her fears in SING 2, <br/>in theaters December 22.</p>

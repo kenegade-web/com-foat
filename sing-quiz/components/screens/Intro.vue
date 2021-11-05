@@ -7,9 +7,8 @@
             img(:src='data.image')
     section
         h1(:class='fade()') {{ data.head }}
-        p(:class='fade()') {{ data.copy }}
+        p(:class='fade()', v-html='data.copy')
         button(:class='fade()') {{ data.button }}
-    footer
 </template>
 
 <script>
@@ -60,11 +59,13 @@ export default {
             margin: 0.25rem auto
             width: 200px
         .hero
-            margin: -170px auto 0 auto
-            width: 650px
+            margin: -150px auto 0 auto
+            width: 600px
     section
+        @include flex-center
+        flex-direction: column
         width: 100%
-        padding-top: 150px
+        padding-top: 65px
         background-image: url(~assets/img/bg-fade.png)
         background-size: contain
         background-repeat: no-repeat
@@ -77,12 +78,9 @@ export default {
         p
             font-family: open-sans, sans-serif
             font-size: 2rem
-            padding: 2rem 4rem
-            min-height: 350px
+            line-height: 1.25
+            padding: 0 2rem 2rem 2rem
         button
             font-size: 2.25rem
             height: 100px
-    footer
-        width: 100%
-        height: 300px
 </style>

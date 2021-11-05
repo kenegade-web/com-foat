@@ -24,10 +24,13 @@ $x-white: #FDFFF5
         background: $x-purple
 
 button
+    @include flex-center
+    flex-direction: column
     width: 70%
+    max-width: 490px
     padding: 1rem 2rem
     font-size: 2.5rem
-    line-height: 1
+    line-height: 1.1
     text-transform: uppercase
     font-family: open-sans, sans-serif
     font-weight: 700
@@ -36,15 +39,21 @@ button
     transition: background 0.35s ease
     span
         font-size: 1.5rem
-        line-height: 1
+        line-height: 1.1
         font-weight: 500
         pointer-events: none
     &.selected
         animation: selected 1s
     &:hover
         background: lighten($x-purple, 4%)
+
+.freeze
+    pointer-events: none
+
+// css compile issue ?
+
 .result-screen p p
-    margin-bottom: 5rem
+    margin-bottom: 2rem
     &:nth-child(1)
         font-weight: 700
     &:nth-child(2)
@@ -52,5 +61,9 @@ button
     &:nth-child(3)
         font-weight: 700
         font-size: 1.65rem
-.freeze
-    pointer-events: none
+        text-align: center
+
+.question-screen header h1 br
+    display: none
+    @media (min-width: 1080px)
+        display: block
