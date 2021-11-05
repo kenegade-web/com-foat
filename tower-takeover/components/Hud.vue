@@ -81,7 +81,7 @@ export default {
                 // diable button
                 this.$store.commit('toggleFreeze')
                 //play audio
-                this.handleAudio('play', 'correct')
+                // this.handleAudio('play', 'correct')
                 setTimeout(() => {
                     // stop animate
                     el.classList.remove('correct')
@@ -94,6 +94,12 @@ export default {
                 this.$store.commit('handleAnswer')
                 //play audio
                 this.handleAudio('play', 'correct')
+                //report to google
+                 this.$store.commit('GA_DATAPUSH', {
+                  question: this.currentQuestion.text,
+                  choice: this.currentQuestion.options[id],
+                  value: 1
+                })
             }
 
             // // Incorrect
@@ -116,6 +122,13 @@ export default {
                 }, 2000)
                 //play audio
                 this.handleAudio('play', 'incorrect')
+
+                //report to google
+                this.$store.commit('GA_DATAPUSH', {
+                  question: this.currentQuestion.text,
+                  choice: this.currentQuestion.options[id],
+                  value: 0
+                })
             }
 
             setTimeout(() => {

@@ -28,6 +28,19 @@ export const state = () => ({
     playLights: false,
     showFlash: true,
     showResult: false,
+    gaData: {
+        event: 'TowerAnswer',
+        category: '',
+        question: '',
+        choice: '',
+        value: 0,
+    },
+    gaResult: {
+        event: "QuizEnd",
+        quizId: "QuizEnd-Tower",
+        result: "",
+        value: 0
+    }
 })
 
 export const getters = {
@@ -188,6 +201,13 @@ export const mutations = {
         state.playLights = true
         state.showFlash = true
         state.showResult = false
+    },
+    GA_DATAPUSH(state, payload) {
+        state.gaData.category = 'Tower-Mobile | ' + state.questions[state.currentCategory].title
+        state.gaData.question = payload.question
+        state.gaData.choice = payload.choice
+        state.gaData.value = payload.value
+        window.dataLayer.push(state.gaData)
     },
 }
 

@@ -60,9 +60,21 @@ export default {
     modules: [
         // https://go.nuxtjs.dev/axios
         '@nuxtjs/axios',
+        'nuxt-password-protect',
         '@nuxtjs/style-resources',
     ],
-
+    passwordProtect: {
+        enabled: true,
+        formPath: '/locked',
+        password: '59dje!r',
+        tokenSeed: 10101010,
+        queryString: '_pw',
+        cookieName: '_password',
+        cookie: {
+            prefix: '',
+            expires: 5,
+        },
+    },
     // Axios module configuration: https://go.nuxtjs.dev/config-axios
     axios: {},
 
