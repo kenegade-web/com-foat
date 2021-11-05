@@ -48,6 +48,7 @@ export default {
         '@nuxtjs/axios',
         '@nuxtjs/style-resources',
         'nuxt-password-protect',
+        '~/modules/integrations.js',
     ],
 
     styleResources: {
