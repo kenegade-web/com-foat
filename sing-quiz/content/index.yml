@@ -1,7 +1,7 @@
 intro:
   head: What Makes You a Star?
   image: img/img-intro.png
-  copy: The performers at the Moon Theater are dreamers destined for stardom! What makes you a superstar? Are you fearless? Do you never quit? Find out in this fun quiz.
+  copy: The performers at the Moon Theater are dreamers destined for stardom! What makes you a superstar? Are you fearless? <br/>Do you never quit? <br/>Find out in this fun quiz.
   button: Hit the Stage!
 questions:
   - id: 1
