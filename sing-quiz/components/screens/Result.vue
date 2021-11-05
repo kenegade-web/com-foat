@@ -7,7 +7,6 @@
     section
         p(v-html='data[highScore].copy')
         button(@click='handleView') Play Again
-    footer
 </template>
 
 <script>
@@ -76,7 +75,4 @@ export default {
             padding: 1rem 0.5rem
             margin: 0 0 3rem 0
             box-shadow: 0 0 40px rgb(255 255 255 / 0.2), 0 6px 16px rgb(0 0 0 / 0.6)
-    footer
-        width: 100%
-        height: 300px
 </style>

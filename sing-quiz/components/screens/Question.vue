@@ -11,7 +11,6 @@
             v-html='option[i + 1].copy',
             @click='handleAnswer'
         )
-    footer
 </template>
 
 <script>
@@ -115,9 +114,6 @@ export default {
             padding: 1rem 0.5rem
             margin: 0 0 3rem 0
             box-shadow: 0 0 60px rgb(255 255 255 / 0.25), 0 6px 16px rgb(0 0 0 / 0.55)
-    footer
-        width: 100%
-        height: 300px
 @media (min-width: 1080px)
     .question-screen
         header

@@ -1,5 +1,5 @@
 <template lang='pug'>
-.game-screen
+.game-screen(:class='view')
     main
         ScreensIntro(v-if='view === "intro"')
         ScreensQuestion(v-if='view === "question"')
@@ -17,6 +17,9 @@ export default {
 .game-screen
     @include flex-center
     main
+        position: absolute
+        top: 0
+        bottom: 0
         width: 690px
         height: 100%
         font-family: museo-sans, sans-serif
@@ -25,4 +28,7 @@ export default {
         box-shadow: 0 0 16px rgb(0 0 0 / 40%), 0 0 160px rgb(0 0 0 / 70%)
         @media (min-width: 1080px)
             width: 1080px
+    &.question, &.result
+        main
+            position: relative
 </style>

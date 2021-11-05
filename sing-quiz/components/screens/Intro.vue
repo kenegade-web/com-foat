@@ -9,7 +9,6 @@
         h1(:class='fade()') {{ data.head }}
         p(:class='fade()', v-html='data.copy')
         button(:class='fade()') {{ data.button }}
-    footer
 </template>
 
 <script>
@@ -84,7 +83,4 @@ export default {
         button
             font-size: 2.25rem
             height: 100px
-    footer
-        width: 100%
-        height: 355px
 </style>
