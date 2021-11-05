@@ -35,7 +35,6 @@ export default {
     methods: {
         handleView(event) {
             let el = event.srcElement
-            // wait for animation complete
             el.classList.add('selected')
             setTimeout(() => {
                 el.classList.remove('selected')

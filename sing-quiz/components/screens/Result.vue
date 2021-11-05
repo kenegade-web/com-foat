@@ -6,7 +6,7 @@
             img(:src='data[highScore].image')
     section
         p(v-html='data[highScore].copy')
-        button Play Again
+        button(@click='handleView') Play Again
     footer
 </template>
 
@@ -23,7 +23,8 @@ export default {
                 ? ['fadeOut', 'duration-1000', 'delay-200']
                 : ['ball', 'duration-1000']
         },
-        handleRestart() {
+        handleView() {
+            this.$store.commit('handleScroll', 0)
             this.$store.commit('handleView', 'restart')
         },
     },
