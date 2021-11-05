@@ -66,7 +66,7 @@ export default {
     section
         width: 100%
         padding-top: 150px
-        background-image: url(/img/bg-fade.png)
+        background-image: url(~assets/img/bg-fade.png)
         background-size: contain
         background-repeat: no-repeat
         background-position: top
