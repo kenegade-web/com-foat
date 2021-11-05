@@ -64,7 +64,7 @@ export default {
         '@nuxtjs/style-resources',
     ],
     passwordProtect: {
-        enabled: false,
+        enabled: true,
         formPath: '/locked',
         password: '59dje!r',
         tokenSeed: 10101010,
