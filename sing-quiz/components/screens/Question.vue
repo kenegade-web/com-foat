@@ -110,6 +110,7 @@ export default {
         button
             width: 90%
             height: 110px
+            max-width: 90%
             font-size: 1.9rem
             padding: 1rem 0.5rem
             margin: 0 0 3rem 0
