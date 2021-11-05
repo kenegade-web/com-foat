@@ -9,7 +9,7 @@ export default {}
 
 <style lang="sass">
 body
-    background-image: url(/img/bg-main.jpg)
+    background-image: url(~assets/img/bg-main.jpg)
     background-size: cover
     background-position: 50% 0
     background-color: $x-gray
