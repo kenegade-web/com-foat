@@ -1,7 +1,7 @@
 intro:
   head: What Makes You a Star?
   image: img/img-intro.png
-  copy: The performers at the Moon Theater are dreamers destined for stardom! What makes you a superstar? Are you fearless? <br/>Do you never quit? <br/>Find out in this fun quiz.
+  copy: The performers at the Moon Theater are dreamers destined for stardom! What makes you a superstar? Are you fearless? <br/>Do you never quit? <br/><br/><span>Find out in this fun quiz.</span>
   button: Hit the Stage!
 questions:
   - id: 1
@@ -56,7 +56,7 @@ questions:
             - 1
       - 3:
           id: 3
-          copy: '"Low"</br><span>by Flo-Rida</span>'
+          copy: '"Low"</br><span>by Flo Rida</span>'
           value:
             - 4
             - 1
@@ -250,7 +250,7 @@ questions:
     options:
       - 1:
           id: 1
-          copy: '"I’ve got the eye of the tiger"'
+          copy: I’ve got the eye of the tiger
           value:
             - 1
             - 1
@@ -258,19 +258,19 @@ questions:
             - 3
       - 2:
           id: 2
-          copy: '"Sugar, we’re going down"'
+          copy: Sugar, we’re going down
           value:
             - 2
             - 1
       - 3:
           id: 3
-          copy: '"What doesn’t kill you makes you stronger"'
+          copy: What doesn’t kill you makes you stronger
           value:
             - 3
             - 1
       - 4:
           id: 4
-          copy: '"I’m holding out for a hero"'
+          copy: I’m holding out for a hero
           value:
             - 5
             - 1
@@ -316,7 +316,7 @@ results:
   # johnny
   - head: You’re the Experimenter
     image: img/img-result-3.png
-    copy: <p>You’re always willing to improve and try new things.</p><p>You’re eager to learn and grow from whoever is willing to teach you. But trying and failing can kill your co-fidence. Fortunately, you’re a quick study, so it’s rarely too long before you succeed.</p><p>See if what Johnny does for an encore in SING 2, <br/>in theaters December 22.</p>
+    copy: <p>You’re always willing to improve and try new things.</p><p>You’re eager to learn and grow from whoever is willing to teach you. But trying and failing can kill your co-fidence. Fortunately, you’re a quick study, so it’s rarely too long before you succeed.</p><p>See what Johnny does for an encore in SING 2, <br/>in theaters December 22.</p>
   # nooshy
   - head: You’re the Self-Made Star
     image: img/img-result-4.png

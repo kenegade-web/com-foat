@@ -5,6 +5,7 @@ export const state = () => ({
   view: 'intro',
   currentQuestion: 0,
   score: [0, 0, 0, 0, 0], // score = [Ash, Buster, Johnny, Nooshy, Rosita]
+  randomOptions: [],
   highScore: 0,
   isFade: false,
   isFreeze: false,
@@ -69,6 +70,10 @@ export const mutations = {
     val.forEach((img) => (imgs = [...imgs, `${dir}${img}`]))
     imgs.forEach((path) => (new Image().src = path))
   },
+  handleRandomOptions(state) {
+    let arr = [...Array(5).keys()].slice(1)
+    state.randomOptions = arr.sort(() => Math.random() - 0.5)
+  },
   handleFreeze(state, val) {
     state.isFreeze = val
   },
@@ -80,5 +85,6 @@ export const actions = {
   handleScore: ({ commit }) => commit('handleScore'),
   handleScroll: ({ commit }) => commit('handleScroll'),
   handleFade: ({ commit }) => commit('handleFade', val),
+  handleRandomOptions: ({ commit }) => commit('handleRandomOptions'),
   handleFreeze: ({ commit }) => commit('handleFreeze', val),
 }

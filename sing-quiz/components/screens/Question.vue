@@ -9,14 +9,18 @@
             v-for='(option, i) in data[currentQuestion].options',
             :data-option='option[i + 1].value',
             v-html='option[i + 1].copy',
+            :style='`order: ${randomOptions[i]}`',
             @click='handleAnswer'
         )
+    footer
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
     mounted() {
+        // randomize answers
+        this.$store.commit('handleRandomOptions')
         setTimeout(() => {
             this.$store.commit('preloadImages', [
                 'img-result-1.png',
@@ -29,7 +33,7 @@ export default {
     },
     computed: {
         ...mapGetters({ data: 'questions' }),
-        ...mapState(['currentQuestion', 'isFade', 'isFreeze']),
+        ...mapState(['currentQuestion', 'isFade', 'isFreeze', 'randomOptions']),
     },
     methods: {
         handleAnswer(event) {
@@ -50,7 +54,9 @@ export default {
                 // add to score array
                 this.$store.commit('handleScore', val)
                 this.$store.commit('handleFade', false)
-
+                // randomize answers
+                this.$store.commit('handleRandomOptions')
+                // check if end
                 if (this.currentQuestion < 9) {
                     this.$store.commit('handleQuestion')
                 } else {
@@ -114,6 +120,8 @@ export default {
             padding: 1rem 0.5rem
             margin: 0 0 3rem 0
             box-shadow: 0 0 60px rgb(255 255 255 / 0.25), 0 6px 16px rgb(0 0 0 / 0.55)
+    footer
+        height: 200px
 @media (min-width: 1080px)
     .question-screen
         header
