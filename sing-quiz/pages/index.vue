@@ -9,6 +9,7 @@ export default {}
 
 <style lang="sass">
 body
+    height: 100vh
     background-image: url(~assets/img/bg-main.jpg)
     background-size: cover
     background-position: 50% 0
