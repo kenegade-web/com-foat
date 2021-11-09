@@ -1,15 +1,11 @@
-<template lang='pug'>
-div
-    .mute-button(@click='toggleAudio')
-        img(v-if='!audioOn', src='img/audio-off.svg')
-        img(v-else, src='img/audio-on.svg')
-    audio(
-        v-for='audioItem in audioTracks',
-        :ref='audioItem.name',
-        :key='audioItem.id',
-        :src='`~/static/sfx/${audioItem.fileName}`',
-        :loop='audioItem.loop'
-    )
+<template >
+  <div>
+      <div class="mute-button absolute ml-5 mt-3 mute-button top-0 w-8 opacity-75 hover:opacity-100 z-30 left-0 cursor-pointer"  @click="toggleAudio" >
+          <img src="img/audio-off.svg" alt="" v-if="!this.audioOn">
+          <img src="img/audio-on.svg" alt="" v-else>
+      </div>
+      <audio v-for="audioItem in audioTracks" :ref="audioItem.name"  :key="audioItem.id" :src="require('~/static/sfx/'+audioItem.fileName)" :loop="audioItem.loop"/>
+  </div>
 </template>
 <script>
 import { mapState } from 'vuex'

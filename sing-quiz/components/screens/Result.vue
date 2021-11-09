@@ -12,6 +12,12 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
+    mounted(){
+      this.handleAudio('stop', 'music')
+      this.$nextTick(()=>{
+        this.handleAudio('play', 'endmusic')
+      })
+    },
     computed: {
         ...mapGetters({ data: 'results' }),
         ...mapState(['highScore']),
@@ -25,6 +31,13 @@ export default {
         handleView() {
             this.$store.commit('handleScroll', 0)
             this.$store.commit('handleView', 'restart')
+        },
+        handleAudio(mode, id) {
+            console.log('mode:' + mode + '; id: ' + id)
+            this.$store.dispatch('audio/handleAudio', {
+                mode: mode,
+                audioId: id,
+            })
         },
     },
 }

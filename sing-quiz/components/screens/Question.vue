@@ -68,6 +68,7 @@ export default {
             setTimeout(() => {
                 this.$store.commit('handleFreeze', false)
             }, 1250)
+            this.handleAudio('play', 'button_click')
         },
         fadeLeft() {
             if (this.currentQuestion !== 0) {
@@ -82,6 +83,13 @@ export default {
                     ? ['fadeOut', 'duration-1000', 'delay-200']
                     : ['fadeIn', 'duration-1000']
             }
+        },
+        handleAudio(mode, id) {
+            console.log('mode:' + mode + '; id: ' + id)
+            this.$store.dispatch('audio/handleAudio', {
+                mode: mode,
+                audioId: id,
+            })
         },
     },
 }

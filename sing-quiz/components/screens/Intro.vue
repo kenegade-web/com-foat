@@ -1,7 +1,7 @@
 <template lang='pug'>
 .intro-screen(@click='handleView')
     header
-        .logo(:class='fade()') 
+        .logo(:class='fade()')
             img(src='img/logo.png')
         .hero(:class='bounce()')
             img(:src='data.image')
@@ -40,12 +40,23 @@ export default {
                 this.$store.commit('handleView', 'question')
                 this.$store.commit('handleScroll', 0)
             }, 600)
+          this.handleAudio('play', 'button_click')
+          setTimeout(()=>{
+            this.handleAudio('play', 'music')
+          }, 200);
         },
         bounce() {
             return !this.isFade && ['ball', 'duration-1250']
         },
         fade() {
             return !this.isFade && ['fadeIn', 'duration-1250']
+        },
+         handleAudio(mode, id) {
+            console.log('mode:' + mode + '; id: ' + id)
+            this.$store.dispatch('audio/handleAudio', {
+                mode: mode,
+                audioId: id,
+            })
         },
     },
 }
