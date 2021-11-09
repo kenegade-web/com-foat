@@ -4,6 +4,7 @@
         ScreensIntro(v-if='view === "intro"')
         ScreensQuestion(v-if='view === "question"')
         ScreensResult(v-if='view === "result"')
+    ModulesAudio
 </template>
 
 <script>

@@ -3,7 +3,6 @@ ScreensGame
 </template>
 
 <script>
-import 'animate.css'
 export default {}
 </script>
 
