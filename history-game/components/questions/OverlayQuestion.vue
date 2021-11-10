@@ -36,6 +36,21 @@ h1
 .question-wrap
   margin-top: 8rem
 
+@media (max-width: 1280px) and (max-height: 720px)
+.question-wrap
+  margin-top: 4rem
+
+@media (max-height: 650px)
+  label
+    margin-bottom: 2.5rem
+    font-size: 1.75rem
+    line-height: 1
+  h1
+    font-size: 1.1rem
+    line-height: 1
+  .question-wrap
+    margin-top: 2rem
+
 @media (max-height: 376px)
   label
     margin-bottom: 2.5rem

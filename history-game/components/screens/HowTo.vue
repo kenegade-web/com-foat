@@ -75,6 +75,18 @@ export default {
             width: 80%
             .step
                 flex: 0 46%
+
+@media (max-height: 650px)
+  .howto-screen
+    top: 3vh
+    .title
+        font-size: 2rem
+        margin-bottom: .2rem
+    .steps
+        max-width: 90vw
+        width: 90%
+        .step
+          flex: 0 28.5%
 @media (max-height: 376px)
   .howto-screen
     top: 3vh

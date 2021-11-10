@@ -132,15 +132,6 @@ export default {
       margin-left: 6%
       margin-bottom: 15%
 
-@media (max-height: 650px)
-    .logo
-        max-width:280px
-        margin-top:3rem
-    .view
-      h2
-        font-size: 2.75rem
-      h3
-        font-size: 2.25rem
 
 
 @media (max-height: 375px)
@@ -158,5 +149,24 @@ export default {
       width:75px
       margin-left: 15px
       margin-top: 15px
+
+@media (max-height: 650px)
+    .logo
+        max-width:200px
+        margin-top:1.5rem
+    .view
+      h2
+        font-size: 2.75rem
+      h3
+        font-size: 2.25rem
+    .copyblock
+      font-size: 1.15rem
+    .history-logo
+        top: 0
+        left: 0
+        width:55px
+        margin-left: 15px
+        margin-top: 15px
+
 
 </style>

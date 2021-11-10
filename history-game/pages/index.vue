@@ -1,5 +1,8 @@
 <template lang="pug">
-ScreensGame
+  <div>
+    PhoneRotationMessage
+    ScreensGame
+  </div>
 </template>
 
 <script>

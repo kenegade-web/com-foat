@@ -4,10 +4,10 @@
     .steps(class="w-full")
         .category
           img(src='img/category-toys.png', class="mx-auto w-full")
-        .category.pt-3
-          img(src='img/category-winter.png', class="mx-auto w-full")
-        .category.pt-5
+        .category
           img(src='img/category-innovation.png', class="mx-auto w-full")
+        .category
+          img(src='img/category-winter.png', class="mx-auto w-full")
 </template>
 
 <script>
@@ -65,6 +65,9 @@ export default {
             flex: 1
             margin: 0 1%
             opacity: 0
+@media (max-width: 1366px) and (max-height: 768px)
+  .category-screen
+    top: 11vh
 
 @media(max-width: 745px)
     .category-screen
@@ -76,6 +79,19 @@ export default {
             width: 80%
             .category
                 flex: 0 46%
+
+@media (max-height: 650px)
+  .category-screen
+    top: 3vh
+    .title
+        margin-top:1rem
+        font-size: 2rem
+        margin-bottom: .2rem
+    .steps
+        max-width: 90vw
+        width: 90%
+        .category
+          flex: 0 31%
 @media (max-height: 376px)
   .category-screen
     top: 3vh

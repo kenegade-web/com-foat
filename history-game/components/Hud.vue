@@ -1,11 +1,10 @@
 <template lang='pug'>
 .hud-screen(:class='[view]')
     template()
-        .button.main
+        .button.main(:class="{'end': view == `result`}")
             button(@click='handleButton', :class="{'invisible': this.showOptions || view == `result`}").fade-enter.fade-enter-active {{buttonText}}
-            button(@click="endButtons('restart')", v-if="view === 'result'").mx-3.fade-enter.fade-enter-active {{data.questions.results[result].button1}}
-            button(@click="endButtons('modal')", v-if="view === 'result'").mx-3.fade-enter.fade-enter-active {{data.questions.results[result].button2}}
-        h3.tune-in.bg-yellow-400.text-black(class="md:w-3/4 xl:w-auto" v-if="currentCategory === 'category-1' && view === 'questions'") Watch The Toys That Built America 9PM EST on The HISTORY<sup>&reg;</sup> Channel or anytime On Demand.
+            button(@click="endButtons('restart')", v-if="view === 'result'", class="-ml-24").mx-3.end-button.fade-enter.fade-enter-active {{data.questions.results[result].button1}}
+            button(@click="endButtons('modal')", v-if="view === 'result'").mx-3.end-button.fade-enter.fade-enter-active {{data.questions.results[result].button2}}
 </template>
 
 <script>
@@ -102,7 +101,6 @@ export default {
     width: 100%
     z-index: 100
     .button
-        flex: auto
         display: flex
         max-width: 300px
         width: 100%
@@ -145,15 +143,18 @@ export default {
           line-height: 1.2
           padding: 10px
           height:45px
-@media (max-width: 1270px)
+
+@media (max-width: 1366px) and (max-height: 768px)
     .hud-screen
-        height: 250px
-        padding-bottom: 50px
-        .tune-in
-            font-size:1.3rem
-            line-height: 1.2
-            padding: 10px
-            height:70px
+        height: 30%
+        bottom: 0
+        .button.main.end
+            top: 30%
+            button.end-button
+                padding: 1rem 1rem .8rem 1rem
+                font-size: 1.6rem
+                width: auto
+
 @media (max-width: 900px)
     .hud-screen
         width: 100%
@@ -161,12 +162,19 @@ export default {
     .hud-screen
         height: 335px
         padding-bottom: 50px
+@media (max-height: 650px)
+    .hud-screen
+      .button.main
+          button
+            padding: .33rem 1.75rem
+            font-size: 1.25rem
+            width: auto
 @media (max-width: 745px)
     .hud-screen
         height: 30%
         bottom: 0
         .button.main
-            top: 50%
+            top: 80%
         &.question
             width: 85%
             margin-right: 25%

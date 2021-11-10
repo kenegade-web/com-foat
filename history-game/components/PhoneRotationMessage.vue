@@ -2,8 +2,8 @@
     <div class="overlay">
       <img src="imgs/logo.png" alt="" class="flex mt-48 mx-auto w-56">
       <div class="iconContainer">
-        <div class="phone"><i class="fa fa-repeat"></i></div>
-          <p class="text-white uppercase font-black text-2xl">Please Rotate your device</p>
+        <div class="phone mb-12 -mt-12"><i class="fa fa-repeat"></i></div>
+          <p class="text-white font-bold text-2xl">This experience was designed for a larger device.</p>
         </div>
     </div>
 </template>
@@ -19,7 +19,7 @@
     background: radial-gradient(circle, rgb(92, 88, 88) 0%, rgba(0, 0, 0, 1) 100%);
     width: 100%;
     height: 100%;
-    z-index: 100;
+    z-index: 1000;
 }
 
 .iconContainer {
@@ -59,12 +59,12 @@
     }
 }
 
-@media only screen and (max-width: 567px) {
+@media only screen and (max-width: 768px) {
     .overlay {
         display: block;
     }
     .overlay .phone {
-        animation: sizeIncrease .5s forwards ease, borderIncrease .5s .5s forwards ease, rotateRight .7s 1s forwards ease;
+        animation: sizeIncrease .5s forwards ease, borderIncrease .5s .5s forwards ease;
     }
     .overlay .phone i {
         animation: fadePhoneIn .5s .8s forwards ease;
@@ -123,5 +123,5 @@
     }
 }
 
-   
+
 </style>

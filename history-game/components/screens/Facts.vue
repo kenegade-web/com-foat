@@ -9,15 +9,15 @@
           .fact-container.bg-gray-900.rounded-2xl.bg-opacity-75.p-5
             .fact-link.underline(v-for="fact in data.facts.category1")
               a(:href="fact.link" target="_blank") {{fact.text}}
-        .category.pt-3
-          img(src='img/winter-box-title.png', class="mx-auto w-full")
-          .fact-container.bg-gray-900.rounded-2xl.bg-opacity-75.p-5
-            .fact-link.underline(v-for="fact in data.facts.category2")
-              a(:href="fact.link" target="_blank") {{fact.text}}
         .category.pt-5
           img(src='img/innovation-box-title.png', class="mx-auto w-full")
           .fact-container.bg-gray-900.rounded-2xl.bg-opacity-75.p-5
             .fact-link.underline(v-for="fact in data.facts.category3")
+              a(:href="fact.link" target="_blank") {{fact.text}}
+        .category.pt-3
+          img(src='img/winter-box-title.png', class="mx-auto w-full")
+          .fact-container.bg-gray-900.rounded-2xl.bg-opacity-75.p-5
+            .fact-link.underline(v-for="fact in data.facts.category2")
               a(:href="fact.link" target="_blank") {{fact.text}}
 </template>
 
@@ -93,7 +93,13 @@ export default {
       margin: 3% auto
     .closer
       padding-top:5px
-
+@media (max-width: 1366px) and (max-height: 768px)
+  .modal-screen
+    padding-top: 4vh
+    .sub-title
+      margin-bottom: 15px
+    .categories
+        max-width: 90vw
 @media(max-width: 745px)
     .modal-screen
         justify-content: flex-start
