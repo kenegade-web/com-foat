@@ -65,15 +65,14 @@ export const mutations = {
     },
     handleAnswer(state) {
         state.currentLevel === 1 ?
-            (state.currentScore += 5) :
-            state.currentLevel === 2 ?
             (state.currentScore += 10) :
-            state.currentLevel === 3 && state.levelProgress === 3 ?
-            (state.currentScore += 25) :
-            state.currentLevel === 3 ?
+            state.currentLevel === 2 ?
             (state.currentScore += 20) :
+            state.currentLevel === 3 && state.levelProgress === 3 ?
+            (state.currentScore += 30) :
+            state.currentLevel === 3 ?
+            (state.currentScore += 30) :
             (state.currentScore = state.currentScore)
-
         state.levelProgress < 3 ? state.levelProgress++ : (state.levelProgress = 0)
         state.correctQuestions++
     },

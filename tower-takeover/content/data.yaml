@@ -76,7 +76,7 @@ questions:
           - 'False'
         correct: 1
         result: Mix and match data plans start at $15 a month and the lowest price for 1 line of Unlimited.
-      - text: By the Gig Shared data starting at 1 GB for ___.
+      - text: By the Gig Shared data starts at 1 GB for ___.
         options:
           - $15
           - $25
@@ -275,7 +275,7 @@ questions:
           - 'False'
         correct: 0
         result: Hotspots allow you to not use data from your mobile plan.
-      - text: The more Unlimited lines on a customer’s account, the lower their monthlycost per line.
+      - text: The more Unlimited lines on a customer’s account, the lower their monthly cost per line.
         options:
           - 'True'
           - 'False'
