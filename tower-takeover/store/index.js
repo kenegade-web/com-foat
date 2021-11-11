@@ -16,6 +16,7 @@ export const state = () => ({
     currentQuestion: {},
     currentLevel: 0,
     currentScore: 0,
+    correctQuestions: 0,
     levels: ['easy', 'medium', 'hard'],
     levelProgress: 0,
     categoryComplete: [],
@@ -74,6 +75,7 @@ export const mutations = {
             (state.currentScore = state.currentScore)
 
         state.levelProgress < 3 ? state.levelProgress++ : (state.levelProgress = 0)
+        state.correctQuestions++
     },
     handleProgress(state) {
         if (
@@ -141,7 +143,7 @@ export const mutations = {
                 state.view = 'select'
                 state.showResponse = false
                 state.showResult = true
-                xurealEX.gameEventOver(state.currentScore);
+                xurealEX.gameEventOver(state.currentScore, state.correctQuestions, 15);
                 break
             case 'category-1':
                 state.view = 'question'

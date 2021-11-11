@@ -124,14 +124,21 @@ export default {
         display: grid
         grid-template-rows: 1fr 2.5fr 2.5fr
 
-@media (max-width: 1200px)
+@media (max-width: 1366px) and (max-height: 768px)
     .history-logo
       bottom: 0
       left: 0
       //width:75px
       margin-left: 6%
       margin-bottom: 15%
-
+    .logo
+        max-width:200px
+        margin-top:3rem
+    .view
+      h2
+        font-size: 2.45rem
+      h3
+        font-size: 2.85rem
 
 
 @media (max-height: 375px)
