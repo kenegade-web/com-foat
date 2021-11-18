@@ -44,6 +44,7 @@ export default {
           setTimeout(()=>{
             this.handleAudio('play', 'music')
           }, 200);
+            xurealEX.gameEventStart()
         },
         bounce() {
             return !this.isFade && ['ball', 'duration-1250']

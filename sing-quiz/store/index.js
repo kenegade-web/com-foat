@@ -9,6 +9,19 @@ export const state = () => ({
     highScore: 0,
     isFade: false,
     isFreeze: false,
+    gaData: {
+        event: 'Sing2Answer',
+        category: 'Sing Question Answered',
+        qid: '',
+        response: '',
+        value: 0,
+    },
+    gaResult: {
+        event: "SingQuizEnd",
+        quizId: "QuizEnd-Sing2",
+        result: "",
+        value: 0
+    }
 })
 
 export const getters = {
@@ -36,7 +49,17 @@ export const mutations = {
                 break
         }
     },
-
+    GA_UPDATE(state, payload) {
+        state.gaData.qid = state.data.question[state.currentQuestion].id
+        state.gaData.response = state.data.question[state.currentQuestion].options[payload.value].copy
+    },
+    GA_PUSH(state) {
+        if (state.gameState === 'question' && process.browser) {
+            window.dataLayer.push(state.gaData)
+        } else if (process.browser) {
+            window.dataLayer.push(state.gaResult)
+        }
+    },
     handleQuestion(state) {
         state.currentQuestion++
     },
@@ -56,6 +79,14 @@ export const mutations = {
         state.highScore = state.score.indexOf(
             Math.max(...state.score.map((result) => result))
         )
+    },
+    UPDATE_RESULT(state) {
+        state.gaResult = {
+            event: "SingQuizEnd",
+            quizId: "QuizEnd-Sing2",
+            result: state.result.title,
+            value: 1
+        }
     },
     handleScroll(state, val) {
         window.scrollTo({ top: val, behavior: 'smooth' })

@@ -21,6 +21,10 @@ export default {
             { name: 'format-detection', content: 'telephone=no' },
         ],
         link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
+        script: [{
+            src: "https://elevuxdev.com/xureal-scripts/xureal-ext.js",
+            defer: true
+        }]
     },
 
     // Global CSS: https://go.nuxtjs.dev/config-css
@@ -38,17 +42,28 @@ export default {
         '@nuxtjs/tailwindcss',
     ],
 
-    // Modules: https://go.nuxtjs.dev/config-modules
     modules: [
         // https://go.nuxtjs.dev/axios
         '@nuxtjs/axios',
         '@nuxtjs/style-resources',
+        'nuxt-password-protect',
+        '~/modules/integrations.js',
     ],
-
     styleResources: {
         sass: ['./assets/css/*.sass'],
     },
-
+    passwordProtect: {
+        enabled: false,
+        formPath: '/locked',
+        password: '59dje!r',
+        tokenSeed: 10101010,
+        queryString: '_pw',
+        cookieName: '_password',
+        cookie: {
+            prefix: '',
+            expires: 5,
+        },
+    },
     // Axios module configuration: https://go.nuxtjs.dev/config-axios
     axios: {},
 

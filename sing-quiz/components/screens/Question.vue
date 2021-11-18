@@ -60,8 +60,10 @@ export default {
                 if (this.currentQuestion < 9) {
                     this.$store.commit('handleQuestion')
                 } else {
+
                     this.$store.commit('handleHighScore')
                     this.$store.commit('handleView', 'result')
+                    this.$store.commit('GA_PUSH')
                 }
             }, 1000)
             // enable click

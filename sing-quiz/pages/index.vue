@@ -3,7 +3,9 @@ ScreensGame
 </template>
 
 <script>
-export default {}
+export default {
+    middleware:['password-protect'],
+}
 </script>
 
 <style lang="sass">
