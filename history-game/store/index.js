@@ -78,21 +78,6 @@ export const mutations = {
             state.currentLevel = 0
             state.currentCategory = state.categories[state.currentLevel]
         }
-        // if (
-        //     (state.currentLevel === 0 &&
-        //         state.levelProgress === 5) || (state.currentLevel === 1 &&
-        //         state.levelProgress === 2)
-        // ) {
-        //     state.currentLevel++
-        //     state.levelProgress = 0
-        // } else
-        // if (
-        //     state.currentLevel === 2 &&
-        //     state.levelProgress === 1
-        // ) {
-
-        //
-        // }
     },
     handleResult(state, val) {
         state.result = val
@@ -160,7 +145,8 @@ export const mutations = {
         state.randomIndex = Math.floor(Math.random() * questionSet.length)
     },
     setUpQuestions(state) {
-        state.questionBank = state.questions
+        state.questionBank = JSON.parse(JSON.stringify(state.questions));
+        // Object.assign(state.questionBank, state.questions);
     },
     toggleFreeze(state) {
         state.freeze = !state.freeze
@@ -182,7 +168,7 @@ export const mutations = {
         state.showResult = false
         state.questionNumber = 0
         state.miles = 0
-        state.questionBank = state.questions
+        state.questionBank = JSON.parse(JSON.stringify(state.questions));
     },
 }
 

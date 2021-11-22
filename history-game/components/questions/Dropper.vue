@@ -178,13 +178,13 @@ export default {
           background-position: center
           color: black
         &.category-2
-          background: url('~assets/img/winter-box-bg.png')
+          background: url('~assets/img/innovation-box-bg.png')
           background-size: contain
           background-repeat: no-repeat
           background-position: center
           color: white
         &.category-3
-          background: url('~assets/img/innovation-box-bg.png')
+          background: url('~assets/img/winter-box-bg.png')
           background-size: contain
           background-repeat: no-repeat
           background-position: center
