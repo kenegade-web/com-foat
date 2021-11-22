@@ -60,9 +60,9 @@ export default {
         &.category-1
             background-image: url('~/assets/img/toy-bg.jpg')
         &.category-2
-            background-image: url('~/assets/img/winter-bg.jpg')
-        &.category-3
             background-image: url('~/assets/img/innovation-bg.jpg')
+        &.category-3
+            background-image: url('~/assets/img/winter-bg.jpg')
     .top
         position: absolute
         display: flex

@@ -55,7 +55,8 @@ export default {
         opacity: 0
         z-index: 15
     .steps
-        max-width: 75vw
+        width: 75vw
+        max-width: 1150px
         display: flex
         justify-content: space-between
         align-items: flex-start

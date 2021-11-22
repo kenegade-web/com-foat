@@ -19,10 +19,10 @@ export default {
             },
         ],
         link: [{ rel: 'icon', type: 'image/x-icon', href: 'imgs/favicon.ico' }, { rel: 'stylesheet', href: 'https://use.typekit.net/bec7jan.css' }],
-        // script: [{
-        //     src: "https://elevuxdev.com/xureal-scripts/xureal-ext.js",
-        //     defer: true
-        // }]
+        script: [{
+            src: "https://elevuxdev.com/xureal-scripts/xureal-ext.js",
+            defer: true
+        }]
     },
 
     // Global CSS: https://go.nuxtjs.dev/config-css
@@ -62,6 +62,7 @@ export default {
         '@nuxtjs/axios',
         'nuxt-password-protect',
         '@nuxtjs/style-resources',
+        '~/modules/integrations.js'
     ],
     passwordProtect: {
         enabled: true,

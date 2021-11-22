@@ -138,6 +138,7 @@ export const mutations = {
                 state.view = 'result'
                 state.showResponse = false
                 state.showResult = true
+
                 break
             case 'category-1':
                 state.view = 'question'

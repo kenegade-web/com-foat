@@ -10,7 +10,6 @@ import gsap from 'gsap'
 import { mapState } from 'vuex'
 export default {
     mounted() {
-        // this.preloadImages(['toy-box-bg.png','winter-box-bg.png', 'innovation-box-bg.png',  'toy-bg.jpg','winter-bg.jpg', 'innovation-bg.jpg','title-top.png'])
         this.fadeIn()
         this.$store.commit('setUpQuestions')
     },
