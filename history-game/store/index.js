@@ -29,6 +29,13 @@ export const state = () => ({
     questionNumber: 0,
     questionBank: {},
     miles: 0,
+    gaData: {
+        event: 'HistoryAnswer',
+        category: 'History Question Answered',
+        qid: '',
+        response: '',
+        value: 0,
+    },
 })
 
 export const getters = {
@@ -123,7 +130,7 @@ export const mutations = {
                 state.view = 'result'
                 state.showResponse = false
                 state.showResult = true
-
+                xurealEX.gameEventOver(state.miles, state.currentScore, 10);
                 break
             case 'category-1':
                 state.view = 'question'
@@ -146,7 +153,6 @@ export const mutations = {
     },
     setUpQuestions(state) {
         state.questionBank = JSON.parse(JSON.stringify(state.questions));
-        // Object.assign(state.questionBank, state.questions);
     },
     toggleFreeze(state) {
         state.freeze = !state.freeze
@@ -169,6 +175,7 @@ export const mutations = {
         state.questionNumber = 0
         state.miles = 0
         state.questionBank = JSON.parse(JSON.stringify(state.questions));
+        xurealEX.gameEventStart()
     },
 }
 
