@@ -64,6 +64,7 @@ export default {
                     this.$store.commit('handleHighScore')
                     this.$store.commit('handleView', 'result')
                     this.$store.commit('GA_PUSH')
+                    xurealEX.gameEventOver(100, 10, 10)
                 }
             }, 1000)
             // enable click
