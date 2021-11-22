@@ -121,7 +121,7 @@ export default {
           let optionTop = this.options[0].offsetTop
           const windowHeight = window.innerHeight
           Math.round(optionTop+20) > windowHeight
-          ? this.handleFail() : console.log('Going')
+          ? this.handleFail() : null
         }
     },
     watch:{

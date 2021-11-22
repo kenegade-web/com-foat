@@ -31,7 +31,6 @@
         },
         methods:{
           goTimer(){
-            console.log('currentTimer:' + this.timeRemaining );
               this.timeRemaining > 0 ? this.timeRemaining-- : (this.$store.commit('toggleDrop'), clearInterval(this.timeStart))
           }
         }
