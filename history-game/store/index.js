@@ -31,11 +31,17 @@ export const state = () => ({
     miles: 0,
     gaData: {
         event: 'HistoryAnswer',
-        category: 'History Question Answered',
-        qid: '',
-        response: '',
+        category: '',
+        question: '',
+        choice: '',
         value: 0,
     },
+    gaResult: {
+        event: "QuizEnd",
+        quizId: "QuizEnd-History",
+        result: "",
+        value: 0
+    }
 })
 
 export const getters = {
@@ -176,6 +182,13 @@ export const mutations = {
         state.miles = 0
         state.questionBank = JSON.parse(JSON.stringify(state.questions));
         xurealEX.gameEventStart()
+    },
+    GA_DATAPUSH(state, payload) {
+        state.gaData.category = 'History Quiz | ' + state.questions[state.currentCategory].title
+        state.gaData.question = payload.question.slice(0, 40) + '...'
+        state.gaData.choice = payload.choice
+        state.gaData.value = payload.value
+        window.dataLayer.push(state.gaData)
     },
 }
 

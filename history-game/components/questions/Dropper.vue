@@ -96,6 +96,11 @@ export default {
                 this.$store.commit('correctAnswer')
 
                 clearInterval(this.optionChecker)
+                this.$store.commit('GA_DATAPUSH', {
+                  question: this.currentQuestion.text,
+                  choice: this.currentQuestion.options[selection],
+                  value: 1
+                })
             }
 
             // // // // Incorrect
@@ -108,6 +113,11 @@ export default {
                 })},
               )
               this.speedAnswers()
+               this.$store.commit('GA_DATAPUSH', {
+                  question: this.currentQuestion.text,
+                  choice: this.currentQuestion.options[selection],
+                  value: 0
+                })
             }
         },
         handleFail(){

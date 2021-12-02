@@ -78,14 +78,6 @@ export default {
           :null
           this.$store.commit('handleButtonText', text)
         },
-
-        handleAudio(mode, id) {
-            //console.log('mode:' + mode + '; id: ' + id)
-            // this.$store.dispatch('audio/handleAudio', {
-            //     mode: mode,
-            //     audioId: id,
-            // })
-        },
     },
 }
 </script>
