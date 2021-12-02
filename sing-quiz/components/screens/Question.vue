@@ -59,9 +59,11 @@ export default {
                 // check if end
                 if (this.currentQuestion < 9) {
                     this.$store.commit('handleQuestion')
+                    this.$store.commit('GA_PUSH')
                 } else {
 
                     this.$store.commit('handleHighScore')
+                    this.$store.commit('UPDATE_RESULT')
                     this.$store.commit('handleView', 'result')
                     this.$store.commit('GA_PUSH')
                     xurealEX.gameEventOver(100, 10, 10)
