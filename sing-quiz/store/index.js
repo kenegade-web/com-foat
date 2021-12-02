@@ -18,6 +18,7 @@ export const state = () => ({
     },
     gaResult: {
         event: "SingQuizEnd",
+        category: 'Sing Personality Finish',
         gameId: "QuizEnd-Sing2",
         result: "",
         value: 0
