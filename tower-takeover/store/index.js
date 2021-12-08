@@ -35,6 +35,7 @@ export const state = () => ({
         question: '',
         choice: '',
         value: 0,
+        textvalue: ''
     },
     gaResult: {
         event: "QuizEnd",
@@ -203,13 +204,18 @@ export const mutations = {
         state.showFlash = true
         state.showResult = false
     },
-    GA_DATAPUSH(state, payload) {
+    GA_DATASET(state, payload) {
         state.gaData.category = 'Tower-Mobile | ' + state.questions[state.currentCategory].title
         state.gaData.question = payload.question
         state.gaData.choice = payload.choice
         state.gaData.value = payload.value
-        window.dataLayer.push(state.gaData)
+        state.gaData.textvalue = payload.textvalue
+            //window.dataLayer.push(state.gaData)
     },
+    DATAPUSH(state) {
+        window.dataLayer.push(state.gaData)
+        xurealEX.gameEventQuestion(state.gaData.question, state.gaData.choice, state.gaData.textvalue);
+    }
 }
 
 export const actions = {
@@ -217,6 +223,9 @@ export const actions = {
     handleQuestion: ({ commit }) => {
         commit('randomizeIndex')
         commit('handleQuestion')
+    },
+    pushData: ({ commit }) => {
+        commit('DATAPUSH')
     },
     handleAnswer: ({ commit }) => commit('handleAnswer'),
     handleProgress: ({ commit }) => commit('handleProgress'),

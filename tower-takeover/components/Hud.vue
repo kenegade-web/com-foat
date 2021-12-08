@@ -94,17 +94,21 @@ export default {
                 this.$store.commit('handleAnswer')
                 //play audio
                 this.handleAudio('play', 'correct')
-                //report to google
-                 this.$store.commit('GA_DATAPUSH', {
-                  question: this.currentQuestion.text,
+                //setup google and elevux reporting
+                 this.$store.commit('GA_DATASET', {
+                   question: this.currentQuestion.text,
                   choice: this.currentQuestion.options[id],
-                  value: 1
+                  value: 1,
+                  textvalue: 'correct'
+                })
+                this.$nextTick(()=>{
+                  this.$store.dispatch('DATAPUSH')
                 })
             }
 
             // // Incorrect
             if (id !== this.currentQuestion.correct + '') {
-                // animate
+              // animate
                 el.classList.add('incorrect')
                 option.classList.add('incorrect')
                 glow.classList.add('incorrect')
@@ -123,11 +127,15 @@ export default {
                 //play audio
                 this.handleAudio('play', 'incorrect')
 
-                //report to google
-                this.$store.commit('GA_DATAPUSH', {
+                //setup google and elevux reporting
+                this.$store.commit('GA_DATASET', {
                   question: this.currentQuestion.text,
                   choice: this.currentQuestion.options[id],
-                  value: 0
+                  value: 0,
+                  textvalue: 'incorrect'
+                })
+                this.$nextTick(()=>{
+                  this.$store.dispatch('DATAPUSH')
                 })
             }
 
