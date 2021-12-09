@@ -102,7 +102,7 @@ export default {
                   textvalue: 'correct'
                 })
                 this.$nextTick(()=>{
-                  this.$store.dispatch('DATAPUSH')
+                  this.$store.dispatch('pushData')
                 })
             }
 
@@ -135,7 +135,7 @@ export default {
                   textvalue: 'incorrect'
                 })
                 this.$nextTick(()=>{
-                  this.$store.dispatch('DATAPUSH')
+                  this.$store.dispatch('pushData')
                 })
             }
 
