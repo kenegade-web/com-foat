@@ -54,15 +54,15 @@ export default {
     height: 100%
     .screen
         @include full
-        background-image: url('~/assets/img/toy-bg.jpg')
+        background-image: url('~/assets/img/tv-history-bg.jpg')
         background-size: cover
         background-position: center
         &.category-1
-            background-image: url('~/assets/img/toy-bg.jpg')
+            background-image: url('~/assets/img/tv-history-bg.jpg')
         &.category-2
-            background-image: url('~/assets/img/innovation-bg.jpg')
+            background-image: url('~/assets/img/mlk-bg.jpg')
         &.category-3
-            background-image: url('~/assets/img/winter-bg.jpg')
+            background-image: url('~/assets/img/wwii-bg.jpg')
     .top
         position: absolute
         display: flex

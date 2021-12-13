@@ -5,17 +5,17 @@
     .sub-title Take a deeper dive into the topics covered in Catching History by clicking the links below.
     .categories(class="w-full")
         .category
-          img(src='img/toys-box-title.png', class="mx-auto w-full")
+          img(src='img/tv-screen.png', class="mx-auto w-full")
           .fact-container.bg-gray-900.rounded-2xl.bg-opacity-75.p-5
             .fact-link.underline(v-for="fact in data.facts.category1")
               a(:href="fact.link" target="_blank") {{fact.text}}
         .category.pt-5
-          img(src='img/innovation-box-title.png', class="mx-auto w-full")
+          img(src='img/podium.png', class="mx-auto w-full")
           .fact-container.bg-gray-900.rounded-2xl.bg-opacity-75.p-5
             .fact-link.underline(v-for="fact in data.facts.category3")
               a(:href="fact.link" target="_blank") {{fact.text}}
         .category.pt-3
-          img(src='img/winter-box-title.png', class="mx-auto w-full")
+          img(src='img/helmet.png', class="mx-auto w-full")
           .fact-container.bg-gray-900.rounded-2xl.bg-opacity-75.p-5
             .fact-link.underline(v-for="fact in data.facts.category2")
               a(:href="fact.link" target="_blank") {{fact.text}}

@@ -1,232 +1,237 @@
 categories:
-  - Must Have Toys
-  - Winter Wonderland
-  - Innovation in Action
+  - TV HISTORY
+  - MARTIN LUTHER KING, JR.
+  - THE WORLD OF WWII
 copyblocks:
-  intro: A hacker is trying to delete all the world’s history. We need you to save as many facts as you can before they’re gone. Correctly answer the following questions before these facts are lost forever. <br><br>The HISTORY<sup>®</sup> Channel, the premier destination for historical storytelling, is available with X1 and with Choice TV packages.
+  intro: A hacker is once again trying to delete the world’s history. You must save as many facts as you can before they’re gone. Correctly answer the following questions before these facts are lost forever!
 
 questions:
   category-1:
-    title: Must Have Toys
+    title: TV HISTORY
     questions:
-    - text: Fast Internet and WiFi with Xfinity Internet will help customers searching for 2021’s hottest toy. Tickle Me Elmo, the hottest toy of 1996, started out as a toy called what?
+    - text: Who completed the first working prototype of an electronic television in 1927?
       options:
-        - Shaky the Clown
-        - Tazmanian Tickler
-        - Oscar the Grouch
-        - Tickles the Chimp
+        - Thomas<br>Edison
+        - David<br>Sarnoff
+        - Alexander<br>Graham Bell
+        - Philo<br>Farnsworth
       correct: 3
-      result: The toy was originally a monkey with a computer chip inside that made it laugh when tickled.
-    - text: The most popular holiday toy in 1934 was a doll named for which Hollywood star?
+      result: Several people are credited with inventing the TV, but Farnsworth, a 21-year-old farmer, built the first prototype.
+    - text: Which broadcasting company launched the first regular television service to the American public during the 1939 World's Fair?
       options:
-        - Judy Garland
-        - Mickey Rooney
-        - George "Spanky" McFarland
-        - Shirley Temple
-      correct: 3
-      result: Shirley, the six-year-old star, already had 20 movies under her belt.
-    - text: This simple toy invented by a mechanical engineer in 1945 has sold more than 300 million units. Which is it?
-      options:
-        - Slinky
-        - Etch a Sketch
-        - Battleship
-        - Hula Hoop
-      correct: 0
-      result: Richard James stumbled on the idea for the Slinky when he dropped a box of “walking springs.”
-    - text: Which of these popular toys was the first to have its own TV commercial in 1952?
-      options:
-        - LEGO
-        - Play-Doh
-        - Mr. and Mrs. Potato Head
-        - Red Ryder BB Gun
-      correct: 2
-      result: The original Potato Head toy had kids stick the facial features into real potatoes.
-    - text: Ruth Handler, cofounder of Mattel, named this wildly popular doll, released in 1959, after her daughter. Which is it?
-      options:
-        - G.I. Joe
-        - Raggedy Ann
-        - American Girl
-        - Barbie
-      correct: 3
-      result: Named after Barbara, Barbie has sold more than 1 billion units.
-    - text: Who invented Cabbage Patch Kids, the toy sensation that hit stores in 1983?
-      options:
-        - Xavier Roberts
-        - Reuben Klamer
-        - Peter Cabbage
-        - Richard Knerr
-      correct: 0
-      result: Each doll was signed by Xavier Roberts and came with adoption papers.
-    - text: Which movie-themed action figure from the 1970s recently sold at Sotheby's for $25,000?
-      options:
-        - Jaws
-        - Luke Skywalker
-        - Willy Wonka
-        - Bruce Lee
-      correct: 1
-      result: The Luke Skywalker toy, complete with a telescoping lightsaber, was one of only 20 in existence. Today, customers can catch tons of Star Wars movies and shows on Disney+, which they can access via X1 and Flex.
-  category-2:
-    title: Innovation in Action
-    questions:
-    - text: ARPANET, the Defense Department's earliest version of what became the Internet, became operational in what year?
-      options:
-        - 1951
-        - 1969
-        - 1983
-        - 1990
-      correct: 1
-      result: 1969 was also the year American Cable Systems was renamed Comcast.
-    - text: The first message sent through this revolutionary communication technology was "What hath God wrought?"
-      options:
-        - Telegraph
-        - Telephone
-        - Television
-        - Internet
-      correct: 0
-      result: Samuel Morse demonstrated his telegraph to Congress in 1838.
-    - text: Comcast first used the name Xfinity to describe its "anytime, anytime" digital offerings in what year?
-      options:
-        - 1991
-        - 2000
-        - 2010
-        - 2015
-      correct: 2
-      result: When it launched in 2010, the service was called Fancast XFINITY TV.
-    - text: In what year did Comcast launch its digital Video On Demand service?
-      options:
-        - 1997
-        - 2003
-        - 2007
-        - 2013
-      correct: 1
-      result: 2003 was the year VOD debuted and Comcast.net was launched.
-    - text: Vinton Cerf and Robert Kahn cocreated which innovative protocol for sending packets of information across the Internet?
-      options:
-        - World Wide Web
-        - Netscape Browser
-        - ICANN
-        - TCP/IP
-      correct: 3
-      result: Although Cerf and Kahn developed TCP/IP in the 1970s, they won the Turing Award for their role in creating the Internet in 2004.
-    - text: Which local cable TV network was the first "superstation" broadcast nationwide?
-      options:
+        - ABC
+        - CBS
+        - NBC
         - TBS
-        - ESPN
-        - C-SPAN
-        - MTV
-      correct: 0
-      result: Atlanta-based TBS used satellites to distribute its signal to other cable systems.
-    - text: The first call from a mobile phone was made with an 80-pound car phone in what year?
+      correct: 2
+      result: NBC, a division of RCA at the time, broadcast live images of the fair's opening ceremony to local NY viewers.
+    - text: In the 1960s, Comcast began as a single-system cable operator in what state?
       options:
-        - 1926
-        - 1946
-        - 1966
-        - 1986
+        - Mississippi
+        - Minnesota
+        - Maine
+        - Maryland
+      correct: 0
+      result: Ralph J. Roberts purchased Tupelo, MS-based American Cable Systems in 1963 for $500,000.
+    - text: The popular NBC program TODAY made its first broadcast in what year?
+      options:
+        - 1945
+        - 1952
+        - 1961
+        - 1970
       correct: 1
-      result: 42 years after that first mobile call, Comcast entered the cellular telephone industry in 1988, and today Xfinity Mobile is now number 1 in Customer satisfaction!*<br><small style="font-size:1.3rem; display:inline-block; line-height:1.5;">*Customer satisfaction compared to all measured full service providers in the 2021 American Customer Satisfaction Index® (ACSI) survey of customers rating their own wireless service provider’s performance.</small>
-  category-3:
-    title: Winter Wonderland
-    questions:
-    - text: During this hedonistic Roman holiday celebrated on the Winter solstice, masters served their slaves. Which was it?
+      result: Host Dave Garroway introduced a new type of daily TV news program on January 14, 1952.
+    - text: What year was the first live broadcast of a Major League Baseball game?
       options:
-        - Floralia
-        - Volcanalia
-        - Saturnalia
-        - Quinquatria
-      correct: 2
-      result: Saturnalia was the biggest Roman festival of the year.
-    - text: Where was the site of the first Winter Olympics in 1924?
-      options:
-        - Lake Placid, USA
-        - Oslo, NOR
-        - Chamonix, FRA
-        - Vancouver, CAN
-      correct: 2
-      result: Unlike today's Winter Olympics, broadcast across the NBCUniversal family of networks and Peacock, there was no alpine skiing event in Chamonix, FRA, in 1924.
-    - text: As of 2021, which country has won the most medals in the Winter Olympics?
-      options:
-        - Norway
-        - Germany
-        - United States
-        - Canada
+        - 1939
+        - 1944
+        - 1951
+        - 1960
       correct: 0
-      result: Norway has taken home 368 medals followed by the United States with 305.
-    - text: In 1777, George Washington and the Continental Army passed a brutal six months at what winter camp?
+      result: The Cincinnati Reds tied the Brooklyn Dodgers in a doubleheader on live TV on August 26, 1939.
+    - text: NBC made television history again in 1953 when it broadcast which ceremony for the first time?
       options:
-        - Yorktown
-        - Bunker Hill
-        - Valley Forge
-        - Quebec
+        - A presidential<br>inauguration
+        - A royal<br>funeral
+        - The Academy<br>Awards
+        - The Super<br>Bowl
       correct: 2
-      result: The historic Valley Forge camp is located just 22 miles outside of Philadelphia, Comcast's hometown.
-    - text: The deadliest winter storm in United States history dumped more than 55 inches of snow in March 1888. How many people died in the storm?
+      result: Bob Hope hosted the 25th annual Oscars ceremony live from Hollywood.
+    - text: Which of these syndicated game shows is the longest-running game show in American television history?
+      options:
+        - Jeopardy!
+        - Hollywood<br>Squares
+        - The Price<br>Is Right
+        - Wheel of<br>Fortune
+      correct: 2
+      result: A syndicated version of The Price Is Right premiered in 1972, with Bob Barker as host.
+    - text: This cable TV network launched on August 1, 1981, with the words "Ladies and gentleman, rock and roll."
+      options:
+        - VH1
+        - MTV
+        - Music24
+        - 4Music
+      correct: 1
+      result: The first music video played on MTV was "Video Killed the Radio Star." Today, customers can listen to music and watch videos through a variety of Xfinity apps.
+  category-2:
+    title: MARTIN LUTHER KING, JR.
+    questions:
+    - text: Martin Luther King, Jr. was not actually named Martin at birth. What was his original given name?
+      options:
+        - Michael
+        - Peter
+        - John
+        - Gabriel
+      correct: 0
+      result: In 1934, his father traveled to Germany. Inspired by the Protestant Reformation, he changed his and his son's names from Michael to Martin Luther.
+    - text: Dr. King delivered his famous "I Have a Dream" speech in front of which Washington, D.C. landmark?
+      options:
+        - The Lincoln<br>Memorial
+        - The Washington<br>Monument
+        - Arlington<br>National<br>Cemetary
+        - The White<br>House
+      correct: 0
+      result: King was the final speaker in front of the Lincoln Memorial at the "March on Washington for Jobs and Freedom" in 1963. Learn more in the Black History Month 24/7 collection in the Xfinity Black Experience destination.
+    - text: '"I have a dream that my four little children will one day live in a nation where they will not be judged by the color of their skin," but by what?'
+      options:
+        - "... their conduct<br>and deeds."
+        - "... the context of<br>their lives."
+        - "… the content of<br>their character."
+        - "… the kindness<br>of their heart."
+      correct: 2
+      result: The "I have a dream" section, including the line "by the content of their character," wasn't in Dr. King's written speech, but was a refrain he had used in previous speech and sermons.
+    - text: Which organization did Dr. King found to coordinate protest activites for the Civil Rights movement in the South?
+      options:
+        - Student Nonviolent<br>Coordinating Committee
+        - National Association<br>for the Advancement<br>of Colored People
+        - Southern Christian<br>Leadership Conference
+        - Congress of<br>Racial Equality
+      correct: 2
+      result: The Southern Christian Leadership Conference (SCLC) was formed on January 10, 1957, with Martin Luther King Jr. as its first president. Hear today's African American voices in the Black Voices. Black Stories. collection in the Xfinity Black Experience destination.
+    - text: Where was Martin Luther King Jr. assassinated?
+      options:
+        - Knoxville,<br>Tennessee
+        - Birmingham,<br>Alabama
+        - Atlanta,<br>Georgia
+        - Memphis,<br>Tennessee
+      correct: 3
+      result: Dr. King was a lifelong proponent of nonviolence, but his life was tragically cut short in Memphis, Tennessee, in 1968 by the rifle of James Earl Ray.
+    - text: In what year did Martin Luther King Jr. Day become a federal holiday?
+      options:
+        - 1969
+        - 1975
+        - 1983
+        - 1991
+      correct: 2
+      result: Ronald Reagan signed the bill in a Rose Garden ceremony on November 2, 1983.
+  category-3:
+    title: THE WORLD OF WWII
+    questions:
+    - text: On January 14, 1943, United States President Franklin D. Roosevelt became the first American president to do what?
+      options:
+        - Travel by<br>airplane on official<br>U.S. business
+        - Host a council<br>of foreign nations
+        - Declare war<br>on Japan
+        - Make a televised<br>presidential address
+      correct: 0
+      result: FDR flew across the Atlantic to meet Winston Churchill in Casablanca. Going on a long trip? Download content to watch on the go with the Xfinity Stream app.
+    - text: Which American author and illustrator joined the United States Army in January 1943 to inspire Americans at home with patriotic cartoons?
+      options:
+        - Ernest<br>Hemingway
+        - Theodor<br>Geisel
+        - Robert<br>Frost
+        - William<br>Faulkner
+      correct: 1
+      result: Geisel, better known as Dr. Seuss, received the Legion of Merit award for his animated training films. Want to see more stories like this? Just say "History Channel" into your Xfinity Voice Remote.
+    - text: On January 27, 1945, the Soviet Army liberated prisoners at what infamous Polish concentration camp?
+      options:
+        - Buchenwald
+        - Saschenhausen
+        - Auschwitz
+        - Majdanek
+      correct: 2
+      result: The Soviets freed more than 7,000 survivors. An estimated 1.1 million prisoners were murdered at Auschwitz.
+    - text: Known as "The Father of the Atomic Bomb," this Manhattan Project scientist was the director of the Los Alamos Laboratory where the bombs were built.
+      options:
+        - Albert<br>Einstein
+        - Enrico<br>Fermi
+        - Glenn<br>Seaborg
+        - Robert<br>Oppenheimer
+      correct: 3
+      result: Oppenheimer later said, "We knew the world would not be the same. A few people laughed, a few people cried. Most people were silent."
+    - text: What is the estimated total number of people who worked on the Manhattan Project between 1942-1945?
       options:
         - '100'
-        - '200'
-        - '300'
-        - '400+'
+        - '1,000'
+        - '100,000'
+        - '600,000'
       correct: 3
-      result: New York City decided to build its underground subway after the storm crippled public transportation and more than 400 people died.
-    - text: The "Miracle on Ice," America's underdog victory over the Soviet hockey team, happened in which Winter Olympics?
+      result: The secret project employed 600,000, including the best American chemists, physicists, and engineers, and 12 unsung Black scientists. Find out more with History programs like The Titans That Built America On Demand.
+    - text: The Manhattan Project culminated in the creation of two nuclear weapons nicknamed what?
       options:
-        - 1952 Oslo
-        - 1960 Squaw Valley
-        - 1980 Lake Placid
-        - 2014 Sochi
-      correct: 2
-      result: If you knew the “Miracle on Ice” took place during the 1980 Olympics, then you might also know Comcast Spectacor owns the Philadelphia Flyers.
-
+        - The Major and<br>The General
+        - Fat Man and<br>Little Boy
+        - Thunder and<br>Lightning
+        - Tom and<br>Jerry
+      correct: 1
+      result: '"Little Boy" was fueled by uranium, while "Fat Man" used plutonium.'
   results:
     win:
       head: History Thanks You!
-      subhead: These vital facts are safe thanks to you! Play again to rescue more facts, or return next month for all new categories.
+      subhead: Thanks to you, future generations can learn from these facts! Play again to rescue more facts, or return next month for more new categories.
       button1: Play Again
       button2: Amazing Facts
     lose:
       head: Is Our History Truly Lost?
-      subhead: No way! History is never truly lost if we can remember it. And lucky for you, you can play again to save the facts you missed.
+      subhead: 'Winston Churchill said, “Those who fail to learn from history are condemned to repeat it.” Fortunately, you can play again, fix those mistakes, and save our history!'
       button1: Save History Again
       button2: Brush Up On Your History
 facts:
   category1:
     fact-1:
-      text: Shirley Temple Doll
-      link: https://www.history.com/news/10-christmas-toys-through-the-decades
+      text: Who invented TV?
+      link: https://www.history.com/news/who-invented-television
     fact-2:
-      text: The Invention of the Slinky
-      link: https://www.history.com/news/10-christmas-toys-through-the-decades
+      text: First Live Baseball Game on TV
+      link: https://www.history.com/this-day-in-history/first-televised-major-league-baseball-game
     fact-3:
-      text: Mr. and Mrs. Potato Head
-      link: https://www.history.com/news/10-christmas-toys-through-the-decades
+      text: The First Televised Oscars
+      link: https://www.history.com/this-day-in-history/first-academy-awards-telecast-on-nbc
     fact-4:
-      text: Barbie Makes Her Debut
-      link: https://www.history.com/this-day-in-history/barbie-makes-her-debut
+      text: TV’s Longest Running Game Show
+      link: https://www.history.com/this-day-in-history/wheel-of-fortunes-pat-sajak-born
     fact-5:
-      text: Cabbage Patch Kids
-      link: https://www.history.com/news/the-history-of-must-have-holiday-toys
+      text: First Video on MTV
+      link: https://www.history.com/this-day-in-history/mtv-launches
   category2:
     fact-1:
-      text: ARPANET Becomes the Internet
-      link: https://www.history.com/news/who-invented-the-Internet
+      text: AMartin Luther King, Jr.’s Birth Name
+      link: https://www.history.com/news/10-things-you-may-not-know-about-martin-luther-king-jr
     fact-2:
-      text: Morse Demonstrates the Telegraph
-      link: https://www.history.com/this-day-in-history/morse-demonstrates-telegraph
+      text: I Have a Dream
+      link: https://www.history.com/this-day-in-history/king-speaks-to-march-on-washington
     fact-3:
-      text: Cerf and Kahn Develop TCP/IP
-      link: https://www.history.com/news/who-invented-the-Internet
+      text: The Death of Martin Luther King, Jr.
+      link: https://www.history.com/topics/black-history/martin-luther-king-jr-assassination
+    fact-4:
+      text: MLK Day Becomes a Federal Holiday
+      link: https://www.history.com/this-day-in-history/mlk-federal-holiday-declared
   category3:
     fact-1:
-      text: The Festival of Saturnalia
-      link: https://www.history.com/topics/natural-disasters-and-environment/winter-solstice
+      text: FDR Flies Over the Atlantic
+      link: https://www.history.com/this-day-in-history/fdr-becomes-first-president-to-travel-by-airplane-on-u-s-official-business
     fact-2:
-      text: The First Winter Olympics
-      link: https://www.history.com/news/the-first-winter-olympics
+      text: Dr. Seuss Went to War
+      link: https://www.history.com/news/when-dr-seuss-went-to-war
     fact-3:
-      text: Continental Army Winters at Valley Forge
-      link: https://www.history.com/this-day-in-history/continental-army-enters-winter-camp-at-valley-forge
+      text: Soviets Liberate Auschwitz
+      link: https://www.history.com/news/auschwitz-concentration-camp-numbers
     fact-4:
-      text: Great Blizzard of ‘88 Hits East Coast
-      link: https://www.history.com/this-day-in-history/great-blizzard-of-88-hits-east-coast
+      text: Father of the Atomic Bomb
+      link: https://www.history.com/news/father-of-the-atomic-bomb-was-blacklisted-for-opposing-h-bomb
     fact-5:
-      text: The US Olympic Hockey “Miracle on Ice”
-      link: https://www.history.com/news/miracle-on-ice-hockey-olympic-game
+      text: The Manhattan Project
+      link: https://www.history.com/news/black-scientists-manhattan-project-atomic-bomb
+    fact-6:
+      text: Fat Man & Little Boy
+      link: https://www.history.com/news/hiroshima-nagasaki-second-atomic-bomb-japan-surrender-wwii

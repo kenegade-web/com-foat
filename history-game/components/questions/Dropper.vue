@@ -7,7 +7,7 @@
         :ref='`option`+id',
         :data-optionPos='id',
         @click='handleAnswer($event)')
-        span {{ option }}
+        span(v-html="option")
     .holders.flex
       .holder-left
       .holder-right
@@ -158,7 +158,7 @@ export default {
         position: relative
         top:0
         align-items: center
-        width: 22%
+        width: 25%
         height: 100%
         min-height: 122px
         cursor: pointer
@@ -175,26 +175,27 @@ export default {
             z-index: 12
             pointer-events: none
             .category-1 &
-              color: black
+              color: white
             .category-2 &
               color: white
+              font-size: 1.3rem
             .category-3 &
               @include x-font
               font-size: 1.4rem
         &.category-1
-          background: url('~assets/img/toy-box-bg.png')
+          background: url('~assets/img/tv-bg.png')
           background-size: contain
           background-repeat: no-repeat
           background-position: center
-          color: black
+          color: white
         &.category-2
-          background: url('~assets/img/innovation-box-bg.png')
+          background: url('~assets/img/podium-bg.png')
           background-size: contain
           background-repeat: no-repeat
           background-position: center
           color: white
         &.category-3
-          background: url('~assets/img/winter-box-bg.png')
+          background: url('~assets/img/helmet-bg.png')
           background-size: contain
           background-repeat: no-repeat
           background-position: center
