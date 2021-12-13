@@ -104,7 +104,7 @@ questions:
       options:
         - Student Nonviolent<br>Coordinating Committee
         - National Association<br>for the Advancement<br>of Colored People
-        - Southern Christian<br>Leadership Conference
+        - Southern Christian<br>Leadership<br>Conference
         - Congress of<br>Racial Equality
       correct: 2
       result: The Southern Christian Leadership Conference (SCLC) was formed on January 10, 1957, with Martin Luther King Jr. as its first president. Hear today's African American voices in the Black Voices. Black Stories. collection in the Xfinity Black Experience destination.
@@ -205,7 +205,7 @@ facts:
       link: https://www.history.com/this-day-in-history/mtv-launches
   category2:
     fact-1:
-      text: AMartin Luther King, Jr.’s Birth Name
+      text: Martin Luther King, Jr.’s Birth Name
       link: https://www.history.com/news/10-things-you-may-not-know-about-martin-luther-king-jr
     fact-2:
       text: I Have a Dream

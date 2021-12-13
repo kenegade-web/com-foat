@@ -177,11 +177,16 @@ export default {
             .category-1 &
               color: white
             .category-2 &
-              color: white
-              font-size: 1.3rem
-            .category-3 &
               @include x-font
-              font-size: 1.4rem
+              color: white
+              font-size: 1.5rem
+            .category-3 &
+              @include type-modesto
+              //font-weight: lighter
+              // text-transform: uppercase
+              font-size: 1.8rem
+              line-height: 1.1
+              letter-spacing: 1px
         &.category-1
           background: url('~assets/img/tv-bg.png')
           background-size: contain

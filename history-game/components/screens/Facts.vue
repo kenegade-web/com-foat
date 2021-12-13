@@ -9,15 +9,15 @@
           .fact-container.bg-gray-900.rounded-2xl.bg-opacity-75.p-5
             .fact-link.underline(v-for="fact in data.facts.category1")
               a(:href="fact.link" target="_blank") {{fact.text}}
-        .category.pt-5
+        .category
           img(src='img/podium.png', class="mx-auto w-full")
           .fact-container.bg-gray-900.rounded-2xl.bg-opacity-75.p-5
-            .fact-link.underline(v-for="fact in data.facts.category3")
+            .fact-link.underline(v-for="fact in data.facts.category2")
               a(:href="fact.link" target="_blank") {{fact.text}}
         .category.pt-3
           img(src='img/helmet.png', class="mx-auto w-full")
           .fact-container.bg-gray-900.rounded-2xl.bg-opacity-75.p-5
-            .fact-link.underline(v-for="fact in data.facts.category2")
+            .fact-link.underline(v-for="fact in data.facts.category3")
               a(:href="fact.link" target="_blank") {{fact.text}}
 </template>
 
