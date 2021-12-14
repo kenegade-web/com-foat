@@ -51,7 +51,8 @@ export default {
         ],
         options:[],
         timerSetting:30,
-        optionChecker:Object
+        optionChecker:Object,
+        failSafe:Object
       }
     },
     methods:{
@@ -67,6 +68,7 @@ export default {
         this.transitions = this.$arrayShuffle.shuffle(this.transitions)
         setTimeout(()=>{
           this.dropAnswers()
+          this.setFailSafe()
         }, 500)
       },
       dropAnswers(){
@@ -96,6 +98,8 @@ export default {
                 this.$store.commit('correctAnswer')
 
                 clearInterval(this.optionChecker)
+                clearTimeout(this.failSafe)
+
                 this.$store.commit('GA_DATAPUSH', {
                   question: this.currentQuestion.text,
                   choice: this.currentQuestion.options[selection],
@@ -122,9 +126,10 @@ export default {
         },
         handleFail(){
           clearInterval(this.optionChecker)
+          clearTimeout(this.failSafe)
           this.$store.commit('incorrectAnswer')
           this.$store.commit('toggleOptions')
-          this.$store.commit('handleProgress')
+          // this.$store.commit('handleProgress')
           this.$store.commit('toggleFreeze')
         },
         watchAnswers(){
@@ -132,6 +137,12 @@ export default {
           const windowHeight = window.innerHeight
           Math.round(optionTop+20) > windowHeight
           ? this.handleFail() : null
+        },
+        setFailSafe(){
+          this.failSafe = setTimeout(() => {
+            this.handleFail()
+            console.log('failsafe triggered');
+          }, 20000);
         }
     },
     watch:{
