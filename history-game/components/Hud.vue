@@ -136,7 +136,7 @@ export default {
           font-size:1.3rem
           line-height: 1.2
           padding: 10px
-          height:45px
+          height:90px
 
 @media (max-width: 1366px) and (max-height: 768px)
     .hud-screen
