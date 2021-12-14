@@ -5,7 +5,8 @@
             button(@click='handleButton', :class="{'invisible': this.showOptions || view == `result`}").fade-enter.fade-enter-active {{buttonText}}
             button(@click="endButtons('restart')", v-if="view === 'result'", class="-ml-24").mx-3.end-button.fade-enter.fade-enter-active {{data.questions.results[result].button1}}
             button(@click="endButtons('modal')", v-if="view === 'result'").mx-3.end-button.fade-enter.fade-enter-active {{data.questions.results[result].button2}}
-        //- h3.tune-in.bg-yellow-400.text-black(class="md:w-3/4 xl:w-auto" v-if="currentCategory === 'category-1' && view === 'questions'") Watch The Toys That Built America 9PM EST on The HISTORY<sup>&reg;</sup> Channel or anytime On Demand.
+        h3.tune-in.bg-yellow-400.text-black(class="md:w-3/4 xl:w-auto" v-if="currentCategory === 'category-1' && view === 'questions'") The HISTORY<sup>®</sup> Channel, the premier destination for historical storytelling, is available with X1 and with Choice TV packages.
+</template>
 </template>
 
 <script>

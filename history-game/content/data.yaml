@@ -24,7 +24,7 @@ questions:
         - NBC
         - TBS
       correct: 2
-      result: NBC, a division of RCA at the time, broadcast live images of the fair's opening ceremony to local NY viewers.
+      result: NBC, a division of RCA at the time, broadcast live images of the fair's opening ceremony to local New York viewers.
     - text: In the 1960s, Comcast began as a single-system cable operator in what state?
       options:
         - Mississippi
@@ -99,7 +99,7 @@ questions:
         - "… the content of<br>their character."
         - "… the kindness<br>of their heart."
       correct: 2
-      result: The "I have a dream" section, including the line "by the content of their character," wasn't in Dr. King's written speech, but was a refrain he had used in previous speech and sermons.
+      result: The "I have a dream" section, including the line "by the content of their character," wasn't in Dr. King's written speech, but was a refrain he had used in previous speeches and sermons.
     - text: Which organization did Dr. King found to coordinate protest activites for the Civil Rights movement in the South?
       options:
         - Student Nonviolent<br>Coordinating Committee
@@ -107,8 +107,8 @@ questions:
         - Southern Christian<br>Leadership<br>Conference
         - Congress of<br>Racial Equality
       correct: 2
-      result: The Southern Christian Leadership Conference (SCLC) was formed on January 10, 1957, with Martin Luther King Jr. as its first president. Hear today's African American voices in the Black Voices. Black Stories. collection in the Xfinity Black Experience destination.
-    - text: Where was Martin Luther King Jr. assassinated?
+      result: The Southern Christian Leadership Conference (SCLC) was formed on January 10, 1957, with Martin Luther King, Jr. as its first president. Hear today's African American voices in the Black Voices. Black Stories. collection in the Xfinity Black Experience destination.
+    - text: Where was Martin Luther King, Jr. assassinated?
       options:
         - Knoxville,<br>Tennessee
         - Birmingham,<br>Alabama
@@ -177,7 +177,7 @@ questions:
       result: '"Little Boy" was fueled by uranium, while "Fat Man" used plutonium.'
   results:
     win:
-      head: History Thanks You!
+      head: History is Saved!
       subhead: Thanks to you, future generations can learn from these facts! Play again to rescue more facts, or return next month for more new categories.
       button1: Play Again
       button2: Amazing Facts
@@ -189,7 +189,7 @@ questions:
 facts:
   category1:
     fact-1:
-      text: Who invented TV?
+      text: Who Invented TV?
       link: https://www.history.com/news/who-invented-television
     fact-2:
       text: First Live Baseball Game on TV
