@@ -44,7 +44,8 @@ export default {
   margin-top:7rem
 .outside-screen
     @include full
-    background-image: url('~assets/img/book-bg.jpg')
+    background-image: url('~assets/img/space-bg.jpg')
+    background-size: cover
 .view
     display: grid
     grid-template-columns: 1fr 2fr 1fr

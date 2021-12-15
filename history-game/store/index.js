@@ -67,7 +67,7 @@ export const mutations = {
     },
     correctAnswer(state) {
         state.currentScore++
-            state.responseEval = true
+        state.responseEval = true
         state.showResponse = true
     },
     incorrectAnswer(state) {
