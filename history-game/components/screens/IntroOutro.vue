@@ -10,6 +10,7 @@
          img(src='img/logo.svg', class="logo")
         .center(v-if='view === "start" || view === "result"')
             .copyblock(class="w-9/12")
+            h2.font-bold.text-4xl.text-yellow-400 {{data.edition}}
               p(v-html='data.copyblocks.intro' v-if='view === "start"')
               .results(v-if='view === "result"')
                 h3.capitalize You got {{currentScore}} correct and  earned {{miles}} miles
