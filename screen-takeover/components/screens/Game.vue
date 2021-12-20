@@ -35,11 +35,16 @@ export default {
     color: white
     header
         @include flex-center
+        width: 100vw
+        height: 100%
         background: linear-gradient(to bottom, rgb(0 0 0 / 50%) 75%,rgb(0 0 0 / 5%) 100%)
         img
-            max-height: 300px
+            max-height: 18vh
+            margin-top: -2.5vh
     section
+        width: 100vw
         z-index: 1
     footer
         height: 100%
+        width: 100vw
 </style>

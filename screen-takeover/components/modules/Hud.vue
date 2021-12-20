@@ -1,13 +1,13 @@
 <template lang="pug">
 .hud-screen
-    .button(v-if='view === "select"', v-for='(category, i) in categories')
+    .button(v-if='view === "start"', v-for='(category, i) in categories')
         button.select(
             @click='handleButton(`category-${i + 1}`)',
             :disabled='freeze'
         ) {{ category }}
         button.select.glow(:disabled='freeze') {{ category }}
     .button.letter(
-        v-if='view === "start"',
+        v-if='view === "select"',
         v-for='(option, i) in answers',
         :class='currentCategory'
     )
@@ -38,7 +38,6 @@ export default {
     align-content: space-evenly
     width: 100vw
     height: 100%
-    min-height: 300px
     @media(max-width: 600px)
         justify-content: space-evenly
     .button
@@ -46,6 +45,7 @@ export default {
         display: flex
         max-width: 280px
         width: 100%
+        height: 80px
         justify-content: center
         align-items: center
         &.letter
@@ -58,11 +58,11 @@ export default {
             position: absolute
             display: block
             width: 260px
-            font-size: 1.3rem
+            font-size: 1.2rem
             border: 6px solid
             text-transform: uppercase
             border-radius: 50px
-            padding: 1.5rem 0.5rem 1.2rem 0.5rem
+            padding: 0.8rem 0.5rem 0.6rem 0.5rem
             background: $st-black
             z-index: 10
             &.correct

@@ -28,28 +28,26 @@ export default {
 </script>
 
 <style lang="sass" scoped>
-.view
-  width: 100%
-  display: flex
-  align-items: center
-  justify-content: center
+.screens-module
+  position: relative
+  top: 5vh
+  .view
+    width: 100%
+    display: flex
+    align-items: center
+    justify-content: center
 
-.screen
-  width: 1000px
-  position: absolute
-  @media (max-width: 1000px)
-    width: 80vw
-    max-width: 1000px
+  .screen
+    width: 100vh
+    max-width: 900px
+    position: absolute
+    @media (max-width: 700px)
+      width: 80vw
+  .path
+    fill: darken(#1d1e22, 4%)
+    stroke: white
+    stroke-width: 12px
 
-.path
-  fill: darken(#1d1e22, 4%)
-  stroke: white
-  stroke-width: 10px
-  vector-effect: non-scaling-stroke
-  @media (max-width: 1000px)
-    stroke-width: 8px
-  @media (max-width: 700px)
-    stroke-width: 6px
-.glow
-  filter: url(#blur)
+  .glow
+    filter: url(#blur)
 </style>

@@ -374,7 +374,6 @@ export const animations = {
         .to(
           view,
           {
-            scale: 0.75,
             duration: 1,
             ease: 'sine.inOut',
           },
@@ -383,7 +382,6 @@ export const animations = {
         .to(
           view,
           {
-            scale: 1,
             duration: 1,
             ease: 'sine.inOut',
           },

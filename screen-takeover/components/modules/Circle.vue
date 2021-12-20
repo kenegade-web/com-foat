@@ -24,8 +24,8 @@ export default {
 .top-module
     position: absolute
     width: 100%
-    height: 500px
-    bottom: 2vw
+    height: 50vh
+    bottom: -7vh
     z-index: 0
     .top
         display: flex
