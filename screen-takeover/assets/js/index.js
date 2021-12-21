@@ -12,8 +12,8 @@ const colors = [
   '#00bb5d',
   '#e64f00',
   '#1f69ff',
-  '#683eff',
-  '#e6004d',
+  '#e64f00',
+  '#1f69ff',
 ]
 
 const v1 = '.view1 .screen'
@@ -127,6 +127,7 @@ export const animations = {
         transformOrigin: '50% 50%',
         rotateX: 75,
         scale: 2,
+        opacity: 0.75,
       })
     },
 
