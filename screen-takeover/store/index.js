@@ -4,9 +4,17 @@ export const state = () => ({
   data,
   view: 'start',
   currentCategory: 'category-1',
-  categories: data.categories,
+  categories: [
+    'category-1',
+    'category-2',
+    'category-3',
+    'category-4',
+    'category-5',
+  ],
+  colors: ['#ffaa00', '#00bb5d', '#e64f00', '#1f69ff'],
+  currentQuestion: {},
   answers: data.letterArray,
-  freeze: true,
+  freeze: false,
 })
 
 export const getters = {

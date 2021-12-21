@@ -18,7 +18,7 @@ export default {
 <style lang="sass">
 body
     overflow: hidden
-    background: #031323
+    background: $st-black
     user-select: none
 img
     user-drag: none

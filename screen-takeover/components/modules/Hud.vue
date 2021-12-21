@@ -1,13 +1,20 @@
 <template lang="pug">
 .hud-screen
-    .button(v-if='view === "start"', v-for='(category, i) in categories')
+    .button.cta(v-if='view === "start"')
+        button(@click='handleView("intro")', :disabled='freeze') take the screens
+        button.glow(:disabled='freeze') take the screens
+    .button(v-if='view === "select"', v-for='(category, i) in data.categories')
         button.select(
             @click='handleButton(`category-${i + 1}`)',
+            :style='{ borderColor: colors[i] }',
             :disabled='freeze'
         ) {{ category }}
-        button.select.glow(:disabled='freeze') {{ category }}
+        button.select.glow(
+            :style='{ borderColor: colors[i] }',
+            :disabled='freeze'
+        ) {{ category }}
     .button.letter(
-        v-if='view === "select"',
+        v-if='view === "question"',
         v-for='(option, i) in answers',
         :class='currentCategory'
     )
@@ -20,11 +27,13 @@ import { mapState, mapGetters } from 'vuex'
 import { animations } from '@/assets/js'
 export default {
     mixins: [animations],
-    computed: { ...mapGetters({}), ...mapState(['data', 'view', 'currentCategory', 'categories', 'answers', 'freeze']) },
+    computed: { ...mapGetters({}), ...mapState(['data', 'view', 'currentCategory', 'categories', 'colors', 'answers', 'freeze']) },
     methods: {
         handleButton(val) {
-            this.$store.commit('handleFreeze', true)
-            this.screensLeft()
+
+        },
+        handleView(val) {
+
         },
     }
 }
@@ -38,6 +47,8 @@ export default {
     align-content: space-evenly
     width: 100vw
     height: 100%
+    visibility: hidden
+    z-index: 100
     @media(max-width: 600px)
         justify-content: space-evenly
     .button
@@ -52,6 +63,12 @@ export default {
             button
                 padding: 1.1rem 2.5rem 0.5rem 2.5rem
                 font-size: 2rem
+        &.cta
+            button
+                width: 400px
+                padding: 0.9rem 2.5rem 0.5rem 2.5rem
+                font-size: 2rem
+                background: transparentize($st-black, 0.35)
         @media(max-width: 600px)
             max-width: 200px
         button
@@ -63,7 +80,7 @@ export default {
             text-transform: uppercase
             border-radius: 50px
             padding: 0.8rem 0.5rem 0.6rem 0.5rem
-            background: $st-black
+            background: transparentize($st-black, 0.05)
             z-index: 10
             &.correct
                 animation: correct 2s ease infinite

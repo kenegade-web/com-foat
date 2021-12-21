@@ -6,13 +6,18 @@
         ModulesScreens
     footer
         ModulesHud
-    ModulesCircle
     ModulesBackground
 </template>
 
 <script>
+import { animations } from '@/assets/js'
 import { mapState, mapGetters } from 'vuex'
 export default {
+    mixins: [animations],
+    mounted() {
+        this.setGameScreen()
+        this.playGameScreen()
+    },
     computed: {
         ...mapGetters({}),
         ...mapState(['data']),
@@ -41,10 +46,12 @@ export default {
         img
             max-height: 18vh
             margin-top: -2.5vh
+            margin-right: -10px
     section
         width: 100vw
-        z-index: 1
     footer
         height: 100%
         width: 100vw
+        position: relative
+        z-index: 10
 </style>

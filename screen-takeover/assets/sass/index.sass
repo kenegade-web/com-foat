@@ -8,7 +8,15 @@
     src: url('@/assets/fonts/XfinityBrownWeb-Regular.eot')
     src: url('@/assets/fonts/XfinityBrownWeb-Regular.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Regular.woff2') format('woff2')
 // colors
-$st-black: rgb(12, 15, 20)
+$st-black: #060b14
+
+// xfinty roygbiv
+$x-red: #e6004d
+$x-orange: #ff600a
+$x-yellow: #ffaa00
+$x-green: #00bb5d
+$x-blue: #1f69ff
+$x-purple: #683eff
 
 // mixins
 @mixin flex-center
@@ -34,9 +42,9 @@ $st-black: rgb(12, 15, 20)
     display: none
 button.glow
     transition: all 0.2s ease-in-out
+    color: transparent
 button:disabled
     cursor: not-allowed
-    opacity: 0.95
     pointer-events: none
-    // &.glow
-    //     opacity: 0.75
+    &.glow
+        opacity: 0.75
