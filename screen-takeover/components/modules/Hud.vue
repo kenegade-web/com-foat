@@ -1,9 +1,9 @@
 <template lang="pug">
 .hud-screen
-    .button.cta(v-if='view === "start"')
+    .button.cta(v-if='view === "start"', key='1')
         button(@click='handleView("intro")', :disabled='freeze') take the screens
         button.glow(:disabled='freeze') take the screens
-    .button.cta(v-if='view === "intro"')
+    .button.ready(v-if='view === "intro"', key='2')
         button(@click='handleView("select")', :disabled='freeze') take the screens
         button.glow(:disabled='freeze') take the screens
     .button(v-if='view === "select"', v-for='(category, i) in data.categories')
@@ -64,9 +64,18 @@ export default {
         align-items: center
         &.letter
             button
+
                 padding: 1.1rem 2.5rem 0.5rem 2.5rem
                 font-size: 2rem
         &.cta
+            button
+                width: 400px
+                padding: 0.9rem 2.5rem 0.5rem 2.5rem
+                font-size: 2rem
+                color: white
+                border-color: $x-yellow
+                background: transparentize($st-black, 0.35)
+        &.ready
             button
                 width: 400px
                 padding: 0.9rem 2.5rem 0.5rem 2.5rem
@@ -78,6 +87,8 @@ export default {
             position: absolute
             display: block
             width: 260px
+            color: white
+            border-color: white
             font-size: 1.2rem
             border: 6px solid
             text-transform: uppercase
@@ -85,10 +96,6 @@ export default {
             padding: 0.8rem 0.5rem 0.6rem 0.5rem
             background: transparentize($st-black, 0.1)
             z-index: 10
-            &.correct
-                animation: correct 2s ease infinite
-            &.incorrect
-                animation: incorrect 2s ease infinite
             &.glow
                 filter: url(#blur)
                 pointer-events: none

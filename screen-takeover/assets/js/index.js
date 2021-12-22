@@ -244,7 +244,7 @@ export const animations = {
       })
 
       gsap.set(card, {
-        transformOrigin: '50% 100% 1250',
+        transformOrigin: '50% 100% 1400',
         scale: 1,
       })
       gsap.set(card1, {
@@ -321,8 +321,6 @@ export const animations = {
         .to(
           hudButton,
           {
-            borderColor: 'white',
-            color: colors[0],
             duration: 1.5,
             ease: 'bounce.out',
           },
@@ -343,7 +341,7 @@ export const animations = {
           },
           duration: Math.random() * (0.05 - 0.15) + 0.1,
           yoyo: true,
-          repeat: 50,
+          repeat: -1,
           repeatRefresh: true,
           ease: 'slow.inOut',
         }

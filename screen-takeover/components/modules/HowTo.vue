@@ -45,4 +45,14 @@ export default {
         stroke-width: 12px
     .glow
         filter: url(#blur)
+
+@media(max-width: 1000px)
+    .card
+        width: 28vw !important
+        &:nth-child(1)
+            transform: translate3d(-29vw, 0, 46px) rotateY(375deg) !important
+        &:nth-child(2)
+            transform: translate3d(0, 0, 19px) rotateY(360deg) !important
+        &:nth-child(3)
+            transform: translate3d(29vw, 0, 46px) rotateY(345deg) !important
 </style>
