@@ -37,7 +37,7 @@ export default {
         align-items: center
         justify-content: center
     .card
-        width: 350px
+        width: 300px
         position: absolute
     .path
         fill: transparentize($st-black, 0.5)

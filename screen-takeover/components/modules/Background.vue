@@ -2,11 +2,11 @@
 .background-module
     include ../../assets/pug/index
     transition(name='fade') 
-        .bg-start(v-if='view === "start"', key='1')
+        .bg-start(v-if='view === "start"', :key='(key1 += 2)')
             +bg-far
             .flashes
                 +flashes
-        .bg-intro(v-else, key='2')
+        .bg-intro(v-else, , :key='(key2 += 2)')
             +bg-close
             .flashes
                 +flashes-close
@@ -21,6 +21,12 @@ export default {
     mixins: [animations],
     mounted() {
         // this.sideLights()
+    },
+    data() {
+        return {
+            key1: 1,
+            key2: 2,
+        }
     },
     computed: {
         ...mapGetters({}),

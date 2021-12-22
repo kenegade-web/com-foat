@@ -202,7 +202,7 @@ export const animations = {
       })
 
       gsap.set(screen, {
-        transformOrigin: '50% 100% 1050',
+        transformOrigin: '50% 100% 950',
         scale: 1,
       })
 
@@ -244,7 +244,7 @@ export const animations = {
       })
 
       gsap.set(card, {
-        transformOrigin: '50% 100% 1450',
+        transformOrigin: '50% 100% 1250',
         scale: 1,
       })
       gsap.set(card1, {
