@@ -3,7 +3,9 @@
     header
         img(src='/img/title.png')
     section
-        ModulesScreens
+        transition(name='fade') 
+            ModulesHowTo(v-if='view === "intro"')
+            ModulesScreens(v-else)
     footer
         ModulesHud
     ModulesBackground
@@ -15,17 +17,18 @@ import { mapState, mapGetters } from 'vuex'
 export default {
     mixins: [animations],
     mounted() {
+        this.fadeIn('game-screen')
         this.setGameScreen()
         this.playGameScreen()
     },
     computed: {
         ...mapGetters({}),
-        ...mapState(['data']),
+        ...mapState(['data', 'view']),
     },
     methods: {
         handleView(val) {
             this.$store.commit('handleView', val)
-        },
+        }
     },
 }
 </script>

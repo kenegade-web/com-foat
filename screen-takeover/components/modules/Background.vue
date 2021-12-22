@@ -1,12 +1,37 @@
 <template lang='pug'>
 .background-module
     include ../../assets/pug/index
-    +bg-far
+    transition(name='fade') 
+        .bg-start(v-if='view === "start"', key='1')
+            +bg-far
+            .flashes
+                +flashes
+        .bg-intro(v-else, key='2')
+            +bg-close
+            .flashes
+                +flashes-close
     .circle-module
         +circle
 </template>
 
 <script>
+import { mapState, mapGetters } from 'vuex'
+import { animations } from '@/assets/js'
+export default {
+    mixins: [animations],
+    mounted() {
+        // this.sideLights()
+    },
+    computed: {
+        ...mapGetters({}),
+        ...mapState(['data', 'view']),
+    },
+    methods: {
+        exitZoom() {
+            this.zoomBg()
+        },
+    }
+}
 </script>
 
 <style lang='sass' scoped>
@@ -26,5 +51,25 @@
         align-items: center
         justify-content: center
     .path
-        fill: #3c4f6a
+        fill: transparent
+.flashes
+    position: absolute
+    top: 0
+.lights
+    @include full
+    @include flex-center
+    .light
+        position: absolute
+        top: 0
+        &.center
+            background-image: url(/img/lights.png)
+            background-size: contain
+            width: 10000px
+            height: 10000px
+            top: -5100px
+            opacity: 0.025
+            filter: url('#blur')
+.flashes
+    path
+        fill: #b4badb
 </style>

@@ -3,6 +3,9 @@
     .button.cta(v-if='view === "start"')
         button(@click='handleView("intro")', :disabled='freeze') take the screens
         button.glow(:disabled='freeze') take the screens
+    .button.cta(v-if='view === "intro"')
+        button(@click='handleView("select")', :disabled='freeze') take the screens
+        button.glow(:disabled='freeze') take the screens
     .button(v-if='view === "select"', v-for='(category, i) in data.categories')
         button.select(
             @click='handleButton(`category-${i + 1}`)',
@@ -33,7 +36,7 @@ export default {
 
         },
         handleView(val) {
-
+            this.$store.commit('handleView', val)
         },
     }
 }
@@ -80,7 +83,7 @@ export default {
             text-transform: uppercase
             border-radius: 50px
             padding: 0.8rem 0.5rem 0.6rem 0.5rem
-            background: transparentize($st-black, 0.05)
+            background: transparentize($st-black, 0.1)
             z-index: 10
             &.correct
                 animation: correct 2s ease infinite
