@@ -1,7 +1,13 @@
 <template lang='pug'>
 .game-screen
     header
-        img(src='/img/title.png')
+        transition(name='fade') 
+            .start-title(v-if='view === "start"')
+                img(src='/img/title.png')
+            .intro-title(v-if='view === "intro"')
+                h1 How to Play
+                h1.glow How to Play
+                h1.shdw How to Play
     section
         transition(name='fade') 
             ModulesHowTo(v-if='view === "intro"')
@@ -24,7 +30,7 @@ export default {
     },
     computed: {
         ...mapGetters({}),
-        ...mapState(['data', 'view']),
+        ...mapState(['view']),
     },
     methods: {
         handleView(val) {
@@ -46,11 +52,24 @@ export default {
         @include flex-center
         width: 100vw
         height: 100%
-        background: linear-gradient(to bottom, rgb(0 0 0 / 50%) 75%,rgb(0 0 0 / 5%) 100%)
-        img
-            max-height: 18vh
-            margin-top: -2.5vh
-            margin-right: -10px
+        background: linear-gradient(to bottom, rgb(0 0 0 / 50%) 75%,rgb(0 0 0 / 0%) 100%)
+        .start-title
+            img
+                max-height: 18vh
+                margin-top: -2.5vh
+                margin-right: -10px
+        .intro-title
+            @include flex-center
+            h1
+                position: absolute
+                font-size: 4rem
+                letter-spacing: 0.25rem
+                text-transform: uppercase
+                &.glow
+                    filter: url(#blur2)
+                &.shdw
+                    text-shadow: 0px 4px 12px $st-black
+
     section
         width: 100vw
     footer
@@ -58,4 +77,5 @@ export default {
         width: 100vw
         position: relative
         z-index: 10
+        background: linear-gradient(to top, rgb(0 0 0 / 30%) 75%,rgb(0 0 0 / 05%) 100%)
 </style>

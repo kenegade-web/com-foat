@@ -1,6 +1,5 @@
 <template lang='pug'>
 .select-screen
-    p works!
 </template>
 
 <script>

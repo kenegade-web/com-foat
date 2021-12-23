@@ -46,7 +46,10 @@ const v3s1glow = '.view3 .screen1 .path1'
 const v3s2glow = '.view3 .screen2 .path1'
 const v3s3glow = '.view3 .screen3 .path1'
 // circle
+
 const circle = '.circle'
+const circleOuter = '.circle-module'
+const circleInner = '.circle svg '
 const circleGlow = '.group.glow .path'
 // hud
 const hud = '.hud-screen'
@@ -99,11 +102,17 @@ export const animations = {
 				this.setCards()
 			},
 			setSelect() {
-				gsap.to(circle, {
-					y: '-40vh',
-					rotateX: 45,
-					scale: 1.25,
+				gsap.set(circleOuter, {
+					top: '98vh',
+					opacity: 0
 				})
+				gsap.set(circle, {
+					y: '-48vh',
+					rotateX: 13,
+					z: -25,
+					scale: 2
+				})
+				this.playSelect()
 			},
 			setHud() {
 				gsap.set(hud, {
@@ -113,14 +122,20 @@ export const animations = {
 				})
 			},
 			setCircle() {
-				gsap.set(circle, {
+				gsap.set(circleOuter, {
 					perspective: 1000,
 					transformStyle: 'preserve-3d',
 					transformOrigin: '50% 50%',
-					rotateX: 75,
+				})
+				gsap.set(circleInner, {
+					opacity: 0
+				})
+				gsap.set(circle, {
+					rotateX: 45,
 					scale: 1.75,
 					opacity: 0.75,
 				})
+
 			},
 			setCircleColors() {
 				colors.forEach((_, i) => {
@@ -238,6 +253,12 @@ export const animations = {
 					duration: 3,
 					ease: 'sine.inOut',
 				})
+				.to(circleInner, {
+					rotate: '+=-2880',
+					opacity: 1,
+					duration: 3,
+					ease: 'sine.inOut',
+				}, '-=3')
 				tl.to(glow, {
 						css: {
 							filter: 'url(#blur)'
@@ -297,6 +318,14 @@ export const animations = {
 					scale: 1,
 				}, '+=0.65')
       },
+	  playSelect() {
+		const tl = gsap.timeline()
+		tl.to(circleOuter, {
+			opacity: 1,
+			duration: 2,
+			ease: 'sine.inOut'
+		})
+	},
 
 			// ACTIONS
 			fadeIn(val) {
