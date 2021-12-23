@@ -11,16 +11,14 @@
 
 <script>
 import { animations } from '@/assets/js'
-import { mapState, mapGetters } from 'vuex'
+import { mapState } from 'vuex'
 export default {
     mixins: [animations],
     mounted() {
         this.setHowTo()
+        this.playHowTo()
     },
-    computed: {
-        ...mapGetters({}),
-        ...mapState(['data', 'view']),
-    },
+    computed: { ...mapState(['view']) },
     methods: {
         handleView(val) {
             this.$store.commit('handleView', val)
@@ -39,6 +37,8 @@ export default {
     .card
         width: 300px
         position: absolute
+        box-shadow: 0 0 60px transparentize($st-black, 0.15)
+
     .path
         fill: transparentize($st-black, 0.5)
         stroke: white

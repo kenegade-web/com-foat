@@ -10,7 +10,11 @@
 </template>
 
 <script>
-export default {}
+import { animations } from '@/assets/js'
+export default {
+    mixins: [animations],
+    mounted() {},
+}
 </script>
 
 <style lang="sass" scoped>

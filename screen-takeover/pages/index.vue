@@ -11,6 +11,7 @@ export default {
         // let morphSVG = document.createElement('script')
         // morphSVG.setAttribute('src', '/dist/MorphSVGPlugin3.min.js')
         // document.head.appendChild(morphSVG)
+        let pug = '../../assets/pug/index'
     },
 }
 </script>

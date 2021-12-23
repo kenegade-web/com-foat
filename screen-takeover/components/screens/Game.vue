@@ -5,7 +5,8 @@
     section
         transition(name='fade') 
             ModulesHowTo(v-if='view === "intro"')
-            ModulesScreens(v-else)
+            ModulesSelect(v-if='view === "select"')
+            ModulesScreens(v-if='view === "start"')
     footer
         ModulesHud
     ModulesBackground
@@ -18,8 +19,8 @@ export default {
     mixins: [animations],
     mounted() {
         this.fadeIn('game-screen')
-        this.setGameScreen()
-        this.playGameScreen()
+        this.setStartScreen()
+        this.playStartScreen()
     },
     computed: {
         ...mapGetters({}),
@@ -28,7 +29,7 @@ export default {
     methods: {
         handleView(val) {
             this.$store.commit('handleView', val)
-        }
+        },
     },
 }
 </script>

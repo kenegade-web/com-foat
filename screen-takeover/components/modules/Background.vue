@@ -2,25 +2,25 @@
 .background-module
     include ../../assets/pug/index
     transition(name='fade') 
-        .bg-start(v-if='view === "start"', :key='(key1 += 2)')
+        .bg-start(v-if='view === "start" || view === "intro"')
             +bg-far
             .flashes
                 +flashes
-        .bg-intro(v-else, , :key='(key2 += 2)')
-            +bg-close
-            .flashes
-                +flashes-close
+        .bg-start(v-if='view === "select"')
+            +bg-select
     .circle-module
         +circle
 </template>
 
 <script>
-import { mapState, mapGetters } from 'vuex'
+import { mapState } from 'vuex'
 import { animations } from '@/assets/js'
 export default {
     mixins: [animations],
-    mounted() {
-        // this.sideLights()
+    watch: {
+        view(view) {
+            view === 'select' && this.setSelect()
+        },
     },
     data() {
         return {
@@ -29,14 +29,13 @@ export default {
         }
     },
     computed: {
-        ...mapGetters({}),
-        ...mapState(['data', 'view']),
+        ...mapState(['view']),
     },
     methods: {
         exitZoom() {
             this.zoomBg()
         },
-    }
+    },
 }
 </script>
 

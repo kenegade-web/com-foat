@@ -1,6 +1,6 @@
 <template lang='pug'>
-.game-screen
-    p(@click='handleView("howto")') {{ data.test.msg }}
+.select-screen
+    p works!
 </template>
 
 <script>

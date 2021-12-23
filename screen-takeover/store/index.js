@@ -35,6 +35,9 @@ export const mutations = {
       case 'howto':
         state.view = 'howto'
         break
+      case 'select':
+        state.view = 'select'
+        break
     }
   },
   randomizeIndex(state) {

@@ -41,6 +41,7 @@ export default {
   styleResources: {
     sass: ['./assets/sass/*.sass'],
   },
+  
   // Build Configuration: https://go.nuxtjs.dev/config-build
   build: {
     postcss: {

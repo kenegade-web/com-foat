@@ -24,11 +24,15 @@ mixin howto()
             object(type="image/svg+xml" data="/img/step3.svg")
 
 mixin bg-far(val)
-    svg(viewBox='0 0 2400 1349' width='100vw' height='100vh' preserveAspectRatio="none")
-        image.bg-close(width='2400' height='1349' xlink:href='/img/bg-far.jpg')
+    svg#bg-far(viewBox='0 0 2400 1349' width='100vw' height='100vh' preserveAspectRatio="none")
+        image(width='2400' height='1349' xlink:href='/img/bg-far.jpg')
 mixin bg-close(val)
-    svg(viewBox='0 0 2400 1349' width='100vw' height='100vh' preserveAspectRatio="none")
+    svg#bg-close(viewBox='0 0 2400 1349' width='100vw' height='100vh' preserveAspectRatio="none")
         image(width='2400' height='1349' xlink:href='/img/bg-close.jpg')
+mixin bg-select(val)
+    svg#bg-close(viewBox='0 0 2400 1349' width='100vw' height='100vh' preserveAspectRatio="none")
+        image(width='2400' height='1349' xlink:href='/img/bg-select.jpg')
+        
 mixin circle(val)
     .circle
         svg(viewBox='0 0 2400 1349' width='100vw' height='100vh' preserveAspectRatio="none", style='position: absolute')

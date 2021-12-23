@@ -1,9 +1,9 @@
 <template lang="pug">
 .hud-screen
-    .button.cta(v-if='view === "start"', key='1')
+    .button.start(v-if='view === "start"', key='1')
         button(@click='handleView("intro")', :disabled='freeze') take the screens
         button.glow(:disabled='freeze') take the screens
-    .button.ready(v-if='view === "intro"', key='2')
+    .button.howto(v-if='view === "intro"', key='2')
         button(@click='handleView("select")', :disabled='freeze') take the screens
         button.glow(:disabled='freeze') take the screens
     .button(v-if='view === "select"', v-for='(category, i) in data.categories')
@@ -30,15 +30,24 @@ import { mapState, mapGetters } from 'vuex'
 import { animations } from '@/assets/js'
 export default {
     mixins: [animations],
-    computed: { ...mapGetters({}), ...mapState(['data', 'view', 'currentCategory', 'categories', 'colors', 'answers', 'freeze']) },
+    computed: {
+        ...mapGetters({}),
+        ...mapState([
+            'data',
+            'view',
+            'currentCategory',
+            'categories',
+            'colors',
+            'answers',
+            'freeze',
+        ]),
+    },
     methods: {
-        handleButton(val) {
-
-        },
+        handleButton(val) {},
         handleView(val) {
             this.$store.commit('handleView', val)
         },
-    }
+    },
 }
 </script>
 
@@ -67,7 +76,7 @@ export default {
 
                 padding: 1.1rem 2.5rem 0.5rem 2.5rem
                 font-size: 2rem
-        &.cta
+        &.start
             button
                 width: 400px
                 padding: 0.9rem 2.5rem 0.5rem 2.5rem
@@ -75,7 +84,7 @@ export default {
                 color: white
                 border-color: $x-yellow
                 background: transparentize($st-black, 0.35)
-        &.ready
+        &.howto
             button
                 width: 400px
                 padding: 0.9rem 2.5rem 0.5rem 2.5rem
