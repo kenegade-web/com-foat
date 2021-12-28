@@ -8,14 +8,10 @@
         button.glow(:disabled='freeze') take the screens
     .button(v-if='view === "select"', v-for='(category, i) in data.categories')
         button.select(
-            @click='handleButton(`category-${i + 1}`)',
-            :style='{ borderColor: colors[i] }',
+            @click='handleView(`category-${i + 1}`)',
             :disabled='freeze'
         ) {{ category }}
-        button.select.glow(
-            :style='{ borderColor: colors[i] }',
-            :disabled='freeze'
-        ) {{ category }}
+        button.select.glow(:disabled='freeze') {{ category }}
     .button.letter(
         v-if='view === "question"',
         v-for='(option, i) in answers',
@@ -43,9 +39,18 @@ export default {
         ]),
     },
     methods: {
-        handleButton(val) {},
+        handleButton(val) {
+            console.log(val)
+        },
         handleView(val) {
-            this.$store.commit('handleView', val)
+            if (this.view === 'select' && val.includes('category')) {
+                this.spinCircle(val)
+                setTimeout(() => {
+                    this.$store.commit('handleView', val)
+                }, 1350)
+            } else {
+                this.$store.commit('handleView', val)
+            }
         },
     },
 }
@@ -73,9 +78,20 @@ export default {
         align-items: center
         &.letter
             button
-
                 padding: 1.1rem 2.5rem 0.5rem 2.5rem
                 font-size: 2rem
+            &.category-1
+                button
+                    border-color: $x-yellow
+            &.category-2
+                button
+                    border-color: $x-green
+            &.category-3
+                button
+                    border-color: $x-orange
+            &.category-4
+                button
+                    border-color: $x-blue
         &.start
             button
                 width: 400px
@@ -90,6 +106,10 @@ export default {
                 padding: 0.9rem 2.5rem 0.5rem 2.5rem
                 font-size: 2rem
                 background: transparentize($st-black, 0.35)
+        &.select
+            button
+                color: white
+                border-color: white
         @media(max-width: 600px)
             max-width: 200px
         button

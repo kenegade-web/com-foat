@@ -3,7 +3,7 @@ import data from '@/content/data.yml'
 export const state = () => ({
   data,
   view: 'start',
-  currentCategory: 'category-1',
+  currentCategory: '',
   categories: [
     'category-1',
     'category-2',
@@ -30,14 +30,31 @@ export const mutations = {
   handleView(state, val) {
     switch (val) {
       case 'intro':
-        state.view = 'intro'
+        state.view = val
         break
       case 'howto':
-        state.view = 'howto'
+        state.view = val
         break
       case 'select':
-        state.view = 'select'
+        state.view = val
         break
+      case 'category-1':
+        state.currentCategory = val
+        state.view = 'question'
+        break
+      case 'category-2':
+        state.currentCategory = val
+        state.view = 'question'
+        break
+      case 'category-3':
+        state.currentCategory = val
+        state.view = 'question'
+        break
+      case 'category-4':
+        state.currentCategory = val
+        state.view = 'question'
+        break
+
     }
   },
   randomizeIndex(state) {

@@ -1,14 +1,14 @@
 <template lang='pug'>
 .background-module
     include ../../assets/pug/index
-    transition(name='fade') 
-        .bg-start(v-if='view === "start" || view === "intro"')
+    transitionGroup(name='fade') 
+        .bg-start(v-if='view !== "select"', key='A')
             +bg-far
             .flashes
                 +flashes
-        .bg-start(v-if='view === "select"')
+        .bg-select(v-if='view === "select"', key='B')
             +bg-select
-    .circle-module
+    .circle-module(v-if='view !== "question"')
         +circle
 </template>
 
@@ -19,7 +19,18 @@ export default {
     mixins: [animations],
     watch: {
         view(view) {
-            view === 'select' && this.setSelect()
+            this.spinCircle('90')
+            if (view === 'select') {
+                this.setSelect()
+                this.playSelect()
+            }
+            if (view === 'question') {
+                this.$nextTick(() => {
+                    this.setQuestionScreen(this.currentCategory)
+                    this.setScreens()
+                    this.flashLights()
+                })
+            }
         },
     },
     data() {
@@ -29,13 +40,9 @@ export default {
         }
     },
     computed: {
-        ...mapState(['view']),
+        ...mapState(['view', 'currentCategory']),
     },
-    methods: {
-        exitZoom() {
-            this.zoomBg()
-        },
-    },
+    methods: {},
 }
 </script>
 
@@ -49,7 +56,7 @@ export default {
     position: absolute
     width: 100%
     height: 100vh
-    top: 88vh
+    top: 90vh
     z-index: 0
     .circle
         display: flex
@@ -57,7 +64,7 @@ export default {
         justify-content: center
     .path
         fill: transparent
-.flashes
+.flashes, .flashes2
     position: absolute
     top: 0
 .lights
@@ -74,7 +81,7 @@ export default {
             top: -5100px
             opacity: 0.025
             filter: url('#blur')
-.flashes
+.flashes, .flashes2
     path
         fill: #b4badb
 </style>

@@ -1,7 +1,5 @@
 import gsap from 'gsap'
-import {
-	CustomEase
-}
+import { CustomEase }
 from 'gsap/CustomEase'
 
 const colors = ['#ffc21c', '#00bb5d', '#e64f00', '#1f69ff', '#e64f00', '#1f69ff', ]
@@ -51,9 +49,16 @@ const circle = '.circle'
 const circleOuter = '.circle-module'
 const circleInner = '.circle svg '
 const circleGlow = '.group.glow .path'
+
+const category = '.circle-module .group.top:not(.glow)'
+const categoryGlow = '.circle-module .group.top.glow'
+
+
+
 // hud
 const hud = '.hud-screen'
 const hudButton = '.hud-screen .button button'
+const hudButtonOnly = '.hud-screen .button button:not(.glow)'
 const hudButtonGlow = '.hud-screen .button button.glow'
 let toggleActive = false
 // lights
@@ -66,12 +71,12 @@ const card2 = '.card2'
 const card3 = '.card3'
 //background
 const bgStart = '.bg-start'
+const bgSelect = '.bg-start'
 // ease
 const bounce = 'M0,0 C0.14,0 0.201,0.436 0.224,0.561 0.26,0.76 0.272,0.93 0.272,1 0.316,0.922 0.362,0.823 0.416,0.772 0.506,0.684 0.577,0.751 0.59,0.76 0.666,0.81 0.719,0.981 0.726,0.998 0.788,0.914 0.872,0.934 0.894,0.946 0.944,0.972 1,1.1 1,1.1'
 // ANIMATIONS
 export const animations = {
 	methods: {
-		// SETUP
 		setStartScreen() {
 				// smells
 				this.setScreens()
@@ -96,23 +101,200 @@ export const animations = {
 					})
 				})
 			},
+			playStartScreen() {
+				this.flashLights()
+						const tl = gsap.timeline({
+							onComplete: () => this.handleFreeze(false),
+							delay: 0.5,
+						})
+						tl.to(screen, {
+							duration: 3,
+							ease: 'sine.inOut',
+							rotationY: '+=420',
+						})
+						.to(circleInner, {
+							rotate: '-=90',
+							opacity: 1,
+							duration: 3,
+							ease: 'sine.inOut',
+						}, '-=3')
+						tl.to(glow, {
+								css: {
+									filter: 'url(#blur)'
+								},
+								duration: 3
+							}, '-=3').to(s1, {
+								opacity: 0.85,
+								duration: 3
+							}, '-=3').to(s2, {
+								opacity: 0.65,
+								duration: 3
+							}, '-=3').to(s3, {
+								opacity: 0.45,
+								duration: 3
+							}, '-=3')
+							.to(hud, {
+								scale: 1,
+								opacity: 1,
+								duration: 1,
+								rotate: 0,
+								ease: 'bounce.out'
+							}, '+=0.75')
+				  .to(hudButton, {
+								duration: 1.5,
+								ease: 'bounce.out'
+							}, '-=1.25')
+					},
 
 			setHowTo() {
 				this.setFlashes()
 				this.setCards()
 			},
+			playHowTo() {
+				const tl = gsap.timeline({
+							onComplete: () => this.handleFreeze(false),
+						})
+						tl.to(hud, {
+							opacity: 0,
+						})
+				.to(card, {
+							rotationY: '+=60',
+							duration: 1.5,
+							ease: 'sine.inOut'
+						}, '+=0.5')
+				.to(circle, {
+							scale: 2.25,
+							y: 50,
+							ease: 'sine.inOut',
+							duration: 1
+						}, '-=2')
+				.to(bgStart, {
+							scale: '1.2',
+							y: -20,
+							ease: 'sine.inOut',
+							duration: 1
+						}, '-=2')
+				.add(() => this.hudOpen())
+				.to(hud, {
+							opacity: 1,
+							scale: 1,
+						}, '+=0.65')
+			  },
+
 			setSelect() {
+				this.setHud()
 				gsap.set(circleOuter, {
-					top: '98vh',
-					opacity: 0
+					top: '94vh',
+					opacity: 0,
+					scale: 0.8
+				})
+				gsap.set(circleInner, {
+					width: 'auto',
+					height: 'auto',
 				})
 				gsap.set(circle, {
 					y: '-48vh',
-					rotateX: 13,
+					rotateX: 13,				
 					z: -25,
-					scale: 2
+					scale: 2,
 				})
-				this.playSelect()
+
+				gsap.set(hudButtonGlow, {
+					opacity: 0,
+				})
+				gsap.set(bgSelect, {
+					scale: 1,
+					opacity: 0,
+					y: 0,
+				})
+				gsap.set(`${category} path`, {
+					fill: '#b4badb'
+				})
+				gsap.set(`${categoryGlow} path`, {
+					fill: '#b4badb'
+				})
+				gsap.set(category, {
+					opacity: 0.25
+				})
+				gsap.set(categoryGlow, {
+					opacity: 0
+				})
+
+				
+				
+			},
+			playSelect() {
+				const tl = gsap.timeline()
+				tl.to(circleOuter, {
+					opacity: 1,
+					scale: 0.9,
+					top: '90vh',
+					duration: 1,
+					ease: 'sine.inOut'
+				})
+				.to(bgSelect, {
+						scale: 1.2,
+						y: 0,
+						opacity: 1,
+						ease: 'sine.inOut',
+						duration: 1
+					}, '-=1')
+				.add(() => this.hudOpen())
+				.addLabel('open', '+=1')
+				.to(hudButtonGlow, {
+					stagger: 0.5,
+					opacity: 1,
+					borderColor: i => colors.slice(0,4)[i],
+				}, 'open-=0.5')
+				.to(hudButtonOnly, {
+					stagger: 0.5,
+					borderColor: i => colors.slice(0,4)[i],
+				}, 'open')
+				.to(category, {
+					stagger: 0.5,
+					opacity: 1,
+				}, 'open')
+				.to(categoryGlow, {
+					stagger: 0.5,
+					opacity: 1, 
+				}, 'open')
+				.add(() => this.setCategory(), 'open-=0.25')
+			},
+
+			setQuestionScreen(val) {
+				// reorder colors array so first view is current category color
+				let obj = {'category-1': 1, 'category-2': 2, 'category-3': 3, 'category-4': 4}
+				let arr = colors.slice(0,4)
+				arr = arr.concat(arr.splice(0,obj[val] - 1))
+				// set colors
+				arr.forEach((color, i) => {
+					gsap.set(`.view${i + 1} .screen .path`, {
+						stroke: color,
+					})
+				})		
+				// set fake view to last color in array
+				gsap.set(`.view6 .screen .path`, {
+					stroke: arr[arr.length - 1],
+				})
+				this.spinScreens('60')
+				gsap.set(glow, {
+						filter: 'url(#blur)'
+					})
+						gsap.set(s1, {
+								opacity: 0.85,
+								duration: 3
+							},)
+							gsap.set(s2, {
+								opacity: 0.65,
+								duration: 3
+							})
+							gsap.set(s3, {
+								opacity: 0.45,
+								duration: 3
+							})
+					},
+			playQuestionScreen(val) {
+				// this.spinScreens(val)
 			},
 			setHud() {
 				gsap.set(hud, {
@@ -121,6 +303,15 @@ export const animations = {
 					z: 100
 				})
 			},
+			setCategory() {
+				colors.slice(0,4).forEach((color, i) =>  {
+					gsap.to(`.circle-module .group.top${i + 1} path`, {
+						fill: color,
+						duration: 0.5,
+						delay: 0.25,
+					})
+				}
+				)},
 			setCircle() {
 				gsap.set(circleOuter, {
 					perspective: 1000,
@@ -128,6 +319,7 @@ export const animations = {
 					transformOrigin: '50% 50%',
 				})
 				gsap.set(circleInner, {
+					rotate: 90,
 					opacity: 0
 				})
 				gsap.set(circle, {
@@ -135,11 +327,12 @@ export const animations = {
 					scale: 1.75,
 					opacity: 0.75,
 				})
+				this.setCircleColors()
 
 			},
 			setCircleColors() {
-				colors.forEach((_, i) => {
-					gsap.set(`.circle-module .group.top${i + 1} path`, {
+				colors.slice(0,4).forEach((_, i) =>  {
+					gsap.set(`.circle-module .group.top${i + 1} path:not(.glow)`, {
 						fill: colors[i]
 					})
 					gsap.set(`.circle-module .group.top${i + 1}.glow path`, {
@@ -231,7 +424,6 @@ export const animations = {
 					opacity: Math.random() * (0.5 - 0.2) + 0.5,
 					stagger: {
 						each: Math.random() * (0.05 - 0.1) + 0.1,
-						staggerDelay: Math.random() * (0.05 - 0.1) + 0.1,
 						from: 'random',
 					},
 					duration: Math.random() * (0.05 - 0.15) + 0.1,
@@ -241,92 +433,7 @@ export const animations = {
 					ease: 'slow.inOut',
 				})
 			},
-			// PLAY
-			playStartScreen() {
-        this.flashLights()
-				const tl = gsap.timeline({
-					onComplete: () => this.handleFreeze(false),
-					delay: 0.5,
-				})
-				tl.to(screen, {
-					rotationY: '+=420',
-					duration: 3,
-					ease: 'sine.inOut',
-				})
-				.to(circleInner, {
-					rotate: '+=-2880',
-					opacity: 1,
-					duration: 3,
-					ease: 'sine.inOut',
-				}, '-=3')
-				tl.to(glow, {
-						css: {
-							filter: 'url(#blur)'
-						},
-						duration: 3
-					}, '-=3').to(s1, {
-						opacity: 0.85,
-						duration: 3
-					}, '-=3').to(s2, {
-						opacity: 0.65,
-						duration: 3
-					}, '-=3').to(s3, {
-						opacity: 0.45,
-						duration: 3
-					}, '-=3')
-          .add(() => this.circleColors(), '-=2.6')
-					.to(hud, {
-						scale: 1,
-						opacity: 1,
-						duration: 1,
-						rotate: 0,
-						ease: 'bounce.out'
-					}, '+=0.75')
-          .to(hudButton, {
-						duration: 1.5,
-						ease: 'bounce.out'
-					}, '-=1.25')
-			},
-
-      playHowTo() {
-        const tl = gsap.timeline({
-					onComplete: () => this.handleFreeze(false),
-				})
-				tl.to(hud, {
-					opacity: 0,
-				})
-        .to(card, {
-					rotationY: '+=60',
-					duration: 1.5,
-					ease: 'sine.inOut'
-				}, '+=0.5')
-        .to(circle, {
-					scale: 2.25,
-					y: 50,
-					ease: 'sine.inOut',
-					duration: 1
-				}, '-=2')
-        .to(bgStart, {
-					scale: '1.2',
-					y: -20,
-					ease: 'sine.inOut',
-					duration: 1
-				}, '-=2')
-        .add(() => this.hudOpen())
-        .to(hud, {
-					opacity: 1,
-					scale: 1,
-				}, '+=0.65')
-      },
-	  playSelect() {
-		const tl = gsap.timeline()
-		tl.to(circleOuter, {
-			opacity: 1,
-			duration: 2,
-			ease: 'sine.inOut'
-		})
-	},
-
+			
 			// ACTIONS
 			fadeIn(val) {
 				gsap.fromTo(`.${val}`, {
@@ -337,6 +444,7 @@ export const animations = {
 					duration: 1
 				})
 			},
+			
 			hudOpen() {
 				const tl = gsap.timeline()
 				tl.to(hud, {
@@ -355,36 +463,6 @@ export const animations = {
 			hudToggle() {
 				!toggleActive ? this.hudOpen() : this.hudClose()
 				toggleActive = !toggleActive
-			},
-
-			circleColors() {
-				const tl = gsap.timeline()
-				gsap.to(`.circle-module .group.glow:not(.center) path`, {
-					css: {
-						filter: 'url(#blur2)'
-					},
-				})
-				colors.slice(0,4).forEach((_, i) => {
-					tl.to(`.circle-module .group.top${i + 1} path:not(.glow)`, {
-						fill: colors[i],
-						duration: 0.5,
-					})
-				})
-				gsap.to(`.circle-module .group.center path`, {
-					fill: 'white',
-					duration: 1,
-				})
-				gsap.to(`.circle-module .group.center.glow path`, {
-					css: {
-						filter: 'url(#blur)'
-					},
-					duration: 1,
-				})
-				gsap.to(`.circle-module .group.glow:not(.center) path`, {
-					css: {
-						filter: 'url(#blur2)'
-					},
-				})
 			},
 			dropScreens(val) {
 				const tl = gsap.timeline({
@@ -449,15 +527,44 @@ export const animations = {
 					opacity: 0
 				})
 			},
-			screensLeft() {
+			spinScreens(val) {
+				let obj = {'category-1': '60', 'category-2': '120', 'category-3': '180', 'category-4': '240'}
 				const tl = gsap.timeline({
 					onComplete: () => {this.handleFreeze(false)},
 				})
-				tl.to(screen, {
-					rotationY: '+=60',
-					duration: 3,
-					ease: 'expo.out'
+				if(Number(val)) {
+					tl.to(screen, {
+						rotationY: `+=${val}`,
+						duration: 3,
+						ease: 'expo.out'
+					})
+				} else {
+					tl.to(screen, {
+						rotationY: `+=${obj[val]}`,
+						duration: 1.5,
+						ease: 'expo.out'
+					})
+				}
+			},
+			spinCircle(val) {
+				const tl = gsap.timeline({
+					onComplete: () => {this.handleFreeze(false)},
 				})
+
+				if(Number(val)) {
+					tl.to(circleInner, {
+						rotation: `+=${val}`,
+						duration: 3,
+						ease: 'expo.out'
+					})
+				} else {
+					let obj = {'category-1': '360', 'category-2': '270', 'category-3': '180', 'category-4': '90'}
+					tl.to(circleInner, {
+						rotation: `${obj[val]}`,
+						duration: 3,
+						ease: 'expo.out'
+					})
+				}
 			},
 			screensIntro() {
 				const tl = gsap.timeline({
@@ -586,3 +693,40 @@ export const animations = {
 // 		transformOrigin: '50% 50%',
 // 	})
 // },
+
+// .to(`${category} path`, {
+// 	stagger: 0.5,
+// 	fill: i => colors.slice(0,4)[i],
+// }, 'open')
+// .to(`${categoryGlow} path`, {
+// 	stagger: 0.5,
+// 	fill: i => colors.slice(0,4)[i],
+// }, 'open')
+
+// .to(circleInner, {
+// 	rotate: '+=-90',
+// 	opacity: 1,
+// 	duration: 1,
+// 	ease: 'sine.inOut',
+// }, '-=1')
+
+// .to(circleInner, {
+// 	rotate: '+=-90',
+// 	duration: 1.25,
+// 	ease: 'sine.inOut',
+// }, '-=4')
+// .to(circleInner, {
+// 	rotate: '+=-90',
+// 	duration: 1.25,
+// 	ease: 'sine.inOut',
+// }, '-=2.25')
+// .to(circleInner, {
+// 	rotate: '+=-90',
+// 	duration: 1.25,
+// 	ease: 'sine.inOut',
+// }, '-=0.5')
+// .to(circleInner, {
+// 	rotate: '+=-90',
+// 	duration: 1.25,
+// 	ease: 'sine.inOut',
+// }, '+=0.5')
