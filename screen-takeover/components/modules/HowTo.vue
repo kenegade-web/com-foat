@@ -2,22 +2,16 @@
 .howto-module
     .steps
         .card.card1
-            object(type='image/svg+xml', data='/img/step1.svg')
+            object(data='/img/step1.svg')
         .card.card2
-            object(type='image/svg+xml', data='/img/step2.svg')
+            object(data='/img/step2.svg')
         .card.card3
-            object(type='image/svg+xml', data='/img/step3.svg')
+            object(data='/img/step3.svg')
 </template>
 
 <script>
-import { animations } from '@/assets/js'
 import { mapState } from 'vuex'
 export default {
-    mixins: [animations],
-    mounted() {
-        this.setHowTo()
-        this.playHowTo()
-    },
     computed: { ...mapState(['view']) },
     methods: {
         handleView(val) {

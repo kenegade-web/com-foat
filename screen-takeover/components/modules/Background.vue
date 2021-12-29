@@ -21,33 +21,9 @@ import { mapState } from 'vuex'
 import { animations } from '@/assets/js'
 export default {
     mixins: [animations],
-    watch: {
-        view(view) {
-            this.spinCircle('90')
-            if (view === 'select') {
-                this.setSelect()
-                this.playSelect()
-            }
-            if (view === 'question') {
-                this.$nextTick(() => {
-                    this.setQuestionScreen(this.currentCategory)
-                    this.setScreens()
-                    this.flashLights()
-                    this.playQuestionScreen()
-                })
-            }
-        },
-    },
-    data() {
-        return {
-            key1: 1,
-            key2: 2,
-        }
-    },
     computed: {
-        ...mapState(['view', 'currentCategory']),
+        ...mapState(['view']),
     },
-    methods: {},
 }
 </script>
 
@@ -67,26 +43,11 @@ export default {
         display: flex
         align-items: center
         justify-content: center
-    .path
-        fill: transparent
-.flashes, .flashes2
+        .path
+            fill: transparent
+.flashes
     position: absolute
     top: 0
-.lights
-    @include full
-    @include flex-center
-    .light
-        position: absolute
-        top: 0
-        &.center
-            background-image: url(/img/lights.png)
-            background-size: contain
-            width: 10000px
-            height: 10000px
-            top: -5100px
-            opacity: 0.025
-            filter: url('#blur')
-.flashes, .flashes2
     path
         fill: #b4badb
 </style>

@@ -1,7 +1,20 @@
 <template lang="pug">
 .screens-module
     include ../../assets/pug/index
-    +view('1')
+    .view.view1
+        .screen.screen1
+            ModulesQuestion(v-if='view === "question"')
+            svg(viewBox='0 0 1600 900')
+                path.path.path1(d=path)
+                path.path.path2(d=path)
+        .screen.screen2
+            svg(viewBox='0 0 1600 900')
+                path.path.path1(d=path)
+                path.path.path2(d=path)
+        .screen.screen3
+            svg(viewBox='0 0 1600 900')
+                path.path.path1(d=path)
+                path.path.path2(d=path)
     +view('2')
     +view('3')
     +view('4')
@@ -10,10 +23,14 @@
 </template>
 
 <script>
+import { mapState } from 'vuex'
 import { animations } from '@/assets/js'
 export default {
     mixins: [animations],
     mounted() {},
+    computed: {
+        ...mapState(['view']),
+    },
 }
 </script>
 

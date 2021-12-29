@@ -1,24 +1,24 @@
 <template lang="pug">
 .hud-screen
-    .button.start(v-if='view === "start"', key='1')
+    .button.start(v-if='view === "start"')
         button(@click='handleView("intro")', :disabled='freeze') take the screens
-        button.glow(:disabled='freeze') take the screens
-    .button.howto(v-if='view === "intro"', key='2')
+        button.glow take the screens
+    .button.howto(v-if='view === "intro"')
         button(@click='handleView("select")', :disabled='freeze') take the screens
-        button.glow(:disabled='freeze') take the screens
+        button.glow take the screens
     .button(v-if='view === "select"', v-for='(category, i) in data.categories')
         button.select(
             @click='handleView(`category-${i + 1}`)',
             :disabled='freeze'
         ) {{ category }}
-        button.select.glow(:disabled='freeze') {{ category }}
+        button.select.glow {{ category }}
     .button.letter(
         v-if='view === "question"',
-        v-for='(option, i) in answers',
+        v-for='(option, i) in data.letterArray',
         :class='currentCategory'
     )
         button(@click='handleAnswer($event)', :id='i', :disabled='freeze') {{ option }}
-        button.glow(:disabled='freeze') {{ option }}
+        button.glow {{ option }}
 </template>
 
 <script>
@@ -35,9 +35,6 @@ export default {
             'currentQuestion',
             'currentLevel',
             'levelProgress',
-            'categories',
-            'colors',
-            'answers',
             'freeze',
         ]),
     },
@@ -61,6 +58,15 @@ export default {
 
             // // Incorrect
             if (id !== this.currentQuestion.correct + '') {
+                // animate correct
+                this.playIncorrect(
+                    el,
+                    this.currentCategory,
+                    this.currentLevel,
+                    this.levelProgress
+                )
+                console.log('incorrect')
+                this.$store.commit('handleAnswer')
             }
         },
         handleView(val) {

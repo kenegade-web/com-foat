@@ -7,18 +7,17 @@
                 img(src='/img/title.png')
             .intro-title(v-if='view === "intro"')
                 h1 How to Play
-                h1.glow How to Play
-                h1.shdw How to Play
             .select-title(v-if='view === "select"')
                 h1 Choose Your Category
-                h1.glow Choose Your Category
-                h1.shdw Choose Your Category
+            .question-title(
+                v-if='view === "question"',
+                :class='currentCategory'
+            )
+                h1 {{ category }}
     section(:class='currentCategory')
         transition(name='fade') 
             ModulesHowTo(v-if='view === "intro"')
-            ModulesSelect(v-if='view === "select"')
             ModulesScreens(v-if='view === "start" || view === "question"')
-        ModulesQuestion(v-if='view === "question"')
     footer
         ModulesHud
     ModulesBackground
@@ -35,8 +34,33 @@ export default {
         this.playStartScreen()
     },
     computed: {
-        ...mapGetters({}),
+        ...mapGetters(['category']),
         ...mapState(['view', 'currentCategory']),
+    },
+    watch: {
+        view(view) {
+            this.spinCircle('90')
+            if (view === 'select') {
+                this.$nextTick(() => {
+                    this.setSelect()
+                    this.playSelect()
+                })
+            }
+            if (view === 'intro') {
+                this.$nextTick(() => {
+                    this.setHowTo()
+                    this.playHowTo()
+                })
+            }
+            if (view === 'question') {
+                this.$nextTick(() => {
+                    this.setQuestionScreen(this.currentCategory)
+                    this.setScreens()
+                    this.playFlashes()
+                    this.playQuestionScreen()
+                })
+            }
+        },
     },
     methods: {
         handleView(val) {
@@ -64,7 +88,7 @@ export default {
                 max-height: 18vh
                 margin-top: -2.5vh
                 margin-right: -10px
-        .intro-title, .select-title
+        .intro-title, .select-title, .question-title
             @include flex-center
             height: 100%
             max-height: 60px
@@ -73,13 +97,25 @@ export default {
                 font-size: 3rem
                 letter-spacing: 0.25rem
                 text-transform: uppercase
-                &.glow
-                    filter: url(#blur2)
-                &.shdw
-                    text-shadow: 0px 4px 12px $st-black
+                text-shadow: 0px 0px 14px rgb(0 0 0 / 100%), 0px 0px 40px rgb(255 255 255 / 75%)
+            &.category-1
+                h1
+                    color: $x-yellow
+                    text-shadow: 0px 0px 14px rgb(0 0 0 / 100%), 0px 0px 40px rgb(255 194 28 / 75%)
+            &.category-2
+                h1
+                    color: $x-green
+                    text-shadow: 0px 0px 14px rgb(0 0 0 / 100%), 0px 0px 40px rgb(0 187 93 / 75%)
+            &.category-3
+                h1
+                    color: $x-orange
+                    text-shadow: 0px 0px 14px rgb(0 0 0 / 100%), 0px 0px 40px rgb(255 96 10 / 75%)
+            &.category-4
+                h1
+                    color: $x-blue
+                    text-shadow: 0px 0px 14px rgb(0 0 0 / 100%), 0px 0px 40px rgb(31 105 255 / 75%)
         .select-title
             margin-top: 2rem
-
     section
         width: 100vw
     footer

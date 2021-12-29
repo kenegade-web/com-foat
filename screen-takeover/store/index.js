@@ -27,7 +27,9 @@ export const state = () => ({
 })
 
 export const getters = {
-  categories: (state) => state.data.categories,
+  category: (state) => {
+    return state.data.categories[state.currentCategory[state.currentCategory.length - 1] - 1]
+  },
   answers: (state) => state.data.letterArray,
 }
 
