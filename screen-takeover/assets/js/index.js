@@ -3,6 +3,8 @@ import { CustomEase }
 from 'gsap/CustomEase'
 
 const colors = ['#ffc21c', '#00bb5d', '#e64f00', '#1f69ff', '#e64f00', '#1f69ff', ]
+const right = '#00d435'
+const wrong = '#da0000'
 // screens
 const view = '.view'
 const screen = '.screen'
@@ -53,8 +55,6 @@ const circleGlow = '.group.glow .path'
 const category = '.circle-module .group.top:not(.glow)'
 const categoryGlow = '.circle-module .group.top.glow'
 
-
-
 // hud
 const hud = '.hud-screen'
 const hudButton = '.hud-screen .button button'
@@ -69,6 +69,9 @@ const card = '.card'
 const card1 = '.card1'
 const card2 = '.card2'
 const card3 = '.card3'
+
+// question
+const question = '.questions'
 //background
 const bgStart = '.bg-start'
 const bgSelect = '.bg-start'
@@ -272,11 +275,15 @@ export const animations = {
 						stroke: color,
 					})
 				})		
+				// hide question
+				gsap.set(question, {
+					opacity: 0,
+					// x: '50vw'
+				})
 				// set fake view to last color in array
 				gsap.set(`.view6 .screen .path`, {
 					stroke: arr[arr.length - 1],
 				})
-				this.spinScreens('60')
 				gsap.set(glow, {
 						filter: 'url(#blur)'
 					})
@@ -293,8 +300,23 @@ export const animations = {
 								duration: 3
 							})
 					},
-			playQuestionScreen(val) {
-				// this.spinScreens(val)
+			playQuestionScreen() {
+				const tl = gsap.timeline()
+				
+
+				.add((() => this.spinScreens('60')), '<')
+				tl.to(question, {
+					opacity: 1,
+					duration: 2,
+					
+				}, 2.25)
+				// .to(question, {
+				// 	x: 0,
+				// 	duration: 2.75,
+				// 	ease: 'sine.out',
+				// }, '-=0.35')
+
+				
 			},
 			setHud() {
 				gsap.set(hud, {
@@ -444,7 +466,107 @@ export const animations = {
 					duration: 1
 				})
 			},
-			
+			playCorrect(val, category, level, progress) {
+				const tl = gsap.timeline()
+					console.log(1)
+					tl.to([val, val.nextElementSibling], {
+						borderColor: right,
+						duration: 0.25,
+						repeat: 7,
+						repeatDelay: 0.1,
+						yoyo: true
+					})
+
+					.to(`.${category} .view${level} .screen${progress + 1} .path`, {
+						stroke: right,
+						duration: 0.25,
+						repeat: 7,
+						repeatDelay: 0.1,
+						yoyo: true
+					}, '<')
+
+					// .add((() => this.dropScreens(category[category.length - 1], progress)))
+
+					tl.to(`.${category} .view${level} .screen${progress + 1}`, {
+						y: '80vh',
+						rotateX: -4,
+						ease: CustomEase.create('custom', bounce),
+						duration: 1,
+					})
+
+					.to(`.${category} .view${level} .screen${progress + 2}`, {
+						scale: 1,
+						y: 0,
+						z: 0,
+						opacity: 0.85,
+						duration: 0.5
+					}, '-=0.25')
+					.to(`.${category} .view${level} .screen${progress + 3}`, {
+						scaleX: '-=0.075',
+						y: -35,
+						z: -5,
+						opacity: 0.65,
+						duration: 0.5
+					}, '-=0.5')
+				// if(progress === 2){
+				// 	console.log(2)
+				// 	tl.to([val, val.nextElementSibling], {
+				// 		borderColor: right,
+				// 		duration: 0.25,
+				// 		repeat: 7,
+				// 		repeatDelay: 0.1,
+				// 		yoyo: true
+				// 	})
+				// 	.to(`.${category} ${v1s1} path`, {
+				// 		stroke: right,
+				// 		duration: 0.25,
+				// 		repeat: 7,
+				// 		repeatDelay: 0.1,
+				// 		yoyo: true
+				// 	}, '<')
+				// 	.add((() => this.dropScreens(category[category.length - 1])))
+				// }
+				// if(progress === 3){
+				// 	tl.to([val, val.nextElementSibling], {
+				// 		borderColor: right,
+				// 		duration: 0.25,
+				// 		repeat: 7,
+				// 		repeatDelay: 0.1,
+				// 		yoyo: true
+				// 	})
+				// 	.to(`.${category} ${v1s1} path`, {
+				// 		stroke: right,
+				// 		duration: 0.25,
+				// 		repeat: 7,
+				// 		repeatDelay: 0.1,
+				// 		yoyo: true
+				// 	}, '<')
+				// 	.add((() => this.dropScreens(category[category.length - 1])))
+				// }
+
+				// gsap.to(cat[cat.length - 1] === '1' && v1s1, {
+				// 	y: '80vh',
+				// 	rotateX: -4,
+				// 	ease: CustomEase.create('custom', bounce),
+				// 	duration: 1,
+				// })
+			},
+			playIncorrect(val, cat) {
+				gsap.to([val, val.nextElementSibling], {
+					borderColor: wrong,
+					duration: 0.25,
+					repeat: 7,
+					repeatDelay: 0.1,
+					yoyo: true
+				})
+				gsap.to(`.${cat} ${v1s1} path`, {
+					stroke: wrong,
+					duration: 0.25,
+					repeat: 7,
+					repeatDelay: 0.1,
+					yoyo: true
+				})
+			},
 			hudOpen() {
 				const tl = gsap.timeline()
 				tl.to(hud, {
@@ -464,68 +586,100 @@ export const animations = {
 				!toggleActive ? this.hudOpen() : this.hudClose()
 				toggleActive = !toggleActive
 			},
-			dropScreens(val) {
+			dropScreens(val, i) {
 				const tl = gsap.timeline({
 					onComplete: () => this.handleFreeze(false)
 				})
-				tl.to(val === 1 && v1s1, {
-					y: '80vh',
-					rotateX: -4,
-					ease: CustomEase.create('custom', bounce),
-					duration: 1,
-				})
-        .to(val === 1 && v1s1glow, {
-					css: {
-						filter: 'none'
-					},
-					opacity: 0
-				}, '-=0.5').set(val === 1 && v1s1, {
-					opacity: 0
-				})
-        .to(val === 1 && v1s2, {
-					scale: 1,
-					y: 0,
-					z: 0,
-					duration: 0.5
-				}, '-=0.25')
-        .to(val === 1 && v1s3, {
-					scaleX: '-=0.075',
-					y: -35,
-					z: -5,
-					duration: 0.5
-				}, '-=0.5')
-        .to(val === 1 && v1s2, {
-					y: '80vh',
-					rotateZ: 5,
-					ease: CustomEase.create('custom', bounce),
-					duration: 1,
-				}, '-=0.25')
-        .to(val === 1 && v1s2glow, {
-					css: {
-						filter: 'none'
-					}
-				}, '-=0.5').set(val === 1 && v1s2, {
-					opacity: 0
-				})
-        .to(val === 1 && v1s3, {
-					scale: 1,
-					y: 0,
-					z: 0,
-					duration: 0.5
-				})
-        .to(val === 1 && v1s3, {
-					y: '80vh',
-					rotateZ: -5,
-					ease: CustomEase.create('custom', bounce),
-					duration: 1,
-				}, '-=0.25')
-        .to(val === 1 && v1s3glow, {
-					css: {
-						filter: 'none'
-					},
-				}, '-=0.5').set(val === 1 && v1s3, {
-					opacity: 0
-				})
+				let screen = 1
+				if(val === '1') {
+					if(screen === 1) {
+						screen++
+
+					tl.to(v1s1, {
+						y: '80vh',
+						rotateX: -4,
+						ease: CustomEase.create('custom', bounce),
+						duration: 1,
+					})
+
+					.to(v1s2, {
+						scale: 1,
+						y: 0,
+						z: 0,
+						opacity: 0.85,
+						duration: 0.5
+					}, '-=0.25')
+					.to(v1s3, {
+						scaleX: '-=0.075',
+						y: -35,
+						z: -5,
+						opacity: 0.65,
+						duration: 0.5
+					}, '-=0.5')
+				} 
+				else if(screen === 2) {
+					screen++
+
+					tl.to(v1s2, {
+						y: '80vh',
+						rotateZ: 5,
+						ease: CustomEase.create('custom', bounce),
+						duration: 1,
+					})
+
+					.to(v1s3, {
+						scale: 1,
+						y: 0,
+						z: 0,
+						opacity: 0.85,
+						duration: 0.5
+					}, '-=0.25')
+				}
+				else{
+					screen++
+
+					tl.to(v1s1, {
+						y: '80vh',
+						rotateZ: -5,
+						ease: CustomEase.create('custom', bounce),
+						duration: 1,
+					})
+
+				}
+			// .to(v1s2, {
+			// 			y: '80vh',
+			// 			rotateZ: 5,
+			// 			ease: CustomEase.create('custom', bounce),
+			// 			duration: 1,
+			// 		}, '-=0.25')
+			// .to(v1s2glow, {
+			// 				filter: 'none'
+			// 		}, '-=0.5')
+			// 		.set(v1s2, {
+			// 			opacity: 0
+			// 		})
+			// .to(v1s3, {
+			// 			scale: 1,
+			// 			y: 0,
+			// 			z: 0,
+			// 			duration: 0.5
+			// 		})
+			// .to(v1s3, {
+			// 			y: '80vh',
+			// 			rotateZ: -5,
+			// 			ease: CustomEase.create('custom', bounce),
+			// 			duration: 1,
+			// 		}, '-=0.25')
+			// .to(v1s3glow, {
+			// 				filter: 'none'
+			// 		}, '-=0.5')
+			// 		.set(v1s3, {
+			// 			opacity: 0
+			// 		})
+				}
+
+
+        
 			},
 			spinScreens(val) {
 				let obj = {'category-1': '60', 'category-2': '120', 'category-3': '180', 'category-4': '240'}

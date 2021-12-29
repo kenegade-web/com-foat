@@ -2,14 +2,18 @@
 .background-module
     include ../../assets/pug/index
     transitionGroup(name='fade') 
-        .bg-start(v-if='view !== "select"', key='A')
+        .bg-start(v-if='view === "start" || view === "intro"', key='A')
             +bg-far
             .flashes
                 +flashes
         .bg-select(v-if='view === "select"', key='B')
             +bg-select
+        .bg-question(v-if='view === "question"', key='C')
+            +bg-question
+            .flashes
+                +flashes2
     .circle-module(v-if='view !== "question"')
-        +circle
+        +circle 
 </template>
 
 <script>
@@ -29,6 +33,7 @@ export default {
                     this.setQuestionScreen(this.currentCategory)
                     this.setScreens()
                     this.flashLights()
+                    this.playQuestionScreen()
                 })
             }
         },

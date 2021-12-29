@@ -13,11 +13,12 @@
                 h1 Choose Your Category
                 h1.glow Choose Your Category
                 h1.shdw Choose Your Category
-    section
+    section(:class='currentCategory')
         transition(name='fade') 
             ModulesHowTo(v-if='view === "intro"')
             ModulesSelect(v-if='view === "select"')
             ModulesScreens(v-if='view === "start" || view === "question"')
+        ModulesQuestion(v-if='view === "question"')
     footer
         ModulesHud
     ModulesBackground
@@ -35,7 +36,7 @@ export default {
     },
     computed: {
         ...mapGetters({}),
-        ...mapState(['view']),
+        ...mapState(['view', 'currentCategory']),
     },
     methods: {
         handleView(val) {

@@ -2,6 +2,7 @@ import data from '@/content/data.yml'
 
 export const state = () => ({
   data,
+  questions: data.questions,
   view: 'start',
   currentCategory: '',
   categories: [
@@ -13,6 +14,14 @@ export const state = () => ({
   ],
   colors: ['#ffaa00', '#00bb5d', '#e64f00', '#1f69ff'],
   currentQuestion: {},
+  currentLevel: 0,
+  currentScore: 0,
+  correctQuestions: 0,
+  levels: ['easy', 'medium', 'hard'],
+  levelProgress: 0,
+  categoryComplete: [],
+  categoryIncomplete: [],
+  randomIndex: 0,
   answers: data.letterArray,
   freeze: false,
 })
@@ -23,10 +32,29 @@ export const getters = {
 }
 
 export const mutations = {
-  handleQuestion(state) {},
-  handleAnswer(state) {},
-  handleProgress(state) {},
-  handleResult(state, val) {},
+  handleQuestion(state) {
+    if (state.currentLevel < 3) {
+        state.currentQuestion =
+            state.questions[state.currentCategory][
+                state.levels[state.currentLevel]
+            ][state.randomIndex]
+        state.currentLevel++
+    } else {
+        state.currentLevel = 0
+        state.showResponse = false
+        state.levelProgress = 0
+    }
+},
+handleAnswer(state) {
+  state.currentScore += 30
+  state.levelProgress < 3 ? state.levelProgress++ : (state.levelProgress = 0)
+  state.correctQuestions++
+},
+randomizeIndex(state) {
+  let questionSet =
+      state.questions[state.currentCategory][state.levels[state.currentLevel]]
+  state.randomIndex = Math.floor(Math.random() * questionSet.length)
+},
   handleView(state, val) {
     switch (val) {
       case 'intro':
@@ -57,15 +85,15 @@ export const mutations = {
 
     }
   },
-  randomizeIndex(state) {
-    // let questionSet =
-    //     state.questions[state.currentCategory][state.levels[state.currentLevel]]
-    // state.randomIndex = Math.floor(Math.random() * questionSet.length)
-  },
   handleRestart(state) {},
   handleFreeze(state, val) {
     state.freeze = val
   },
 }
 
-export const actions = {}
+export const actions = {
+  handleQuestion: ({ commit }) => {
+    commit('randomizeIndex')
+    commit('handleQuestion')
+},
+}

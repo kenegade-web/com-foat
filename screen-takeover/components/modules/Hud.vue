@@ -17,7 +17,7 @@
         v-for='(option, i) in answers',
         :class='currentCategory'
     )
-        button(@click='handleButton(`category-${i + 1}`)', :disabled='freeze') {{ option }}
+        button(@click='handleAnswer($event)', :id='i', :disabled='freeze') {{ option }}
         button.glow(:disabled='freeze') {{ option }}
 </template>
 
@@ -32,6 +32,9 @@ export default {
             'data',
             'view',
             'currentCategory',
+            'currentQuestion',
+            'currentLevel',
+            'levelProgress',
             'categories',
             'colors',
             'answers',
@@ -39,8 +42,26 @@ export default {
         ]),
     },
     methods: {
-        handleButton(val) {
-            console.log(val)
+        handleAnswer(event) {
+            const el = event.target
+            const id = el.id
+            console.log(event)
+            // // Correct
+            if (id === this.currentQuestion.correct + '') {
+                // animate correct
+                this.playCorrect(
+                    el,
+                    this.currentCategory,
+                    this.currentLevel,
+                    this.levelProgress
+                )
+                console.log('correct')
+                this.$store.commit('handleAnswer')
+            }
+
+            // // Incorrect
+            if (id !== this.currentQuestion.correct + '') {
+            }
         },
         handleView(val) {
             if (this.view === 'select' && val.includes('category')) {
