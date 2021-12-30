@@ -3,15 +3,10 @@ import data from '@/content/data.yml'
 export const state = () => ({
   data,
   questions: data.questions,
+  answers: data.letterArray,
+  categories: data.categories,
   view: 'start',
   currentCategory: '',
-  categories: [
-    'category-1',
-    'category-2',
-    'category-3',
-    'category-4',
-    'category-5',
-  ],
   colors: ['#ffaa00', '#00bb5d', '#e64f00', '#1f69ff'],
   currentQuestion: {},
   currentLevel: 0,
@@ -21,16 +16,15 @@ export const state = () => ({
   levelProgress: 0,
   categoryComplete: [],
   categoryIncomplete: [],
+  fact: false,
   randomIndex: 0,
-  answers: data.letterArray,
   freeze: false,
 })
 
 export const getters = {
   category: (state) => {
-    return state.data.categories[state.currentCategory[state.currentCategory.length - 1] - 1]
-  },
-  answers: (state) => state.data.letterArray,
+    return state.categories[state.currentCategory[state.currentCategory.length - 1] - 1]
+  }
 }
 
 export const mutations = {
@@ -43,14 +37,15 @@ export const mutations = {
         state.currentLevel++
     } else {
         state.currentLevel = 0
-        state.showResponse = false
         state.levelProgress = 0
     }
 },
 handleAnswer(state) {
+  console.log(state.levelProgress)
   state.currentScore += 30
   state.levelProgress < 3 ? state.levelProgress++ : (state.levelProgress = 0)
   state.correctQuestions++
+  state.levelProgress === 3 && (state.fact = true)
 },
 randomizeIndex(state) {
   let questionSet =
@@ -86,6 +81,9 @@ randomizeIndex(state) {
         break
 
     }
+  },
+  handleFact(state, val) {
+    state.fact = val
   },
   handleRestart(state) {},
   handleFreeze(state, val) {

@@ -3,8 +3,8 @@ import { CustomEase }
 from 'gsap/CustomEase'
 
 const colors = ['#ffc21c', '#00bb5d', '#e64f00', '#1f69ff', '#e64f00', '#1f69ff', ]
-const right = '#00d435'
-const wrong = '#da0000'
+const right = '#04e73d'
+const wrong = '#ff0b0b'
 // screens
 const view = '.view'
 const screen = '.screen'
@@ -57,7 +57,8 @@ const hud = '.hud-screen'
 const hudButton = '.hud-screen .button button'
 const hudButtonOnly = '.hud-screen .button button:not(.glow)'
 const hudButtonGlow = '.hud-screen .button button.glow'
-let toggleActive = false
+const letterButton = '.hud-screen .button.letter'
+const nextButton = '.hud-screen .button.next'
 // lights
 const flashes = '.flashes path'
 // howto
@@ -68,6 +69,8 @@ const card2 = '.card2'
 const card3 = '.card3'
 // question
 const question = '.questions'
+const result = '.result'
+const fact = '.fact'
 //background
 const bgStart = '.bg-start'
 const bgSelect = '.bg-select'
@@ -77,7 +80,7 @@ const bounce = 'M0,0 C0.14,0 0.201,0.436 0.224,0.561 0.26,0.76 0.272,0.93 0.272,
 export const animations = {
 	methods: {
 		// START
-		setStartScreen() {
+		setStart() {
 			this.setScreens()
 			this.setCircle()
 			this.setHud()
@@ -99,7 +102,8 @@ export const animations = {
 				})
 			})
 		},
-		playStartScreen() {
+		playStart() {
+			this.handleFreeze(true)
 			this.playFlashes()
 			const tl = gsap.timeline({
 				onComplete: () => this.handleFreeze(false),
@@ -150,9 +154,11 @@ export const animations = {
 			this.setCards()
 		},
 		playHowTo() {
+			this.handleFreeze(true)
 			const tl = gsap.timeline({onComplete: () => this.handleFreeze(false)})
 			tl.to(hud, {
 				opacity: 0,
+				duration: 0.15
 			})
 			.to(card, {
 				rotationY: '+=60',
@@ -218,7 +224,8 @@ export const animations = {
 			})
 		},
 		playSelect() {
-			const tl = gsap.timeline()
+			this.handleFreeze(true)
+			const tl = gsap.timeline({onComplete: () => this.handleFreeze(false)})
 			tl.to(circleOuter, {
 				opacity: 1,
 				scale: 0.9,
@@ -255,7 +262,7 @@ export const animations = {
 			.add(() => this.setCategory(), 'open-=0.25')
 		},
 		// QUESTION
-		setQuestionScreen(val) {
+		setQuestion(val) {
 			// reorder colors array so first view is current category color
 			let obj = {'category-1': 1, 'category-2': 2, 'category-3': 3, 'category-4': 4}
 			let arr = colors.slice(0,4)
@@ -290,13 +297,20 @@ export const animations = {
 				duration: 3
 			})
 		},
-		playQuestionScreen() {
-			const tl = gsap.timeline()
+		playQuestion() {
+			this.handleFreeze(true)
+			const tl = gsap.timeline({onComplete: () => this.handleFreeze(false)})
 			.add((() => this.spinScreens('60')), '<')
 			tl.to(question, {
 				opacity: 1,
 				duration: 2,
 			}, 2.25)
+			.fromTo(hud, {
+				opacity: 0,
+			}, {
+				opacity: 1,
+				duration: 0.5
+			}, '-=2.5')
 		},
 		// FLASHES
 		setFlashes() {
@@ -319,6 +333,241 @@ export const animations = {
 				repeatRefresh: true,
 				ease: 'slow.inOut',
 			})
+		},
+		playNext() {
+			this.handleFreeze(true)
+			const tl = gsap.timeline({onComplete: () => this.handleFreeze(false)})
+			tl.add(() => this.spinScreens('60'))
+			
+		},
+		playCorrect(val, category, level, progress) {
+			this.handleFreeze(true)
+			const tl = gsap.timeline({onComplete: () => this.handleFreeze(false)})
+				tl.to([val, val.nextElementSibling], {
+					borderColor: right,
+					duration: 0.25,
+					repeat: 7,
+					repeatDelay: 0.1,
+					yoyo: true
+				})
+				.to(`#id-${val.id}`, {
+					color: right,
+					duration: 0.25,
+					repeat: 7,
+					repeatDelay: 0.1,
+					yoyo: true
+				}, '<')
+				.to(`.${category} .view${level} .screen1 .path`, {
+					stroke: right,
+					duration: 0.25,
+					repeat: 7,
+					repeatDelay: 0.1,
+					yoyo: true
+				}, '<')
+				// show result
+				.to(question, {
+					opacity: 0,
+					duration: 0.5,
+				})
+				.to(result, {
+					opacity: 1,
+					duration: 0.5,
+				}, '<')
+				// drop screens
+				tl.to(`.${category} .view${level} .screen1`, {
+					y: '80vh',
+					rotateZ: Math.floor(Math.random() * (5 - -5 + 1)) + -5,
+					ease: CustomEase.create('custom', bounce),
+					duration: 1,
+				}, '+=1.75')
+				.to(`.${category} .view${level} .screen${progress + 2}`, {
+					scale: 1,
+					y: 0,
+					z: 0,
+					opacity: 0.85,
+					duration: 0.5
+				}, '-=0.25')
+				.to(`.${category} .view${level} .screen${progress + 3}`, {
+					scaleX: '-=0.075',
+					y: -35,
+					z: -5,
+					opacity: 0.65,
+					duration: 0.5
+				}, '-=0.5')
+				.set(`.${category} .view${level} .screen1`, {
+					opacity: 0,
+					y: 0,
+					rotateZ: 0,
+				})
+				// hide result
+				.to(question, {
+					opacity: 1,
+					duration: 0.5,
+				})
+				.to(result, {
+					opacity: 0,
+					duration: 0.5,
+				}, '<')
+				// visibile if not last screen
+				if(progress !== 2) {
+					tl.to(`.${category} .view${level} .screen1`, {
+						opacity: 1,
+						duration: 0.5,
+					})
+					.to(`.${category} .view${level} .screen${progress + 2}`, {
+						opacity: 0,
+						duration: 0.5,
+					})
+				}
+				if(progress === 2) {
+					// show fact
+					tl.to(`.${category} .view${level} .screen1`, {
+						opacity: 1,
+						duration: 0,
+					})
+					tl.to(`.${category} .view${level} .screen1 path`, {
+						opacity: 0,
+						duration: 0,
+					}, '<')
+					tl.to(question, {
+						opacity: 0,
+						duration: 0,
+					}, '<')
+					.to(result, {
+						opacity: 0,
+						duration: 0,
+					}, '<')
+					.to(fact, {
+						opacity: 1,
+						duration: 0.5,
+					}, '<')
+					.add((() => this.hudClose()), '<')
+					setTimeout(() => {
+						gsap.to(nextButton, {
+							y: '-35vh',
+							x: '-280px',
+							opacity: 1,
+							duration: 0.5,
+							delay: 0.5,
+						})
+					}, 6000)
+
+					}
+		},
+		playIncorrect(val, category, level, progress) {
+			this.handleFreeze(true)
+			const tl = gsap.timeline({onComplete: () => this.handleFreeze(false)})
+				tl.to([val, val.nextElementSibling], {
+					borderColor: wrong,
+					duration: 0.25,
+					repeat: 7,
+					repeatDelay: 0.1,
+					yoyo: true
+				})
+				.to(`#id-${val.id}`, {
+					color: wrong,
+					duration: 0.25,
+					repeat: 7,
+					repeatDelay: 0.1,
+					yoyo: true
+				}, '<')
+				.to(`.${category} .view${level} .screen1 .path`, {
+					stroke: wrong,
+					duration: 0.25,
+					repeat: 7,
+					repeatDelay: 0.1,
+					yoyo: true
+				}, '<')
+				// show result
+				.to(question, {
+					opacity: 0,
+					duration: 0.5,
+				})
+				.to(result, {
+					opacity: 1,
+					duration: 0.5,
+				}, '<')
+				// drop screens
+				tl.to(`.${category} .view${level} .screen1`, {
+					y: '80vh',
+					rotateZ: Math.floor(Math.random() * (5 - -5 + 1)) + -5,
+					ease: CustomEase.create('custom', bounce),
+					duration: 1,
+				}, '+=1.75')
+				.to(`.${category} .view${level} .screen${progress + 2}`, {
+					scale: 1,
+					y: 0,
+					z: 0,
+					opacity: 0.85,
+					duration: 0.5
+				}, '-=0.25')
+				.to(`.${category} .view${level} .screen${progress + 3}`, {
+					scaleX: '-=0.075',
+					y: -35,
+					z: -5,
+					opacity: 0.65,
+					duration: 0.5
+				}, '-=0.5')
+				.set(`.${category} .view${level} .screen1`, {
+					opacity: 0,
+					y: 0,
+					rotateZ: 0,
+				})
+				// hide result
+				.to(question, {
+					opacity: 1,
+					duration: 0.5,
+				})
+				.to(result, {
+					opacity: 0,
+					duration: 0.5,
+				}, '<')
+				// visibile if not last screen
+				if(progress !== 2) {
+					tl.to(`.${category} .view${level} .screen1`, {
+						opacity: 1,
+						duration: 0.5,
+					})
+					.to(`.${category} .view${level} .screen${progress + 2}`, {
+						opacity: 0,
+						duration: 0.5,
+					})
+				}
+				if(progress === 2) {
+					
+					// show fact
+					tl.to(`.${category} .view${level} .screen1`, {
+						opacity: 1,
+						duration: 0,
+					})
+					tl.to(`.${category} .view${level} .screen1 path`, {
+						opacity: 0,
+						duration: 0,
+					}, '<')
+					tl.to(question, {
+						opacity: 0,
+						duration: 0,
+					}, '<')
+					.to(result, {
+						opacity: 0,
+						duration: 0,
+					}, '<')
+					.to(fact, {
+						opacity: 1,
+						duration: 0.5,
+					}, '<')
+					.add((() => this.hudClose()), '<')
+					setTimeout(() => {
+						const next = document.querySelector('.hud-screen .button.next')
+						next.style.display = 'flex'
+						gsap.to(nextButton, {
+							y: '-35vh',
+							opacity: 1,
+							duration: 0.5,
+							delay: 0.5,
+						})
+					}, 8000)
+					}
 		},
 		// SETUP
 		setHud() {
@@ -440,128 +689,6 @@ export const animations = {
 				duration: 1
 			})
 		},
-		playCorrect(val, category, level, progress) {
-			const tl = gsap.timeline()
-				tl.to([val, val.nextElementSibling], {
-					borderColor: right,
-					duration: 0.25,
-					repeat: 7,
-					repeatDelay: 0.1,
-					yoyo: true
-				})
-				.to([`#id-${val.id}`, `#id-${val.id} + span`], {
-					color: right,
-					duration: 0.25,
-					repeat: 7,
-					repeatDelay: 0.1,
-					yoyo: true
-				}, '<')
-				.to(`.${category} .view${level} .screen1 .path`, {
-					stroke: right,
-					duration: 0.25,
-					repeat: 7,
-					repeatDelay: 0.1,
-					yoyo: true
-				}, '<')
-				// drop screens
-				tl.to(`.${category} .view${level} .screen1`, {
-					y: '80vh',
-					rotateZ: Math.floor(Math.random() * (5 - -5 + 1)) + -5,
-					ease: CustomEase.create('custom', bounce),
-					duration: 1,
-				})
-				.to(`.${category} .view${level} .screen${progress + 2}`, {
-					scale: 1,
-					y: 0,
-					z: 0,
-					opacity: 0.85,
-					duration: 0.5
-				}, '-=0.25')
-				.to(`.${category} .view${level} .screen${progress + 3}`, {
-					scaleX: '-=0.075',
-					y: -35,
-					z: -5,
-					opacity: 0.65,
-					duration: 0.5
-				}, '-=0.5')
-				.set(`.${category} .view${level} .screen1`, {
-					opacity: 0,
-					y: 0,
-					rotateZ: 0,
-				})
-				// visibile if not last screen
-				if(progress !== 2) {
-					tl.to(`.${category} .view${level} .screen1`, {
-						opacity: 1,
-						duration: 1,
-					})
-					.to(`.${category} .view${level} .screen${progress + 2}`, {
-						opacity: 0,
-						duration: 1,
-					})
-				}
-		},
-		playIncorrect(val, category, level, progress) {
-			const tl = gsap.timeline()
-				tl.to([val, val.nextElementSibling], {
-					borderColor: wrong,
-					duration: 0.25,
-					repeat: 7,
-					repeatDelay: 0.1,
-					yoyo: true
-				})
-				.to([`#id-${val.id}`, `#id-${val.id} + span`], {
-					color: wrong,
-					duration: 0.25,
-					repeat: 7,
-					repeatDelay: 0.1,
-					yoyo: true
-				}, '<')
-				.to(`.${category} .view${level} .screen1 .path`, {
-					stroke: wrong,
-					duration: 0.25,
-					repeat: 7,
-					repeatDelay: 0.1,
-					yoyo: true
-				}, '<')
-				// drop screens
-				tl.to(`.${category} .view${level} .screen1`, {
-					y: '80vh',
-					rotateZ: Math.floor(Math.random() * (5 - -5 + 1)) + -5,
-					ease: CustomEase.create('custom', bounce),
-					duration: 1,
-				})
-				.to(`.${category} .view${level} .screen${progress + 2}`, {
-					scale: 1,
-					y: 0,
-					z: 0,
-					opacity: 0.85,
-					duration: 0.5
-				}, '-=0.25')
-				.to(`.${category} .view${level} .screen${progress + 3}`, {
-					scaleX: '-=0.075',
-					y: -35,
-					z: -5,
-					opacity: 0.65,
-					duration: 0.5
-				}, '-=0.5')
-				.set(`.${category} .view${level} .screen1`, {
-					opacity: 0,
-					y: 0,
-					rotateZ: 0,
-				})
-				// visibile if not last screen
-				if(progress !== 2) {
-					tl.to(`.${category} .view${level} .screen1`, {
-						opacity: 1,
-						duration: 1,
-					})
-					.to(`.${category} .view${level} .screen${progress + 2}`, {
-						opacity: 0,
-						duration: 1,
-					})
-				}
-		},
 		hudOpen() {
 			const tl = gsap.timeline()
 			tl.to(hud, {
@@ -578,7 +705,8 @@ export const animations = {
 			})
 		},
 		spinScreens(val) {
-			const tl = gsap.timeline({onComplete: () => {this.handleFreeze(false)}})
+			this.handleFreeze(true)
+			const tl = gsap.timeline({onComplete: () => this.handleFreeze(false)})
 			// if argumeny is a number
 			if(Number(val)) {
 				tl.to(screen, {
@@ -588,7 +716,7 @@ export const animations = {
 				})
 				// else if argument is category string / category position
 			} else {
-				let obj = {'category-1': '60', 'category-2': '120', 'category-3': '180', 'category-4': '240'}
+				let obj = {'category-1': '60', 'category-2': '120', 'category-3': '360', 'category-4': '240'}
 				tl.to(screen, {
 					rotationY: `+=${obj[val]}`,
 					duration: 1.5,
@@ -597,7 +725,8 @@ export const animations = {
 			}
 		},
 		spinCircle(val) {
-			const tl = gsap.timeline({onComplete: () => {this.handleFreeze(false)}})
+			this.handleFreeze(true)
+			const tl = gsap.timeline({onComplete: () => this.handleFreeze(false)})
 			// if argumeny is a number
 			if(Number(val)) {
 				tl.to(circleInner, {
@@ -607,7 +736,7 @@ export const animations = {
 				})
 			// else if argument is category string / category position
 			} else {
-				let obj = {'category-1': '360', 'category-2': '270', 'category-3': '180', 'category-4': '90'}
+				let obj = {'category-1': '0', 'category-2': '270', 'category-3': '540', 'category-4': '90'}
 				tl.to(circleInner, {
 					rotation: `${obj[val]}`,
 					duration: 3,
@@ -622,10 +751,6 @@ export const animations = {
 		this.$store.commit('handleFreeze', val)
 	},
 	// UNUSED
-	hudToggle() {
-		!toggleActive ? this.hudOpen() : this.hudClose()
-		toggleActive = !toggleActive
-	},
 	dropScreens() {
 		const tl = gsap.timeline({onComplete: () => this.handleFreeze(false)})
 			tl.to(v1s1, {
@@ -649,7 +774,7 @@ export const animations = {
 				duration: 0.5
 			}, '-=0.5')
 			.to(v1s2, {
-				y: '80vh',
+				y: '80vh', 
 				rotateZ: 5,
 				ease: CustomEase.create('custom', bounce),
 				duration: 1,

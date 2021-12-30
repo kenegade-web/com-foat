@@ -6,19 +6,22 @@
     .button.howto(v-if='view === "intro"')
         button(@click='handleView("select")', :disabled='freeze') take the screens
         button.glow take the screens
-    .button(v-if='view === "select"', v-for='(category, i) in data.categories')
-        button.select(
-            @click='handleView(`category-${i + 1}`)',
-            :disabled='freeze'
-        ) {{ category }}
-        button.select.glow {{ category }}
+    .button.select(
+        v-if='view === "select"',
+        v-for='(category, i) in categories'
+    )
+        button(@click='handleView(`category-${i + 1}`)', :disabled='freeze') {{ category }}
+        button.glow {{ category }}
     .button.letter(
         v-if='view === "question"',
-        v-for='(option, i) in data.letterArray',
+        v-for='(option, id) in currentQuestion.options',
         :class='currentCategory'
     )
-        button(@click='handleAnswer($event)', :id='i', :disabled='freeze') {{ option }}
-        button.glow {{ option }}
+        button(@click='handleAnswer($event)', :id='id', :disabled='freeze') {{ answers[id] }}
+        button.glow {{ answers[id] }}
+    .button.next(v-if='view === "question" && fact')
+        button(@click='handleNext', :disabled='freeze') Next Category
+        button.glow Next Category
 </template>
 
 <script>
@@ -29,12 +32,15 @@ export default {
     computed: {
         ...mapGetters({}),
         ...mapState([
-            'data',
             'view',
+            'questions',
+            'answers',
+            'categories',
             'currentCategory',
             'currentQuestion',
             'currentLevel',
             'levelProgress',
+            'fact',
             'freeze',
         ]),
     },
@@ -45,7 +51,7 @@ export default {
             console.log(event)
             // // Correct
             if (id === this.currentQuestion.correct + '') {
-                // animate correct
+                // animate correct / drop / next / result / fact
                 this.playCorrect(
                     el,
                     this.currentCategory,
@@ -58,7 +64,7 @@ export default {
 
             // // Incorrect
             if (id !== this.currentQuestion.correct + '') {
-                // animate correct
+                // animate incorrect / drop / next / result / fact
                 this.playIncorrect(
                     el,
                     this.currentCategory,
@@ -78,6 +84,9 @@ export default {
             } else {
                 this.$store.commit('handleView', val)
             }
+        },
+        handleNext() {
+            this.playNext()
         },
     },
 }
@@ -104,9 +113,11 @@ export default {
         justify-content: center
         align-items: center
         &.letter
+            max-width: 240px
             button
-                padding: 1.1rem 2.5rem 0.5rem 2.5rem
+                padding: 0.8rem 2rem 0.3rem 2rem
                 font-size: 2rem
+                width: 220px
             &.category-1
                 button
                     border-color: $x-yellow
@@ -136,26 +147,17 @@ export default {
         &.select
             button
                 color: white
+                font-size: 1.4rem
+                padding: 0.7rem 0.5rem 0.4rem 0.5rem
                 border-color: white
+        &.next
+            opacity: 0
+            display: none
+            max-width: 100%
+            button
+                width: 400px
+                padding: 0.9rem 2.5rem 0.5rem 2.5rem
+                font-size: 2rem
         @media(max-width: 600px)
             max-width: 200px
-        button
-            position: absolute
-            display: block
-            width: 260px
-            color: white
-            border-color: white
-            font-size: 1.2rem
-            border: 6px solid
-            text-transform: uppercase
-            border-radius: 50px
-            padding: 0.8rem 0.5rem 0.6rem 0.5rem
-            background: transparentize($st-black, 0.1)
-            z-index: 10
-            &.glow
-                filter: url(#blur)
-                pointer-events: none
-                background: none
-            @media(max-width: 667px)
-                width: 240px
 </style>

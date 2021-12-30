@@ -45,6 +45,7 @@ export default {
     width: 100vh
     max-width: 900px
     position: absolute
+    z-index: 101
     @media (max-width: 700px)
       width: 80vw
   .path

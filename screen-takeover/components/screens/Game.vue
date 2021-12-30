@@ -3,16 +3,18 @@
     ModulesMiniMap(v-if='view === "question"')
     header
         transition(name='fade') 
-            .start-title(v-if='view === "start"')
+            .start-title(v-if='view === "start"', key='A')
                 img(src='/img/title.png')
-            .intro-title(v-if='view === "intro"')
+            .intro-title(v-if='view === "intro"', key='B')
                 h1 How to Play
-            .select-title(v-if='view === "select"')
+            .select-title(v-if='view === "select"', key='C')
                 h1 Choose Your Category
             .question-title(
                 v-if='view === "question"',
-                :class='currentCategory'
+                :class='currentCategory',
+                key='D'
             )
+                h4 category
                 h1 {{ category }}
     section(:class='currentCategory')
         transition(name='fade') 
@@ -30,8 +32,8 @@ export default {
     mixins: [animations],
     mounted() {
         this.fadeIn('game-screen')
-        this.setStartScreen()
-        this.playStartScreen()
+        this.setStart()
+        this.playStart()
     },
     computed: {
         ...mapGetters(['category']),
@@ -54,10 +56,10 @@ export default {
             }
             if (view === 'question') {
                 this.$nextTick(() => {
-                    this.setQuestionScreen(this.currentCategory)
+                    this.setQuestion(this.currentCategory)
                     this.setScreens()
                     this.playFlashes()
-                    this.playQuestionScreen()
+                    this.playQuestion()
                 })
             }
         },
@@ -80,20 +82,30 @@ export default {
     color: white
     header
         @include flex-center
+        align-items: flex-start
         width: 100vw
         height: 100%
         background: linear-gradient(to bottom, rgb(0 0 0 / 50%) 75%,rgb(0 0 0 / 0%) 100%)
         .start-title
             img
-                max-height: 18vh
-                margin-top: -2.5vh
+                max-height: 19vh
+                margin-top: 2vh
                 margin-right: -10px
         .intro-title, .select-title, .question-title
             @include flex-center
+            position: absolute
             height: 100%
+            width: 100vw
             max-height: 60px
+            margin-top: 10vh
+            h4
+                @include x-font
+                font-size: 1.65rem
+                margin-top: -5.5rem
+                text-transform: uppercase
             h1
                 position: absolute
+                margin-top: 0.35rem
                 font-size: 3rem
                 letter-spacing: 0.25rem
                 text-transform: uppercase
@@ -116,6 +128,9 @@ export default {
                     text-shadow: 0px 0px 14px rgb(0 0 0 / 100%), 0px 0px 40px rgb(31 105 255 / 75%)
         .select-title
             margin-top: 2rem
+        .intro-title, .question-title
+            h1
+                font-size: 3.35rem
     section
         width: 100vw
     footer
@@ -126,6 +141,5 @@ export default {
         background: linear-gradient(to top, rgb(0 0 0 / 30%) 75%,rgb(0 0 0 / 05%) 100%)
     &.select
         header
-            align-items: flex-start
             background: linear-gradient(to bottom, rgb(0 0 0 / 25%) 75%,rgb(0 0 0 / 0%) 100%)
 </style>

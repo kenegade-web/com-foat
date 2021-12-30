@@ -4,8 +4,12 @@
         .question {{ currentQuestion.text }}
         .options
             .option(v-for='(option, id) in currentQuestion.options')
-                span(:id='`id-${id}`') {{ data.letterArray[id] }}
+                span(:id='`id-${id}`') {{ answers[id] }}
                 span {{ option }}
+    .result {{ currentQuestion.result }}
+    .fact
+        h4 {{ questions[currentCategory].facttitle }}
+        h1 {{ questions[currentCategory].facts[(Math.random() * 4) | 0] }}
 </template>
 
 <script>
@@ -13,7 +17,13 @@ import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
         ...mapGetters({}),
-        ...mapState(['data', 'currentCategory', 'currentQuestion']),
+        ...mapState([
+            'questions',
+            'answers',
+            'currentCategory',
+            'currentQuestion',
+            'result',
+        ]),
     },
     mounted() {
         this.$store.dispatch('handleQuestion')
@@ -77,6 +87,30 @@ export default {
                         margin-left: 5%
                     &:nth-child(2)
                         width: 85%
+    .result, .fact
+        position: absolute
+        display: flex
+        justify-content: center
+        align-items: center
+        width: 100%
+        height: 100%
+        max-width: 800px
+        max-height: 333px
+        padding: 1rem 2rem
+        text-align: center
+        text-transform: uppercase
+        line-height: 1.25
+        text-shadow: 2px 8px 10px rgb(0 0 0 / 100%), 0 6px 18px rgb(255 255 255 / 55%)
+        opacity: 0
+        z-index: 90
+    .fact
+        flex-direction: column
+        text-shadow: 2px 8px 12px rgb(0 0 0 / 75%), 0 6px 120px rgb(255 255 255 / 75%)
+        h4
+            font-size: 3.5rem
+            margin: 0.5rem 0
+        h1
+            @include x-font
 .category-1
     .option
         span:nth-child(1)
