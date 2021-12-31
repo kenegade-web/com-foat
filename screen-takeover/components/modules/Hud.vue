@@ -1,7 +1,7 @@
 <template lang="pug">
 .hud-screen
     .button.start(v-if='view === "start"')
-        button(@click='handleView("intro")', :disabled='freeze') take the screens
+        button(@click='handleView("intro")') take the screens
         button.glow take the screens
     .button.howto(v-if='view === "intro"')
         button(@click='handleView("select")', :disabled='freeze') take the screens
@@ -25,17 +25,17 @@
 </template>
 
 <script>
-import { mapState, mapGetters } from 'vuex'
+import { mapState } from 'vuex'
 import { animations } from '@/assets/js'
 export default {
     mixins: [animations],
     computed: {
-        ...mapGetters({}),
         ...mapState([
             'view',
             'questions',
             'answers',
             'categories',
+            'currentScreen',
             'currentCategory',
             'currentQuestion',
             'currentLevel',
@@ -55,11 +55,14 @@ export default {
                 this.playCorrect(
                     el,
                     this.currentCategory,
-                    this.currentLevel,
-                    this.levelProgress
+                    this.currentCategory[this.currentCategory.length - 1],
+                    this.currentLevel
                 )
                 console.log('correct')
                 this.$store.commit('handleAnswer')
+                setTimeout(() => {
+                    this.$store.commit('handleQuestion')
+                }, 6000)
             }
 
             // // Incorrect
@@ -68,11 +71,14 @@ export default {
                 this.playIncorrect(
                     el,
                     this.currentCategory,
-                    this.currentLevel,
-                    this.levelProgress
+                    this.currentCategory[this.currentCategory.length - 1],
+                    this.currentLevel
                 )
                 console.log('incorrect')
                 this.$store.commit('handleAnswer')
+                setTimeout(() => {
+                    this.$store.commit('handleQuestion')
+                }, 6000)
             }
         },
         handleView(val) {
@@ -87,6 +93,7 @@ export default {
         },
         handleNext() {
             this.playNext()
+            this.$store.commit('handleQuestion')
         },
     },
 }

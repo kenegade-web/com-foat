@@ -5,9 +5,14 @@
 </template>
 
 <script>
+import { animations } from '@/assets/js'
 import { mapState, mapGetters } from 'vuex'
 export default {
+    mixins: [animations],
     computed: { ...mapGetters({}), ...mapState([]) },
+    mounted() {
+        this.fadeIn('minimap-module')
+    },
 }
 </script>
 

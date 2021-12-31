@@ -59,7 +59,7 @@ export default {
                     this.setQuestion(this.currentCategory)
                     this.setScreens()
                     this.playFlashes()
-                    this.playQuestion()
+                    this.playQuestion(this.currentCategory)
                 })
             }
         },

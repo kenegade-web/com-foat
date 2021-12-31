@@ -22,24 +22,16 @@ export default {
             'answers',
             'currentCategory',
             'currentQuestion',
+            'truefalse',
             'result',
         ]),
     },
     mounted() {
         this.$store.dispatch('handleQuestion')
-        this.trueFalse()
-    },
-    data() {
-        return {
-            truefalse: false,
-        }
     },
     methods: {
         handleView(val) {
             this.$store.commit('handleView', val)
-        },
-        trueFalse() {
-            this.currentQuestion.options.length <= 2 && (this.truefalse = true)
         },
     },
 }
@@ -49,6 +41,10 @@ export default {
 .question-module
     @include full
     @include flex-center
+    width: 90vh
+    height: 45vh
+    font-size: 1.8rem
+    letter-spacing: -0.015em
     .questions
         position: absolute
         display: flex
@@ -62,6 +58,7 @@ export default {
         height: 100%
         max-width: 800px
         max-height: 333px
+        padding: 0.5rem 0 0 0.25rem
         opacity: 1
         z-index: 90
         &.truefalse
@@ -127,4 +124,16 @@ export default {
     .option
         span:nth-child(1)
             color: $x-blue
+
+.question-module
+    @media (max-height: 800px)
+        font-size: 1.6rem
+    @media (max-height: 700px)
+        font-size: 1.4rem
+    @media (max-height: 600px)
+        font-size: 1.2rem
+    @media (max-width: 700px)
+        font-size: 1.6rem
+    @media (max-width: 600px)
+        font-size: 1.2rem
 </style>
