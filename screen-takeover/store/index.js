@@ -7,11 +7,17 @@ export const state = () => ({
   categories: data.categories,
   view: 'start',
   currentCategory: '',
+  categoryId: [
+    'category-1',
+    'category-2',
+    'category-3',
+    'category-4',
+],
   colors: ['#ffaa00', '#00bb5d', '#e64f00', '#1f69ff'],
   currentQuestion: {},
   currentLevel: 0,
   currentScore: 0,
-  currentScreen: 1,
+  screenOrder: [],
   correctQuestions: 0,
   levels: ['easy', 'medium', 'hard'],
   levelProgress: 0,
@@ -69,7 +75,22 @@ randomizeIndex(state) {
       case 'select':
         state.view = val
         break
-      case 'category':
+      case 'next-category':
+        state.currentCategory = `category-${state.currentCategory[state.currentCategory.length - 1 + 1]}`
+        break
+      case 'category-1':
+        state.currentCategory = val
+        state.view = 'question'
+        break
+      case 'category-2':
+        state.currentCategory = val
+        state.view = 'question'
+        break
+      case 'category-3':
+        state.currentCategory = val
+        state.view = 'question'
+        break
+      case 'category-4':
         state.currentCategory = val
         state.view = 'question'
         break
@@ -77,6 +98,12 @@ randomizeIndex(state) {
   },
   handleFact(state, val) {
     state.fact = val
+  },
+  handleOrder(state, val) {
+    state.screenOrder = val
+  },
+  handleNext(state) {
+    state.currentCategory = `category-${state.screenOrder[state.screenOrder.indexOf(+state.currentCategory[state.currentCategory.length - 1]) + 1]}`
   },
   handleRestart(state) {},
   handleFreeze(state, val) {

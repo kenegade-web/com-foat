@@ -25,9 +25,9 @@ import { mapState } from 'vuex'
 import { animations } from '@/assets/js'
 export default {
     mixins: [animations],
-    mounted() {},
     computed: {
         ...mapState(['view', 'currentCategory']),
+        // TODO : FIX ORDER ONLY AFTER SELECT NOT WHEN CAT CHANGE
         order() {
             return this.currentCategory === 'category-1'
                 ? this.order1
@@ -39,6 +39,9 @@ export default {
                 ? this.order4
                 : this.order1
         },
+    },
+    mounted() {
+        this.$store.commit('handleOrder', this.order)
     },
     data() {
         return {

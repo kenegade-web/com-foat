@@ -35,7 +35,6 @@ export default {
             'questions',
             'answers',
             'categories',
-            'currentScreen',
             'currentCategory',
             'currentQuestion',
             'currentLevel',
@@ -81,8 +80,15 @@ export default {
                 }, 6000)
             }
         },
+        handleNext() {
+            this.playNext()
+            this.$store.commit('handleQuestion')
+            setTimeout(() => {
+                this.$store.commit('handleNext')
+            }, 1350)
+        },
         handleView(val) {
-            if (this.view === 'select' && val.includes('category')) {
+            if (this.view === 'select' && val.startsWith('category')) {
                 this.spinCircle(val)
                 setTimeout(() => {
                     this.$store.commit('handleView', val)
@@ -90,10 +96,6 @@ export default {
             } else {
                 this.$store.commit('handleView', val)
             }
-        },
-        handleNext() {
-            this.playNext()
-            this.$store.commit('handleQuestion')
         },
     },
 }
