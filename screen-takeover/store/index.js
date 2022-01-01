@@ -17,7 +17,7 @@ export const state = () => ({
   currentQuestion: {},
   currentLevel: 0,
   currentScore: 0,
-  screenOrder: [],
+  order: [1, 2, 3, 4, 5, 6],
   correctQuestions: 0,
   levels: ['easy', 'medium', 'hard'],
   levelProgress: 0,
@@ -56,9 +56,32 @@ handleAnswer(state) {
   state.correctQuestions++
   state.levelProgress === 3 && (state.fact = true)
 },
-    handleProgress(state) {
-      
-    },
+handleProgress(state) {
+  if (
+      state.currentLevel === 3 &&
+      state.levelProgress < 3 &&
+      !state.categoryIncomplete.includes(
+          state.categories.indexOf(state.currentCategory) + 1
+      )
+  ) {
+      state.categoryIncomplete = [
+          ...state.categoryIncomplete,
+          state.categories.indexOf(state.currentCategory) + 1,
+      ]
+  } else if (
+      state.currentLevel === 3 &&
+      state.levelProgress === 3 &&
+      !state.categoryComplete.includes(
+          state.categories.indexOf(state.currentCategory) + 1
+      )
+  ) {
+      state.categoryComplete = [
+          ...state.categoryComplete,
+          state.categories.indexOf(state.currentCategory) + 1,
+      ]
+  }
+  state.levelProgress < 3 ? state.levelProgress++ : (state.levelProgress = 0)
+},
 randomizeIndex(state) {
   let questionSet =
       state.questions[state.currentCategory][state.levels[state.currentLevel]]
@@ -80,18 +103,22 @@ randomizeIndex(state) {
         break
       case 'category-1':
         state.currentCategory = val
+        this.commit('handleOrder')
         state.view = 'question'
         break
       case 'category-2':
         state.currentCategory = val
+        this.commit('handleOrder')
         state.view = 'question'
         break
       case 'category-3':
         state.currentCategory = val
+        this.commit('handleOrder')
         state.view = 'question'
         break
       case 'category-4':
         state.currentCategory = val
+        this.commit('handleOrder')
         state.view = 'question'
         break
     }
@@ -99,11 +126,19 @@ randomizeIndex(state) {
   handleFact(state, val) {
     state.fact = val
   },
-  handleOrder(state, val) {
-    state.screenOrder = val
+  handleOrder(state) {
+    state.order = state.currentCategory === 'category-1'
+                ? [1, 2, 3, 4, 5, 6]
+                : state.currentCategory === 'category-2'
+                ? [2, 3, 4, 1, 5, 6]
+                : state.currentCategory === 'category-3'
+                ? [3, 4, 1, 2, 5, 6]
+                : state.currentCategory === 'category-4'
+                ? [4, 1, 2, 3, 5, 6]
+                : [1, 2, 3, 4, 5, 6]
   },
   handleNext(state) {
-    state.currentCategory = `category-${state.screenOrder[state.screenOrder.indexOf(+state.currentCategory[state.currentCategory.length - 1]) + 1]}`
+    state.currentCategory = `category-${state.order[state.order.indexOf(+state.currentCategory[state.currentCategory.length - 1]) + 1]}`
   },
   handleRestart(state) {},
   handleFreeze(state, val) {

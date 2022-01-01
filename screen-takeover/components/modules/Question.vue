@@ -6,7 +6,9 @@
             .option(v-for='(option, id) in currentQuestion.options')
                 span(:id='`id-${id}`') {{ answers[id] }}
                 span {{ option }}
-    .result {{ currentQuestion.result }}
+    .result
+        span {{ currentQuestion.result }}
+        .progress
     .fact
         h4 {{ questions[currentCategory].facttitle }}
         h1 {{ questions[currentCategory].facts[(Math.random() * 4) | 0] }}
@@ -49,7 +51,8 @@ export default {
         position: absolute
         display: flex
         flex-direction: column
-        justify-content: flex-start
+        justify-content: center
+        // justify-content: flex-start
         align-items: center
         text-transform: uppercase
         line-height: 1.25
@@ -61,8 +64,8 @@ export default {
         padding: 0.5rem 0 0 0.25rem
         opacity: 1
         z-index: 90
-        &.truefalse
-            justify-content: flex-end
+        // &.truefalse
+        //     justify-content: flex-end
         .question
             padding: 1rem 1rem 0.5rem 1rem
             width: 100%
@@ -72,7 +75,6 @@ export default {
             display: flex
             flex-wrap: wrap
             width: 100%
-            height: 40%
             .option
                 display: flex
                 flex: 50%
@@ -100,6 +102,12 @@ export default {
         text-shadow: 2px 8px 10px rgb(0 0 0 / 100%), 0 6px 18px rgb(255 255 255 / 55%)
         opacity: 0
         z-index: 90
+    .result
+        flex-direction: column
+        .progress
+            width: 0%
+            height: 6px
+            margin: 2.5rem auto 0 auto
     .fact
         flex-direction: column
         text-shadow: 2px 8px 12px rgb(0 0 0 / 75%), 0 6px 120px rgb(255 255 255 / 75%)
@@ -108,22 +116,31 @@ export default {
             margin: 0.5rem 0
         h1
             @include x-font
+
 .category-1
     .option
         span:nth-child(1)
             color: $x-yellow
+    .progress
+        background-color: $x-yellow
 .category-2
     .option
         span:nth-child(1)
             color: $x-green
+    .progress
+        background-color: $x-green
 .category-3
     .option
         span:nth-child(1)
             color: $x-orange
+    .progress
+        background-color: $x-orange
 .category-4
     .option
         span:nth-child(1)
             color: $x-blue
+    .progress
+        background-color: $x-blue
 
 .question-module
     @media (max-height: 800px)

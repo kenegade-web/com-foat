@@ -8,12 +8,12 @@ const wrong = '#ff0b0b'
 // screens
 const view = '.view'
 const screen = '.screen'
-const v1 = '.view1 .screen'
-const v2 = '.view2 .screen'
-const v3 = '.view3 .screen'
-const v4 = '.view4 .screen'
-const v5 = '.view5 .screen'
-const v6 = '.view6 .screen'
+const v1 = '.view:nth-of-type(1) .screen'
+const v2 = '.view:nth-of-type(2) .screen'
+const v3 = '.view:nth-of-type(3) .screen'
+const v4 = '.view:nth-of-type(4) .screen'
+const v5 = '.view:nth-of-type(5) .screen'
+const v6 = '.view:nth-of-type(6) .screen'
 const s1 = '.screen1'
 const s2 = '.screen2'
 const s3 = '.screen3'
@@ -70,6 +70,7 @@ const card3 = '.card3'
 // question
 const question = '.questions'
 const result = '.result'
+const progress = '.result .progress'
 const fact = '.fact'
 //background
 const bgStart = '.bg-start'
@@ -277,10 +278,11 @@ export const animations = {
 			gsap.set(question, {
 				opacity: 1,
 			})
-			// set fake view to last color in array
-			gsap.set(`.view6 .screen .path`, {
+			// set fake view to last color in array // NOT WORKING ie:order
+			gsap.set(`${v6} .path`, {
 				stroke: arr[arr.length - 1],
 			})
+			//
 			gsap.set(glow, {
 				filter: 'url(#blur)'
 			})
@@ -300,7 +302,7 @@ export const animations = {
 		playQuestion(val) {
 			this.handleFreeze(true)
 			const tl = gsap.timeline({onComplete: () => this.handleFreeze(false)})
-			.add((() => this.spinScreens(val)), '<')
+			.add((() => this.spinScreens('60')), '<')
 			tl.to(question, {
 				opacity: 1,
 				duration: 2,
@@ -346,6 +348,7 @@ export const animations = {
 				duration: 0.5,
 			}, '+=3')
 			.add((() => this.hudOpen()), '-=0.5')
+			gsap.set(hudButton,{clearProps: 'all'})
 			
 		},
 		playCorrect(val, category, view, level) {
@@ -387,7 +390,13 @@ export const animations = {
 					rotateZ: Math.floor(Math.random() * (5 - -5 + 1)) + -5,
 					ease: CustomEase.create('custom', bounce),
 					duration: 1,
-				}, '+=1.75')
+				}, '+=2.5')
+				.to(progress, {
+					width: '60%',
+					duration: 3.5,
+					ease: 'sine.out',
+				}, '-=4')
+				.set(progress, {clearProps: 'all'})
 				.to(`.${category} .view${view} .screen${level + 1}`, {
 					scale: 1,
 					y: 0,
@@ -456,10 +465,10 @@ export const animations = {
 						gsap.to(nextButton, {
 							y: '-35vh',
 							opacity: 1,
-							duration: 0.5,
+							duration: 1,
 							delay: 0.5,
 						})
-					}, 7000)
+					}, 7600)
 
 					}
 		},
@@ -502,7 +511,13 @@ export const animations = {
 					rotateZ: Math.floor(Math.random() * (5 - -5 + 1)) + -5,
 					ease: CustomEase.create('custom', bounce),
 					duration: 1,
-				}, '+=1.75')
+				}, '+=2.5')
+				.to(progress, {
+					width: '60%',
+					duration: 3.5,
+					ease: 'sine.out',
+				}, '-=4')
+				.set(progress, {clearProps: 'all'})
 				.to(`.${category} .view${view} .screen${level + 1}`, {
 					scale: 1,
 					y: 0,
@@ -571,10 +586,10 @@ export const animations = {
 						gsap.to(nextButton, {
 							y: '-35vh',
 							opacity: 1,
-							duration: 0.5,
+							duration: 1,
 							delay: 0.5,
 						})
-					}, 7000)
+					}, 7600)
 
 					}
 		},
@@ -703,7 +718,7 @@ export const animations = {
 			tl.to(hud, {
 				y: 0,
 				duration: 0.5,
-				ease: 'sine.inOut'
+				ease: 'sine.out'
 			})
 		},
 		hudClose() {
@@ -711,7 +726,7 @@ export const animations = {
 			tl.to(hud, {
 				y: '100%',
 				duration: 0.5,
-				ease: 'sine.inOut'
+				ease: 'sine.in'
 			})
 		},
 		spinScreens(val) {

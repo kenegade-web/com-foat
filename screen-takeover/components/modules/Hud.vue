@@ -59,6 +59,7 @@ export default {
                 )
                 console.log('correct')
                 this.$store.commit('handleAnswer')
+                this.$store.commit('handleFact', true)
                 setTimeout(() => {
                     this.$store.commit('handleQuestion')
                 }, 6000)
@@ -74,10 +75,13 @@ export default {
                     this.currentLevel
                 )
                 console.log('incorrect')
-                this.$store.commit('handleAnswer')
+                this.$store.commit('handleFact', true)
                 setTimeout(() => {
                     this.$store.commit('handleQuestion')
                 }, 6000)
+            }
+            if (this.currentLevel === 3) {
+                this.$store.commit('handleProgress')
             }
         },
         handleNext() {
@@ -85,6 +89,8 @@ export default {
             this.$store.commit('handleQuestion')
             setTimeout(() => {
                 this.$store.commit('handleNext')
+
+                this.$store.commit('handleFact', false)
             }, 1350)
         },
         handleView(val) {
@@ -123,9 +129,9 @@ export default {
         align-items: center
         &.letter
             max-width: 240px
+            font-size: 1.8rem
+            padding: 0.6rem 0.5rem 0.2rem 0.5rem
             button
-                padding: 0.8rem 2rem 0.3rem 2rem
-                font-size: 2rem
                 width: 220px
             &.category-1
                 button
@@ -141,32 +147,24 @@ export default {
                     border-color: $x-blue
         &.start
             button
-                width: 400px
-                padding: 0.9rem 2.5rem 0.5rem 2.5rem
-                font-size: 2rem
+                width: 330px
                 color: white
                 border-color: $x-yellow
                 background: transparentize($st-black, 0.35)
         &.howto
             button
-                width: 400px
-                padding: 0.9rem 2.5rem 0.5rem 2.5rem
-                font-size: 2rem
+                width: 330px
                 background: transparentize($st-black, 0.35)
         &.select
             button
                 color: white
-                font-size: 1.4rem
-                padding: 0.7rem 0.5rem 0.4rem 0.5rem
                 border-color: white
         &.next
             opacity: 0
             display: none
             max-width: 100%
             button
-                width: 400px
-                padding: 0.9rem 2.5rem 0.5rem 2.5rem
-                font-size: 2rem
+                width: 320px
         @media(max-width: 600px)
             max-width: 200px
 </style>
