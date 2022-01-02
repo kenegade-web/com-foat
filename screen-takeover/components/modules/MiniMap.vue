@@ -9,9 +9,11 @@ import { animations } from '@/assets/js'
 import { mapState, mapGetters } from 'vuex'
 export default {
     mixins: [animations],
-    computed: { ...mapGetters({}), ...mapState([]) },
+    computed: { ...mapGetters({ colors: 'colorOrder' }), ...mapState([]) },
     mounted() {
-        this.fadeIn('minimap-module')
+        this.setMap(this.colors)
+        this.fadeInMap()
+        this.playMap()
     },
 }
 </script>
@@ -28,7 +30,7 @@ export default {
         width: 100%
         height: 100%
         svg path
-            fill: white
+            fill: $st-light
         .glow
             filter: url(#blur2)
 </style>

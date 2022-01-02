@@ -1,5 +1,11 @@
 <template lang='pug'>
 .game-screen(:class='view')
+    .stats
+        p score: {{ currentScore }}
+        p category: {{ currentCategory[currentCategory.length - 1] }}
+        p level: {{ currentLevel }}
+        p complete: {{ categoryComplete + "" }}
+        p incomplete: {{ categoryIncomplete + "" }}
     ModulesMiniMap(v-if='view === "question"')
     header
         transition(name='fade') 
@@ -37,21 +43,28 @@ export default {
     },
     computed: {
         ...mapGetters(['category']),
-        ...mapState(['view', 'currentCategory']),
+        ...mapState([
+            'view',
+            'currentCategory',
+            'currentLevel',
+            'currentScore',
+            'categoryComplete',
+            'categoryIncomplete',
+        ]),
     },
     watch: {
         view(view) {
             this.spinCircle('90')
-            if (view === 'select') {
-                this.$nextTick(() => {
-                    this.setSelect()
-                    this.playSelect()
-                })
-            }
             if (view === 'intro') {
                 this.$nextTick(() => {
                     this.setHowTo()
                     this.playHowTo()
+                })
+            }
+            if (view === 'select') {
+                this.$nextTick(() => {
+                    this.setSelect()
+                    this.playSelect()
                 })
             }
             if (view === 'question') {
@@ -60,6 +73,11 @@ export default {
                     this.setScreens()
                     this.playFlashes()
                     this.playQuestion(this.currentCategory)
+                })
+            }
+            if (view === 'end') {
+                this.$nextTick(() => {
+                    console.log('endgame')
                 })
             }
         },
@@ -142,4 +160,13 @@ export default {
     &.select
         header
             background: linear-gradient(to bottom, rgb(0 0 0 / 25%) 75%,rgb(0 0 0 / 0%) 100%)
+// dev
+.stats
+    position: absolute
+    top: 0
+    left: 0
+    text-transform: uppercase
+    font-size: 1rem
+    text-align: left
+    padding: 0.2rem 0.4rem
 </style>

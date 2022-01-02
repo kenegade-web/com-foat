@@ -7,12 +7,7 @@ export const state = () => ({
   categories: data.categories,
   view: 'start',
   currentCategory: '',
-  categoryId: [
-    'category-1',
-    'category-2',
-    'category-3',
-    'category-4',
-],
+  categoryId: ['category-1', 'category-2', 'category-3', 'category-4'],
   colors: ['#ffaa00', '#00bb5d', '#e64f00', '#1f69ff'],
   currentQuestion: {},
   currentLevel: 0,
@@ -25,120 +20,144 @@ export const state = () => ({
   categoryIncomplete: [],
   truefalse: false,
   fact: false,
+  win: false,
   randomIndex: 0,
-  freeze: false,
+  freeze: true,
 })
 
 export const getters = {
   category: (state) => {
-    return state.categories[state.currentCategory[state.currentCategory.length - 1] - 1]
+    return state.categories[
+      state.currentCategory[state.currentCategory.length - 1] - 1
+    ]
+  },
+  colorOrder: (state) => {
+    let arr = []
+    state.order.slice(0,4).forEach((n) => arr.push(state.colors[n - 1]))
+    return arr
   }
 }
 
 export const mutations = {
   handleQuestion(state) {
     if (state.currentLevel < 3) {
-        state.currentQuestion =
-            state.questions[state.currentCategory][
-                state.levels[state.currentLevel]
-            ][state.randomIndex]
-        state.currentLevel++
+      state.currentQuestion =
+        state.questions[state.currentCategory][
+          state.levels[state.currentLevel]
+        ][state.randomIndex]
+      state.currentLevel++
     } else {
-        state.currentLevel = 0
-        state.levelProgress = 0
+      state.currentLevel = 0
+      state.levelProgress = 0
     }
-    //
-    state.currentQuestion.options.length <= 2 ? state.truefalse = true : state.truefalse = false
-},
-handleAnswer(state) {
-  state.currentScore += 30
-  state.levelProgress < 3 ? state.levelProgress++ : (state.levelProgress = 0)
-  state.correctQuestions++
-  state.levelProgress === 3 && (state.fact = true)
-},
-handleProgress(state) {
-  if (
+    // add truefalse class for question layout
+    state.currentQuestion.options.length <= 2
+      ? (state.truefalse = true)
+      : (state.truefalse = false)
+  },
+  handleCorrect(state) {
+    // handleAnswer only called if correct
+    state.currentScore += 20
+    state.levelProgress < 3 ? state.levelProgress++ : (state.levelProgress = 0)
+    state.correctQuestions++
+    // bonus
+    state.levelProgress === 3 &&
+      state.correctQuestions === 3 &&
+      (state.currentScore += 15)
+  },
+  handleProgress(state) {
+    // if last question in category & not all correct & category has not been completed
+    if (
       state.currentLevel === 3 &&
       state.levelProgress < 3 &&
       !state.categoryIncomplete.includes(
-          state.categories.indexOf(state.currentCategory) + 1
+        state.categoryId.indexOf(state.currentCategory) + 1
       )
-  ) {
+    ) {
+      // add to incomplete
       state.categoryIncomplete = [
-          ...state.categoryIncomplete,
-          state.categories.indexOf(state.currentCategory) + 1,
+        ...state.categoryIncomplete,
+        state.categoryId.indexOf(state.currentCategory) + 1,
       ]
-  } else if (
+    }
+    // if last question in category & all correct & category has not been completed
+    else if (
       state.currentLevel === 3 &&
       state.levelProgress === 3 &&
       !state.categoryComplete.includes(
-          state.categories.indexOf(state.currentCategory) + 1
+        state.categoryId.indexOf(state.currentCategory) + 1
       )
-  ) {
+    ) {
+      // add to complete
       state.categoryComplete = [
-          ...state.categoryComplete,
-          state.categories.indexOf(state.currentCategory) + 1,
+        ...state.categoryComplete,
+        state.categoryId.indexOf(state.currentCategory) + 1,
       ]
-  }
-  state.levelProgress < 3 ? state.levelProgress++ : (state.levelProgress = 0)
-},
-randomizeIndex(state) {
-  let questionSet =
+    }
+    // if all categories complete
+    if (
+      [...state.categoryComplete, ...state.categoryIncomplete].length === 4 &&
+      state.categoryComplete.length() === 4
+    ) {
+      state.win = true
+    }
+    // if all categories incomplete
+    if (
+      [...state.categoryComplete, ...state.categoryIncomplete].length === 4 &&
+      state.categoryComplete.length() !== 4
+    ) {
+    }
+    // reset level progress
+    state.levelProgress < 3 ? state.levelProgress++ : (state.levelProgress = 0)
+  },
+  handleOrder(state) {
+    state.order =
+      state.currentCategory === 'category-1'
+        ? [1, 2, 3, 4, 5, 6]
+        : state.currentCategory === 'category-2'
+        ? [2, 3, 4, 1, 5, 6]
+        : state.currentCategory === 'category-3'
+        ? [3, 4, 1, 2, 5, 6]
+        : state.currentCategory === 'category-4'
+        ? [4, 1, 2, 3, 5, 6]
+        : [1, 2, 3, 4, 5, 6]
+  },
+  handleNext(state) {
+    // current order [ find index of current category in current order ( last letter of current category string converted to number ) ]
+    state.currentCategory = `category-${
+      state.order[
+        state.order.indexOf(
+          +state.currentCategory[state.currentCategory.length - 1]
+        ) + 1
+      ]
+    }`
+    // reset level
+    state.currentLevel = 0
+  },
+  randomizeIndex(state) {
+    let questionSet =
       state.questions[state.currentCategory][state.levels[state.currentLevel]]
-  state.randomIndex = Math.floor(Math.random() * questionSet.length)
-},
+    state.randomIndex = Math.floor(Math.random() * questionSet.length)
+  },
   handleView(state, val) {
     switch (val) {
       case 'intro':
         state.view = val
         break
-      case 'howto':
-        state.view = val
-        break
       case 'select':
         state.view = val
         break
-      case 'next-category':
-        state.currentCategory = `category-${state.currentCategory[state.currentCategory.length - 1 + 1]}`
-        break
       case 'category-1':
-        state.currentCategory = val
-        this.commit('handleOrder')
-        state.view = 'question'
-        break
       case 'category-2':
-        state.currentCategory = val
-        this.commit('handleOrder')
-        state.view = 'question'
-        break
       case 'category-3':
-        state.currentCategory = val
-        this.commit('handleOrder')
-        state.view = 'question'
-        break
       case 'category-4':
         state.currentCategory = val
-        this.commit('handleOrder')
         state.view = 'question'
         break
     }
   },
   handleFact(state, val) {
     state.fact = val
-  },
-  handleOrder(state) {
-    state.order = state.currentCategory === 'category-1'
-                ? [1, 2, 3, 4, 5, 6]
-                : state.currentCategory === 'category-2'
-                ? [2, 3, 4, 1, 5, 6]
-                : state.currentCategory === 'category-3'
-                ? [3, 4, 1, 2, 5, 6]
-                : state.currentCategory === 'category-4'
-                ? [4, 1, 2, 3, 5, 6]
-                : [1, 2, 3, 4, 5, 6]
-  },
-  handleNext(state) {
-    state.currentCategory = `category-${state.order[state.order.indexOf(+state.currentCategory[state.currentCategory.length - 1]) + 1]}`
   },
   handleRestart(state) {},
   handleFreeze(state, val) {
@@ -150,5 +169,5 @@ export const actions = {
   handleQuestion: ({ commit }) => {
     commit('randomizeIndex')
     commit('handleQuestion')
-},
+  },
 }

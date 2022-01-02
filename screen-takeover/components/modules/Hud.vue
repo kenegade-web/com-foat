@@ -1,7 +1,7 @@
 <template lang="pug">
 .hud-screen
     .button.start(v-if='view === "start"')
-        button(@click='handleView("intro")') take the screens
+        button(@click='handleView("intro")', :disabled='freeze') take the screens
         button.glow take the screens
     .button.howto(v-if='view === "intro"')
         button(@click='handleView("select")', :disabled='freeze') take the screens
@@ -57,15 +57,13 @@ export default {
                     this.currentCategory[this.currentCategory.length - 1],
                     this.currentLevel
                 )
-                console.log('correct')
                 this.$store.commit('handleAnswer')
-                this.$store.commit('handleFact', true)
                 setTimeout(() => {
                     this.$store.commit('handleQuestion')
                 }, 6000)
             }
 
-            // // Incorrect
+            // Incorrect
             if (id !== this.currentQuestion.correct + '') {
                 // animate incorrect / drop / next / result / fact
                 this.playIncorrect(
@@ -74,30 +72,30 @@ export default {
                     this.currentCategory[this.currentCategory.length - 1],
                     this.currentLevel
                 )
-                console.log('incorrect')
-                this.$store.commit('handleFact', true)
                 setTimeout(() => {
                     this.$store.commit('handleQuestion')
                 }, 6000)
             }
+            // Last Question in Category
             if (this.currentLevel === 3) {
                 this.$store.commit('handleProgress')
+                this.$store.commit('handleFact', true)
             }
         },
         handleNext() {
             this.playNext()
             this.$store.commit('handleQuestion')
+            this.fadeOutIn('question-title')
             setTimeout(() => {
                 this.$store.commit('handleNext')
-
-                this.$store.commit('handleFact', false)
             }, 1350)
         },
         handleView(val) {
-            if (this.view === 'select' && val.startsWith('category')) {
+            if (this.view === 'select') {
                 this.spinCircle(val)
                 setTimeout(() => {
                     this.$store.commit('handleView', val)
+                    this.$store.commit('handleOrder')
                 }, 1350)
             } else {
                 this.$store.commit('handleView', val)
@@ -150,11 +148,11 @@ export default {
                 width: 330px
                 color: white
                 border-color: $x-yellow
-                background: transparentize($st-black, 0.35)
+                background: transparentize($st-dark, 0.35)
         &.howto
             button
                 width: 330px
-                background: transparentize($st-black, 0.35)
+                background: transparentize($st-dark, 0.35)
         &.select
             button
                 color: white

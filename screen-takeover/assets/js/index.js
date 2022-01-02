@@ -59,8 +59,6 @@ const hudButtonOnly = '.hud-screen .button button:not(.glow)'
 const hudButtonGlow = '.hud-screen .button button.glow'
 const letterButton = '.hud-screen .button.letter'
 const nextButton = '.hud-screen .button.next'
-// lights
-const flashes = '.flashes path'
 // howto
 const steps = '.steps'
 const card = '.card'
@@ -75,6 +73,27 @@ const fact = '.fact'
 //background
 const bgStart = '.bg-start'
 const bgSelect = '.bg-select'
+//map
+const map = '.minimap-module .map'
+const mapGlow = '.minimap .glow path'
+const mapCenter = '.map svg .center path'
+const m1 = '.minimap .map1 path'
+const m2 = '.minimap .map2 path'
+const m3 = '.minimap .map3 path'
+const m1p1 = '.minimap .map1 path.path1'
+const m1p2 = '.minimap .map1 path.path2'
+const m1p3 = '.minimap .map1 path.path3'
+const m2p1 = '.minimap .map2 path.path1'
+const m2p2 = '.minimap .map2 path.path2'
+const m2p3 = '.minimap .map2 path.path3'
+const m3p1 = '.minimap .map3 path.path1'
+const m3p2 = '.minimap .map3 path.path2'
+const m3p3 = '.minimap .map3 path.path3'
+const m4p1 = '.minimap .map4 path.path1'
+const m4p2 = '.minimap .map4 path.path2'
+const m4p3 = '.minimap .map4 path.path3'
+// lights
+const flashes = '.flashes path'
 // ease
 const bounce = 'M0,0 C0.14,0 0.201,0.436 0.224,0.561 0.26,0.76 0.272,0.93 0.272,1 0.316,0.922 0.362,0.823 0.416,0.772 0.506,0.684 0.577,0.751 0.59,0.76 0.666,0.81 0.719,0.981 0.726,0.998 0.788,0.914 0.872,0.934 0.894,0.946 0.944,0.972 1,1.1 1,1.1'
 // ANIMATIONS
@@ -104,12 +123,8 @@ export const animations = {
 			})
 		},
 		playStart() {
-			this.handleFreeze(true)
 			this.playFlashes()
-			const tl = gsap.timeline({
-				onComplete: () => this.handleFreeze(false),
-				delay: 0.5,
-			})
+			const tl = gsap.timeline({delay: 0.5})
 			tl.to(screen, {
 				duration: 3,
 				ease: 'sine.inOut',
@@ -148,6 +163,7 @@ export const animations = {
 				duration: 1.5,
 				ease: 'bounce.out'
 			}, '-=1.25')
+			.add((() => this.handleFreeze(false)), '-=0.5')
 				},
 		// HOWTO
 		setHowTo() {
@@ -278,10 +294,7 @@ export const animations = {
 			gsap.set(question, {
 				opacity: 1,
 			})
-			// set fake view to last color in array // NOT WORKING ie:order
-			gsap.set(`${v6} .path`, {
-				stroke: arr[arr.length - 1],
-			})
+
 			//
 			gsap.set(glow, {
 				filter: 'url(#blur)'
@@ -298,6 +311,15 @@ export const animations = {
 				opacity: 0.45,
 				duration: 3
 			})
+			
+			setTimeout(() => {
+				// set fake view to last color in order
+				const lastColor = document.querySelector('.view:nth-of-type(4) .screen path')
+				gsap.set(`${v6} .path`, {
+					stroke: lastColor.style.stroke,
+				})
+			}, 5);
+			
 		},
 		playQuestion(val) {
 			this.handleFreeze(true)
@@ -339,6 +361,11 @@ export const animations = {
 		playNext() {
 			const tl = gsap.timeline()
 			tl.add(() => this.spinScreens('60'))
+			.add(() => this.spinMap('90'), '<')
+			.to(fact, {
+				opacity: 0,
+				duration: 0.25,
+			}, '<')
 			.to(nextButton, {
 				display: 'none',
 				duration: 0
@@ -348,6 +375,7 @@ export const animations = {
 				duration: 0.5,
 			}, '+=3')
 			.add((() => this.hudOpen()), '-=0.5')
+			gsap.to([v5, v6], {opacity: 0})
 			gsap.set(hudButton,{clearProps: 'all'})
 			
 		},
@@ -458,8 +486,17 @@ export const animations = {
 						opacity: 1,
 						duration: 0.5,
 					}, '<')
-					.add((() => this.hudClose()), '<')
+					.to(hud, {
+						opacity: 0,
+						duration: 0.5,
+					}, '<')
+					.add((() => this.hudClose()), '+=0.5')
+					.to(hud, {
+						opacity: 1,
+						duration: 0.5,
+					}, '+=0.5')
 					setTimeout(() => {
+						// smells
 						const next = document.querySelector('.next')
 						next.style.display = 'flex'
 						gsap.to(nextButton, {
@@ -469,7 +506,6 @@ export const animations = {
 							delay: 0.5,
 						})
 					}, 7600)
-
 					}
 		},
 		playIncorrect(val, category, view, level) {
@@ -579,8 +615,17 @@ export const animations = {
 						opacity: 1,
 						duration: 0.5,
 					}, '<')
-					.add((() => this.hudClose()), '<')
+					.to(hud, {
+						opacity: 0,
+						duration: 0.5,
+					}, '<')
+					.add((() => this.hudClose()), '+=0.5')
+					.to(hud, {
+						opacity: 1,
+						duration: 0.5,
+					}, '+=0.5')
 					setTimeout(() => {
+						// smells
 						const next = document.querySelector('.next')
 						next.style.display = 'flex'
 						gsap.to(nextButton, {
@@ -592,6 +637,34 @@ export const animations = {
 					}, 7600)
 
 					}
+		},
+		setMap(val) {
+			gsap.set(map, {
+				rotate: 90
+			})
+			gsap.set(mapCenter, {
+				fill: 'white'
+			})
+			gsap.set(mapGlow, {
+				filter: 'url(#blur)'
+			})
+			val.forEach((color, i) => {
+				gsap.set(`.map${i + 1} path`, {
+					fill: color
+				}) 
+			})
+
+		},
+		playMap() {
+			const tl = gsap.timeline()
+			tl.to(map, {
+				rotate: 0,
+				duration: 3,
+				ease: 'expo.out'
+			}, 0.75)
+		},
+		setFinale() {
+
 		},
 		// SETUP
 		setHud() {
@@ -713,6 +786,27 @@ export const animations = {
 				duration: 1
 			})
 		},
+		fadeOutIn(val) {
+			const tl = gsap.timeline()
+			tl.to(`.${val}`, {
+				opacity: 0,
+				duration: 1
+			})
+			.to(`.${val}`,{
+				opacity: 1,
+				duration: 1.75,
+				delay: 1
+			})
+		},
+		fadeInMap() {
+			gsap.fromTo(map, {
+				opacity: 0
+			}, {
+				opacity: 0.75,
+				delay: 1,
+				duration: 1
+			})
+		},
 		hudOpen() {
 			const tl = gsap.timeline()
 			tl.to(hud, {
@@ -761,7 +855,7 @@ export const animations = {
 				})
 			// else if argument is category string / category position
 			} else {
-				let obj = {'category-1': '0', 'category-2': '270', 'category-3': '540', 'category-4': '90'}
+				let obj = {'category-1': '0', 'category-2': '-=270', 'category-3': '-=360', 'category-4': '90'}
 				tl.to(circleInner, {
 					rotation: `${obj[val]}`,
 					duration: 3,
@@ -770,6 +864,14 @@ export const animations = {
 			}
 		},
 
+		spinMap(val) {
+			const tl = gsap.timeline()
+				tl.to(map, {
+					rotation: `-=${val}`,
+					duration: 3,
+					ease: 'expo.out'
+				})
+		},
 
 	// HANDLERS
 	handleFreeze(val) {

@@ -31,10 +31,10 @@ export default {
     .card
         width: 300px
         position: absolute
-        box-shadow: 0 0 60px transparentize($st-black, 0.15)
+        box-shadow: 0 0 60px transparentize($st-dark, 0.15)
 
     .path
-        fill: transparentize($st-black, 0.5)
+        fill: transparentize($st-dark, 0.5)
         stroke: white
         stroke-width: 12px
     .glow
