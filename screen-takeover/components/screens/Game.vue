@@ -4,7 +4,7 @@
     header
         transition(name='fade') 
             .start-title(v-if='view === "start"', key='a')
-                img(src='/img/title.png')
+                img(src='img/title.png')
             .intro-title(v-if='view === "intro"', key='b')
                 h1 How to Play
             .select-title(v-if='view === "select"', key='c')
@@ -17,7 +17,7 @@
                 h4 category
                 h1 {{ category }}
         .end-title(key='e')
-            img(src='/img/title.png')
+            img(src='img/title.png')
     section(:class='currentCategory')
         transition(name='fade') 
             ModulesHowTo(v-if='view === "intro"')
