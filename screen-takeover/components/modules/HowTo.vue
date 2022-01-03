@@ -2,11 +2,11 @@
 .howto-module
     .steps
         .card.card1
-            object(data='/img/step1.svg')
+            object(data='img/step1.svg')
         .card.card2
-            object(data='/img/step2.svg')
+            object(data='img/step2.svg')
         .card.card3
-            object(data='/img/step3.svg')
+            object(data='img/step3.svg')
 </template>
 
 <script>
