@@ -44,13 +44,6 @@ export default {
   
   // Build Configuration: https://go.nuxtjs.dev/config-build
   build: {
-    loaders: {
-      vue: {
-          transformAssetUrls: {
-              audio: 'src',
-          },
-      },
-  },
     postcss: {
       preset: {
         autoprefixer: {
@@ -67,7 +60,7 @@ export default {
     },
   },
   router: {
-    base: process.env.NODE_ENV === 'production' ? '/tower-takeover/game' : '/',
+    base: process.env.NODE_ENV === 'production' ? '/screen-takeover/game' : '/',
   },
   generate: {
     dir: 'game',
