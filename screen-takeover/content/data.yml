@@ -415,17 +415,17 @@ questions:
       - Switch to Xfinity Mobile for $0 with no activation or phone line access fees.
       - Xfinity Mobile prices are lower than Verizon, AT&T, and T-Mobile.
       - Xfinity Mobile costs less than other carriers, includes 5G at no additional cost, and is delivered over the most reliable network.
-  results:
-    win:
-      title: Tower Takeover
-      head: You Took Over Every Tower!
-      score: You Earned
-      score2: Miles!
-      subhead: Great job – those towers (and our competitors) can’t stand up to your mighty Xfinity Mobile knowledge.
-      button: Play Again
-    lose:
-      title: Tower Takeover
-      head:
-      score: You Earned
-      subhead: Miles! Not bad, but did you know you can earn up to 300 miles? Brush up on your XM knowledge, and see if you can take over every tower. Good luck!
-      button: Play Again
+results:
+  win:
+    title: Screen Takeover
+    head: Ultimate Screen Takeover!
+    score: You Earned
+    score2: Miles!
+    subhead: You earned 300 miles! That’s a perfect score. But with dozens of questions, it’s a new game every time. Can you go DOUBLE PERFECT?
+    button: Play Again
+  lose:
+    title: Screen Takeover
+    head: You Earned TBD Miles!
+    score: You Earned
+    subhead: When you’re on the cutting edge of entertainment and technology, it can be hard to keep up. Play again, and see if you can take over every screen!
+    button: Play Again
