@@ -34,9 +34,9 @@ export default {
         box-shadow: 0 0 60px transparentize($st-dark, 0.15)
 
     .path
-        fill: transparentize($st-dark, 0.5)
         stroke: white
         stroke-width: 12px
+        fill: transparentize($st-dark, 0.5)
     .glow
         filter: url(#blur)
 

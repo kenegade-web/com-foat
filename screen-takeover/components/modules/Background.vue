@@ -2,13 +2,13 @@
 .background-module
     include ../../assets/pug/index
     transitionGroup(name='fade') 
-        .bg-start(v-if='view === "start" || view === "intro"', key='A')
+        .bg-start(v-if='view === "start" || view === "intro"', key='a')
             +bg-far
             .flashes
                 +flashes
-        .bg-select(v-if='view === "select"', key='B')
+        .bg-select(v-if='view === "select"', key='b')
             +bg-select
-        .bg-question(v-if='view === "question"', key='C')
+        .bg-question(v-if='view === "question" || view === "end"', key='c')
             +bg-question
             .flashes
                 +flashes2

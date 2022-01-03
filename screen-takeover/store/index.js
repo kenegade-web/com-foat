@@ -16,11 +16,11 @@ export const state = () => ({
   correctQuestions: 0,
   levels: ['easy', 'medium', 'hard'],
   levelProgress: 0,
-  categoryComplete: [],
+  categoryComplete: [4,2,3],
   categoryIncomplete: [],
-  truefalse: false,
   fact: false,
   win: false,
+  restart: false,
   randomIndex: 0,
   freeze: true,
 })
@@ -50,12 +50,8 @@ export const mutations = {
       state.currentLevel = 0
       state.levelProgress = 0
     }
-    // add truefalse class for question layout
-    state.currentQuestion.options.length <= 2
-      ? (state.truefalse = true)
-      : (state.truefalse = false)
   },
-  handleCorrect(state) {
+  handleAnswer(state) {
     // handleAnswer only called if correct
     state.currentScore += 20
     state.levelProgress < 3 ? state.levelProgress++ : (state.levelProgress = 0)
@@ -66,7 +62,7 @@ export const mutations = {
       (state.currentScore += 15)
   },
   handleProgress(state) {
-    // if last question in category & not all correct & category has not been completed
+    // if last question in category & not all correct & not in completed array
     if (
       state.currentLevel === 3 &&
       state.levelProgress < 3 &&
@@ -80,7 +76,7 @@ export const mutations = {
         state.categoryId.indexOf(state.currentCategory) + 1,
       ]
     }
-    // if last question in category & all correct & category has not been completed
+    // if last question in category & all correct & not in completed array
     else if (
       state.currentLevel === 3 &&
       state.levelProgress === 3 &&
@@ -93,19 +89,6 @@ export const mutations = {
         ...state.categoryComplete,
         state.categoryId.indexOf(state.currentCategory) + 1,
       ]
-    }
-    // if all categories complete
-    if (
-      [...state.categoryComplete, ...state.categoryIncomplete].length === 4 &&
-      state.categoryComplete.length() === 4
-    ) {
-      state.win = true
-    }
-    // if all categories incomplete
-    if (
-      [...state.categoryComplete, ...state.categoryIncomplete].length === 4 &&
-      state.categoryComplete.length() !== 4
-    ) {
     }
     // reset level progress
     state.levelProgress < 3 ? state.levelProgress++ : (state.levelProgress = 0)
@@ -141,10 +124,10 @@ export const mutations = {
   },
   handleView(state, val) {
     switch (val) {
+      case 'start':
       case 'intro':
-        state.view = val
-        break
       case 'select':
+      case 'end':
         state.view = val
         break
       case 'category-1':
@@ -159,7 +142,9 @@ export const mutations = {
   handleFact(state, val) {
     state.fact = val
   },
-  handleRestart(state) {},
+  handleRestart(state) {
+    state.restart = true
+  },
   handleFreeze(state, val) {
     state.freeze = val
   },

@@ -1,7 +1,6 @@
 import gsap from 'gsap'
-import { CustomEase }
-from 'gsap/CustomEase'
-
+import { CustomEase } from 'gsap/CustomEase'
+gsap.registerPlugin(CustomEase)
 const colors = ['#ffc21c', '#00bb5d', '#e64f00', '#1f69ff', '#e64f00', '#1f69ff', ]
 const right = '#04e73d'
 const wrong = '#ff0b0b'
@@ -76,6 +75,7 @@ const bgSelect = '.bg-select'
 //map
 const map = '.minimap-module .map'
 const mapGlow = '.minimap .glow path'
+const mapPath = '.minimap .group:not(.center) path'
 const mapCenter = '.map svg .center path'
 const m1 = '.minimap .map1 path'
 const m2 = '.minimap .map2 path'
@@ -163,7 +163,7 @@ export const animations = {
 				duration: 1.5,
 				ease: 'bounce.out'
 			}, '-=1.25')
-			.add((() => this.handleFreeze(false)), '-=0.5')
+			.add((() => this.handleFreeze(false)), '-=0.1')
 				},
 		// HOWTO
 		setHowTo() {
@@ -280,10 +280,7 @@ export const animations = {
 		},
 		// QUESTION
 		setQuestion(val) {
-			// reorder colors array so first view is current category color
-			// let obj = {'category-1': 1, 'category-2': 2, 'category-3': 3, 'category-4': 4}
 			let arr = colors.slice(0,4)
-			// arr = arr.concat(arr.splice(0,obj[val] - 1))
 			// set colors
 			arr.forEach((color, i) => {
 				gsap.set(`.view${i + 1} .screen .path`, {
@@ -321,7 +318,7 @@ export const animations = {
 			}, 5);
 			
 		},
-		playQuestion(val) {
+		playQuestion() {
 			this.handleFreeze(true)
 			const tl = gsap.timeline({onComplete: () => this.handleFreeze(false)})
 			.add((() => this.spinScreens('60')), '<')
@@ -358,10 +355,12 @@ export const animations = {
 				ease: 'slow.inOut',
 			})
 		},
-		playNext() {
+		playNext(val) {
+			console.log(val)
 			const tl = gsap.timeline()
 			tl.add(() => this.spinScreens('60'))
 			.add(() => this.spinMap('90'), '<')
+			.add(() => this.updateMap('current', val[val.length - 1], 1), '+=0.5')
 			.to(fact, {
 				opacity: 0,
 				duration: 0.25,
@@ -375,13 +374,14 @@ export const animations = {
 				duration: 0.5,
 			}, '+=3')
 			.add((() => this.hudOpen()), '-=0.5')
+			
 			gsap.to([v5, v6], {opacity: 0})
 			gsap.set(hudButton,{clearProps: 'all'})
 			
 		},
 		playCorrect(val, category, view, level) {
 			this.handleFreeze(true)
-			const tl = gsap.timeline({onComplete: () => this.handleFreeze(false)})
+			const tl = gsap.timeline()
 				tl.to([val, val.nextElementSibling], {
 					borderColor: right,
 					duration: 0.25,
@@ -444,6 +444,8 @@ export const animations = {
 					y: 0,
 					rotateZ: 0,
 				})
+				// minimap current view
+				.add(() => this.updateMap('correct', view, level + 1))
 				// hide result
 				.to(question, {
 					opacity: 1,
@@ -463,6 +465,7 @@ export const animations = {
 						opacity: 0,
 						duration: 0.25,
 					})
+					.add(() => this.handleFreeze(false))
 				}
 				if(level === 3) {
 					// show fact
@@ -495,6 +498,7 @@ export const animations = {
 						opacity: 1,
 						duration: 0.5,
 					}, '+=0.5')
+					.add(() => this.handleFreeze(false))
 					setTimeout(() => {
 						// smells
 						const next = document.querySelector('.next')
@@ -510,7 +514,7 @@ export const animations = {
 		},
 		playIncorrect(val, category, view, level) {
 			this.handleFreeze(true)
-			const tl = gsap.timeline({onComplete: () => this.handleFreeze(false)})
+			const tl = gsap.timeline()
 				tl.to([val, val.nextElementSibling], {
 					borderColor: wrong,
 					duration: 0.25,
@@ -573,6 +577,8 @@ export const animations = {
 					y: 0,
 					rotateZ: 0,
 				})
+				// minimap current view
+				.add(() => this.updateMap('correct', view, level + 1))
 				// hide result
 				.to(question, {
 					opacity: 1,
@@ -592,6 +598,7 @@ export const animations = {
 						opacity: 0,
 						duration: 0.25,
 					})
+					.add(() => this.handleFreeze(false))
 				}
 				if(level === 3) {
 					// show fact
@@ -624,6 +631,7 @@ export const animations = {
 						opacity: 1,
 						duration: 0.5,
 					}, '+=0.5')
+					.add(() => this.handleFreeze(false))
 					setTimeout(() => {
 						// smells
 						const next = document.querySelector('.next')
@@ -638,7 +646,117 @@ export const animations = {
 
 					}
 		},
-		setMap(val) {
+		playEnd(val, category, view, level, status) {
+			this.handleFreeze(true)
+			const tl = gsap.timeline({onComplete: () => this.handleFreeze(false)})
+				tl.to([val, val.nextElementSibling], {
+					borderColor: status === 'correct' ? right : wrong,
+					duration: 0.25,
+					repeat: 5,
+					repeatDelay: 0.1,
+					yoyo: true
+				})
+				.to(`#id-${val.id}`, {
+					color: status === 'correct' ? right : wrong,
+					duration: 0.25,
+					repeat: 5,
+					repeatDelay: 0.1,
+					yoyo: true
+				}, '<')
+				.to(`.${category} .view${view} .screen1 .path`, {
+					stroke: status === 'correct' ? right : wrong,
+					duration: 0.25,
+					repeat: 5,
+					repeatDelay: 0.1,
+					yoyo: true
+				}, '<')
+				// show result
+				tl.to(question, {
+					opacity: 0,
+					duration: 0.75,
+				}, '+=0.25')
+				.to(result, {
+					opacity: 1,
+					duration: 0.75,
+				}, '<')
+				// drop screens
+				tl.to(`.${category} .view${view} .screen1`, {
+					y: '80vh',
+					rotateZ: Math.floor(Math.random() * (5 - -5 + 1)) + -5,
+					ease: CustomEase.create('custom', bounce),
+					duration: 1,
+				}, '+=2.5')
+				.to(progress, {
+					width: '60%',
+					duration: 3.5,
+					ease: 'sine.out',
+				}, '-=4')
+				.set(progress, {clearProps: 'all'})
+				.to(`.${category} .view${view} .screen${level + 1}`, {
+					scale: 1,
+					y: 0,
+					z: 0,
+					opacity: 0,
+					duration: 0.5
+				}, '-=0.25')
+				.to(`.${category} .view${view} .screen${level + 2}`, {
+					opacity: 0,
+					duration: 0.5
+				}, '-=0.5')
+				.set(`.${category} .view${view} .screen1`, {
+					opacity: 0,
+					y: 0,
+					rotateZ: 0,
+				})
+				// minimap current view
+				.add(() => this.updateMap('correct', view, level + 1))
+				// hide result
+				.to(question, {
+					opacity: 0,
+					duration: 0.5,
+				})
+				.to(result, {
+					opacity: 0,
+					duration: 0.5,
+				}, '<')
+				.add((() => this.hudClose()), '+=0.5')
+				.to(['.question-title', map], {
+					opacity: 0,
+					duration: 0.5,
+				}, '<')
+				.to(['.question-title'], {
+					display: 'none',
+					duration: 0
+				}, '<')
+				.to('.end-title', {
+					display: 'flex',
+					duration: 0
+				}, '<')
+				.to('.end-title', {
+					opacity: 1,
+					duration: 1,
+				}, '+=0.5')
+				.to(screen, {
+					duration: 3,
+					ease: 'sine.inOut',
+					rotationY: '+=840',
+				}, '-=1.5')
+				.add(() => this.setScreens(), '-=2.5')
+				colors.forEach((color) => {
+					tl.to(`${screen} path`, {
+						duration: 1,
+						repeat: 5,
+						yoyo: true,
+						stroke: color,
+					}, '<')
+					.to(screen, {
+						opacity: 0,
+						duration: 2,
+					}, '<')
+					.add((() => this.$store.commit('handleView', 'end')), '-=3')
+				})
+		},
+		setMap() {
 			gsap.set(map, {
 				rotate: 90
 			})
@@ -648,23 +766,41 @@ export const animations = {
 			gsap.set(mapGlow, {
 				filter: 'url(#blur)'
 			})
-			val.forEach((color, i) => {
-				gsap.set(`.map${i + 1} path`, {
-					fill: color
-				}) 
+			gsap.set(mapPath, {
+				opacity: 0.4
 			})
 
 		},
-		playMap() {
+		playMap(val) {
+			this.fadeInMap()
 			const tl = gsap.timeline()
 			tl.to(map, {
 				rotate: 0,
 				duration: 3,
 				ease: 'expo.out'
 			}, 0.75)
+			.add(() => this.updateMap('current', val[val.length - 1], 1), '-=3')
 		},
-		setFinale() {
-
+		updateMap(val, cat, level) {
+			if(val === 'correct') {
+				gsap.to(`.minimap .map${cat} .path${level}`, {
+					opacity: 1,
+				})
+			}
+			if(val === 'incorrect') {
+				gsap.to(`.minimap .map${cat} .path${level}`, {
+					fill: '#404455',
+					opacity: 0.85,
+				})
+			}
+			if(val === 'current') {
+				gsap.to(`.minimap .map${cat} path:not(.path${level})`, {
+					opacity: 0.5,
+				})
+				gsap.to(`.minimap .map${cat} .path${level}`, {
+					opacity: 1,
+				})
+			}
 		},
 		// SETUP
 		setHud() {
@@ -683,6 +819,7 @@ export const animations = {
 			gsap.set(screen, {
 				transformOrigin: '50% 100% 950',
 				scale: 1,
+				opacity: 1
 			})
 			gsap.set(s2, {
 				scaleX: '+=0.075',
@@ -802,7 +939,7 @@ export const animations = {
 			gsap.fromTo(map, {
 				opacity: 0
 			}, {
-				opacity: 0.75,
+				opacity: 1,
 				delay: 1,
 				duration: 1
 			})
@@ -826,14 +963,14 @@ export const animations = {
 		spinScreens(val) {
 			this.handleFreeze(true)
 			const tl = gsap.timeline({onComplete: () => this.handleFreeze(false)})
-			// if argumeny is a number
+			// argumeny is a number
 			if(Number(val)) {
 				tl.to(screen, {
 					rotationY: `+=${val}`,
 					duration: 3,
 					ease: 'expo.out'
 				})
-				// else if argument is category string / category position
+				// argument is category string / category position
 			} else {
 				let obj = {'category-1': '60', 'category-2': '120', 'category-3': '180', 'category-4': '240'}
 				tl.to(screen, {
@@ -846,14 +983,14 @@ export const animations = {
 		spinCircle(val) {
 			this.handleFreeze(true)
 			const tl = gsap.timeline({onComplete: () => this.handleFreeze(false)})
-			// if argumeny is a number
+			// argumeny is a number
 			if(Number(val)) {
 				tl.to(circleInner, {
 					rotation: `+=${val}`,
 					duration: 3,
 					ease: 'expo.out'
 				})
-			// else if argument is category string / category position
+			// argument is category string / category position
 			} else {
 				let obj = {'category-1': '0', 'category-2': '-=270', 'category-3': '-=360', 'category-4': '90'}
 				tl.to(circleInner, {

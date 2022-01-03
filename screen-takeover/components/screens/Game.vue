@@ -1,31 +1,28 @@
 <template lang='pug'>
-.game-screen(:class='view')
-    .stats
-        p score: {{ currentScore }}
-        p category: {{ currentCategory[currentCategory.length - 1] }}
-        p level: {{ currentLevel }}
-        p complete: {{ categoryComplete + "" }}
-        p incomplete: {{ categoryIncomplete + "" }}
+.game-screen(:class='view', :key='key')
     ModulesMiniMap(v-if='view === "question"')
     header
         transition(name='fade') 
-            .start-title(v-if='view === "start"', key='A')
+            .start-title(v-if='view === "start"', key='a')
                 img(src='/img/title.png')
-            .intro-title(v-if='view === "intro"', key='B')
+            .intro-title(v-if='view === "intro"', key='b')
                 h1 How to Play
-            .select-title(v-if='view === "select"', key='C')
+            .select-title(v-if='view === "select"', key='c')
                 h1 Choose Your Category
             .question-title(
                 v-if='view === "question"',
                 :class='currentCategory',
-                key='D'
+                key='d'
             )
                 h4 category
                 h1 {{ category }}
+        .end-title(key='e')
+            img(src='/img/title.png')
     section(:class='currentCategory')
         transition(name='fade') 
             ModulesHowTo(v-if='view === "intro"')
             ModulesScreens(v-if='view === "start" || view === "question"')
+            ModulesEnd(v-if='view === "end"')
     footer
         ModulesHud
     ModulesBackground
@@ -43,14 +40,12 @@ export default {
     },
     computed: {
         ...mapGetters(['category']),
-        ...mapState([
-            'view',
-            'currentCategory',
-            'currentLevel',
-            'currentScore',
-            'categoryComplete',
-            'categoryIncomplete',
-        ]),
+        ...mapState(['view', 'currentCategory', 'restart']),
+    },
+    data() {
+        return {
+            key: 100,
+        }
     },
     watch: {
         view(view) {
@@ -75,11 +70,9 @@ export default {
                     this.playQuestion(this.currentCategory)
                 })
             }
-            if (view === 'end') {
-                this.$nextTick(() => {
-                    console.log('endgame')
-                })
-            }
+        },
+        restart() {
+            window.location.reload()
         },
     },
     methods: {
@@ -104,11 +97,14 @@ export default {
         width: 100vw
         height: 100%
         background: linear-gradient(to bottom, rgb(0 0 0 / 50%) 75%,rgb(0 0 0 / 0%) 100%)
-        .start-title
+        .start-title, .end-title
             img
                 max-height: 19vh
                 margin-top: 2vh
                 margin-right: -10px
+        .end-title
+            opacity: 0
+            display: none
         .intro-title, .select-title, .question-title
             @include flex-center
             position: absolute
@@ -160,13 +156,4 @@ export default {
     &.select
         header
             background: linear-gradient(to bottom, rgb(0 0 0 / 25%) 75%,rgb(0 0 0 / 0%) 100%)
-// dev
-.stats
-    position: absolute
-    top: 0
-    left: 0
-    text-transform: uppercase
-    font-size: 1rem
-    text-align: left
-    padding: 0.2rem 0.4rem
 </style>

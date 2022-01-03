@@ -1,6 +1,6 @@
 <template lang='pug'>
 .question-module
-    .questions(:class='{ truefalse }')
+    .questions
         .question {{ currentQuestion.text }}
         .options
             .option(v-for='(option, id) in currentQuestion.options')
@@ -24,7 +24,6 @@ export default {
             'answers',
             'currentCategory',
             'currentQuestion',
-            'truefalse',
             'result',
         ]),
     },
