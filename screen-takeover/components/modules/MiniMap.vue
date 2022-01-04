@@ -3,38 +3,134 @@
     include ../../assets/pug/index
     .map
         svg.minimap(viewBox='0 0 900 900')
-            g.group.glow(:class='`map1`', :style='`fill: ${colors[0]}`')
-                path.path3(d=m1p3)
-                path.path2(d=m1p2)
-                path.path1(d=m1p1)
-            g.group(:class='`map1`', :style='`fill: ${colors[0]}`')
-                path.path3(d=m1p3)
-                path.path2(d=m1p2)
-                path.path1(d=m1p1)
-            g.group.glow(:class='`map2`', :style='`fill: ${colors[1]}`')
-                path.path3(d=m2p3)
-                path.path2(d=m2p2)
-                path.path1(d=m2p1)
-            g.group(:class='`map2`', :style='`fill: ${colors[1]}`')
-                path.path3(d=m2p3)
-                path.path2(d=m2p2)
-                path.path1(d=m2p1)
-            g.group.glow(:class='`map3`', :style='`fill: ${colors[2]}`')
-                path.path3(d=m3p3)
-                path.path2(d=m3p2)
-                path.path1(d=m3p1)
-            g.group(:class='`map3`', :style='`fill: ${colors[2]}`')
-                path.path3(d=m3p3)
-                path.path2(d=m3p2)
-                path.path1(d=m3p1)
-            g.group.glow(:class='`map4`', :style='`fill: ${colors[3]}`')
-                path.path3(d=m4p3)
-                path.path2(d=m4p2)
-                path.path1(d=m4p1)
-            g.group(:class='`map4`', :style='`fill: ${colors[3]}`')
-                path.path3(d=m4p3)
-                path.path2(d=m4p2)
-                path.path1(d=m4p1)
+            g.group.glow.map1
+                path.path3(
+                    d=m1p3,
+                    :style='[mapStatus[0][1].includes(3) && { fill: "#404455" }, mapStatus[1][1].includes(3) && { opacity: 1 }]',
+                    :class='currentClass("13")'
+                )
+                path.path2(
+                    d=m1p2,
+                    :style='[mapStatus[0][1].includes(2) && { fill: "#404455" }, mapStatus[1][1].includes(2) && { opacity: 1 }]',
+                    :class='currentClass("12")'
+                )
+                path.path1(
+                    d=m1p1,
+                    :style='[mapStatus[0][1].includes(1) && { fill: "#404455" }, mapStatus[1][1].includes(1) && { opacity: 1 }]',
+                    :class='currentClass("11")'
+                )
+            g.group.map1
+                path.path3(
+                    d=m1p3,
+                    :style='[mapStatus[0][1].includes(3) && { fill: "#404455" }, mapStatus[1][1].includes(3) && { opacity: 1 }]',
+                    :class='currentClass("13")'
+                )
+                path.path2(
+                    d=m1p2,
+                    :style='[mapStatus[0][1].includes(2) && { fill: "#404455" }, mapStatus[1][1].includes(2) && { opacity: 1 }]',
+                    :class='currentClass("12")'
+                )
+                path.path1(
+                    d=m1p1,
+                    :style='[mapStatus[0][1].includes(1) && { fill: "#404455" }, mapStatus[1][1].includes(1) && { opacity: 1 }]',
+                    :class='currentClass("11")'
+                )
+            g.group.glow.map2
+                path.path3(
+                    d=m2p3,
+                    :style='[mapStatus[0][2].includes(3) && { fill: "#404455" }, mapStatus[1][2].includes(3) && { opacity: 1 }]',
+                    :class='currentClass("23")'
+                )
+                path.path2(
+                    d=m2p2,
+                    :style='[mapStatus[0][2].includes(2) && { fill: "#404455" }, mapStatus[1][2].includes(2) && { opacity: 1 }]',
+                    :class='currentClass("22")'
+                )
+                path.path1(
+                    d=m2p1,
+                    :style='[mapStatus[0][2].includes(1) && { fill: "#404455" }, mapStatus[1][2].includes(1) && { opacity: 1 }]',
+                    :class='currentClass("21")'
+                )
+            g.group.map2
+                path.path3(
+                    d=m2p3,
+                    :style='[mapStatus[0][2].includes(3) && { fill: "#404455" }, mapStatus[1][2].includes(3) && { opacity: 1 }]',
+                    :class='currentClass("23")'
+                )
+                path.path2(
+                    d=m2p2,
+                    :style='[mapStatus[0][2].includes(2) && { fill: "#404455" }, mapStatus[1][2].includes(2) && { opacity: 1 }]',
+                    :class='currentClass("22")'
+                )
+                path.path1(
+                    d=m2p1,
+                    :style='[mapStatus[0][2].includes(1) && { fill: "#404455" }, mapStatus[1][2].includes(1) && { opacity: 1 }]',
+                    :class='currentClass("21")'
+                )
+            g.group.glow.map3
+                path.path3(
+                    d=m3p3,
+                    :style='[mapStatus[0][3].includes(3) && { fill: "#404455" }, mapStatus[1][3].includes(3) && { opacity: 1 }]',
+                    :class='currentClass("33")'
+                )
+                path.path2(
+                    d=m3p2,
+                    :style='[mapStatus[0][3].includes(2) && { fill: "#404455" }, mapStatus[1][3].includes(2) && { opacity: 1 }]',
+                    :class='currentClass("32")'
+                )
+                path.path1(
+                    d=m3p1,
+                    :style='[mapStatus[0][3].includes(1) && { fill: "#404455" }, mapStatus[1][3].includes(1) && { opacity: 1 }]',
+                    :class='currentClass("31")'
+                )
+            g.group.map3
+                path.path3(
+                    d=m3p3,
+                    :style='[mapStatus[0][3].includes(3) && { fill: "#404455" }, mapStatus[1][3].includes(3) && { opacity: 1 }]',
+                    :class='currentClass("33")'
+                )
+                path.path2(
+                    d=m3p2,
+                    :style='[mapStatus[0][3].includes(2) && { fill: "#404455" }, mapStatus[1][3].includes(2) && { opacity: 1 }]',
+                    :class='currentClass("32")'
+                )
+                path.path1(
+                    d=m3p1,
+                    :style='[mapStatus[0][3].includes(1) && { fill: "#404455" }, mapStatus[1][3].includes(1) && { opacity: 1 }]',
+                    :class='currentClass("31")'
+                )
+            g.group.glow.map4
+                path.path3(
+                    d=m4p3,
+                    :style='[mapStatus[0][4].includes(3) && { fill: "#404455" }, mapStatus[1][4].includes(3) && { opacity: 1 }]',
+                    :class='currentClass("43")'
+                )
+                path.path2(
+                    d=m4p2,
+                    :style='[mapStatus[0][4].includes(2) && { fill: "#404455" }, mapStatus[1][4].includes(2) && { opacity: 1 }]',
+                    :class='currentClass("42")'
+                )
+                path.path1(
+                    d=m4p1,
+                    :style='[mapStatus[0][4].includes(1) && { fill: "#404455" }, mapStatus[1][4].includes(1) && { opacity: 1 }]',
+                    :class='currentClass("41")'
+                )
+            g.group.map4
+                path.path3(
+                    d=m4p3,
+                    :style='[mapStatus[0][4].includes(3) && { fill: "#404455" }, mapStatus[1][4].includes(3) && { opacity: 1 }]',
+                    :class='currentClass("43")'
+                )
+                path.path2(
+                    d=m4p2,
+                    :style='[mapStatus[0][4].includes(2) && { fill: "#404455" }, mapStatus[1][4].includes(2) && { opacity: 1 }]',
+                    :class='currentClass("42")'
+                )
+                path.path1(
+                    d=m4p1,
+                    :style='[mapStatus[0][4].includes(1) && { fill: "#404455" }, mapStatus[1][4].includes(1) && { opacity: 1 }]',
+                    :class='currentClass("41")'
+                )
             g.group.center.glow
                 path.path1(d=m0p0)
             g.group.center
@@ -48,11 +144,27 @@ export default {
     mixins: [animations],
     computed: {
         ...mapGetters({}),
-        ...mapState(['order', 'currentCategory', 'colors']),
+        ...mapState([
+            'order',
+            'currentCategory',
+            'currentLevel',
+            'colors',
+            'mapStatus',
+        ]),
     },
     mounted() {
         this.setMap()
-        this.playMap(this.currentCategory)
+        this.fadeInMap()
+    },
+    methods: {
+        currentClass(val) {
+            return {
+                current:
+                    this.currentCategory[this.currentCategory.length - 1] +
+                        this.currentLevel ===
+                    val,
+            }
+        },
     },
 }
 </script>
@@ -69,7 +181,24 @@ export default {
         position: absolute
         width: 100%
         height: 100%
-        opacity: 0
+        opacity: 1
         .group
             fill: $st-light
+            &.map1
+                fill: $x-yellow
+            &.map2
+                fill: $x-green
+            &.map3
+                fill: $x-orange
+            &.map4
+                fill: $x-blue
+            path
+                opacity: 0.4
+                &.current
+                    opacity: 1 !important
+                    fill: white !important
+            &.center
+                path
+                    opacity: 1 !important
+                    fill: white !important
 </style>

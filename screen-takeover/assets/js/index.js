@@ -366,7 +366,7 @@ export const animations = {
 			const tl = gsap.timeline()
 			tl.add(() => this.spinScreens('60'))
 			.add(() => this.spinMap('90'), '<')
-			.add(() => this.updateMap('current', val[val.length - 1], 1), '+=0.5')
+			// .add(() => this.updateMap('current', val[val.length - 1], 1), '+=0.5')
 			.to(nextButton, {
 				display: 'none',
 				duration: 0
@@ -496,7 +496,7 @@ export const animations = {
 				.add((() => this.hudSwitch(1.25)))
 				.add((() => this.$store.commit('handleNextQuestion', false)), '+=0.5')
 				// minimap current view
-				.add(() => this.updateMap('correct', view, level + 1))
+				// .add(() => this.updateMap('correct', view, level + 1))
 				// hide result
 				.to(question, {
 					opacity: 1,
@@ -607,7 +607,7 @@ export const animations = {
 					rotateZ: 0,
 				})
 				// minimap current view
-				.add(() => this.updateMap('correct', view, level + 1))
+				// .add(() => this.updateMap('correct', view, level + 1))
 				// hide result
 				.to([question, result, fact], {
 					opacity: 0,
@@ -661,9 +661,6 @@ export const animations = {
 			})
 			gsap.set(mapGlow, {
 				filter: 'url(#blur)'
-			})
-			gsap.set(mapPath, {
-				opacity: 0.4
 			})
 
 		},
@@ -947,8 +944,7 @@ export const animations = {
 			// argument is category string / category position
 			} else {
 				let obj = {'category-1': '0', 'category-2': '-90', 'category-3': '180', 'category-4': '-270'}
-				gsap.set(map, {rotation: `${obj[val]}`})
-				gsap.set(map, {rotation: '+=90',})
+
 				tl.to(map, {
 					rotation: `${obj[val]}`,
 					duration: 3,

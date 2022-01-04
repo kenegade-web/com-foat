@@ -65,11 +65,11 @@ export default {
                     this.currentCategory[this.currentCategory.length - 1],
                     this.currentLevel
                 )
-                this.updateMap(
-                    'correct',
+                this.$store.commit('handleMap', [
+                    1,
                     this.currentCategory[this.currentCategory.length - 1],
-                    this.currentLevel
-                )
+                    this.currentLevel,
+                ])
                 this.$store.commit('handleAnswer')
             }
             // Incorrect
@@ -82,11 +82,11 @@ export default {
                     this.currentCategory[this.currentCategory.length - 1],
                     this.currentLevel
                 )
-                this.updateMap(
-                    'incorrect',
+                this.$store.commit('handleMap', [
+                    0,
                     this.currentCategory[this.currentCategory.length - 1],
-                    this.currentLevel
-                )
+                    this.currentLevel,
+                ])
             }
             // last Question in Category
             if (this.currentLevel === 3) {

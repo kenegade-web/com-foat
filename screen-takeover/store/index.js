@@ -19,6 +19,7 @@ export const state = () => ({
   levelProgress: 0,
   categoryComplete: [],
   categoryIncomplete: [],
+  mapStatus: [[[],[],[],[],[]],[[],[],[],[],[]]],
   nextQuestion: false,
   fact: false,
   win: false,
@@ -41,9 +42,6 @@ export const getters = {
   complete: (state) => {
     return [...state.categoryComplete, ...state.categoryIncomplete]
   },
-  mapStatus: (state) => {
-  let obj = {v1: [], v2: [], v3: [], v4: []}
-  }
 }
 
 export const mutations = {
@@ -165,9 +163,10 @@ export const mutations = {
   handleFact(state, val) {
     state.fact = val
   },
-  handleMap() {
-
+  handleMap(state, [val, cat, level]) {
+    state.mapStatus[val][cat] = [...state.mapStatus[val][cat], level]
   },
+  
   handleRestart(state) {
     state.restart = true
   },
