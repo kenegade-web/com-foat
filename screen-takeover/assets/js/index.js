@@ -357,14 +357,13 @@ export const animations = {
 		},
 		playNext(val) {
 			console.log(val)
+			gsap.set(fact, {
+				opacity: 0,
+			})
 			const tl = gsap.timeline()
 			tl.add(() => this.spinScreens('60'))
 			.add(() => this.spinMap('90'), '<')
 			.add(() => this.updateMap('current', val[val.length - 1], 1), '+=0.5')
-			.to(fact, {
-				opacity: 0,
-				duration: 0.25,
-			}, '<')
 			.to(nextButton, {
 				display: 'none',
 				duration: 0
@@ -373,7 +372,7 @@ export const animations = {
 				opacity: 1,
 				duration: 0.5,
 			}, '+=3')
-			.add((() => this.hudOpen()), '-=0.5')
+			.add((() => this.hudOpen()), '-=1.5')
 			
 			gsap.to([v5, v6], {opacity: 0})
 			gsap.set(hudButton,{clearProps: 'all'})
@@ -647,6 +646,7 @@ export const animations = {
 					}
 		},
 		playEnd(val, category, view, level, status) {
+			console.log('playing end')
 			this.handleFreeze(true)
 			const tl = gsap.timeline({onComplete: () => this.handleFreeze(false)})
 				tl.to([val, val.nextElementSibling], {
@@ -691,6 +691,7 @@ export const animations = {
 					duration: 3.5,
 					ease: 'sine.out',
 				}, '-=4')
+				.set(fact, {opacity: 0, display: 'none'})
 				.set(progress, {clearProps: 'all'})
 				.to(`.${category} .view${view} .screen${level + 1}`, {
 					scale: 1,
@@ -711,11 +712,7 @@ export const animations = {
 				// minimap current view
 				.add(() => this.updateMap('correct', view, level + 1))
 				// hide result
-				.to(question, {
-					opacity: 0,
-					duration: 0.5,
-				})
-				.to(result, {
+				.to([question, result, fact], {
 					opacity: 0,
 					duration: 0.5,
 				}, '<')
@@ -744,8 +741,8 @@ export const animations = {
 				.add(() => this.setScreens(), '-=2.5')
 				colors.forEach((color) => {
 					tl.to(`${screen} path`, {
-						duration: 1,
-						repeat: 5,
+						duration: 0.5,
+						repeat: 10,
 						yoyo: true,
 						stroke: color,
 					}, '<')
@@ -754,6 +751,8 @@ export const animations = {
 						duration: 2,
 					}, '<')
 					.add((() => this.$store.commit('handleView', 'end')), '-=3')
+					.set('.minimap-module', {top: '25vh', right: 'calc(50vw - 75px)'},'<')
+					.to(map, {opacity: 1, rotate: -360, ease: 'expo.out', duration: 2},'-=2')
 				})
 		},
 		setMap() {

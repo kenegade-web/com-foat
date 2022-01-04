@@ -5,6 +5,7 @@ export const state = () => ({
   questions: data.questions,
   answers: data.letterArray,
   categories: data.categories,
+  results: data.results,
   view: 'start',
   currentCategory: '',
   categoryId: ['category-1', 'category-2', 'category-3', 'category-4'],

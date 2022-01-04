@@ -47,71 +47,81 @@ export default {
         handleAnswer(event) {
             const el = event.target
             const id = el.id
+            // // Correct
+            if (id === this.currentQuestion.correct + '') {
+                // animate correct / drop / next / result / fact
+                console.log(id, 'correct')
+                this.playCorrect(
+                    el,
+                    this.currentCategory,
+                    this.currentCategory[this.currentCategory.length - 1],
+                    this.currentLevel
+                )
+                this.updateMap(
+                    'correct',
+                    this.currentCategory[this.currentCategory.length - 1],
+                    this.currentLevel
+                )
+                this.$store.commit('handleAnswer')
+                setTimeout(() => {
+                    this.$store.commit('handleQuestion')
+                }, 6000)
+            }
+            // Incorrect
+            if (id !== this.currentQuestion.correct + '') {
+                // animate incorrect / drop / next / result / fact
+                console.log(id, 'incorrect')
+                this.playIncorrect(
+                    el,
+                    this.currentCategory,
+                    this.currentCategory[this.currentCategory.length - 1],
+                    this.currentLevel
+                )
+                this.updateMap(
+                    'incorrect',
+                    this.currentCategory[this.currentCategory.length - 1],
+                    this.currentLevel
+                )
+                setTimeout(() => {
+                    this.$store.commit('handleQuestion')
+                }, 6000)
+            }
             // last Question in Category
             if (this.currentLevel === 3) {
+                console.log('is 3')
                 this.$store.commit('handleProgress')
                 // all categories complete
-                if ([...this.categoryComplete, ...this.categoryIncomplete].length === 4) {
+                if (
+                    [...this.categoryComplete, ...this.categoryIncomplete]
+                        .length === 4
+                ) {
                     // win
                     if (this.categoryComplete.length === 4) {
                         console.log('win')
                         this.playEnd(
                             el,
                             this.currentCategory,
-                            this.currentCategory[this.currentCategory.length - 1],
+                            this.currentCategory[
+                                this.currentCategory.length - 1
+                            ],
                             this.currentLevel
                         )
                     }
                     // lose
-                    if (this.categoryComplete.length !== 4) {
+                    else if (this.categoryComplete.length !== 4) {
                         console.log('lose')
                         this.playEnd(
                             el,
                             this.currentCategory,
-                            this.currentCategory[this.currentCategory.length - 1],
+                            this.currentCategory[
+                                this.currentCategory.length - 1
+                            ],
                             this.currentLevel
                         )
                     }
+                } else {
+                    this.$store.commit('handleFact', true)
                 }
-            } else {
-                // // Correct
-                if (id === this.currentQuestion.correct + '') {
-                    // animate correct / drop / next / result / fact
-                    this.playCorrect(
-                        el,
-                        this.currentCategory,
-                        this.currentCategory[this.currentCategory.length - 1],
-                        this.currentLevel
-                    )
-                    this.updateMap(
-                        'correct',
-                        this.currentCategory[this.currentCategory.length - 1],
-                        this.currentLevel
-                    )
-                    this.$store.commit('handleAnswer')
-                    setTimeout(() => {
-                        this.$store.commit('handleQuestion')
-                    }, 6000)
-                }
-                // Incorrect
-                if (id !== this.currentQuestion.correct + '') {
-                    // animate incorrect / drop / next / result / fact
-                    this.playIncorrect(
-                        el,
-                        this.currentCategory,
-                        this.currentCategory[this.currentCategory.length - 1],
-                        this.currentLevel
-                    )
-                    this.updateMap(
-                        'incorrect',
-                        this.currentCategory[this.currentCategory.length - 1],
-                        this.currentLevel
-                    )
-                    setTimeout(() => {
-                        this.$store.commit('handleQuestion')
-                    }, 6000)
-                }
-                this.$store.commit('handleFact', true)
             }
         },
         handleNext() {

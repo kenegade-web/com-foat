@@ -76,6 +76,7 @@ export default {
     position: absolute
     top: 2vw
     right: 2vw
+    z-index: 100
     .map
         position: absolute
         width: 100%
