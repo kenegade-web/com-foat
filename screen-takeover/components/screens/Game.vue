@@ -1,6 +1,6 @@
 <template lang='pug'>
 .game-screen(:class='view', :key='key')
-    ModulesMiniMap(v-if='view === "question" || view === "end"')
+    ModulesMiniMap
     header
         transition(name='fade') 
             .start-title(v-if='view === "start"', key='a')

@@ -15,8 +15,10 @@
 </template>
 
 <script>
+import { animations } from '@/assets/js'
 import { mapState, mapGetters } from 'vuex'
 export default {
+    mixins: [animations],
     computed: {
         ...mapGetters({}),
         ...mapState([
@@ -29,6 +31,7 @@ export default {
     },
     mounted() {
         this.$store.dispatch('handleQuestion')
+        this.spinMap(this.currentCategory)
     },
     methods: {
         handleView(val) {

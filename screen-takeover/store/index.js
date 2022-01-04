@@ -19,6 +19,7 @@ export const state = () => ({
   levelProgress: 0,
   categoryComplete: [],
   categoryIncomplete: [],
+  nextQuestion: false,
   fact: false,
   win: false,
   restart: false,
@@ -36,6 +37,12 @@ export const getters = {
     let arr = []
     state.order.slice(0,4).forEach((n) => arr.push(state.colors[n - 1]))
     return arr
+  },
+  complete: (state) => {
+    return [...state.categoryComplete, ...state.categoryIncomplete]
+  },
+  mapStatus: (state) => {
+  let obj = {v1: [], v2: [], v3: [], v4: []}
   }
 }
 
@@ -96,15 +103,24 @@ export const mutations = {
   },
   handleOrder(state) {
     state.order =
-      state.currentCategory === 'category-1'
-        ? [1, 2, 3, 4, 5, 6]
-        : state.currentCategory === 'category-2'
-        ? [2, 3, 4, 1, 5, 6]
-        : state.currentCategory === 'category-3'
-        ? [3, 4, 1, 2, 5, 6]
-        : state.currentCategory === 'category-4'
-        ? [4, 1, 2, 3, 5, 6]
-        : [1, 2, 3, 4, 5, 6]
+    state.currentCategory === 'category-1'
+    ? [1, 2, 3, 4, 5, 6]
+    : state.currentCategory === 'category-2'
+    ? [2, 3, 4, 1, 5, 6]
+    : state.currentCategory === 'category-3'
+    ? [3, 4, 1, 2, 5, 6]
+    : state.currentCategory === 'category-4'
+    ? [4, 1, 2, 3, 5, 6]
+    : [1, 2, 3, 4, 5, 6]
+      // state.currentCategory === 'category-1'
+      //   ? [1, 2, 3, 4, 5, 6]
+      //   : state.currentCategory === 'category-2'
+      //   ? [2, 3, 4, 1, 5, 6]
+      //   : state.currentCategory === 'category-3'
+      //   ? [3, 4, 1, 2, 5, 6]
+      //   : state.currentCategory === 'category-4'
+      //   ? [4, 1, 2, 3, 5, 6]
+      //   : [1, 2, 3, 4, 5, 6]
   },
   handleNext(state) {
     // current order [ find index of current category in current order ( last letter of current category string converted to number ) ]
@@ -117,6 +133,9 @@ export const mutations = {
     }`
     // reset level
     state.currentLevel = 0
+  },
+  handleNextQuestion(state, val) {
+    state.nextQuestion = val
   },
   randomizeIndex(state) {
     let questionSet =
@@ -136,12 +155,18 @@ export const mutations = {
       case 'category-3':
       case 'category-4':
         state.currentCategory = val
+        state.currentLevel = 0
+        state.levelProgress = 0
+        state.nextQuestion = false
         state.view = 'question'
         break
     }
   },
   handleFact(state, val) {
     state.fact = val
+  },
+  handleMap() {
+
   },
   handleRestart(state) {
     state.restart = true

@@ -8,24 +8,25 @@
         button.glow take the screens
     .button.select(
         v-if='view === "select"',
-        v-for='(category, i) in categories'
+        v-for='(category, i) in categories',
+        :class='completeClass(i)'
     )
         button(@click='handleView(`category-${i + 1}`)', :disabled='freeze') {{ category }}
         button.glow {{ category }}
     .button.letter(
-        v-if='view === "question"',
+        v-if='view === "question" && !nextQuestion',
         v-for='(option, id) in currentQuestion.options',
         :class='currentCategory'
     )
         button(@click='handleAnswer($event)', :id='id', :disabled='freeze') {{ answers[id] }}
         button.glow {{ answers[id] }}
-    .button.next(v-if='view === "question" && fact')
-        button(@click='handleNext', :disabled='freeze') Next Category
-        button.glow Next Category
+    .button.next(v-if='view === "question" && nextQuestion')
+        button(@click='handleNext()', :disabled='freeze') {{ next ? "next question" : "next category" }}
+        button.glow {{ next ? "next question" : "next category" }}
 </template>
 
 <script>
-import { mapState } from 'vuex'
+import { mapState, mapGetters } from 'vuex'
 import { animations } from '@/assets/js'
 export default {
     mixins: [animations],
@@ -39,9 +40,16 @@ export default {
             'categoryComplete',
             'categoryIncomplete',
             'currentLevel',
+            'nextQuestion',
             'fact',
             'freeze',
         ]),
+        ...mapGetters(['complete']),
+    },
+    data() {
+        return {
+            next: true,
+        }
     },
     methods: {
         handleAnswer(event) {
@@ -63,9 +71,6 @@ export default {
                     this.currentLevel
                 )
                 this.$store.commit('handleAnswer')
-                setTimeout(() => {
-                    this.$store.commit('handleQuestion')
-                }, 6000)
             }
             // Incorrect
             if (id !== this.currentQuestion.correct + '') {
@@ -82,19 +87,13 @@ export default {
                     this.currentCategory[this.currentCategory.length - 1],
                     this.currentLevel
                 )
-                setTimeout(() => {
-                    this.$store.commit('handleQuestion')
-                }, 6000)
             }
             // last Question in Category
             if (this.currentLevel === 3) {
                 console.log('is 3')
                 this.$store.commit('handleProgress')
                 // all categories complete
-                if (
-                    [...this.categoryComplete, ...this.categoryIncomplete]
-                        .length === 4
-                ) {
+                if (this.complete.length === 4) {
                     // win
                     if (this.categoryComplete.length === 4) {
                         console.log('win')
@@ -120,24 +119,52 @@ export default {
                         )
                     }
                 } else {
-                    this.$store.commit('handleFact', true)
+                    setTimeout(() => {
+                        this.hudSwitch(6)
+                    }, 2000)
+
+                    setTimeout(() => {
+                        this.$store.commit('handleFact', true)
+                    }, 5000)
                 }
             }
         },
         handleNext() {
-            this.playNext()
-            this.$store.commit('handleQuestion')
-            this.fadeOutIn('question-title')
-            setTimeout(() => {
-                this.$store.commit('handleNext')
+            if (this.currentLevel === 3) {
+                this.$store.commit('handleView', 'select')
+                this.$nextTick(() => {
+                    this.resetSelect()
+                })
+            } else {
+                this.dropScreens(
+                    this.currentCategory,
+                    this.currentCategory[this.currentCategory.length - 1],
+                    this.currentLevel
+                )
                 setTimeout(() => {
-                    this.updateMap(
-                        'correct',
-                        this.currentCategory[this.currentCategory.length - 1],
-                        this.currentLevel
-                    )
-                }, 5)
-            }, 1350)
+                    this.$store.commit('handleQuestion')
+                }, 3000)
+
+                if (this.currentLevel === 2) {
+                    setTimeout(() => {
+                        this.next = false
+                    }, 2800)
+                }
+            }
+
+            // this.playNext()
+            // this.$store.commit('handleQuestion')
+            // this.fadeOutIn('question-title')
+            // setTimeout(() => {
+            //     this.$store.commit('handleNext')
+            //     setTimeout(() => {
+            //         this.updateMap(
+            //             'correct',
+            //             this.currentCategory[this.currentCategory.length - 1],
+            //             this.currentLevel
+            //         )
+            //     }, 5)
+            // }, 1350)
         },
         handleView(val) {
             if (this.view === 'select') {
@@ -149,6 +176,9 @@ export default {
             } else {
                 this.$store.commit('handleView', val)
             }
+        },
+        completeClass(i) {
+            return { complete: this.complete.includes(i + 1) }
         },
     },
 }
@@ -207,11 +237,16 @@ export default {
                 color: white
                 border-color: white
         &.next
-            opacity: 0
-            display: none
             max-width: 100%
             button
                 width: 320px
         @media(max-width: 600px)
             max-width: 200px
+.complete
+    button
+        opacity: 0.35 !important
+        border-color: $st-light !important
+        color: $st-light !important
+        background: $st-dark
+        pointer-events: none
 </style>
