@@ -92,6 +92,12 @@ export default {
             if (this.currentLevel === 3) {
                 console.log('is 3')
                 this.$store.commit('handleProgress')
+                setTimeout(() => {
+                    this.showFact(
+                        this.currentCategory,
+                        this.currentCategory[this.currentCategory.length - 1]
+                    )
+                }, 1150)
                 // all categories complete
                 if (this.complete.length === 4) {
                     // win

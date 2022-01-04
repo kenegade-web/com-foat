@@ -518,29 +518,30 @@ export const animations = {
 						duration: 0.25,
 					})
 				}
-				if(level === 3) {
-					// show fact
-					tl.to(`.${category} .view${view} .screen1`, {
-						opacity: 1,
-						duration: 0,
-					})
-					tl.to(`.${category} .view${view} .screen1 path`, {
-						opacity: 0,
-						duration: 0,
-					}, '<')
-					tl.to(question, {
-						opacity: 0,
-						duration: 0,
-					}, '<')
-					.to(result, {
-						opacity: 0,
-						duration: 0,
-					}, '<')
-					.to(fact, {
-						opacity: 1,
-						duration: 0.5,
-					}, '<')
-					}
+		},
+		showFact(category, view) {
+			const tl = gsap.timeline()
+			// show fact
+			tl.to(`.${category} .view${view} .screen1`, {
+				opacity: 1,
+				duration: 0,
+			},'+=5')
+			tl.to(`.${category} .view${view} .screen1 path`, {
+				opacity: 0,
+				duration: 0,
+			}, '<')
+			tl.to(question, {
+				opacity: 0,
+				duration: 0.25,
+			}, '<')
+			.to(result, {
+				opacity: 0,
+				duration: 0.25,
+			}, '<')
+			.to(fact, {
+				opacity: 1,
+				duration: 0.5,
+			}, '<')
 		},
 		playEnd(val, category, view, level, status) {
 			console.log('playing end')
