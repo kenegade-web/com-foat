@@ -380,7 +380,7 @@ export const animations = {
 			gsap.set(hudButton,{clearProps: 'all'})
 			
 		},
-		playCorrect(val, category, view, level) {
+		playCorrect(val, category, view) {
 			this.handleFreeze(true)
 			const tl = gsap.timeline({onComplete: () => this.handleFreeze(false)})
 				tl.to([val, val.nextElementSibling], {
@@ -421,7 +421,7 @@ export const animations = {
 				.add((() => this.hudSwitch(3)), '-=4')
 				.add((() => this.$store.commit('handleNextQuestion', true)), '-=0.5')
 		},
-		playIncorrect(val, category, view, level) {
+		playIncorrect(val, category, view, correct) {
 			this.handleFreeze(true)
 			const tl = gsap.timeline({onComplete: () => this.handleFreeze(false)})
 				tl.to([val, val.nextElementSibling], {
@@ -437,6 +437,10 @@ export const animations = {
 					repeat: 5,
 					repeatDelay: 0.1,
 					yoyo: true
+				}, '<')
+				.to([`#id-${correct}`, `#id-${correct} ~ span`], {
+					color: '#00c030',
+					duration: 0.25,
 				}, '<')
 				.to(`.${category} .view${view} .screen1 .path`, {
 					stroke: wrong,
@@ -461,6 +465,7 @@ export const animations = {
 				})
 				.add((() => this.hudSwitch(3)), '-=4')
 				.add((() => this.$store.commit('handleNextQuestion', true)), '-=0.5')
+				.set([`#id-${correct}`, `#id-${correct} ~ span`], {clearProps: 'color'})
 		},
 		dropScreens(category, view, level) {
 			this.handleFreeze(true)

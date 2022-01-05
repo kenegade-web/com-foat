@@ -60,8 +60,7 @@ export default {
                 this.playCorrect(
                     el,
                     this.currentCategory,
-                    this.currentCategory[this.currentCategory.length - 1],
-                    this.currentLevel
+                    this.currentCategory[this.currentCategory.length - 1]
                 )
                 this.$store.commit('handleMap', [
                     1,
@@ -78,7 +77,7 @@ export default {
                     el,
                     this.currentCategory,
                     this.currentCategory[this.currentCategory.length - 1],
-                    this.currentLevel
+                    this.currentQuestion.correct
                 )
                 this.$store.commit('handleMap', [
                     0,
