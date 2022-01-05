@@ -24,6 +24,15 @@ export default {
     computed: {
         ...mapState(['view']),
     },
+    mounted() {
+        setTimeout(() => {
+            this.$store.commit('preloadImages', [
+                'bg-close.jpg',
+                'bg-select.jpg',
+                'bg-question.jpg',
+            ])
+        }, 1500)
+    },
 }
 </script>
 

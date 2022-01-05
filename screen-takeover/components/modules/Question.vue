@@ -99,7 +99,7 @@ export default {
         max-height: 333px
         padding: 1rem 2rem
         text-align: center
-        text-transform: uppercase
+        text-transform: none
         line-height: 1.25
         text-shadow: 2px 8px 10px rgb(0 0 0 / 100%), 0 6px 18px rgb(255 255 255 / 55%)
         opacity: 0
@@ -112,12 +112,17 @@ export default {
             margin: 2.5rem auto 0 auto
     .fact
         flex-direction: column
-        text-shadow: 2px 8px 12px rgb(0 0 0 / 75%), 0 6px 120px rgb(255 255 255 / 75%)
+        // text-shadow: 2px 8px 12px rgb(0 0 0 / 75%), 0 6px 120px rgb(255 255 255 / 75%)
         h4
             font-size: 3.5rem
             margin: 0.5rem 0
+            border-bottom: 2px solid
         h1
             @include x-font
+            padding: 1rem 2.5rem 0 2.5rem
+            font-size: 2.25rem
+            text-transform: none
+            line-height: 1.2
 
 .category-1
     .option

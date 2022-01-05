@@ -166,7 +166,13 @@ export const mutations = {
   handleMap(state, [val, cat, level]) {
     state.mapStatus[val][cat] = [...state.mapStatus[val][cat], level]
   },
-  
+  preloadImages(state, val) {
+    let dir =
+    process.env.NODE_ENV === 'production' ? '/screen-takeover/game/img/' : 'img/'
+    let imgs = []
+    val.forEach((img) => (imgs = [...imgs, `${dir}${img}`]))
+    imgs.forEach((path) => (new Image().src = path))
+},
   handleRestart(state) {
     state.restart = true
   },

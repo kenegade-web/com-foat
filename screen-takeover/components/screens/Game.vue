@@ -26,7 +26,7 @@
     footer
         ModulesHud
     ModulesBackground
-      ModulesAudioModule
+    ModulesAudioModule
 </template>
 
 <script>
@@ -35,7 +35,7 @@ import { mapState, mapGetters } from 'vuex'
 export default {
     mixins: [animations],
     mounted() {
-        this.fadeIn('game-screen')
+        this.fadeIn('.game-screen')
         this.setStart()
         this.playStart()
     },
@@ -58,6 +58,7 @@ export default {
                 })
             }
             if (view === 'select') {
+              this.handleAudio('play', 'fly_in')
                 this.$nextTick(() => {
                     this.setSelect()
                     this.playSelect()
@@ -79,6 +80,13 @@ export default {
     methods: {
         handleView(val) {
             this.$store.commit('handleView', val)
+        },
+         handleAudio(mode, id) {
+            console.log('mode:' + mode + '; id: ' + id)
+            this.$store.dispatch('audio/handleAudio', {
+                mode: mode,
+                audioId: id,
+            })
         },
     },
 }

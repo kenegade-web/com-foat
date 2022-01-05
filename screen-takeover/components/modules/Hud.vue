@@ -1,10 +1,10 @@
 <template lang="pug">
 .hud-screen
     .button.start(v-if='view === "start"')
-        button(@click='handleView("intro")', :disabled='freeze') take the screens
+        button(@click='handleView("intro"), handleAudio("play", "music")', :disabled='freeze') take the screens
         button.glow take the screens
     .button.howto(v-if='view === "intro"')
-        button(@click='handleView("select")', :disabled='freeze') take the screens
+        button(@click='handleView("select"), handleAudio("volume-down", "music")', :disabled='freeze') take the screens
         button.glow take the screens
     .button.select(
         v-if='view === "select"',
@@ -21,8 +21,8 @@
         button(@click='handleAnswer($event)', :id='id', :disabled='freeze') {{ answers[id] }}
         button.glow {{ answers[id] }}
     .button.next(v-if='view === "question" && nextQuestion')
-        button(@click='handleNext()', :disabled='freeze') {{ next ? "next question" : "next category" }}
-        button.glow {{ next ? "next question" : "next category" }}
+        button(@click='handleNext()', :disabled='freeze', v-html='nextText')
+        button.glow(v-html='nextText')
 </template>
 
 <script>
@@ -45,11 +45,9 @@ export default {
             'freeze',
         ]),
         ...mapGetters(['complete']),
-    },
-    data() {
-        return {
-            next: true,
-        }
+        nextText() {
+            return this.currentLevel < 3 ? 'next question' : 'next category'
+        },
     },
     methods: {
         handleAnswer(event) {
@@ -58,12 +56,10 @@ export default {
             // // Correct
             if (id === this.currentQuestion.correct + '') {
                 // animate correct / drop / next / result / fact
-                console.log(id, 'correct')
                 this.playCorrect(
                     el,
                     this.currentCategory,
-                    this.currentCategory[this.currentCategory.length - 1],
-                    this.currentLevel
+                    this.currentCategory[this.currentCategory.length - 1]
                 )
                 this.$store.commit('handleMap', [
                     1,
@@ -75,12 +71,11 @@ export default {
             // Incorrect
             if (id !== this.currentQuestion.correct + '') {
                 // animate incorrect / drop / next / result / fact
-                console.log(id, 'incorrect')
                 this.playIncorrect(
                     el,
                     this.currentCategory,
                     this.currentCategory[this.currentCategory.length - 1],
-                    this.currentLevel
+                    this.currentQuestion.correct
                 )
                 this.$store.commit('handleMap', [
                     0,
@@ -90,7 +85,6 @@ export default {
             }
             // last Question in Category
             if (this.currentLevel === 3) {
-                console.log('is 3')
                 this.$store.commit('handleProgress')
                 setTimeout(() => {
                     this.showFact(
@@ -102,7 +96,6 @@ export default {
                 if (this.complete.length === 4) {
                     // win
                     if (this.categoryComplete.length === 4) {
-                        console.log('win')
                         this.playEnd(
                             el,
                             this.currentCategory,
@@ -114,7 +107,6 @@ export default {
                     }
                     // lose
                     else if (this.categoryComplete.length !== 4) {
-                        console.log('lose')
                         this.playEnd(
                             el,
                             this.currentCategory,
@@ -149,13 +141,7 @@ export default {
                 )
                 setTimeout(() => {
                     this.$store.commit('handleQuestion')
-                }, 3000)
-
-                if (this.currentLevel === 2) {
-                    setTimeout(() => {
-                        this.next = false
-                    }, 2800)
-                }
+                }, 500)
             }
 
             // this.playNext()
@@ -182,7 +168,9 @@ export default {
             } else {
                 this.$store.commit('handleView', val)
             }
+
         },
+
          handleAudio(mode, id) {
             console.log('mode:' + mode + '; id: ' + id)
             this.$store.dispatch('audio/handleAudio', {
@@ -257,9 +245,8 @@ export default {
             max-width: 200px
 .complete
     button
-        opacity: 0.35 !important
-        border-color: $st-light !important
-        color: $st-light !important
-        background: $st-dark
+        border-color: $st-gray !important
+        color: $st-gray !important
+        background: rgb(9 15 27 / 90%)
         pointer-events: none
 </style>
