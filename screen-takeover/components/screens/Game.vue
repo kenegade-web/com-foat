@@ -2,7 +2,7 @@
 .game-screen(:class='view', :key='key')
     ModulesMiniMap(v-if='view === "question" || view === "end"')
     header
-        transition(name='fade') 
+        transition(name='fade')
             .start-title(v-if='view === "start"', key='a')
                 img(src='img/title.png')
             .intro-title(v-if='view === "intro"', key='b')
@@ -19,13 +19,14 @@
         .end-title(key='e')
             img(src='img/title.png')
     section(:class='currentCategory')
-        transition(name='fade') 
+        transition(name='fade')
             ModulesHowTo(v-if='view === "intro"')
             ModulesScreens(v-if='view === "start" || view === "question"')
             ModulesEnd(v-if='view === "end"')
     footer
         ModulesHud
     ModulesBackground
+      ModulesAudioModule
 </template>
 
 <script>

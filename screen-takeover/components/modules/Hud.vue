@@ -183,6 +183,13 @@ export default {
                 this.$store.commit('handleView', val)
             }
         },
+         handleAudio(mode, id) {
+            console.log('mode:' + mode + '; id: ' + id)
+            this.$store.dispatch('audio/handleAudio', {
+                mode: mode,
+                audioId: id,
+            })
+        },
         completeClass(i) {
             return { complete: this.complete.includes(i + 1) }
         },
