@@ -31,7 +31,6 @@ export default {
     methods: {
         handleRestart() {
             this.$store.commit('handleRestart')
-            console.log('click')
         },
     },
 }

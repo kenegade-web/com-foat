@@ -34,7 +34,7 @@ import { mapState, mapGetters } from 'vuex'
 export default {
     mixins: [animations],
     mounted() {
-        this.fadeIn('game-screen')
+        this.fadeIn('.game-screen')
         this.setStart()
         this.playStart()
     },

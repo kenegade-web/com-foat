@@ -56,7 +56,6 @@ export default {
             // // Correct
             if (id === this.currentQuestion.correct + '') {
                 // animate correct / drop / next / result / fact
-                console.log(id, 'correct')
                 this.playCorrect(
                     el,
                     this.currentCategory,
@@ -72,7 +71,6 @@ export default {
             // Incorrect
             if (id !== this.currentQuestion.correct + '') {
                 // animate incorrect / drop / next / result / fact
-                console.log(id, 'incorrect')
                 this.playIncorrect(
                     el,
                     this.currentCategory,
@@ -87,7 +85,6 @@ export default {
             }
             // last Question in Category
             if (this.currentLevel === 3) {
-                console.log('is 3')
                 this.$store.commit('handleProgress')
                 setTimeout(() => {
                     this.showFact(
@@ -99,7 +96,6 @@ export default {
                 if (this.complete.length === 4) {
                     // win
                     if (this.categoryComplete.length === 4) {
-                        console.log('win')
                         this.playEnd(
                             el,
                             this.currentCategory,
@@ -111,7 +107,6 @@ export default {
                     }
                     // lose
                     else if (this.categoryComplete.length !== 4) {
-                        console.log('lose')
                         this.playEnd(
                             el,
                             this.currentCategory,

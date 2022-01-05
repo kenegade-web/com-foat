@@ -359,7 +359,6 @@ export const animations = {
 			})
 		},
 		playNext(val) {
-			console.log(val)
 			gsap.set(fact, {
 				opacity: 0,
 			})
@@ -553,7 +552,6 @@ export const animations = {
 			}, '<')
 		},
 		playEnd(val, category, view, level, status) {
-			console.log('playing end')
 			this.handleFreeze(true)
 			const tl = gsap.timeline({onComplete: () => this.handleFreeze(false)})
 				tl.to([val, val.nextElementSibling], {
