@@ -241,9 +241,8 @@ export default {
             max-width: 200px
 .complete
     button
-        opacity: 0.35 !important
-        border-color: $st-light !important
-        color: $st-light !important
-        background: $st-dark
+        border-color: $st-gray !important
+        color: $st-gray !important
+        background: rgb(9 15 27 / 90%)
         pointer-events: none
 </style>
