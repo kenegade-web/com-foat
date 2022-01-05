@@ -6,8 +6,14 @@ ScreensGame
 export default {
     mounted() {
         let customEase = document.createElement('script')
-        customEase.setAttribute('src', '/dist/CustomEase3.min.js')
+        customEase.setAttribute(
+            'src',
+            process.env.NODE_ENV === 'production'
+                ? '/screen-takeover/game/dist/CustomEase3.min.js'
+                : '/dist/CustomEase3.min.js'
+        )
         document.head.appendChild(customEase)
+        this.$store.commit('preloadImages', ['bg-far.jpg'])
     },
 }
 </script>
