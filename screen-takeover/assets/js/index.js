@@ -366,7 +366,6 @@ export const animations = {
 			const tl = gsap.timeline()
 			tl.add(() => this.spinScreens('60'))
 			.add(() => this.spinMap('90'), '<')
-			// .add(() => this.updateMap('current', val[val.length - 1], 1), '+=0.5')
 			.to(nextButton, {
 				display: 'none',
 				duration: 0
@@ -419,7 +418,6 @@ export const animations = {
 					duration: 3.5,
 					ease: 'sine.out',
 				})
-				// .set(progress, {clearProps: 'all'})
 				.add((() => this.hudSwitch(3)), '-=4')
 				.add((() => this.$store.commit('handleNextQuestion', true)), '-=0.5')
 		},
@@ -497,9 +495,6 @@ export const animations = {
 					opacity: 0,
 					duration: 0.5,
 				}, '-=1.5')
-				// .add((() => this.hudSwitch(1.25)))
-				// .add((() => this.$store.commit('handleNextQuestion', false)), '+=0.5')
-
 				// hide result
 				.to(question, {
 					opacity: 1,
@@ -509,6 +504,7 @@ export const animations = {
 					opacity: 0,
 					duration: 0.5,
 				}, '<')
+				// switch buttons
 				.add((() => this.$store.commit('handleNextQuestion', false)))
 				.to(hud, {
 					opacity: 1,
@@ -673,7 +669,7 @@ export const animations = {
 			})
 
 		},
-		playMap(val) {
+		playMap() {
 			this.fadeInMap()
 			const tl = gsap.timeline()
 			tl.to(map, {
@@ -681,29 +677,7 @@ export const animations = {
 				duration: 3,
 				ease: 'expo.out'
 			}, 0.75)
-			// .add(() => this.updateMap('current', val[val.length - 1], 1), '-=3')
 		},
-		// updateMap(val, cat, level) {
-		// 	if(val === 'correct') {
-		// 		gsap.to(`.minimap .map${cat} .path${level}`, {
-		// 			opacity: 1,
-		// 		})
-		// 	}
-		// 	if(val === 'incorrect') {
-		// 		gsap.to(`.minimap .map${cat} .path${level}`, {
-		// 			fill: '#404455',
-		// 			opacity: 0.85,
-		// 		})
-		// 	}
-		// 	if(val === 'current') {
-		// 		gsap.to(`.minimap .map${cat} path:not(.path${level})`, {
-		// 			opacity: 0.5,
-		// 		})
-		// 		gsap.to(`.minimap .map${cat} .path${level}`, {
-		// 			opacity: 1,
-		// 		})
-		// 	}
-		// },
 		// SETUP
 		setHud() {
 			gsap.set(hud, {
