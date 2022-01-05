@@ -493,19 +493,27 @@ export const animations = {
 					y: 0,
 					rotateZ: 0,
 				})
-				.add((() => this.hudSwitch(1.25)))
-				.add((() => this.$store.commit('handleNextQuestion', false)), '+=0.5')
-				// minimap current view
-				// .add(() => this.updateMap('correct', view, level + 1))
+				.to(hud, {
+					opacity: 0,
+					duration: 0.5,
+				}, '-=1.5')
+				// .add((() => this.hudSwitch(1.25)))
+				// .add((() => this.$store.commit('handleNextQuestion', false)), '+=0.5')
+
 				// hide result
 				.to(question, {
 					opacity: 1,
 					duration: 0.5,
-				}, '+=1')
+				})
 				.to(result, {
 					opacity: 0,
 					duration: 0.5,
 				}, '<')
+				.add((() => this.$store.commit('handleNextQuestion', false)))
+				.to(hud, {
+					opacity: 1,
+					duration: 0.5,
+				})
 				.set(progress, {clearProps: 'all'})
 				// visibile if not last screen
 				if(level !== 3) {

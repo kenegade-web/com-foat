@@ -21,8 +21,8 @@
         button(@click='handleAnswer($event)', :id='id', :disabled='freeze') {{ answers[id] }}
         button.glow {{ answers[id] }}
     .button.next(v-if='view === "question" && nextQuestion')
-        button(@click='handleNext()', :disabled='freeze') {{ next ? "next question" : "next category" }}
-        button.glow {{ next ? "next question" : "next category" }}
+        button(@click='handleNext()', :disabled='freeze', v-html='nextText')
+        button.glow(v-html='nextText')
 </template>
 
 <script>
@@ -45,11 +45,9 @@ export default {
             'freeze',
         ]),
         ...mapGetters(['complete']),
-    },
-    data() {
-        return {
-            next: true,
-        }
+        nextText() {
+            return this.currentLevel < 3 ? 'next question' : 'next category'
+        },
     },
     methods: {
         handleAnswer(event) {
@@ -149,13 +147,7 @@ export default {
                 )
                 setTimeout(() => {
                     this.$store.commit('handleQuestion')
-                }, 3000)
-
-                if (this.currentLevel === 2) {
-                    setTimeout(() => {
-                        this.next = false
-                    }, 2800)
-                }
+                }, 500)
             }
 
             // this.playNext()
