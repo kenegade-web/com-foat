@@ -81,7 +81,7 @@ export default {
         handleView(val) {
             this.$store.commit('handleView', val)
         },
-         handleAudio(mode, id) {
+        handleAudio(mode, id) {
             console.log('mode:' + mode + '; id: ' + id)
             this.$store.dispatch('audio/handleAudio', {
                 mode: mode,

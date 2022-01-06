@@ -9,6 +9,6 @@ export default {
         state.audioMode = payload
     },
     setVolume(state, payload) {
-        payload == 'volume-down' ? state.volume = .25 : state.volume = 1
+        payload == 'volume-down' ? state.volume = .5 : state.volume = 1
     }
 }

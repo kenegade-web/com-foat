@@ -4,7 +4,7 @@
         button(@click='handleView("intro"), handleAudio("play", "music")', :disabled='freeze') take the screens
         button.glow take the screens
     .button.howto(v-if='view === "intro"')
-        button(@click='handleView("select"), handleAudio("volume-down", "music")', :disabled='freeze') take the screens
+        button(@click='handleView("select")', :disabled='freeze') take the screens
         button.glow take the screens
     .button.select(
         v-if='view === "select"',
@@ -67,21 +67,23 @@ export default {
                     this.currentLevel,
                 ])
                 this.$store.commit('handleAnswer')
+                this.handleAudio("play", "correct")
             }
             // Incorrect
             if (id !== this.currentQuestion.correct + '') {
-                // animate incorrect / drop / next / result / fact
+              // animate incorrect / drop / next / result / fact
                 this.playIncorrect(
-                    el,
+                  el,
                     this.currentCategory,
                     this.currentCategory[this.currentCategory.length - 1],
                     this.currentQuestion.correct
                 )
                 this.$store.commit('handleMap', [
-                    0,
+                  0,
                     this.currentCategory[this.currentCategory.length - 1],
                     this.currentLevel,
                 ])
+              this.handleAudio("play", "incorrect")
             }
             // last Question in Category
             if (this.currentLevel === 3) {
@@ -139,6 +141,7 @@ export default {
                     this.currentCategory[this.currentCategory.length - 1],
                     this.currentLevel
                 )
+                    this.handleAudio('play', 'screen_drop')
                 setTimeout(() => {
                     this.$store.commit('handleQuestion')
                 }, 500)
@@ -161,14 +164,15 @@ export default {
         handleView(val) {
             if (this.view === 'select') {
                 this.spinCircle(val)
+                this.handleAudio("volume-down", "music")
                 setTimeout(() => {
+                  this.handleAudio("play", "slidein_wobble")
                     this.$store.commit('handleView', val)
                     this.$store.commit('handleOrder')
                 }, 1350)
             } else {
                 this.$store.commit('handleView', val)
             }
-
         },
 
          handleAudio(mode, id) {

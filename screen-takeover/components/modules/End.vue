@@ -3,7 +3,7 @@
     .modal(v-if='win')
         span
         .copy
-            h1 {{ results.win.head }}
+            h1 You Earned {{ currentScore }} Miles!
             p {{ results.win.subhead }}
         .button
             button(@click='handleRestart') Play Again
@@ -11,7 +11,7 @@
     .modal(v-else)
         span
         .copy
-            h1 {{ results.lose.head }}
+            h1 You Earned {{ currentScore }} Miles!
             p {{ results.lose.subhead }}
         .button
             button(@click='handleRestart') Play Again
@@ -25,12 +25,21 @@ export default {
     mixins: [animations],
     computed: {
         ...mapGetters({}),
-        ...mapState(['results']),
+        ...mapState(['results','currentScore']),
     },
-    mounted() {},
+    mounted() {
+      this.handleAudio("volume-up", "music")
+    },
     methods: {
         handleRestart() {
             this.$store.commit('handleRestart')
+        },
+        handleAudio(mode, id) {
+            console.log('mode:' + mode + '; id: ' + id)
+            this.$store.dispatch('audio/handleAudio', {
+                mode: mode,
+                audioId: id,
+            })
         },
     },
 }

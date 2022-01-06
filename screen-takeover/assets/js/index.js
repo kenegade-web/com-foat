@@ -259,6 +259,10 @@ export const animations = {
                 }, '-=1')
                 .add(() => this.hudOpen())
                 .addLabel('open', '+=1')
+                .add(() => this.$store.dispatch('audio/handleAudio', {
+                    mode: 'play',
+                    audioId: 'section_light_up',
+                }), "'+=1'")
                 .to(hudButtonGlow, {
                     stagger: 0.5,
                     opacity: 1,
@@ -277,7 +281,6 @@ export const animations = {
                     opacity: 1,
                 }, 'open')
                 .add(() => this.setCategory(), 'open-=0.15')
-            console.log('HEREE!!!')
         },
         // QUESTION
         setQuestion(val) {
