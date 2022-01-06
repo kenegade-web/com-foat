@@ -216,7 +216,7 @@ questions:
   category-3:
     title: Entertainment
     easy:
-      - text: Xfinity Flex includes Peacock Premium.
+      - text: Xfinity Flex includes Peacock Premium
         options:
           - at no additional cost
           - for $5/mo.
@@ -427,5 +427,6 @@ results:
     title: Screen Takeover
     head: You Earned TBD Miles!
     score: You Earned
+    score2:  Miles!
     subhead: It’s no secret, there’s A LOT to know about Xfinity. Brush up on your product knowledge, and see if you can take over every screen!
     button: Play Again

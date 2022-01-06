@@ -172,7 +172,7 @@ export default {
 <style lang='sass' scoped>
 .minimap-module
     width: 150px
-    height: 150px
+    height: 125px
     position: absolute
     top: 2vw
     right: 2vw

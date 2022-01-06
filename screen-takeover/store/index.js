@@ -37,6 +37,7 @@ export const state = () => ({
     ],
     nextQuestion: false,
     fact: false,
+    lastCategory: false,
     win: false,
     restart: false,
     randomIndex: 0,
@@ -80,7 +81,7 @@ export const mutations = {
             // bonus
             state.levelProgress === 3 &&
             state.correctQuestions === 3 ?
-            state.currentScore += 15 : null
+            (state.currentScore += 15, state.correctQuestions = 0) : null
     },
     handleProgress(state) {
         // if last question in category & not all correct & not in completed array
@@ -189,6 +190,12 @@ export const mutations = {
     handleFreeze(state, val) {
         state.freeze = val
     },
+    handleWin(state) {
+        state.win = true
+    },
+    lastCategory(state) {
+        state.lastCategory = true
+    }
 }
 
 export const actions = {

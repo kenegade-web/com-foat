@@ -20,7 +20,7 @@
     )
         button(@click='handleAnswer($event)', :id='id', :disabled='freeze') {{ answers[id] }}
         button.glow {{ answers[id] }}
-    .button.next(v-if='view === "question" && nextQuestion')
+    .button.next(v-if='view === "question" && nextQuestion && !lastCategory')
         button(@click='handleNext()', :disabled='freeze', v-html='nextText')
         button.glow(v-html='nextText')
 </template>
@@ -43,6 +43,7 @@ export default {
             'nextQuestion',
             'fact',
             'freeze',
+            'lastCategory'
         ]),
         ...mapGetters(['complete']),
         nextText() {
@@ -96,7 +97,8 @@ export default {
                 }, 1150)
                 // all categories complete
                 if (this.complete.length === 4) {
-                    // win
+                    this.$store.commit('lastCategory')
+                    //win
                     if (this.categoryComplete.length === 4) {
                         this.playEnd(
                             el,
@@ -106,6 +108,7 @@ export default {
                             ],
                             this.currentLevel
                         )
+                        this.$store.commit('handleWin')
                     }
                     // lose
                     else if (this.categoryComplete.length !== 4) {
@@ -167,15 +170,15 @@ export default {
                 this.handleAudio("volume-down", "music")
                 setTimeout(() => {
                   this.handleAudio("play", "slidein_wobble")
-                    this.$store.commit('handleView', val)
-                    this.$store.commit('handleOrder')
+                  this.$store.commit('handleView', val)
+                  this.$store.commit('handleOrder')
                 }, 1350)
             } else {
                 this.$store.commit('handleView', val)
             }
         },
 
-         handleAudio(mode, id) {
+        handleAudio(mode, id) {
             console.log('mode:' + mode + '; id: ' + id)
             this.$store.dispatch('audio/handleAudio', {
                 mode: mode,

@@ -25,7 +25,7 @@ export default {
     mixins: [animations],
     computed: {
         ...mapGetters({}),
-        ...mapState(['results','currentScore']),
+        ...mapState(['results','currentScore', 'win']),
     },
     mounted() {
       this.handleAudio("volume-up", "music")
@@ -72,7 +72,7 @@ export default {
             justify-content: center
             h1
                 width: 100%
-                font-size: 1.8rem
+                font-size: 2.5rem
                 text-transform: uppercase
                 margin-bottom: 1rem
         .button

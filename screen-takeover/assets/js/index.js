@@ -96,6 +96,7 @@ const m4p3 = '.minimap .map4 path.path3'
 const flashes = '.flashes path'
     // ease
 const bounce = 'M0,0 C0.14,0 0.201,0.436 0.224,0.561 0.26,0.76 0.272,0.93 0.272,1 0.316,0.922 0.362,0.823 0.416,0.772 0.506,0.684 0.577,0.751 0.59,0.76 0.666,0.81 0.719,0.981 0.726,0.998 0.788,0.914 0.872,0.934 0.894,0.946 0.944,0.972 1,1.1 1,1.1'
+const back = 'M0,0 C0.14,0 0.242,0.438 0.272,0.561 0.313,0.728 0.354,0.963 0.362,1 0.37,0.985 0.414,0.873 0.455,0.811 0.51,0.726 0.573,0.753 0.586,0.762 0.662,0.812 0.719,0.981 0.726,0.998 0.836,1.022 0.891,1.068 0.91,1.082 0.929,1.096 0.94,1.019 0.954,1.032 0.965,1.028 0.969,1.01 0.984,1.01 0.999,1.01 1,1 1,1'
     // ANIMATIONS
 export const animations = {
     methods: {
@@ -477,8 +478,8 @@ export const animations = {
             tl.to(`.${category} .view${view} .screen1`, {
                     y: '80vh',
                     rotateZ: Math.floor(Math.random() * (5 - -5 + 1)) + -5,
-                    ease: CustomEase.create('custom', bounce),
-                    duration: 1,
+                    ease: CustomEase.create('custom', back),
+                    duration: .75,
                 })
                 .to(`.${category} .view${view} .screen${level + 1}`, {
                     scale: 1,
@@ -513,7 +514,7 @@ export const animations = {
                     duration: 0.5,
                 }, '<')
                 // switch buttons
-                .add((() => this.$store.commit('handleNextQuestion', false)))
+                .add((() => this.$store.commit('handleNextQuestion', false)), '+=2')
                 .to(hud, {
                     opacity: 1,
                     duration: 0.5,
@@ -559,21 +560,21 @@ export const animations = {
             this.handleFreeze(true)
             const tl = gsap.timeline({ onComplete: () => this.handleFreeze(false) })
             tl.to([val, val.nextElementSibling], {
-                    borderColor: status === 'correct' ? right : wrong,
+                    //borderColor: status === 'correct' ? right : wrong,
                     duration: 0.25,
                     repeat: 5,
                     repeatDelay: 0.1,
                     yoyo: true
                 })
                 .to(`#id-${val.id}`, {
-                    color: status === 'correct' ? right : wrong,
+                    //color: status === 'correct' ? right : wrong,
                     duration: 0.25,
                     repeat: 5,
                     repeatDelay: 0.1,
                     yoyo: true
                 }, '<')
                 .to(`.${category} .view${view} .screen1 .path`, {
-                    stroke: status === 'correct' ? right : wrong,
+                    //stroke: status === 'correct' ? right : wrong,
                     duration: 0.25,
                     repeat: 5,
                     repeatDelay: 0.1,
