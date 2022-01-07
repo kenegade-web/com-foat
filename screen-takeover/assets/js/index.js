@@ -514,7 +514,7 @@ export const animations = {
                     duration: 0.5,
                 }, '<')
                 // switch buttons
-                .add((() => this.$store.commit('handleNextQuestion', false)), '+=2')
+                .add((() => this.$store.commit('handleNextQuestion', false)))
                 .to(hud, {
                     opacity: 1,
                     duration: 0.5,
