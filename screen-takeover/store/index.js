@@ -17,7 +17,7 @@ export const state = () => ({
     correctQuestions: 0,
     levels: ['easy', 'medium', 'hard'],
     levelProgress: 0,
-    categoryComplete: [],
+    categoryComplete: [1, 2, 3],
     categoryIncomplete: [],
     mapStatus: [
         [

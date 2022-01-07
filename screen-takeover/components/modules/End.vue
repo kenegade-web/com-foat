@@ -1,7 +1,8 @@
 <template lang='pug'>
 .end-module
     .modal(v-if='win')
-        span
+        .end-map
+            ModulesMiniMap
         .copy
             h1 You Earned {{ currentScore }} Miles!
             p {{ results.win.subhead }}
@@ -9,7 +10,8 @@
             button(@click='handleRestart') Play Again
             button.glow(@click='handleRestart') Play Again
     .modal(v-else)
-        span
+        .end-map
+            ModulesMiniMap
         .copy
             h1 You Earned {{ currentScore }} Miles!
             p {{ results.lose.subhead }}
@@ -25,10 +27,17 @@ export default {
     mixins: [animations],
     computed: {
         ...mapGetters({}),
-        ...mapState(['results','currentScore', 'win']),
+        ...mapState(['results', 'currentScore', 'win']),
     },
     mounted() {
-      this.handleAudio("volume-up", "music")
+        this.handleAudio('volume-up', 'music')
+        this.spinMap('-360')
+        // remove current class
+        const current = document.querySelectorAll('.empty')
+        console.log(current.classList)
+        current.forEach((el) => {
+            el.classList.remove('current')
+        })
     },
     methods: {
         handleRestart() {
@@ -61,8 +70,6 @@ export default {
         flex-direction: column
         justify-content: space-evenly
         padding: 1rem 2rem
-        span
-            height: 175px
         .copy
             font-size: 1.8rem
             letter-spacing: -0.015em
@@ -81,4 +88,12 @@ export default {
             display: flex
             justify-content: center
             align-items: center
+    .end-map
+        display: flex
+        justify-content: center
+        margin-bottom: 25px
+        .minimap-module
+            position: relative
+            top: auto
+            right: auto
 </style>

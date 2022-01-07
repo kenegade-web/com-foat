@@ -1,6 +1,6 @@
 <template lang='pug'>
 .game-screen(:class='view', :key='key')
-    ModulesMiniMap(v-if='view === "question" || view === "end"')
+    ModulesMiniMap(v-if='view === "question"')
     header
         transition(name='fade')
             .start-title(v-if='view === "start"', key='a')
@@ -58,7 +58,7 @@ export default {
                 })
             }
             if (view === 'select') {
-              this.handleAudio('play', 'fly_in')
+                this.handleAudio('play', 'fly_in')
                 this.$nextTick(() => {
                     this.setSelect()
                     this.playSelect()

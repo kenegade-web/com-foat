@@ -556,6 +556,9 @@ export const animations = {
                     duration: 0.5,
                 }, '<')
         },
+        setEnd() {
+
+        },
         playEnd(val, category, view, level, status) {
             this.handleFreeze(true)
             const tl = gsap.timeline({ onComplete: () => this.handleFreeze(false) })
@@ -619,15 +622,13 @@ export const animations = {
                     y: 0,
                     rotateZ: 0,
                 })
-                // minimap current view
-                // .add(() => this.updateMap('correct', view, level + 1))
                 // hide result
                 .to([question, result, fact], {
                     opacity: 0,
                     duration: 0.5,
                 }, '<')
                 .add((() => this.hudClose()), '+=0.5')
-                .to(['.question-title', map], {
+                .to('.question-title', {
                     opacity: 0,
                     duration: 0.5,
                 }, '<')
@@ -661,8 +662,6 @@ export const animations = {
                         duration: 2,
                     }, '<')
                     .add((() => this.$store.commit('handleView', 'end')), '-=3')
-                    .set('.minimap-module', { top: '25vh', right: 'calc(50vw - 75px)' }, '<')
-                    .to(map, { opacity: 1, rotate: -360, ease: 'expo.out', duration: 2 }, '-=2')
             })
         },
         setMap() {

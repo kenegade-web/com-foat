@@ -1,5 +1,5 @@
 <template lang='pug'>
-.minimap-module
+.minimap-module(:class='view')
     include ../../assets/pug/index
     .map
         svg.minimap(viewBox='0 0 900 900')
@@ -145,6 +145,7 @@ export default {
     computed: {
         ...mapGetters({}),
         ...mapState([
+            'view',
             'order',
             'currentCategory',
             'currentLevel',
@@ -163,6 +164,10 @@ export default {
                     this.currentCategory[this.currentCategory.length - 1] +
                         this.currentLevel ===
                     val,
+                empty:
+                    this.currentCategory[this.currentCategory.length - 1] +
+                        this.currentLevel ===
+                    val,
             }
         },
     },
@@ -172,7 +177,7 @@ export default {
 <style lang='sass' scoped>
 .minimap-module
     width: 150px
-    height: 125px
+    height: 150px
     position: absolute
     top: 2vw
     right: 2vw
@@ -196,9 +201,11 @@ export default {
                 opacity: 0.4
                 &.current
                     opacity: 0.75 !important
-                    fill: $st-light !important
+                    fill: $st-light
             &.center
                 path
                     opacity: 1 !important
                     fill: white !important
+    &.end .map .group path
+        opacity: 1 !important
 </style>
