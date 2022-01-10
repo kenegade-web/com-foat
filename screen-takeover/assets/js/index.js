@@ -661,7 +661,7 @@ export const animations = {
                         duration: 2,
                     }, '<')
                     .add((() => this.$store.commit('handleView', 'end')), '-=3')
-                    .set('.minimap-module', { top: '25vh', right: 'calc(50vw - 75px)' }, '<')
+                    .set('.minimap-module', { top: '12.5vh', right: 'calc(50vw - 13vh)' }, '<')
                     .to(map, { opacity: 1, rotate: -360, ease: 'expo.out', duration: 2 }, '-=2')
             })
         },

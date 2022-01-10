@@ -1,239 +1,240 @@
 
-edition: January 2022 Edition
-categories:
-  - TV HISTORY
-  - MARTIN LUTHER KING, JR.
-  - THE WORLD OF WWII
+edition: February 2022 Edition
 copyblocks:
-  intro: A hacker is once again trying to delete the world’s history. You must save as many facts as you can before they’re gone. Correctly answer the following questions before these facts are lost forever!
-
+  intro: A cold-hearted villain is trying to erase all the world's history. It's up to you to save history! Correctly answer the following questions to save as many facts as you can.
 questions:
   category-1:
-    title: TV HISTORY
+    title: BLACK HISTORY MONTH
     questions:
-    - text: Who completed the first working prototype of an electronic television in 1927?
+    - text: Which African American writer and historian is known as the "Father of Black History"?
       options:
-        - Thomas<br>Edison
-        - David<br>Sarnoff
-        - Alexander<br>Graham Bell
-        - Philo<br>Farnsworth
+        - Maya<br>Angelou
+        - Carter<br>G. Woodson
+        - Ralph<br>Ellison
+        - Octavia<br>Butler
+      correct: 1
+      result: Carter G. Woodson created “Negro History Week” in 1926, which evolved into Black History Month and was federally recognized in 1976.
+    - text: February was chosen as Black History Month to mark the birthday of which African American statesman and abolitionist?
+      options:
+        - Frederick<br>Douglass
+        - Martin Luther<br>King, Jr.
+        - Malcolm<br>X
+        - Rosa<br>Parks
+      correct: 0
+      result: Abraham Lincoln was also born in February, another reason why it was chosen as Black History Month.
+    - text: In 1888, Frederick Douglass became the first African American to receive what?
+      options:
+        - Presidential<br>Medal of<br>Freedom
+        - Nobel Peace<br>Prize
+        - A Ph.D.<br>From Harvard
+        - A vote for the President<br>of the US
       correct: 3
-      result: Several people are credited with inventing the TV, but Farnsworth, a 21-year-old farmer, built the first prototype.
-    - text: Which broadcasting company launched the first regular television service to the American public during the 1939 World's Fair?
+      result: Douglass received one vote from the Kentucky Delegation at the Republican National Convention in Chicago.
+    - text: Which protest movement began on February 1, 1960, at the lunch counter of a North Carolina Woolworth's?
       options:
-        - ABC
-        - CBS
-        - NBC
-        - TBS
+      - The Bus<br>Boycotts
+      - The March<br>on Washington
+      - The Sit-In<br>Movement
+      - The Civil Rights<br>Movement
       correct: 2
-      result: NBC, a division of RCA at the time, broadcast live images of the fair's opening ceremony to local New York viewers.
-    - text: In the 1960s, Comcast began as a single-system cable operator in what state?
+      result: Four Black students sat down at the "whites-only" counter and sparked a movement of nonviolent protests across America.
+    - text: Civil Rights activist Rosa Parks is famously known for refusing to do what?
       options:
-        - Mississippi
-        - Minnesota
-        - Maine
-        - Maryland
+      - Pay taxes
+      - Leave a<br>sit-in protest
+      - Give up her seat<br>on a bus
+      - Disperse from<br>a peaceful<br>demonstration
+      correct: 2
+      result: On a Montgomery, Alabama bus in 1955, Rosa Parks refused to give up her seat to a white man.
+    - text: Which electronic traffic signal was created by Black inventor Garrett Morgan in 1923?
+      options:
+      - A green,<br>yellow & red<br>traffic light
+      - A yield to<br>pedestrian light
+      - A train<br>crossing light
+      - A crosswalk<br>countdown light
       correct: 0
-      result: Ralph J. Roberts purchased Tupelo, MS-based American Cable Systems in 1963 for $500,000.
-    - text: The popular NBC program TODAY made its first broadcast in what year?
+      result: Morgan also invented an improved sewing machine and the gas mask, despite having only an elementary school education.
+    - text: Which Broadway star was the first African American to appear on television in 1939?
       options:
-        - 1945
-        - 1952
-        - 1961
-        - 1970
-      correct: 1
-      result: Host Dave Garroway introduced a new type of daily TV news program on January 14, 1952.
-    - text: What year was the first live broadcast of a Major League Baseball game?
-      options:
-        - 1939
-        - 1944
-        - 1951
-        - 1960
-      correct: 0
-      result: The Cincinnati Reds tied the Brooklyn Dodgers in a doubleheader on live TV on August 26, 1939.
-    - text: NBC made television history again in 1953 when it broadcast which ceremony for the first time?
-      options:
-        - A presidential<br>inauguration
-        - A royal<br>funeral
-        - The Academy<br>Awards
-        - The Super<br>Bowl
-      correct: 2
-      result: Bob Hope hosted the 25th annual Oscars ceremony live from Hollywood.
-    - text: Which of these syndicated game shows is the longest-running game show in American television history?
-      options:
-        - Jeopardy!
-        - Hollywood<br>Squares
-        - The Price<br>Is Right
-        - Wheel of<br>Fortune
-      correct: 2
-      result: A syndicated version of The Price Is Right premiered in 1972, with Bob Barker as host.
-    - text: This cable TV network launched on August 1, 1981, with the words "Ladies and gentleman, rock and roll."
-      options:
-        - VH1
-        - MTV
-        - Music24
-        - 4Music
-      correct: 1
-      result: The first music video played on MTV was "Video Killed the Radio Star." Today, customers can listen to music and watch videos through a variety of Xfinity apps.
+      - Diahann<br>Carroll
+      - Tim<br>Moore
+      - Spencer<br>Williams
+      - Ethel<br>Waters
+      correct: 3
+      result: Later the star of the 1950s sitcom "Beulah," Waters hosted a standalone variety show on NBC on June 14, 1939.
   category-2:
-    title: MARTIN LUTHER KING, JR.
+    title: WINTER OLYMPICS
     questions:
-    - text: Martin Luther King, Jr. was not actually named Martin at birth. What was his original given name?
+    - text: The first Olympic Winter Games were held in Chamonix, France, in what year?
       options:
-        - Michael
-        - Peter
-        - John
-        - Gabriel
-      correct: 0
-      result: In 1934, his father traveled to Germany. Inspired by the Protestant Reformation, he changed his and his son's names from Michael to Martin Luther.
-    - text: Dr. King delivered his famous "I Have a Dream" speech in front of which Washington, D.C. landmark?
+      - 1904
+      - 1924
+      - 1932
+      - 1944
+      correct: 1
+      result: 258 athletes from 16 countries gathered for the ceremonial opening of what was then called “International Winter Sports Week.”
+    - text: The "Miracle on Ice" refers to what surprise moment at the 1980 Winter Olympic Games?
       options:
-        - The Lincoln<br>Memorial
-        - The Washington<br>Monument
-        - Arlington<br>National<br>Cemetary
-        - The White<br>House
-      correct: 0
-      result: King was the final speaker in front of the Lincoln Memorial at the "March on Washington for Jobs and Freedom" in 1963. Learn more in the Black History Month 24/7 collection in the Xfinity Black Experience destination.
-    - text: '"I have a dream that my four little children will one day live in a nation where they will not be judged by the color of their skin," but by what?'
-      options:
-        - "... their conduct<br>and deeds."
-        - "... the context of<br>their lives."
-        - "… the content of<br>their character."
-        - "… the kindness<br>of their heart."
+      - 1st USA gold<br>in figure skating
+      - Jamaican<br>bobsled gold
+      - USA ice hockey<br>defeats Soviets
+      - Canada losing<br>gold in curling
       correct: 2
-      result: The "I have a dream" section, including the line "by the content of their character," wasn't in Dr. King's written speech, but was a refrain he had used in previous speeches and sermons.
-    - text: Which organization did Dr. King found to coordinate protest activites for the Civil Rights movement in the South?
+      result: The Americans were heavy underdogs, having to come from behind twice to hand the Soviets their first loss in ice hockey since 1968.
+    - text: Only one athlete has ever earned a gold medal in different disciplines in both The Summer and Winter Olympics. Who was it?
       options:
-        - Student Nonviolent<br>Coordinating Committee
-        - National Association<br>for the Advancement<br>of Colored People
-        - Southern Christian<br>Leadership<br>Conference
-        - Congress of<br>Racial Equality
+      - Eddie<br>Eagan
+      - Lolo<br>Jones
+      - Willie<br>Davenport
+      - Theresa<br>Weld
+      correct: 0
+      result: American Eddie Eagan won a gold medal in boxing in 1920 and again in the four-man bobsled in 1932.
+    - text: Which high-speed Winter Olympics sport was omitted from the games for the first and only time in 1960?
+      options:
+      - Men's<br>biathlon
+      - Curling
+      - Bobsled
+      - Women's speed<br>skating
       correct: 2
-      result: The Southern Christian Leadership Conference (SCLC) was formed on January 10, 1957, with Martin Luther King, Jr. as its first president. Hear today's African American voices in the Black Voices. Black Stories. collection in the Xfinity Black Experience destination.
-    - text: Where was Martin Luther King, Jr. assassinated?
+      result: When only nine countries signed up to compete in bobsled, the Olympic Committee decided to scrap the event and save money on building a track.
+    - text: Which ice hockey team did the Americans have to beat to win gold in the 1980 Winter Olympic Games?
       options:
-        - Knoxville,<br>Tennessee
-        - Birmingham,<br>Alabama
-        - Atlanta,<br>Georgia
-        - Memphis,<br>Tennessee
+      - Russia
+      - Finland
+      - Canada
+      - Sweden
+      correct: 1
+      result: Although the "Miracle" win against the Russians is the most famous, the final hurdle between the U.S. and gold was the Finns.
+    - text: American women made history at the 1998 Winter Olympic Games in Nagano, Japan, by doing what?
+      options:
+      - Winning gold<br>in cross-country<br>skiing
+      - Winning gold<br>in curling
+      - Winning gold,<br>bronze & silver<br>in figure skating
+      - Winning first<br>gold in women's<br>ice hockey
       correct: 3
-      result: Dr. King was a lifelong proponent of nonviolence, but his life was tragically cut short in Memphis, Tennessee, in 1968 by the rifle of James Earl Ray.
-    - text: In what year did Martin Luther King, Jr. Day become a federal holiday?
+      result: The American women's team had lost four times to Canada at the Women's World Hockey Championships, but came out on top at The Winter Olympics.
+    - text: Debi Thomas was the first Black female athlete in Olympic history to do what at The Olympic Winter Games in 1988?
       options:
-        - 1969
-        - 1975
-        - 1983
-        - 1991
-      correct: 2
-      result: Ronald Reagan signed the bill in a Rose Garden ceremony on November 2, 1983.
+      - Perfect 10 in<br>figure skating
+      - Win a<br>medal
+      - Carry the<br>Olympic torch
+      - Medal in 2<br>different events
+      correct: 1
+      result: In addition to her Olympic bronze in singles figure skating, Thomas won the 1986 World Championships and is a two-time U.S. national champion.
   category-3:
-    title: THE WORLD OF WWII
+    title: OLYMPIC BROADCASTS
     questions:
-    - text: On January 14, 1943, United States President Franklin D. Roosevelt became the first American president to do what?
+    - text: The 1968 The Winter Olympic Games brought what "first" in sports broadcasting?
       options:
-        - Travel by<br>airplane on official<br>U.S. business
-        - Host a council<br>of foreign nations
-        - Declare war<br>on Japan
-        - Make a televised<br>presidential address
+      - Live & in<br>color broadcast
+      - Televised<br>curling
+      - Broadcast in<br>Soviet Union
+      - Broadcast with<br>TV commentators
       correct: 0
-      result: FDR flew across the Atlantic to meet Winston Churchill in Casablanca. Going on a long trip? Download content to watch on the go with the Xfinity Stream app.
-    - text: Which American author and illustrator joined the United States Army in January 1943 to inspire Americans at home with patriotic cartoons?
+      result: Ice skater Peggy Fleming earned Team USA's only gold medal in the games.
+    - text: What broadcasting innovation was inspired by something that happened during the 1960 Winter Olympics?
       options:
-        - Ernest<br>Hemingway
-        - Theodor<br>Geisel
-        - Robert<br>Frost
-        - William<br>Faulkner
+      - On-screen<br>infographics
+      - Instant<br>replay
+      - Microphones<br>on athletes
+      - 3D<br>television
       correct: 1
-      result: Geisel, better known as Dr. Seuss, received the Legion of Merit award for his animated training films. Want to see more stories like this? Just say "History Channel" into your Xfinity Voice Remote.
-    - text: On January 27, 1945, the Soviet Army liberated prisoners at what infamous Polish concentration camp?
+      result: CBS got the idea for instant replay after Olympic officials asked to review their tapes to determine if a downhill skier missed a gate.
+    - text: Which winter athlete was the face of NBC's promotion for the 2018 Olympic Winter Games?
       options:
-        - Buchenwald
-        - Saschenhausen
-        - Auschwitz
-        - Majdanek
+      - Shaun<br>White
+      - Maame<br>Biney
+      - Chloe<br>Kim
+      - Dorothy<br>Hamill
+      correct: 0
+      result: The champion snowboarder won his third gold of the games with a record-setting 97.75 score in the men's halfpipe.
+    - text: NBC first streamed its coverage online in what year?
+      options:
+      - 2008
+      - 2010
+      - 2012
+      - 2014
+      correct: 0
+      result: NBCOlympics.com first streamed Olympic Summer Games video content for the games in Beijing, China.
+    - text: NBC first broadcast The Winter Paralympics in what year?
+      options:
+      - 1996
+      - 2008
+      - 2014
+      - 2021
       correct: 2
-      result: The Soviets freed more than 7,000 survivors. An estimated 1.1 million prisoners were murdered at Auschwitz.
-    - text: Known as "The Father of the Atomic Bomb," this Manhattan Project scientist was the director of the Los Alamos Laboratory where the bombs were built.
+      result: NBC aired 50 hours of coverage of The Paralympic Winter Games Sochi 2014.
+    - text: What is the name of the main musical theme NBC uses for its Olympic Winter and Summer Games coverage?
       options:
-        - Albert<br>Einstein
-        - Enrico<br>Fermi
-        - Glenn<br>Seaborg
-        - Robert<br>Oppenheimer
+      - Olympic Fanfare<br>& Theme
+      - Also Sprach<br>Zarathustra
+      - Call of,br>the Champions
+      - Bugler's<br>Dream
       correct: 3
-      result: Oppenheimer later said, "We knew the world would not be the same. A few people laughed, a few people cried. Most people were silent."
-    - text: What is the estimated total number of people who worked on the Manhattan Project between 1942-1945?
-      options:
-        - '100'
-        - '1,000'
-        - '100,000'
-        - '600,000'
-      correct: 3
-      result: The secret project employed 600,000, including the best American chemists, physicists, and engineers, and 12 unsung Black scientists. Find out more with History programs like The Titans That Built America On Demand.
-    - text: The Manhattan Project culminated in the creation of two nuclear weapons nicknamed what?
-      options:
-        - The Major and<br>The General
-        - Fat Man and<br>Little Boy
-        - Thunder and<br>Lightning
-        - Tom and<br>Jerry
-      correct: 1
-      result: '"Little Boy" was fueled by uranium, while "Fat Man" used plutonium.'
+      result: The song, originally composed by Leo Arnaud, has included arrangements by John Williams since 1996.
   results:
     win:
-      head: History is Saved!
-      subhead: Thanks to you, future generations can learn from these facts! Play again to rescue more facts, or return next month for more new categories.
+      head: You Saved History!
+      subhead: A warm glow is settling across the land thanks to the knowledge that these facts are safe. Play again to see if you can save even more fantastic historical facts.
       button1: Play Again
       button2: Amazing Facts
     lose:
-      head: Is Our History Truly Lost?
-      subhead: 'Winston Churchill said, “Those who fail to learn from history are condemned to repeat it.” Fortunately, you can play again, fix those mistakes, and save our history!'
+      head: History Must Be Saved!
+      subhead: Oh no! It looks like a few facts slipped by. Brush up on your history, play again, and see if you can catch every fact before it’s lost.
       button1: Save History Again
       button2: Brush Up On Your History
 facts:
   category1:
     fact-1:
-      text: Who Invented TV?
-      link: https://www.history.com/news/who-invented-television
+      text: The Father of Black History
+      link: https://www.history.com/news/the-man-behind-black-history-month
     fact-2:
-      text: First Live Baseball Game on TV
-      link: https://www.history.com/this-day-in-history/first-televised-major-league-baseball-game
+      text: Black History Facts
+      link: https://www.history.com/topics/black-history/black-history-facts
     fact-3:
-      text: The First Televised Oscars
-      link: https://www.history.com/this-day-in-history/first-academy-awards-telecast-on-nbc
+      text: Frederick Douglas for President
+      link: https://www.history.com/topics/black-history/frederick-douglass
     fact-4:
-      text: TV’s Longest Running Game Show
-      link: https://www.history.com/this-day-in-history/wheel-of-fortunes-pat-sajak-born
+      text: The Sit-In Movement
+      link: https://www.history.com/news/greensboro-four-sit-in-civil-rights
     fact-5:
-      text: First Video on MTV
-      link: https://www.history.com/this-day-in-history/mtv-launches
+      text: Rosa Parks
+      link: https://www.history.com/topics/black-history/rosa-parks
+    fact-6:
+      text: Garret Morgan, Black Inventor
+      link: https://www.history.com/news/8-black-inventors-african-american
+    fact-7:
+      text: Boundary-Breaking Black TV
+      link: https://www.history.com/news/black-tv-shows-culture
   category2:
     fact-1:
-      text: Martin Luther King, Jr.’s Birth Name
-      link: https://www.history.com/news/10-things-you-may-not-know-about-martin-luther-king-jr
+      text: The First Winter Olympics
+      link: https://www.history.com/news/the-first-winter-olympics
     fact-2:
-      text: I Have a Dream
-      link: https://www.history.com/this-day-in-history/king-speaks-to-march-on-washington
+      text: The “Miracle on Ice”
+      link: https://www.history.com/news/miracle-on-ice-hockey-olympic-game
     fact-3:
-      text: The Death of Martin Luther King, Jr.
-      link: https://www.history.com/topics/black-history/martin-luther-king-jr-assassination
+      text: Eagan Wins Winter & Summer Gold
+      link: https://www.history.com/news/10-things-you-may-not-know-about-the-winter-olympics
     fact-4:
-      text: MLK Day Becomes a Federal Holiday
-      link: https://www.history.com/this-day-in-history/mlk-federal-holiday-declared
+      text: The Year with No Bobsled
+      link: https://www.history.com/news/1960-squaw-valley-winter-olympics-underdogs-firsts
+    fact-5:
+      text: U.S. Women Win Hockey Gold
+      link: https://www.history.com/this-day-in-history/womens-sports-milestones-hockey-olympics
+    fact-6:
+      text: Trailblazing Black Women in Sports
+      link: https://www.history.com/topics/black-history/black-women-in-sports#section_5
   category3:
     fact-1:
-      text: FDR Flies Over the Atlantic
-      link: https://www.history.com/this-day-in-history/fdr-becomes-first-president-to-travel-by-airplane-on-u-s-official-business
+      text: Fleming Wins Gold Live & in Color
+      link: https://www.history.com/news/famous-women-figure-skaters-olympics
     fact-2:
-      text: Dr. Seuss Went to War
-      link: https://www.history.com/news/when-dr-seuss-went-to-war
+      text: Instant Replay Was Born
+      link: https://www.history.com/topics/sports/winter-olympics-technology-1
     fact-3:
-      text: Soviets Liberate Auschwitz
-      link: https://www.history.com/news/auschwitz-concentration-camp-numbers
+      text: Snowboarding Goes Olympic
+      link: https://www.history.com/news/how-snowboarding-became-a-mainstream-olympic-event
     fact-4:
-      text: Father of the Atomic Bomb
-      link: https://www.history.com/news/father-of-the-atomic-bomb-was-blacklisted-for-opposing-h-bomb
-    fact-5:
-      text: The Manhattan Project
-      link: https://www.history.com/news/black-scientists-manhattan-project-atomic-bomb
-    fact-6:
-      text: Fat Man & Little Boy
-      link: https://www.history.com/news/hiroshima-nagasaki-second-atomic-bomb-japan-surrender-wwii
+      text: NBC Broadcasts The Paralympic Games
+      link: https://olympics.nbcsports.com/2013/09/24/paralympics-2014-2016-tv-coverage-nbc/

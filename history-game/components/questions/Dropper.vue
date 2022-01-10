@@ -2,7 +2,7 @@
   .question-wrap.max-w-5xl.mx-auto.z-30.-mt-24(class="w-3/4")
     h1.text-left.text-3xl.mb-3  {{ currentQuestion.text }}
     .options#options.justify-around
-      .option.pt-5(:class="freeze ? currentCategory+` frozen`: currentCategory+``",
+      .option.pt-2(:class="freeze ? currentCategory+` frozen`: currentCategory+``",
         v-for='(option, id) in currentQuestion.options',
         :ref='`option`+id',
         :data-optionPos='id',
@@ -199,19 +199,19 @@ export default {
               line-height: 1.1
               letter-spacing: 1px
         &.category-1
-          background: url('~assets/img/tv-bg.png')
+          background: url('~assets/img/black-history.png')
           background-size: contain
           background-repeat: no-repeat
           background-position: center
           color: white
         &.category-2
-          background: url('~assets/img/podium-bg.png')
+          background: url('~assets/img/olympic-podium-bg.png')
           background-size: contain
           background-repeat: no-repeat
           background-position: center
           color: white
         &.category-3
-          background: url('~assets/img/helmet-bg.png')
+          background: url('~assets/img/broadcast.png')
           background-size: contain
           background-repeat: no-repeat
           background-position: center

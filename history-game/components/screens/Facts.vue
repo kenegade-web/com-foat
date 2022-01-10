@@ -89,7 +89,7 @@ export default {
           max-width:217px
           margin: 0 auto 20px
     .fact-link
-      font-size:1.5rem
+      font-size:1.35rem
       margin: 3% auto
     .closer
       padding-top:5px

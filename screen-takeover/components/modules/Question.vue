@@ -114,13 +114,13 @@ export default {
         flex-direction: column
         // text-shadow: 2px 8px 12px rgb(0 0 0 / 75%), 0 6px 120px rgb(255 255 255 / 75%)
         h4
-            font-size: 3.5rem
+            font-size: 2.5rem
             margin: 0.5rem 0
             border-bottom: 2px solid
         h1
             @include x-font
-            padding: 1rem 2.5rem 0 2.5rem
-            font-size: 2.25rem
+            padding: 1rem 0rem 0 0rem
+            font-size: 2rem
             text-transform: none
             line-height: 1.2
 

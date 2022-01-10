@@ -54,15 +54,15 @@ export default {
     height: 100%
     .screen
         @include full
-        background-image: url('~/assets/img/tv-history-bg.jpg')
+        background-image: url('~/assets/img/black-history-bg.jpg')
         background-size: cover
         background-position: center
         &.category-1
-            background-image: url('~/assets/img/tv-history-bg.jpg')
+            background-image: url('~/assets/img/black-history-bg.jpg')
         &.category-2
-            background-image: url('~/assets/img/mlk-bg.jpg')
+            background-image: url('~/assets/img/olympics-bg.jpg')
         &.category-3
-            background-image: url('~/assets/img/wwii-bg.jpg')
+            background-image: url('~/assets/img/broadcast-bg.jpg')
     .top
         position: absolute
         display: flex

@@ -51,8 +51,8 @@ export default {
     @include flex-center
     top: 0
     .modal
-        width: 30vw
-        height: 60vh
+        width: 50vw
+        height: 97vh
         min-width: 600px
         border: 6px solid white
         background: transparentize($st-dark, 0.2)
@@ -64,7 +64,7 @@ export default {
         span
             height: 175px
         .copy
-            font-size: 1.8rem
+            font-size: 1.6rem
             letter-spacing: -0.015em
             line-height: 1.25
             display: flex
@@ -81,4 +81,10 @@ export default {
             display: flex
             justify-content: center
             align-items: center
+            z-index: 200
+            button
+              padding: 0.9rem 0.5rem 0.6rem 0.5rem
+              font-size: 1.3rem
+              border: 4px solid
+
 </style>

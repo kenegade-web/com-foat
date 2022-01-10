@@ -106,6 +106,7 @@ export default {
         width: 100vw
         height: 100%
         background: linear-gradient(to bottom, rgb(0 0 0 / 50%) 75%,rgb(0 0 0 / 0%) 100%)
+        z-index: 100
         .start-title, .end-title
             img
                 max-height: 19vh

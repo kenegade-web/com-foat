@@ -99,7 +99,7 @@ questions:
           - Either A or B
           - Neither
         correct: 2
-        result: Xfinity Cameras for $5/mo. for 24 months, or a one-time payment of $120*
+        result: Xfinity Cameras for $5/mo. for 24 months, or a one-time payment of $120
       - text: Equipment for Self Protection costs ________.
         options:
           - $180+
