@@ -5,17 +5,17 @@
     .sub-title Take a deeper dive into the topics covered in Catching History by clicking the links below.
     .categories(class="w-full")
         .category
-          img(src='img/tv-screen.png', class="mx-auto w-full")
+          img(src='img/bhm.png', class="mx-auto w-full")
           .fact-container.bg-gray-900.rounded-2xl.bg-opacity-75.p-5
             .fact-link.underline(v-for="fact in data.facts.category1")
               a(:href="fact.link" target="_blank") {{fact.text}}
         .category
-          img(src='img/podium.png', class="mx-auto w-full")
+          img(src='img/winter-olympics.png', class="mx-auto w-full")
           .fact-container.bg-gray-900.rounded-2xl.bg-opacity-75.p-5
             .fact-link.underline(v-for="fact in data.facts.category2")
               a(:href="fact.link" target="_blank") {{fact.text}}
         .category.pt-3
-          img(src='img/helmet.png', class="mx-auto w-full")
+          img(src='img/olympic-broadcasts.png', class="mx-auto w-full")
           .fact-container.bg-gray-900.rounded-2xl.bg-opacity-75.p-5
             .fact-link.underline(v-for="fact in data.facts.category3")
               a(:href="fact.link" target="_blank") {{fact.text}}
@@ -86,7 +86,7 @@ export default {
             margin: 0 2%
             opacity: 0
         img
-          max-width:217px
+          max-width:250px
           margin: 0 auto 20px
     .fact-link
       font-size:1.35rem

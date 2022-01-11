@@ -5,6 +5,7 @@ copyblocks:
 questions:
   category-1:
     title: BLACK HISTORY MONTH
+    tuneIn: Discover even more in the Black History Month 24/7 collection in the Xfinity Black Experience.
     questions:
     - text: Which African American writer and historian is known as the "Father of Black History"?
       options:
@@ -64,6 +65,7 @@ questions:
       result: Later the star of the 1950s sitcom "Beulah," Waters hosted a standalone variety show on NBC on June 14, 1939.
   category-2:
     title: WINTER OLYMPICS
+    tuneIn: Watch The Winter Olympics on the NBCUniversal family of networks and streaming on Peacock.
     questions:
     - text: The first Olympic Winter Games were held in Chamonix, France, in what year?
       options:
@@ -123,6 +125,7 @@ questions:
       result: In addition to her Olympic bronze in singles figure skating, Thomas won the 1986 World Championships and is a two-time U.S. national champion.
   category-3:
     title: OLYMPIC BROADCASTS
+    tuneIn: To see The Winter Olympics content available on X1 or Flex, say “Olympics” into your Xfinity Voice Remote.
     questions:
     - text: The 1968 The Winter Olympic Games brought what "first" in sports broadcasting?
       options:
@@ -168,7 +171,7 @@ questions:
       options:
       - Olympic Fanfare<br>& Theme
       - Also Sprach<br>Zarathustra
-      - Call of,br>the Champions
+      - Call of<br>the Champions
       - Bugler's<br>Dream
       correct: 3
       result: The song, originally composed by Leo Arnaud, has included arrangements by John Williams since 1996.

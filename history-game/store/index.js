@@ -6,7 +6,7 @@ export const state = () => ({
     button2Text: '',
     questions: data.questions,
     view: 'start',
-    currentCategory: 'category-1',
+    currentCategory: 'category-2',
     categories: [
         'category-1',
         'category-2',
@@ -67,7 +67,7 @@ export const mutations = {
     },
     correctAnswer(state) {
         state.currentScore++
-        state.responseEval = true
+            state.responseEval = true
         state.showResponse = true
     },
     incorrectAnswer(state) {

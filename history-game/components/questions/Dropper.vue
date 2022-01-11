@@ -2,7 +2,8 @@
   .question-wrap.max-w-5xl.mx-auto.z-30.-mt-24(class="w-3/4")
     h1.text-left.text-3xl.mb-3  {{ currentQuestion.text }}
     .options#options.justify-around
-      .option.pt-2(:class="freeze ? currentCategory+` frozen`: currentCategory+``",
+      .option.pt-2(
+        :class="[currentCategory, {' frozen' : freeze,  'pt-8 text-1xl' : currentCategory === 'category-2'}]",
         v-for='(option, id) in currentQuestion.options',
         :ref='`option`+id',
         :data-optionPos='id',
