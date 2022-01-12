@@ -15,6 +15,7 @@ export const state = () => ({
     currentScore: 0,
     order: [1, 2, 3, 4, 5, 6],
     correctQuestions: 0,
+    totalCorrect: 0,
     levels: ['easy', 'medium', 'hard'],
     levelProgress: 0,
     categoryComplete: [],
@@ -42,6 +43,20 @@ export const state = () => ({
     restart: false,
     randomIndex: 0,
     freeze: true,
+    gaData: {
+        event: 'ScreenAnswer',
+        category: '',
+        question: '',
+        choice: '',
+        value: 0,
+        textvalue: ''
+    },
+    gaResult: {
+        event: "QuizEnd",
+        quizId: "QuizEnd-Screen",
+        result: "",
+        value: 0
+    }
 })
 
 export const getters = {
@@ -78,6 +93,7 @@ export const mutations = {
         state.currentScore += 20
         state.levelProgress < 3 ? state.levelProgress++ : (state.levelProgress = 0)
         state.correctQuestions++
+            state.totalCorrect++
             // bonus
             state.levelProgress === 3 &&
             state.correctQuestions === 3 ?
@@ -155,9 +171,15 @@ export const mutations = {
         switch (val) {
             case 'start':
             case 'intro':
+                xurealEX.gameEventStart()
+                state.view = val
+                break
             case 'select':
+                state.view = val
+                break
             case 'end':
                 state.view = val
+                xurealEX.gameEventOver(state.currentScore, state.totalCorrect, 12);
                 break
             case 'category-1':
             case 'category-2':
@@ -195,6 +217,19 @@ export const mutations = {
     },
     lastCategory(state) {
         state.lastCategory = true
+    },
+    GA_DATASET(state, payload) {
+        state.gaData.category = 'Screen Takeover | ' + state.questions[state.currentCategory].title
+        state.gaData.question = payload.question
+        state.gaData.choice = payload.choice
+        state.gaData.value = payload.value
+        state.gaData.textvalue = payload.textvalue
+            //window.dataLayer.push(state.gaData)
+    },
+    DATAPUSH(state) {
+        console.log(state.gaData)
+        window.dataLayer.push(state.gaData)
+        xurealEX.gameEventQuestion(state.gaData.question, state.gaData.choice, state.gaData.textvalue);
     }
 }
 
@@ -202,5 +237,8 @@ export const actions = {
     handleQuestion: ({ commit }) => {
         commit('randomizeIndex')
         commit('handleQuestion')
+    },
+    pushData: ({ commit }) => {
+        commit('DATAPUSH')
     },
 }

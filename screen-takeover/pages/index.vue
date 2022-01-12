@@ -4,6 +4,7 @@ ScreensGame
 
 <script>
 export default {
+   middleware:['password-protect'],
     mounted() {
         let customEase = document.createElement('script')
         customEase.setAttribute('src', '/dist/CustomEase3.min.js')
