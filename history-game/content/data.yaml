@@ -109,10 +109,10 @@ questions:
       result: Although the "Miracle" win against the Russians is the most famous, the final hurdle between the U.S. and gold was the Finns.
     - text: American women made history at the 1998 Winter Olympic Games in Nagano, Japan, by doing what?
       options:
-      - Winning gold<br>in cross-country<br>skiing
+      - Winning<br>in cross-country<br>skiing
       - Winning gold<br>in curling
       - Winning gold,<br>bronze & silver<br>in figure skating
-      - Winning first<br>gold in women's<br>ice hockey
+      - Winning<br>gold in women's<br>ice hockey
       correct: 3
       result: The American women's team had lost four times to Canada at the Women's World Hockey Championships, but came out on top at The Winter Olympics.
     - text: Debi Thomas was the first Black female athlete in Olympic history to do what at The Olympic Winter Games in 1988?
@@ -187,6 +187,7 @@ questions:
       button1: Save History Again
       button2: Brush Up On Your History
 facts:
+  tunein: The HISTORY® Channel, the premier destination for historical storytelling, is available with X1 and with Choice TV packages.
   category1:
     fact-1:
       text: The Father of Black History

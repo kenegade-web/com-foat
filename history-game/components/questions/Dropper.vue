@@ -193,10 +193,10 @@ export default {
               color: white
               font-size: 1.5rem
             .category-3 &
-              @include type-modesto
-              //font-weight: lighter
+              font-weight: bold
               // text-transform: uppercase
-              font-size: 1.8rem
+              @include x-font
+              font-size: 1.5rem
               line-height: 1.1
               letter-spacing: 1px
         &.category-1

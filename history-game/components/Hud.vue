@@ -121,10 +121,10 @@ export default {
       font-size:1.3rem
       line-height: 1.2
       padding: 10px 20px
-      height:45px
+      height:40px
 
 
-@media (max-width: 1370px)
+@media (max-width: 1300px)
     .hud-screen
         width: 74%
         .button
@@ -136,7 +136,7 @@ export default {
           font-size:1.3rem
           line-height: 1.2
           padding: 10px
-          height:90px
+          height:65px
 
 @media (max-width: 1366px) and (max-height: 768px)
     .hud-screen

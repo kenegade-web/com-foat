@@ -19,6 +19,7 @@
           .fact-container.bg-gray-900.rounded-2xl.bg-opacity-75.p-5
             .fact-link.underline(v-for="fact in data.facts.category3")
               a(:href="fact.link" target="_blank") {{fact.text}}
+
 </template>
 
 <script>
@@ -74,7 +75,7 @@ export default {
         opacity: 1
         z-index: 15
     .sub-title
-      margin-bottom: 75px
+      margin-bottom: 40px
     .categories
         max-width: 75vw
         display: flex
@@ -93,6 +94,8 @@ export default {
       margin: 3% auto
     .closer
       padding-top:5px
+.tune-in
+  font-size: 1.3rem
 @media (max-width: 1366px) and (max-height: 768px)
   .modal-screen
     padding-top: 4vh
