@@ -1,7 +1,7 @@
 
 edition: February 2022 Edition
 copyblocks:
-  intro: A cold-hearted villain is trying to erase all the world's history. It's up to you to save history! Correctly answer the following questions to save as many facts as you can.
+  intro: A cold-hearted villain is trying to erase all the world's facts. It's up to you to save history! Correctly answer the following questions to save as many facts as you can.
 questions:
   category-1:
     title: BLACK HISTORY MONTH
@@ -64,7 +64,7 @@ questions:
       correct: 3
       result: Later the star of the 1950s sitcom "Beulah," Waters hosted a standalone variety show on NBC on June 14, 1939.
   category-2:
-    title: WINTER OLYMPICS
+    title: THE WINTER OLYMPICS
     tuneIn: Watch The Winter Olympics on the NBCUniversal family of networks and streaming on Peacock.
     questions:
     - text: The first Olympic Winter Games were held in Chamonix, France, in what year?
