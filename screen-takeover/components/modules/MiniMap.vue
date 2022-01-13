@@ -162,11 +162,11 @@ export default {
             return {
                 current:
                     this.currentCategory[this.currentCategory.length - 1] +
-                        this.currentLevel ===
+                    this.currentLevel ===
                     val,
                 empty:
                     this.currentCategory[this.currentCategory.length - 1] +
-                        this.currentLevel ===
+                    this.currentLevel ===
                     val,
             }
         },
@@ -177,6 +177,7 @@ export default {
 <style lang='sass' scoped>
 .minimap-module
     width: 20vh
+    max-width: 150px
     height: 125px
     position: absolute
     top: 2vw
