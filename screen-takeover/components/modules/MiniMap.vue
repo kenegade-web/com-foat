@@ -179,7 +179,7 @@ export default {
     width: 20vh
     height: 125px
     position: absolute
-    top: 2vw
+    top: 4vw
     right: 2vw
     z-index: 200
     .map

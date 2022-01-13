@@ -518,6 +518,7 @@ export const animations = {
                 .to(hud, {
                     opacity: 1,
                     duration: 0.5,
+                    delay: .5
                 })
                 .set(progress, { clearProps: 'all' })
                 // visibile if not last screen
