@@ -1,7 +1,7 @@
 
 edition: February 2022 Edition
 copyblocks:
-  intro: A cold-hearted villain is trying to erase all the world's facts. It's up to you to save history! Correctly answer the following questions to save as many facts as you can. <br> <span class="block border border-yellow-400 italic mt-4 mx-auto p-2 pt-2 text-2xl text-yellow-400 w-2/3">Catching History is brought to you by HISTORY and "Abraham Lincoln".</span>
+  intro: A cold-hearted villain is trying to erase all the world's facts. It's up to you to save history! Correctly answer the following questions to save as many facts as you can. <br> <span class="block border border-yellow-400 italic mt-4 mx-auto p-2 pt-2 text-2xl text-yellow-400 w-2/3">Catching History is brought to you by HISTORY and "Abraham Lincoln."</span>
 questions:
   category-1:
     title: BLACK HISTORY MONTH
@@ -49,12 +49,12 @@ questions:
       result: On a Montgomery, Alabama bus in 1955, Rosa Parks refused to give up her seat to a white man.
     - text: Which electronic traffic signal was created by Black inventor Garrett Morgan in 1923?
       options:
-      - A green,<br>yellow & red<br>traffic light
+      - A green,<br>yellow, & red<br>traffic light
       - A yield to<br>pedestrian light
       - A train<br>crossing light
       - A crosswalk<br>countdown light
       correct: 0
-      result: In addition to creating the green, yellow and red traffic light, Morgan also invented an improved sewing machine and the gas mask, despite having only an elementary school education.
+      result: In addition to creating the green, yellow, and red traffic light, Morgan also invented an improved sewing machine and the gas mask, despite having only an elementary school education.
     - text: Which Broadway star was the first African American to appear on television in 1939?
       options:
       - Diahann<br>Carroll
@@ -174,7 +174,7 @@ questions:
       - Call of<br>the Champions
       - Bugler's<br>Dream
       correct: 3
-      result: “Bugler’s Dream” was originally composed by Leo Arnaud, has included arrangements by John Williams since 1996.
+      result: “Bugler’s Dream,” originally composed by Leo Arnaud, has included arrangements by John Williams since 1996.
   results:
     win:
       head: You Saved History!
