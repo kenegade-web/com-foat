@@ -50,6 +50,9 @@ export const getters = {
 }
 
 export const mutations = {
+    setData(state, payload) {
+        state.data = payload
+    },
     handleQuestion(state) {
         state.questionNumber++
             if (state.currentLevel < 3) {

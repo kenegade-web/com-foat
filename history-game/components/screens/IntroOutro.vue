@@ -11,7 +11,7 @@
         .center(v-if='view === "start" || view === "result"')
             .copyblock(class="w-9/12")
               h3.font-bold.text-yellow-400 {{data.edition}}
-              p(v-html='data.copyblocks.intro' v-if='view === "start"')
+              p.px-12.mb-4(v-html='data.copyblocks.intro' v-if='view === "start"')
               .results(v-if='view === "result"')
                 h3.capitalize You got {{currentScore}} correct and  earned {{miles}} miles
                 h2.text-yellow-400(v-html='data.questions.results[result].head')

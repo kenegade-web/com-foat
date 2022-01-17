@@ -8,6 +8,7 @@
 <script>
 import gsap from 'gsap'
 import { mapState } from 'vuex'
+
 export default {
     mounted() {
         this.fadeIn()

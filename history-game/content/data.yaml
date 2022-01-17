@@ -1,7 +1,7 @@
 
 edition: February 2022 Edition
 copyblocks:
-  intro: A cold-hearted villain is trying to erase all the world's facts. It's up to you to save history! Correctly answer the following questions to save as many facts as you can.
+  intro: A cold-hearted villain is trying to erase all the world's facts. It's up to you to save history! Correctly answer the following questions to save as many facts as you can. <br> <span class="block border border-yellow-400 italic mt-4 mx-auto p-2 pt-3 text-2xl text-yellow-400 w-2/3">Catching History is brought to you by HISTORY and "Abraham Lincoln" airing  (insert dates and times).</span>
 questions:
   category-1:
     title: BLACK HISTORY MONTH
@@ -22,7 +22,7 @@ questions:
         - Malcolm<br>X
         - Rosa<br>Parks
       correct: 0
-      result: Abraham Lincoln was also born in February, another reason why it was chosen as Black History Month.
+      result: In addition to Frederick Douglass, Abraham Lincoln was also born in February.
     - text: In 1888, Frederick Douglass became the first African American to receive what?
       options:
         - Presidential<br>Medal of<br>Freedom
@@ -30,7 +30,7 @@ questions:
         - A Ph.D.<br>From Harvard
         - A vote for the President<br>of the US
       correct: 3
-      result: Douglass received one vote from the Kentucky Delegation at the Republican National Convention in Chicago.
+      result: Douglass received one vote for president from the Kentucky Delegation at the Republican National Convention in Chicago.
     - text: Which protest movement began on February 1, 1960, at the lunch counter of a North Carolina Woolworth's?
       options:
       - The Bus<br>Boycotts
@@ -38,7 +38,7 @@ questions:
       - The Sit-In<br>Movement
       - The Civil Rights<br>Movement
       correct: 2
-      result: Four Black students sat down at the "whites-only" counter and sparked a movement of nonviolent protests across America.
+      result: Four Black students sat down at the "whites-only" counter and sparked the sit-in movement of nonviolent protests across America.
     - text: Civil Rights activist Rosa Parks is famously known for refusing to do what?
       options:
       - Pay taxes
@@ -54,7 +54,7 @@ questions:
       - A train<br>crossing light
       - A crosswalk<br>countdown light
       correct: 0
-      result: Morgan also invented an improved sewing machine and the gas mask, despite having only an elementary school education.
+      result: In addition to creating the green, yellow and red traffic light, Morgan also invented an improved sewing machine and the gas mask, despite having only an elementary school education.
     - text: Which Broadway star was the first African American to appear on television in 1939?
       options:
       - Diahann<br>Carroll
@@ -74,7 +74,7 @@ questions:
       - 1932
       - 1944
       correct: 1
-      result: 258 athletes from 16 countries gathered for the ceremonial opening of what was then called “International Winter Sports Week.”
+      result: In 1924, 258 athletes from 16 countries gathered for the ceremonial opening of what was then called “International Winter Sports Week.”
     - text: The "Miracle on Ice" refers to what surprise moment at the 1980 Winter Olympic Games?
       options:
       - 1st USA gold<br>in figure skating
@@ -134,7 +134,7 @@ questions:
       - Broadcast in<br>Soviet Union
       - Broadcast with<br>TV commentators
       correct: 0
-      result: Ice skater Peggy Fleming earned Team USA's only gold medal in the games.
+      result: Ice skater Peggy Fleming earned Team USA's only gold medal in the games that were broadcast live and in color for the first time.
     - text: What broadcasting innovation was inspired by something that happened during the 1960 Winter Olympics?
       options:
       - On-screen<br>infographics
@@ -150,7 +150,7 @@ questions:
       - Chloe<br>Kim
       - Dorothy<br>Hamill
       correct: 0
-      result: The champion snowboarder won his third gold of the games with a record-setting 97.75 score in the men's halfpipe.
+      result: The champion snowboarder Shaun White won his third gold of the games with a record-setting 97.75 score in the men's halfpipe.
     - text: NBC first streamed its coverage online in what year?
       options:
       - 2008
@@ -158,7 +158,7 @@ questions:
       - 2012
       - 2014
       correct: 0
-      result: NBCOlympics.com first streamed Olympic Summer Games video content for the games in Beijing, China.
+      result: NBCOlympics.com first streamed Olympic Summer Games video content in 2008 for the games in Beijing, China.
     - text: NBC first broadcast The Winter Paralympics in what year?
       options:
       - 1996
@@ -174,7 +174,7 @@ questions:
       - Call of<br>the Champions
       - Bugler's<br>Dream
       correct: 3
-      result: The song, originally composed by Leo Arnaud, has included arrangements by John Williams since 1996.
+      result: “Bugler’s Dream” was originally composed by Leo Arnaud, has included arrangements by John Williams since 1996.
   results:
     win:
       head: You Saved History!
