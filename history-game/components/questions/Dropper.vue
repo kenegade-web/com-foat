@@ -1,6 +1,6 @@
 <template lang='pug'>
   .question-wrap.max-w-5xl.mx-auto.z-30.-mt-24(class="w-3/4")
-    h1.text-left.text-3xl.mb-3  {{ currentQuestion.text }}
+    h1.text-left.mb-3  {{ currentQuestion.text }}
     .options#options.justify-around
       .option.pt-2(
         :class="[currentCategory, {' frozen' : freeze,  'pt-8 text-1xl' : currentCategory === 'category-2'}]",
@@ -156,6 +156,9 @@ export default {
 </script>
 
 <style lang='sass' scoped>
+h1
+  font-size: 1.875rem
+  line-height: 2.25rem
 .question-wrap
   z-index:100
 .options
@@ -243,5 +246,12 @@ export default {
     background: rgb(4 38 66 / 0.6)
     opacity: 0.7
     z-index: 1
+@media (max-height: 800px)
+h1
+  font-size: 1.575rem
+  line-height: 2rem
+.options
+    > .option
+        font-size: 1.3rem
 
 </style>

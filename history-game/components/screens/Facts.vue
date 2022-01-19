@@ -103,6 +103,7 @@ export default {
       margin-bottom: 15px
     .categories
         max-width: 90vw
+
 @media(max-width: 745px)
     .modal-screen
         justify-content: flex-start
@@ -119,4 +120,18 @@ export default {
     .title
         font-size: 2rem
         margin-bottom: .2rem
+
+@media (max-height: 800px)
+  .modal-screen
+    padding-top: 0
+    .title
+      font-size: 2.3rem
+    .sub-title
+      font-size: 1.5rem
+      margin-bottom: 20px
+    .fact-link
+      font-size: 1.25rem
+    .category
+      >img
+        max-width: 200px
 </style>

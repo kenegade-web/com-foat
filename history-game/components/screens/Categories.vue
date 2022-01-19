@@ -80,15 +80,15 @@ export default {
             .category
                 flex: 0 46%
 
-@media (max-height: 650px)
+@media (max-height: 800px)
   .category-screen
-    top: 3vh
+    top: 5vh
     .title
-        margin-top:1rem
+        margin-top: 1rem
         font-size: 2rem
-        margin-bottom: .2rem
+        margin-bottom: 1rem
     .steps
-        max-width: 90vw
+        max-width: 70vw
         width: 90%
         .category
           flex: 0 31%

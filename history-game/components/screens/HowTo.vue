@@ -45,7 +45,7 @@ export default {
     @include full
     flex-wrap: wrap
     height: auto
-    top: 15vh
+    top: 5vh
     .title
         width: 100%
         font-size: 4rem
@@ -77,14 +77,14 @@ export default {
             .step
                 flex: 0 46%
 
-@media (max-height: 650px)
+@media (max-height: 800px)
   .howto-screen
     top: 3vh
     .title
         font-size: 2rem
         margin-bottom: .2rem
     .steps
-        max-width: 90vw
+        max-width: 72vw
         width: 90%
         .step
           flex: 0 28.5%

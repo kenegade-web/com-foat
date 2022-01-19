@@ -44,5 +44,15 @@ export default {
         button
           width: 310px
           font-size: 1rem
+@media (max-height: 800px)
+  label
+    margin-bottom: 2.5rem
+    font-size: 2.75rem
+    line-height: 1
+  h1
+    font-size: 2rem
+    line-height: 1.4
+  .question-wrap
+    margin-top: 2rem
 </style>
 

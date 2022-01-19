@@ -156,20 +156,32 @@ export default {
     .hud-screen
         height: 335px
         padding-bottom: 50px
-@media (max-height: 650px)
+@media (max-height: 550px)
     .hud-screen
+      height: 110px
       .button.main
-          button
-            padding: .33rem 1.75rem
-            font-size: 1.25rem
-            width: auto
+        button
+          padding: .33rem 1.75rem
+          font-size: 1.25rem
+          width: auto
+
+@media (max-height: 700px)
+    .hud-screen
+      height: 110px
+      .button.main
+        button
+          padding: .33rem 1.75rem
+          font-size: 1.25rem
+          width: auto
+      &.questions
+        height:150px
 @media (max-width: 745px)
     .hud-screen
         height: 30%
         bottom: 0
         .button.main
             top: 80%
-        &.question
+        &.questions
             width: 85%
             margin-right: 25%
 @media (max-height: 376px)
