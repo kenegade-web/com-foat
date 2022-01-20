@@ -134,16 +134,17 @@ export default {
           this.$store.commit('toggleFreeze')
         },
         watchAnswers(){
-          let optionTop = this.options[0].offsetTop
+          let optionTop = this.options[0].offsetTop+122
           const windowHeight = window.innerHeight
-          Math.round(optionTop+20) > windowHeight
+          console.log (optionTop + " : " + windowHeight)
+          Math.round(optionTop) > windowHeight
           ? this.handleFail() : null
         },
         setFailSafe(){
           this.failSafe = setTimeout(() => {
             this.handleFail()
             console.log('failsafe triggered');
-          }, 20000);
+          }, 18000);
         }
     },
     watch:{
