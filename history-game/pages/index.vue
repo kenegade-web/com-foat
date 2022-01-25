@@ -11,7 +11,7 @@
 export default {
     middleware:['password-protect'],
     mounted(){
-      console.log(this.$router.currentRoute.query)
+      //console.log(this.$router.currentRoute.query)
 
     }
 }

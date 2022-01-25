@@ -136,7 +136,6 @@ export default {
         watchAnswers(){
           let optionTop = this.options[0].offsetTop+122
           const windowHeight = window.innerHeight
-          console.log (optionTop + " : " + windowHeight)
           Math.round(optionTop) > windowHeight
           ? this.handleFail() : null
         },

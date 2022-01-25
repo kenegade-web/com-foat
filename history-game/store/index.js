@@ -79,7 +79,6 @@ export const mutations = {
     },
     handleProgress(state) {
         // state.levelProgress++
-        console.log(state.currentLevel + ', ' + state.questionNumber)
         if (state.questionNumber > 9) {
             state.gameOver = true
             state.miles = state.currentScore * 30
