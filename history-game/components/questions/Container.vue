@@ -54,15 +54,15 @@ export default {
     height: 100%
     .screen
         @include full
-        background-image: url('~/assets/img/black-history-bg.jpg')
+        background-image: url('~/assets/img/womens-bg.jpg')
         background-size: cover
         background-position: center
         &.category-1
-            background-image: url('~/assets/img/black-history-bg.jpg')
+            background-image: url('~/assets/img/womens-bg.jpg')
         &.category-2
-            background-image: url('~/assets/img/olympics-bg.jpg')
+            background-image: url('~/assets/img/mobile-bg.jpg')
         &.category-3
-            background-image: url('~/assets/img/broadcast-bg.jpg')
+            background-image: url('~/assets/img/stpatricks-bg.jpg')
     .top
         position: absolute
         display: flex

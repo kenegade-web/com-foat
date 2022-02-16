@@ -2,7 +2,8 @@
   .response-wrap.max-w-6xl.mx-auto.z-30.mt-32(class="w-3/4")
     label.float-left.mb-10.text-6xl.text-left.w-full.capitalize(:class='this.responseEval ? `text-green-400`:`text-red-600`') {{evalText}}
     h1.text-left.text-4xl.leading-snug(v-html='currentQuestion.result')
-
+    a(:href='currentQuestion.link', target='_blank')
+      h4.text-left.mt-4.text-xl.leading-snug.text-yellow-400 Learn More
 </template>
 
 <script>

@@ -1,244 +1,267 @@
-
-edition: February 2022 Edition
+edition: March 2022 Edition
 copyblocks:
-  intro: A cold-hearted villain is trying to erase all the world's facts. It's up to you to save history! Correctly answer the following questions to save as many facts as you can. <br> <span class="block mt-4 mx-auto text-2xl text-yellow-400 w-2/3">The HISTORY Channel Documentary event, Abraham Lincoln, premieres Sunday, February 20 at 8/7C.</span>
+  intro: Once again, the world’s history is in peril! Only you have the power to save these historical facts by correctly answering as many questions as possible. <br> <span class="block mt-4 mx-auto text-2xl text-yellow-400">Watch The Food That Built America Sundays at 9/8C on The HISTORY Channel.</span>
 questions:
   category-1:
-    title: BLACK HISTORY MONTH
-    tuneIn: Discover even more in the Black History Month 24/7 collection in the Xfinity Black Experience.
+    title: WOMEN'S HISTORY
+    tuneIn:
     questions:
-    - text: Which African American writer and historian is known as the "Father of Black History"?
-      options:
-        - Maya<br>Angelou
-        - Carter<br>G. Woodson
-        - Ralph<br>Ellison
-        - Octavia<br>Butler
-      correct: 1
-      result: Carter G. Woodson created “Negro History Week” in 1926, which evolved into Black History Month and was federally recognized in 1976.
-    - text: February was chosen as Black History Month to mark the birthday of which African American statesman and abolitionist?
-      options:
-        - Frederick<br>Douglass
-        - Martin Luther<br>King, Jr.
-        - Malcolm<br>X
-        - Rosa<br>Parks
-      correct: 0
-      result: In addition to Frederick Douglass, Abraham Lincoln was also born in February.
-    - text: In 1888, Frederick Douglass became the first African American to receive what?
-      options:
-        - Presidential<br>Medal of<br>Freedom
-        - Nobel Peace<br>Prize
-        - A Ph.D.<br>From Harvard
-        - A vote for the President<br>of the US
-      correct: 3
-      result: Douglass received one vote for president from the Kentucky Delegation at the Republican National Convention in Chicago.
-    - text: Which protest movement began on February 1, 1960, at the lunch counter of a North Carolina Woolworth's?
-      options:
-      - The Bus<br>Boycotts
-      - The March<br>on Washington
-      - The Sit-In<br>Movement
-      - The Civil Rights<br>Movement
-      correct: 2
-      result: Four Black students sat down at the "whites-only" counter and sparked the sit-in movement of nonviolent protests across America.
-    - text: Civil Rights activist Rosa Parks is famously known for refusing to do what?
-      options:
-      - Pay taxes
-      - Leave a<br>sit-in protest
-      - Give up her seat<br>on a bus
-      - Disperse from<br>a peaceful<br>demonstration
-      correct: 2
-      result: On a Montgomery, Alabama bus in 1955, Rosa Parks refused to give up her seat to a white man.
-    - text: Which electronic traffic signal was created by Black inventor Garrett Morgan in 1923?
-      options:
-      - A green,<br>yellow & red<br>traffic light
-      - A yield to<br>pedestrian light
-      - A train<br>crossing light
-      - A crosswalk<br>countdown light
-      correct: 0
-      result: In addition to creating the green, yellow, and red traffic light, Morgan also invented an improved sewing machine and the gas mask, despite having only an elementary school education.
-    - text: Which Broadway star was the first African American to appear on television in 1939?
-      options:
-      - Diahann<br>Carroll
-      - Tim<br>Moore
-      - Spencer<br>Williams
-      - Ethel<br>Waters
-      correct: 3
-      result: Later the star of the 1950s sitcom "Beulah," Waters hosted a standalone variety show on NBC on June 14, 1939.
+      - text: The National American Woman Suffrage Association was cofounded in 1869 by which pioneer in the women's suffrage movement?
+        options:
+          - Susan B. Anthony
+          - Dorothy Day
+          - Betty Friedan
+          - Alice Walker
+        correct: 0
+        result: The 19th Amendment was known as the “Susan B. Anthony Amendment” to honor her work toward winning American women the right to vote.
+        link: "https://www.history.com/topics/womens-history/susan-b-anthony"
+      - text: Title IX, the gender equity law, banned sex discrimination for what?
+        options:
+          - Voter registration
+          - Military service
+          - Home mortgages
+          - Federally funded education programs
+        correct: 3
+        result: Title IX is most famous for its impact on expanding opportunities for women and girls in sports, banning sex discrimination in federally funded education programs.
+        link: "https://www.history.com/news/title-nine-womens-sports"
+      - text: The largest single-day protest in United States history, held on January 21, 2017, was called what?
+        options:
+          - The Reproductive Rights March
+          - Women's Strike for Equality
+          - March for Women's Lives
+          - The Women's March
+        correct: 3
+        result: More than 3 million people in cities across America and around the world participated in the Women's March, a protest aimed at protecting reproductive, civil, and human rights.
+        link: "https://www.history.com/this-day-in-history/womens-march"
+      - text: In 1932, Amelia Earhart became the first woman to do what?
+        options:
+          - Circumnavigate the globe by boat
+          - Cast a vote for political office
+          - Pilot a solo flight across the Atlantic Ocean
+          - Win a Pulitzer Prize
+        correct: 2
+        result: Amelia Earhart was not only the first woman to make a solo flight across the Atlantic, she was just the second person to achieve the feat. X1 and Flex customers can explore Women's History month collections, like "Women in Music" and "TV's Fierce Females."
+        link: "https://www.history.com/topics/womens-history/womens-history-us-timeline"
+      - text: On January 24, 2013, the United States military ended its policy forbidding women to do what?
+        options:
+          - Serve in the Marines
+          - Participate in frontline combat
+          - Take maternity leave
+          - Become commissioned officers
+        correct: 1
+        result: "Former Secretary of Defense Leon Panetta announced the end of the frontline combat ban, opening hundreds of thousands of jobs previously reserved for men. In March 2021, Comcast NBCUniversal honored the diversity of America’s servicewomen by cosponsoring an exhibit featuring their service at the Military Women's Memorial."
+        link: "https://www.history.com/news/u-s-military-lifts-ban-on-women-in-combat"
+      - text: The star of a World War II ad campaign aimed at recruiting women to work for the defense industries was known by what nickname?
+        options:
+          - Sally the Smelter
+          - Holly the Hammer
+          - Rosie the Riveter
+          - Fannie the Forger
+        correct: 2
+        result: Rosie the Riveter helped increase women in the workplace from 27 to 37 percent between 1940 and 1945. In 2021, Comcast NBCUniversal was recognized for the fifth consecutive year by Fortune Magazine as one of the top workplaces for women.
+        link: "https://www.history.com/topics/world-war-ii/rosie-the-riveter"
+      - text: Which United States state or territory became the first to grant women the right to vote?
+        options:
+          - New York
+          - Ohio
+          - Florida
+          - Wyoming
+        correct: 3
+        result: Wyoming granted women the right to vote in 1869 as a territory and became the first state to grant women the vote when it gained statehood in 1890.
+        link: "https://www.history.com/topics/womens-history/famous-firsts-in-womens-history"
   category-2:
-    title: THE WINTER OLYMPICS
-    tuneIn: Watch The Winter Olympics on the NBCUniversal family of networks and streaming on Peacock.
+    title: MOBILE HISTORY
     questions:
-    - text: The first Olympic Winter Games were held in Chamonix, France, in what year?
-      options:
-      - 1904
-      - 1924
-      - 1932
-      - 1944
-      correct: 1
-      result: In 1924, 258 athletes from 16 countries gathered for the ceremonial opening of what was then called “International Winter Sports Week.”
-    - text: The "Miracle on Ice" refers to what surprise moment at the 1980 Winter Olympic Games?
-      options:
-      - 1st USA gold<br>in figure skating
-      - Jamaican<br>bobsled gold
-      - USA ice hockey<br>defeats Soviets
-      - Canada losing<br>gold in curling
-      correct: 2
-      result: The Americans were heavy underdogs, having to come from behind twice to hand the Soviets their first loss in ice hockey since 1968.
-    - text: Only one athlete has ever earned a gold medal in different disciplines in both The Summer and Winter Olympics. Who was it?
-      options:
-      - Eddie<br>Eagan
-      - Lolo<br>Jones
-      - Willie<br>Davenport
-      - Theresa<br>Weld
-      correct: 0
-      result: American Eddie Eagan won a gold medal in boxing in 1920 and again in the four-man bobsled in 1932.
-    - text: Which high-speed Winter Olympics sport was omitted from the games for the first and only time in 1960?
-      options:
-      - Men's<br>biathlon
-      - Curling
-      - Bobsled
-      - Women's speed<br>skating
-      correct: 2
-      result: When only nine countries signed up to compete in bobsled, the Olympic Committee decided to scrap the event and save money on building a track.
-    - text: Which ice hockey team did the Americans have to beat to win gold in the 1980 Winter Olympic Games?
-      options:
-      - Russia
-      - Finland
-      - Canada
-      - Sweden
-      correct: 1
-      result: Although the "Miracle" win against the Russians is the most famous, the final hurdle between the U.S. and gold was the Finns.
-    - text: American women made history at the 1998 Winter Olympic Games in Nagano, Japan, by doing what?
-      options:
-      - Winning<br>in cross-country<br>skiing
-      - Winning gold<br>in curling
-      - Winning gold,<br>bronze & silver<br>in figure skating
-      - Winning<br>gold in women's<br>ice hockey
-      correct: 3
-      result: The American women's team had lost four times to Canada at the Women's World Hockey Championships, but came out on top at The Winter Olympics.
-    - text: Debi Thomas was the first Black female athlete in Olympic history to do what at The Olympic Winter Games in 1988?
-      options:
-      - Perfect 10 in<br>figure skating
-      - Win a<br>medal
-      - Carry the<br>Olympic torch
-      - Medal in 2<br>different events
-      correct: 1
-      result: In addition to her Olympic bronze in singles figure skating, Thomas won the 1986 World Championships and is a two-time U.S. national champion.
+      - text: What does the “G” in 4G or 5G stand for?
+        options:
+          - Gigabytes
+          - Grade
+          - Generation
+          - Gradient
+        correct: 2
+        result: The “G” in 4G or 5G refers to the generation of the mobile network, and the higher the generation, the faster the network. This year Comcast has partnered with Nokia to sell businesses private 5G networks that can power large enterprises.
+        link: "https://www.qualcomm.com/5g/what-is-5g	"
+      - text: What did the very first SMS text message say?
+        options:
+          - Hello!
+          - Test!
+          - Happy Birthday!
+          - Merry Christmas!
+        correct: 2
+        result: "During Vodafone's annual Christmas party in 1992, contractor Neil Papworth sent the first ever text message to the company's director: “Merry Christmas!”"
+        link: "https://historycooperative.org/first-cell-phone/	"
+      - text: Southwestern Bell connected the first telephone call from a car in what year?
+        options:
+          - 1946
+          - 1958
+          - 1965
+          - 1976
+        correct: 0
+        result: The first telephone call from a car was made in 1946, but the high cost and low demand didn't justify an extensive car phone network at the time.
+        link: "https://www.mitel.com/articles/history-telecommunication	"
+      - text: Who is known as the "father of the cellphone"?
+        options:
+          - Steve Jobs
+          - Martin Cooper
+          - Joel Engel
+          - Steve Wozniak
+        correct: 1
+        result: Motorola executive and inventor Martin Cooper made the very first cell phone call to rival Joel Engel at AT&T on April 3, 1973.
+        link: "https://www.cbsnews.com/news/marty-cooper-the-father-of-the-cellphone/	"
+      - text: AT&T built the first cell phone tower in what American city in 1977?
+        options:
+          - New York
+          - Boston
+          - Chicago
+          - Los Angeles
+        correct: 2
+        result: AT&T built its test network in Chicago in 1977, but the FCC didn't approve commercial cell phone use until 1982. Comcast entered the cell phone field in 1988 with the acquisition of American Cellular Network Corporation.
+        link: "https://www.airwaveadvisors.com/blog/future-of-cell-towers/	"
+      - text: Actress Hedy Lamarr took inspiration from the mechanics of a player piano to develop “radio frequency hopping," a precursor to what modern technology?
+        options:
+          - WiFi
+          - Local Area Network (LAN)
+          - Infrared
+          - SMS text messages
+        correct: 0
+        result: Lamarr patented the technology that eventually became WiFi to disguise Allied radio transmissions during WWII. In 2017, Comcast partnered with Verizon Wireless to launch Xfinity Mobile, a wireless service that now offers 5G coverage nationwide.
+        link: "https://www.history.com/news/11-of-historys-fiercest-females-everyone-should-know"
   category-3:
-    title: OLYMPIC BROADCASTS
-    tuneIn: To see The Winter Olympics content available on X1 or Flex, say “Olympics” into your Xfinity Voice Remote.
+    title: ST. PATRICK'S DAY
     questions:
-    - text: The 1968 The Winter Olympic Games brought what "first" in sports broadcasting?
-      options:
-      - Live & in<br>color broadcast
-      - Televised<br>curling
-      - Broadcast in<br>Soviet Union
-      - Broadcast with<br>TV commentators
-      correct: 0
-      result: Ice skater Peggy Fleming earned Team USA's only gold medal in the games that were broadcast live and in color for the first time.
-    - text: What broadcasting innovation was inspired by something that happened during the 1960 Winter Olympics?
-      options:
-      - On-screen<br>infographics
-      - Instant<br>replay
-      - Microphones<br>on athletes
-      - 3D<br>television
-      correct: 1
-      result: CBS got the idea for instant replay after Olympic officials asked to review their tapes to determine if a downhill skier missed a gate.
-    - text: Which winter athlete was the face of NBC's promotion for the 2018 Olympic Winter Games?
-      options:
-      - Shaun<br>White
-      - Maame<br>Biney
-      - Chloe<br>Kim
-      - Dorothy<br>Hamill
-      correct: 0
-      result: The champion snowboarder Shaun White won his third gold of the games with a record-setting 97.75 score in the men's halfpipe.
-    - text: NBC first streamed its coverage online in what year?
-      options:
-      - 2008
-      - 2010
-      - 2012
-      - 2014
-      correct: 0
-      result: NBCOlympics.com first streamed Olympic Summer Games video content in 2008 for the games in Beijing, China.
-    - text: NBC first broadcast The Winter Paralympics in what year?
-      options:
-      - 1996
-      - 2008
-      - 2014
-      - 2021
-      correct: 2
-      result: NBC aired 50 hours of coverage of The Paralympic Winter Games Sochi 2014.
-    - text: What is the name of the main musical theme NBC uses for its Olympic Winter and Summer Games coverage?
-      options:
-      - Olympic Fanfare<br>& Theme
-      - Also Sprach<br>Zarathustra
-      - Call of<br>the Champions
-      - Bugler's<br>Dream
-      correct: 3
-      result: “Bugler’s Dream,” originally composed by Leo Arnaud, has included arrangements by John Williams since 1996.
+      - text: St. Patrick, the patron saint of Ireland, was born in which country?
+        options:
+          - Ireland
+          - Wales
+          - Scotland
+          - Britain
+        correct: 3
+        result: 'Patrick was neither a canonized saint, nor was he born in Ireland. St. Patrick was born in Rome-controlled Britain at the end of the 4th century A.D. X1 and Flex customers can say "The Quiet Man" into their Xfinity Voice Remote to watch the John Wayne classic on Prime Video or Paramount+. *Customers must have paid subscription to Prime Video or Paramount+.'
+        link: "https://www.history.com/topics/st-patricks-day/who-was-saint-patrick"
+      - text: When Patrick was 16 he was kidnapped and imprisoned by what group?
+        options:
+          - Vikings
+          - Pirates
+          - Bandits
+          - Monks
+        correct: 1
+        result: Irish pirates raided young Patrick's village and took him captive, later selling him as a slave. He escaped after six years.
+        link: "https://www.history.com/news/st-patrick-slavery-pirate-kidnapping-real-facts	"
+      - text: Which color was originally associated with St. Patrick?
+        options:
+          - Blue
+          - Green
+          - Gold
+          - Purple
+        correct: 0
+        result: “St. Patrick's Blue” was the first color associated with the patron saint, but was later changed to match the green of the shamrock, the Irish landscape and Irish national flag. X1 and Flex customers can watch the classic "Darby O'Gill and the Little People" on Disney+. *Customers must have paid subscription to Disney+.
+        link: "https://www.history.com/topics/st-patricks-day/why-wear-green-on-st-patricks-day-video	"
+      - text: Where was the first St. Patrick's Day parade held?
+        options:
+          - Dublin, Ireland
+          - New York, New York
+          - Boston, Massachusetts
+          - St. Augustine, Florida
+        correct: 3
+        result: Spanish colonial records show that the first St. Patrick's Day parade was held in St. Augustine, Florida, on March 17, 1601.
+        link: "https://www.history.com/topics/st-patricks-day/history-of-st-patricks-day	"
+      - text: Which of these "facts" about St. Patrick is a myth?
+        options:
+          - His birth name was Maewyn Succat
+          - He drove all the snakes out of Ireland
+          - His family were heirs to Roman aristocracy
+          - He was enslaved by pirates
+        correct: 1
+        result: St. Patrick driving the snakes from Ireland is a myth, probably an allegory for helping to end paganism on the island.
+        link: "https://www.history.com/news/st-patricks-day-myths-debunked"
+      - text: For dinner, a traditional St. Patrick's Day celebrant might have corned beef and ______?
+        options:
+          - Bouillabaisse
+          - Cabbage
+          - Sauerbraten
+          - Cornbread
+        correct: 1
+        result: Corned beef was a cheap substitute for ham, and poor Irish immigrants in America would boil it three times (the last time with cabbage) as their St. Patrick's Day feast. X1 and Flex customers can stream the documentary "The Irish Pub" on Peacock, which is included with Xfinity Internet.
+        link: "https://www.history.com/news/st-patricks-day-origins-america"
+      - text: Which American president gave his soldiers St. Patrick's Day off during his time as a military leader to boost morale?
+        options:
+          - Ulysses S. Grant
+          - Andrew Jackson
+          - George Washington
+          - Dwight D. Eisenhower
+        correct: 2
+        result: During the coldest winter in recorded history, George Washington gave his Continental Army only one day to rest and it wasn't Christmas; it was St. Patrick's Day.
+        link: "https://www.history.com/news/george-washingtons-revolutionary-st-patricks-day"
   results:
     win:
-      head: You Saved History!
-      subhead: A warm glow is settling across the land thanks to the knowledge that these facts are safe. Play again to see if you can save even more fantastic historical facts.
-      button1: Play Again
+      head: History Is Saved!
+      subhead: Thank you. Future generations can bask in the knowledge that has been preserved through your heroic efforts. Play again to see save more historical facts.
+      button1: Save History Again
       button2: Amazing Facts
     lose:
-      head: History Must Be Saved!
-      subhead: Oh no! It looks like a few facts slipped by. Brush up on your history, play again, and see if you can catch every fact before it’s lost.
-      button1: Save History Again
+      head: There’s Still Time to Save History!
+      subhead: You missed a few, but all is not lost. Click the link below to brush up on your history. Then play again to see if you can save every fact and earn 300 miles.
+      button1: Play Again
       button2: Brush Up On Your History
 facts:
-  tunein: The HISTORY® Channel, the premier destination for historical storytelling, is available with X1 and with Choice TV packages.
+  tunein: Brush up on your history with a deeper dive into the topics covered in CATCHING HISTORY this March.
   category1:
     fact-1:
-      text: The Father of Black History
-      link: https://www.history.com/news/the-man-behind-black-history-month
+      text: Women’s Suffrage Movement
+      link: https://www.history.com/topics/womens-history/susan-b-anthony
     fact-2:
-      text: Black History Facts
-      link: https://www.history.com/topics/black-history/black-history-facts
+      text: The Impact of Title IX
+      link: https://www.history.com/news/title-nine-womens-sports
     fact-3:
-      text: Frederick Douglass for President
-      link: https://www.history.com/topics/black-history/frederick-douglass
+      text: The Women’s March
+      link: https://www.history.com/this-day-in-history/womens-march
     fact-4:
-      text: The Sit-In Movement
-      link: https://www.history.com/news/greensboro-four-sit-in-civil-rights
+      text: Amelia Earhart
+      link: https://www.history.com/topics/womens-history/womens-history-us-timeline
     fact-5:
-      text: Rosa Parks
-      link: https://www.history.com/topics/black-history/rosa-parks
+      text: U.S. Lifts Ban on Women in Combat
+      link: https://www.history.com/news/u-s-military-lifts-ban-on-women-in-combat
     fact-6:
-      text: Garret Morgan, Black Inventor
-      link: https://www.history.com/news/8-black-inventors-african-american
+      text: Women & WWII
+      link: https://www.history.com/topics/world-war-ii/rosie-the-riveter
     fact-7:
-      text: Boundary-Breaking Black TV
-      link: https://www.history.com/news/black-tv-shows-culture
+      text: Famous Firsts in Women’s History
+      link: https://www.history.com/topics/womens-history/famous-firsts-in-womens-history
   category2:
     fact-1:
-      text: The First Winter Olympics
-      link: https://www.history.com/news/the-first-winter-olympics
+      text: What Is 5G?
+      link: https://www.xfinity.com/hub/mobile/what-is-5g
     fact-2:
-      text: The “Miracle on Ice”
-      link: https://www.history.com/news/miracle-on-ice-hockey-olympic-game
+      text: Comcast Business Partners with Nokia
+      link: https://business.comcast.com/about-us/press-releases/2022/comcast-business-partners-with-nokia-to-deliver-secure-private-wireless?linkId=149355611
     fact-3:
-      text: Eagan Wins Winter & Summer Gold
-      link: https://www.history.com/news/10-things-you-may-not-know-about-the-winter-olympics
+      text: XM Savings Calculator
+      link: https://www.xfinity.com/mobile/learn/savings-calculator/
     fact-4:
-      text: The Year with No Bobsled
-      link: https://www.history.com/news/1960-squaw-valley-winter-olympics-underdogs-firsts
+      text: Hedy Lamar & Frequency Hopping
+      link: https://www.history.com/news/11-of-historys-fiercest-females-everyone-should-know
     fact-5:
-      text: U.S. Women Win Hockey Gold
-      link: https://www.history.com/this-day-in-history/womens-sports-milestones-hockey-olympics
-    fact-6:
-      text: Trailblazing Black Women in Sports
-      link: https://www.history.com/topics/black-history/black-women-in-sports#section_5
+      text: XM Coverage Checker
+      link: https://www.xfinity.com/mobile/learn/network-coverage
   category3:
     fact-1:
-      text: Fleming Wins Gold Live & in Color
-      link: https://www.history.com/news/famous-women-figure-skaters-olympics
+      text: Who Was St. Patrick?
+      link: https://www.history.com/topics/st-patricks-day/who-was-saint-patrick
     fact-2:
-      text: Instant Replay Was Born
-      link: https://www.history.com/topics/sports/winter-olympics-technology-1
+      text: St. Patrick Was Kidnapped!
+      link: https://www.history.com/news/st-patrick-slavery-pirate-kidnapping-real-facts
     fact-3:
-      text: Snowboarding Goes Olympic
-      link: https://www.history.com/news/how-snowboarding-became-a-mainstream-olympic-event
+      text: The Colors of St. Patrick
+      link: https://www.history.com/topics/st-patricks-day/why-wear-green-on-st-patricks-day-video
     fact-4:
-      text: NBC Broadcasts The Paralympic Games
-      link: https://olympics.nbcsports.com/2013/09/24/paralympics-2014-2016-tv-coverage-nbc/
+      text: This History of St. Patrick’s Day
+      link: https://www.history.com/topics/st-patricks-day/history-of-st-patricks-day
+    fact-5:
+      text: St. Patrick’s Day Myths Debunked
+      link: https://www.history.com/news/st-patricks-day-myths-debunked
+    fact-6:
+      text: St. Patrick’s Day in America
+      link: https://www.history.com/news/st-patricks-day-origins-america
+    fact-7:
+      text: A St. Patrick’s Day Off
+      link: https://www.history.com/news/george-washingtons-revolutionary-st-patricks-day

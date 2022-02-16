@@ -20,7 +20,7 @@ export default {
 <style lang="sass">
 body
     overflow: hidden
-    background: #031323
+    background: #000
     user-select: none
     user-drag: none
 </style>

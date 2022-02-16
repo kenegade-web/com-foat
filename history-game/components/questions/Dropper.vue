@@ -3,7 +3,7 @@
     h1.text-left.mb-3  {{ currentQuestion.text }}
     .options#options.justify-around
       .option.pt-2(
-        :class="[currentCategory, {' frozen' : freeze,  'pt-8 text-1xl' : currentCategory === 'category-2'}]",
+        :class="[currentCategory, {' frozen' : freeze}]",
         v-for='(option, id) in currentQuestion.options',
         :ref='`option`+id',
         :data-optionPos='id',
@@ -175,47 +175,40 @@ h1
         align-items: center
         width: 25%
         height: 100%
+        padding-right: 0.5rem
+        padding-left: 0.5rem
         min-height: 122px
         cursor: pointer
         &.frozen
           pointer-events: none
         span
-            @include type-font-bold
-            padding-right: 5px
-            padding-left: 5px
+            @include x-font-bold
+            color: white
+            letter-spacing: -0.05rem
+            font-size: 1.5rem
+            padding-right: 0.5rem
+            padding-left: 0.5rem
             text-align: center
             align-items: center
             line-height: 1.2
             width: 100%
             z-index: 12
             pointer-events: none
-            .category-1 &
-              color: white
-            .category-2 &
-              @include x-font
-              color: white
-              font-size: 1.5rem
-            .category-3 &
-              font-weight: bold
-              // text-transform: uppercase
-              @include x-font
-              font-size: 1.5rem
-              line-height: 1.1
-              letter-spacing: 1px
+        
         &.category-1
-          background: url('~assets/img/black-history.png')
+          background: url('~assets/img/womens-box.png')
           background-size: contain
           background-repeat: no-repeat
           background-position: center
           color: white
         &.category-2
-          background: url('~assets/img/olympic-podium-bg.png')
+          background: url('~assets/img/mobile-box.png')
           background-size: contain
           background-repeat: no-repeat
           background-position: center
           color: white
         &.category-3
-          background: url('~assets/img/broadcast.png')
+          background: url('~assets/img/stpatricks-box.png')
           background-size: contain
           background-repeat: no-repeat
           background-position: center

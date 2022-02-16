@@ -5,13 +5,10 @@
             button(@click='handleButton', :class="{'invisible': this.showOptions || view == `result`}").fade-enter.fade-enter-active {{buttonText}}
             button(@click="endButtons('restart')", v-if="view === 'result'", class="-ml-24").mx-3.end-button.fade-enter.fade-enter-active {{data.questions.results[result].button1}}
             button(@click="endButtons('modal')", v-if="view === 'result'").mx-3.end-button.fade-enter.fade-enter-active {{data.questions.results[result].button2}}
-        h3.tune-in.bg-yellow-400.text-black(class="md:w-3/4 xl:w-auto" v-if="view === 'questions'") {{data.questions[currentCategory].tuneIn}}
-</template>
 </template>
 
 <script>
 import { mapState } from 'vuex'
-import gsap from 'gsap'
 export default {
     computed: {
         ...mapState([
