@@ -20,43 +20,43 @@ questions:
           - Voter registration
           - Military service
           - Home mortgages
-          - Federally funded education programs
+          - Federally funded<br/>education programs
         correct: 3
         result: Title IX is most famous for its impact on expanding opportunities for women and girls in sports, banning sex discrimination in federally funded education programs.
         link: "https://www.history.com/news/title-nine-womens-sports"
       - text: The largest single-day protest in United States history, held on January 21, 2017, was called what?
         options:
-          - The Reproductive Rights March
-          - Women's Strike for Equality
-          - March for Women's Lives
-          - The Women's March
+          - The Reproductive<br/>Rights March
+          - Women's<br/>Strike for<br/>Equality
+          - March for<br/>Women's Lives
+          - The Women's<br/>March
         correct: 3
         result: More than 3 million people in cities across America and around the world participated in the Women's March, a protest aimed at protecting reproductive, civil, and human rights.
         link: "https://www.history.com/this-day-in-history/womens-march"
       - text: In 1932, Amelia Earhart became the first woman to do what?
         options:
-          - Circumnavigate the globe by boat
-          - Cast a vote for political office
-          - Pilot a solo flight across the Atlantic Ocean
-          - Win a Pulitzer Prize
+          - Circumnavigate<br/>the globe<br/>by boat
+          - Cast a vote<br/>for political<br/>office
+          - Pilot a solo<br/>flight across<br/>the Atlantic<br/>Ocean
+          - Win a<br/>Pulitzer Prize
         correct: 2
         result: Amelia Earhart was not only the first woman to make a solo flight across the Atlantic, she was just the second person to achieve the feat. X1 and Flex customers can explore Women's History month collections, like "Women in Music" and "TV's Fierce Females."
         link: "https://www.history.com/topics/womens-history/womens-history-us-timeline"
       - text: On January 24, 2013, the United States military ended its policy forbidding women to do what?
         options:
-          - Serve in the Marines
-          - Participate in frontline combat
-          - Take maternity leave
-          - Become commissioned officers
+          - Serve in<br/>the Marines
+          - Participate<br/>in frontline<br/>combat
+          - Take<br/>maternity<br/>leave
+          - Become<br/>commissioned<br/>officers
         correct: 1
         result: "Former Secretary of Defense Leon Panetta announced the end of the frontline combat ban, opening hundreds of thousands of jobs previously reserved for men. In March 2021, Comcast NBCUniversal honored the diversity of America’s servicewomen by cosponsoring an exhibit featuring their service at the Military Women's Memorial."
         link: "https://www.history.com/news/u-s-military-lifts-ban-on-women-in-combat"
       - text: The star of a World War II ad campaign aimed at recruiting women to work for the defense industries was known by what nickname?
         options:
-          - Sally the Smelter
-          - Holly the Hammer
-          - Rosie the Riveter
-          - Fannie the Forger
+          - Sally<br/>the Smelter
+          - Holly<br/>the Hammer
+          - Rosie<br/>the Riveter
+          - Fannie<br/>the Forger
         correct: 2
         result: Rosie the Riveter helped increase women in the workplace from 27 to 37 percent between 1940 and 1945. In 2021, Comcast NBCUniversal was recognized for the fifth consecutive year by Fortune Magazine as one of the top workplaces for women.
         link: "https://www.history.com/topics/world-war-ii/rosie-the-riveter"
@@ -120,9 +120,9 @@ questions:
       - text: Actress Hedy Lamarr took inspiration from the mechanics of a player piano to develop “radio frequency hopping," a precursor to what modern technology?
         options:
           - WiFi
-          - Local Area Network (LAN)
+          - Local Area<br/>Network (LAN)
           - Infrared
-          - SMS text messages
+          - SMS<br/>text<br/>messages
         correct: 0
         result: Lamarr patented the technology that eventually became WiFi to disguise Allied radio transmissions during WWII. In 2017, Comcast partnered with Verizon Wireless to launch Xfinity Mobile, a wireless service that now offers 5G coverage nationwide.
         link: "https://www.history.com/news/11-of-historys-fiercest-females-everyone-should-know"
@@ -158,19 +158,19 @@ questions:
         link: "https://www.history.com/topics/st-patricks-day/why-wear-green-on-st-patricks-day-video	"
       - text: Where was the first St. Patrick's Day parade held?
         options:
-          - Dublin, Ireland
-          - New York, New York
-          - Boston, Massachusetts
-          - St. Augustine, Florida
+          - Dublin,<br/>Ireland
+          - New York,<br/>New York
+          - Boston,<br/>Massachusetts
+          - St. Augustine,<br/>Florida
         correct: 3
         result: Spanish colonial records show that the first St. Patrick's Day parade was held in St. Augustine, Florida, on March 17, 1601.
         link: "https://www.history.com/topics/st-patricks-day/history-of-st-patricks-day	"
       - text: Which of these "facts" about St. Patrick is a myth?
         options:
-          - His birth name was Maewyn Succat
-          - He drove all the snakes out of Ireland
-          - His family were heirs to Roman aristocracy
-          - He was enslaved by pirates
+          - His birth<br/>name was<br/>Maewyn Succat
+          - He drove<br/>all the snakes<br/>out of Ireland
+          - His family<br/>were heirs to<br/>Roman aristocracy
+          - He was<br/>enslaved<br/>by pirates
         correct: 1
         result: St. Patrick driving the snakes from Ireland is a myth, probably an allegory for helping to end paganism on the island.
         link: "https://www.history.com/news/st-patricks-day-myths-debunked"
