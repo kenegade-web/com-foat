@@ -5,17 +5,17 @@
     .sub-title Take a deeper dive into the topics covered in Catching History by clicking the links below.
     .categories(class="w-full")
         .category
-          img(src='img/bhm.png', class="mx-auto w-full")
+          img(src='img/womens-text.png', class="mx-auto w-full")
           .fact-container.bg-gray-900.rounded-2xl.bg-opacity-75.p-5
             .fact-link.underline(v-for="fact in data.facts.category1")
               a(:href="fact.link" target="_blank") {{fact.text}}
         .category
-          img(src='img/winter-olympics.png', class="mx-auto w-full")
+          img(src='img/mobile-text.png', class="mx-auto w-full")
           .fact-container.bg-gray-900.rounded-2xl.bg-opacity-75.p-5
             .fact-link.underline(v-for="fact in data.facts.category2")
               a(:href="fact.link" target="_blank") {{fact.text}}
         .category.pt-3
-          img(src='img/olympic-broadcasts.png', class="mx-auto w-full")
+          img(src='img/stpatricks-text.png', class="mx-auto w-full")
           .fact-container.bg-gray-900.rounded-2xl.bg-opacity-75.p-5
             .fact-link.underline(v-for="fact in data.facts.category3")
               a(:href="fact.link" target="_blank") {{fact.text}}
@@ -90,7 +90,8 @@ export default {
           max-width:250px
           margin: 0 auto 20px
     .fact-link
-      font-size:1.35rem
+      font-size:1.25rem
+        letter-spacing: -0.025rem
       margin: 3% auto
     .closer
       padding-top:5px
