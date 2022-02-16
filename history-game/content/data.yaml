@@ -70,7 +70,7 @@ questions:
         result: Wyoming granted women the right to vote in 1869 as a territory and became the first state to grant women the vote when it gained statehood in 1890.
         link: "https://www.history.com/topics/womens-history/famous-firsts-in-womens-history"
   category-2:
-    title: MOBILE HISTORY
+    title: MOBILE TECHNOLOGY
     questions:
       - text: What does the “G” in 4G or 5G stand for?
         options:
@@ -136,7 +136,8 @@ questions:
           - Scotland
           - Britain
         correct: 3
-        result: 'Patrick was neither a canonized saint, nor was he born in Ireland. St. Patrick was born in Rome-controlled Britain at the end of the 4th century A.D. X1 and Flex customers can say "The Quiet Man" into their Xfinity Voice Remote to watch the John Wayne classic on Prime Video or Paramount+. *Customers must have paid subscription to Prime Video or Paramount+.'
+        result: 'Patrick was neither a canonized saint, nor was he born in Ireland. St. Patrick was born in Rome-controlled Britain at the end of the 4th century A.D. X1 and Flex customers can say "The Quiet Man" into their Xfinity Voice Remote to watch the John Wayne classic on Prime Video or Paramount+.'
+        note: "*Customers must have paid subscription to Prime Video or Paramount+."
         link: "https://www.history.com/topics/st-patricks-day/who-was-saint-patrick"
       - text: When Patrick was 16 he was kidnapped and imprisoned by what group?
         options:
@@ -154,7 +155,8 @@ questions:
           - Gold
           - Purple
         correct: 0
-        result: “St. Patrick's Blue” was the first color associated with the patron saint, but was later changed to match the green of the shamrock, the Irish landscape and Irish national flag. X1 and Flex customers can watch the classic "Darby O'Gill and the Little People" on Disney+. *Customers must have paid subscription to Disney+.
+        result: “St. Patrick's Blue” was the first color associated with the patron saint, but was later changed to match the green of the shamrock, the Irish landscape, and the Irish national flag. X1 and Flex customers can watch the classic "Darby O'Gill and the Little People" on Disney+.
+        note: "*Customers must have paid subscription to Disney+."
         link: "https://www.history.com/topics/st-patricks-day/why-wear-green-on-st-patricks-day-video	"
       - text: Where was the first St. Patrick's Day parade held?
         options:
