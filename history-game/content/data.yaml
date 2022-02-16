@@ -87,7 +87,7 @@ questions:
           - Test!
           - Happy Birthday!
           - Merry Christmas!
-        correct: 2
+        correct: 3
         result: "During Vodafone's annual Christmas party in 1992, contractor Neil Papworth sent the first ever text message to the company's director: “Merry Christmas!”"
         link: "https://historycooperative.org/first-cell-phone/	"
       - text: Southwestern Bell connected the first telephone call from a car in what year?
@@ -136,8 +136,8 @@ questions:
           - Scotland
           - Britain
         correct: 3
-        result: 'Patrick was neither a canonized saint, nor was he born in Ireland. St. Patrick was born in Rome-controlled Britain at the end of the 4th century A.D. X1 and Flex customers can say "The Quiet Man" into their Xfinity Voice Remote to watch the John Wayne classic on Prime Video or Paramount+.'
-        note: "*Customers must have paid subscription to Prime Video or Paramount+."
+        result: 'Patrick was neither a canonized saint, nor was he born in Ireland. St. Patrick was born in Rome-controlled Britain at the end of the 4th century A.D. X1 and Flex customers can say "The Quiet Man" into their Xfinity Voice Remote to watch the John Wayne classic on Hulu or Paramount+.'
+        note: "*Customers must have paid subscription to Hulu or Paramount+."
         link: "https://www.history.com/topics/st-patricks-day/who-was-saint-patrick"
       - text: When Patrick was 16 he was kidnapped and imprisoned by what group?
         options:
