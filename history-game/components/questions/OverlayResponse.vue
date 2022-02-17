@@ -51,7 +51,6 @@ export default {
     line-height: 1
   h1
     font-size: 2rem
-    line-height: 1.4
   .question-wrap
     margin-top: 2rem
 </style>
