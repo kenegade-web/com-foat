@@ -1,8 +1,8 @@
 <template lang='pug'>
   .response-wrap.max-w-6xl.mx-auto.z-30.mt-32(class="w-3/4")
     label.float-left.mb-10.text-6xl.text-left.w-full.capitalize(:class='this.responseEval ? `text-green-400`:`text-red-600`') {{evalText}}
-    h1.text-left.text-4xl.leading-snug(v-html='currentQuestion.result')
-    h4.text-left.mt-4.text-xl.leading-snug(v-if='currentQuestion.note' v-html='currentQuestion.note')
+    h1.text-left.text-4xl.leading-tight(v-html='currentQuestion.result')
+    h4.text-left.mt-4.text-xl.leading-tight(v-if='currentQuestion.note' v-html='currentQuestion.note')
 </template>
 
 <script>
