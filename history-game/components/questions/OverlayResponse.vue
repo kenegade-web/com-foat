@@ -48,7 +48,7 @@ h4
         font-size: 1rem
 @media (max-height: 800px)
   label
-    margin-bottom: 2.5rem
+    margin-bottom: 2rem
     font-size: 2.75rem
     line-height: 1
   h1
