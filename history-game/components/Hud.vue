@@ -170,8 +170,6 @@ export default {
           padding: .33rem 1.75rem
           font-size: 1.25rem
           width: auto
-      &.questions
-        height:150px
 @media (max-width: 745px)
     .hud-screen
         height: 30%
