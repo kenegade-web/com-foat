@@ -40,7 +40,8 @@ questions:
           - Pilot a solo<br/>flight across<br/>the Atlantic<br/>Ocean
           - Win a<br/>Pulitzer Prize
         correct: 2
-        result: Amelia Earhart was not only the first woman to make a solo flight across the Atlantic, she was just the second person to achieve the feat. X1 and Flex customers can explore Women's History month collections, like "Women in Music" and "TV's Fierce Females."
+        result: Amelia Earhart was not only the first woman to make a solo flight across the Atlantic, she was just the second person to achieve the feat.
+        note: X1 and Flex customers can explore Women's History Month collections, like "Women in Music" and "TV's Fierce Females."
         link: "https://www.history.com/topics/womens-history/womens-history-us-timeline"
       - text: On January 24, 2013, the United States military ended its policy forbidding women to do what?
         options:
@@ -49,7 +50,8 @@ questions:
           - Take<br/>maternity<br/>leave
           - Become<br/>commissioned<br/>officers
         correct: 1
-        result: Former Secretary of Defense Leon Panetta announced the end of the frontline combat ban. In 2021, Comcast NBCUniversal honored the diversity of America’s servicewomen by cosponsoring an exhibit featuring their service at the Military Women's Memorial.
+        result: Former Secretary of Defense Leon Panetta announced the end of the frontline combat ban.
+        note: In 2021, Comcast NBCUniversal honored the diversity of America’s servicewomen by cosponsoring an exhibit featuring their service at the Military Women's Memorial.
         link: "https://www.history.com/news/u-s-military-lifts-ban-on-women-in-combat"
       - text: The star of a World War II ad campaign aimed at recruiting women to work for the defense industries was known by what nickname?
         options:
@@ -58,7 +60,8 @@ questions:
           - Rosie<br/>the Riveter
           - Fannie<br/>the Forger
         correct: 2
-        result: Rosie the Riveter helped increase women in the workplace from 27 to 37 percent between 1940 and 1945. In 2021, Comcast NBCUniversal was recognized for the fifth consecutive year by Fortune Magazine as one of the top workplaces for women.
+        result: Rosie the Riveter helped increase women in the workplace from 27 to 37 percent between 1940 and 1945.
+        note: In 2021, Comcast NBCUniversal was recognized for the fifth consecutive year by Fortune Magazine as one of the top workplaces for women.
         link: "https://www.history.com/topics/world-war-ii/rosie-the-riveter"
       - text: Which United States state or territory became the first to grant women the right to vote?
         options:
@@ -79,8 +82,9 @@ questions:
           - Generation
           - Gradient
         correct: 2
-        result: The “G” in 4G or 5G refers to the generation of the mobile network, and the higher the generation, the faster the network. This year Comcast has partnered with Nokia to sell businesses private 5G networks that can power large enterprises.
+        result: The “G” in 4G or 5G refers to the generation of the mobile network, and the higher the generation, the faster the network.
         link: "https://www.qualcomm.com/5g/what-is-5g	"
+        note: This year Comcast has partnered with Nokia to sell businesses private 5G networks that can power large enterprises.
       - text: What did the very first SMS text message say?
         options:
           - Hello!
@@ -115,8 +119,8 @@ questions:
           - Chicago
           - Los Angeles
         correct: 2
-        result: AT&T built its test network in Chicago in 1977, but the FCC didn't approve commercial cell phone use until 1982. Comcast entered the cell phone field in 1988 with the acquisition of American Cellular Network Corporation.
-        link: "https://www.airwaveadvisors.com/blog/future-of-cell-towers/	"
+        result: AT&T built its test network in Chicago in 1977, but the FCC didn't approve commercial cell phone use until 1982.
+        note: Comcast entered the cell phone field in 1988 with the acquisition of American Cellular Network Corporation.
       - text: Actress Hedy Lamarr took inspiration from the mechanics of a player piano to develop “radio frequency hopping," a precursor to what modern technology?
         options:
           - WiFi
@@ -124,7 +128,8 @@ questions:
           - Infrared
           - SMS<br/>text<br/>messages
         correct: 0
-        result: Lamarr patented the technology that eventually became WiFi to disguise Allied radio transmissions during WWII. In 2017, Comcast partnered with Verizon Wireless to launch Xfinity Mobile, a wireless service that now offers 5G coverage nationwide.
+        result: Lamarr patented the technology that eventually became WiFi to disguise Allied radio transmissions during WWII.
+        note: In 2017, Comcast partnered with Verizon Wireless to launch Xfinity Mobile, a wireless service that now offers 5G coverage nationwide.
         link: "https://www.history.com/news/11-of-historys-fiercest-females-everyone-should-know"
   category-3:
     title: ST. PATRICK'S DAY
@@ -136,8 +141,8 @@ questions:
           - Scotland
           - Britain
         correct: 3
-        result: 'Patrick was not a canonized saint, nor was he born in Ireland. He was born in Rome-controlled Britain late 4th century A.D. X1 and Flex customers can say "The Quiet Man" into their Xfinity Voice Remote to watch the John Wayne classic on Prime Video or Paramount+.'
-        note: "*Customers must have paid subscription to Hulu or Paramount+."
+        result: Patrick was not a canonized saint, nor was he born in Ireland. He was born in Rome-controlled Britain late 4th century A.D.
+        note: Learn more about the Roman Empire by subscribing to HISTORY VAULT (our SVOD service).
         link: "https://www.history.com/topics/st-patricks-day/who-was-saint-patrick"
       - text: When Patrick was 16 he was kidnapped and imprisoned by what group?
         options:
@@ -155,8 +160,8 @@ questions:
           - Gold
           - Purple
         correct: 0
-        result: “St. Patrick's Blue” was first associated with the patron saint, but was later changed to match the green of the shamrock, the Irish landscape, and Irish national flag. X1 and Flex customers can watch the classic "Darby O'Gill and the Little People" on Disney+.
-        note: "*Customers must have paid subscription to Disney+."
+        result: “St. Patrick's Blue” was first associated with the patron saint, but was later changed to match the green of the shamrock, the Irish landscape and Irish national flag.
+        note: Learn about the origins of many other holidays when you subscribe to HISTORY VAULT.
         link: "https://www.history.com/topics/st-patricks-day/why-wear-green-on-st-patricks-day-video	"
       - text: Where was the first St. Patrick's Day parade held?
         options:
@@ -183,7 +188,8 @@ questions:
           - Sauerbraten
           - Cornbread
         correct: 1
-        result: Corned beef was a cheap substitute for ham. Irish immigrants in America would boil it three times (the last time with cabbage) for a St. Patrick's Day feast. X1 and Flex customers can stream the documentary "The Irish Pub" on Peacock, which is included with Xfinity Internet.
+        result: Corned beef was a cheap substitute for ham. Irish immigrants in America would boil it three times (the last time with cabbage) for a St. Patrick's Day feast.
+        note: Subscribing to HISTORY VAULT (our SVOD service) will unlock other historical holiday facts.
         link: "https://www.history.com/news/st-patricks-day-origins-america"
       - text: Which American president gave his soldiers St. Patrick's Day off during his time as a military leader to boost morale?
         options:
