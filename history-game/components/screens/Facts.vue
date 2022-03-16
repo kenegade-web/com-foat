@@ -5,17 +5,17 @@
     .sub-title Brush up on your history with a deeper dive into the topics covered in CATCHING HISTORY this March.
     .categories(class="w-full")
         .category
-          img(src='img/womens-text.png', class="mx-auto w-full")
+          img(src='img/baseball-text.png', class="mx-auto w-full")
           .fact-container.bg-gray-900.rounded-2xl.bg-opacity-75.p-5
             .fact-link.underline(v-for="fact in data.facts.category1")
               a(:href="fact.link" target="_blank") {{fact.text}}
         .category
-          img(src='img/mobile-text.png', class="mx-auto w-full")
+          img(src='img/earthday-text.png', class="mx-auto w-full")
           .fact-container.bg-gray-900.rounded-2xl.bg-opacity-75.p-5
             .fact-link.underline(v-for="fact in data.facts.category2")
               a(:href="fact.link" target="_blank") {{fact.text}}
         .category.pt-3
-          img(src='img/stpatricks-text.png', class="mx-auto w-full")
+          img(src='img/home-text.png', class="mx-auto w-full")
           .fact-container.bg-gray-900.rounded-2xl.bg-opacity-75.p-5
             .fact-link.underline(v-for="fact in data.facts.category3")
               a(:href="fact.link" target="_blank") {{fact.text}}

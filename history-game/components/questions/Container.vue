@@ -54,15 +54,15 @@ export default {
     height: 100%
     .screen
         @include full
-        background-image: url('~/assets/img/womens-bg.jpg')
+        background-image: url('~/assets/img/baseball-bg.jpg')
         background-size: cover
         background-position: center
         &.category-1
-            background-image: url('~/assets/img/womens-bg.jpg')
+            background-image: url('~/assets/img/baseball-bg.jpg')
         &.category-2
-            background-image: url('~/assets/img/mobile-bg.jpg')
+            background-image: url('~/assets/img/earthday-bg.jpg')
         &.category-3
-            background-image: url('~/assets/img/stpatricks-bg.jpg')
+            background-image: url('~/assets/img/home-bg.jpg')
     .top
         position: absolute
         display: flex

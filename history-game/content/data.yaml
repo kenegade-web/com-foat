@@ -1,275 +1,240 @@
-edition: March 2022 Edition
+edition: April 2022 Edition
 copyblocks:
-  intro: Once again, the world’s history is in peril! Only you have the power to save these historical facts by correctly answering as many questions as possible. <br> <span class="block mt-4 mx-auto text-2xl text-yellow-400">Watch The Food That Built America Sundays at 9/8C on The HISTORY Channel.</span>
+  intro: 'Your mission, should you choose to accept it: <strong>Save. Our. History.</strong><br>Correctly answer as many questions as possible and save these historical facts before they’re lost forever! <br> <span class="block mt-4 mx-auto text-2xl text-yellow-400">Experience the legacy of baseball legend Jackie Robinson in After Jackie on The HISTORY Channel.</span>'
 questions:
   category-1:
-    title: WOMEN'S HISTORY
-    tuneIn:
+    title: BASEBALL HISTORY
+    tuneIn: Customers can check scores, live stats, and even see future and currently airing games directly on their TV with the X1 Sports app.
     questions:
-      - text: The National American Woman Suffrage Association was cofounded in 1869 by which pioneer in the women's suffrage movement?
+      - text: Which New York baseball team, founded in 1845, is considered the first to play baseball using the modern rules of the game?
         options:
-          - Susan B. Anthony
-          - Dorothy Day
-          - Betty Friedan
-          - Alice Walker
-        correct: 0
-        result: The 19th Amendment was known as the “Susan B. Anthony Amendment” to honor her work toward winning American women the right to vote.
-        link: "https://www.history.com/topics/womens-history/susan-b-anthony"
-      - text: Title IX, the gender equity law, banned sex discrimination for what?
-        options:
-          - Voter registration
-          - Military service
-          - Home mortgages
-          - Federally funded<br/>education programs
+          - The Yankees
+          - The Metropolitans
+          - The Rangers
+          - The Knickerbocker Baseball Club
         correct: 3
-        result: Title IX is most famous for its impact on expanding opportunities for women and girls in sports, banning sex discrimination in federally funded education programs.
-        link: "https://www.history.com/news/title-nine-womens-sports"
-      - text: The largest single-day protest in United States history, held on January 21, 2017, was called what?
-        options:
-          - The Reproductive<br/>Rights March
-          - Women's<br/>Strike for<br/>Equality
-          - March for<br/>Women's Lives
-          - The Women's<br/>March
-        correct: 3
-        result: More than 3 million people in cities across America and around the world participated in the Women's March, a protest aimed at protecting reproductive, civil, and human rights.
-        link: "https://www.history.com/this-day-in-history/womens-march"
-      - text: In 1932, Amelia Earhart became the first woman to do what?
-        options:
-          - Circumnavigate<br/>the globe<br/>by boat
-          - Cast a vote<br/>for political<br/>office
-          - Pilot a solo<br/>flight across<br/>the Atlantic<br/>Ocean
-          - Win a<br/>Pulitzer Prize
-        correct: 2
-        result: Amelia Earhart was not only the first woman to make a solo flight across the Atlantic, she was just the second person to achieve the feat.
-        note: X1 and Flex customers can explore Women's History Month collections, like "Women in Music" and "TV's Fierce Females."
-        link: "https://www.history.com/topics/womens-history/womens-history-us-timeline"
-      - text: On January 24, 2013, the United States military ended its policy forbidding women to do what?
-        options:
-          - Serve in<br/>the Marines
-          - Participate<br/>in frontline<br/>combat
-          - Take<br/>maternity<br/>leave
-          - Become<br/>commissioned<br/>officers
-        correct: 1
-        result: Former Secretary of Defense Leon Panetta announced the end of the frontline combat ban.
-        note: In 2021, Comcast NBCUniversal honored the diversity of America’s servicewomen by cosponsoring an exhibit featuring their service at the Military Women's Memorial.
-        link: "https://www.history.com/news/u-s-military-lifts-ban-on-women-in-combat"
-      - text: The star of a World War II ad campaign aimed at recruiting women to work for the defense industries was known by what nickname?
-        options:
-          - Sally<br/>the Smelter
-          - Holly<br/>the Hammer
-          - Rosie<br/>the Riveter
-          - Fannie<br/>the Forger
-        correct: 2
-        result: Rosie the Riveter helped increase women in the workplace from 27 to 37 percent between 1940 and 1945.
-        note: In 2021, Comcast NBCUniversal was recognized for the fifth consecutive year by Fortune Magazine as one of the top workplaces for women.
-        link: "https://www.history.com/topics/world-war-ii/rosie-the-riveter"
-      - text: Which United States state or territory became the first to grant women the right to vote?
+        result: Knickerbocker Baseball Club founding member Alexander Cartwright developed the rules for modern baseball, including a ban on tagging runners by hitting them with the ball. 
+      - text: In what city was the first Major League Baseball game broadcast over the radio?
         options:
           - New York
-          - Ohio
-          - Florida
-          - Wyoming
-        correct: 3
-        result: Wyoming granted women the right to vote in 1869 as a territory and became the first state to grant women the vote when it gained statehood in 1890.
-        link: "https://www.history.com/topics/womens-history/famous-firsts-in-womens-history"
-  category-2:
-    title: MOBILE TECHNOLOGY
-    questions:
-      - text: What does the “G” in 4G or 5G stand for?
-        options:
-          - Gigabytes
-          - Grade
-          - Generation
-          - Gradient
-        correct: 2
-        result: The “G” in 4G or 5G refers to the generation of the mobile network, and the higher the generation, the faster the network.
-        link: "https://www.qualcomm.com/5g/what-is-5g	"
-        note: This year Comcast has partnered with Nokia to sell businesses private 5G networks that can power large enterprises.
-      - text: What did the very first SMS text message say?
-        options:
-          - Hello!
-          - Test!
-          - Happy Birthday!
-          - Merry Christmas!
-        correct: 3
-        result: "During Vodafone's annual Christmas party in 1992, contractor Neil Papworth sent the first ever text message to the company's director: “Merry Christmas!”"
-        link: "https://historycooperative.org/first-cell-phone/	"
-      - text: Southwestern Bell connected the first telephone call from a car in what year?
-        options:
-          - 1946
-          - 1958
-          - 1965
-          - 1976
-        correct: 0
-        result: The first telephone call from a car was made in 1946, but the high cost and low demand didn't justify an extensive car phone network at the time.
-        link: "https://www.mitel.com/articles/history-telecommunication	"
-      - text: Who is known as the "father of the cellphone"?
-        options:
-          - Steve Jobs
-          - Martin Cooper
-          - Joel Engel
-          - Steve Wozniak
-        correct: 1
-        result: Motorola executive and inventor Martin Cooper made the very first cell phone call to rival Joel Engel at AT&T on April 3, 1973.
-        link: "https://www.cbsnews.com/news/marty-cooper-the-father-of-the-cellphone/	"
-      - text: AT&T built the first cell phone tower in what American city in 1977?
-        options:
-          - New York
-          - Boston
+          - Boston 
+          - Pittsburgh
           - Chicago
-          - Los Angeles
         correct: 2
-        result: AT&T built its test network in Chicago in 1977, but the FCC didn't approve commercial cell phone use until 1982.
-        note: Comcast entered the cell phone field in 1988 with the acquisition of American Cellular Network Corporation.
-      - text: Actress Hedy Lamarr took inspiration from the mechanics of a player piano to develop “radio frequency hopping," a precursor to what modern technology?
+        result: On August 5, 1921, Westinghouse employee Harold Arlin gave the first play-by-play broadcast for shortwave radio listeners in Pittsburgh.
+      - text: Which of baseball's special annual traditions was held for the first time in 1933?
         options:
-          - WiFi
-          - Local Area<br/>Network (LAN)
-          - Infrared
-          - SMS<br/>text<br/>messages
+          - The World Series
+          - The All-Star Game
+          - Hall of Fame Induction Ceremony
+          - Trade Deadline
+        correct: 1
+        result: Billed “The Game of the Century,” the first All-Star Game featured baseball legends such as Babe Ruth, Lefty Grove, Jimmy Foxx, and Lou Gehrig.
+      - text: The “Billy Goat Curse” refers to what 108-year drought in Major League Baseball?
+        options:
+          - Red Sox failure to win World Series
+          - No Canadian team in World Series
+          - Cubs failure to win World Series
+          - No player named Billy in World Series
+        correct: 2
+        result: From 1908 to 2016, the Cubs didn't win a World Series, supposedly "cursed" by a Chicago bar owner who wasn't allowed to attend a game with his pet goat in 1945.
+      - text: Who was the first Latino player to be inducted into the Baseball Hall of Fame?
+        options:
+          - Roberto Clemente
+          - Lou Castro
+          - Juan Marichal
+          - Vernon Gomez
         correct: 0
-        result: Lamarr patented the technology that eventually became WiFi to disguise Allied radio transmissions during WWII.
-        note: In 2017, Comcast partnered with Verizon Wireless to launch Xfinity Mobile, a wireless service that now offers 5G coverage nationwide.
-        link: "https://www.history.com/news/11-of-historys-fiercest-females-everyone-should-know"
-  category-3:
-    title: ST. PATRICK'S DAY
+        result: In 1973, Roberto Clemente of the Pittsburgh Pirates was the first Latino player inducted into the Hall of Fame, a year after his shocking death in a plane crash.
+      - text: Which 126-year tradition was ended by Major League Baseball owners in 1996?
+        options:
+          - The designated hitter rule
+          - No regular season interleague play
+          - The infield fly rule
+          - Shooting T-shirts into the crowd
+        correct: 1
+        result: Beginning with the 1997 season, American League and National League teams played 15 or 16 regular season games against teams from the other league.
+      - text: Effa Manley holds the distinction of being the only woman in baseball history to do what?
+        options:
+          - Be inducted into the Baseball Hall of Fame
+          - Own a Major League franchise
+          - Play in a Major League game
+          - Call a Major League game as an announcer
+        correct: 0
+        result: In 2006, Manley was inducted into the Baseball Hall of Fame for her tireless work advocating for the recognition of Negro league stars.
+      - text: Which Major League Baseball team was the first to play with numbers on the backs of their jerseys?
+        options:
+          - New York Yankees
+          - Cleveland Indians
+          - Boston Red Sox
+          - Chicago White Sox
+        correct: 1
+        result: To make it easier to identify players, the Cleveland Indians were the first MLB team to put numbers on their jerseys in 1929.  
+  category-2:
+    title: EARTHDAY HISTORY
+    tuneIn: Experience Earth Day with X1 and Flex through shows and movies that showcase the beauty of our planet. Just say “Earth Day” into your Xfinity Voice Remote.
     questions:
-      - text: St. Patrick, the patron saint of Ireland, was born in which country?
+      - text: In what year was Earth Day first celebrated? 
         options:
-          - Ireland
-          - Wales
-          - Scotland
-          - Britain
-        correct: 3
-        result: Patrick was not a canonized saint, nor was he born in Ireland. He was born in Rome-controlled Britain late 4th century A.D.
-        note: To unlock other historical holiday facts, customers can subscribe to HISTORY VAULT.
-        link: "https://www.history.com/topics/st-patricks-day/who-was-saint-patrick"
-      - text: When Patrick was 16 he was kidnapped and imprisoned by what group?
-        options:
-          - Vikings
-          - Pirates
-          - Bandits
-          - Monks
+          - 1960
+          - 1970
+          - 1980
+          - 1990
         correct: 1
-        result: Irish pirates raided young Patrick's village and took him captive, later selling him as a slave. He escaped after six years.
-        link: "https://www.history.com/news/st-patrick-slavery-pirate-kidnapping-real-facts	"
-      - text: Which color was originally associated with St. Patrick?
+        result: Wisconsin Senator Gaylord Nelson conceived of the holiday, first celebrated on April 22, 1970, to raise concern for the environment and “force this issue permanently onto the national public agenda.”
+      - text: Which federal government agency was established by special executive order in July of 1970?
         options:
-          - Blue
-          - Green
-          - Gold
-          - Purple
-        correct: 0
-        result: “St. Patrick's Blue” was first associated with the patron saint, but was later changed to match the green of the shamrock, the Irish landscape and Irish national flag.
-        note: To unlock other historical holiday facts, customers can subscribe to HISTORY VAULT.
-        link: "https://www.history.com/topics/st-patricks-day/why-wear-green-on-st-patricks-day-video	"
-      - text: Where was the first St. Patrick's Day parade held?
-        options:
-          - Dublin,<br/>Ireland
-          - New York,<br/>New York
-          - Boston,<br/>Massachusetts
-          - St. Augustine,<br/>Florida
-        correct: 3
-        result: Spanish colonial records show that the first St. Patrick's Day parade was held in St. Augustine, Florida, on March 17, 1601.
-        link: "https://www.history.com/topics/st-patricks-day/history-of-st-patricks-day	"
-      - text: Which of these "facts" about St. Patrick is a myth?
-        options:
-          - His birth<br/>name was<br/>Maewyn Succat
-          - He drove<br/>all the snakes<br/>out of Ireland
-          - His family<br/>were heirs to<br/>Roman aristocracy
-          - He was<br/>enslaved<br/>by pirates
-        correct: 1
-        result: St. Patrick driving the snakes from Ireland is a myth, probably an allegory for helping to end paganism on the island.
-        link: "https://www.history.com/news/st-patricks-day-myths-debunked"
-      - text: For dinner, a traditional St. Patrick's Day celebrant might have corned beef and ______?
-        options:
-          - Bouillabaisse
-          - Cabbage
-          - Sauerbraten
-          - Cornbread
-        correct: 1
-        result: Corned beef was a cheap substitute for ham. Irish immigrants in America would boil it three times (the last time with cabbage) for a St. Patrick's Day feast.
-        note: To unlock other historical holiday facts, customers can subscribe to HISTORY VAULT.
-        link: "https://www.history.com/news/st-patricks-day-origins-america"
-      - text: Which American president gave his soldiers St. Patrick's Day off during his time as a military leader to boost morale?
-        options:
-          - Ulysses S. Grant
-          - Andrew Jackson
-          - George Washington
-          - Dwight D. Eisenhower
+          - Dept. of Health & Human Services
+          - Dept. of Homeland Security
+          - The Evironmental Protection Agency
+          - The National Science Foundation
         correct: 2
-        result: During the coldest winter in recorded history, George Washington gave his Continental Army only one day to rest and it wasn't Christmas; it was St. Patrick's Day.
-        link: "https://www.history.com/news/george-washingtons-revolutionary-st-patricks-day"
+        result: Just three months after the first Earth Day, President Richard Nixon created the EPA to codify environmental regulations on a national level.
+      - text: What 1969 incident on the Cuyahoga River in Ohio sparked an environmental movement which ultimately culminated in the creation of the EPA?
+        options:
+          - A massive oil spill
+          - A factory explosion
+          - Toxic waste clogged a dam
+          - A fire on the river
+        correct: 3
+        result: While it wasn't the first fire on the Cuyahoga River, the 1969 blaze caught the attention of Time magazine and fueled calls for anti-pollution laws.
+      - text: When the sun's energy reaches the Earth and becomes trapped in our atmosphere, unable to return to space, what is that phenomenon called?
+        options:
+          - The Hothouse Problem
+          - The Kyoto Protocol
+          - Crepuscular Rays
+          - The Greenhouse Effect
+        correct: 3
+        result: In the 1820s, French Mathematician Joseph Fourier described the Earth's atmosphere like a greenhouse, trapping heat from the sun's rays. More accurately, the atmophere absorbs the heat.
+      - text: What is the name of the chart that has tracked the precise concentration of CO2 in the Earth's atmosphere since the 1950s?
+        options:
+          - The Richter Scale
+          - The Fujita Scale
+          - The Keeling Curve
+          - The Poisson Distribution
+        correct: 2
+        result: The Keeling Curve is a record of the amount of carbon dioxide in our atmosphere, named after Charles Keeling, the first geochemist to take precise, daily measurements of CO2.
+      - text: In 2007, Earth Day celebrations at the Lincoln Park Zoo in Chicago set a record for how many people in attendance? 
+        options:
+          - 10,000
+          - 20,000
+          - 40,000
+          - 80,000
+        correct: 2
+        result: More than 40,000 people attended the festivities in Chicago, and the Earth Day Network hosted 10,000 events worldwide.
+  category-3:
+    title: HOME TECH HISTORY
+    tuneIn: Xfinity Home customers can control Xfinity security equipment and other popular smart home devices directly from the Xfinity app.
+    questions:
+      - text: Josephine Cochran filed a patent in 1886 for which of these time-saving home appliances?
+        options:
+          - Dishwasher
+          - Vacuum cleaner
+          - Washing machine
+          - Electric iron
+        correct: 0
+        result: Tired of washing her family's china dishware by hand, Cochran (a recent widow) resolved to solve the problem herself and contracted with a mechanic to build the first prototype dishwasher.
+      - text: The Monsanto House of the Future was conceived as a high-tech model house in the 1950s, and all of its appliances and tools were made out of what "wonder material"?
+        options:
+          - Stainless steel
+          - Bulletproof glass
+          - Teflon
+          - Plastic
+        correct: 3
+        result: The house, an attraction at Disneyland's Tomorrowland from 1957 to 1967, was intended to show off the potential of plastic.
+      - text: The first computer built explicitly for home automation debuted in what year?
+        options:
+          - 1966
+          - 1982
+          - 1990
+          - 2004
+        correct: 0
+        result: The ECHO IV, or Electronic Computing Home Operator, was an 800-pound computer capable of simple tasks like turning the TV or stereo on and off, and setting an alarm clock.
+      - text: In 1984, a research group at the National Association of Home Builders coined what term to describe a host of automated technologies that enhance the efficiency of home operation? 
+        options:
+          - The Future Home
+          - Auto Home
+          - Computerized Home
+          - Smart House
+        correct: 3
+        result: The original "Smart House" systems cost $40,000 for features like the ability to control the thermostat and lighting from any touch-tone phone.
+      - text: In 2018, Comcast received what kind of award for "Contextual Voice Navigation for Discovering and Interacting with TV Content”?
+        options:
+          - A Nobel Prize
+          - An Oscar®
+          - An Emmy®
+          - A Webby
+        correct: 2
+        result: The Emmy® Award specifically honored the work of technology teams at Comcast that developed the Xfinity Voice Remote and the software for it.
+      - text: This innovation to Xfinity Home security cameras can distinguish movement between humans, animals, and vehicles, allowing Comcast customers to check in on their furry friends while far from home.
+        options:
+          - X1 Vision
+          - The Pet Filter
+          - Fido Finder
+          - AI for Animals
+        correct: 1
+        result: Using an advanced form of machine learning called “deep learning,” the Pet Filter feature can lock in on animal movements and snap thumbnail images of the family pet.
   results:
     win:
-      head: History Is Saved!
-      subhead: Thank you. Future generations can bask in the knowledge that has been preserved through your heroic efforts. Play again to see save more historical facts.
+      head: YOU. SAVED. HISTORY.
+      subhead: These facts are safe thanks to your heroic knowledge. Play Catching History again to see if you can preserve more unique historical facts.
       button1: Save History Again
       button2: Amazing Facts
     lose:
-      head: There’s Still Time to Save History!
-      subhead: You missed a few, but all is not lost. Click the link below to brush up on your history. Then play again to see if you can save every fact and earn 300 miles.
+      head: Don’t Give Up!
+      subhead: History needs you! Click on the Brush Up on Your History link below. Then play again, save every fact, and all earn 300 miles. You have the power to save history!
       button1: Play Again
       button2: Brush Up On Your History
 facts:
-  tunein: Brush up on your history with a deeper dive into the topics covered in CATCHING HISTORY this March.
+  tunein: Want to go for a perfect score? Brush up on your history with the links below, and try to earn all 300 miles.
   category1:
     fact-1:
-      text: Women’s Suffrage Movement
-      link: https://www.history.com/topics/womens-history/susan-b-anthony
+      text: The First Baseball Game
+      link: https://www.history.com/news/who-invented-baseball
     fact-2:
-      text: The Impact of Title IX
-      link: https://www.history.com/news/title-nine-womens-sports
+      text: Baseball’s First Midsummer Classic
+      link: https://www.history.com/this-day-in-history/major-league-baseballs-first-all-star-game-is-held
     fact-3:
-      text: The Women’s March
-      link: https://www.history.com/this-day-in-history/womens-march
+      text: The Billy Goat Curse
+      link: https://www.history.com/this-day-in-history/sports-curses-chicago-cubs-world-series
     fact-4:
-      text: Amelia Earhart
-      link: https://www.history.com/topics/womens-history/womens-history-us-timeline
+      text: Roberto Clemente
+      link: https://www.history.com/news/roberto-clemente-humanitarian-accomplishments-pittsburgh-pirates
     fact-5:
-      text: U.S. Lifts Ban on Women in Combat
-      link: https://www.history.com/news/u-s-military-lifts-ban-on-women-in-combat
+      text: Interleague Play
+      link: https://www.history.com/this-day-in-history/mlb-interleague-play-approval-1996
     fact-6:
-      text: Women & WWII
-      link: https://www.history.com/topics/world-war-ii/rosie-the-riveter
+      text: Baseball Pioneer, Effa Manley
+      link: https://www.history.com/news/effa-manley-black-baseball-pioneer-hall-of-fame
     fact-7:
-      text: Famous Firsts in Women’s History
-      link: https://www.history.com/topics/womens-history/famous-firsts-in-womens-history
+      text: MLB First – Jersey Numbers
+      link: https://www.history.com/this-day-in-history/mlb-milestone-jersey-numbers-1929-cleveland-indians   
   category2:
     fact-1:
-      text: What Is 5G?
-      link: https://www.xfinity.com/hub/mobile/what-is-5g
+      text: The First Earth Day
+      link: https://www.history.com/this-day-in-history/the-first-earth-day
     fact-2:
-      text: Comcast Business Partners with Nokia
-      link: https://business.comcast.com/about-us/press-releases/2022/comcast-business-partners-with-nokia-to-deliver-secure-private-wireless?linkId=149355611
+      text: The Environmental Protection Agency
+      link: https://www.history.com/topics/holidays/earth-day
     fact-3:
-      text: XM Savings Calculator
-      link: https://www.xfinity.com/mobile/learn/savings-calculator/
+      text: Fire on the Cuyahoga River
+      link: https://www.history.com/news/epa-earth-day-cleveland-cuyahoga-river-fire-clean-water-act
     fact-4:
-      text: Hedy Lamarr & Frequency Hopping
-      link: https://www.history.com/news/11-of-historys-fiercest-females-everyone-should-know
+      text: Climate Change History
+      link: https://www.history.com/topics/natural-disasters-and-environment/history-of-climate-change
     fact-5:
-      text: XM Coverage Checker
-      link: https://www.xfinity.com/mobile/learn/network-coverage
+      text: When Global Warming Was Revealed
+      link: https://www.history.com/news/keeling-curve-global-warming-climate-change
+    fact-6:
+      text: The History of Earth Day
+      link: https://www.history.com/topics/holidays/earth-day-timeline
   category3:
     fact-1:
-      text: Who Was St. Patrick?
-      link: https://www.history.com/topics/st-patricks-day/who-was-saint-patrick
+      text: Inventions That Transformed the Home
+      link: https://www.history.com/news/inventions-that-transformed-housework
     fact-2:
-      text: St. Patrick Was Kidnapped
-      link: https://www.history.com/news/st-patrick-slavery-pirate-kidnapping-real-facts
+      text: Xfinity Voice Remote
+      link: https://corporate.comcast.com/news-information/news-feed/comcast-wins-emmy-award-for-x1-voice-remote-technology
     fact-3:
-      text: The Colors of St. Patrick
-      link: https://www.history.com/topics/st-patricks-day/why-wear-green-on-st-patricks-day-video
-    fact-4:
-      text: This History of St. Patrick’s Day
-      link: https://www.history.com/topics/st-patricks-day/history-of-st-patricks-day
-    fact-5:
-      text: St. Patrick’s Day Myths Debunked
-      link: https://www.history.com/news/st-patricks-day-myths-debunked
-    fact-6:
-      text: St. Patrick’s Day in America
-      link: https://www.history.com/news/st-patricks-day-origins-america
-    fact-7:
-      text: A St. Patrick’s Day Off
-      link: https://www.history.com/news/george-washingtons-revolutionary-st-patricks-day
+      text: Xfinity Home Innovation
+      link: https://www.xfinity.com/hub/smart-home/xfinity-home-pet-filter-and-more

@@ -183,7 +183,7 @@ h1
           pointer-events: none
         span
             @include x-font-bold
-            color: white
+            color: black
             letter-spacing: -0.05rem
             font-size: 1.5rem
             padding-right: 0.5rem
@@ -196,23 +196,25 @@ h1
             pointer-events: none
         
         &.category-1
-          background: url('~assets/img/womens-box.png')
+          background: url('~assets/img/baseball-box.png')
           background-size: contain
           background-repeat: no-repeat
           background-position: center
           color: white
         &.category-2
-          background: url('~assets/img/mobile-box.png')
+          background: url('~assets/img/earthday-box.png')
           background-size: contain
           background-repeat: no-repeat
           background-position: center
           color: white
         &.category-3
-          background: url('~assets/img/stpatricks-box.png')
+          background: url('~assets/img/home-box.png')
           background-size: contain
           background-repeat: no-repeat
           background-position: center
           color: white
+          span
+            color: white
 .holders
   width: 100%
   .holder-left,.holder-right
