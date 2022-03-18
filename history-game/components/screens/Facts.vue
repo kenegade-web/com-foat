@@ -2,7 +2,7 @@
 .modal-screen
     .closer.bg-red-700.closer.cursor-pointer.h-12.rounded-full.w-12.absolute.right-0.top-0.mt-6.mr-6.z-50(class="hover:bg-red-600" @click="$store.commit('toggleModal')") X
     .title Discover More History
-    .sub-title Brush up on your history with a deeper dive into the topics covered in CATCHING HISTORY this March.
+    .sub-title Want to go for a perfect score? Brush up on your history with the links below, and try to earn all 300 miles.
     .categories(class="w-full")
         .category
           img(src='img/baseball-text.png', class="mx-auto w-full")

@@ -5,7 +5,7 @@
             button(@click='handleButton', :class="{'invisible': this.showOptions || view == `result`}").fade-enter.fade-enter-active {{buttonText}}
             button(@click="endButtons('restart')", v-if="view === 'result'", class="-ml-24").mx-3.end-button.fade-enter.fade-enter-active {{data.questions.results[result].button1}}
             button(@click="endButtons('modal')", v-if="view === 'result'").mx-3.end-button.fade-enter.fade-enter-active {{data.questions.results[result].button2}}
-        h3.tune-in.bg-yellow-400.text-black(class="md:w-3/4 xl:w-auto" v-if="view === 'questions'") {{data.questions[currentCategory].tuneIn}}
+        h3.tune-in.bg-yellow-400.text-black(v-if="view === 'questions'") {{data.questions[currentCategory].tuneIn}}
 </template>
 
 <script>
@@ -90,7 +90,7 @@ export default {
     display: flex
     flex-wrap: wrap
     justify-content: center
-    width: 100%
+    width: 74%
     z-index: 100
     .button
         display: flex
@@ -119,22 +119,15 @@ export default {
       font-size:1.3rem
       line-height: 1.2
       padding: 10px 20px
-      height:40px
-
+      height:65px
 
 @media (max-width: 1300px)
     .hud-screen
-        width: 74%
         .button
             max-width: 255px
             button
                 width: 230px
                 font-size: 1.15rem
-        .tune-in
-          font-size:1.3rem
-          line-height: 1.2
-          padding: 10px
-          height:65px
 
 @media (max-width: 1366px) and (max-height: 768px)
     .hud-screen
@@ -146,10 +139,13 @@ export default {
                 padding: 1rem 1rem .8rem 1rem
                 font-size: 1.6rem
                 width: auto
-
 @media (max-width: 900px)
     .hud-screen
         width: 100%
+        .tune-in
+          width: 74%
+          height: auto
+          max-height: 90px
 @media (max-width: 768px)
     .hud-screen
         height: 335px

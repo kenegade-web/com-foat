@@ -1,6 +1,6 @@
 edition: April 2022 Edition
 copyblocks:
-  intro: 'Your mission, should you choose to accept it: <strong>Save. Our. History.</strong><br>Correctly answer as many questions as possible and save these historical facts before they’re lost forever! <br> <span class="block mt-4 mx-auto text-2xl text-yellow-400">Experience the legacy of baseball legend Jackie Robinson in After Jackie on The HISTORY Channel.</span>'
+  intro: 'Your mission, should you choose to accept it: <strong>Save. Our. History.</strong><br>Correctly answer as many questions as possible and save these historical facts before they’re lost forever! <br> <span class="block mt-4 mx-auto text-2xl text-yellow-400">Catch new episodes of Forged in Fire Wednesdays at 9/8c on The HISTORY Channel or anytime On Demand.</span>'
 questions:
   category-1:
     title: BASEBALL HISTORY
@@ -71,7 +71,7 @@ questions:
         correct: 1
         result: To make it easier to identify players, the Cleveland Indians were the first MLB team to put numbers on their jerseys in 1929.  
   category-2:
-    title: EARTHDAY HISTORY
+    title: EARTH DAY HISTORY
     tuneIn: Experience Earth Day with X1 and Flex through shows and movies that showcase the beauty of our planet. Just say “Earth Day” into your Xfinity Voice Remote.
     questions:
       - text: In what year was Earth Day first celebrated? 
@@ -97,7 +97,7 @@ questions:
           - Toxic waste clogged a dam
           - A fire on the river
         correct: 3
-        result: While it wasn't the first fire on the Cuyahoga River, the 1969 blaze caught the attention of Time magazine and fueled calls for anti-pollution laws.
+        result: While it wasn't the first fire on the Cuyahoga River, the 1969 blaze caught the attention of <i>Time</i> magazine and fueled calls for anti-pollution laws.
       - text: When the sun's energy reaches the Earth and becomes trapped in our atmosphere, unable to return to space, what is that phenomenon called?
         options:
           - The Hothouse Problem
