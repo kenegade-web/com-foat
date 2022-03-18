@@ -120,7 +120,8 @@ export default {
       line-height: 1.2
       padding: 10px 20px
       height:65px
-
+      display: flex
+      align-items: center
 @media (max-width: 1300px)
     .hud-screen
         .button
