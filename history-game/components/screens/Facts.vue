@@ -14,7 +14,7 @@
           .fact-container.bg-gray-900.rounded-2xl.bg-opacity-75.p-5
             .fact-link.underline(v-for="fact in data.facts.category2")
               a(:href="fact.link" target="_blank") {{fact.text}}
-        .category.pt-3
+        .category
           img(src='img/home-text.png', class="mx-auto w-full")
           .fact-container.bg-gray-900.rounded-2xl.bg-opacity-75.p-5
             .fact-link.underline(v-for="fact in data.facts.category3")
