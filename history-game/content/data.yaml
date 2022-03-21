@@ -13,11 +13,11 @@ questions:
           - The Rangers
           - The Knickerbocker Baseball Club
         correct: 3
-        result: Knickerbocker Baseball Club founding member Alexander Cartwright developed the rules for modern baseball, including a ban on tagging runners by hitting them with the ball. 
+        result: Knickerbocker Baseball Club founding member Alexander Cartwright developed the rules for modern baseball, including a ban on tagging runners by hitting them with the ball.
       - text: In what city was the first Major League Baseball game broadcast over the radio?
         options:
           - New York
-          - Boston 
+          - Boston
           - Pittsburgh
           - Chicago
         correct: 2
@@ -69,12 +69,12 @@ questions:
           - Boston Red Sox
           - Chicago White Sox
         correct: 1
-        result: To make it easier to identify players, the Cleveland Indians were the first MLB team to put numbers on their jerseys in 1929.  
+        result: To make it easier to identify players, the Cleveland Indians were the first MLB team to put numbers on their jerseys in 1929.
   category-2:
     title: EARTH DAY HISTORY
     tuneIn: Experience Earth Day with X1 and Flex through shows and movies that showcase the beauty of our planet. Just say “Earth Day” into your Xfinity Voice Remote.
     questions:
-      - text: In what year was Earth Day first celebrated? 
+      - text: In what year was Earth Day first celebrated?
         options:
           - 1960
           - 1970
@@ -114,7 +114,7 @@ questions:
           - The Poisson Distribution
         correct: 2
         result: The Keeling Curve is a record of the amount of carbon dioxide in our atmosphere, named after Charles Keeling, the first geochemist to take precise, daily measurements of CO2.
-      - text: In 2007, Earth Day celebrations at the Lincoln Park Zoo in Chicago set a record for how many people in attendance? 
+      - text: In 2007, Earth Day celebrations at the Lincoln Park Zoo in Chicago set a record for how many people in attendance?
         options:
           - 10,000
           - 20,000
@@ -150,7 +150,7 @@ questions:
           - 2004
         correct: 0
         result: The ECHO IV, or Electronic Computing Home Operator, was an 800-pound computer capable of simple tasks like turning the TV or stereo on and off, and setting an alarm clock.
-      - text: In 1984, a research group at the National Association of Home Builders coined what term to describe a host of automated technologies that enhance the efficiency of home operation? 
+      - text: In 1984, a research group at the National Association of Home Builders coined what term to describe a host of automated technologies that enhance the efficiency of home operation?
         options:
           - The Future Home
           - Auto Home
@@ -208,7 +208,7 @@ facts:
       link: https://www.history.com/news/effa-manley-black-baseball-pioneer-hall-of-fame
     fact-7:
       text: MLB First – Jersey Numbers
-      link: https://www.history.com/this-day-in-history/mlb-milestone-jersey-numbers-1929-cleveland-indians   
+      link: https://www.history.com/this-day-in-history/mlb-milestone-jersey-numbers-1929-cleveland-indians
   category2:
     fact-1:
       text: The First Earth Day
@@ -238,3 +238,9 @@ facts:
     fact-3:
       text: Xfinity Home Innovation
       link: https://www.xfinity.com/hub/smart-home/xfinity-home-pet-filter-and-more
+    fact-4:
+      text: History of Home Innovations
+      link: https://www.the-ambient.com/features/visions-through-the-ages-history-of-home-automation-178
+    fact-5:
+      text: Smart Home Technology
+      link: https://smartofficesandsmarthomes.com/smart-home-technology-1966/
