@@ -1,6 +1,6 @@
 edition: April 2022 Edition
 copyblocks:
-  intro: 'Your mission, should you choose to accept it: <strong>Save. Our. History.</strong><br>Correctly answer as many questions as possible and save these historical facts before they’re lost forever! <br> <span class="block mt-4 mx-auto text-2xl text-yellow-400">Catch new episodes of Forged in Fire Wednesdays at 9/8c on The HISTORY Channel or anytime On Demand.</span>'
+  intro: 'Your mission, should you choose to accept it: <strong>Save. Our. History.</strong><br>Correctly answer as many questions as possible and save these historical facts before they’re lost forever! <br> <span class="block mt-4 mx-auto text-2xl text-yellow-400">Catch new episodes of Forged in Fire Wednesdays at 9/8c on The HISTORY<sup style="font-size: 50%; top: -0.75em;">®</sup> Channel or anytime On Demand.</span>'
 questions:
   category-1:
     title: BASEBALL HISTORY
@@ -149,7 +149,7 @@ questions:
           - 1990
           - 2004
         correct: 0
-        result: The ECHO IV, or Electronic Computing Home Operator, was an 800-pound computer capable of simple tasks like turning the TV or stereo on and off, and setting an alarm clock.
+        result: Built in 1966, the ECHO IV, or Electronic Computing Home Operator, was an 800-pound computer capable of simple tasks like turning the TV or stereo on and off, and setting an alarm clock.
       - text: In 1984, a research group at the National Association of Home Builders coined what term to describe a host of automated technologies that enhance the efficiency of home operation?
         options:
           - The Future Home
