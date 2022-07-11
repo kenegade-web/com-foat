@@ -48,7 +48,7 @@ export default {
         justify-content: center
         align-items: center
     .path
-        fill: transparentize($st-dark, 0.84)
+        fill: transparentize($st-dark, 0.76)
         stroke: white
         stroke-width: 12px
     .glow

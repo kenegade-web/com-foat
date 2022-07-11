@@ -3,7 +3,7 @@ import { CustomEase } from 'gsap/CustomEase'
 import { mapState } from 'vuex'
 gsap.registerPlugin(CustomEase)
 const colors = ['','#ffc21c', '#ff600a', '#e6004d', '#683eff']
-const bgColors = ['','rgb(135 100 0 / 50%)', 'rgb(146 52 0 / 50%)', 'rgb(130 0 44 / 50%)', 'rgb(26 0 122 / 50%)']
+const bgColors = ['','rgb(135 100 0 / 25%)', 'rgb(146 52 0 / 25%)', 'rgb(130 0 44 / 25%)', 'rgb(26 0 122 / 25%)']
 const right = '#04e73d'
 const wrong = '#ff0b0b'
     // screens
@@ -339,15 +339,22 @@ export const animations = {
                 opacity: 0.45,
                 duration: 3
             })
-            setTimeout(() => {
 
-                // set fake view to last color in order
-                const lastColor = document.querySelector('.view:nth-of-type(4) .screen path')
-                gsap.set(`${v6} .path`, {
-                    // stroke: lastColor.style.stroke,
-                    // stroke: 'white',
-                })
-            }, 5);
+            gsap.set(`.${this.currentCategory} .view${this.currentCategory.slice(-1)} .screen1 .path`, {
+                stroke: colors[this.currentCategory.slice(-1)]
+            })
+            gsap.set(`.${this.currentCategory} .view${this.currentCategory.slice(-1)} .screen1 .path2`, {
+                fill: bgColors[this.currentCategory.slice(-1)]
+            })
+            // setTimeout(() => {
+
+            //     // set fake view to last color in order
+            //     const lastColor = document.querySelector('.view:nth-of-type(4) .screen path')
+            //     gsap.set(`${v6} .path`, {
+            //         // stroke: lastColor.style.stroke,
+            //         // stroke: 'white',
+            //     })
+            // }, 5);
 
         },
         playQuestion() {
@@ -367,11 +374,7 @@ export const animations = {
                     y: 0,
                     ease: 'sine.out'
                 }, '-=2.5')
-                .to(`.${this.currentCategory} .view${this.currentCategory.slice(-1)} .screen1 .path`, {
-                    stroke: colors[this.currentCategory.slice(-1)],
-                    fill: bgColors[this.currentCategory.slice(-1)],
-                    duration: 0.25
-                }, '-=2.25')
+
         },
         // FLASHES
         setFlashes() {
