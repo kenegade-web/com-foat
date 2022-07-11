@@ -18,10 +18,10 @@ export default {
             },
         ],
         link: [{ rel: 'icon', type: 'image/x-icon', href: 'imgs/favicon.ico' }, { rel: 'stylesheet', href: 'https://use.typekit.net/bec7jan.css' }],
-        script: [{
-            src: "https://elevuxdev.com/xureal-scripts/xureal-ext.js",
-            defer: true
-        }]
+        // script: [{
+        //     src: "https://elevuxdev.com/xureal-scripts/xureal-ext.js",
+        //     defer: true
+        // }]
     },
 
     // Global CSS: https://go.nuxtjs.dev/config-css
@@ -110,7 +110,7 @@ export default {
         },
     },
     router: {
-        base: process.env.NODE_ENV === 'production' ? '/history-game/game' : '/',
+        base: process.env.NODE_ENV === 'production' ? '/history-game/apr/game' : '/',
     },
     generate: {
         dir: 'game',
