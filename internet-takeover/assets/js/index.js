@@ -98,7 +98,7 @@ const back = 'M0,0 C0.14,0 0.242,0.438 0.272,0.561 0.313,0.728 0.354,0.963 0.362
     // ANIMATIONS
 export const animations = {
     computed: {
-        ...mapState(['currentCategory', 'currentLevel']),
+        ...mapState(['currentCategory', 'currentLevel', 'totalCorrect']),
     },
     methods: {
         // START
@@ -205,8 +205,11 @@ export const animations = {
                 })
         },
 
-        playFade() {
+        playFade(val) {
         const tl = gsap.timeline()
+
+
+        if(val === 'start') {
             tl.to('.device', {
                 x: '-100vw',
                 duration: 4,
@@ -220,6 +223,19 @@ export const animations = {
                 y: 0,
                 duration: 4,
                 }, '-=3.75')
+        } else if(typeof val === 'number') {
+            tl.to('.bg-color', {
+                y: val === 1 ? '-=36%' : '-=26%',
+                duration: 4,
+                })
+
+        } else {
+            tl.to('.bg-color', {
+                y: 0,
+                duration: 4,
+                }, '-=3.75')
+        }
+
         },
         // SELECT
         setSelect() {
@@ -445,6 +461,7 @@ export const animations = {
                 //     stroke: colors[+category.slice(-1)],
                 //     duration: 0.25,
                 // })
+                .add(() => this.playFade(this.totalCorrect))
                 // show result
                 .to(question, {
                     opacity: 0,

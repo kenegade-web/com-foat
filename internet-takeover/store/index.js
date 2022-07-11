@@ -37,6 +37,7 @@ export const state = () => ({
             []
         ]
     ],
+    video: false,
     nextQuestion: false,
     fact: false,
     lastCategory: false,
@@ -164,7 +165,9 @@ export const mutations = {
     },
     handleVideo(state, val) {
     const video = document.querySelector('.bg-video video')
-    val === 'pause' ? video.pause() : video.play()
+    val === 'pause' && video.pause()
+    val === 'play' && video.play() && (state.currentCategory && (state.video = true))
+    val === 'hide' && video.pause() && (state.video = false)
     },
     handleView(state, val) {
         switch (val) {

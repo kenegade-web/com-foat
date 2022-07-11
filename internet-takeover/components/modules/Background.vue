@@ -4,6 +4,7 @@
     .circle-module
         +circle 
     .bg-color
+    .bg-category(v-show='!video' :class='currentCategory')
     .bg-video
         video(v-if='currentCategory === "category-1"' playsinline autoplay loop muted nocontrols key='video-1')
             source(src='img/bg-video-1.mp4' type='video/mp4')
@@ -23,7 +24,7 @@ import { animations } from '@/assets/js'
 export default {
     mixins: [animations],
     computed: {
-        ...mapState(['view', 'currentCategory']),
+        ...mapState(['view', 'currentCategory', 'video']),
     },
     mounted() {
         setTimeout(() => {
@@ -33,21 +34,6 @@ export default {
                 'bg-question.jpg',
             ])
         }, 1500)
-    },
-    methods: {
-        currentVideo() {
-            return (
-                this.currentCategory === 'category-1'
-                    ? 'img/bg-video-1.mp4'
-                    : this.currentCategory === 'category-2'
-                        ? 'img/bg-video-2.mp4'
-                        : this.currentCategory === 'category-3'
-                            ? 'img/bg-video-3.mp4'
-                            : this.currentCategory === 'category-4'
-                                ? 'img/bg-video-4.mp4'
-                                : 'img/bg-rainbow.mp4'
-            )
-        },
     },
 }
 </script>
@@ -67,7 +53,22 @@ export default {
     background-image: url('/img/fade-gray.png')
     background-size: cover
     background-position: bottom
+    z-index: 2
+.bg-category
+    position: absolute
+    top: 0
+    left: 0
+    width: 100%
+    height: 100%
     z-index: 1
+    &.category-1
+        background-color: $x-yellow
+    &.category-2
+        background-color: $x-orange
+    &.category-3
+        background-color: $x-red
+    &.category-4
+        background-color: $x-purple
 .bg-video
     position: absolute
     left: 0
@@ -89,7 +90,7 @@ export default {
     width: 100%
     height: 100%
     top: -3vh
-    z-index: 2
+    z-index: 3
     opacity: 0
     .circle
         display: flex

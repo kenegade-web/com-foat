@@ -155,10 +155,16 @@ export default {
         },
         handleNext() {
             if (this.currentLevel === 3) {
-                this.$store.commit('handleView', 'select')
-                this.$nextTick(() => {
-                    this.resetSelect()
-                })
+                this.$store.commit('handleVideo', 'play')
+                setTimeout(() => {
+                    this.playFade()
+                    this.$store.commit('handleVideo', 'hide')
+                    this.$store.commit('handleView', 'select')
+                }, 5000);
+
+                // this.$nextTick(() => {
+                //     this.resetSelect()
+                // })
             } else {
                 this.dropScreens(
                     this.currentCategory,
@@ -182,7 +188,7 @@ export default {
                     this.$store.commit('handleOrder')
                 }, 1350)
             } else if (this.view === 'start') {
-                this.$store.commit('handlePlay', 'fade')
+                this.playFade('start')
                 setTimeout(() => {
                     this.$store.commit('handleView', val)
                 }, 2500);

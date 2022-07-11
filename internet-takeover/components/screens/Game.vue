@@ -43,7 +43,7 @@ export default {
     },
     computed: {
         ...mapGetters(['category']),
-        ...mapState(['view', 'play', 'currentCategory', 'restart']),
+        ...mapState(['view', 'currentCategory', 'restart']),
     },
     data() {
         return {
@@ -72,11 +72,6 @@ export default {
                     this.setScreens()
                     this.playQuestion(this.currentCategory)
                 })
-            }
-        },
-        play(play) {
-            if (play === 'fade') {
-                this.playFade()
             }
         },
         restart() {
