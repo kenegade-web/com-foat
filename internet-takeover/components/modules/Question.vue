@@ -47,7 +47,7 @@ export default {
     @include flex-center
     width: 90vh
     height: 45vh
-    font-size: 1.8rem
+    font-size: 1.5rem
     letter-spacing: -0.015em
     .questions
         position: absolute
@@ -93,10 +93,10 @@ export default {
                         border-radius: 3px
                         display: flex
                         justify-content: center
-                        padding-top: 4px
+                        padding-top: 8px
                     &:nth-child(2)
                         margin-left: 5%
-                        padding-top: 5px
+                        padding-top: 8px
                         width: 80%
     .result, .fact
         position: absolute
