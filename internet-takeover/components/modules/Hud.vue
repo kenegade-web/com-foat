@@ -4,11 +4,11 @@
         button(
             @click='handleView("intro"), handleAudio("play", "music")',
             :disabled='freeze'
-        ) Let's Go
-        button.glow Let's Go
+        ) Color The Screens
+        button.glow Color The Screens
     .button.start(v-if='view === "intro"')
-        button(@click='handleView("select")', :disabled='freeze') Let's Go
-        button.glow Let's Go
+        button(@click='handleView("select")', :disabled='freeze') Color The Screens
+        button.glow Color The Screens
     .button.select(
         v-if='view === "select"',
         v-for='(category, i) in categories',
@@ -194,7 +194,7 @@ export default {
                 this.playFade('start')
                 setTimeout(() => {
                     this.$store.commit('handleView', val)
-                }, 2500);
+                }, 2500)
             } else {
                 this.$store.commit('handleView', val)
             }
@@ -215,76 +215,75 @@ export default {
 </script>
 
 <style lang="sass" scoped>
-.hud-screen
-    display: flex
-    flex-wrap: wrap
-    justify-content: center
-    align-content: space-evenly
-    width: 100vw
-    height: 100%
-    position: absolute
-    top: 24%
-    visibility: hidden
-    z-index: 100
-    @media(max-width: 600px)
-        justify-content: space-evenly
-    .button
-        flex: auto
-        display: flex
-        max-width: 280px
-        width: 100%
-        height: 80px
-        justify-content: center
-        align-items: center
-        button
-            font-size: 1.4rem
-        &:first-child
-            max-width: 320px
-            button
-                width: 300px
-        &.letter
-            max-width: 240px
-            font-size: 1.8rem
-            padding: 0.6rem 0.5rem 0.2rem 0.5rem
-            button
-                border-color: white
-                width: 220px
-            // &.category-1
-            //     button
-            //         border-color: $x-yellow
-            // &.category-2
-            //     button
-            //         border-color: $x-green
-            // &.category-3
-            //     button
-            //         border-color: $x-orange
-            // &.category-4
-            //     button
-            //         border-color: $x-blue
-        &.start
-            button
-                width: 330px
-                color: white
-                border-color: white
-                background: transparentize($st-dark, 0.6)
-        &.howto
-            button
-                width: 330px
-                background: transparentize($st-dark, 0.6)
-        &.select
-            button
-                color: white
-                border-color: white
-        &.next
-            max-width: 100%
-            button
-                width: 320px
-        @media(max-width: 600px)
-            max-width: 200px
-.complete
-    button
-        border-color: rgb(64 75 121 / 20%) !important
-        color: rgb(64 75 121 / 30%) !important
-        background: rgb(64 75 121 / 35%)
-        pointer-events: none
+	.hud-screen
+	    display: flex
+	    flex-wrap: wrap
+	    justify-content: center
+	    align-content: space-evenly
+	    width: 100vw
+	    height: 100%
+	    position: absolute
+	    top: 24%
+	    visibility: hidden
+	    z-index: 100
+	    @media(max-width: 600px)
+	        justify-content: space-evenly
+	    .button
+	        flex: auto
+	        display: flex
+	        max-width: 280px
+	        width: 100%
+	        height: 80px
+	        justify-content: center
+	        align-items: center
+	        button
+	            font-size: 1.4rem
+	        &:first-child
+	            max-width: 320px
+	            button
+	                width: 300px
+	        &.letter
+	            max-width: 240px
+	            font-size: 1.8rem
+	            padding: 0.6rem 0.5rem 0.2rem 0.5rem
+	            button
+	                border-color: white
+	                background: transparentize($st-dark, 0.6)
+	                width: 220px
+	            // &.category-1
+	            //     button
+	            //         border-color: $x-yellow
+	            // &.category-2
+	            //     button
+	            //         border-color: $x-green
+	            // &.category-3
+	            //     button
+	            //         border-color: $x-orange
+	            // &.category-4
+	            //     button
+	            //         border-color: $x-blue
+	        &.start
+	            button
+	                width: 330px
+	                color: white
+	                border-color: white
+	        &.howto
+	            button
+	                width: 330px
+	        &.select
+	            button
+	                color: white
+	                border-color: white
+	        &.next
+	            max-width: 100%
+	            button
+	                width: 320px
+	        @media(max-width: 600px)
+	            max-width: 200px
+	.complete
+	    button
+	        border-color: rgb(64 75 121 / 20%) !important
+	        color: rgb(64 75 121 / 30%) !important
+	        background: rgb(64 75 121 / 35%)
+	        pointer-events: none
 </style>
