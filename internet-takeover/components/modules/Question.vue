@@ -82,9 +82,11 @@ export default {
                 flex: 50%
                 padding: 1rem 0 0 0
                 text-align: left
+                &:nth-child(1), &:nth-child(2)
+                    padding: 0
                 span
                     &:nth-child(1)
-                        width: 10%
+                        width: 40px
                         height: 40px
                         margin-left: 5%
                         color: #676d7c
@@ -96,7 +98,8 @@ export default {
                         padding-top: 4px
                     &:nth-child(2)
                         margin-left: 5%
-                        padding-top: 5px
+                        margin-top: -2px
+                        font-size: 1.5rem
                         width: 80%
     .result, .fact
         position: absolute
