@@ -293,12 +293,12 @@ export const animations = {
                 .to(hudButtonGlow, {
                     stagger: 0.5,
                     opacity: 1,
-                    // borderColor: i => colors.slice(0, 4)[i],
+                    // borderColor: i => colors.slice(1,5)[i],
                     borderColor: 'white',
                 }, 'open-=0.5')
                 .to(hudButtonOnly, {
                     stagger: 0.5,
-                    // borderColor: i => colors.slice(0, 4)[i],
+                    // borderColor: i => colors.slice(1,5)[i],
                     borderColor: 'white',
                 }, 'open')
                 .to(category, {
@@ -816,7 +816,6 @@ export const animations = {
         },
         setCircle() {
             gsap.set(circleInner, {
-                rotate: 90,
                 opacity: 1
             })
             gsap.set(circle, {
@@ -825,30 +824,30 @@ export const animations = {
             // this.setCircleColors()
         },
         setCircleColors() {
-            colors.forEach((_, i) => {
-                gsap.set(`.circle-module .group.top${i + 1} path:not(.glow)`, {
-                    fill: colors[i + 1]
-                })
-                gsap.set(`.circle-module .group.top${i + 1}.glow path`, {
-                    filter: 'url(#blur2)'
-                })
-            })
-            gsap.set(`.circle-module .group.center path`, {
-                fill: 'white'
-            })
-            gsap.set(`.circle-module .group.center.glow path`, {
-                filter: 'url(#blur2)'
-            })
+            // colors.forEach((_, i) => {
+            //     gsap.set(`.circle-module .group.top${i + 1} path:not(.glow)`, {
+            //         fill: colors[i + 1]
+            //     })
+            //     gsap.set(`.circle-module .group.top${i + 1}.glow path`, {
+            //         filter: 'url(#blur2)'
+            //     })
+            // })
+            // gsap.set(`.circle-module .group.center path`, {
+            //     fill: 'white'
+            // })
+            // gsap.set(`.circle-module .group.center.glow path`, {
+            //     filter: 'url(#blur2)'
+            // })
         },
         setCategory() {
             colors.forEach((_, i) => {
                 gsap.to(`.circle-module .group.top${i + 1} path`, {
-                    fill: colors[i + 1],
+                    fill: 'white',
                     duration: 0.5,
                     delay: 0.25,
                 })
                 gsap.set(`.circle-module .group.top${i + 1}.glow path`, {
-                    filter: 'url(#blur2)'
+                    filter: 'url(#blur2)',
                 })
             })
             
