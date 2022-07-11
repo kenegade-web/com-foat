@@ -138,7 +138,7 @@ export const mutations = {
                 state.view = 'result'
                 state.showResponse = false
                 state.showResult = true
-                xurealEX.gameEventOver(state.miles, state.currentScore, 10);
+                    //xurealEX.gameEventOver(state.miles, state.currentScore, 10);
                 break
             case 'category-1':
                 state.view = 'question'
@@ -183,7 +183,7 @@ export const mutations = {
         state.questionNumber = 0
         state.miles = 0
         state.questionBank = JSON.parse(JSON.stringify(state.questions));
-        xurealEX.gameEventStart()
+        //xurealEX.gameEventStart()
     },
     GA_DATAPUSH(state, payload) {
         state.gaData.category = 'History Quiz | ' + state.questions[state.currentCategory].title
