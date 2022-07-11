@@ -215,75 +215,95 @@ export default {
 </script>
 
 <style lang="sass" scoped>
-	.hud-screen
-	    display: flex
-	    flex-wrap: wrap
-	    justify-content: center
-	    align-content: space-evenly
-	    width: 100vw
-	    height: 100%
-	    position: absolute
-	    top: 24%
-	    visibility: hidden
-	    z-index: 100
-	    @media(max-width: 600px)
-	        justify-content: space-evenly
-	    .button
-	        flex: auto
-	        display: flex
-	        max-width: 280px
-	        width: 100%
-	        height: 80px
-	        justify-content: center
-	        align-items: center
-	        button
-	            font-size: 1.4rem
-	            background: transparentize($st-dark, 0.6)
-	        &:first-child
-	            max-width: 320px
-	            button
-	                width: 300px
-	        &.letter
-	            max-width: 240px
-	            font-size: 1.8rem
-	            padding: 0.6rem 0.5rem 0.2rem 0.5rem
-	            button
-	                border-color: white
-	                width: 220px
-	            // &.category-1
-	            //     button
-	            //         border-color: $x-yellow
-	            // &.category-2
-	            //     button
-	            //         border-color: $x-green
-	            // &.category-3
-	            //     button
-	            //         border-color: $x-orange
-	            // &.category-4
-	            //     button
-	            //         border-color: $x-blue
-	        &.start
-	            button
-	                width: 330px
-	                color: white
-	                border-color: white
-	        &.howto
-	            button
-	                width: 330px
-	        &.select
-	            button
-	                color: white
-	                border-color: white
-	        &.next
-	            max-width: 100%
-	            button
-	                width: 320px
-	        @media(max-width: 600px)
-	            max-width: 200px
-	.complete
-	    button
-	        border-color: rgb(64 75 121 / 20%) !important
-	        color: rgb(64 75 121 / 30%) !important
-	        background: rgb(64 75 121 / 35%)
-	        pointer-events: none
+.hud-screen
+    display: flex
+    flex-wrap: wrap
+    justify-content: center
+    align-content: space-evenly
+    width: 100vw
+    height: 100%
+    position: absolute
+    top: 24%
+    visibility: hidden
+    z-index: 100
+    @media(max-width: 600px)
+        justify-content: space-evenly
+    .button
+        flex: auto
+        display: flex
+        max-width: 280px
+        width: 100%
+        height: 80px
+        justify-content: center
+        align-items: center
+        button
+            font-size: 1.4rem
+            background: transparentize($st-dark, 0.6)
+        &:first-child
+            max-width: 320px
+            button
+                width: 300px
+        &.letter
+            max-width: 240px
+            font-size: 1.8rem
+            padding: 0.6rem 0.5rem 0.2rem 0.5rem
+            button
+                border-color: white
+                width: 220px
+            // &.category-1
+            //     button
+            //         border-color: $x-yellow
+            // &.category-2
+            //     button
+            //         border-color: $x-green
+            // &.category-3
+            //     button
+            //         border-color: $x-orange
+            // &.category-4
+            //     button
+            //         border-color: $x-blue
+        &.start
+            button
+                width: 330px
+                color: white
+                border-color: white
+        &.howto
+            button
+                width: 330px
+        &.select
+            button
+                color: white
+                border-color: white
+        &.next
+            max-width: 100%
+            button
+                width: 320px
+        @media(max-width: 600px)
+            max-width: 200px
+.complete
+    button
+        border-color: rgb(64 75 121 / 15%) !important
+        color: rgb(64 75 121 / 15%) !important
+        background: rgb(64 75 121 / 35%)
+        pointer-events: none
+    &:nth-child(1)
+        button:not(.glow)
+            background: transparentize($x-yellow, 0.05 )
+            color: lighten($x-yellow, 12%) !important
+            border-color: lighten($x-yellow, 12%) !important
+    &:nth-child(2)
+        button:not(.glow)
+            background: transparentize($x-orange, 0.05 )
+            color: lighten($x-orange, 12%) !important
+            border-color: lighten($x-orange, 12%) !important
+    &:nth-child(3)
+        button:not(.glow)
+            background: transparentize($x-red, 0.05 )
+            color: lighten($x-red, 12%) !important
+            border-color: lighten($x-red, 12%) !important
+    &:nth-child(4)
+        button:not(.glow)
+            background: transparentize($x-purple, 0.05 )
+            color: lighten($x-purple, 12%) !important
+            border-color: lighten($x-purple, 12%) !important
 </style>

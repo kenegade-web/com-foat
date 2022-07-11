@@ -3,6 +3,7 @@ import { CustomEase } from 'gsap/CustomEase'
 import { mapState } from 'vuex'
 gsap.registerPlugin(CustomEase)
 const colors = ['','#ffc21c', '#ff600a', '#e6004d', '#683eff']
+const bgColors = ['','rgb(135 100 0 / 50%)', 'rgb(146 52 0 / 50%)', 'rgb(130 0 44 / 50%)', 'rgb(26 0 122 / 50%)']
 const right = '#04e73d'
 const wrong = '#ff0b0b'
     // screens
@@ -98,7 +99,7 @@ const back = 'M0,0 C0.14,0 0.242,0.438 0.272,0.561 0.313,0.728 0.354,0.963 0.362
     // ANIMATIONS
 export const animations = {
     computed: {
-        ...mapState(['currentCategory', 'currentLevel', 'totalCorrect']),
+        ...mapState(['currentCategory', 'currentLevel', 'totalCorrect', 'categoryComplete']),
     },
     methods: {
         // START
@@ -368,8 +369,9 @@ export const animations = {
                 }, '-=2.5')
                 .to(`.${this.currentCategory} .view${this.currentCategory.slice(-1)} .screen1 .path`, {
                     stroke: colors[this.currentCategory.slice(-1)],
+                    fill: bgColors[this.currentCategory.slice(-1)],
                     duration: 0.25
-                }, '+=0.5')
+                }, '-=2.25')
         },
         // FLASHES
         setFlashes() {
@@ -821,33 +823,36 @@ export const animations = {
             gsap.set(circle, {
                 opacity: 1,
             })
-            // this.setCircleColors()
+            this.setCircleColors()
         },
         setCircleColors() {
-            // colors.forEach((_, i) => {
-            //     gsap.set(`.circle-module .group.top${i + 1} path:not(.glow)`, {
-            //         fill: colors[i + 1]
-            //     })
-            //     gsap.set(`.circle-module .group.top${i + 1}.glow path`, {
-            //         filter: 'url(#blur2)'
-            //     })
-            // })
-            // gsap.set(`.circle-module .group.center path`, {
-            //     fill: 'white'
-            // })
-            // gsap.set(`.circle-module .group.center.glow path`, {
-            //     filter: 'url(#blur2)'
-            // })
+            colors.forEach((_, i) => {
+                gsap.set(`.circle-module .group.top${i + 1} path`, {
+                    fill: 'white'
+                })
+            })
+            this.categoryComplete.forEach((n) => {
+                gsap.set(`.circle-module .group.top${n} path`, {
+                    fill: colors[n]
+                })
+            })
+
+            gsap.set(`.circle-module .group.center path`, {
+                fill: 'white'
+            })
+            gsap.set(`.circle-module .group.center.glow path`, {
+                filter: 'url(#blur2)'
+            })
         },
         setCategory() {
             colors.forEach((_, i) => {
                 gsap.to(`.circle-module .group.top${i + 1} path`, {
-                    fill: 'white',
                     duration: 0.5,
                     delay: 0.25,
                 })
                 gsap.set(`.circle-module .group.top${i + 1}.glow path`, {
                     filter: 'url(#blur2)',
+                    opacity: 0.35
                 })
             })
             
