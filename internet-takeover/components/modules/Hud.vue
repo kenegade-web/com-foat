@@ -238,6 +238,7 @@ export default {
 	        align-items: center
 	        button
 	            font-size: 1.4rem
+	            background: transparentize($st-dark, 0.6)
 	        &:first-child
 	            max-width: 320px
 	            button
@@ -248,7 +249,6 @@ export default {
 	            padding: 0.6rem 0.5rem 0.2rem 0.5rem
 	            button
 	                border-color: white
-	                background: transparentize($st-dark, 0.6)
 	                width: 220px
 	            // &.category-1
 	            //     button
