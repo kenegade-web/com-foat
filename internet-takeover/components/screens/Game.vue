@@ -163,7 +163,7 @@ export default {
         position: relative
         z-index: 10
         background: linear-gradient(to top, rgb(0 0 0 / 20%) 0%,rgb(0 0 0 / 0%) 100%)
-        background-image: url('/img/bg-stage.png')
+        background-image: url('~static/img/bg-stage.png')
         background-position: center center
         background-size: cover
         background-repeat: no-repeat

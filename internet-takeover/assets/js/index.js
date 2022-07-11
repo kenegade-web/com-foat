@@ -239,7 +239,6 @@ export const animations = {
         },
         // SELECT
         setSelect() {
-            this.setCircle()
             this.setHud()
             gsap.set(circleInner, {
                 width: 'auto',
@@ -266,6 +265,7 @@ export const animations = {
             gsap.set(categoryGlow, {
                 opacity: 0
             })
+            this.setCircle()
         },
         playSelect() {
             this.spinCircle('90')
@@ -309,6 +309,7 @@ export const animations = {
                     stagger: 0.5,
                     opacity: 1,
                 }, 'open')
+                
                 .add(() => this.setCategory(), 'open-=0.15')
         },
         // QUESTION
@@ -821,12 +822,12 @@ export const animations = {
             gsap.set(circle, {
                 opacity: 1,
             })
-            this.setCircleColors()
+            // this.setCircleColors()
         },
         setCircleColors() {
-            colors.slice(0, 4).forEach((_, i) => {
+            colors.forEach((_, i) => {
                 gsap.set(`.circle-module .group.top${i + 1} path:not(.glow)`, {
-                    fill: 'white',
+                    fill: colors[i + 1]
                 })
                 gsap.set(`.circle-module .group.top${i + 1}.glow path`, {
                     filter: 'url(#blur2)'
@@ -840,13 +841,17 @@ export const animations = {
             })
         },
         setCategory() {
-            colors.slice(0, 4).forEach((color, i) => {
+            colors.forEach((_, i) => {
                 gsap.to(`.circle-module .group.top${i + 1} path`, {
-                    fill: 'white',
+                    fill: colors[i + 1],
                     duration: 0.5,
                     delay: 0.25,
                 })
+                gsap.set(`.circle-module .group.top${i + 1}.glow path`, {
+                    filter: 'url(#blur2)'
+                })
             })
+            
         },
         resetSelect() {
             gsap.set(circleInner, {

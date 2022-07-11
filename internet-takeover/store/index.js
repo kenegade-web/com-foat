@@ -167,7 +167,7 @@ export const mutations = {
     const video = document.querySelector('.bg-video video')
     val === 'pause' && video.pause()
     val === 'play' && video.play() && (state.currentCategory && (state.video = true))
-    val === 'hide' && video.pause() && (state.video = false)
+    val === 'hide' && (state.video = false)
     },
     handleView(state, val) {
         switch (val) {

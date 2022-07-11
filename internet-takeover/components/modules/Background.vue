@@ -50,7 +50,7 @@ export default {
     left: 0
     width: 100vw
     height: 180vh
-    background-image: url('/img/fade-gray.png')
+    background-image: url('~static/img/fade-gray.png')
     background-size: cover
     background-position: bottom
     z-index: 2

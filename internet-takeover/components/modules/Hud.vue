@@ -157,10 +157,13 @@ export default {
             if (this.currentLevel === 3) {
                 this.$store.commit('handleVideo', 'play')
                 setTimeout(() => {
-                    this.playFade()
                     this.$store.commit('handleVideo', 'hide')
+                    this.playFade()
+                    this.setFade()
+                }, 3500)
+                setTimeout(() => {
                     this.$store.commit('handleView', 'select')
-                }, 5000);
+                }, 6500)
 
                 // this.$nextTick(() => {
                 //     this.resetSelect()
@@ -233,6 +236,12 @@ export default {
         height: 80px
         justify-content: center
         align-items: center
+        button
+            font-size: 1.4rem
+        &:first-child
+            max-width: 320px
+            button
+                width: 300px
         &.letter
             max-width: 240px
             font-size: 1.8rem
@@ -274,8 +283,8 @@ export default {
             max-width: 200px
 .complete
     button
-        border-color: $st-gray !important
-        color: $st-gray !important
-        background: rgb(9 15 27 / 90%)
+        border-color: rgb(64 75 121 / 20%) !important
+        color: rgb(64 75 121 / 30%) !important
+        background: rgb(64 75 121 / 35%)
         pointer-events: none
 </style>
