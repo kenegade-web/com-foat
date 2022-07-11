@@ -1,0 +1,14 @@
+export default {
+    setAudioId(state, payload) {
+        state.audioId = payload
+    },
+    toggleAudio(state) {
+        state.audioOn = !state.audioOn
+    },
+    setAudioMode(state, payload) {
+        state.audioMode = payload
+    },
+    setVolume(state, payload) {
+        payload == 'volume-down' ? state.volume = .5 : state.volume = 1
+    }
+}

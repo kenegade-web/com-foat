@@ -1,0 +1,275 @@
+<template lang="pug">
+.hud-screen
+    .button.start(v-if='view === "start"')
+        button(
+            @click='handleView("intro"), handleAudio("play", "music")',
+            :disabled='freeze'
+        ) Let's Go
+        button.glow Let's Go
+    .button.start(v-if='view === "intro"')
+        button(@click='handleView("select")', :disabled='freeze') Let's Go
+        button.glow Let's Go
+    .button.select(
+        v-if='view === "select"',
+        v-for='(category, i) in categories',
+        :class='completeClass(i)'
+    )
+        button(@click='handleView(`category-${i + 1}`)', :disabled='freeze') {{ category }}
+        button.glow {{ category }}
+    .button.letter(
+        v-if='view === "question" && !nextQuestion',
+        v-for='(option, id) in currentQuestion.options',
+        :class='currentCategory'
+    )
+        button(@click='handleAnswer($event)', :id='id', :disabled='freeze') {{ answers[id] }}
+        button.glow {{ answers[id] }}
+    .button.next(v-if='view === "question" && nextQuestion && !lastCategory')
+        button(@click='handleNext()', :disabled='freeze', v-html='nextText')
+        button.glow(v-html='nextText')
+</template>
+
+<script>
+import { mapState, mapGetters } from 'vuex'
+import { animations } from '@/assets/js'
+export default {
+    mixins: [animations],
+    computed: {
+        ...mapState([
+            'view',
+            'answers',
+            'categories',
+            'currentCategory',
+            'currentQuestion',
+            'categoryComplete',
+            'categoryIncomplete',
+            'currentLevel',
+            'nextQuestion',
+            'fact',
+            'freeze',
+            'lastCategory',
+        ]),
+        ...mapGetters(['complete']),
+        nextText() {
+            return this.currentLevel < 3 ? 'next question' : 'next category'
+        },
+    },
+    methods: {
+        handleAnswer(event) {
+            const el = event.target
+            const id = el.id
+            // // Correct
+            if (id === this.currentQuestion.correct + '') {
+                // animate correct / drop / next / result / fact
+                this.playCorrect(
+                    el,
+                    this.currentCategory,
+                    this.currentCategory[this.currentCategory.length - 1]
+                )
+                this.$store.commit('handleMap', [
+                    1,
+                    this.currentCategory[this.currentCategory.length - 1],
+                    this.currentLevel,
+                ])
+                //   <---------->
+                // setup google and elevux reporting
+                //  this.$store.commit('GA_DATASET', {
+                //   question: this.currentQuestion.text,
+                //   choice: this.currentQuestion.options[id],
+                //   value: 1,
+                //   textvalue: 'correct'
+                // })
+                // this.$nextTick(() => {
+                //     this.$store.dispatch('pushData')
+                // })
+                this.$store.commit('handleAnswer')
+                this.handleAudio('play', 'correct')
+            }
+            // Incorrect
+            if (id !== this.currentQuestion.correct + '') {
+                // animate incorrect / drop / next / result / fact
+                this.playIncorrect(
+                    el,
+                    this.currentCategory,
+                    this.currentCategory[this.currentCategory.length - 1],
+                    this.currentQuestion.correct
+                )
+                this.$store.commit('handleMap', [
+                    0,
+                    this.currentCategory[this.currentCategory.length - 1],
+                    this.currentLevel,
+                ])
+                this.handleAudio('play', 'incorrect')
+                //   <---------->
+                // setup google and elevux reporting
+                // this.$store.commit('GA_DATASET', {
+                //   question: this.currentQuestion.text,
+                //   choice: this.currentQuestion.options[id],
+                //   value: 0,
+                //   textvalue: 'incorrect'
+                // })
+                // this.$nextTick(() => {
+                //     this.$store.dispatch('pushData')
+                // })
+            }
+            // last Question in Category
+            if (this.currentLevel === 3) {
+                this.$store.commit('handleProgress')
+                setTimeout(() => {
+                    this.showFact(
+                        this.currentCategory,
+                        this.currentCategory[this.currentCategory.length - 1]
+                    )
+                }, 1150)
+                // all categories complete
+                if (this.complete.length === 4) {
+                    this.$store.commit('lastCategory')
+                    //win
+                    if (this.categoryComplete.length === 4) {
+                        this.playEnd(
+                            el,
+                            this.currentCategory,
+                            this.currentCategory[this.currentCategory.length - 1],
+                            this.currentLevel
+                        )
+                        this.$store.commit('handleWin')
+                    }
+                    // lose
+                    else if (this.categoryComplete.length !== 4) {
+                        this.playEnd(
+                            el,
+                            this.currentCategory,
+                            this.currentCategory[this.currentCategory.length - 1],
+                            this.currentLevel
+                        )
+                    }
+                } else {
+                    setTimeout(() => {
+                        this.hudSwitch(6)
+                    }, 2000)
+
+                    setTimeout(() => {
+                        this.$store.commit('handleFact', true)
+                    }, 5000)
+                }
+            }
+        },
+        handleNext() {
+            if (this.currentLevel === 3) {
+                this.$store.commit('handleView', 'select')
+                this.$nextTick(() => {
+                    this.resetSelect()
+                })
+            } else {
+                this.dropScreens(
+                    this.currentCategory,
+                    this.currentCategory[this.currentCategory.length - 1],
+                    this.currentLevel
+                )
+                this.handleAudio('play', 'screen_drop')
+                setTimeout(() => {
+                    this.$store.commit('handleQuestion')
+                }, 500)
+            }
+        },
+        handleView(val) {
+            if (this.view === 'select') {
+                this.spinCircle(val)
+                this.playDevice()
+                this.handleAudio('volume-down', 'music')
+                setTimeout(() => {
+                    this.handleAudio('play', 'slidein_wobble')
+                    this.$store.commit('handleView', val)
+                    this.$store.commit('handleOrder')
+                }, 1350)
+            } else if (this.view === 'start') {
+                this.$store.commit('handlePlay', 'fade')
+                setTimeout(() => {
+                    this.$store.commit('handleView', val)
+                }, 2500);
+            } else {
+                this.$store.commit('handleView', val)
+            }
+        },
+
+        handleAudio(mode, id) {
+            console.log('mode:' + mode + '; id: ' + id)
+            this.$store.dispatch('audio/handleAudio', {
+                mode: mode,
+                audioId: id,
+            })
+        },
+        completeClass(i) {
+            return { complete: this.complete.includes(i + 1) }
+        },
+    },
+}
+</script>
+
+<style lang="sass" scoped>
+.hud-screen
+    display: flex
+    flex-wrap: wrap
+    justify-content: center
+    align-content: space-evenly
+    width: 100vw
+    height: 100%
+    position: absolute
+    top: 24%
+    visibility: hidden
+    z-index: 100
+    @media(max-width: 600px)
+        justify-content: space-evenly
+    .button
+        flex: auto
+        display: flex
+        max-width: 280px
+        width: 100%
+        height: 80px
+        justify-content: center
+        align-items: center
+        &.letter
+            max-width: 240px
+            font-size: 1.8rem
+            padding: 0.6rem 0.5rem 0.2rem 0.5rem
+            button
+                border-color: white
+                width: 220px
+            // &.category-1
+            //     button
+            //         border-color: $x-yellow
+            // &.category-2
+            //     button
+            //         border-color: $x-green
+            // &.category-3
+            //     button
+            //         border-color: $x-orange
+            // &.category-4
+            //     button
+            //         border-color: $x-blue
+        &.start
+            button
+                width: 330px
+                color: white
+                border-color: white
+                background: transparentize($st-dark, 0.6)
+        &.howto
+            button
+                width: 330px
+                background: transparentize($st-dark, 0.6)
+        &.select
+            button
+                color: white
+                border-color: white
+        &.next
+            max-width: 100%
+            button
+                width: 320px
+        @media(max-width: 600px)
+            max-width: 200px
+.complete
+    button
+        border-color: $st-gray !important
+        color: $st-gray !important
+        background: rgb(9 15 27 / 90%)
+        pointer-events: none
+</style>

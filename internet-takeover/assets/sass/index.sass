@@ -1,0 +1,99 @@
+@font-face
+    font-family: 'XfinityBrownWeb Bold Web'
+    src: url('@/assets/fonts/XfinityBrownWeb-Bold.eot')
+    src: url('@/assets/fonts/XfinityBrownWeb-Bold.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Bold.woff2') format('woff2')
+
+@font-face
+    font-family: 'XfinityBrownWeb Regular Web'
+    src: url('@/assets/fonts/XfinityBrownWeb-Regular.eot')
+    src: url('@/assets/fonts/XfinityBrownWeb-Regular.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Regular.woff2') format('woff2')
+// colors
+$st-dark: #1e232d
+$st-light: #b4badb
+$st-gray: #404b79
+$st-right: #04e73d
+$st-wrong: #ff0b0b
+
+// xfinty roygbiv
+$x-red: #e6004d
+$x-orange: #ff600a
+$x-yellow: #ffc21c
+$x-green: #00bb5d
+$x-blue: #1f69ff
+$x-purple: #683eff
+
+// mixins
+@mixin flex-center
+    display: flex
+    justify-content: center
+    align-items: center
+    text-align: center
+@mixin x-font
+    font-family: 'XfinityBrownWeb Regular Web', sans-serif
+    font-size: 2rem
+    font-weight: bold
+@mixin x-font-bold
+    font-family: 'XfinityBrownWeb Bold Web', sans-serif
+    font-size: 2rem
+    font-weight: bold
+@mixin full
+    position: absolute
+    width: 100%
+    height: 100%
+
+// animations
+@keyframes fadeIn
+    0%
+        opacity: 1
+    100%
+        opacity: 0
+
+.fade-enter-active
+    transition: opacity 0.25s ease
+    transition-delay: 0.25s
+
+.fade-leave-active
+    transition: opacity 0.25s cubic-bezier(0.3, 0.5, 0.8, 1)
+
+.fade-enter,
+.fade-leave-to
+    opacity: 0
+
+.fadeOut-enter-active,.fadeOut-leave-active
+    animation: fadeIn 1s
+
+.fadeIn-enter-active,.fadeIn-leave-active
+    animation: fadeIn 0.5s reverse
+
+// button
+button
+    position: absolute
+    display: block
+    width: 260px
+    color: white
+    border-color: white
+    font-size: 1.5rem
+    padding: 0.9rem 0.5rem 0.6rem 0.5rem
+    border: 6px solid
+    text-transform: uppercase
+    border-radius: 50px
+    background: transparentize($st-dark, 0.1)
+    z-index: 10
+    &.glow
+        background: none !important
+        filter: url(#blur)
+        transition: all 0.2s ease-in-out
+        pointer-events: none
+    &:disabled
+        cursor: not-allowed
+        pointer-events: none
+        &.glow
+            opacity: 0.75
+    @media(max-width: 667px)
+        width: 240px
+// helpers
+.x
+    display: none
+
+body, html
+    background: $st-dark

@@ -1,0 +1,432 @@
+categories:
+  - Unbeatable Internet
+  - Internet Plans
+  - The Competition
+  - xFi Gateway
+letterArray:
+  - A
+  - B
+  - C
+  - D
+questions:
+  category-1:
+    title: Home Security
+    easy:
+      - text: How much does Xfinity Self Protection cost per month?
+        options:
+          - $25
+          - $15
+          - $10
+          - $5
+        correct: 2
+        result: Add Self Protection for only $10/mo. with no term contract required
+      - text: Xfinity does not require a contract for Self Protection or Home Pro Protection.
+        options:
+          - True
+          - False
+        correct: 0
+        result: No term contract is required with Self Protection
+      - text: Monthly cost for Xfinity Home Pro Protection is _______.
+        options:
+          - $30+
+          - $80+
+          - $120+
+          - None of the above
+        correct: 0
+        result: Xfinity Home Security Plus starts at $30/mo.
+      - text: Xfinity Self Protection includes all of the following except ______.
+        options:
+          - 24/7 video recording
+          - Week’s worth of footage
+          - motion notifications
+          - 1-year agreement
+        correct: 3
+        result: See it all with 24/7 video recordings, and review up to a week of footage with motion notifications
+    medium:
+      - text: Xfinity cameras include _________.
+        options:
+          - HD picture & night vision
+          - Two-way audio
+          - Motion detection
+          - all of the above
+        correct: 3
+        result: Get full HD video, night vision, and a built-in microphone and speaker
+      - text: Use the _______ to check in on your home from anywhere.
+        options:
+          - Xfinity website
+          - Xfinity app
+          - DVR
+          - Security app
+        correct: 1
+        result: Stay connected on the go with the Xfinity app
+      - text: Xfinity Home Pro Protection requires equipment costs for ________.
+        options:
+          - $500+
+          - $480+
+          - $360+
+          - None of the above
+        correct: 2
+        result: Xfinity Home Security Plus starts at $30/mo. and requires equipment costs for $360+ (or $15+/mo. for 24 months)
+      - text: Xfinity Home app allows you to _________.
+        options:
+          - arm/disarm
+          - view HD cameras
+          - customize real-time alerts
+          - All of the above
+        correct: 3
+        result: Smart app control – Arm/disarm, view HD cameras, customize real-time alerts, and more
+    hard:
+      - text: Xfinity Home Pro Protection includes cellular and battery backup in case of _______.
+        options:
+          - Internet slowdown
+          - outages
+          - too many notifications
+          - None of the above
+        correct: 1
+        result: Xfinity Home Pro Protection includes Cellular and Battery backup in case of outages
+      - text: Xfinity Self Protection covers up to _______ cameras for only $10/mo.
+        options:
+          - 3
+          - 6
+          - 1
+          - 2
+        correct: 1
+        result: Xfinity Self Protection covers up to 6 cameras for only $10/mo.
+      - text: How much does Xfinity charge per camera?
+        options:
+          - $5/mo. for 24 months
+          - One-time payment of $120
+          - Either A or B
+          - Neither
+        correct: 2
+        result: Xfinity Cameras for $5/mo. for 24 months, or a one-time payment of $120
+      - text: Equipment for Self Protection costs ________.
+        options:
+          - $180+
+          - $300+
+          - $200+
+          - $120+
+        correct: 3
+        result: Equipment costs for Xfinity Self Protection start at $120
+    facttitle: Secure The Facts
+    facts:
+      - Unlike some providers, no term contract is required with Self Protection.
+      - Xfinity Home Security Plus starts at $30/mo.
+      - Xfinity cameras include full HD video, night vision, and a built-in microphone and speaker.
+      - The Xfinity Home app lets you arm/disarm your system, view HD cameras, customize real-time alerts, and more.
+  category-2:
+    title: Internet
+    easy:
+      - text: Xfinity offers Internet speeds up to _______.
+        options:
+          - 1.2 Gbps
+          - 800 Gbps
+          - 600 Gbps
+          - 500 Gbps
+        correct: 0
+        result: Download speeds up to 1200 Mbps – speed good for unlimited devices at the same time.
+      - text: What is included with Xfinity Internet for free?
+        options:
+          - xFi & Flex
+          - HBO & Flex
+          - Peacock & Flex
+          - xFi & Peacock
+        correct: 2
+        result: Enjoy your favorite streaming apps all in one place, with tons of great content for every Internet customer
+      - text: How much does xFi Complete cost?
+        options:
+          - $10/mo.
+          - $25/quarter
+          - $25/mo.
+          - Free
+        correct: 2
+        result: Total peace of mind – add xFi Complete ($25/mo.) for the xFi Gateway, plus Unlimited Data, and the most WiFi coverage with an xFi Pod
+      - text: Xfinity has the most reliable Internet from the largest Gig speed network.
+        options:
+          - True
+          - False
+        correct: 0
+        result: Reliably fast speeds, even at peak times when everyone’s online – plus the largest Gig-speed network available
+    medium:
+      - text: Customers can add a Flex 4K streaming TV box and Voice Remote for ______.
+        options:
+          - $15/mo.
+          - $0/mo.
+          - $25/mo.
+          - $5/mo.
+        correct: 1
+        result: Option to add our Flex 4K streaming TV box and Voice Remote at no extra cost
+      - text: Xfinity has speeds up to ______ faster than T-Mobile Home Internet.
+        options:
+          - 10x
+          - 8x
+          - 5x
+          - 3x
+        correct: 0
+        result: Speeds up to 10x faster than T-Mobile Home Internet
+      - text: In order to get optimal speeds, a T-Mobile Internet customer must have a line of sight to a 5G wireless tower
+        options:
+          - True
+          - False
+        correct: 0
+        result: With Xfinity Internet, a customer’s home is connected directly to the Internet source through the nation’s largest Gig speed network, with speeds up to 10x faster than T-Mobile Home Internet
+      - text: Does xFi Complete come with unlimited data?
+        options:
+          - No
+          - Yes
+        correct: 1
+        result: Yes, xFi Complete includes unlimited data
+    hard:
+      - text: T-Mobile and Verizon currently offer Fixed Wireless 5G for ________.
+        options:
+          - $40/mo.
+          - $50/mo.
+          - $80/mo.
+          - Free
+        correct: 1
+        result: T-Mobile and Verizon offer 5G home Internet for $50/mo. (with autopay and/or paperless billing)
+      - text: The xFi Gateway provides advanced security to protect devices and help stay safe at no extra cost.
+        options:
+          - True
+          - False
+        correct: 0
+        result: xFi with our xFi Gateway is $14/mo. with advanced security included at no extra cost
+      - text: 'The xFi Gateway includes all of these features except:'
+        options:
+          - Extra control from our free Xfinity app
+          - Easy to install yourself
+          - free HBO
+          - xFi-compatible WiFi router
+        correct: 2
+        result: Rent yours at checkout; you’ll receive an xFi Gateway or xFi Advanced Gateway depending on your location and plan needs
+      - text: What is an xFi Gateway?
+        options:
+          - An Xfinity Internet Modem
+          - WiFi Router
+          - Xfinity Internet Modem & WiFi Router
+          - Remote Control
+        correct: 2
+        result: An Xfinity Internet modem and WiFi router in one, designed to deliver enhanced coverage and the benefits of xFi, our best WiFi experience
+    facttitle: Internet Intel
+    facts:
+      - Xfinity has the fastest Internet from the largest Gig speed network.
+      - Xfinity has speeds up to 10x faster than T-Mobile Home Internet.
+      - The xFi Gateway provides advanced security to protect devices and help stay safe at no extra cost.
+      - Xfinity offers speeds up to 1.2 Gbps.
+  category-3:
+    title: Entertainment
+    easy:
+      - text: Xfinity Flex includes Peacock Premium
+        options:
+          - at no additional cost
+          - for $5/mo.
+          - for $20/yr.
+          - for $50 one-time fee
+        correct: 0
+        result: Xfinity Flex includes Peacock Premium at no additional cost, so you can stream hundreds of movies, thousands of episodes, exclusive Originals, sports, and more
+      - text: What is the monthly cost for Xfinity Flex?
+        options:
+          - $10
+          - $5
+          - $0
+          - None of the above
+        correct: 2
+        result: Xfinity Flex is included for Xfinity Internet customers
+      - text: There are no upfront fees for Xfinity Flex.
+        options:
+          - True
+          - False
+        correct: 0
+        result: One Xfinity Flex device is included for Xfinity Internet customers
+      - text: Xfinity charges a fee to use entertainment apps.
+        options:
+          - True
+          - False
+        correct: 1
+        result: Some entertainment apps may charge an additional fee, but Xfinity lets you enjoy all your favorite apps at no cost
+    medium:
+      - text: Xfinity Flex includes ________.
+        options:
+          - over 15,000 hours of content
+          - hundreds of television series
+          - On Demand content
+          - all of the above
+        correct: 3
+        result: Xfinity Flex includes Peacock Premium at no additional cost – over 15,000 hours of content, with hundreds of television series and movies through Flex and On Demand content
+      - text: X1 includes _________.
+        options:
+          - live TV
+          - On Demand content
+          - DVR
+          - all of the above
+        correct: 3
+        result: X1 lets you enjoy live TV, On Demand, sports, and your favorite streaming apps all in one place
+      - text: Kid zone on X1 includes ________.
+        options:
+          - easy Parental Controls
+          - Age-appropriate shows & movies
+          - option to set a playlist of favorite shows
+          - all of the above
+        correct: 3
+        result: Screen time, simplified (and secured!) with easy Parental Controls and age-appropriate shows and movies on Kids Zone
+      - text: Can you use the Xfinity Stream app to schedule DVR recordings?
+        options:
+          - Yes
+          - No
+        correct: 0
+        result: Even when you’re on the go, you can schedule recordings with the Xfinity Stream app
+    hard:
+      - text: X1 DVR storage includes ________.
+        options:
+          - 200 GB
+          - 500 GB
+          - 100 GB
+          - 50 GB
+        correct: 1
+        result: Never run out of space with 500 GB of storage
+      - text: Amazon Fire TV, Roku Streaming, and Apple TV 4K all charge an upfront fee for devices.
+        options:
+          - True
+          - False
+        correct: 0
+        result: While Amazon Fire TV, Roku Streaming, and Apple TV 4K charge for devices, Xfinity Flex costs $0 for Xfinity Internet customers
+      - text: Turn any screen into a TV with the ________.
+        options:
+          - Xfinity app
+          - Comcast app
+          - Xfinity Stream app
+          - Xfinity Home app
+        correct: 2
+        result: Turn any screen into a TV with the Xfinity Stream app
+      - text: Peacock Premium allows customers to stream ________.
+        options:
+          - hundreds of movies
+          - thousands of episodes
+          - exclusive Originals & live sports
+          - all of the above
+        correct: 3
+        result: X1 and Flex include Peacock Premium at no additional cost, so you can stream hundreds of movies, thousands of episodes, exclusive Originals, live sports, and more
+    facttitle: Screen Smarts
+    facts:
+      - Amazon Fire TV, Roku Streaming, and Apple TV 4K charge for devices. Xfinity Flex costs $0 for Xfinity Internet customers.
+      - Xfinity Flex includes Peacock Premium at no additional cost, so you can stream hundreds of movies, thousands of episodes, exclusive Originals, sports, and more.
+      - Xfinity Flex is included for Xfinity Internet customers – no additional subscription fee required.
+      - Even when you’re on the go, you can schedule recordings with the Xfinity Stream app.
+  category-4:
+    title: Mobile
+    easy:
+      - text: Xfinity offers By the Gig and ________ mobile plans.
+        options:
+          - Unlimited
+          - By the Meg
+          - Pay as you go
+          - None of the above
+        correct: 0
+        result: Xfinity Mobile offers flexible By the Gig plans, shared Mobile data or Unlimited
+      - text: Get Unlimited data for how much per line when you get 4 lines with Xfinity Mobile?
+        options:
+          - $40/mo.
+          - $30/mo.
+          - $50/mo.
+          - $60/mo.
+        correct: 1
+        result: Get Unlimited data for $30/mo. per line when you get 4 lines with Xfinity Mobile
+      - text: AT&T, Verizon, and T-Mobile charge activation fees. Does Xfinity also charge a fee?
+        options:
+          - Yes
+          - No
+          - Only when you upgrade
+          - Only when you switch
+        correct: 1
+        result: Switch for $0 with no activation or phone line access fees
+      - text: You don’t have to use your plan’s data when using one of Xfinity Mobile's millions of secure WiFi hotspots.
+        options:
+          - True
+          - False
+        correct: 0
+        result: With hotspots you don’t have to use data from your mobile plan
+    medium:
+      - text: How much can a family switching from AT&T Unlimited to Xfinity Mobile save?
+        options:
+          - $80 a year
+          - $340 a year
+          - $280 a year
+          - $480 a year
+        correct: 3
+        result: AT&T customers can save up to $480 annually by switching to Xfinity Mobile
+      - text: 'Non-Xfinity Mobile customers should dump their wireless carrier because:'
+        options:
+          - XM is cheaper than other carriers
+          - Fast, most reliable network
+          - 5G included-no additional cost
+          - All of the above
+        correct: 3
+        result: Get all of these perks plus more by switching to Xfinity Mobile
+      - text: Xfinity Mobile prices are lower than _______.
+        options:
+          - Verizon & AT&T only
+          - AT&T only
+          - Verizon, AT&T & T-Mobile
+          - T-Mobile & Verizon only
+        correct: 2
+        result: Get the best value when you add Unlimited lines with Xfinity Mobile – cheaper than Verizon, AT&T and T-Mobile
+      - text: Xfinity’s By the Gig plan for 10 Gig costs _________.
+        options:
+          - $60/mo.
+          - $40/mo.
+          - $80/mo.
+          - $100/mo.
+        correct: 0
+        result: By the Gig – $60/mo. for 10 Gig, plus other options that fit customer needs
+    hard:
+      - text: Switch between Unlimited and By the Gig ________.
+        options:
+          - At the end of your billing period
+          - Anytime
+          - Only when you upgrade
+          - Never
+        correct: 1
+        result: Switch between Unlimited and By the Gig data anytime and only pay for what you need
+      - text: How often can a customer change their Xfinity data plan?
+        options:
+          - Two times a year
+          - Once a year
+          - Anytime
+          - Never
+        correct: 2
+        result: We make it easy for customers to change data options – anytime!
+      - text: Which of these is NOT a benefit of 5G?
+        options:
+          - Faster downloading
+          - Slower uploads
+          - Faster gaming
+          - Smoother streaming
+        correct: 1
+        result: The key benefits of 5G include smoother steaming and faster downloads
+      - text: Even with their low-cost options, Verizon is still priced higher than Xfinity Mobile.
+        options:
+          - True
+          - False
+        correct: 0
+        result: Save with Xfinity Mobile plans priced lower than Verizon
+    facttitle: Mobile Minded
+    facts:
+      - AT&T customers can save up to $480 annually by switching to Xfinity Mobile.
+      - Switch to Xfinity Mobile for $0 with no activation or phone line access fees.
+      - Xfinity Mobile prices are lower than Verizon, AT&T, and T-Mobile.
+      - Xfinity Mobile costs less than other carriers, includes 5G at no additional cost, and is delivered over the most reliable network.
+results:
+  win:
+    title: Screen Takeover
+    head: Ultimate Screen Takeover!
+    score: You Earned
+    score2: Miles!
+    subhead: You earned 300 miles! That’s a perfect score. But with dozens of questions, it’s a new game every time. Can you go DOUBLE PERFECT?
+    button: Play Again
+  lose:
+    title: Screen Takeover
+    head: You Earned TBD Miles!
+    score: You Earned
+    score2: Miles!
+    subhead: It’s no secret, there’s A LOT to know about Xfinity. Brush up on your product knowledge, and see if you can take over every screen!
+    button: Play Again
