@@ -26,7 +26,7 @@ questions:
           - xFi Complete
           - More bandwidth & network evolution
           - All of these
-        correct: 0
+        correct: 3
         result: The road to 10G includes Gig speeds to power the entire family, speed tests with the Xfinity app, xFi Complete that unlocks the best Internet experience, more bandwidth with the new XB8 Gateway, and network evolution for a more reliable network.
     medium:
       - text: Xfinity customers can have their gateway upgraded every 5 years.
@@ -52,7 +52,7 @@ questions:
           - Sonic WiFi with a router
         correct: 0
         result: Xfinity Internet customers get Unbeatable Internet with supersonic WiFi when they lease an Advanced xFi Gateway (XB7or XB8) and add Gigabit speeds.
-      - text: With xFi, you can stay connected on the go with over__ million secure Xfinity WiFi hotspots nationwide
+      - text: With xFi, you can stay connected on the go with over __ million secure Xfinity WiFi hotspots nationwide.
         options:
           - 5
           - 10
