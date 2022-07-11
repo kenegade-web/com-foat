@@ -490,11 +490,11 @@ export const animations = {
                     repeatDelay: 0.1,
                     yoyo: true
                 }, '<')  
-                .to(`.minimap .map${category.slice(-1)} .path${view}`, {
-                    stroke: 'white',
-                    fill: 'white',
-                    duration: 0.25,
-                }, '<')        
+                // .to(`.minimap .map${category.slice(-1)} .path${view}`, {
+                //     stroke: 'white',
+                //     fill: 'white',
+                //     duration: 0.25,
+                // }, '<')        
                 // show result
                 .to(question, {
                     opacity: 0,

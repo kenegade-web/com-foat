@@ -5,7 +5,15 @@
         +circle 
     .bg-color
     .bg-video
-        video(ref='video' playsinline autoplay loop muted nocontrols)
+        video(v-if='currentCategory === "category-1"' playsinline autoplay loop muted nocontrols key='video-1')
+            source(src='img/bg-video-1.mp4' type='video/mp4')
+        video(v-else-if='currentCategory === "category-2"' playsinline autoplay loop muted nocontrols key='video-2')
+            source(src='img/bg-video-2.mp4' type='video/mp4')
+        video(v-else-if='currentCategory === "category-3"' playsinline autoplay loop muted nocontrols key='video-3')
+            source(src='img/bg-video-3.mp4' type='video/mp4')
+        video(v-else-if='currentCategory === "category-4"' playsinline autoplay loop muted nocontrols key='video-4')
+            source(src='img/bg-video-4.mp4' type='video/mp4')
+        video(v-else playsinline autoplay loop muted nocontrols key='video-0')
             source(src='img/bg-rainbow.mp4' type='video/mp4')
 </template>
 
@@ -15,7 +23,7 @@ import { animations } from '@/assets/js'
 export default {
     mixins: [animations],
     computed: {
-        ...mapState(['view']),
+        ...mapState(['view', 'currentCategory']),
     },
     mounted() {
         setTimeout(() => {
@@ -25,6 +33,21 @@ export default {
                 'bg-question.jpg',
             ])
         }, 1500)
+    },
+    methods: {
+        currentVideo() {
+            return (
+                this.currentCategory === 'category-1'
+                    ? 'img/bg-video-1.mp4'
+                    : this.currentCategory === 'category-2'
+                        ? 'img/bg-video-2.mp4'
+                        : this.currentCategory === 'category-3'
+                            ? 'img/bg-video-3.mp4'
+                            : this.currentCategory === 'category-4'
+                                ? 'img/bg-video-4.mp4'
+                                : 'img/bg-rainbow.mp4'
+            )
+        },
     },
 }
 </script>
