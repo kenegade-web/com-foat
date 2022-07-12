@@ -17,7 +17,7 @@
                 h4 category
                 h1 {{ category }}
         .end-title(key='e')
-            img(src='img/title.png')
+            img(src='img/title-end.png')
     section(:class='currentCategory')
         transition(name='fade')
             ModulesHowTo(v-if='view === "intro"')

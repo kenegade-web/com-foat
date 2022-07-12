@@ -74,11 +74,8 @@ export const getters = {
         return arr
     },
     complete: (state) => {
-        return [...state.categoryComplete]
-    },
-    incomplete: (state) => {
-        return [...state.categoryIncomplete]
-    },
+        return [...state.categoryComplete, ...state.categoryIncomplete]
+    }
 }
 
 export const mutations = {

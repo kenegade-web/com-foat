@@ -49,7 +49,7 @@ export default {
             'freeze',
             'lastCategory',
         ]),
-        ...mapGetters(['complete', 'incomplete']),
+        ...mapGetters(['complete']),
         nextText() {
             return this.currentLevel < 3 ? 'next question' : (this.currentLevel === 3 && !this.nextCategory) ? 'next' : 'next category'
         },
@@ -210,8 +210,8 @@ export default {
         },
         completeClass(i) {
             return {
-                complete: this.complete.includes(i + 1),
-                incomplete: this.incomplete.includes(i + 1),
+                complete: this.categoryComplete.includes(i + 1),
+                incomplete: this.categoryIncomplete.includes(i + 1),
             }
         },
     },

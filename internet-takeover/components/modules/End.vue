@@ -4,7 +4,7 @@
         .end-map
             ModulesMiniMap
         .copy
-            h1 You Earned {{ currentScore }} Miles!
+            h1 {{ results.win.head }}
             p {{ results.win.subhead }}
         .button
             button(@click='handleRestart') Play Again
@@ -13,7 +13,7 @@
         .end-map
             ModulesMiniMap
         .copy
-            h1 You Earned {{ currentScore }} Miles!
+            h1 {{ results.lose.head }}
             p {{ results.lose.subhead }}
         .button
             button(@click='handleRestart') Play Again
@@ -64,7 +64,7 @@ export default {
         height: 97vh
         min-width: 600px
         border: 6px solid white
-        background: transparentize($st-dark, 0.2)
+        background: transparentize($st-dark, 0.4)
         border-radius: 12px
         display: flex
         flex-direction: column
@@ -90,9 +90,10 @@ export default {
             align-items: center
             z-index: 200
             button
-              padding: 0.9rem 0.5rem 0.6rem 0.5rem
-              font-size: 1.3rem
-              border: 4px solid
+                background: transparentize($st-dark, 0.6)
+                padding: 0.9rem 0.5rem 0.6rem 0.5rem
+                font-size: 1.3rem
+                border: 4px solid
     .end-map
         display: flex
         justify-content: center

@@ -186,7 +186,7 @@ export default {
     .map
         position: absolute
         width: 100%
-        height: 100%
+        height: auto
         opacity: 1
         .group
             fill: white
