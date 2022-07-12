@@ -61,5 +61,5 @@ export default {
     .glow
         filter: url(#blur)
 .question .current .screen1 .path
-    fill: transparentize($st-dark, 0.6)
+    fill: transparentize($st-dark, 0.74)
 </style>

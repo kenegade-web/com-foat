@@ -343,9 +343,9 @@ export const animations = {
             gsap.set(`.${this.currentCategory} .view${this.currentCategory.slice(-1)} .screen1 .path`, {
                 stroke: colors[this.currentCategory.slice(-1)]
             })
-            gsap.set(`.${this.currentCategory} .view${this.currentCategory.slice(-1)} .screen1 .path2`, {
-                fill: bgColors[this.currentCategory.slice(-1)]
-            })
+            // gsap.set(`.${this.currentCategory} .view${this.currentCategory.slice(-1)} .screen1 .path2`, {
+            //     fill: bgColors[this.currentCategory.slice(-1)]
+            // })
             // setTimeout(() => {
 
             //     // set fake view to last color in order
