@@ -99,7 +99,7 @@ const back = 'M0,0 C0.14,0 0.242,0.438 0.272,0.561 0.313,0.728 0.354,0.963 0.362
     // ANIMATIONS
 export const animations = {
     computed: {
-        ...mapState(['currentCategory', 'currentLevel', 'totalCorrect', 'categoryComplete']),
+        ...mapState(['currentCategory', 'currentLevel', 'totalCorrect', 'categoryComplete', 'categoryIncomplete']),
     },
     methods: {
         // START
@@ -843,7 +843,11 @@ export const animations = {
                     fill: colors[n]
                 })
             })
-
+            // this.categoryIncomplete.forEach((n) => {
+            //     gsap.set(`.circle-module .group.top${n} path`, {
+            //         fill: colors[n]
+            //     })
+            // })
             gsap.set(`.circle-module .group.center path`, {
                 fill: 'white'
             })
@@ -865,6 +869,7 @@ export const animations = {
             
         },
         resetSelect() {
+            this.setCircleColors()
             const tl = gsap.timeline()
             tl.to(['.bg-category'], {
                 opacity: 1,
