@@ -70,65 +70,65 @@
             g.group.glow.map3
                 path.path3(
                     d=m3p3,
-                    :style='[mapStatus[0][3].includes(3) && { fill: "#FFFFFF" }, mapStatus[1][3].includes(3) && { color: "#e6004d" }]',
+                    :style='[mapStatus[0][3].includes(3) && { fill: "#FFFFFF" }, mapStatus[1][3].includes(3) && { fill: "#e6004d" }]',
                     :class='currentClass("33")'
                 )
                 path.path2(
                     d=m3p2,
-                    :style='[mapStatus[0][3].includes(2) && { fill: "#FFFFFF" }, mapStatus[1][3].includes(2) && { color: "#e6004d" }]',
+                    :style='[mapStatus[0][3].includes(2) && { fill: "#FFFFFF" }, mapStatus[1][3].includes(2) && { fill: "#e6004d" }]',
                     :class='currentClass("32")'
                 )
                 path.path1(
                     d=m3p1,
-                    :style='[mapStatus[0][3].includes(1) && { fill: "#FFFFFF" }, mapStatus[1][3].includes(1) && { color: "#e6004d" }]',
+                    :style='[mapStatus[0][3].includes(1) && { fill: "#FFFFFF" }, mapStatus[1][3].includes(1) && { fill: "#e6004d" }]',
                     :class='currentClass("31")'
                 )
             g.group.map3
                 path.path3(
                     d=m3p3,
-                    :style='[mapStatus[0][3].includes(3) && { fill: "#FFFFFF" }, mapStatus[1][3].includes(3) && { color: "#e6004d" }]',
+                    :style='[mapStatus[0][3].includes(3) && { fill: "#FFFFFF" }, mapStatus[1][3].includes(3) && { fill: "#e6004d" }]',
                     :class='currentClass("33")'
                 )
                 path.path2(
                     d=m3p2,
-                    :style='[mapStatus[0][3].includes(2) && { fill: "#FFFFFF" }, mapStatus[1][3].includes(2) && { color: "#e6004d" }]',
+                    :style='[mapStatus[0][3].includes(2) && { fill: "#FFFFFF" }, mapStatus[1][3].includes(2) && { fill: "#e6004d" }]',
                     :class='currentClass("32")'
                 )
                 path.path1(
                     d=m3p1,
-                    :style='[mapStatus[0][3].includes(1) && { fill: "#FFFFFF" }, mapStatus[1][3].includes(1) && { color: "#e6004d" }]',
+                    :style='[mapStatus[0][3].includes(1) && { fill: "#FFFFFF" }, mapStatus[1][3].includes(1) && { fill: "#e6004d" }]',
                     :class='currentClass("31")'
                 )
             g.group.glow.map4
                 path.path3(
                     d=m4p3,
-                    :style='[mapStatus[0][4].includes(3) && { fill: "#FFFFFF" }, mapStatus[1][4].includes(3) && { color: "#683eff" }]',
+                    :style='[mapStatus[0][4].includes(3) && { fill: "#FFFFFF" }, mapStatus[1][4].includes(3) && { fill: "#683eff" }]',
                     :class='currentClass("43")'
                 )
                 path.path2(
                     d=m4p2,
-                    :style='[mapStatus[0][4].includes(2) && { fill: "#FFFFFF" }, mapStatus[1][4].includes(2) && { color: "#683eff" }]',
+                    :style='[mapStatus[0][4].includes(2) && { fill: "#FFFFFF" }, mapStatus[1][4].includes(2) && { fill: "#683eff" }]',
                     :class='currentClass("42")'
                 )
                 path.path1(
                     d=m4p1,
-                    :style='[mapStatus[0][4].includes(1) && { fill: "#FFFFFF" }, mapStatus[1][4].includes(1) && { color: "#683eff" }]',
+                    :style='[mapStatus[0][4].includes(1) && { fill: "#FFFFFF" }, mapStatus[1][4].includes(1) && { fill: "#683eff" }]',
                     :class='currentClass("41")'
                 )
             g.group.map4
                 path.path3(
                     d=m4p3,
-                    :style='[mapStatus[0][4].includes(3) && { fill: "#FFFFFF" }, mapStatus[1][4].includes(3) && { color: "#683eff" }]',
+                    :style='[mapStatus[0][4].includes(3) && { fill: "#FFFFFF" }, mapStatus[1][4].includes(3) && { fill: "#683eff" }]',
                     :class='currentClass("43")'
                 )
                 path.path2(
                     d=m4p2,
-                    :style='[mapStatus[0][4].includes(2) && { fill: "#FFFFFF" }, mapStatus[1][4].includes(2) && { color: "#683eff" }]',
+                    :style='[mapStatus[0][4].includes(2) && { fill: "#FFFFFF" }, mapStatus[1][4].includes(2) && { fill: "#683eff" }]',
                     :class='currentClass("42")'
                 )
                 path.path1(
                     d=m4p1,
-                    :style='[mapStatus[0][4].includes(1) && { fill: "#FFFFFF" }, mapStatus[1][4].includes(1) && { color: "#683eff" }]',
+                    :style='[mapStatus[0][4].includes(1) && { fill: "#FFFFFF" }, mapStatus[1][4].includes(1) && { fill: "#683eff" }]',
                     :class='currentClass("41")'
                 )
             g.group.center.glow
@@ -214,6 +214,8 @@ export default {
                 path
                     opacity: 1 !important
                     fill: white !important
-    &.end .map .group path
-        opacity: 1 !important
+    &.end .map
+        width: 112% !important
+        .group path
+            opacity: 1 !important
 </style>

@@ -600,12 +600,8 @@ export const animations = {
         },
         showFact(category, view) {
             const tl = gsap.timeline()
-            tl.to(['.bg-category', '.bg-color'], {
-                opacity: 0,
-                duration: 1,
-            })
             // show fact
-            .to(`.${category} .view${view} .screen1`, {
+            tl.to(`.${category} .view${view} .screen1`, {
                 opacity: 1,
                 duration: 0,
             }, '<')
@@ -639,6 +635,10 @@ export const animations = {
                     repeatDelay: 0.1,
                     yoyo: true
                 })
+                .to(['.bg-color','.bg-category'], {
+                    opacity: 0,
+                    duration: 1
+                }, '<')
                 .to(`#id-${val.id}`, {
                     //color: status === 'correct' ? right : wrong,
                     duration: 0.25,
@@ -880,6 +880,10 @@ export const animations = {
                 y: 0,
                 duration: 1,
             }, '<')
+            .to(['.fact'], {
+                opacity: 0,
+                duration: 0.5,
+            })
             // this.spinCircle('reset-select')
         },
         // ACTIONS

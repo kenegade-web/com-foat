@@ -102,7 +102,7 @@ export default {
             position: relative
             width: 20vh
             height: 20vh
-            right: auto
+            right: 7px
             top: 8vh
 
 </style>

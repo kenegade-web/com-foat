@@ -23,8 +23,8 @@
     )
         button(@click='handleAnswer($event)', :id='id', :disabled='freeze') {{ answers[id] }}
         button.glow {{ answers[id] }}
-    .button.next(v-if='view === "question" && nextQuestion && !lastCategory')
-        button(@click='handleNext()', :disabled='freeze', v-html='nextText')
+    .button.next(v-if='view === "question" && nextQuestion')
+        button(@click='handleNext($event)', :disabled='freeze', v-html='nextText')
         button.glow(v-html='nextText')
 </template>
 
@@ -51,7 +51,7 @@ export default {
         ]),
         ...mapGetters(['complete']),
         nextText() {
-            return this.currentLevel < 3 ? 'next question' : (this.currentLevel === 3 && !this.nextCategory) ? 'next' : 'next category'
+            return this.currentLevel < 3 ? 'next question' : (this.currentLevel === 3 && !this.nextCategory || this.currentLevel === 3 && this.lastCategory) ? 'next' : 'next category'
         },
     },
     methods: {
@@ -124,6 +124,32 @@ export default {
                 // all categories complete
                 if (this.complete.length === 4) {
                     this.$store.commit('lastCategory')
+                    // this.hudSwitch(6)
+                }
+            } else {
+                setTimeout(() => {
+                    this.hudSwitch(6)
+                }, 2000)
+
+                setTimeout(() => {
+                    this.$store.commit('handleFact', true)
+                }, 5000)
+            }
+        },
+        handleNext(event) {
+            const el = event.target
+            if (this.currentLevel === 3 && !this.nextCategory) {
+                this.showFact(
+                    this.currentCategory,
+                    this.currentCategory[this.currentCategory.length - 1]
+                )
+                this.$store.commit('handleNextCategory', true) // for button
+
+            } else if (this.currentLevel === 3 && this.nextCategory) {
+                this.resetSelect()
+
+                if (this.complete.length === 4) {
+
                     //win
                     if (this.categoryComplete.length === 4) {
                         this.playEnd(
@@ -142,33 +168,12 @@ export default {
                             this.currentCategory[this.currentCategory.length - 1],
                             this.currentLevel
                         )
+                    } else {
+                        setTimeout(() => {
+                            this.$store.commit('handleView', 'select')
+                        }, 1000)
                     }
-                } else {
-                    setTimeout(() => {
-                        this.hudSwitch(6)
-                    }, 2000)
-
-                    setTimeout(() => {
-                        this.$store.commit('handleFact', true)
-                    }, 5000)
                 }
-            }
-        },
-        handleNext() {
-
-            if (this.currentLevel === 3 && !this.nextCategory) {
-                this.showFact(
-                    this.currentCategory,
-                    this.currentCategory[this.currentCategory.length - 1]
-                )
-                this.$store.commit('handleNextCategory', true)
-
-            } else if (this.currentLevel === 3 && this.nextCategory) {
-                this.resetSelect()
-                setTimeout(() => {
-                    this.$store.commit('handleView', 'select')
-                }, 1000)
-
             } else {
                 this.dropScreens(
                     this.currentCategory,
