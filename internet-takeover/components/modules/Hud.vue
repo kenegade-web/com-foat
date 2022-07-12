@@ -44,13 +44,14 @@ export default {
             'categoryIncomplete',
             'currentLevel',
             'nextQuestion',
+            'nextCategory',
             'fact',
             'freeze',
             'lastCategory',
         ]),
         ...mapGetters(['complete', 'incomplete']),
         nextText() {
-            return this.currentLevel < 3 ? 'next question' : 'next category'
+            return this.currentLevel < 3 ? 'next question' : (this.currentLevel === 3 && !this.nextCategory) ? 'next' : 'next category'
         },
     },
     methods: {
@@ -114,12 +115,12 @@ export default {
             // last Question in Category
             if (this.currentLevel === 3) {
                 this.$store.commit('handleProgress')
-                setTimeout(() => {
-                    this.showFact(
-                        this.currentCategory,
-                        this.currentCategory[this.currentCategory.length - 1]
-                    )
-                }, 1150)
+                // setTimeout(() => {
+                //     this.showFact(
+                //         this.currentCategory,
+                //         this.currentCategory[this.currentCategory.length - 1]
+                //     )
+                // }, 1150)
                 // all categories complete
                 if (this.complete.length === 4) {
                     this.$store.commit('lastCategory')
@@ -154,20 +155,19 @@ export default {
             }
         },
         handleNext() {
-            if (this.currentLevel === 3) {
+
+            if (this.currentLevel === 3 && !this.nextCategory) {
+                this.showFact(
+                    this.currentCategory,
+                    this.currentCategory[this.currentCategory.length - 1]
+                )
+                this.$store.commit('handleNextCategory', true)
+
+            } else if (this.currentLevel === 3 && this.nextCategory) {
                 this.resetSelect()
                 setTimeout(() => {
                     this.$store.commit('handleView', 'select')
-
                 }, 1000)
-                // setTimeout(() => {
-                //     this.$store.commit('handleVideo', 'hide')
-                //     this.playFade()
-                //     this.setFade()
-                // }, 3500)
-                // setTimeout(() => {
-                //     this.$store.commit('handleView', 'select')
-                // }, 6500)
 
             } else {
                 this.dropScreens(

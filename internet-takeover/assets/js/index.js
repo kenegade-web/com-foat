@@ -603,7 +603,7 @@ export const animations = {
             tl.to(['.bg-category', '.bg-color'], {
                 opacity: 0,
                 duration: 1,
-            }, '+=5')
+            })
             // show fact
             .to(`.${category} .view${view} .screen1`, {
                 opacity: 1,

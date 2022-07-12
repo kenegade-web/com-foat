@@ -40,6 +40,7 @@ export const state = () => ({
     video: false,
     nextQuestion: false,
     fact: false,
+    nextCategory: false,
     lastCategory: false,
     win: false,
     restart: false,
@@ -162,6 +163,9 @@ export const mutations = {
         let questionSet =
             state.questions[state.currentCategory][state.levels[state.currentLevel]]
         state.randomIndex = Math.floor(Math.random() * questionSet.length)
+    },
+    handleNextCategory(state, val) {
+        state.nextCategory = val
     },
     handlePlay(state, val) {
         state.play = val
