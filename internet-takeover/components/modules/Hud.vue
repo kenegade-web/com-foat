@@ -323,4 +323,9 @@ export default {
             background: transparentize($x-purple, 0.05 )
             color: lighten($x-purple, 12%) !important
             border-color: lighten($x-purple, 12%) !important
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+    .hud-screen
+        width: 105vw
+        left: -2.5vw
+        top: 18%
 </style>

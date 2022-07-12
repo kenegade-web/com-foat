@@ -252,7 +252,6 @@ export const animations = {
             gsap.set('.device', {
                 x: '-100%',
                 opacity: 1,
-                width: '350px',
                 })
             gsap.set(`${category} path`, {
                 fill: 'white'
