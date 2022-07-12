@@ -106,7 +106,7 @@ export default {
         align-items: flex-start
         width: 100vw
         height: 100%
-        background: linear-gradient(to bottom, rgb(0 0 0 / 15%) 0%,rgb(0 0 0 / 0%) 100%)
+        background: linear-gradient(to bottom, rgb(0 0 0 / 5%) 0%,rgb(0 0 0 / 0%) 100%)
         z-index: 100
         .start-title, .end-title
             img
@@ -162,7 +162,7 @@ export default {
         width: 100vw
         position: relative
         z-index: 10
-        background: linear-gradient(to top, rgb(0 0 0 / 20%) 0%,rgb(0 0 0 / 0%) 100%)
+        background: linear-gradient(to top, rgb(0 0 0 / 5%) 0%,rgb(0 0 0 / 0%) 100%)
         background-image: url('~static/img/bg-stage.png')
         background-position: center center
         background-size: cover

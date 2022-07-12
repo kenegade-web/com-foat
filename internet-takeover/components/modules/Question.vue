@@ -114,7 +114,7 @@ export default {
         text-align: center
         text-transform: none
         line-height: 1.25
-        text-shadow: 2px 8px 10px rgb(0 0 0 / 5%), 0 6px 18px rgb(255 255 255 / 0%)
+        text-shadow: 2px 2px 10px rgb(0 0 0 / 15%), 0 6px 18px rgb(255 255 255 / 0%)
         opacity: 0
         z-index: 90
     .result

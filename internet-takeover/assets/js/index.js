@@ -3,7 +3,7 @@ import { CustomEase } from 'gsap/CustomEase'
 import { mapState } from 'vuex'
 gsap.registerPlugin(CustomEase)
 const colors = ['','#ffc21c', '#ff600a', '#e6004d', '#683eff']
-const bgColors = ['','rgb(135 100 0 / 25%)', 'rgb(146 52 0 / 25%)', 'rgb(130 0 44 / 25%)', 'rgb(26 0 122 / 25%)']
+const bgColors = ['','rgb(255 194 28 / 10%)', 'rgb(255 96 10 / 10%)', 'rgb(230 0 77 / 10%)', 'rgb(104 62 255 / 10%)']
 const right = '#04e73d'
 const wrong = '#ff0b0b'
     // screens
@@ -226,7 +226,7 @@ export const animations = {
                 }, '-=3.75')
         } else if(typeof val === 'number') {
             tl.to('.bg-color', {
-                y: val === 1 ? '-=36%' : '-=26%',
+                y: val === 1 ? '-=36%' : '-=28%',
                 duration: 4,
                 })
 
@@ -600,16 +600,20 @@ export const animations = {
         },
         showFact(category, view) {
             const tl = gsap.timeline()
-                // show fact
-            tl.to(`.${category} .view${view} .screen1`, {
+            tl.to(['.bg-category', '.bg-color'], {
+                opacity: 0,
+                duration: 1,
+            }, '+=5')
+            // show fact
+            .to(`.${category} .view${view} .screen1`, {
                 opacity: 1,
                 duration: 0,
-            }, '+=5')
-            tl.to(`.${category} .view${view} .screen1 path`, {
+            }, '<')
+            .to(`.${category} .view${view} .screen1 path`, {
                 opacity: 0,
                 duration: 0,
             }, '<')
-            tl.to(question, {
+            .to(question, {
                     opacity: 0,
                     duration: 0.25,
                 }, '<')
@@ -861,22 +865,17 @@ export const animations = {
             
         },
         resetSelect() {
-            gsap.set(circleInner, {
-                rotate: 90,
-                opacity: 1
-            })
-            gsap.set(circle, {
-                scale: 1.75,
-                opacity: 0.75,
-            })
-            this.setCircleColors()
-            this.setSelect()
-            gsap.set(circleOuter, {
+            const tl = gsap.timeline()
+            tl.to(['.bg-category'], {
                 opacity: 1,
-                scale: 0.9,
-                top: '90vh',
+                duration: 1,
             })
-            this.spinCircle('reset-select')
+            .to(['.bg-color'], {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+            }, '<')
+            // this.spinCircle('reset-select')
         },
         // ACTIONS
         fadeIn(val) {
@@ -969,11 +968,10 @@ export const animations = {
                     })
                     // argument is category string / category position
             } else {
-                let obj = { 'category-1': '0', 'category-2': '-=90', 'category-3': '+=180', 'category-4': '+=90', 'reset-select': '180' }
+                let obj = { 'category-1': '-=180', 'category-2': '-=90', 'category-3': '-=180', 'category-4': '-=180', 'reset-select': '-=360' }
                 tl.to(circleInner, {
                     rotation: `${obj[val]}`,
                     duration: 3,
-                    ease: 'expo.out'
                 })
             }
         },

@@ -155,19 +155,20 @@ export default {
         },
         handleNext() {
             if (this.currentLevel === 3) {
-                this.$store.commit('handleVideo', 'play')
-                setTimeout(() => {
-                    this.$store.commit('handleVideo', 'hide')
-                    this.playFade()
-                    this.setFade()
-                }, 3500)
+                this.resetSelect()
                 setTimeout(() => {
                     this.$store.commit('handleView', 'select')
-                }, 6500)
 
-                // this.$nextTick(() => {
-                //     this.resetSelect()
-                // })
+                }, 1000)
+                // setTimeout(() => {
+                //     this.$store.commit('handleVideo', 'hide')
+                //     this.playFade()
+                //     this.setFade()
+                // }, 3500)
+                // setTimeout(() => {
+                //     this.$store.commit('handleView', 'select')
+                // }, 6500)
+
             } else {
                 this.dropScreens(
                     this.currentCategory,
@@ -236,6 +237,7 @@ export default {
         height: 80px
         justify-content: center
         align-items: center
+        z-index: 100
         button
             font-size: 1.4rem
             background: transparentize($st-dark, 0.6)

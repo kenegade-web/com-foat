@@ -2,7 +2,7 @@
 .screens-module
     include ../../assets/pug/index
     template(v-for='(num, i) in order')
-        .view(:class='`view${num}`')
+        .view(:class='[`view${num}`, currentScreen(num)]')
             .screen.screen1
                 ModulesQuestion(v-if='view === "question" && currentCategory === `category-${num}`')
                 svg(viewBox='0 0 1600 900')
@@ -26,6 +26,13 @@ export default {
     computed: {
         ...mapState(['view', 'order', 'currentCategory']),
     },
+    methods: {
+        currentScreen(val) {
+            return {
+                current: +this.currentCategory.slice(-1) === val
+            }
+        },
+    },
 }
 </script>
 
@@ -48,9 +55,11 @@ export default {
         justify-content: center
         align-items: center
     .path
-        fill: transparentize($st-dark, 0.76)
+        fill: transparentize($st-dark, 0.84)
         stroke: white
         stroke-width: 12px
     .glow
         filter: url(#blur)
+.question .current .screen1 .path
+    fill: transparentize($st-dark, 0.6)
 </style>

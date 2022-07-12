@@ -4,8 +4,9 @@
     .circle-module
         +circle 
     .bg-color
-    .bg-category(v-show='!video' :class='currentCategory')
-    .bg-video
+    transition(name='fade')
+        .bg-category(v-show='!video' :class='currentCategory')
+    .bg-video(:class='currentCategory')
         video(v-if='currentCategory === "category-1"' playsinline autoplay loop muted nocontrols key='video-1')
             source(src='img/bg-video-1.mp4' type='video/mp4')
         video(v-else-if='currentCategory === "category-2"' playsinline autoplay loop muted nocontrols key='video-2')
@@ -69,6 +70,15 @@ export default {
         background-color: $x-red
     &.category-4
         background-color: $x-purple
+// matches video
+    // &.category-1
+    //     background-color: #ff7700
+    // &.category-2
+    //     background-color: #f44a0e
+    // &.category-3
+    //     background-color: #e10050
+    // &.category-4
+    //     background-color: #6504df
 .bg-video
     position: absolute
     left: 0
@@ -83,6 +93,12 @@ export default {
         width: 200vh
         min-width: 100%
         min-height: 58.5vw
+    &.category-1, &.category-3, &.category-4
+        width: 105%
+        left: -2.5%
+    &.category-2
+        width: 105%
+        left: -3.5%
     //     @media (min-width: 640px)
     //         max-width: 150%
 .circle-module
