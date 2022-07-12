@@ -17,7 +17,7 @@ questions:
           - Protection for all connected devices & advanced Security on the Go
           - Real-time notifications to manage security risks
           - Both A & B
-          - None of these
+          - Only B
         correct: 2
         result: Xfinity xFi Advanced Security delivers a smarter, more personalized security solution for your home network and is available at no cost with the xFi Gateway.
       - text: What is included in the road to 10G?
@@ -34,7 +34,7 @@ questions:
           - True
           - False
         correct: 1
-        result: Xfinity customers get the best in-home connection with wall-to-wall coverage, plus a gateway upgrade every 3 years - at no extra cost.
+        result: Xfinity customers get the best in-home connection with wall-to-wall coverage, plus a gateway upgrade every 3 years – at no extra cost.
       - text: Enjoy wall-to-wall WiFi coverage throughout your home, with _______.
         options:
           - a router
@@ -169,7 +169,7 @@ questions:
           - Verizon & Google Fiber
           - T-Mobile & Frontier
         correct: 0
-        result: Mobile and Verizon both offer 5G Home Internet for $50/mo. Learn more about the issues customers will face with 5G in mySource.
+        result: T-Mobile and Verizon both offer 5G Home Internet for $50/mo. Learn more about the issues customers will face with 5G in mySource.
     facttitle: The Competition
     facts:
       - With Xfinity xFi and Advanced Security, get instant alerts when there's a security threat to your network – AT&T can't do that.

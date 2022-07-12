@@ -600,8 +600,12 @@ export const animations = {
         },
         showFact(category, view) {
             const tl = gsap.timeline()
+            tl.to(['.bg-category', '.bg-color'], {
+                opacity: 0,
+                duration: 1,
+            })
             // show fact
-            tl.to(`.${category} .view${view} .screen1`, {
+            .to(`.${category} .view${view} .screen1`, {
                 opacity: 1,
                 duration: 0,
             }, '<')
