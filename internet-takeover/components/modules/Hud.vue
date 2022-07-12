@@ -48,7 +48,7 @@ export default {
             'freeze',
             'lastCategory',
         ]),
-        ...mapGetters(['complete']),
+        ...mapGetters(['complete', 'incomplete']),
         nextText() {
             return this.currentLevel < 3 ? 'next question' : 'next category'
         },
@@ -209,7 +209,10 @@ export default {
             })
         },
         completeClass(i) {
-            return { complete: this.complete.includes(i + 1) }
+            return {
+                complete: this.complete.includes(i + 1),
+                incomplete: this.incomplete.includes(i + 1),
+            }
         },
     },
 }
@@ -282,6 +285,13 @@ export default {
                 width: 320px
         @media(max-width: 600px)
             max-width: 200px
+.incomplete
+    button
+        border-color: rgb(255 255 255 / 25%) !important
+        color: rgb(255 255 255 / 25%) !important
+        background: rgb(255 255 255 / 35%) !important
+        filter: none
+        pointer-events: none
 .complete
     button
         border-color: rgb(64 75 121 / 15%) !important

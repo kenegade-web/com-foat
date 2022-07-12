@@ -73,7 +73,10 @@ export const getters = {
         return arr
     },
     complete: (state) => {
-        return [...state.categoryComplete, ...state.categoryIncomplete]
+        return [...state.categoryComplete]
+    },
+    incomplete: (state) => {
+        return [...state.categoryIncomplete]
     },
 }
 
