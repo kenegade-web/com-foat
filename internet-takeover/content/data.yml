@@ -232,11 +232,12 @@ questions:
 results:
   win:
     title: Color The Internet
-    head: You Colored the Internet!
+    head: Congratulations you really are Unbeatable!
+    head2: Nice try. You can play again to get a better score!
     subhead: Congratulations. You got a perfect score. Your customers can rest assured they're talking to an Xfinity Internet expert.
     button: Play Again
   lose:
     title: Color The Internet
     head: Not Bad. Now Try for a Perfect Score!
-    subhead: That was a good start, but we know you can do better. Try giving your Xfinity Internet knowledge a little boost. Then see if you can color every screen.
+    subhead: It looks like you could use a refresher on Xfinity Internet.
     button: Play Again

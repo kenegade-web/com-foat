@@ -4,7 +4,8 @@
         .end-map
             ModulesMiniMap
         .copy
-            h1 {{ results.win.head }}
+            h1(v-if='currentScore <= 9') {{ results.win.head }}
+            h1(v-else) {{ results.win.head2 }}
             p {{ results.win.subhead }}
         .button
             button(@click='handleRestart') Play Again
@@ -15,6 +16,9 @@
         .copy
             h1 {{ results.lose.head }}
             p {{ results.lose.subhead }}
+            p Click below to learn more.
+            a(href='https://mysource.comcast.com/sites/hq-site/next-generation-wifi/SitePageModern/797958/team-unbeatable') Learn More 
+
         .button
             button(@click='handleRestart') Play Again
             button.glow(@click='handleRestart') Play Again
@@ -82,6 +86,12 @@ export default {
                 font-size: 2.5rem
                 text-transform: uppercase
                 margin-bottom: 1rem
+            a
+                @include x-font
+                font-size: 1.5rem
+                color: $x-yellow
+                text-decoration: underline
+                margin: 1.5rem 0 0 0
         .button
             width: 100%
             height: 100px

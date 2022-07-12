@@ -151,7 +151,7 @@ export default {
                 if (this.complete.length === 4) {
 
                     //win
-                    if (this.categoryComplete.length === 4) {
+                    if (this.currentScore >= 9) {
                         this.playEnd(
                             el,
                             this.currentCategory,
@@ -161,7 +161,7 @@ export default {
                         this.$store.commit('handleWin')
                     }
                     // lose
-                    else if (this.categoryComplete.length !== 4) {
+                    else if (this.currentScore < 9) {
                         this.playEnd(
                             el,
                             this.currentCategory,
