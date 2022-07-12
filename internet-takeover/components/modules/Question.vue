@@ -165,13 +165,13 @@ export default {
 
 .question-module
     @media (max-height: 800px)
-        font-size: 1.6rem
+        font-size: 1.3rem
     @media (max-height: 700px)
-        font-size: 1.4rem
+        font-size: 1.2rem
     @media (max-height: 600px)
-        font-size: 1.2rem
+        font-size: 1rem
     @media (max-width: 700px)
-        font-size: 1.6rem
+        font-size: 1.4rem
     @media (max-width: 600px)
-        font-size: 1.2rem
+        font-size: 1rem
 </style>

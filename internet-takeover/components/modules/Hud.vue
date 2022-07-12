@@ -168,11 +168,11 @@ export default {
                             this.currentCategory[this.currentCategory.length - 1],
                             this.currentLevel
                         )
-                    } else {
-                        setTimeout(() => {
-                            this.$store.commit('handleView', 'select')
-                        }, 1000)
                     }
+                } else {
+                    setTimeout(() => {
+                        this.$store.commit('handleView', 'select')
+                    }, 1000)
                 }
             } else {
                 this.dropScreens(
