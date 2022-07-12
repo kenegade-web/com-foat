@@ -4,11 +4,11 @@
         button(
             @click='handleView("intro"), handleAudio("play", "music")',
             :disabled='freeze'
-        ) Color The Screens
-        button.glow Color The Screens
+        ) Click here to Start
+        button.glow Click here to Start
     .button.start(v-if='view === "intro"')
-        button(@click='handleView("select")', :disabled='freeze') Color The Screens
-        button.glow Color The Screens
+        button(@click='handleView("select")', :disabled='freeze') Let's Go
+        button.glow Let's Go
     .button.select(
         v-if='view === "select"',
         v-for='(category, i) in categories',
