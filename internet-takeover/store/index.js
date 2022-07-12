@@ -93,14 +93,14 @@ export const mutations = {
     },
     handleAnswer(state) {
         // handleAnswer only called if correct
-        state.currentScore += 20
+        state.currentScore += 1
         state.levelProgress < 3 ? state.levelProgress++ : (state.levelProgress = 0)
         state.correctQuestions++
             state.totalCorrect++
             // bonus
             state.levelProgress === 3 &&
             state.correctQuestions === 3 ?
-            (state.currentScore += 15, state.correctQuestions = 0) : null
+            (state.currentScore += 0, state.correctQuestions = 0) : null
     },
     handleProgress(state) {
         // if last question in category & not all correct & not in completed array
