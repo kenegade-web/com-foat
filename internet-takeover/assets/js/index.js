@@ -629,6 +629,7 @@ export const animations = {
 
         },
         playEnd(val, category, view, level, status) {
+            console.log(val)
             this.handleFreeze(true)
             const tl = gsap.timeline({ onComplete: () => this.handleFreeze(false) })
             tl.to([val, val.nextElementSibling], {

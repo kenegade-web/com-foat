@@ -172,12 +172,13 @@ export default {
             position: absolute
             bottom: 9vh
             left: calc(50% - 15vh)
-            width: 30vh
+            width: 30vw
             max-width: 300px
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
     .game-screen
         footer
             .device
                 left: calc(50% - 18vh)
-                width: 36vh
+                width: 36vw
+                max-width: 350px
 </style>

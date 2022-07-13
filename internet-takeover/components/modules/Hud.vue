@@ -43,6 +43,7 @@ export default {
             'categoryComplete',
             'categoryIncomplete',
             'currentLevel',
+            'currentScore',
             'nextQuestion',
             'nextCategory',
             'fact',
@@ -138,48 +139,38 @@ export default {
         },
         handleNext(event) {
             const el = event.target
+
             if (this.currentLevel === 3 && !this.nextCategory) {
-                this.showFact(
-                    this.currentCategory,
-                    this.currentCategory[this.currentCategory.length - 1]
-                )
+
+                this.showFact(this.currentCategory, this.currentCategory[this.currentCategory.length - 1])
+
                 this.$store.commit('handleNextCategory', true) // for button
 
-            } else if (this.currentLevel === 3 && this.nextCategory) {
+            }
+
+            if (this.currentLevel === 3 && this.nextCategory) {
                 this.resetSelect()
-
                 if (this.complete.length === 4) {
-
                     //win
                     if (this.currentScore >= 9) {
-                        this.playEnd(
-                            el,
-                            this.currentCategory,
-                            this.currentCategory[this.currentCategory.length - 1],
-                            this.currentLevel
-                        )
+                        this.playEnd(el, this.currentCategory, this.currentCategory[this.currentCategory.length - 1], this.currentLevel)
                         this.$store.commit('handleWin')
                     }
                     // lose
                     else if (this.currentScore < 9) {
-                        this.playEnd(
-                            el,
-                            this.currentCategory,
-                            this.currentCategory[this.currentCategory.length - 1],
-                            this.currentLevel
-                        )
+                        this.playEnd(el, this.currentCategory, this.currentCategory[this.currentCategory.length - 1], this.currentLevel)
                     }
+
                 } else {
                     setTimeout(() => {
                         this.$store.commit('handleView', 'select')
                     }, 1000)
                 }
-            } else {
-                this.dropScreens(
-                    this.currentCategory,
-                    this.currentCategory[this.currentCategory.length - 1],
-                    this.currentLevel
-                )
+
+            }
+
+            if (this.currentLevel < 3) {
+                this.dropScreens(this.currentCategory, this.currentCategory[this.currentCategory.length - 1], this.currentLevel)
                 this.handleAudio('play', 'screen_drop')
                 setTimeout(() => {
                     this.$store.commit('handleQuestion')
