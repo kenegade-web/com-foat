@@ -171,7 +171,7 @@ export default {
         .device
             position: absolute
             bottom: 9vh
-            left: calc(50% - 15vh)
+            left: calc(50% - 150px)
             width: 30vw
             max-width: 300px
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)

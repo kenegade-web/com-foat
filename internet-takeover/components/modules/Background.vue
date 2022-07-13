@@ -1,8 +1,8 @@
 <template lang='pug'>
 .background-module
     include ../../assets/pug/index
-    .circle-module
-        +circle 
+    .circle-module(v-if='view == "select"')
+        ModulesCategoryMap
     .bg-color
     transition(name='fade')
         .bg-category(v-show='!video' :class='currentCategory')
@@ -28,16 +28,7 @@ export default {
     mixins: [animations],
     computed: {
         ...mapState(['view', 'currentCategory', 'video']),
-    },
-    mounted() {
-        setTimeout(() => {
-            this.$store.commit('preloadImages', [
-                'bg-close.jpg',
-                'bg-select.jpg',
-                'bg-question.jpg',
-            ])
-        }, 1500)
-    },
+    }
 }
 </script>
 
@@ -105,18 +96,21 @@ export default {
     //         max-width: 150%
 .circle-module
     position: absolute
+    display: flex
+    justify-content: center
+    align-items: center
+    top: -3vh
     width: 100%
     height: 100%
-    top: -3vh
     z-index: 3
     opacity: 0
-    .circle
-        display: flex
-        align-items: center
-        justify-content: center
-        height: 100%
-        .path
-            fill: white
+    // .circle
+    //     display: flex
+    //     align-items: center
+    //     justify-content: center
+    //     height: 100%
+    //     .path
+    //         fill: white
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
     .circle-module
         top: 0

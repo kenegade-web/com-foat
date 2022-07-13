@@ -9,7 +9,7 @@ export default {
         let customEase = document.createElement('script')
         customEase.setAttribute('src', '/dist/CustomEase3.min.js')
         document.head.appendChild(customEase)
-        this.$store.commit('preloadImages', ['bg-far.jpg'])
+        this.$store.commit('preloadImages', ['fade-gray.png'])
     },
 }
 </script>
