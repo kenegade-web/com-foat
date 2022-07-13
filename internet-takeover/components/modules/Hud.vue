@@ -148,8 +148,9 @@ export default {
 
             }
 
-            if (this.currentLevel === 3 && this.nextCategory) {
+            else if (this.currentLevel === 3 && this.nextCategory) {
                 this.resetSelect()
+                this.$store.commit('handleNextCategory', false)
                 if (this.complete.length === 4) {
                     //win
                     if (this.currentScore >= 9) {
@@ -167,9 +168,7 @@ export default {
                     }, 1000)
                 }
 
-            }
-
-            if (this.currentLevel < 3) {
+            } else {
                 this.dropScreens(this.currentCategory, this.currentCategory[this.currentCategory.length - 1], this.currentLevel)
                 this.handleAudio('play', 'screen_drop')
                 setTimeout(() => {
