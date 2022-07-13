@@ -13,13 +13,13 @@ export const state = () => ({
     colors: ['#ffaa00', '#00bb5d', '#e64f00', '#1f69ff'],
     currentQuestion: {},
     currentLevel: 0,
-    currentScore: 0,
+    currentScore: 10,
     order: [1, 2, 3, 4, 5, 6],
     correctQuestions: 0,
     totalCorrect: 0,
     levels: ['easy', 'medium', 'hard'],
     levelProgress: 0,
-    categoryComplete: [],
+    categoryComplete: [1,2,3],
     categoryIncomplete: [],
     mapStatus: [
         [
@@ -42,6 +42,7 @@ export const state = () => ({
     fact: false,
     nextCategory: false,
     lastCategory: false,
+    ending: false,
     win: false,
     restart: false,
     randomIndex: 0,
@@ -167,6 +168,9 @@ export const mutations = {
     },
     handleNextCategory(state, val) {
         state.nextCategory = val
+    },
+    handleEnding(state, val) {
+        state.ending = val
     },
     handlePlay(state, val) {
         state.play = val

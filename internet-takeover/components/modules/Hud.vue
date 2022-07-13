@@ -24,7 +24,7 @@
         button(@click='handleAnswer($event)', :id='id', :disabled='freeze') {{ answers[id] }}
         button.glow {{ answers[id] }}
     .button.next(v-if='view === "question" && nextQuestion')
-        button(@click='handleNext($event)', :disabled='freeze', v-html='nextText')
+        button(@click='handleNext()', :disabled='freeze', v-html='nextText')
         button.glow(v-html='nextText')
 </template>
 
@@ -74,11 +74,11 @@ export default {
                 ])
                 //   <---------->
                 // setup google and elevux reporting
-                 this.$store.commit('GA_DATASET', {
-                  question: this.currentQuestion.text,
-                  choice: this.currentQuestion.options[id],
-                  value: 1,
-                  textvalue: 'correct'
+                this.$store.commit('GA_DATASET', {
+                    question: this.currentQuestion.text,
+                    choice: this.currentQuestion.options[id],
+                    value: 1,
+                    textvalue: 'correct'
                 })
                 this.$nextTick(() => {
                     this.$store.dispatch('pushData')
@@ -104,10 +104,10 @@ export default {
                 //   <---------->
                 // setup google and elevux reporting
                 this.$store.commit('GA_DATASET', {
-                  question: this.currentQuestion.text,
-                  choice: this.currentQuestion.options[id],
-                  value: 0,
-                  textvalue: 'incorrect'
+                    question: this.currentQuestion.text,
+                    choice: this.currentQuestion.options[id],
+                    value: 0,
+                    textvalue: 'incorrect'
                 })
                 this.$nextTick(() => {
                     this.$store.dispatch('pushData')
@@ -137,8 +137,7 @@ export default {
                 }, 5000)
             }
         },
-        handleNext(event) {
-            const el = event.target
+        handleNext() {
 
             if (this.currentLevel === 3 && !this.nextCategory) {
 
@@ -149,20 +148,22 @@ export default {
             }
 
             else if (this.currentLevel === 3 && this.nextCategory) {
-                this.resetSelect()
                 this.$store.commit('handleNextCategory', false)
                 if (this.complete.length === 4) {
+                    setTimeout(() => {
+                        this.$store.commit('handleEnding', true)
+                    }, 250);
                     //win
                     if (this.currentScore >= 9) {
-                        this.playEnd(el, this.currentCategory, this.currentCategory[this.currentCategory.length - 1], this.currentLevel)
+                        this.playEnd()
                         this.$store.commit('handleWin')
                     }
                     // lose
                     else {
-                      this.playEnd(el, this.currentCategory, this.currentCategory[this.currentCategory.length - 1], this.currentLevel)
+                        this.playEnd()
                     }
                     this.$nextTick(() => {
-                      this.$store.commit('GA_RESULTSET')
+                        this.$store.commit('GA_RESULTSET')
                     })
                 } else {
                     setTimeout(() => {
@@ -182,7 +183,7 @@ export default {
             if (this.view === 'select') {
                 this.spinCircle(val)
                 this.playDevice()
-                  this.handleAudio('volume-down', 'music')
+                this.handleAudio('volume-down', 'music')
                 setTimeout(() => {
                     this.handleAudio('play', 'slidein_wobble')
                     this.$store.commit('handleView', val)
@@ -194,8 +195,8 @@ export default {
                     this.$store.commit('handleView', val)
                 }, 2500)
             } else {
-              this.$store.commit('handleView', val)
-              this.$store.commit('GA_STARTENDDATAPUSH', 'start')
+                this.$store.commit('handleView', val)
+                this.$store.commit('GA_STARTENDDATAPUSH', 'start')
             }
         },
 

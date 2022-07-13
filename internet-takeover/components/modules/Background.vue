@@ -7,18 +7,19 @@
     transition(name='fade')
         .bg-category(v-show='!video' :class='currentCategory')
     .bg-video(:class='currentCategory')
-        video(v-if='view === "end"' playsinline autoplay loop muted nocontrols key='video-end')
-            source(src='img/bg-rainbow.mp4' type='video/mp4')
-        video(v-else-if='currentCategory === "category-1"' playsinline autoplay loop muted nocontrols key='video-1')
-            source(src='img/bg-video-1.mp4' type='video/mp4')
-        video(v-else-if='currentCategory === "category-2"' playsinline autoplay loop muted nocontrols key='video-2')
-            source(src='img/bg-video-2.mp4' type='video/mp4')
-        video(v-else-if='currentCategory === "category-3"' playsinline autoplay loop muted nocontrols key='video-3')
-            source(src='img/bg-video-3.mp4' type='video/mp4')
-        video(v-else-if='currentCategory === "category-4"' playsinline autoplay loop muted nocontrols key='video-4')
-            source(src='img/bg-video-4.mp4' type='video/mp4')
-        video(v-else playsinline autoplay loop muted nocontrols key='video-0')
-            source(src='img/bg-rainbow.mp4' type='video/mp4')
+        transition(name='fade')
+            video(v-if='ending' playsinline autoplay loop muted nocontrols key='video-end')
+                source(src='img/bg-rainbow.mp4' type='video/mp4')
+            video(v-else-if='currentCategory === "category-1"' playsinline autoplay loop muted nocontrols key='video-1')
+                source(src='img/bg-video-1.mp4' type='video/mp4')
+            video(v-else-if='currentCategory === "category-2"' playsinline autoplay loop muted nocontrols key='video-2')
+                source(src='img/bg-video-2.mp4' type='video/mp4')
+            video(v-else-if='currentCategory === "category-3"' playsinline autoplay loop muted nocontrols key='video-3')
+                source(src='img/bg-video-3.mp4' type='video/mp4')
+            video(v-else-if='currentCategory === "category-4"' playsinline autoplay loop muted nocontrols key='video-4')
+                source(src='img/bg-video-4.mp4' type='video/mp4')
+            video(v-else playsinline autoplay loop muted nocontrols key='video-0')
+                source(src='img/bg-rainbow.mp4' type='video/mp4')
 </template>
 
 <script>
@@ -27,7 +28,7 @@ import { animations } from '@/assets/js'
 export default {
     mixins: [animations],
     computed: {
-        ...mapState(['view', 'currentCategory', 'video']),
+        ...mapState(['view', 'currentCategory', 'video', 'ending']),
     }
 }
 </script>

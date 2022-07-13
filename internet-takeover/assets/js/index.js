@@ -631,115 +631,133 @@ export const animations = {
         setEnd() {
 
         },
-        playEnd(val, category, view, level, status) {
-            console.log(val)
+        playEnd() {
+            // console.log(val)
             this.handleFreeze(true)
             const tl = gsap.timeline({ onComplete: () => this.handleFreeze(false) })
-            tl.to([val, val.nextElementSibling], {
-                    //borderColor: status === 'correct' ? right : wrong,
-                    duration: 0.25,
-                    repeat: 5,
-                    repeatDelay: 0.1,
-                    yoyo: true
-                })
-                .to(['.bg-color','.bg-category'], {
-                    opacity: 0,
-                    duration: 1
-                }, '<')
-                .to(`#id-${val.id}`, {
-                    //color: status === 'correct' ? right : wrong,
-                    duration: 0.25,
-                    repeat: 5,
-                    repeatDelay: 0.1,
-                    yoyo: true
-                }, '<')
-                .to(`.${category} .view${view} .screen1 .path`, {
-                    //stroke: status === 'correct' ? right : wrong,
-                    duration: 0.25,
-                    repeat: 5,
-                    repeatDelay: 0.1,
-                    yoyo: true
-                }, '<')
+            tl.to([question, result, fact, '.bg-color','.bg-category'], {
+                opacity: 0,
+                duration: 0.5,
+            }, '<')
+            .add((() => this.hudClose()), '+=0.5')
+            .to(screen, {
+                duration: 3,
+                ease: 'sine.inOut',
+                rotationY: '+=840',
+                opacity: 0,
+            }, '<')
+            // .add(() => this.setScreens(), '-=1')
+            .add((() => this.$store.commit('handleView', 'end')))
+            .to('.end-title', {
+                display: 'flex',
+                duration: 0
+            }, '<')
+            .to('.end-title', {
+                opacity: 1,
+                duration: 1,
+            }, '+=0.5')
+            // tl.to([val, val.nextElementSibling], {
+            //         //borderColor: status === 'correct' ? right : wrong,
+            //         duration: 0.25,
+            //         repeat: 5,
+            //         repeatDelay: 0.1,
+            //         yoyo: true
+            //     })
+                // tl.to(['.bg-color','.bg-category'], {
+                //     opacity: 0,
+                //     duration: 1
+                // }, '<')
+                // .to(`#id-${val.id}`, {
+                //     //color: status === 'correct' ? right : wrong,
+                //     duration: 0.25,
+                //     repeat: 5,
+                //     repeatDelay: 0.1,
+                //     yoyo: true
+                // }, '<')
+                // .to(`.${category} .view${view} .screen1 .path`, {
+                //     //stroke: status === 'correct' ? right : wrong,
+                //     duration: 0.25,
+                //     repeat: 5,
+                //     repeatDelay: 0.1,
+                //     yoyo: true
+                // }, '<')
                 // show result
-            tl.to(question, {
-                    opacity: 0,
-                    duration: 0.75,
-                }, '+=0.25')
-                .to(result, {
-                    opacity: 1,
-                    duration: 0.75,
-                }, '<')
+                // .to(question, {
+                //     opacity: 0,
+                //     duration: 0.75,
+                // }, '<')
+                // .to([result, fact], {
+                //     opacity: 0,
+                //     duration: 0.75,
+                // }, '<')
                 // drop screens
-            tl.to(`.${category} .view${view} .screen1`, {
-                    y: '80vh',
-                    rotateZ: Math.floor(Math.random() * (5 - -5 + 1)) + -5,
-                    ease: CustomEase.create('custom', bounce),
-                    duration: 1,
-                }, '+=2.5')
-                .to(progress, {
-                    width: '60%',
-                    duration: 3.5,
-                    ease: 'sine.out',
-                }, '-=4')
-                .set(fact, { opacity: 0, display: 'none' })
-                .set(progress, { clearProps: 'all' })
-                .to(`.${category} .view${view} .screen${level + 1}`, {
-                    scale: 1,
-                    y: 0,
-                    z: 0,
-                    opacity: 0,
-                    duration: 0.5
-                }, '-=0.25')
-                .to(`.${category} .view${view} .screen${level + 2}`, {
-                    opacity: 0,
-                    duration: 0.5
-                }, '-=0.5')
-                .set(`.${category} .view${view} .screen1`, {
-                    opacity: 0,
-                    y: 0,
-                    rotateZ: 0,
-                })
+            // tl.to(`.${category} .view${view} .screen1`, {
+            //         y: '80vh',
+            //         rotateZ: Math.floor(Math.random() * (5 - -5 + 1)) + -5,
+            //         ease: CustomEase.create('custom', bounce),
+            //         duration: 1,
+            //     }, '+=2.5')
+            //     .to(progress, {
+            //         width: '60%',
+            //         duration: 3.5,
+            //         ease: 'sine.out',
+            //     }, '-=4')
+                // .set(fact, { opacity: 0, display: 'none' })
+                // .set(progress, { clearProps: 'all' })
+                // .to(`.${category} .view${view} .screen${level + 1}`, {
+                //     scale: 1,
+                //     y: 0,
+                //     z: 0,
+                //     opacity: 0,
+                //     duration: 0.5
+                // }, '-=0.25')
+                // .to(`.${category} .view${view} .screen${level + 2}`, {
+                //     opacity: 0,
+                //     duration: 0.5
+                // }, '-=0.5')
+                // .set(`.${category} .view${view} .screen1`, {
+                //     opacity: 0,
+                //     y: 0,
+                //     rotateZ: 0,
+                // })
                 // hide result
-                .to([question, result, fact], {
-                    opacity: 0,
-                    duration: 0.5,
-                }, '<')
-                .add((() => this.hudClose()), '+=0.5')
-                .to('.question-title', {
-                    opacity: 0,
-                    duration: 0.5,
-                }, '<')
-                .to(['.question-title'], {
-                    display: 'none',
-                    duration: 0
-                }, '<')
-                .to('.end-title', {
-                    display: 'flex',
-                    duration: 0
-                }, '<')
-                .to('.end-title', {
-                    opacity: 1,
-                    duration: 1,
-                }, '+=0.5')
-                .to(screen, {
-                    duration: 3,
-                    ease: 'sine.inOut',
-                    rotationY: '+=840',
-                }, '-=1.5')
-                .add(() => this.setScreens(), '-=2.5')
-            colors.forEach((color) => {
-                tl.to(`${screen} path`, {
-                        duration: 0.5,
-                        repeat: 10,
-                        yoyo: true,
-                        stroke: color,
-                    }, '<')
-                    .to(screen, {
-                        opacity: 0,
-                        duration: 2,
-                    }, '<')
-                    .add((() => this.$store.commit('handleView', 'end')), '-=3')
-            })
+
+                // .to('.question-title', {
+                //     opacity: 0,
+                //     duration: 0.5,
+                // }, '<')
+                // .to(['.question-title'], {
+                //     display: 'none',
+                //     duration: 0
+                // }, '<')
+                // .to('.end-title', {
+                //     display: 'flex',
+                //     duration: 0
+                // }, '<')
+                // .to('.end-title', {
+                //     opacity: 1,
+                //     duration: 1,
+                // }, '+=0.5')
+                // .to(screen, {
+                //     duration: 3,
+                //     ease: 'sine.inOut',
+                //     rotationY: '+=840',
+                // }, '-=1.5')
+                // .add(() => this.setScreens(), '-=2.5')
+                // .add((() => this.$store.commit('handleView', 'end')), '-=3')
+
+            // colors.forEach((color) => {
+            //     tl.to(`${screen} path`, {
+            //             duration: 0.5,
+            //             repeat: 10,
+            //             yoyo: true,
+            //             stroke: color,
+            //         }, '<')
+            //         .to(screen, {
+            //             opacity: 0,
+            //             duration: 2,
+            //         }, '<')
+            // })
         },
         setMap() {
             gsap.set(map, {
