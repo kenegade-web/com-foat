@@ -4,7 +4,7 @@
         .end-map
             ModulesMiniMap
         .copy
-            h1(v-if='currentScore <= 9') {{ results.win.head }}
+            h1(v-if='currentScore >= 9') {{ results.win.head }}
             h1(v-else) {{ results.win.head2 }}
             p {{ results.win.subhead }}
         .button

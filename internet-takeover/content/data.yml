@@ -60,7 +60,7 @@ questions:
           - 20
         correct: 3
         result: Xfinity has over 20 million secure Xfinity WiFi hotspots nationwide​, giving you access to the most reliable network nationwide.
-    facttitle: Unbeatable Internet
+    facttitle: Unbeatable Intel
     facts:
       - With Xfinity Internet, you can count on a reliable connection for all your devices, even when everyone's online.
       - Use the Xfinity app to personalize your WiFi name and password, view and control connected devices, and more.
@@ -115,7 +115,7 @@ questions:
           - Phone
         correct: 1
         result: Easily activate advanced security through the Xfinity app and manage your settings, notifications, and more.
-    facttitle: Internet Plans
+    facttitle: Plans To Win!
     facts:
       - With Xfinity Flex, enjoy your favorite streaming apps all in one place, with tons of great content.
       - Get the complete peace of mind that comes with the best in-home WiFi with xFi Complete.
@@ -170,7 +170,7 @@ questions:
           - T-Mobile & Frontier
         correct: 0
         result: T-Mobile and Verizon both offer 5G Home Internet for $50/mo. Learn more about the issues customers will face with 5G in mySource.
-    facttitle: The Competition
+    facttitle: Competitive Edge
     facts:
       - With Xfinity xFi and Advanced Security, get instant alerts when there's a security threat to your network – AT&T can't do that.
       - Only Xfinity can deliver Gig speeds to the most homes – more than AT&T or anyone else.
@@ -223,7 +223,7 @@ questions:
           - Gateway, 2 tickets to Universal Studios
         correct: 2
         result: xFi Complete offers more value to Internet customers looking for entertainement, complete coverage in their home with the xFi Pod, the latest gateways to stay connected, and device security while they’re on the go.
-    facttitle: xFi Gateway
+    facttitle: Gateway To Knowledge
     facts:
       - The XB8 Gateway can power hundreds of devices – all at once.
       - Xfinity Internet customers can experience gig speeds over WiFi with our most powerful Gateway yet.
@@ -239,5 +239,5 @@ results:
   lose:
     title: Color The Internet
     head: Not Bad. Now Try for a Perfect Score!
-    subhead: It looks like you could use a refresher on Xfinity Internet.
+    subhead: That was a good start, but we know you can do better. Try giving your Xfinity Internet knowledge a little boost. Then see if you can color every screen.
     button: Play Again
