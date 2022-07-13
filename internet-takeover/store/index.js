@@ -13,13 +13,13 @@ export const state = () => ({
     colors: ['#ffaa00', '#00bb5d', '#e64f00', '#1f69ff'],
     currentQuestion: {},
     currentLevel: 0,
-    currentScore: 10,
+    currentScore: 0,
     order: [1, 2, 3, 4, 5, 6],
     correctQuestions: 0,
     totalCorrect: 0,
     levels: ['easy', 'medium', 'hard'],
     levelProgress: 0,
-    categoryComplete: [1,2,3],
+    categoryComplete: [],
     categoryIncomplete: [],
     mapStatus: [
         [
