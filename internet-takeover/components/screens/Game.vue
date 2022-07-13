@@ -101,6 +101,7 @@ export default {
     display: grid
     grid-template-rows: 1fr 2fr 1fr
     color: white
+    overflow: hidden
     header
         @include flex-center
         align-items: flex-start
@@ -170,6 +171,14 @@ export default {
         .device
             position: absolute
             bottom: 9vh
-            left: calc(50% - 150px)
-            width: 300px
+            left: calc(50% - 15vh)
+            width: 30vw
+            max-width: 300px
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+    .game-screen
+        footer
+            .device
+                left: calc(50% - 18vh)
+                width: 36vw
+                max-width: 350px
 </style>

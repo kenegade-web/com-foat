@@ -62,4 +62,11 @@ export default {
         filter: url(#blur)
 .question .current .screen1 .path
     fill: transparentize($st-dark, 0.74)
+
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+    .screens-module
+        margin-top: 12vh
+        .screen
+            width: 130vh
+            max-width: 900px
 </style>

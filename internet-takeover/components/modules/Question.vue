@@ -163,15 +163,24 @@ export default {
 //     .progress
 //         background-color: $x-blue
 
-.question-module
-    @media (max-height: 800px)
-        font-size: 1.6rem
-    @media (max-height: 700px)
-        font-size: 1.4rem
-    @media (max-height: 600px)
-        font-size: 1.2rem
-    @media (max-width: 700px)
-        font-size: 1.6rem
-    @media (max-width: 600px)
-        font-size: 1.2rem
+// .question-module
+//     @media (max-height: 800px)
+//         font-size: 1.3rem
+//     @media (max-height: 700px)
+//         font-size: 1.2rem
+//     @media (max-height: 600px)
+//         font-size: 1rem
+//     @media (max-width: 700px)
+//         font-size: 1.4rem
+//     @media (max-width: 600px)
+//         font-size: 1rem
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+    .question-module
+        width: 90%
+        font-size: 1.65rem
+        .questions
+            .options
+                .option
+                    span:nth-child(1)
+                        padding-top: 6px
 </style>

@@ -48,4 +48,10 @@ export default {
             transform: translate3d(0, 0, 19px) rotateY(360deg) !important
         &:nth-child(3)
             transform: translate3d(29vw, 0, 46px) rotateY(345deg) !important
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+    .howto-module
+        margin-top: 8vh
+        .steps
+            .card
+                width: 290px
 </style>

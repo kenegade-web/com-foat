@@ -252,7 +252,6 @@ export const animations = {
             gsap.set('.device', {
                 x: '-100%',
                 opacity: 1,
-                width: '350px',
                 })
             gsap.set(`${category} path`, {
                 fill: 'white'
@@ -630,6 +629,7 @@ export const animations = {
 
         },
         playEnd(val, category, view, level, status) {
+            console.log(val)
             this.handleFreeze(true)
             const tl = gsap.timeline({ onComplete: () => this.handleFreeze(false) })
             tl.to([val, val.nextElementSibling], {

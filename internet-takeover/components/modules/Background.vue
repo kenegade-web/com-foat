@@ -117,4 +117,8 @@ export default {
         height: 100%
         .path
             fill: white
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+    .circle-module
+        top: 0
+        width: 80%
 </style>
