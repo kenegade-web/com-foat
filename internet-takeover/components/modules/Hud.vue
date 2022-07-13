@@ -158,10 +158,12 @@ export default {
                         this.$store.commit('handleWin')
                     }
                     // lose
-                    else if (this.currentScore < 9) {
-                        this.playEnd(el, this.currentCategory, this.currentCategory[this.currentCategory.length - 1], this.currentLevel)
+                    else {
+                      this.playEnd(el, this.currentCategory, this.currentCategory[this.currentCategory.length - 1], this.currentLevel)
                     }
-
+                    this.$nextTick(() => {
+                      this.$store.commit('GA_RESULTSET')
+                    })
                 } else {
                     setTimeout(() => {
                         this.$store.commit('handleView', 'select')
@@ -180,7 +182,7 @@ export default {
             if (this.view === 'select') {
                 this.spinCircle(val)
                 this.playDevice()
-                this.handleAudio('volume-down', 'music')
+                  this.handleAudio('volume-down', 'music')
                 setTimeout(() => {
                     this.handleAudio('play', 'slidein_wobble')
                     this.$store.commit('handleView', val)
@@ -192,7 +194,8 @@ export default {
                     this.$store.commit('handleView', val)
                 }, 2500)
             } else {
-                this.$store.commit('handleView', val)
+              this.$store.commit('handleView', val)
+              this.$store.commit('GA_STARTENDDATAPUSH', 'start')
             }
         },
 

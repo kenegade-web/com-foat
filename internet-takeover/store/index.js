@@ -54,11 +54,15 @@ export const state = () => ({
         value: 0,
         textvalue: ''
     },
+    gaStart: {
+        event: "GameStart",
+        gameId: "Internet Takeover"
+    },
     gaResult: {
-        event: "QuizEnd",
-        quizId: "QuizEnd-Screen",
-        result: "",
-        value: 0
+        event: "GameEnd",
+        gameId: "Internet Takeover",
+        numCorrect: "",
+        winLose: 0
     }
 })
 
@@ -236,6 +240,14 @@ export const mutations = {
         // console.log(state.gaData)
         window.dataLayer.push(state.gaData)
             // xurealEX.gameEventQuestion(state.gaData.question, state.gaData.choice, state.gaData.textvalue);
+    },
+    GA_RESULTSET(state) {
+        state.gaResult.numCorrect = state.currentScore
+        state.currentScore > 8 ? state.gaResult.winLose = 1 : state.gaResult.winLose = 0
+    },
+    GA_STARTENDDATAPUSH(state, val) {
+        console.log('GA: ' + val)
+        val == 'start' ? window.dataLayer.push(state.gaStart) : window.dataLayer.push(state.gaResult)
     }
 }
 

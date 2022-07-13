@@ -4,9 +4,10 @@
         .end-map
             ModulesMiniMap
         .copy
-            h1(v-if='currentScore >= 9') {{ results.win.head }}
+            h1(v-if='currentScore == 12') {{ results.win.head }}
             h1(v-else) {{ results.win.head2 }}
-            p {{ results.win.subhead }}
+            p(v-if='currentScore == 12') {{ results.win.subhead }}
+            p(v-else) {{ results.win.subhead2 }}
         .button
             button(@click='handleRestart') Play Again
             button.glow(@click='handleRestart') Play Again
@@ -14,10 +15,12 @@
         .end-map
             ModulesMiniMap
         .copy
-            h1 {{ results.lose.head }}
-            p {{ results.lose.subhead }}
-            p Click below to learn more.
-            a(href='https://mysource.comcast.com/sites/hq-site/next-generation-wifi/SitePageModern/797958/team-unbeatable') Learn More 
+            h1(v-if='currentScore >= 5') {{ results.lose.head }}
+            h1(v-else) {{ results.lose.head2 }}
+            p(v-if='currentScore >= 5')  {{ results.lose.subhead }}
+            p(v-else)  {{ results.lose.subhead2 }}
+            p(v-if='currentScore < 5') Click below to learn more.
+            a(v-if='currentScore < 5' href='https://mysource.comcast.com/sites/hq-site/next-generation-wifi/SitePageModern/797958/team-unbeatable') Learn More
 
         .button
             button(@click='handleRestart') Play Again
@@ -42,6 +45,8 @@ export default {
         current.forEach((el) => {
             el.classList.remove('current')
         })
+
+        this.$store.commit('GA_STARTENDDATAPUSH', 'end')
     },
     methods: {
         handleRestart() {

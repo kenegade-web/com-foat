@@ -31,8 +31,8 @@ questions:
     medium:
       - text: Xfinity customers can have their gateway upgraded every 5 years.
         options:
-          - True
-          - False
+          - 'True'
+          - 'False'
         correct: 1
         result: Xfinity customers get the best in-home connection with wall-to-wall coverage, plus a gateway upgrade every 3 years – at no extra cost.
       - text: Enjoy wall-to-wall WiFi coverage throughout your home, with _______.
@@ -54,10 +54,10 @@ questions:
         result: Xfinity Internet customers get Unbeatable Internet with supersonic WiFi when they lease an Advanced xFi Gateway (XB7or XB8) and add Gigabit speeds.
       - text: With xFi, you can stay connected on the go with over __ million secure Xfinity WiFi hotspots nationwide.
         options:
-          - 5
-          - 10
-          - 15
-          - 20
+          - '5'
+          - '10'
+          - '15'
+          - '20'
         correct: 3
         result: Xfinity has over 20 million secure Xfinity WiFi hotspots nationwide​, giving you access to the most reliable network nationwide.
     facttitle: Unbeatable Intel
@@ -79,8 +79,8 @@ questions:
         result: Get our Xfinity Flex 4K streaming TV box, free with your Internet.
       - text: Enjoy ultimate flexibility with no annual contracts, so you can come and go as you please.
         options:
-          - True
-          - False
+          - 'True'
+          - 'False'
         correct: 0
         result: Xfinity does not require an annual contract, which gives you the freedom to change your plan at any time.
     medium:
@@ -94,8 +94,8 @@ questions:
         result: Xfinity plans let you pay by the month, so you have the flexibility to change your plan if your bandwidth needs change.
       - text: Choose from two reliable speeds to fit your needs with Xfinity.
         options:
-          - True
-          - False
+          - 'True'
+          - 'False'
         correct: 1
         result: Xfinity gives customers the option to choose from a range of fast, reliable speeds to fit their needs.
     hard:
@@ -134,15 +134,15 @@ questions:
         result: Xfinity has speeds up to 1.2 Gbps, up to 6x faster than T-Mobile 5G Home Internet.
       - text: In order to get optimal speeds, a 5G Internet customer must have a line of sight to a 5G wireless tower.
         options:
-          - True
-          - False
+          - 'True'
+          - 'False'
         correct: 0
         result: Fixed wireless antennas require a clear line of sight to the tower. Trees, buildings, hills, even rain and fog, or other objects can block your signal.
     medium:
       - text: T-Mobile guarantees 5G speeds with their fixed wireless internet plan.
         options:
-          - True
-          - False
+          - 'True'
+          - 'False'
         correct: 1
         result: T-Mobile 5G Home Internet speeds are not guaranteed – you can be getting their much lower 4G speeds for the same price.
       - text: What internet options does T-Mobile offer?
@@ -181,14 +181,14 @@ questions:
     easy:
       - text: The xFi Gateway provides Advanced Security to protect devices and help stay safe for $40/mo.
         options:
-          - True
-          - False
+          - 'True'
+          - 'False'
         correct: 1
         result: xFi with our xFi Gateway is $14/mo. with Advanced Security included at no extra cost.
       - text: The xFi Gateway provides the option to pause your WiFi to disconnect for a while.
         options:
-          - True
-          - False
+          - 'True'
+          - 'False'
         correct: 0
         result: The xFi Gateway gives you the option to pause WiFi to disconnect for a while, set family-safe browsing, and much more.
     medium:
@@ -211,8 +211,8 @@ questions:
     hard:
       - text: xFi Pods work with your xFi Gateway to help extend your WiFi network and eliminate deadspots.
         options:
-          - True
-          - False
+          - 'True'
+          - 'False'
         correct: 0
         result: xFi Pods work with your xFi Gateway to help extend your WiFi network and eliminate deadspots, so you can enjoy excellent coverage throughout your home.
       - text: What is included in the xFi Complete package?
@@ -232,12 +232,15 @@ questions:
 results:
   win:
     title: Color The Internet
-    head: Congratulations you really are Unbeatable!
-    head2: Nice try. You can play again to get a better score!
-    subhead: Congratulations. You got a perfect score. Your customers can rest assured they're talking to an Xfinity Internet expert.
+    head: Congratulations on a perfect score!   You are truly Unbeatable!
+    head2: Great job! But can you get a perfect score?
+    subhead: Your customers can rest assured they're talking to an Xfinity Internet expert.
+    subhead2: That was a good start, but we know you can do better.  Give it another shot!
     button: Play Again
   lose:
     title: Color The Internet
-    head: Not Bad. Now Try for a Perfect Score!
-    subhead: That was a good start, but we know you can do better. Try giving your Xfinity Internet knowledge a little boost. Then see if you can color every screen.
+    head: Nice Try. You Can Play Again To Get a Better Score!
+    subhead: Try giving your Xfinity Internet knowledge a little boost. Then see if you can color every screen!
+    head2: Not the Result We Were Hoping For.
+    subhead2: It looks like you could use a refresher on Xfinity Internet. Click below to learn more.
     button: Play Again
