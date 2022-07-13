@@ -73,15 +73,15 @@ export default {
                 ])
                 //   <---------->
                 // setup google and elevux reporting
-                //  this.$store.commit('GA_DATASET', {
-                //   question: this.currentQuestion.text,
-                //   choice: this.currentQuestion.options[id],
-                //   value: 1,
-                //   textvalue: 'correct'
-                // })
-                // this.$nextTick(() => {
-                //     this.$store.dispatch('pushData')
-                // })
+                 this.$store.commit('GA_DATASET', {
+                  question: this.currentQuestion.text,
+                  choice: this.currentQuestion.options[id],
+                  value: 1,
+                  textvalue: 'correct'
+                })
+                this.$nextTick(() => {
+                    this.$store.dispatch('pushData')
+                })
                 this.$store.commit('handleAnswer')
                 this.handleAudio('play', 'correct')
             }
@@ -102,15 +102,15 @@ export default {
                 this.handleAudio('play', 'incorrect')
                 //   <---------->
                 // setup google and elevux reporting
-                // this.$store.commit('GA_DATASET', {
-                //   question: this.currentQuestion.text,
-                //   choice: this.currentQuestion.options[id],
-                //   value: 0,
-                //   textvalue: 'incorrect'
-                // })
-                // this.$nextTick(() => {
-                //     this.$store.dispatch('pushData')
-                // })
+                this.$store.commit('GA_DATASET', {
+                  question: this.currentQuestion.text,
+                  choice: this.currentQuestion.options[id],
+                  value: 0,
+                  textvalue: 'incorrect'
+                })
+                this.$nextTick(() => {
+                    this.$store.dispatch('pushData')
+                })
             }
             // last Question in Category
             if (this.currentLevel === 3) {

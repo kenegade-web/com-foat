@@ -150,7 +150,7 @@ export const mutations = {
         ) + 1
       ]
     }`
-        // reset level
+            // reset level
         state.currentLevel = 0
     },
     handleNextQuestion(state, val) {
@@ -168,10 +168,10 @@ export const mutations = {
         state.play = val
     },
     handleVideo(state, val) {
-    const video = document.querySelector('.bg-video video')
-    val === 'pause' && video.pause()
-    val === 'play' && video.play() && (state.currentCategory && (state.video = true))
-    val === 'hide' && (state.video = false)
+        const video = document.querySelector('.bg-video video')
+        val === 'pause' && video.pause()
+        val === 'play' && video.play() && (state.currentCategory && (state.video = true))
+        val === 'hide' && (state.video = false)
     },
     handleView(state, val) {
         switch (val) {
@@ -185,7 +185,7 @@ export const mutations = {
                 break
             case 'end':
                 state.view = val
-                // xurealEX.gameEventOver(state.currentScore, state.totalCorrect, 12)  <----------
+                    // xurealEX.gameEventOver(state.currentScore, state.totalCorrect, 12)  <----------
                 break
             case 'category-1':
             case 'category-2':
@@ -230,12 +230,12 @@ export const mutations = {
         state.gaData.choice = payload.choice
         state.gaData.value = payload.value
         state.gaData.textvalue = payload.textvalue
-        // window.dataLayer.push(state.gaData)  <----------
+        window.dataLayer.push(state.gaData)
     },
     DATAPUSH(state) {
-        console.log(state.gaData)
+        // console.log(state.gaData)
         window.dataLayer.push(state.gaData)
-        xurealEX.gameEventQuestion(state.gaData.question, state.gaData.choice, state.gaData.textvalue);
+            // xurealEX.gameEventQuestion(state.gaData.question, state.gaData.choice, state.gaData.textvalue);
     }
 }
 

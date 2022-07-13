@@ -5,7 +5,7 @@
         .options
             .option(v-for='(option, id) in currentQuestion.options')
                 span(:id='`id-${id}`') {{ answers[id] }}
-                span {{ option }}
+                span(:class="{'pt-3' : option.length<30}") {{ option }}
     .result
         span {{ currentQuestion.result }}
         .progress
