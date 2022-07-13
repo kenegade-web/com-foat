@@ -47,10 +47,9 @@ const v3s1glow = '.view3 .screen1 .path1'
 const v3s2glow = '.view3 .screen2 .path1'
 const v3s3glow = '.view3 .screen3 .path1'
     // circle
-const circle = '.circle'
+const circle = '.categorymap-module'
 const circleOuter = '.circle-module'
-const circleInner = '.circle svg '
-const circleGlow = '.group.glow .path'
+const circleInner = '.circle-module .minimap-module .map svg '
 const category = '.circle-module .group.top:not(.glow)'
 const categoryGlow = '.circle-module .group.top.glow'
     // hud
@@ -74,6 +73,7 @@ const fact = '.fact'
     //map
 const map = '.minimap-module .map'
 const mapGlow = '.minimap .glow path'
+const catGlow = '.circle-module .minimap .glow path'
 const mapPath = '.minimap .group:not(.center) path'
 const mapCenter = '.map svg .center path'
 const m1 = '.minimap .map1 path'
@@ -241,10 +241,13 @@ export const animations = {
         // SELECT
         setSelect() {
             this.setHud()
+            gsap.set(catGlow, {
+                filter: 'url(#blur2)'
+            })
             gsap.set(circleInner, {
                 width: 'auto',
                 height: 'auto',
-                rotation: '-90deg'
+                rotation: '-180deg'
             })
             gsap.set(hudButtonGlow, {
                 opacity: 0,
@@ -253,18 +256,18 @@ export const animations = {
                 x: '-100%',
                 opacity: 1,
                 })
-            gsap.set(`${category} path`, {
-                fill: 'white'
-            })
-            gsap.set(`${categoryGlow} path`, {
-                fill: 'white',
-            })
-            gsap.set(category, {
-                opacity: 0.25
-            })
-            gsap.set(categoryGlow, {
-                opacity: 0
-            })
+            // gsap.set(`${category} path`, {
+            //     fill: 'white'
+            // })
+            // gsap.set(`${categoryGlow} path`, {
+            //     fill: 'white',
+            // })
+            // gsap.set(category, {
+            //     opacity: 0.25
+            // })
+            // gsap.set(categoryGlow, {
+            //     opacity: 0
+            // })
             this.setCircle()
         },
         playSelect() {
@@ -301,16 +304,16 @@ export const animations = {
                     // borderColor: i => colors.slice(1,5)[i],
                     borderColor: 'white',
                 }, 'open')
-                .to(category, {
-                    stagger: 0.5,
-                    opacity: 1,
-                }, 'open')
-                .to(categoryGlow, {
-                    stagger: 0.5,
-                    opacity: 1,
-                }, 'open')
+                // .to(category, {
+                //     stagger: 0.5,
+                //     opacity: 1,
+                // }, 'open')
+                // .to(categoryGlow, {
+                //     stagger: 0.5,
+                //     opacity: 1,
+                // }, 'open')
                 
-                .add(() => this.setCategory(), 'open-=0.15')
+                // .add(() => this.setCategory(), 'open-=0.15')
         },
         // QUESTION
         setQuestion(val) {
@@ -410,12 +413,12 @@ export const animations = {
                 duration: 1,
                 ease: 'sine.out',
             })
-            gsap.to(circle, {
-                opacity: 0,
-                duration: 0.5,
-                delay: 1,
-                ease: 'sine.out',
-            })
+            // gsap.to(circle, {
+            //     opacity: 0,
+            //     duration: 0.5,
+            //     delay: 1,
+            //     ease: 'sine.out',
+            // })
         },
         playNext(val) {
             gsap.set(fact, {
@@ -831,45 +834,49 @@ export const animations = {
             gsap.set(circleInner, {
                 opacity: 1
             })
-            gsap.set(circle, {
-                opacity: 1,
+            // gsap.set(circle, {
+            //     opacity: 1,
+            // })
+            gsap.set(circleOuter, {
+                x: 0,
+                opacity: 0,
             })
-            this.setCircleColors()
+            // this.setCircleColors()
         },
         setCircleColors() {
-            colors.forEach((_, i) => {
-                gsap.set(`.circle-module .group.top${i + 1} path`, {
-                    fill: 'white'
-                })
-            })
-            this.categoryComplete.forEach((n) => {
-                gsap.set(`.circle-module .group.top${n} path`, {
-                    fill: colors[n]
-                })
-            })
-            // this.categoryIncomplete.forEach((n) => {
+            // colors.forEach((_, i) => {
+            //     gsap.set(`.circle-module .group.top${i + 1} path`, {
+            //         fill: 'white'
+            //     })
+            // })
+            // this.categoryComplete.forEach((n) => {
             //     gsap.set(`.circle-module .group.top${n} path`, {
             //         fill: colors[n]
             //     })
             // })
-            gsap.set(`.circle-module .group.center path`, {
-                fill: 'white'
-            })
-            gsap.set(`.circle-module .group.center.glow path`, {
-                filter: 'url(#blur2)'
-            })
+            // // this.categoryIncomplete.forEach((n) => {
+            // //     gsap.set(`.circle-module .group.top${n} path`, {
+            // //         fill: colors[n]
+            // //     })
+            // // })
+            // gsap.set(`.circle-module .group.center path`, {
+            //     fill: 'white'
+            // })
+            // gsap.set(`.circle-module .group.center.glow path`, {
+            //     filter: 'url(#blur2)'
+            // })
         },
         setCategory() {
-            colors.forEach((_, i) => {
-                gsap.to(`.circle-module .group.top${i + 1} path`, {
-                    duration: 0.5,
-                    delay: 0.25,
-                })
-                gsap.set(`.circle-module .group.top${i + 1}.glow path`, {
-                    filter: 'url(#blur2)',
-                    opacity: 0.35
-                })
-            })
+            // colors.forEach((_, i) => {
+            //     gsap.to(`.circle-module .group.top${i + 1} path`, {
+            //         duration: 0.5,
+            //         delay: 0.25,
+            //     })
+            //     gsap.set(`.circle-module .group.top${i + 1}.glow path`, {
+            //         filter: 'url(#blur2)',
+            //         opacity: 0.35
+            //     })
+            // })
             
         },
         resetSelect() {
