@@ -319,6 +319,25 @@ export default {
             background: transparentize($x-purple, 0.05 )
             color: lighten($x-purple, 12%) !important
             border-color: lighten($x-purple, 12%) !important
-
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+    .hud-screen
+        height: auto
+        width: 98%
+        top: auto
+        bottom: 4vh
+        justify-content: space-around
+        .button
+            max-width: 48%
+            width: 48%
+            &:first-child
+                max-width: 48%
+                button
+                    width: 48%
+            &.letter
+                max-width: 48%
+                button
+                    width: 48%
+            button
+                width: 48%
 
 </style>

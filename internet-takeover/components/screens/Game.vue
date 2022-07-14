@@ -174,11 +174,35 @@ export default {
             left: calc(50% - 150px)
             width: 30vw
             max-width: 300px
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .game-screen
+        header
+            .start-title, .end-title
+                width: 92%
+                margin-top: 2vh
+            .intro-title, .select-title, .question-title
+                width: 92%
+                margin-top: 4rem
+                height: auto
+            .select-title, .question-title
+                margin-top: 6rem
+                h1
+                    line-height: 1
+                h4
+                    display: none
+            .question-title
+                margin-top: 10vh
         footer
+            height: 170%
+            margin-top: -30%
             .device
-                left: calc(50% - 18vh)
-                width: 36vw
-                max-width: 350px
+                left: calc(50% - 150px)
+                bottom: auto
+                margin-top: -2vh
+                width: 30vh
+                max-width: 300px
+    .select footer .device
+        max-width: 280px
+        left: 50%
+        margin-top: -4vh
 </style>

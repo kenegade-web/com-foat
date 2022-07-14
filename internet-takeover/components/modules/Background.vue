@@ -112,8 +112,11 @@ export default {
     //     height: 100%
     //     .path
     //         fill: white
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .circle-module
-        top: 0
+        top: -4vh
         width: 80%
+        transform: translate(11.5%, 0) !important
+    .bg-video video
+        margin-left: -64vh
 </style>

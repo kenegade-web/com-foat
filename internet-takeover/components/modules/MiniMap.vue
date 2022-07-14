@@ -218,4 +218,10 @@ export default {
         width: 112% !important
         .group path
             opacity: 1 !important
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+    .minimap-module
+        max-width: 110px
+        height: 110px
+        top: 0.25rem
+        right: 0.25rem  
 </style>

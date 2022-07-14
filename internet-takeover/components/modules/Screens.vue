@@ -63,10 +63,20 @@ export default {
 .question .current .screen1 .path
     fill: transparentize($st-dark, 0.74)
 
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .screens-module
-        margin-top: 12vh
+        margin-top: -6vh
         .screen
-            width: 130vh
-            max-width: 900px
+            width: 220vw
+            max-width: 220vw !important
+    .question
+        .screens-module 
+            .view:not(.current)
+                .screen
+                    opacity: 0 !important
+    .start
+        .screens-module 
+            .view:not(.view1)
+                .screen
+                    opacity: 0 !important
 </style>

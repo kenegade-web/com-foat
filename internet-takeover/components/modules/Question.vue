@@ -5,7 +5,7 @@
         .options
             .option(v-for='(option, id) in currentQuestion.options')
                 span(:id='`id-${id}`') {{ answers[id] }}
-                span(:class="{'pt-3' : option.length<30}") {{ option }}
+                span(:class="{ 'pt-3': option.length < 30 }") {{ option }}
     .result
         span {{ currentQuestion.result }}
         .progress
@@ -174,13 +174,14 @@ export default {
 //         font-size: 1.4rem
 //     @media (max-width: 600px)
 //         font-size: 1rem
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .question-module
-        width: 90%
-        font-size: 1.65rem
+        width: 45%
+        font-size: 2rem
         .questions
             .options
                 .option
+                    font-size: 2rem
                     span:nth-child(1)
-                        padding-top: 6px
+                        height: 50px
 </style>

@@ -40,18 +40,26 @@ export default {
         filter: url(#blur)
 
 @media(max-width: 1000px)
-    .card
-        width: 28vw !important
-        &:nth-child(1)
-            transform: translate3d(-29vw, 0, 46px) rotateY(375deg) !important
-        &:nth-child(2)
-            transform: translate3d(0, 0, 19px) rotateY(360deg) !important
-        &:nth-child(3)
-            transform: translate3d(29vw, 0, 46px) rotateY(345deg) !important
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+    // .card
+    //     width: 28vw !important
+    //     &:nth-child(1)
+    //         transform: translate3d(-29vw, 0, 46px) rotateY(375deg) !important
+    //     &:nth-child(2)
+    //         transform: translate3d(0, 0, 19px) rotateY(360deg) !important
+    //     &:nth-child(3)
+    //         transform: translate3d(29vw, 0, 46px) rotateY(345deg) !important
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .howto-module
-        margin-top: 8vh
+        margin-top: -10vh
         .steps
+            flex-flow: column
             .card
-                width: 290px
+                position: relative
+                width: 40% !important
+                margin: 0.5rem auto
+                transform-origin: 50% 50% !important
+                transform: none !important
+                object
+                    display: flex
+
 </style>
