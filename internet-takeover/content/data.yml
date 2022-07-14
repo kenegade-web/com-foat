@@ -14,12 +14,12 @@ questions:
     easy:
       - text: What is included with Xfinity Advanced Security?
         options:
-          - Protection for all connected devices & advanced Security on the Go
+          - Protection for all connected devices
           - Real-time notifications to manage security risks
           - Both A & B
           - None of these
         correct: 2
-        result: Xfinity xFi Advanced Security delivers a smarter, more personalized security solution for your home network and is available at no cost with the xFi Gateway.
+        result: Xfinity xFi Advanced Security delivers a smarter, more personalized security solution for your home network and available at no cost when you have the xFi gateway.
       - text: What is included in the road to 10G?
         options:
           - Gig Speeds & Speed Tests
@@ -84,14 +84,12 @@ questions:
         correct: 0
         result: Xfinity does not require an annual contract, which gives you the freedom to change your plan at any time.
     medium:
-      - text: Pay by the ____, not by the Gig, and get flat pricing for all your data usage.
+      - text: All Xfinity Internet plans come with a 5 year contract.
         options:
-          - Day
-          - Month
-          - Year
-          - Decade
+          - 'True'
+          - 'False'
         correct: 1
-        result: Xfinity plans let you pay by the month, so you have the flexibility to change your plan if your bandwidth needs change.
+        result: Xfinity's plan lets you pay by the month, so you have the flexibility to change your plan if your bandwidth needs change.
       - text: Choose from two reliable speeds to fit your needs with Xfinity.
         options:
           - 'True'
@@ -219,7 +217,7 @@ questions:
         options:
           - Flex 4K Streaming Box, router
           - Flex 4K Streaming Box, iPhone 13
-          - Flex 4K Streaming Box, gateway, xFi Pod, Advanced Security
+          - Flex 4K Streaming Box, Gateway, Advanced Security
           - Gateway, 2 tickets to Universal Studios
         correct: 2
         result: xFi Complete offers more value to Internet customers looking for entertainement, complete coverage in their home with the xFi Pod, the latest gateways to stay connected, and device security while they’re on the go.
