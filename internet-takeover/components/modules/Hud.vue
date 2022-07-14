@@ -148,7 +148,6 @@ export default {
             }
 
             else if (this.currentLevel === 3 && this.nextCategory) {
-                this.$store.commit('handleNextCategory', false)
                 if (this.complete.length === 4) {
                     setTimeout(() => {
                         this.$store.commit('handleEnding', true)
@@ -166,10 +165,13 @@ export default {
                         this.$store.commit('GA_RESULTSET')
                     })
                 } else {
+                    this.resetSelect()
                     setTimeout(() => {
                         this.$store.commit('handleView', 'select')
                     }, 1000)
                 }
+                this.$store.commit('handleNextCategory', false)
+
 
             } else {
                 this.dropScreens(this.currentCategory, this.currentCategory[this.currentCategory.length - 1], this.currentLevel)
@@ -317,9 +319,6 @@ export default {
             background: transparentize($x-purple, 0.05 )
             color: lighten($x-purple, 12%) !important
             border-color: lighten($x-purple, 12%) !important
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
-    .hud-screen
-        width: 105vw
-        left: -2.5vw
-        top: 18%
+
+
 </style>
