@@ -12,7 +12,7 @@ questions:
   category-1:
     title: Unbeatable Internet
     easy:
-      - text: What is included with Xfinity Advanced Security?
+      - text: What is included with xFi Advanced Security?
         options:
           - Protection for all connected devices
           - Real-time notifications to manage security risks
@@ -97,7 +97,7 @@ questions:
         correct: 1
         result: Xfinity gives customers the option to choose from a range of fast, reliable speeds to fit their needs.
     hard:
-      - text: Add our xFi Complete Gateway which includes _______ data.
+      - text: Add xFi Complete which includes _______ data.
         options:
           - 1 GB
           - 800 GB
