@@ -5,9 +5,13 @@ mounted() {},
 
 methods: {
     
-showGsap() {
+setGame() {
+    gsap.set('.game-module', {y: '-100vh'})
+},
+
+playGame() {
     const tl = gsap.timeline()
-    tl.to('.gsap', {opacity: 1, duration: 1, delay: 1})
+    tl.to('.game-module', {y: 0, duration: 1})
 }
 
 }

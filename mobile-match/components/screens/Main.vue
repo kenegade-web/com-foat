@@ -1,11 +1,13 @@
 <template lang='pug'>
 main.main-screen
+    include ../../assets/pug/index
     header
-        p works!
+        ModulesHud
     section
-        p {{ data.msg }}
+        ModulesStage
     footer
-        p.gsap gsap works!
+        ModulesQuestion
+    ModulesBackground
 </template>
 
 <script>
@@ -13,16 +15,16 @@ import { animations } from '@/assets/gsap'
 import { mapState, mapGetters } from 'vuex'
 export default {
     mixins: [animations],
-    mounted() {
-        this.$store.commit('showGsap')
-    },
-    computed: { ...mapGetters({}), ...mapState(['data', 'gsap']) },
+    mounted() { },
+    computed: { ...mapGetters({}), ...mapState(['data', 'view']) },
     watch: {
-        gsap(gsap) {
-            if (gsap) {
-                this.showGsap()
+        view(val) {
+            if (val === 'game') {
+                this.$nextTick(() => {
+                    this.setGame()
+                    setTimeout(() => this.playGame(), 1000)
+                })
             }
-
         },
     },
     methods: {},
@@ -31,17 +33,14 @@ export default {
 
 <style lang='sass' scoped>
 .main-screen
-    @include full
-    @include flex-center
-    @include x-font-bold
+    @include full-center
+    @include x-font
     display: grid
     grid-template-rows: 1fr 2fr 1fr
     overflow: hidden
     header, section, footer
         @include flex-center
+        z-index: 10
         width: 100vw
         height: 100%
-        border-bottom: 1px solid
-    .gsap
-        opacity: 0
 </style>

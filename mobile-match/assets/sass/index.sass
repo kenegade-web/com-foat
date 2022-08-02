@@ -9,8 +9,10 @@
     src: url('@/assets/fonts/XfinityBrownWeb-Regular.eot')
     src: url('@/assets/fonts/XfinityBrownWeb-Regular.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Regular.woff2') format('woff2')
 // colors
+$mm-primary: #683eff
+$mm-secondary: #1f69ff
 $mm-black: #231f20
-$mm-white: #e9e7fd
+$mm-white: #f5f3fd
 
 // xfinty roygbiv
 $x-red: #e6004d
@@ -26,6 +28,17 @@ $x-purple: #683eff
     justify-content: center
     align-items: center
     text-align: center
+@mixin full
+    position: absolute
+    width: 100%
+    height: 100%
+@mixin full-center
+    display: flex
+    justify-content: center
+    align-items: center
+    position: absolute
+    width: 100%
+    height: 100%
 @mixin x-font
     font-family: 'XfinityBrownWeb Regular Web', sans-serif
     font-size: 2rem
@@ -34,7 +47,45 @@ $x-purple: #683eff
     font-family: 'XfinityBrownWeb Bold Web', sans-serif
     font-size: 2rem
     font-weight: bold
-@mixin full
-    position: absolute
+
+// button
+button
     width: 100%
+    max-width: 270px
+    background: $mm-white
+    margin: 0.15rem
+    padding: 0.85rem 0.25rem 0.65rem 0.25rem
+    border: 3px solid lighten($mm-primary, 2.5%)
+    border-radius: 8px
+    @include x-font
+    font-size: 1.5rem
+    letter-spacing: 0.075em
+    text-transform: uppercase
+    color: $mm-secondary
+    transition: border 0.25s ease, background 0.25s ease
+    appearance: none
+    cursor: pointer
+    &:hover
+        border: 3px solid $mm-secondary
+        background: white
+    &.primary
+        background: $mm-primary
+        border: 3px solid $mm-primary
+        color: white
+        &:hover
+            border: 3px solid $mm-primary
+            background: $mm-secondary
+    &.secondary
+        background: $mm-white
+        border: 3px solid $mm-secondary
+        color: $mm-secondary
+        &:hover
+            border: 3px solid $mm-primary
+            color: $mm-primary
+            background: $mm-white
+
+// helpers
+.x
+    display: none
+svg
     height: 100%
