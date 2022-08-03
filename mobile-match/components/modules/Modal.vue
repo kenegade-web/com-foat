@@ -21,7 +21,7 @@ export default {
     },
     methods: {
         handleView() {
-            this.$store.commit('handleView')
+            this.$store.commit('setView')
         }
     }
 

@@ -1,7 +1,7 @@
 <template lang='pug'>
 .hud-module
     .left
-        .timer(v-if='view === "game"') timer
+        .timer(v-if='view === "game"') {{ count }}
     .center
         img.logo(v-if='view === "intro"' src='img/logo.svg')
         h1(v-if='view === "howto"') How to Play
@@ -13,7 +13,8 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({}), ...mapState(['view', 'round']) }
+    mounted() { },
+    computed: { ...mapGetters({}), ...mapState(['view', 'round', 'count']) },
 }
 </script>
 
@@ -21,7 +22,6 @@ export default {
 .hud-module
     display: flex
     width: 100%
-    z-index: 20
     & > *
         display: flex
         justify-content: center
@@ -35,9 +35,12 @@ export default {
             height: 60px
             background-color: $mm-primary
             border-radius: 24px
+            box-shadow: 0 0 60px white
     .left
         justify-content: flex-end
         flex: 1
+        .timer
+            padding-top: 5px
     .center
         flex: 1.5
         h1
@@ -45,6 +48,7 @@ export default {
             text-transform: uppercase
             color: $mm-primary
             padding-top: 0.75rem
+            text-shadow: 0 0 60px transparentize(white, 0.2)
         img.logo
             width: 470px
             height: auto

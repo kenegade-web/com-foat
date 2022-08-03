@@ -21,8 +21,9 @@ export default {
         view(val) {
             if (val === 'game') {
                 this.$nextTick(() => {
-                    this.setGame()
-                    setTimeout(() => this.playGame(), 1000)
+                    this.setPhones()
+                    setTimeout(() => this.playPhones(), 1000)
+                    setTimeout(() => this.$store.dispatch('startCounter'), 2000)
                 })
             }
         },
@@ -43,4 +44,6 @@ export default {
         z-index: 10
         width: 100vw
         height: 100%
+    header
+        z-index: 20
 </style>

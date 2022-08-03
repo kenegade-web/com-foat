@@ -14,9 +14,9 @@ export default {
 <style lang='sass' scoped>
 .stage-module
     @include flex-center
+    width: 100%
     &.game
         align-items: flex-end
         align-self: flex-start
-        width: 100%
         height: 100%
 </style>
