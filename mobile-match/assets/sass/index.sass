@@ -47,7 +47,17 @@ $x-purple: #683eff
     font-family: 'XfinityBrownWeb Bold Web', sans-serif
     font-size: 2rem
     font-weight: bold
+// animations
+.fade-enter-active
+    transition: opacity 0.25s ease
+    transition-delay: 0.25s
 
+.fade-leave-active
+    transition: opacity 0.25s cubic-bezier(0.3, 0.5, 0.8, 1)
+
+.fade-enter,
+.fade-leave-to
+    opacity: 0
 // button
 button
     width: 100%
@@ -89,3 +99,10 @@ button
     display: none
 svg
     height: 100%
+
+// css variables
+:root
+    --arm1: -125%
+    --arm2: -125%
+    --arm3: -125%
+    --armOpacity: 0

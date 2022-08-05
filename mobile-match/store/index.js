@@ -4,14 +4,17 @@ export const state = () => ({
     data,
     view: 'intro',
     round: 1,
-    question: 0,
-    count: 15,
+    question: 7,
+    correct: [],
+    incorrect: [],
+    count: 30,
+    order: [1,2,3],
 })
 
 export const getters = {
     introData: state => state.data.intro,
     howtoData: state => state.data.howto,
-    questionData: state => state.data.questions[`round-${state.round}`][state.question],
+    questionData: state => state.data.questions[state.question],
 }
 
 export const mutations = {
@@ -33,6 +36,28 @@ export const mutations = {
 
   startCount(state) {
     state.count--
+  },
+
+  setOrder(state) {
+    let order = [1,2,3].sort(() => Math.random() - 0.5)
+    state.order = [0, ...order]
+  },
+
+  setAnswer(state, val) {
+    // if val exists, answer is correct
+    // esle if still time
+    // reset order
+    // else if time is up
+    // answer is wrong
+    if(val) {
+      state.correct = [...state.correct, state.question]
+      // next question
+    } else if(state.count > 0) {
+      this.commit('setOrder')
+    } else {
+      state.incorrect = [...state.incorrect, state.question]
+      // next question
+    }
   }
 
 }

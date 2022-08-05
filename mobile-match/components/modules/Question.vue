@@ -17,6 +17,9 @@ export default {
 <style lang='sass' scoped>
 .question-module
     @include flex-center
+    align-items: flex-start
+    height: 100%
+    padding-top: 1rem
     .question
         width: 100%
         max-width: 68%

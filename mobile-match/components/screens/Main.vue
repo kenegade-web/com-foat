@@ -15,15 +15,17 @@ import { animations } from '@/assets/gsap'
 import { mapState, mapGetters } from 'vuex'
 export default {
     mixins: [animations],
-    mounted() { },
+    mounted() { this.playFade() },
     computed: { ...mapGetters({}), ...mapState(['data', 'view']) },
     watch: {
         view(val) {
+            this.playView()
             if (val === 'game') {
                 this.$nextTick(() => {
                     this.setPhones()
-                    setTimeout(() => this.playPhones(), 1000)
-                    setTimeout(() => this.$store.dispatch('startCounter'), 2000)
+                    this.setQuestion()
+                    this.playPhones()
+                    setTimeout(() => this.$store.dispatch('startCounter'), 3000)
                 })
             }
         },

@@ -6,9 +6,90 @@ howto:
   copy: Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.<br><br>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
   button: Let's Go!
 questions:
-  round-1:
-    - text: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua?
-      options:
-        - Protection for all connected devices
-        - Real-time notifications to manage security risks
-        - Both A & B
+  - text: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua?
+    options:
+      -
+      - Short Answer
+      - Medium Sized Longer Answer
+      - Longer Sized Maybe Too Long Longer Answer
+    correct: 2
+  - text: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua?
+    options:
+      -
+      - Short Answer
+      - Medium Sized Longer Answer
+      - Longer Sized Maybe Too Long Longer Answer
+    correct: 2
+  - text: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua?
+    options:
+      -
+      - Short Answer
+      - Medium Sized Longer Answer
+      - Longer Sized Maybe Too Long Longer Answer
+    correct: 2
+  - text: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua?
+    options:
+      -
+      - Short Answer
+      - Medium Sized Longer Answer
+      - Longer Sized Maybe Too Long Longer Answer
+    correct: 2
+  - text: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua?
+    options:
+      -
+      - Short Answer
+      - Medium Sized Longer Answer
+      - Longer Sized Maybe Too Long Longer Answer
+    correct: 2
+  - text: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua?
+    options:
+      -
+      - Short Answer
+      - Medium Sized Longer Answer
+      - Longer Sized Maybe Too Long Longer Answer
+    correct: 2
+  - text: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua?
+    options:
+      -
+      - Short Answer
+      - Medium Sized Longer Answer
+      - Longer Sized Maybe Too Long Longer Answer
+    correct: 2
+  - text: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua?
+    options:
+      -
+      - Short Answer
+      - Medium Sized Longer Answer
+      - Longer Sized Maybe Too Long Longer Answer
+    correct: 2
+  - text: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua?
+    options:
+      -
+      - Short Answer
+      - Medium Sized Longer Answer
+      - Longer Sized Maybe Too Long Longer Answer
+    correct: 2
+results:
+  win:
+    title: Color The Internet
+    head: Congratulations on a perfect score!   You are truly Unbeatable!
+    head2: Great job! But can you get a perfect score?
+    subhead: Your customers can rest assured they're talking to an Xfinity Internet expert.
+    subhead2: That was a good start, but we know you can do better.  Give it another shot!
+    button: Play Again
+  lose:
+    title: Color The Internet
+    head: Nice Try. You Can Play Again To Get a Better Score!
+    subhead: Try giving your Xfinity Internet knowledge a little boost. Then see if you can color every screen!
+    head2: Not the Result We Were Hoping For.
+    subhead2: It looks like you could use a refresher on Xfinity Internet. Click below to learn more.
+    button: Play Again
+  round1:
+    good:
+    bad:
+  round2:
+    good:
+    bad:
+  round3:
+    good:
+    bad:
