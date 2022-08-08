@@ -1,7 +1,7 @@
 <template lang='pug'>
 .hud-module
     .left
-        .timer(v-if='view === "game"') {{ count }}
+        .timer(v-if='view === "game"') {{ counter }}
     .center
         img.logo(v-if='view === "intro"' src='img/logo.svg')
         h1(v-if='view === "howto"') How to Play
@@ -26,7 +26,7 @@ import { mapState, mapGetters } from 'vuex'
 export default {
     mounted() { },
     computed: {
-        ...mapGetters({}), ...mapState(['view', 'round', 'question', 'correct', 'incorrect', 'count', 'score']),
+        ...mapGetters({}), ...mapState(['view', 'round', 'question', 'correct', 'incorrect', 'counter']),
     },
     methods: {
         meterScore(val) {

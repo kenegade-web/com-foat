@@ -15,8 +15,8 @@ import { animations } from '@/assets/gsap'
 import { mapState, mapGetters } from 'vuex'
 export default {
     mixins: [animations],
-    mounted() { this.playFade() },
-    computed: { ...mapGetters({}), ...mapState(['data', 'view']) },
+    mounted() { this.playFade(), this.$store.commit('setQuestions') },
+    computed: { ...mapGetters({}), ...mapState(['data', 'view', 'play']) },
     watch: {
         view(val) {
             this.playView()
@@ -28,6 +28,34 @@ export default {
                     setTimeout(() => this.$store.dispatch('startCounter'), 3000)
                 })
             }
+        },
+        play(val) {
+            if (val === 'reset') {
+                this.resetPhones()
+                setTimeout(() => {
+                    // smells
+                    this.$el.querySelectorAll('.correct').forEach((el) => {
+                        el.classList.remove('correct')
+                    })
+                    this.$el.querySelectorAll('.incorrect').forEach((el) => {
+                        el.classList.remove('incorrect')
+                    })
+                    this.$el.querySelectorAll('.active').forEach((el) => {
+                        el.classList.remove('active')
+                    })
+                }, 1000)
+            }
+            if (val === 'remove') {
+                this.removePhones()
+                this.$store.commit('setResponse', true)
+
+            }
+            if (val === 'icons') {
+                this.playIcons()
+
+            }
+            this.$store.commit('setPlay', '')
+
         },
     },
     methods: {},

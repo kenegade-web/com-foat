@@ -5,7 +5,8 @@ howto:
   copy: Choose the device with the correct response. If you get a question wrong – the answers will reshuffle before you can guess again. And don’t take too long, because you only have 30 seconds for each question.
   button: Start
 questions:
-  - text: If a current customer with one line of Unlimited data for $45/line/mo. wants to switch to the new plan and does not add a new line, how much will their monthly bill be?
+  - id: 1
+    text: If a current customer with one line of Unlimited data for $45/line/mo. wants to switch to the new plan and does not add a new line, how much will their monthly bill be?
     options:
       -
       - $35
@@ -16,7 +17,8 @@ questions:
       right: Way to go!
       wrong: Actually …
       copy: Their bill for a single line of Xfinity Mobile with Unlimited data would stay $45/line/mo.
-  - text: If a current customer with one line of Unlimited for $45/line/mo. wants to switch to the new plan and add a second line of Unlimited, how much will their monthly bill be?
+  - id: 2
+    text: If a current customer with one line of Unlimited for $45/line/mo. wants to switch to the new plan and add a second line of Unlimited, how much will their monthly bill be?
     options:
       -
       - $60
@@ -27,7 +29,8 @@ questions:
       right: Way to go!
       wrong: Actually …
       copy: The original $45 Unlimited data line converts to 1 $30 Unlimited data line. Monthly bill = $30/line/mo. for 2 Unlimited lines = $60/mo. total.
-  - text: If a current customer with one line of 3GB BTG  for $30/mo. wants to switch to the new plan and adds one line of Unlimited, how much will their monthly bill be?
+  - id: 3
+    text: If a current customer with one line of 3GB BTG  for $30/mo. wants to switch to the new plan and adds one line of Unlimited, how much will their monthly bill be?
     options:
       -
       - $50
@@ -38,7 +41,8 @@ questions:
       right: Way to go!
       wrong: Actually …
       copy: Monthly bill = $30/line/mo. for 1 Unlimited line + $30/mo. for 1 3GB BTG line = $60/mo. total.
-  - text: If a current customer with one line of Unlimited for $45/line/mo. and two lines of 3GB BTG for $30/mo. wants to switch to the new plan and add a line of Unlimited, how much will their monthly bill be?
+  - id: 4
+    text: If a current customer with one line of Unlimited for $45/line/mo. and two lines of 3GB BTG for $30/mo. wants to switch to the new plan and add a line of Unlimited, how much will their monthly bill be?
     options:
       -
       - $70
@@ -49,7 +53,8 @@ questions:
       right: Way to go!
       wrong: Actually …
       copy: The original line of Unlimited changes to $30/mo. with the new plan + the new line of Unlimited for $30/mo. + the $30/mo. BTG plan = $90/mo. total.
-  - text: If a customer has one line of Unlimited data for $45/line/mo. and wants to switch to the new plan to add a tablet, what will their monthly bill amount to?
+  - id: 5
+    text: If a customer has one line of Unlimited data for $45/line/mo. and wants to switch to the new plan to add a tablet, what will their monthly bill amount to?
     options:
       -
       - $50
@@ -60,7 +65,8 @@ questions:
       right: Way to go!
       wrong: Actually …
       copy: The total cost would be $30/mo. for each line of Unlimited which totals $60/mo. Plus the $10/mo. tablet line fee = $70/mo. total.
-  - text: If a new customer wants three lines of Unlimited, how much will their monthly bill be?
+  - id: 6
+    text: If a new customer wants three lines of Unlimited, how much will their monthly bill be?
     options:
       -
       - $90
@@ -71,7 +77,8 @@ questions:
       right: Way to go!
       wrong: Actually …
       copy: Monthly bill = $30/line/mo. for 3 Unlimited lies = $90/mo. total.
-  - text: If a new customer wants two lines of Unlimited and one line of 3GB for $30/mo., how much will their monthly bill be?
+  - id: 7
+    text: If a new customer wants two lines of Unlimited and one line of 3GB for $30/mo., how much will their monthly bill be?
     options:
       -
       - $80
@@ -82,7 +89,8 @@ questions:
       right: Way to go!
       wrong: Actually …
       copy: Monthly bill = $30/line/mo. for 2 Unlimited lines + $30/mo. for 1 BTG line = $90/mo. total.
-  - text: If a new customer wants three lines of Unlimited, and one line of 3GB BTG for $30/mo,, how much will their monthly bill be?
+  - id: 8
+    text: If a new customer wants three lines of Unlimited, and one line of 3GB BTG for $30/mo, how much will their monthly bill be?
     options:
       -
       - $110
@@ -93,7 +101,8 @@ questions:
       right: Way to go!
       wrong: Actually …
       copy: Monthly bill = $90/line/mo. for 3 Unlimited lines + $30/mo. for 1 BTG line = $120/mo. total.
-  - text: If a new customer wants four lines of Unlimited, and one line of 3GB BTG for $30/mo., how much will their monthly bill be?
+  - id: 9
+    text: If a new customer wants four lines of Unlimited, and one line of 3GB BTG for $30/mo., how much will their monthly bill be?
     options:
       -
       - $140
@@ -104,7 +113,8 @@ questions:
       right: Way to go!
       wrong: Actually …
       copy: Monthly bill = $30/line/mo. for 4 Unlimited lines + $30/mo. for 1 BTG line = $150/mo. total.
-  - text: Xfinity is the nation’s best kept _____ secret … that’s worth sharing.
+  - id: 10
+    text: Xfinity is the nation’s best kept _____ secret … that’s worth sharing.
     options:
       -
       - Mobile
@@ -115,7 +125,8 @@ questions:
       right: Way to go!
       wrong: Actually …
       copy: Xfinity is the nation’s best-kept wireless secret! This is the new marketing campaign for Xfinity Mobile’s New Unlimited Pricing.
-  - text: Unlimited data is now as low as ____ per line with two or more lines on Xfinity Mobile, including lines of shared data for the multi-line savings.
+  - id: 11
+    text: Unlimited data is now as low as ____ per line with two or more lines on Xfinity Mobile, including lines of shared data for the multi-line savings.
     options:
       -
       - $25
@@ -126,7 +137,8 @@ questions:
       right: Way to go!
       wrong: Actually …
       copy: For now Unlimited is as low as $30 per line per month starting at two lines with Xfinity Mobile.
-  - text: ____ lines now count toward the new Unlimited multi-line savings.
+  - id: 12
+    text: ____ lines now count toward the new Unlimited multi-line savings.
     options:
       -
       - Smart Watch
@@ -137,7 +149,8 @@ questions:
       right: Way to go!
       wrong: Actually …
       copy: Tablet lines are now treated as another line of shared or unlimited data.
-  - text: With ____ any By the Gig line also counts towards your Unlimited pricing of $30 per line for Unlimited data.
+  - id: 13
+    text: With ____ any By the Gig line also counts towards your Unlimited pricing of $30 per line for Unlimited data.
     options:
       -
       - Multi-line savings
@@ -148,7 +161,8 @@ questions:
       right: Way to go!
       wrong: Actually …
       copy: Multi-line savings for Unlimited lines are activated after the first line and give customers the freedom to combine By the Gig options with Unlimited to get the data plan that works best for them.
-  - text: 'With Xfinity Mobile, nationwide and ultra-wideband 5G is included for: '
+  - id: 14
+    text: 'With Xfinity Mobile, nationwide and ultra-wideband 5G is included for: '
     options:
       -
       - No extra cost
@@ -159,7 +173,8 @@ questions:
       right: Way to go!
       wrong: Actually …
       copy: Powerful nationwide 5G network and millions of secure WiFi hotspots are included at no extra cost.
-  - text: Xfinity Mobile customers ____
+  - id: 15
+    text: Xfinity Mobile customers ____
     options:
       -
       - Must have all lines on either By the Gig or Unlimited dataMust have all lines on same type of plan
@@ -171,7 +186,8 @@ questions:
       wrong: Actually …
       copy: Streaming, browsing, texting – everyone uses their devices differently. Combine By the Gig and Unlimited data so everyone gets just what they need.
 
-  - text: Xfinity Mobile customers can connect to over ___ million secure, Xfinity WiFi hotspots nationwide to save money on data.
+  - id: 16
+    text: Xfinity Mobile customers can connect to over ___ million secure, Xfinity WiFi hotspots nationwide to save money on data.
     options:
       -
       - 12
@@ -182,7 +198,8 @@ questions:
       right: Way to go!
       wrong: Actually …
       copy: Combine the speed of 5G with the power to auto-connect to millions of secure Xfinity WiFi hotspots nationwide.
-  - text: 'Switch any line ____ between Unlimited and By the Gig, so you only pay for what you need:'
+  - id: 17
+    text: 'Switch any line ____ between Unlimited and By the Gig, so you only pay for what you need:'
     options:
       -
       - On the first day of the billing cycle
@@ -193,7 +210,8 @@ questions:
       right: Way to go!
       wrong: Actually …
       copy: Mix and match Unlimited data lines with By the Gig data lines on your account, so heavy data users can use as much data as they want.
-  - text: Shared data starts at just ____ per month.
+  - id: 18
+    text: Shared data starts at just ____ per month.
     options:
       -
       - $15
@@ -204,7 +222,8 @@ questions:
       right: Way to go!
       wrong: Actually …
       copy: For accounts opened after 5/18/20, with By the Gig lines, a minimum $15.00 charge applies 1GB per month, regardless of data usage.
-  - text: Customers can purchase a new phone from Xfinity Mobile, or ____ to save money and only pay for data.
+  - id: 19
+    text: Customers can purchase a new phone from Xfinity Mobile, or ____ to save money and only pay for data.
     options:
       -
       - LOL
@@ -215,7 +234,8 @@ questions:
       right: Way to go!
       wrong: Actually …
       copy: 'Bring Your Own Device (BYOD): keep your phone, upgrade your network – now available in Xfinity Retail locations, SCOE, and at xfinitymobile.com'
-  - text: While most competitors charge a Line Setup Fee of about $30 per line, Xfinity only charges ____.
+  - id: 20
+    text: While most competitors charge a Line Setup Fee of about $30 per line, Xfinity only charges ____.
     options:
       -
       - $26 a line
@@ -228,32 +248,27 @@ questions:
       copy: There is a one-time $10 Line Setup Fee for each new line added to current or new Xfinity Mobile accounts.
 results:
   win:
-    title: Color The Internet
-    head: Congratulations on a perfect score!   You are truly Unbeatable!
-    head2: Great job! But can you get a perfect score?
-    subhead: Your customers can rest assured they're talking to an Xfinity Internet expert.
-    subhead2: That was a good start, but we know you can do better.  Give it another shot!
+    title: You Are a Match Master
+    copy: 'You didn’t miss a single question. With Xfinity Mobile New Unlimited Pricing knowledge like that, you’ll be in charge of Xfinity Mobile: Confidential soon.<br><br>Now be sure to share that wisdom with customers, so they always get the right data for their needs.'
     button: Play Again
   lose:
-    title: Color The Internet
-    head: Nice Try. You Can Play Again To Get a Better Score!
-    subhead: Try giving your Xfinity Internet knowledge a little boost. Then see if you can color every screen!
-    head2: Not the Result We Were Hoping For.
-    subhead2: It looks like you could use a refresher on Xfinity Internet. Click below to learn more.
+    title: You Scored
+    copy: You’re sharp, but not quite Master-level … yet. So why not brush up on your Xfinity Mobile New Unlimited pricing knowledge and try again.<br><br>Remember, the questions can change, so it’s a different quiz every time. Now, go ahead. You got this.
+
     button: Play Again
   response:
     round-1:
-      title:
-      copy:
-      copy2:
-      button:
+      title: Round 1 Complete
+      copy: You must be some kind of machine. You correctly calculated the monthly bill for each of those customers.<br><br>In this round, things get a little harder – you only have 25 seconds to answer each question …
+      copy2: Not quite a perfect score, but you’ve got two rounds to make it up for it.<br><br>In this round, things get a little harder – you only have 25 seconds to answer each question …
+      button: Let's Get Cranking
     round-2:
-      title:
-      copy:
-      copy2:
-      button:
+      title: Round 2 Complete
+      copy: The secret’s out – you know your stuff. With you helping them, customers are sure to get the right plan for the right price.<br><br>For the final round, you only have 20 seconds to answer each question. Good luck …
+      copy2: Looks like we had a misstep there, but you kept moving forward. Keep that momentum going and crush this final round.<br><br>Now for this round, you only have 20 seconds to answer each question. Good luck …
+      button: Bring It On
     round-3:
-      title:
+      title: Round 3 Complete
       copy:
       copy2:
       button:

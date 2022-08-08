@@ -1,17 +1,21 @@
 <template lang='pug'>
 .game-module
+    include ../../assets/pug/index
     .left
-        .answer {{ data.options[order[1]] }}
+        .answer(v-html='answer1' :class='shortClass(answer1)')
         svg(@click='handleAnswer' :data-option='order[1]')
-            use(xlink:href='#device')
+            +device
     .center
-        .answer {{ data.options[order[2]] }}
+        .answer(v-html='answer2' :class='shortClass(answer2)')
         svg(@click='handleAnswer' :data-option='order[2]')
-            use(xlink:href='#device')
+            +device
     .right
-        .answer {{ data.options[order[3]] }}
+        .answer(v-html='answer3' :class='shortClass(answer3)')
         svg(@click='handleAnswer' :data-option='order[3]')
-            use(xlink:href='#device')
+            +device
+    span.response
+        h1(v-html='data.response.right')
+        p(v-html='data.response.copy')
 </template>
 
 <script>
@@ -21,14 +25,28 @@ export default {
         this.$store.commit('setOrder')
     },
     computed: {
-        ...mapGetters({ data: 'questionData' }), ...mapState(['order']),
+        ...mapGetters({ data: 'questionData' }),
+        ...mapState(['order', 'correct', 'incorrect', 'response']),
+        complete() {
+            return [...this.correct, ...this.incorrect]
+        },
+        answer1() { return this.data.options[this.order[1]] },
+        answer2() { return this.data.options[this.order[2]] },
+        answer3() { return this.data.options[this.order[3]] },
     },
     methods: {
         handleAnswer(event) {
             +event.currentTarget.dataset.option === this.data.correct
-                ? (this.$store.commit('setAnswer', true), console.log('correct'))
-                : this.$store.commit('setAnswer')
+                ? (this.$store.commit('setAnswer', true),
+                    event.currentTarget.parentElement.classList.add('correct'))
+                : (this.$store.commit('setAnswer', false),
+                    event.currentTarget.parentElement.classList.add('incorrect'))
+            event.currentTarget.parentElement.classList.add('active')
+
         },
+        shortClass(val) {
+            return val.length < 7 && 'short'
+        }
     }
 }
 </script>
@@ -57,6 +75,8 @@ export default {
             cursor: pointer
             use
                 pointer-events: none
+        #inner
+            transition: 0.25s all ease
     .left:before
         content: url('~static/img/arm-1.svg')
         top: var(--arm1)
@@ -78,4 +98,53 @@ export default {
         white-space: pre-wrap
         max-width: 125px
         pointer-events: none
+        &.short
+            font-size: 1.8rem
+        &:before
+            width: 60%
+            height: auto
+            display: block
+            margin: -30% auto 0 auto
+            opacity: 0
+    .response
+        @include x-font-bold
+        display: flex
+        justify-content: center
+        flex-flow: column
+        align-items: flex-start
+        position: absolute
+        width: 34%
+        left: 40%
+        height: 100%
+        max-height: 300px
+        text-align: left
+        font-size: 1.55rem
+        line-height: 1.25
+        pointer-events: none
+        margin-bottom: 80px
+        h1
+            width: 100%
+            letter-spacing: -0.05rem
+            font-size: 2rem
+            color: $mm-primary
+            text-align: left
+            margin-bottom: 1rem
+    .correct
+        .answer
+            color: transparent
+            height: 0
+            &:before
+                content: url('~static/img/icon-right.svg')
+                opacity: var(--iconOpacity)
+        #inner
+            fill: $mm-right
+    .incorrect
+        .answer
+            color: transparent
+            height: 0
+            &:before
+                content: url('~static/img/icon-wrong.svg')
+                opacity: var(--iconOpacity)
+        #inner
+            fill: $mm-wrong
 </style>

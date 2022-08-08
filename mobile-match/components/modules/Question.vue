@@ -1,14 +1,16 @@
 <template lang='pug'>
-.question-module
-    .question(v-if='view === "game"')
+.question-module(:class='{ response }')
+    .question(v-if='view === "game" && !response')
         p {{ data.text }}
+    button.primary(v-if='view === "game" && response') next
+    
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters({ data: 'questionData' }), ...mapState(['view']),
+        ...mapGetters({ data: 'questionData' }), ...mapState(['view', 'response']),
 
     }
 }
@@ -18,8 +20,11 @@ export default {
 .question-module
     @include flex-center
     align-items: flex-start
+    width: 100%
     height: 100%
     padding-top: 1rem
+    &.response
+        align-items: center
     .question
         width: 100%
         max-width: 68%

@@ -13,7 +13,8 @@ $mm-primary: #683eff
 $mm-secondary: #1f69ff
 $mm-black: #231f20
 $mm-white: #f5f3fd
-
+$mm-right: #31d400
+$mm-wrong: #ff0055
 // xfinty roygbiv
 $x-red: #e6004d
 $x-orange: #ff600a
@@ -21,6 +22,14 @@ $x-yellow: #ffc21c
 $x-green: #00bb5d
 $x-blue: #1f69ff
 $x-purple: #683eff
+
+// css variables
+:root
+    --arm1: -125%
+    --arm2: -125%
+    --arm3: -125%
+    --armOpacity: 0
+    --iconOpacity: 0
 
 // mixins
 @mixin flex-center
@@ -99,10 +108,3 @@ button
     display: none
 svg
     height: 100%
-
-// css variables
-:root
-    --arm1: -125%
-    --arm2: -125%
-    --arm3: -125%
-    --armOpacity: 0
