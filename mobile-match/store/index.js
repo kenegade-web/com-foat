@@ -6,21 +6,24 @@ export const state = () => ({
     play: '',
     round: 1,
     question: 1,
+    answer: false,
     correct: [],
     incorrect: [],
-    result: '',
+    current: false,
+    result: false,
     counter: 30,
     pause: false,
     response: false,
     order: [0,1,2,3],
     random: [],
+    freeze: false,
 })
 
 export const getters = {
     introData: state => state.data.intro,
     howtoData: state => state.data.howto,
     questionData: state => state.data.questions[state.random[state.question]],
-    resultData: state => state.data.results[result],
+    resultData: state => state.data.results,
 }
 
 export const mutations = {
@@ -29,9 +32,34 @@ export const mutations = {
     switch (state.view) {
       case 'intro':
         state.view = 'howto'
+        this.commit('handleFreeze', { val: true, time: 1000 })
         break
       case 'howto':
         state.view = 'game'
+        break
+      case 'game':
+        state.view = 'result'
+        break
+      case 'result':
+        state.view = 'game'
+        state.pause = true
+        this.commit('setCounter', state.round === 3 ? 20 : state.round === 2 ? 25 : 30)
+        break
+      case 'outro':
+        this.commit('setQuestions')
+        state.view = 'game'
+        state.play = ''
+        state.round = 1
+        state.question = 1
+        state.answer = false
+        state.correct = []
+        state.incorrect = []
+        state.current = false
+        state.result = false
+        state.counter = 30
+        state.pause = false
+        state.response = false
+        state.freeze = false
         break
     }
   }, 
@@ -59,10 +87,43 @@ export const mutations = {
     state.random = [0, ...arr] // exclude zero
   },
 
+  setQuestion(state) {
+    const complete = [...state.correct, ...state.incorrect].length
+    state.play = 'next'
+    state.pause = true
+    state.question++
+    state.response = false
+    // check round
+    if(complete === 3) {
+      state.view = 'result'
+      state.result = 'round-1'
+      state.round = 2
+      state.current = false
+      state.correct.length === 3 && (state.current = true)
+    } else if(complete === 6) {
+      state.view = 'result'
+      state.result = 'round-2'
+      state.round = 3
+      state.current = false
+      state.correct.length === 6 && (state.current = true)
+    } else if(complete === 9){
+      state.view = 'outro'
+      state.correct.length === 9 && (state.result = 'win')
+      state.correct.length < 9 && (state.result = 'lose')
+    }
+    // set counter
+    this.commit('setCounter', state.round === 3 ? 20 : state.round === 2 ? 25 : 30)
+    // end of round
+
+  },
+
   setOrder(state) {
     // randomize answer order
     let order = [1,2,3].sort(() => Math.random() - 0.5)
-    state.order = [0, ...order] // exclude zero
+    // if different
+    state.order !== [0, ...order]
+    ? state.order = [0, ...order]
+    : this.commit('setOrder') // smells
   },
 
   setPlay(state, val) {
@@ -71,27 +132,37 @@ export const mutations = {
 
   setAnswer(state, val) {
     state.play = 'icons'
+    state.freeze = true
     if(val) {
       // correct
       state.correct = [...state.correct, state.question]
+      state.answer = true
       state.pause = true
       // play response
       setTimeout(() => this.commit('setPlay', 'remove'), 2000)
     } else if(state.counter > 0) {
-      state.pause = true
+      // state.pause = true
       // reset
       setTimeout(() => this.commit('setPlay', 'reset'), 2000)
-      setTimeout(() => this.commit('setOrder'), 3000)
-      setTimeout(() => this.commit('setPause', false), 5000)
-      
+      setTimeout(() => this.commit('setOrder'), 2500)
 
     } else {
       // incorrect
       state.incorrect = [...state.incorrect, state.question]
+      state.answer = false
       // play response
       setTimeout(() => this.commit('setPlay', 'remove'), 2000)
     }
-  }
+  },
+
+  setFreeze(state, val) {
+    state.freeze = val
+  },
+
+  handleFreeze(state, { val, time }) {
+    state.freeze = val
+    setTimeout(() => this.commit('setFreeze', !val), time)
+},
 
 }
 

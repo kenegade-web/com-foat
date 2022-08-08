@@ -48,9 +48,12 @@ playFade() {
 },
 
 setPhones() {
+    gsap.set('html', {'--armOpacity': 1})
+    gsap.set('html', {'--arm1': '-125%'})
+    gsap.set('html', {'--arm2': '-125%'})
+    gsap.set('html', {'--arm3': '-125%'})
     gsap.set('.game-module > div', {y: '-100vh'})
     gsap.set('.question-module .question', {y: '100%', opacity: 0})
-    gsap.set('html', {'--armOpacity': 1})
     gsap.set('.game-module .response', {opacity: 0, y: '-25%'})
 },
 
@@ -66,13 +69,29 @@ playPhones() {
 
 resetPhones() {
     const tl = gsap.timeline({onComplete: () => this.playPhones()})
-    tl.to('.game-module > div', {opacity: 0, duration: 0.25})
+    tl.to('.game-module > div', {opacity: 0, duration: 0.5})
+      .to('.game-module > div', {y: '-100vh', opacity: 1, duration: 0})
+      .to('html', {'--arm1': '-125%', duration: 0}, '<')
+      .to('html', {'--arm2': '-125%', duration: 0}, '<')
+      .to('html', {'--arm3': '-125%', duration: 0}, '<')
+      .to('html', {'--armOpacity': 1, duration: 0}, '<')
+      .to('.question-module .question', {y: 0, opacity: 0.5, duration: 0.25}, '<')
+      .to('.game-module .response', {opacity: 0, duration: 0.25}, '<')
+      .to('.active', {x: 0, duration: 0}, '<')
+      .to('html', {'--iconOpacity': 0, duration: 0}, '<')
+},
+
+nextPhones() {
+    const tl = gsap.timeline({onComplete: () => this.playPhones()})
+    tl.to('.game-module > div', {opacity: 0, duration: 0.5})
       .to('.game-module > div', {y: '-100vh', opacity: 1, duration: 0})
       .to('html', {'--arm1': '-125%', duration: 0}, '<')
       .to('html', {'--arm2': '-125%', duration: 0}, '<')
       .to('html', {'--arm3': '-125%', duration: 0}, '<')
       .to('html', {'--armOpacity': 1, duration: 0}, '<')
       .to('.question-module .question', {y: '100%', opacity: 0, duration: 0}, '<')
+      .to('.game-module .response', {opacity: 0, duration: 0}, '<')
+      .to('.active', {x: 0, duration: 0}, '<')
       .to('html', {'--iconOpacity': 0, duration: 0}, '<')
 },
 
@@ -86,7 +105,7 @@ removePhones() {
                 ? '-110%' : '-10%', duration: 1, ease: 'circ.out'
             })
       .to('.question-module .question', {y: '100%', opacity: 0, duration: 1}, '<')
-      .to('.game-module .response', {y: 0, opacity: 1, duration: 1}, '<+0.5')
+      .to('.game-module .response', {y: 0, opacity: 1, duration: 1})
 
     //   .to(['.game-module .left', '.game-module .center', '.game-module .right'], {y: '-100vh', opacity: 1, duration: 0})
     //   .to('html', {'--arm1': '-125%', duration: 0}, '<')
@@ -96,8 +115,22 @@ removePhones() {
     //   .to('.question-module .question', {y: '100%', opacity: 0, duration: 0}, '<')
 },
 
+clearClasses() {
+    setTimeout(() => {
+        // smells
+        this.$el.querySelectorAll('.correct').forEach((el) => {
+            el.classList.remove('correct')
+        })
+        this.$el.querySelectorAll('.incorrect').forEach((el) => {
+            el.classList.remove('incorrect')
+        })
+        this.$el.querySelectorAll('.active').forEach((el) => {
+            el.classList.remove('active')
+        })
+    }, 1000)
+},
+
 playIcons() {
-    console.log('ok')
     gsap.to('html', {'--iconOpacity': 1, duration: 0.25, delay: 0.25})
 },
 

@@ -2,7 +2,7 @@
 .question-module(:class='{ response }')
     .question(v-if='view === "game" && !response')
         p {{ data.text }}
-    button.primary(v-if='view === "game" && response') next
+    button.primary(@click='handleNext' v-if='view === "game" && response') next question
     
 </template>
 
@@ -12,6 +12,11 @@ export default {
     computed: {
         ...mapGetters({ data: 'questionData' }), ...mapState(['view', 'response']),
 
+    },
+    methods: {
+        handleNext() {
+            this.$store.commit('setQuestion')
+        }
     }
 }
 </script>
@@ -28,6 +33,7 @@ export default {
     .question
         width: 100%
         max-width: 68%
+        opacity: 0
         @media (max-width: 980px)
             max-width: 94%
         p

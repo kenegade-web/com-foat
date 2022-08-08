@@ -70,7 +70,7 @@ $x-purple: #683eff
 // button
 button
     width: 100%
-    max-width: 270px
+    max-width: 300px
     background: $mm-white
     margin: 0.15rem
     padding: 0.85rem 0.25rem 0.65rem 0.25rem
@@ -78,7 +78,7 @@ button
     border-radius: 8px
     @include x-font
     font-size: 1.5rem
-    letter-spacing: 0.075em
+    letter-spacing: 0.06rem
     text-transform: uppercase
     color: $mm-secondary
     transition: border 0.25s ease, background 0.25s ease
@@ -104,6 +104,8 @@ button
             background: $mm-white
 
 // helpers
+.freeze
+    pointer-events: none
 .x
     display: none
 svg

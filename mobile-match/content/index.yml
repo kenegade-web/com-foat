@@ -254,21 +254,14 @@ results:
   lose:
     title: You Scored
     copy: You’re sharp, but not quite Master-level … yet. So why not brush up on your Xfinity Mobile New Unlimited pricing knowledge and try again.<br><br>Remember, the questions can change, so it’s a different quiz every time. Now, go ahead. You got this.
-
     button: Play Again
-  response:
-    round-1:
-      title: Round 1 Complete
-      copy: You must be some kind of machine. You correctly calculated the monthly bill for each of those customers.<br><br>In this round, things get a little harder – you only have 25 seconds to answer each question …
-      copy2: Not quite a perfect score, but you’ve got two rounds to make it up for it.<br><br>In this round, things get a little harder – you only have 25 seconds to answer each question …
-      button: Let's Get Cranking
-    round-2:
-      title: Round 2 Complete
-      copy: The secret’s out – you know your stuff. With you helping them, customers are sure to get the right plan for the right price.<br><br>For the final round, you only have 20 seconds to answer each question. Good luck …
-      copy2: Looks like we had a misstep there, but you kept moving forward. Keep that momentum going and crush this final round.<br><br>Now for this round, you only have 20 seconds to answer each question. Good luck …
-      button: Bring It On
-    round-3:
-      title: Round 3 Complete
-      copy:
-      copy2:
-      button:
+  round-1:
+    title: Round 1 Complete
+    copy: Not quite a perfect score, but you’ve got two rounds to make it up for it.<br><br>In this round, things get a little harder – you only have 25 seconds to answer each question …
+    copy2: You must be some kind of machine. You correctly calculated the monthly bill for each of those customers.<br><br>In this round, things get a little harder – you only have 25 seconds to answer each question …
+    button: Let's Get Cranking
+  round-2:
+    title: Round 2 Complete
+    copy: Looks like we had a misstep there, but you kept moving forward. Keep that momentum going and crush this final round.<br><br>Now for this round, you only have 20 seconds to answer each question. Good luck …
+    copy2: The secret’s out – you know your stuff. With you helping them, customers are sure to get the right plan for the right price.<br><br>For the final round, you only have 20 seconds to answer each question. Good luck …
+    button: Bring It On

@@ -1,20 +1,21 @@
 <template lang='pug'>
-.game-module
+.game-module(:class='{ freeze }')
     include ../../assets/pug/index
     .left
-        .answer(v-html='answer1' :class='shortClass(answer1)')
+        .answer(v-html='answer1' :class='lengthClass')
         svg(@click='handleAnswer' :data-option='order[1]')
             +device
     .center
-        .answer(v-html='answer2' :class='shortClass(answer2)')
+        .answer(v-html='answer2' :class='lengthClass')
         svg(@click='handleAnswer' :data-option='order[2]')
             +device
     .right
-        .answer(v-html='answer3' :class='shortClass(answer3)')
+        .answer(v-html='answer3' :class='lengthClass')
         svg(@click='handleAnswer' :data-option='order[3]')
             +device
-    span.response
-        h1(v-html='data.response.right')
+    span.response(v-show='response')
+        h1(v-if='answer' v-html='data.response.right')
+        h1(v-else v-html='data.response.wrong')
         p(v-html='data.response.copy')
 </template>
 
@@ -26,13 +27,22 @@ export default {
     },
     computed: {
         ...mapGetters({ data: 'questionData' }),
-        ...mapState(['order', 'correct', 'incorrect', 'response']),
-        complete() {
-            return [...this.correct, ...this.incorrect]
-        },
+        ...mapState(['order', 'answer', 'response', 'freeze']),
         answer1() { return this.data.options[this.order[1]] },
         answer2() { return this.data.options[this.order[2]] },
         answer3() { return this.data.options[this.order[3]] },
+        lengthClass() {
+            if (this.answer1.length < 7
+                && this.answer2.length < 7
+                && this.answer3.length < 7) {
+                return 'short'
+            }
+            if (this.answer1.length > 80
+                || this.answer2.length > 80
+                || this.answer3.length > 80) {
+                return 'long'
+            }
+        }
     },
     methods: {
         handleAnswer(event) {
@@ -42,11 +52,8 @@ export default {
                 : (this.$store.commit('setAnswer', false),
                     event.currentTarget.parentElement.classList.add('incorrect'))
             event.currentTarget.parentElement.classList.add('active')
-
         },
-        shortClass(val) {
-            return val.length < 7 && 'short'
-        }
+
     }
 }
 </script>
@@ -66,6 +73,7 @@ export default {
         margin-bottom: 80px
         height: 100%
     .left, .center, .right
+        z-index: 1
         &:before
             position: absolute
             display: block
@@ -73,33 +81,36 @@ export default {
             top: -85%
         svg
             cursor: pointer
+            &:hover > #inner
+                fill: darken($mm-secondary, 5%)
             use
                 pointer-events: none
         #inner
             transition: 0.25s all ease
     .left:before
-        content: url('~static/img/arm-1.svg')
+        content: url('~static/img/arm.svg')
         top: var(--arm1)
         opacity: var(--armOpacity)
     .center:before
-        content: url('~static/img/arm-2.svg')
+        content: url('~static/img/arm.svg')
         top: var(--arm2)
         opacity: var(--armOpacity)
     .right:before
-        content: url('~static/img/arm-3.svg')
+        content: url('~static/img/arm.svg')
         top: var(--arm3)
         opacity: var(--armOpacity)
     .answer
         position: absolute
         width: 100%
-        line-height: 1.15
+        line-height: 1.1
         color: white
         font-size: 1.3rem
-        white-space: pre-wrap
         max-width: 125px
         pointer-events: none
         &.short
             font-size: 1.8rem
+        &.long
+            font-size: 1.2rem
         &:before
             width: 60%
             height: auto
@@ -119,13 +130,14 @@ export default {
         max-height: 300px
         text-align: left
         font-size: 1.55rem
-        line-height: 1.25
+        line-height: 1.15
         pointer-events: none
         margin-bottom: 80px
+        opacity: 0
         h1
             width: 100%
             letter-spacing: -0.05rem
-            font-size: 2rem
+            font-size: 2.2rem
             color: $mm-primary
             text-align: left
             margin-bottom: 1rem

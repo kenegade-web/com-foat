@@ -3,7 +3,7 @@
     .left
         .timer(v-if='view === "game"') {{ counter }}
     .center
-        img.logo(v-if='view === "intro"' src='img/logo.svg')
+        img.logo(v-if='view === "intro" || view === "outro"' src='img/logo.svg')
         h1(v-if='view === "howto"') How to Play
         h1(v-if='view === "game"') Round {{ round }}
     .right

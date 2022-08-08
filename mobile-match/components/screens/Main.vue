@@ -4,7 +4,8 @@ main.main-screen
     header
         ModulesHud
     section
-        ModulesStage
+        ModulesModal(v-if='view !== "game"')
+        ModulesGame(v-else)
     footer
         ModulesQuestion
     ModulesBackground
@@ -16,34 +17,27 @@ import { mapState, mapGetters } from 'vuex'
 export default {
     mixins: [animations],
     mounted() { this.playFade(), this.$store.commit('setQuestions') },
-    computed: { ...mapGetters({}), ...mapState(['data', 'view', 'play']) },
+    computed: { ...mapGetters({}), ...mapState(['data', 'view', 'play', 'freeze', 'round']) },
     watch: {
         view(val) {
             this.playView()
             if (val === 'game') {
+                this.$store.commit('handleFreeze', { val: true, time: 3000 })
                 this.$nextTick(() => {
                     this.setPhones()
                     this.setQuestion()
                     this.playPhones()
-                    setTimeout(() => this.$store.dispatch('startCounter'), 3000)
+                    this.round === 1
+                        ? setTimeout(() => this.$store.dispatch('startCounter'), 3000)
+                        : setTimeout(() => this.$store.commit('setPause', false), 3000)
                 })
             }
         },
         play(val) {
             if (val === 'reset') {
+                this.$store.commit('handleFreeze', { val: true, time: 3000 })
                 this.resetPhones()
-                setTimeout(() => {
-                    // smells
-                    this.$el.querySelectorAll('.correct').forEach((el) => {
-                        el.classList.remove('correct')
-                    })
-                    this.$el.querySelectorAll('.incorrect').forEach((el) => {
-                        el.classList.remove('incorrect')
-                    })
-                    this.$el.querySelectorAll('.active').forEach((el) => {
-                        el.classList.remove('active')
-                    })
-                }, 1000)
+                this.clearClasses()
             }
             if (val === 'remove') {
                 this.removePhones()
@@ -53,6 +47,15 @@ export default {
             if (val === 'icons') {
                 this.playIcons()
 
+
+            }
+            if (val === 'next') {
+                this.$nextTick(() => {
+                    this.nextPhones()
+                    this.clearClasses()
+                    setTimeout(() => this.$store.commit('setPause', false), 3000)
+                    this.$store.commit('handleFreeze', { val: true, time: 3000 })
+                })
             }
             this.$store.commit('setPlay', '')
 

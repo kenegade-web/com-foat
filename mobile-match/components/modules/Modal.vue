@@ -1,8 +1,11 @@
 <template lang='pug'>
-.modal-module 
-    header
+.modal-module(:class='{ freeze }')
+    header(:class='view')
+        h1(v-if='view === "outro"' v-html='`${data.title} ${correct.length} out of 9`')
+        h1(v-if='view === "result"' v-html='data.title')
     section
-        p(v-html='data.copy')
+        p(v-if='view === "result" && current' v-html='data.copy2')
+        p(v-else v-html='data.copy')
     footer
         button.primary(@click='handleView' v-html='data.button')
         
@@ -12,11 +15,19 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters(['introData', 'howtoData']), ...mapState(['view']),
+        ...mapGetters(['introData', 'howtoData', 'resultData']), ...mapState(['view', 'freeze', 'result', 'correct', 'current']),
         data() {
-            return this.view === 'intro'
-                ? this.introData
-                : this.howtoData
+            return (
+                this.view === 'intro'
+                    ? this.introData
+                    : this.view === 'howto'
+                        ? this.howtoData
+                        : this.view === 'result'
+                            ? this.resultData[this.result]
+                            : this.view === 'outro'
+                                ? this.resultData[this.result]
+                                : null
+            )
         }
     },
     methods: {
@@ -40,15 +51,28 @@ export default {
         max-width: 94%
     header, section, footer
         @include flex-center
+        @include x-font-bold
     header
         min-height: 50px
+        &.result, &.outro
+            min-height: auto
+        h1
+            letter-spacing: -0.05rem
+            font-size: 2.2rem
+            color: $mm-primary
+            text-align: left
+            text-transform: uppercase
+            margin-top: 1.5rem
     section
         p
-            font-size: 1.5rem
+            font-size: 1.55rem
             line-height: 1.25
             text-align: left
             max-width: 84%
     footer
         min-height: 125px
+        // button
+        //     max-width: 310px
+        //     letter-spacing: 0.06rem
 
 </style>
