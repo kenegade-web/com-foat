@@ -106,6 +106,7 @@ export default {
         color: white
         font-size: 1.3rem
         max-width: 125px
+        font-weight: 100
         pointer-events: none
         &.short
             font-size: 1.8rem

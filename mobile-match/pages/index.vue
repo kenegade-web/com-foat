@@ -1,5 +1,7 @@
 <template lang='pug'>
-ScreensMain
+div
+  ModulesPhoneRotationMessage
+  ScreensMain
 </template>
 
 <style lang='sass'>
