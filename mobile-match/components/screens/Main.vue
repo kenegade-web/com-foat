@@ -17,7 +17,7 @@ import { mapState, mapGetters } from 'vuex'
 export default {
     mixins: [animations],
     mounted() { this.playFade(), this.$store.commit('setQuestions') },
-    computed: { ...mapGetters({}), ...mapState(['data', 'view', 'play', 'freeze', 'round', 'restart']) },
+    computed: { ...mapGetters({}), ...mapState(['data', 'view', 'play', 'freeze', 'round', 'counter', 'active', 'restart']) },
     watch: {
         view(val) {
             this.playView()
@@ -32,6 +32,20 @@ export default {
                         : setTimeout(() => this.$store.commit('setPause', false), 3000)
                 })
             }
+            if (this.view === 'intro' || this.view === 'howto') {
+                this.$store.commit('handleFreeze', { val: true, time: 1000 })
+
+            }
+        },
+        counter(val) {
+            val === 0 && !this.active && setTimeout(() => {
+                this.addClasses()
+                this.playIcons()
+                this.removePhones()
+                this.$store.commit('timesUp')
+                this.$store.commit('setResponse', true)
+            }, 1000)
+
         },
         play(val) {
             if (val === 'reset') {
@@ -42,7 +56,6 @@ export default {
             if (val === 'remove') {
                 this.removePhones()
                 this.$store.commit('setResponse', true)
-
             }
             if (val === 'icons') {
                 this.playIcons()
@@ -59,7 +72,7 @@ export default {
             }
             this.$store.commit('setPlay', '')
 
-        },
+        }
     },
     methods: {},
 }

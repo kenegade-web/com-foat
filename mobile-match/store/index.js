@@ -10,8 +10,9 @@ export const state = () => ({
     correct: [],
     incorrect: [],
     current: false,
+    active: false,
     result: false,
-    counter: 30,
+    counter: 20,
     pause: false,
     response: false,
     order: [0,1,2,3],
@@ -33,7 +34,6 @@ export const mutations = {
     switch (state.view) {
       case 'intro':
         state.view = 'howto'
-        this.commit('handleFreeze', { val: true, time: 1000 })
         break
       case 'howto':
         state.view = 'game'
@@ -44,7 +44,7 @@ export const mutations = {
       case 'result':
         state.view = 'game'
         state.pause = true
-        this.commit('setCounter', state.round === 3 ? 20 : state.round === 2 ? 25 : 30)
+        this.commit('setCounter', state.round === 3 ? 10 : state.round === 2 ? 15 : 20)
         break
       case 'outro':
         this.commit('setQuestions')
@@ -57,7 +57,7 @@ export const mutations = {
         state.incorrect = []
         state.current = false
         state.result = false
-        state.counter = 30
+        state.counter = 20
         state.pause = true
         state.response = false
         state.freeze = false
@@ -77,16 +77,27 @@ export const mutations = {
 
   setResponse(state, val) {
     state.response = val
+    val && this.commit('handleFreeze', {val: true, time: 2000})
   },
 
   setPause(state, val) {
     state.pause = val
   },
 
+  timesUp(state) {
+    state.incorrect = [...state.incorrect, state.question]
+    state.answer = false
+  },
+
   setQuestions(state) {
     // randomize questions
-    let arr = [...Array(20).keys()].map(i => i + 1).sort(() => Math.random() - 0.5).slice(0,15)
-    state.random = [0, ...arr] // exclude zero
+    // let arr = [...Array(20).keys()].map(i => i + 1).sort(() => Math.random() - 0.5).slice(0,15)
+    // state.random = [0, ...arr]
+    // 3 from each round
+    let arr1 = [...Array(5).keys()].map(i => i + 1).sort(() => Math.random() - 0.5).slice(0,3)
+    let arr2 = [...Array(5).keys()].map(i => (i+6) + 1).sort(() => Math.random() - 0.5).slice(0,3)
+    let arr3 = [...Array(10).keys()].map(i => (i+11) + 1).sort(() => Math.random() - 0.5).slice(0,3)
+    state.random = [0, ...arr1, ...arr2, ...arr3]
   },
 
   setQuestion(state) {
@@ -95,6 +106,7 @@ export const mutations = {
     state.pause = true
     state.question++
     state.response = false
+    state.active = false
     // check round
     if(complete === 3) {
       state.view = 'result'
@@ -114,7 +126,7 @@ export const mutations = {
       state.correct.length < 9 && (state.result = 'lose')
     }
     // set counter
-    this.commit('setCounter', state.round === 3 ? 20 : state.round === 2 ? 25 : 30)
+    this.commit('setCounter', state.round === 3 ? 10 : state.round === 2 ? 15 : 20)
     // end of round
 
   },
@@ -135,6 +147,7 @@ export const mutations = {
   setAnswer(state, val) {
     state.play = 'icons'
     state.freeze = true
+    state.active = true
     if(val) {
       // correct
       state.correct = [...state.correct, state.question]
@@ -142,7 +155,7 @@ export const mutations = {
       state.pause = true
       // play response
       setTimeout(() => this.commit('setPlay', 'remove'), 2000)
-    } else if(state.counter > 0) {
+    } else if(state.counter > 3) {
       // state.pause = true
       // reset
       setTimeout(() => this.commit('setPlay', 'reset'), 2000)

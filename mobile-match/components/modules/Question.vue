@@ -1,5 +1,5 @@
 <template lang='pug'>
-.question-module(:class='{ response }')
+.question-module(:class='[{ response }, { freeze }]')
     .question(v-if='view === "game" && !response')
         p {{ data.text }}
     button.primary(@click='handleNext' v-if='view === "game" && response') next question
@@ -10,7 +10,7 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters({ data: 'questionData' }), ...mapState(['view', 'response']),
+        ...mapGetters({ data: 'questionData' }), ...mapState(['view', 'response', 'freeze']),
 
     },
     methods: {

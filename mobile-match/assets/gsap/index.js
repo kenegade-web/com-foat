@@ -75,7 +75,6 @@ resetPhones() {
       .to('html', {'--arm2': '-125%', duration: 0}, '<')
       .to('html', {'--arm3': '-125%', duration: 0}, '<')
       .to('html', {'--armOpacity': 1, duration: 0}, '<')
-      .to('.question-module .question', {y: 0, opacity: 0.5, duration: 0.25}, '<')
       .to('.game-module .response', {opacity: 0, duration: 0.25}, '<')
       .to('.active', {x: 0, duration: 0}, '<')
       .to('html', {'--iconOpacity': 0, duration: 0}, '<')
@@ -128,6 +127,12 @@ clearClasses() {
             el.classList.remove('active')
         })
     }, 1000)
+},
+
+addClasses() {
+    this.$el.querySelectorAll('.game-module .left').forEach((el) => {
+        el.classList.add('active', 'incorrect')
+    })
 },
 
 playIcons() {

@@ -43,7 +43,7 @@ export default {
 .modal-module
     display: grid
     grid-template-rows: 0.25fr 2fr 1fr
-    background: white
+    background: rgb(255 255 255 / 65%)
     border: 4px solid $mm-primary
     border-radius: 22px
     max-width: 68%

@@ -70,7 +70,7 @@ export default {
         align-items: center
         max-height: 300px
         max-width: 270px
-        margin-bottom: 80px
+        margin-bottom: 92px
         height: 100%
     .left, .center, .right
         z-index: 1
@@ -159,4 +159,6 @@ export default {
                 opacity: var(--iconOpacity)
         #inner
             fill: $mm-wrong
+    .active svg
+        pointer-events: none
 </style>
