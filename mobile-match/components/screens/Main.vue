@@ -27,7 +27,7 @@ export default {
                     this.setPhones()
                     this.setQuestion()
                     this.playPhones()
-                    this.round === 1
+                    this.round === 1 && !this.restart
                         ? setTimeout(() => this.$store.dispatch('startCounter'), 3000)
                         : setTimeout(() => this.$store.commit('setPause', false), 3000)
                 })

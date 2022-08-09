@@ -17,6 +17,7 @@ export const state = () => ({
     order: [0,1,2,3],
     random: [],
     freeze: false,
+    restart: ''
 })
 
 export const getters = {
@@ -57,9 +58,10 @@ export const mutations = {
         state.current = false
         state.result = false
         state.counter = 30
-        state.pause = false
+        state.pause = true
         state.response = false
         state.freeze = false
+        state.restart = true
         break
     }
   }, 

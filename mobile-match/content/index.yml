@@ -177,8 +177,8 @@ questions:
     text: Xfinity Mobile customers ____
     options:
       -
-      - Must have all lines on either By the Gig or Unlimited dataMust have all lines on same type of plan
-      - Can only change their dataMust change  plans on the 1st day of the billing cyclethe month
+      - Must have all lines on same type of plan
+      - Must change plans on the 1st day of the month
       - Can mix + match lines on same account
     correct: 3
     response:
