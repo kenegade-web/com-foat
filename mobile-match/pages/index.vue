@@ -1,6 +1,15 @@
 <template lang='pug'>
-ScreensMain
+div
+    ModulesPhoneRotationMessage
+    ScreensMain
 </template>
+
+<script>
+export default {
+    middleware: ['password-protect']
+}
+</script>
+
 
 <style lang='sass'>
 body, html
