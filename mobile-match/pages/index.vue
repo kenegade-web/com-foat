@@ -1,12 +1,12 @@
 <template lang='pug'>
 div
-    ModulesPhoneRotationMessage
-    ScreensMain
+  ModulesPhoneRotationMessage
+  ScreensMain
 </template>
 
 <script>
 export default {
-    middleware: ['password-protect']
+  middleware: ['password-protect']
 }
 </script>
 
