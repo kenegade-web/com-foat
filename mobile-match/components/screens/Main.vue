@@ -17,7 +17,7 @@ import { mapState, mapGetters } from 'vuex'
 export default {
     mixins: [animations],
     mounted() { this.playFade(), this.$store.commit('setQuestions') },
-    computed: { ...mapGetters({}), ...mapState(['data', 'view', 'play', 'freeze', 'round']) },
+    computed: { ...mapGetters({}), ...mapState(['data', 'view', 'play', 'freeze', 'round', 'restart']) },
     watch: {
         view(val) {
             this.playView()

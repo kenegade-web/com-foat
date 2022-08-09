@@ -7,7 +7,7 @@ export const state = () => ({
     round: 1,
     question: 1,
     answer: false,
-    correct: [],
+    correct: [1,2,3,4,5,6,7,8],
     incorrect: [],
     current: false,
     result: false,
