@@ -76,7 +76,7 @@ questions:
     response:
       right: Way to go!
       wrong: Actually …
-      copy: Monthly bill = $30/line/mo. for 3 Unlimited lies = $90/mo. total.
+      copy: Monthly bill = $30/line/mo. for 3 Unlimited lines = $90/mo. total.
   - id: 7
     text: If a new customer wants two lines of Unlimited and one line of 3GB for $30/mo., how much will their monthly bill be?
     options:
