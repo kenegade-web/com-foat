@@ -38,13 +38,18 @@ export default {
             }
         },
         counter(val) {
-            val === 0 && !this.active && setTimeout(() => {
-                this.addClasses()
-                this.playIcons()
-                this.removePhones()
-                this.$store.commit('timesUp')
-                this.$store.commit('setResponse', true)
-            }, 1000)
+            if (val === 0 && !this.active) {
+                setTimeout(() => {
+                    this.addClasses()
+                    this.playIcons()
+                    this.removePhones()
+                    this.$store.commit('timesUp')
+                    this.$store.commit('setResponse', true)
+                }, 1000)
+            }
+            if (val < 1) {
+                this.$store.commit('setFreeze', true)
+            }
 
         },
         play(val) {
