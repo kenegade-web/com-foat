@@ -12,7 +12,7 @@ export const state = () => ({
     current: false,
     active: false,
     result: false,
-    counter: 20,
+    counter: 25,
     pause: false,
     response: false,
     order: [0,1,2,3],
@@ -44,7 +44,7 @@ export const mutations = {
       case 'result':
         state.view = 'game'
         state.pause = true
-        this.commit('setCounter', state.round === 3 ? 10 : state.round === 2 ? 15 : 20)
+        this.commit('setCounter', state.round === 3 ? 15 : state.round === 2 ? 20 : 25)
         break
       case 'outro':
         this.commit('setQuestions')
@@ -130,7 +130,7 @@ export const mutations = {
       state.correct.length < 9 && (state.result = 'lose')
     }
     // set counter
-    this.commit('setCounter', state.round === 3 ? 10 : state.round === 2 ? 15 : 20)
+    this.commit('setCounter', state.round === 3 ? 15 : state.round === 2 ? 20 : 25)
     // end of round
 
   },

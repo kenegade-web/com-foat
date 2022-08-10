@@ -14,6 +14,9 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
+    mounted() {
+        setTimeout(() => this.$store.commit('setFreeze', false), 1000)
+    },
     computed: {
         ...mapGetters(['introData', 'howtoData', 'resultData']), ...mapState(['view', 'freeze', 'result', 'correct', 'current']),
         data() {

@@ -23,7 +23,7 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     mounted() {
-        this.$store.commit('setOrder')
+        this.$nextTick(() => this.$store.commit('setOrder'))
     },
     computed: {
         ...mapGetters({ data: 'questionData' }),
