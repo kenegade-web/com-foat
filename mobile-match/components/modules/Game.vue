@@ -54,6 +54,13 @@ export default {
             event.currentTarget.parentElement.classList.add('active')
         },
 
+        handleAudio(mode, id) {
+                console.log('mode:' + mode + '; id: ' + id)
+                this.$store.dispatch('audio/handleAudio', {
+                    mode: mode,
+                    audioId: id,
+                })
+        },
     }
 }
 </script>

@@ -8,6 +8,7 @@ main.main-screen
         ModulesGame(v-else)
     footer
         ModulesQuestion
+    ModulesAudioModule
     ModulesBackground
 </template>
 
@@ -26,7 +27,8 @@ export default {
                 this.$nextTick(() => {
                     this.setPhones()
                     this.setQuestion()
-                    this.playPhones()
+                  this.playPhones()
+                    this.handleAudio('play', 'fly_in')
                     this.round === 1 && !this.restart
                         ? setTimeout(() => this.$store.dispatch('startCounter'), 3000)
                         : setTimeout(() => this.$store.commit('setPause', false), 3000)
@@ -79,7 +81,15 @@ export default {
 
         }
     },
-    methods: {},
+  methods: {
+    handleAudio(mode, id) {
+            console.log('mode:' + mode + '; id: ' + id)
+            this.$store.dispatch('audio/handleAudio', {
+                mode: mode,
+                audioId: id,
+            })
+    },
+  },
 }
 </script>
 

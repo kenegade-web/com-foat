@@ -40,6 +40,13 @@ export default {
         currentClass(val) {
             return val === this.question && 'current'
         },
+		handleAudio(mode, id) {
+            console.log('mode:' + mode + '; id: ' + id)
+            this.$store.dispatch('audio/handleAudio', {
+                mode: mode,
+                audioId: id,
+            })
+        },
     }
 }
 </script>

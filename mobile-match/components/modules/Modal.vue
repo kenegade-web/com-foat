@@ -8,7 +8,7 @@
         p(v-else v-html='data.copy')
     footer
         button.primary(@click='handleView' v-html='data.button')
-        
+
 </template>
 
 <script>
@@ -31,9 +31,16 @@ export default {
         }
     },
     methods: {
-        handleView() {
-            this.$store.commit('setView')
-        }
+      handleView() {
+        this.$store.commit('setView')
+        this.handleAudio('play', 'button_click')
+      },
+      handleAudio(mode, id) {
+        this.$store.dispatch('audio/handleAudio', {
+            mode: mode,
+            audioId: id,
+        })
+      },
     }
 
 }
