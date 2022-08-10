@@ -18,7 +18,25 @@ export const state = () => ({
     order: [0,1,2,3],
     random: [],
     freeze: false,
-    restart: ''
+    restart: '',
+    gaData: {
+      event: 'QuestionAnswered',
+      category: '',
+      question: '',
+      choice: '',
+      value: 0,
+      textvalue: ''
+  },
+  gaStart: {
+      event: "GameStart",
+      gameId: "Mobile Match"
+  },
+  gaResult: {
+      event: "GameEnd",
+      gameId: "Mobile Match",
+      numCorrect: "",
+      winLose: 0
+  }
 })
 
 export const getters = {
@@ -182,6 +200,28 @@ export const mutations = {
     state.freeze = val
     setTimeout(() => this.commit('setFreeze', !val), time)
 },
+
+GA_DATASET(state, payload) {
+  state.gaData.category = 'Mobile Match | ' + 'Round ' + state.round
+  state.gaData.question = payload.question
+  state.gaData.choice = payload.choice
+  state.gaData.value = payload.value
+  state.gaData.textvalue = payload.textvalue
+  window.dataLayer.push(state.gaData)
+},
+DATAPUSH(state) {
+  // console.log(state.gaData)
+  window.dataLayer.push(state.gaData)
+      // xurealEX.gameEventQuestion(state.gaData.question, state.gaData.choice, state.gaData.textvalue);
+},
+GA_RESULTSET(state) {
+  state.gaResult.numCorrect = state.currentScore
+  state.currentScore > 8 ? state.gaResult.winLose = 1 : state.gaResult.winLose = 0
+},
+GA_STARTENDDATAPUSH(state, val) {
+  console.log('GA: ' + val)
+  val == 'start' ? window.dataLayer.push(state.gaStart) : window.dataLayer.push(state.gaResult)
+}
 
 }
 

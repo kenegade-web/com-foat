@@ -36,6 +36,10 @@ export default {
     methods: {
         handleView() {
             this.$store.commit('setView')
+            this.view === 'intro'
+                && this.$store.commit('GA_STARTENDDATAPUSH', 'start')
+            this.view === 'outro'
+                && this.$store.commit('GA_STARTENDDATAPUSH', 'end')
         }
     }
 

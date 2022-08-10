@@ -46,6 +46,15 @@ export default {
                     this.$store.commit('timesUp')
                     this.$store.commit('setResponse', true)
                 }, 1000)
+                // setup google and elevux reporting
+                this.$store.commit('GA_DATASET', {
+                    question: this.data.text,
+                    value: 0,
+                    textvalue: 'time out'
+                }),
+                    this.$nextTick(() => {
+                        this.$store.dispatch('pushData')
+                    })
             }
             if (val < 1) {
                 this.$store.commit('setFreeze', true)
