@@ -81,6 +81,13 @@ export default {
                 test: /\.ya?ml$/,
                 type: 'json',
                 use: 'yaml-loader',
+            }, {
+                test: /\.(ogg|mp3|wav|mpe?g)$/i,
+                loader: 'file-loader',
+                options: {
+                    name: '[path][name].[ext]',
+                    esModule: false,
+                }
             })
         },
     },

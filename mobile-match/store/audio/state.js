@@ -2,8 +2,6 @@ export default () => ({
     audioOn: true,
     audioTracks: [
         { "name": "music", "fileName": "screen_music.mp3", "id": 1, "loop": true },
-        // { "name": "music", "fileName": "theme_music.mp3", "id": 1, "loop": true },
-        // { "name": "crowd_cheer_short", "fileName": "crowd_cheer_short.mp3", "id": 2, "loop": true },
         { "name": "button_click", "fileName": "button_click.mp3", "id": 3, "loop": false },
         { "name": "incorrect", "fileName": "wrong_answer.mp3", "id": 4, "loop": false },
         { "name": "section_light_up", "fileName": "section_light_up.mp3", "id": 5, "loop": false },

@@ -1,5 +1,5 @@
 <template lang='pug'>
-.modal-module(:class='{ freeze }')
+.modal-module
     header(:class='view')
         h1(v-if='view === "outro"' v-html='`${data.title} ${correct.length} out of 9`')
         h1(v-if='view === "result"' v-html='data.title')
@@ -15,7 +15,7 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters(['introData', 'howtoData', 'resultData']), ...mapState(['view', 'freeze', 'result', 'correct', 'current']),
+        ...mapGetters(['introData', 'howtoData', 'resultData']), ...mapState(['view', 'result', 'correct', 'current']),
         data() {
             return (
                 this.view === 'intro'
@@ -32,8 +32,12 @@ export default {
     },
     methods: {
       handleView() {
-        this.$store.commit('setView')
-        this.handleAudio('play', 'button_click')
+        // this.handleAudio('play', 'button_click')
+         this.$store.commit('setView')
+            this.view === 'intro'
+                && this.$store.commit('GA_STARTENDDATAPUSH', 'start')
+            this.view === 'outro'
+                && this.$store.commit('GA_STARTENDDATAPUSH', 'end')
       },
       handleAudio(mode, id) {
         this.$store.dispatch('audio/handleAudio', {

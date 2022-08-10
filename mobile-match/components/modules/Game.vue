@@ -23,11 +23,11 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     mounted() {
-        this.$store.commit('setOrder')
+        this.$nextTick(() => this.$store.commit('setOrder'))
     },
     computed: {
         ...mapGetters({ data: 'questionData' }),
-        ...mapState(['order', 'answer', 'response', 'freeze']),
+        ...mapState(['round', 'order', 'answer', 'response', 'freeze']),
         answer1() { return this.data.options[this.order[1]] },
         answer2() { return this.data.options[this.order[2]] },
         answer3() { return this.data.options[this.order[3]] },
@@ -48,14 +48,37 @@ export default {
         handleAnswer(event) {
             +event.currentTarget.dataset.option === this.data.correct
                 ? (this.$store.commit('setAnswer', true),
-                    event.currentTarget.parentElement.classList.add('correct'))
+                event.currentTarget.parentElement.classList.add('correct'),
+                    this.handleAudio('play', 'correct'),
+                    // setup google reporting
+                    this.$store.commit('GA_DATASET', {
+                        category: 'Round ' + this.round,
+                        question: this.data.text,
+                        choice: this.data.options[+event.currentTarget.dataset.option],
+                        value: 1,
+                        textvalue: 'correct'
+                    }),
+                    this.$nextTick(() => {
+                        this.$store.commit('GA_DATAPUSH')
+                    }))
                 : (this.$store.commit('setAnswer', false),
-                    event.currentTarget.parentElement.classList.add('incorrect'))
+                  event.currentTarget.parentElement.classList.add('incorrect'),
+                    this.handleAudio('play', 'incorrect'),
+                    // setup google reporting
+                    this.$store.commit('GA_DATASET', {
+                        category: 'Round ' + this.round,
+                        question: this.data.text,
+                        choice: this.data.options[+event.currentTarget.dataset.option],
+                        value: 0,
+                        textvalue: 'incorrect'
+                    }),
+                    this.$nextTick(() => {
+                        this.$store.commit('GA_DATAPUSH')
+                    }))
             event.currentTarget.parentElement.classList.add('active')
         },
 
         handleAudio(mode, id) {
-                console.log('mode:' + mode + '; id: ' + id)
                 this.$store.dispatch('audio/handleAudio', {
                     mode: mode,
                     audioId: id,

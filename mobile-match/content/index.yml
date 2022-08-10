@@ -2,7 +2,7 @@ intro:
   copy: "<strong>Welcome to Xfinity Mobile: Confidential</strong>, where we’ve created the New Xfinity Mobile Unlimited pricing – the nation's best-kept wireless secret … that’s worth sharing.<br><br><span>Answer every question correctly to become an Xfinity Mobile: Confidential – Match Master.</span>"
   button: I'm Ready!
 howto:
-  copy: <strong>Choose the device with the correct response</strong>.<br>If you get a question wrong – the answers will reshuffle before you can guess again.<br><br><span>And don’t take too long, because you only have 20 seconds for each question</span>.
+  copy: <strong>Choose the device with the correct response</strong>.<br>If you get a question wrong – the answers will reshuffle before you can guess again.<br><br><span>And don’t take too long, because you only have 25 seconds for each question</span>.
   button: Start
 questions:
   - id: 1
@@ -258,10 +258,10 @@ results:
   round-1:
     title: Round 1 Complete
     copy: Not quite a perfect score, but you’ve got two rounds to make it up for it.<br><br>In this round, things get a little harder – you only have 25 seconds to answer each question …
-    copy2: You must be some kind of machine. You correctly calculated the monthly bill for each of those customers.<br><br>In this round, things get a little harder – you only have 25 seconds to answer each question …
+    copy2: You must be some kind of machine. You correctly calculated the monthly bill for each of those customers.<br><br>In this round, things get a little harder – you only have 20 seconds to answer each question …
     button: Let's Get Cranking
   round-2:
     title: Round 2 Complete
     copy: Looks like we had a misstep there, but you kept moving forward. Keep that momentum going and crush this final round.<br><br>Now for this round, you only have 20 seconds to answer each question. Good luck …
-    copy2: The secret’s out – you know your stuff. With you helping them, customers are sure to get the right plan for the right price.<br><br>For the final round, you only have 20 seconds to answer each question. Good luck …
+    copy2: The secret’s out – you know your stuff. With you helping them, customers are sure to get the right plan for the right price.<br><br>For the final round, you only have 15 seconds to answer each question. Good luck …
     button: Bring It On
