@@ -186,4 +186,22 @@ export default {
             fill: $mm-wrong
     .active svg
         pointer-events: none
+
+// @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+//     .game-module
+//         & > div
+//             display: flex
+//             justify-content: center
+//             align-items: center
+//             max-height: 300px
+//             max-width: 196px
+//             margin-bottom: 10px
+//         .left, .center, .right
+//             &:before
+//                 width: 65%
+//                 top: -130%
+//         .response
+//             width: 62%
+//             left: 35%
+//         margin-bottom: 135px
 </style>

@@ -78,5 +78,7 @@ export default {
             max-width: 86%
     footer
         min-height: 125px
-
+// @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+//     .modal-module
+//         min-height: 80%  
 </style>
