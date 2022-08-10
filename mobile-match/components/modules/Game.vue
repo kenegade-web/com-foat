@@ -28,9 +28,9 @@ export default {
     computed: {
         ...mapGetters({ data: 'questionData' }),
         ...mapState(['round', 'order', 'answer', 'response', 'freeze']),
-        answer1() { return this.data.options[this.order[1]] },
-        answer2() { return this.data.options[this.order[2]] },
-        answer3() { return this.data.options[this.order[3]] },
+        answer1() { return this.data && this.data.options[this.order[1]] },
+        answer2() { return this.data && this.data.options[this.order[2]] },
+        answer3() { return this.data && this.data.options[this.order[3]] },
         lengthClass() {
             if (this.answer1.length < 7
                 && this.answer2.length < 7
