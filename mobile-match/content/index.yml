@@ -249,11 +249,11 @@ questions:
 results:
   win:
     title: You Are a Match Master
-    copy: 'You didn’t miss a single question. With Xfinity Mobile New Unlimited Pricing knowledge like that, you’ll be in charge of Xfinity Mobile: Confidential soon.<br><br>Now be sure to share that wisdom with customers, so they always get the right data for their needs.'
+    copy: '<strong>You didn’t miss a single question</stong>. With Xfinity Mobile New Unlimited Pricing knowledge like that, you’ll be in charge of Xfinity Mobile: Confidential soon.<br><br><span>Now be sure to share that wisdom with customers, so they always get the right data for their needs.</span>'
     button: Play Again
   lose:
     title: You Scored
-    copy: You’re sharp, but not quite Master-level … yet. So why not brush up on your Xfinity Mobile New Unlimited pricing knowledge and try again.<br><br>Remember, the questions can change, so it’s a different quiz every time. Now, go ahead. You got this.
+    copy: <strong>You’re sharp, but not quite Master-level … yet</strong>. So why not brush up on your Xfinity Mobile New Unlimited pricing knowledge and try again.<br><br><span>Remember, the questions can change, so it’s a different quiz every time. Now, go ahead. You got this</span>.
     button: Play Again
   round-1:
     title: Round 1 Complete

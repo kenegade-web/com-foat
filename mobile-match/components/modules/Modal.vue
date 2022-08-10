@@ -1,7 +1,7 @@
 <template lang='pug'>
 .modal-module
     header(:class='view')
-        h1(v-if='view === "outro"' v-html='`${data.title} ${correct.length} out of 9`')
+        h1(v-if='view === "outro"' v-html='`${data.title} <span>${correct.length} out of 9</span>`')
         h1(v-if='view === "result"' v-html='data.title')
     section
         p(v-if='view === "result" && current' v-html='data.copy2')
@@ -57,8 +57,12 @@ export default {
         @include flex-center
     header
         min-height: 50px
-        &.result, &.outro
+        &.result
             min-height: auto
+        &.outro
+            min-height: auto
+            h1 span
+                @include x-font-bold
         h1
             letter-spacing: -0.05rem
             font-size: 2.2rem
@@ -74,8 +78,5 @@ export default {
             max-width: 86%
     footer
         min-height: 125px
-        // button
-        //     max-width: 310px
-        //     letter-spacing: 0.06rem
 
 </style>
