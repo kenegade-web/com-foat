@@ -1,5 +1,5 @@
 <template lang='pug'>
-.modal-module(:class='{ freeze }')
+.modal-module
     header(:class='view')
         h1(v-if='view === "outro"' v-html='`${data.title} ${correct.length} out of 9`')
         h1(v-if='view === "result"' v-html='data.title')
@@ -14,11 +14,8 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    mounted() {
-        setTimeout(() => this.$store.commit('setFreeze', false), 1000)
-    },
     computed: {
-        ...mapGetters(['introData', 'howtoData', 'resultData']), ...mapState(['view', 'freeze', 'result', 'correct', 'current']),
+        ...mapGetters(['introData', 'howtoData', 'resultData']), ...mapState(['view', 'result', 'correct', 'current']),
         data() {
             return (
                 this.view === 'intro'

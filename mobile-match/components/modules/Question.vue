@@ -1,8 +1,8 @@
 <template lang='pug'>
 .question-module(:class='[{ response }, { freeze }]')
     .question(v-if='view === "game" && !response')
-        p {{ data.text }}
-    button.primary(@click='handleNext' v-if='view === "game" && response') next question
+        p(v-html='data && data.text')
+    button.primary(@click='handleNext' v-if='view === "game" && response' v-html='buttonText') 
     
 </template>
 
@@ -10,7 +10,12 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters({ data: 'questionData' }), ...mapState(['view', 'response', 'freeze']),
+        ...mapGetters({ data: 'questionData' }), ...mapState(['view', 'response', 'freeze', 'question']),
+        buttonText() {
+            return this.question === 3 || this.question === 6 || this.question === 9
+                ? 'Next'
+                : 'Next Question'
+        }
 
     },
     methods: {
