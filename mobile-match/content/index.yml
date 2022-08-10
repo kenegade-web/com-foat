@@ -1,8 +1,8 @@
 intro:
-  copy: "Welcome to Xfinity Mobile: Confidential, where we’ve created the New Xfinity Mobile Unlimited pricing – the nation's best-kept wireless secret … that’s worth sharing.<br><br>Answer every question correctly to become an Xfinity Mobile: Confidential –Match Master."
+  copy: "<strong>Welcome to Xfinity Mobile: Confidential</strong>, where we’ve created the New Xfinity Mobile Unlimited pricing – the nation's best-kept wireless secret … that’s worth sharing.<br><br><span>Answer every question correctly to become an Xfinity Mobile: Confidential – Match Master.</span>"
   button: I'm Ready!
 howto:
-  copy: Choose the device with the correct response. If you get a question wrong – the answers will reshuffle before you can guess again. And don’t take too long, because you only have 30 seconds for each question.
+  copy: <strong>Choose the device with the correct response</strong>.<br>If you get a question wrong – the answers will reshuffle before you can guess again.<br><br><span>And don’t take too long, because you only have 30 seconds for each question</span>.
   button: Start
 questions:
   - id: 1
@@ -141,7 +141,7 @@ questions:
     text: ____ lines now count toward the new Unlimited multi-line savings.
     options:
       -
-      - Smart Watch
+      - Smart watch
       - Tablet
       - Smart TV
     correct: 2

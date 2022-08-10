@@ -84,6 +84,10 @@ export const mutations = {
     state.pause = val
   },
 
+  setActive(state, val) {
+    state.active = val
+  },
+
   timesUp(state) {
     state.incorrect = [...state.incorrect, state.question]
     state.answer = false

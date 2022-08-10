@@ -51,7 +51,6 @@ export default {
         max-width: 94%
     header, section, footer
         @include flex-center
-        @include x-font-bold
     header
         min-height: 50px
         &.result, &.outro
@@ -66,9 +65,9 @@ export default {
     section
         p
             font-size: 1.55rem
-            line-height: 1.25
+            line-height: 1.3
             text-align: left
-            max-width: 84%
+            max-width: 86%
     footer
         min-height: 125px
         // button

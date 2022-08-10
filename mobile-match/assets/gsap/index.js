@@ -58,13 +58,14 @@ setPhones() {
 },
 
 playPhones() {
-    const tl = gsap.timeline({})
+    const tl = gsap.timeline()
     tl.to('.game-module > div', {y: 0, duration: 1.5, stagger: 0.25, ease: 'bounce.in'})
       .to('html', {'--arm1': '-300%', duration: 1, ease: 'bounce.out'})
       .to('html', {'--arm2': '-300%', duration: 1, ease: 'bounce.out'}, '-=0.75')
       .to('html', {'--arm3': '-300%', duration: 1, ease: 'bounce.out'}, '-=0.75')
       .to('html', {'--armOpacity': 0, duration: 0.25}, '-=0.25')
       .to('.question-module .question', {y: 0, opacity: 1, duration: 2, ease: 'circ.out'}, '-=1')
+      .add((() => {this.$store.commit('setActive', false)}), '-=4')
 },
 
 resetPhones() {
