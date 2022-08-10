@@ -1,5 +1,5 @@
 <template lang='pug'>
-.game-module(:class='{ freeze }')
+.game-module(:class='[{ freeze }, { response }]')
     include ../../assets/pug/index
     .left
         .answer(v-html='answer1' :class='lengthClass')
@@ -94,6 +94,8 @@ export default {
         max-width: 270px
         margin-bottom: 92px
         height: 100%
+    &.response > div
+        pointer-events: none
     .left, .center, .right
         z-index: 1
         &:before
