@@ -1,5 +1,5 @@
 <template lang='pug'>
-.game-module(:class='{ freeze }')
+.game-module(:class='[{ freeze }, { response }]')
     include ../../assets/pug/index
     .left
         .answer(v-html='answer1' :class='lengthClass')
@@ -28,9 +28,9 @@ export default {
     computed: {
         ...mapGetters({ data: 'questionData' }),
         ...mapState(['round', 'order', 'answer', 'response', 'freeze']),
-        answer1() { return this.data.options[this.order[1]] },
-        answer2() { return this.data.options[this.order[2]] },
-        answer3() { return this.data.options[this.order[3]] },
+        answer1() { return this.data && this.data.options[this.order[1]] },
+        answer2() { return this.data && this.data.options[this.order[2]] },
+        answer3() { return this.data && this.data.options[this.order[3]] },
         lengthClass() {
             if (this.answer1.length < 7
                 && this.answer2.length < 7
@@ -102,6 +102,8 @@ export default {
         max-width: 270px
         margin-bottom: 92px
         height: 100%
+    &.response > div
+        pointer-events: none
     .left, .center, .right
         z-index: 1
         &:before
@@ -192,4 +194,22 @@ export default {
             fill: $mm-wrong
     .active svg
         pointer-events: none
+
+// @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+//     .game-module
+//         & > div
+//             display: flex
+//             justify-content: center
+//             align-items: center
+//             max-height: 300px
+//             max-width: 196px
+//             margin-bottom: 10px
+//         .left, .center, .right
+//             &:before
+//                 width: 65%
+//                 top: -130%
+//         .response
+//             width: 62%
+//             left: 35%
+//         margin-bottom: 135px
 </style>

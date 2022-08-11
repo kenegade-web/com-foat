@@ -116,4 +116,7 @@ export default {
         height: 100%
     header
         z-index: 20
+// @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+//     .main-screen
+//         grid-template-rows: 1fr 3fr 1fr
 </style>
