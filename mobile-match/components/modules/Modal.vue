@@ -60,8 +60,6 @@ export default {
             min-height: auto
         &.outro
             min-height: auto
-            h1 span
-                @include x-font-bold
         h1
             letter-spacing: -0.05rem
             font-size: 2.2rem

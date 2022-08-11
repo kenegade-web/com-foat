@@ -210,7 +210,7 @@ GA_DATASET(state, payload) {
   window.dataLayer.push(state.gaData)
 },
 DATAPUSH(state) {
-  console.log(state.gaData)
+  // console.log(state.gaData)
   window.dataLayer.push(state.gaData)
 },
 GA_RESULTSET(state) {

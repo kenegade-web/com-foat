@@ -37,7 +37,7 @@ export default {
             }
         },
         counter(val) {
-            if (val === 0 && !this.active && this.view !== 'outro') {
+            if (val === 0 && !this.active) {
                 setTimeout(() => {
                     this.addClasses()
                     this.playIcons()
@@ -79,10 +79,13 @@ export default {
             }
             if (val === 'next') {
                 this.$nextTick(() => {
-                    this.nextPhones()
-                    this.clearClasses()
+                    if (this.view === 'game') {
+                        this.nextPhones()
+                        this.clearClasses()
+                    }
                     setTimeout(() => this.$store.commit('setPause', false), 3000)
                     this.$store.commit('handleFreeze', { val: true, time: 3000 })
+
                 })
             }
             this.$store.commit('setPlay', '')
