@@ -67,7 +67,10 @@ export default {
             if (val === 'reset') {
                 this.$store.commit('handleFreeze', { val: true, time: 3000 })
                 this.resetPhones()
-                this.clearClasses()
+              this.clearClasses()
+              setTimeout(() => {
+                this.handleAudio('play', 'fly_in')
+              }, 1000)
             }
             if (val === 'remove') {
                 this.removePhones()
@@ -83,7 +86,9 @@ export default {
                     this.nextPhones()
                     this.clearClasses()
                     setTimeout(() => this.$store.commit('setPause', false), 3000)
-                    this.$store.commit('handleFreeze', { val: true, time: 3000 })
+                  this.$store.commit('handleFreeze', { val: true, time: 3000 })
+                    setTimeout(() => {
+                      this.handleAudio('play', 'fly_in')}, 1000)
                 })
             }
             this.$store.commit('setPlay', '')

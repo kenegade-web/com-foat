@@ -14,6 +14,11 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
+  data() {
+    return {
+      first: true
+    }
+  },
     computed: {
         ...mapGetters(['introData', 'howtoData', 'resultData']), ...mapState(['view', 'result', 'correct', 'current']),
         data() {
@@ -32,7 +37,8 @@ export default {
     },
     methods: {
       handleView() {
-        // this.handleAudio('play', 'button_click')
+        this.first ? (setTimeout(() => { this.handleAudio('play', 'music'), 1000 }), this.first = false) : null
+        this.handleAudio('play', 'button_click')
          this.$store.commit('setView')
             this.view === 'intro'
                 && this.$store.commit('GA_STARTENDDATAPUSH', 'start')

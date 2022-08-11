@@ -20,8 +20,15 @@ export default {
     },
     methods: {
         handleNext() {
-            this.$store.commit('setQuestion')
-        }
+        this.$store.commit('setQuestion')
+        this.handleAudio('play', 'button_click')
+      },
+        handleAudio(mode, id) {
+        this.$store.dispatch('audio/handleAudio', {
+            mode: mode,
+            audioId: id,
+        })
+      },
     }
 }
 </script>

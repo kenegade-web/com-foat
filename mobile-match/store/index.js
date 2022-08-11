@@ -12,7 +12,7 @@ export const state = () => ({
     current: false,
     active: false,
     result: false,
-    counter: 25,
+    counter: 20,
     pause: false,
     response: false,
     order: [0, 1, 2, 3],
@@ -109,6 +109,11 @@ export const mutations = {
     timesUp(state) {
         state.incorrect = [...state.incorrect, state.question]
         state.answer = false
+        this.dispatch('audio/handleAudio', {
+                mode: 'play',
+                audioId: 'question_fail',
+            })
+            // this.dispatch('audio/',('play', 'button_click')
     },
 
     setQuestions(state) {
