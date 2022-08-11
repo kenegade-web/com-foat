@@ -7,12 +7,13 @@ export const state = () => ({
     round: 1,
     question: 1,
     answer: false,
+    complete: 0,
     correct: [],
     incorrect: [],
     current: false,
     active: false,
     result: false,
-    counter: 20,
+    counter: 25,
     pause: false,
     response: false,
     order: [0, 1, 2, 3],
@@ -71,11 +72,12 @@ export const mutations = {
                 state.round = 1
                 state.question = 1
                 state.answer = false
+                state.complete = 0
                 state.correct = []
                 state.incorrect = []
                 state.current = false
                 state.result = false
-                state.counter = 20
+                state.counter = 25
                 state.pause = true
                 state.response = false
                 state.freeze = false
@@ -128,26 +130,26 @@ export const mutations = {
     },
 
     setQuestion(state) {
-        const complete = [...state.correct, ...state.incorrect].length
+        state.complete = [...state.correct, ...state.incorrect].length
         state.play = 'next'
         state.pause = true
         state.question++
             state.response = false
         state.active = false
             // check round
-        if (complete === 3) {
+        if (state.complete === 3) {
             state.view = 'result'
             state.result = 'round-1'
             state.round = 2
             state.current = false
             state.correct.length === 3 && (state.current = true)
-        } else if (complete === 6) {
+        } else if (state.complete === 6) {
             state.view = 'result'
             state.result = 'round-2'
             state.round = 3
             state.current = false
             state.correct.length === 6 && (state.current = true)
-        } else if (complete === 9) {
+        } else if (state.complete === 9) {
             state.view = 'outro'
             state.correct.length === 9 && (state.result = 'win')
             state.correct.length < 9 && (state.result = 'lose')
@@ -222,6 +224,7 @@ export const mutations = {
     GA_RESULTSET(state) {
         state.gaResult.numCorrect = state.currentScore
         state.currentScore > 8 ? state.gaResult.winLose = 1 : state.gaResult.winLose = 0
+        state.gaResult.numCorrect = state.currentScore
     },
     GA_STARTENDDATAPUSH(state, val) {
         console.log('GA: ' + val)

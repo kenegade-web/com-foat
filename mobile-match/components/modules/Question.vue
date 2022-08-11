@@ -20,6 +20,12 @@ export default {
     },
     methods: {
         handleNext() {
+
+          this.question === 9 && (
+              // gtm / end
+              this.$store.commit('GA_RESULTSET'),
+              this.$store.commit('GA_STARTENDDATAPUSH', 'end')
+          )
         this.$store.commit('setQuestion')
         this.handleAudio('play', 'button_click')
       },

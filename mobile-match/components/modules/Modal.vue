@@ -36,6 +36,7 @@ export default {
         }
     },
     methods: {
+
       handleView() {
         this.first ? (setTimeout(() => { this.handleAudio('play', 'music'), 1000 }), this.first = false) : null
         this.handleAudio('play', 'button_click')
@@ -51,6 +52,7 @@ export default {
             audioId: id,
         })
       },
+
     }
 
 }
@@ -74,8 +76,6 @@ export default {
             min-height: auto
         &.outro
             min-height: auto
-            h1 span
-                @include x-font-bold
         h1
             letter-spacing: -0.05rem
             font-size: 2.2rem

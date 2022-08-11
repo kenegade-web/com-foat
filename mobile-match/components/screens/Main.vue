@@ -35,7 +35,7 @@ export default {
                 })
             }
             if (this.view === 'intro' || this.view === 'howto') {
-                this.$store.commit('handleFreeze', { val: true, time: 1000 })
+              this.$store.commit('handleFreeze', { val: true, time: 1000 })
 
             }
         },
@@ -88,7 +88,7 @@ export default {
                     setTimeout(() => this.$store.commit('setPause', false), 3000)
                   this.$store.commit('handleFreeze', { val: true, time: 3000 })
                     setTimeout(() => {
-                      this.handleAudio('play', 'fly_in')}, 1000)
+                      this.$store.state.complete !== 9 ? this.handleAudio('play', 'fly_in'):null}, 1000)
                 })
             }
             this.$store.commit('setPlay', '')
