@@ -35,12 +35,12 @@ export default {
                 })
             }
             if (this.view === 'intro' || this.view === 'howto') {
-              this.$store.commit('handleFreeze', { val: true, time: 1000 })
+                this.$store.commit('handleFreeze', { val: true, time: 1000 })
 
             }
         },
         counter(val) {
-            if (val === 0 && !this.active) {
+            if (val === 0 && !this.active && this.view !== 'outro') {
                 setTimeout(() => {
                     this.addClasses()
                     this.playIcons()
@@ -67,10 +67,10 @@ export default {
             if (val === 'reset') {
                 this.$store.commit('handleFreeze', { val: true, time: 3000 })
                 this.resetPhones()
-              this.clearClasses()
-              setTimeout(() => {
-                this.handleAudio('play', 'fly_in')
-              }, 1000)
+                this.clearClasses()
+                setTimeout(() => {
+                    this.handleAudio('play', 'fly_in')
+                }, 1000)
             }
             if (val === 'remove') {
                 this.removePhones()
@@ -78,32 +78,31 @@ export default {
             }
             if (val === 'icons') {
                 this.playIcons()
-
-
             }
             if (val === 'next') {
                 this.$nextTick(() => {
-                    this.nextPhones()
-                    this.clearClasses()
+                    if (this.view === 'game') {
+                        this.nextPhones()
+                        this.clearClasses()
+                    }
+                    this.$store.commit('handleFreeze', { val: true, time: 3000 })
                     setTimeout(() => this.$store.commit('setPause', false), 3000)
-                  this.$store.commit('handleFreeze', { val: true, time: 3000 })
-                    setTimeout(() => {
-                      this.$store.state.complete !== 9 ? this.handleAudio('play', 'fly_in'):null}, 1000)
+                    setTimeout(() => this.$store.state.complete !== 9 ? this.handleAudio('play', 'fly_in') : null, 1000)
                 })
             }
             this.$store.commit('setPlay', '')
 
         }
     },
-  methods: {
-    handleAudio(mode, id) {
+    methods: {
+        handleAudio(mode, id) {
             console.log('mode:' + mode + '; id: ' + id)
             this.$store.dispatch('audio/handleAudio', {
                 mode: mode,
                 audioId: id,
             })
+        },
     },
-  },
 }
 </script>
 
