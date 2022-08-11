@@ -13,7 +13,7 @@ export default {
 
 <style lang='sass'>
 body, html
-    overflow: hidden
+    // overflow: hidden
     background: $mm-white
     color: $mm-black
     user-select: none
