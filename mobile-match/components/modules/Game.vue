@@ -32,14 +32,14 @@ export default {
         answer2() { return this.data && this.data.options[this.order[2]] },
         answer3() { return this.data && this.data.options[this.order[3]] },
         lengthClass() {
-            if (this.answer1.length < 7
-                && this.answer2.length < 7
-                && this.answer3.length < 7) {
+            if ((this.data && this.answer1.length < 7)
+                && (this.data && this.answer2.length < 7)
+                && (this.data && this.answer3.length < 7)) {
                 return 'short'
             }
-            if (this.answer1.length > 80
-                || this.answer2.length > 80
-                || this.answer3.length > 80) {
+            if ((this.data && this.answer1.length > 80)
+                || (this.data && this.answer2.length > 80)
+                || (this.data && this.answer3.length > 80)) {
                 return 'long'
             }
         }
@@ -49,7 +49,7 @@ export default {
             +event.currentTarget.dataset.option === this.data.correct
                 ? (this.$store.commit('setAnswer', true),
                     event.currentTarget.parentElement.classList.add('correct'),
-                    // setup google and elevux reporting
+                    // gtm / correct
                     this.$store.commit('GA_DATASET', {
                         category: 'Round ' + this.round,
                         question: this.data.text,
@@ -62,7 +62,7 @@ export default {
                     }))
                 : (this.$store.commit('setAnswer', false),
                     event.currentTarget.parentElement.classList.add('incorrect'),
-                    // setup google and elevux reporting
+                    // gtm / incorrect
                     this.$store.commit('GA_DATASET', {
                         category: 'Round ' + this.round,
                         question: this.data.text,
@@ -185,7 +185,7 @@ export default {
         #inner
             fill: $mm-wrong
     .active svg
-        pointer-events: none
+        pointer-events: none !important
 
 // @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
 //     .game-module

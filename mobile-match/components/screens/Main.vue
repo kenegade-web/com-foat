@@ -17,7 +17,7 @@ import { mapState, mapGetters } from 'vuex'
 export default {
     mixins: [animations],
     mounted() { this.playFade(), this.$store.commit('setQuestions') },
-    computed: { ...mapGetters({}), ...mapState(['data', 'view', 'play', 'freeze', 'round', 'counter', 'active', 'restart']) },
+    computed: { ...mapGetters(['questionData']), ...mapState(['view', 'play', 'freeze', 'round', 'counter', 'active', 'restart']) },
     watch: {
         view(val) {
             this.playView()
@@ -34,11 +34,10 @@ export default {
             }
             if (this.view === 'intro' || this.view === 'howto') {
                 this.$store.commit('handleFreeze', { val: true, time: 1000 })
-
             }
         },
         counter(val) {
-            if (val === 0 && !this.active) {
+            if (val === 0 && !this.active && this.view !== 'outro') {
                 setTimeout(() => {
                     this.addClasses()
                     this.playIcons()
@@ -46,9 +45,11 @@ export default {
                     this.$store.commit('timesUp')
                     this.$store.commit('setResponse', true)
                 }, 1000)
-                // setup google and elevux reporting
+                // gtm / time out
                 this.$store.commit('GA_DATASET', {
-                    question: this.data.text,
+                    category: 'Round ' + this.round,
+                    question: this.questionData && this.questionData.text,
+                    choice: 'time out',
                     value: 0,
                     textvalue: 'time out'
                 }),

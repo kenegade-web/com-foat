@@ -32,11 +32,10 @@ export default {
     },
     methods: {
         handleView() {
-            this.$store.commit('setView')
+            // gtm / start
             this.view === 'intro'
                 && this.$store.commit('GA_STARTENDDATAPUSH', 'start')
-            this.view === 'outro'
-                && this.$store.commit('GA_STARTENDDATAPUSH', 'end')
+            this.$store.commit('setView')
         }
     }
 
