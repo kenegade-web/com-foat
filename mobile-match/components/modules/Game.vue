@@ -48,7 +48,7 @@ export default {
         handleAnswer(event) {
             +event.currentTarget.dataset.option === this.data.correct
                 ? (this.$store.commit('setAnswer', true),
-                event.currentTarget.parentElement.classList.add('correct'),
+                    event.currentTarget.parentElement.classList.add('correct'),
                     this.handleAudio('play', 'correct'),
                     // setup google reporting
 
@@ -64,7 +64,7 @@ export default {
                     }))
                 : (this.$store.commit('setAnswer', false),
 
-                  event.currentTarget.parentElement.classList.add('incorrect'),
+                    event.currentTarget.parentElement.classList.add('incorrect'),
                     this.handleAudio('play', 'incorrect'),
                     // setup google reporting
 
@@ -83,10 +83,10 @@ export default {
         },
 
         handleAudio(mode, id) {
-                this.$store.dispatch('audio/handleAudio', {
-                    mode: mode,
-                    audioId: id,
-                })
+            this.$store.dispatch('audio/handleAudio', {
+                mode: mode,
+                audioId: id,
+            })
         },
     }
 }
@@ -186,7 +186,7 @@ export default {
                 content: url('~static/img/icon-right.svg')
                 opacity: var(--iconOpacity)
         #inner
-            fill: $mm-right
+            fill: $mm-right !important
     .incorrect
         .answer
             color: transparent
@@ -195,25 +195,31 @@ export default {
                 content: url('~static/img/icon-wrong.svg')
                 opacity: var(--iconOpacity)
         #inner
-            fill: $mm-wrong
+            fill: $mm-wrong !important
     .active svg
         pointer-events: none !important
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+    .game-module
+        transform: scale(0.96)
+        .response
+            width: 62%
+            left: 30%
 
-// @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
-//     .game-module
-//         & > div
-//             display: flex
-//             justify-content: center
-//             align-items: center
-//             max-height: 300px
-//             max-width: 196px
-//             margin-bottom: 10px
-//         .left, .center, .right
-//             &:before
-//                 width: 65%
-//                 top: -130%
-//         .response
-//             width: 62%
-//             left: 35%
-//         margin-bottom: 135px
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+    .game-module
+        & > div
+            display: flex
+            justify-content: center
+            align-items: center
+            max-height: 300px
+            max-width: 196px
+            margin-bottom: 10px
+        .left, .center, .right
+            &:before
+                width: 65%
+                top: -130%
+        .response
+            width: 62%
+            left: 35%
+        margin-bottom: 135px
 </style>

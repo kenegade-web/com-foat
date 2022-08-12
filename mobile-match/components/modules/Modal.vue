@@ -14,11 +14,11 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-  data() {
-    return {
-      first: true
-    }
-  },
+    data() {
+        return {
+            first: true
+        }
+    },
     computed: {
         ...mapGetters(['introData', 'howtoData', 'resultData']), ...mapState(['view', 'result', 'correct', 'current']),
         data() {
@@ -37,21 +37,21 @@ export default {
     },
     methods: {
 
-      handleView() {
-        this.first ? (setTimeout(() => { this.handleAudio('play', 'music'), 1000 }), this.first = false) : null
-        this.handleAudio('play', 'button_click')
-         this.$store.commit('setView')
+        handleView() {
+            this.first ? (setTimeout(() => { this.handleAudio('play', 'music'), 1000 }), this.first = false) : null
+            this.handleAudio('play', 'button_click')
+            this.$store.commit('setView')
             this.view === 'intro'
                 && this.$store.commit('GA_STARTENDDATAPUSH', 'start')
             this.view === 'outro'
                 && this.$store.commit('GA_STARTENDDATAPUSH', 'end')
-      },
-      handleAudio(mode, id) {
-        this.$store.dispatch('audio/handleAudio', {
-            mode: mode,
-            audioId: id,
-        })
-      },
+        },
+        handleAudio(mode, id) {
+            this.$store.dispatch('audio/handleAudio', {
+                mode: mode,
+                audioId: id,
+            })
+        },
 
     }
 
@@ -91,8 +91,13 @@ export default {
             max-width: 86%
     footer
         min-height: 125px
-        // button
-        //     max-width: 310px
-        //     letter-spacing: 0.06rem
 
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+    .modal-module
+        min-height: 110%  
+        footer, header
+            min-height: auto
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+    .modal-module
+        min-height: 80%  
 </style>

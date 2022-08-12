@@ -28,10 +28,14 @@ export default {
             z-index: 1
         &.game
             max-width: 1280px
-// @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
-//     .background-module
-//         img
-//             transform: scale(1.5)
-//             &.over:not(.game)
-//                 opacity: 0.5
+
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+    .background-module
+        img
+            transform: translateX(-2.5%) translateY(-2.5%)
+
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+    .background-module
+        img:not(.over)
+            transform: scale(1.75) translateY(50%)
 </style>

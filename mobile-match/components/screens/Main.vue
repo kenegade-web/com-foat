@@ -1,5 +1,5 @@
 <template lang='pug'>
-main.main-screen
+main.main-screen(:class='view')
     include ../../assets/pug/index
     header
         ModulesHud
@@ -120,7 +120,14 @@ export default {
         height: 100%
     header
         z-index: 20
-// @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
-//     .main-screen
-//         grid-template-rows: 1fr 3fr 1fr
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+    .main-screen
+        grid-template-rows: 2fr 3fr 1fr
+        &.game
+            grid-template-rows: 1fr 3fr 1.25fr
+        &.result
+            grid-template-rows: 1fr 4fr 1fr
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+    .main-screen
+        grid-template-rows: 1fr 3fr 2fr
 </style>

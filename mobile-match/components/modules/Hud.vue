@@ -89,4 +89,33 @@ export default {
                 fill: #7368eb
                 &.current
                     fill: white
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+    .hud-module
+        height: 80%
+        align-items: flex-start
+        & > *
+            justify-content: center
+        .center
+            h1
+                transform: translatey(-15%)
+            
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+    .hud-module
+        flex-flow: column
+        .left
+            flex: 50%
+            margin: 0 2rem
+            padding: 0 1rem 0 0
+            order: 2
+            justify-content: flex-start
+        .center
+           width: 100%
+           flex: 1
+           order: 1
+        .right
+            flex: 50%
+            margin: -60px 2rem 0 2rem
+            padding: 0 0 0 1rem
+            order: 3
+            justify-content: flex-end
 </style>
