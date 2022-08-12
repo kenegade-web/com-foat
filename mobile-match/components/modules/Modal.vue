@@ -6,7 +6,7 @@
     section
         p(v-if='view === "result" && current' v-html='data.copy2')
         p(v-else v-html='data.copy')
-    footer
+    footer(:class='view')
         button.primary(@click='handleView' v-html='data.button')
 
 </template>
@@ -91,6 +91,9 @@ export default {
             max-width: 86%
     footer
         min-height: 125px
+        &.result
+            button
+                max-width: 350px
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
     .modal-module

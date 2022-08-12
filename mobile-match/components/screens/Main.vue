@@ -130,4 +130,8 @@ export default {
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .main-screen
         grid-template-rows: 1fr 3fr 2fr
+        &.game
+            grid-template-rows: 2.5fr 4fr 2.5fr
+        &.result
+            grid-template-rows: 0.25fr 3fr 2.25fr
 </style>

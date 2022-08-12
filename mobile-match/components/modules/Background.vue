@@ -36,6 +36,14 @@ export default {
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .background-module
-        img:not(.over)
-            transform: scale(1.75) translateY(50%)
+        img
+            &:not(.over)
+                transform: scale(1.75) translateY(40%)
+    .game
+        .background-module
+            img
+                &:not(.over)
+                    transform: scale(1.75) translateY(10%)
+                &.over.game
+                    transform: scale(1.85) translateY(-2.5%)
 </style>

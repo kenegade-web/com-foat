@@ -21,20 +21,20 @@ export default {
     methods: {
         handleNext() {
 
-          this.question === 9 && (
-              // gtm / end
-              this.$store.commit('GA_RESULTSET'),
-              this.$store.commit('GA_STARTENDDATAPUSH', 'end')
-          )
-        this.$store.commit('setQuestion')
-        this.handleAudio('play', 'button_click')
-      },
+            this.question === 9 && (
+                // gtm / end
+                this.$store.commit('GA_RESULTSET'),
+                this.$store.commit('GA_STARTENDDATAPUSH', 'end')
+            )
+            this.$store.commit('setQuestion')
+            this.handleAudio('play', 'button_click')
+        },
         handleAudio(mode, id) {
-        this.$store.dispatch('audio/handleAudio', {
-            mode: mode,
-            audioId: id,
-        })
-      },
+            this.$store.dispatch('audio/handleAudio', {
+                mode: mode,
+                audioId: id,
+            })
+        },
     }
 }
 </script>
@@ -58,4 +58,7 @@ export default {
             font-size: 1.75rem
             line-height: 1.25
             text-align: center
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+    // .question-module
+    //     padding-bottom: 10%
 </style>

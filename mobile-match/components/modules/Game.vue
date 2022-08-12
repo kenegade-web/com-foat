@@ -216,8 +216,8 @@ export default {
             margin-bottom: 10px
         .left, .center, .right
             &:before
-                width: 65%
-                top: -130%
+                width: 85%
+                margin-top: -70%
         .response
             width: 62%
             left: 35%
