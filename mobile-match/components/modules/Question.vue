@@ -1,7 +1,7 @@
 <template lang='pug'>
 .question-module(:class='[{ response }, { freeze }]')
     .question(v-if='view === "game" && !response')
-        p(v-html='data && data.text')
+        p(v-html='questionData && questionData.text')
     button.primary(@click='handleNext' v-if='view === "game" && response' v-html='buttonText')
 
 </template>
@@ -10,7 +10,7 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters({ data: 'questionData' }), ...mapState(['view', 'response', 'freeze', 'question']),
+        ...mapGetters(['questionData']), ...mapState(['view', 'response', 'freeze', 'question']),
         buttonText() {
             return this.question === 3 || this.question === 6 || this.question === 9
                 ? 'Next'
@@ -20,14 +20,13 @@ export default {
     },
     methods: {
         handleNext() {
-
+            this.$store.commit('setQuestion')
+            this.handleAudio('play', 'button_click')
             this.question === 9 && (
                 // gtm / end
                 this.$store.commit('GA_RESULTSET'),
                 this.$store.commit('GA_STARTENDDATAPUSH', 'end')
             )
-            this.$store.commit('setQuestion')
-            this.handleAudio('play', 'button_click')
         },
         handleAudio(mode, id) {
             this.$store.dispatch('audio/handleAudio', {

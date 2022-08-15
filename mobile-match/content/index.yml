@@ -190,9 +190,9 @@ questions:
     text: Xfinity Mobile customers can connect to over ___ million secure, Xfinity WiFi hotspots nationwide to save money on data.
     options:
       -
-      - 12
-      - 20
-      - 50
+      - '12'
+      - '20'
+      - '50'
     correct: 2
     response:
       right: Way to go!

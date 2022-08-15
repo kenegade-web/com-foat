@@ -25,8 +25,8 @@ export default {
             if (val === 'game') {
                 this.$store.commit('handleFreeze', { val: true, time: 3000 })
                 this.$nextTick(() => {
-                    this.setPhones()
                     this.setQuestion()
+                    this.setPhones()
                     this.playPhones()
                     this.handleAudio('play', 'fly_in')
                     this.round === 1 && !this.restart
@@ -40,7 +40,7 @@ export default {
             }
         },
         counter(val) {
-            if (val === 0 && !this.active && this.view !== 'outro') {
+            if (val === 0 && !this.active && this.view === 'game') {
                 setTimeout(() => {
                     this.addClasses()
                     this.playIcons()
@@ -48,7 +48,7 @@ export default {
                     this.$store.commit('timesUp')
                     this.$store.commit('setResponse', true)
                 }, 1000)
-                // setup google and elevux reporting
+                // gtm 
                 this.$store.commit('GA_DATASET', {
                     question: this.data.text,
                     value: 0,
@@ -84,9 +84,9 @@ export default {
                     if (this.view === 'game') {
                         this.nextPhones()
                         this.clearClasses()
+                        setTimeout(() => this.$store.commit('setPause', false), 3000)
                     }
                     this.$store.commit('handleFreeze', { val: true, time: 3000 })
-                    setTimeout(() => this.$store.commit('setPause', false), 3000)
                     setTimeout(() => this.$store.state.complete !== 9 ? this.handleAudio('play', 'fly_in') : null, 1000)
                 })
             }

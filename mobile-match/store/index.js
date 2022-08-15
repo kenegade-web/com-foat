@@ -130,11 +130,11 @@ export const mutations = {
     },
 
     setQuestion(state) {
+        state.question < 9 && state.question++
         state.complete = [...state.correct, ...state.incorrect].length
         state.play = 'next'
         state.pause = true
-        state.question++
-            state.response = false
+        state.response = false
         state.active = false
             // check round
         if (state.complete === 3) {
@@ -143,13 +143,15 @@ export const mutations = {
             state.round = 2
             state.current = false
             state.correct.length === 3 && (state.current = true)
-        } else if (state.complete === 6) {
+        }
+        if (state.complete === 6) {
             state.view = 'result'
             state.result = 'round-2'
             state.round = 3
             state.current = false
             state.correct.length === 6 && (state.current = true)
-        } else if (state.complete === 9) {
+        }
+        if (state.complete === 9) {
             state.view = 'outro'
             state.correct.length === 9 && (state.result = 'win')
             state.correct.length < 9 && (state.result = 'lose')
@@ -217,7 +219,7 @@ export const mutations = {
         window.dataLayer.push(state.gaData)
     },
     GA_DATAPUSH(state) {
-        // console.log(state.gaData)
+        console.log(state.gaData)
         window.dataLayer.push(state.gaData)
             // xurealEX.gameEventQuestion(state.gaData.question, state.gaData.choice, state.gaData.textvalue);
     },
@@ -240,6 +242,9 @@ export const actions = {
                 commit('startCounter', false) :
                 commit('startCounter', true)
         }, 1000)
+    },
+    pushData: ({ commit }) => {
+        commit('GA_DATAPUSH')
     },
 
 }
