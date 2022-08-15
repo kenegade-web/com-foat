@@ -179,7 +179,7 @@ questions:
       -
       - Must have all lines on same type of plan
       - Must change plans on the 1st day of the month
-      - Can mix + match lines on same account
+      - 'Can mix + match lines on same account'
     correct: 3
     response:
       right: Way to go!

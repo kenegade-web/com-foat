@@ -1,13 +1,13 @@
 <template lang='pug'>
 .modal-module
     header(:class='view')
-        h1(v-if='view === "outro"' v-html='`${data.title} <span>${correct.length} out of 9</span>`')
-        h1(v-if='view === "result"' v-html='data.title')
+        h1(v-if='view === "outro"' v-html='`${modalData.title} <span>${correct.length} out of 9</span>`')
+        h1(v-if='view === "result"' v-html='modalData.title')
     section
-        p(v-if='view === "result" && current' v-html='data.copy2')
-        p(v-else v-html='data.copy')
+        p(v-if='view === "result" && current' v-html='modalData.copy2')
+        p(v-else v-html='modalData.copy')
     footer(:class='view')
-        button.primary(@click='handleView' v-html='data.button')
+        button.primary(@click='handleView' v-html='modalData.button')
 
 </template>
 
@@ -21,7 +21,7 @@ export default {
     },
     computed: {
         ...mapGetters(['introData', 'howtoData', 'resultData']), ...mapState(['view', 'result', 'correct', 'current']),
-        data() {
+        modalData() {
             return (
                 this.view === 'intro'
                     ? this.introData
