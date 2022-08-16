@@ -12,8 +12,8 @@ export default {
             lang: 'en',
         },
         meta: [
+            { name: 'viewport', content: 'width=device-width, initial-scale=.7' },
             { charset: 'utf-8' },
-            { name: 'viewport', content: 'width=device-width, initial-scale=.8' },
             { hid: 'description', name: 'description', content: '' },
             { name: 'format-detection', content: 'telephone=no' },
 
