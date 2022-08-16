@@ -179,7 +179,7 @@ questions:
       -
       - Must have all lines on same type of plan
       - Must change plans on the 1st day of the month
-      - Can mix + match lines on same account
+      - 'Can mix + match lines on same account'
     correct: 3
     response:
       right: Way to go!
@@ -190,9 +190,9 @@ questions:
     text: Xfinity Mobile customers can connect to over ___ million secure, Xfinity WiFi hotspots nationwide to save money on data.
     options:
       -
-      - 12
-      - 20
-      - 50
+      - '12'
+      - '20'
+      - '50'
     correct: 2
     response:
       right: Way to go!

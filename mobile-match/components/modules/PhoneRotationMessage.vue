@@ -60,25 +60,25 @@
     }
 }
 
-@media only screen and (max-device-width: 567px) and (orientation: portrait) {
+// @media only screen and (max-device-width: 567px) and (orientation: portrait) {
 
-    // @media only screen and (max-width: 567px) {
-    .overlay {
-        display: block !important;
-    }
+//     // @media only screen and (max-width: 567px) {
+//     .overlay {
+//         display: block !important;
+//     }
 
-    .overlay .phone {
-        animation: sizeIncrease .5s forwards ease, borderIncrease .5s .5s forwards ease, rotateRight .7s 1s forwards ease;
-    }
+//     .overlay .phone {
+//         animation: sizeIncrease .5s forwards ease, borderIncrease .5s .5s forwards ease, rotateRight .7s 1s forwards ease;
+//     }
 
-    .overlay .phone i {
-        animation: fadePhoneIn .5s .8s forwards ease;
-    }
+//     .overlay .phone i {
+//         animation: fadePhoneIn .5s .8s forwards ease;
+//     }
 
-    .overlay .iconContainer p {
-        animation: fadePhoneIn .5s 1.3s forwards ease;
-    }
-}
+//     .overlay .iconContainer p {
+//         animation: fadePhoneIn .5s 1.3s forwards ease;
+//     }
+// }
 
 
 /* KEYFRAMES
