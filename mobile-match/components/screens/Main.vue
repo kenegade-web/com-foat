@@ -120,8 +120,8 @@ export default {
         height: 100%
     header
         z-index: 20
-        
-@media only screen and (max-height: 650px) and (min-width: 1200px)
+
+@media only screen and (max-height: 650px) and (min-width: 1000px)
     .main-screen
         &.game
             min-height: 600px

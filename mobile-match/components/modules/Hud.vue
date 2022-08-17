@@ -89,8 +89,8 @@ export default {
                 fill: #7368eb
                 &.current
                     fill: white
-                    
-@media only screen and (max-height: 650px) and (min-width: 1200px)
+
+@media only screen and (max-height: 650px) and (min-width: 1000px)
     .hud-module
         .center img.logo
             width: 70%

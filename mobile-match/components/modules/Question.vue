@@ -58,7 +58,7 @@ export default {
             line-height: 1.25
             text-align: center
 
-@media only screen and (max-height: 650px) and (min-width: 1200px)
+@media only screen and (max-height: 650px) and (min-width: 1000px)
     .question-module
         padding-top: 3.5rem
 </style>

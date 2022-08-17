@@ -199,7 +199,7 @@ export default {
     .active svg
         pointer-events: none !important
 
-@media only screen and (max-height: 650px) and (min-width: 1200px)
+@media only screen and (max-height: 650px) and (min-width: 1000px)
     .game-module
         transform: scale(0.94)
         & > div

@@ -28,8 +28,8 @@ export default {
             z-index: 1
         &.game
             max-width: 1280px
-            
-@media only screen and (max-height: 650px) and (min-width: 1200px)
+
+@media only screen and (max-height: 650px) and (min-width: 1000px)
     .background-module
         img.over.game
                 transform: scale(0.8) translateY(-4%)
