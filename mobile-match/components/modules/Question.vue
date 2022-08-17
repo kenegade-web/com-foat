@@ -57,7 +57,8 @@ export default {
             font-size: 1.75rem
             line-height: 1.25
             text-align: center
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
-    // .question-module
-    //     padding-bottom: 10%
+
+@media only screen and (max-height: 650px) and (min-width: 1200px)
+    .question-module
+        padding-top: 3.5rem
 </style>

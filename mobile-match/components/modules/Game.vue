@@ -198,13 +198,29 @@ export default {
             fill: $mm-wrong !important
     .active svg
         pointer-events: none !important
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+
+@media only screen and (max-height: 650px) and (min-width: 1200px)
     .game-module
-        transform: scale(0.96)
+        transform: scale(0.94)
+        & > div
+            margin-bottom: 20px
+        .left, .center, .right
+            &:before
+                margin-top: -24%
         .response
             width: 62%
             left: 30%
-
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+    .game-module
+        transform: initial
+        & > div
+            margin-bottom: initial
+        .left, .center, .right
+            &:before
+                margin-top: 0
+        .response
+            width: 36%
+            left: 40%
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .game-module
         & > div

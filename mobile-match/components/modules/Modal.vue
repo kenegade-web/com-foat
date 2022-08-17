@@ -94,13 +94,17 @@ export default {
         &.result
             button
                 max-width: 350px
-
+                
+@media only screen and (max-height: 650px) and (min-width: 1200px)
+    .modal-module
+        height: 85%
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
     .modal-module
         min-height: 110%  
+        height: initial
         footer, header
             min-height: auto
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .modal-module
-        min-height: 80%  
+        min-height: 80%
 </style>

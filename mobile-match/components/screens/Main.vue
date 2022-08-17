@@ -120,10 +120,17 @@ export default {
         height: 100%
     header
         z-index: 20
+        
+@media only screen and (max-height: 650px) and (min-width: 1200px)
+    .main-screen
+        &.game
+            min-height: 600px
+            grid-template-rows: auto 250px auto
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
     .main-screen
         grid-template-rows: 2fr 3fr 1fr
         &.game
+            min-height: auto
             grid-template-rows: 1fr 3fr 1.25fr
         &.result
             grid-template-rows: 1fr 4fr 1fr
@@ -131,6 +138,7 @@ export default {
     .main-screen
         grid-template-rows: 1fr 3fr 2fr
         &.game
+            min-height: auto
             grid-template-rows: 2.5fr 4fr 2.5fr
         &.result
             grid-template-rows: 0.25fr 3fr 2.25fr

@@ -89,6 +89,12 @@ export default {
                 fill: #7368eb
                 &.current
                     fill: white
+                    
+@media only screen and (max-height: 650px) and (min-width: 1200px)
+    .hud-module
+        .center img.logo
+            width: 70%
+            padding-top: 1rem
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
     .hud-module
         height: 80%
@@ -98,7 +104,9 @@ export default {
         .center
             h1
                 transform: translatey(-15%)
-            
+            img.logo
+                width: initial
+                padding-top: initial
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .hud-module
         flex-flow: column
@@ -109,9 +117,9 @@ export default {
             order: 2
             justify-content: flex-start
         .center
-           width: 100%
-           flex: 1
-           order: 1
+            width: 100%
+            flex: 1
+            order: 1
         .right
             flex: 50%
             margin: -60px 2rem 0 2rem
