@@ -136,7 +136,7 @@ questions:
     response:
       right: Way to go!
       wrong: Actually …
-      copy: For now Unlimited is as low as $30 per line per month starting at two lines with Xfinity Mobile.
+      copy: Unlimited is as low as $30 per line per month starting at two lines with Xfinity Mobile.
   - id: 12
     text: ____ lines now count toward the new Unlimited multi-line savings.
     options:
@@ -199,7 +199,7 @@ questions:
       wrong: Actually …
       copy: Combine the speed of 5G with the power to auto-connect to millions of secure Xfinity WiFi hotspots nationwide.
   - id: 17
-    text: 'Switch any line ____ between Unlimited and By the Gig, so you only pay for what you need:'
+    text: 'Switch any line ____ between Unlimited and By the Gig, so you only pay for what you need.'
     options:
       -
       - On the first day of the billing cycle
