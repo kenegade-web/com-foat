@@ -14,7 +14,7 @@
         svg(@click='handleAnswer' :data-option='order[3]')
             +device
     span.response(v-show='response')
-        h1(v-if='answer' v-html='data.response.right')
+        h1(v-if='answer && response' v-html='data.response.right')
         h1(v-else v-html='data.response.wrong')
         p(v-html='data.response.copy')
 </template>

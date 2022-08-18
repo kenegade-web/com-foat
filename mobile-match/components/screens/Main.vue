@@ -98,7 +98,7 @@ export default {
     },
     methods: {
         handleAudio(mode, id) {
-            console.log('mode:' + mode + '; id: ' + id)
+            // console.log('mode:' + mode + '; id: ' + id)
             this.$store.dispatch('audio/handleAudio', {
                 mode: mode,
                 audioId: id,

@@ -219,18 +219,17 @@ export const mutations = {
         window.dataLayer.push(state.gaData)
     },
     GA_DATAPUSH(state) {
-        console.log(state.gaData)
+        // console.log(state.gaData)
         window.dataLayer.push(state.gaData)
-            // xurealEX.gameEventQuestion(state.gaData.question, state.gaData.choice, state.gaData.textvalue);
     },
     GA_RESULTSET(state) {
-        state.gaResult.numCorrect = state.currentScore
-        state.currentScore > 8 ? state.gaResult.winLose = 1 : state.gaResult.winLose = 0
-        state.gaResult.numCorrect = state.currentScore
+        state.gaResult.numCorrect = state.correct.length
+        state.correct.length === 9 ? state.gaResult.winLose = 1 : state.gaResult.winLose = 0
     },
     GA_STARTENDDATAPUSH(state, val) {
-        console.log('GA: ' + val)
+        // console.log('GA: ' + val)
         val == 'start' ? window.dataLayer.push(state.gaStart) : window.dataLayer.push(state.gaResult)
+        // console.log(val === 'end' && state.gaResult)
     }
 
 }

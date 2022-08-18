@@ -38,13 +38,12 @@ export default {
     methods: {
 
         handleView() {
+            // gtm / start
+            this.view === 'intro' && this.$store.commit('GA_STARTENDDATAPUSH', 'start')
+            this.$store.commit('setView')
             this.first ? (setTimeout(() => { this.handleAudio('play', 'music'), 1000 }), this.first = false) : null
             this.handleAudio('play', 'button_click')
-            this.$store.commit('setView')
-            this.view === 'intro'
-                && this.$store.commit('GA_STARTENDDATAPUSH', 'start')
-            this.view === 'outro'
-                && this.$store.commit('GA_STARTENDDATAPUSH', 'end')
+
         },
         handleAudio(mode, id) {
             this.$store.dispatch('audio/handleAudio', {

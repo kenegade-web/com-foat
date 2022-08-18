@@ -37,7 +37,7 @@ export default {
     },
     methods: {
         playAudio() {
-            console.log(this.audioId)
+            // console.log(this.audioId)
             this.audioId !== '' ? this.$nextTick(() => {
                 this.$refs[this.audioId][0].volume = 1
                 this.$refs[this.audioId][0].play()
@@ -62,7 +62,7 @@ export default {
         },
         unmuteAudio() {
             Object.keys(this.$refs).forEach(el => {
-                console.log(el)
+                // console.log(el)
                 this.$refs[el][0].volume = 1
             });
         }

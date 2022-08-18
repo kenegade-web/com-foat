@@ -25,7 +25,7 @@ export default {
             this.question === 9 && (
                 // gtm / end
                 this.$store.commit('GA_RESULTSET'),
-                this.$store.commit('GA_STARTENDDATAPUSH', 'end')
+                this.view === 'outro' && this.$store.commit('GA_STARTENDDATAPUSH', 'end')
             )
         },
         handleAudio(mode, id) {
