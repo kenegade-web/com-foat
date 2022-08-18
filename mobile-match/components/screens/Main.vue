@@ -18,7 +18,7 @@ import { mapState, mapGetters } from 'vuex'
 export default {
     mixins: [animations],
     mounted() { this.playFade(), this.$store.commit('setQuestions') },
-    computed: { ...mapGetters({}), ...mapState(['data', 'view', 'play', 'freeze', 'round', 'counter', 'active', 'restart']) },
+    computed: { ...mapGetters(['questionData']), ...mapState(['data', 'view', 'play', 'freeze', 'round', 'counter', 'active', 'restart']) },
     watch: {
         view(val) {
             this.playView()
@@ -50,7 +50,9 @@ export default {
                 }, 1000)
                 // gtm 
                 this.$store.commit('GA_DATASET', {
-                    question: this.data.text,
+                    category: 'Round ' + this.round,
+                    question: this.questionData.text,
+                    choice: 'time out',
                     value: 0,
                     textvalue: 'time out'
                 }),
