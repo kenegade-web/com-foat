@@ -246,6 +246,18 @@ questions:
       right: Way to go!
       wrong: Actually …
       copy: There is a one-time $10 Line Setup Fee for each new line added to current or new Xfinity Mobile accounts.
+  - id: 20
+    text: While most competitors charge a Line Setup Fee of about $30 per line, Xfinity only charges ____.
+    options:
+      -
+      - $26 a line
+      - $20 a line
+      - $10 a line
+    correct: 3
+    response:
+      right: Way to go!
+      wrong: Actually …
+      copy: There is a one-time $10 Line Setup Fee for each new line added to current or new Xfinity Mobile accounts.
 results:
   win:
     title: You Are a Match Master

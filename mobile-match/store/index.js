@@ -124,8 +124,8 @@ export const mutations = {
         // state.random = [0, ...arr]
         // 3 from each round
         let arr1 = [...Array(5).keys()].map(i => i + 1).sort(() => Math.random() - 0.5).slice(0, 3)
-        let arr2 = [...Array(5).keys()].map(i => (i + 6) + 1).sort(() => Math.random() - 0.5).slice(0, 3)
-        let arr3 = [...Array(10).keys()].map(i => (i + 11) + 1).sort(() => Math.random() - 0.5).slice(0, 3)
+        let arr2 = [...Array(5).keys()].map(i => (i + 6)).sort(() => Math.random() - 0.5).slice(0, 3)
+        let arr3 = [...Array(9).keys()].map(i => (i + 11)).sort(() => Math.random() - 0.5).slice(0, 3)
         state.random = [0, ...arr1, ...arr2, ...arr3]
     },
 
