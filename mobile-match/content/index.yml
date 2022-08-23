@@ -108,7 +108,7 @@ questions:
       - $140
       - $150
       - $160
-    correct: 2
+    correct: 1
     response:
       right: Way to go!
       wrong: Actually …
