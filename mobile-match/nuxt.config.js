@@ -7,7 +7,7 @@ export default {
 
     // Global page headers: https://go.nuxtjs.dev/config-head
     head: {
-        title: 'Xfinity Mobile: Confidential',
+        title: 'Xfinity Mobile Match',
         htmlAttrs: {
             lang: 'en',
         },
