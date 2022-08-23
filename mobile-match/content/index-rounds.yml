@@ -105,7 +105,7 @@ questions:
       response:
         right: Way to go!
         wrong: Actually …
-        copy: Monthly bill = $30/line/mo. for 4 Unlimited lines + $30/mo. for 1 BTG line = $150/mo. total.
+        copy: Monthly bill = $30/line/mo. for first 3 Unlimited lines + $30/mo. for 1 BTG line + $20/line/mo. for fifth Unlimited line = $140/mo. total.  
     - text: Xfinity is the nation’s best kept _____ secret … that’s worth sharing.
       options:
         -
