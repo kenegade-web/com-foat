@@ -1,0 +1,86 @@
+questions:
+  category-1:
+    - text: How often can a customer change their data plan?
+      options:
+        - On the start of a Billing Cycle
+        - On the end of a Billing Cycle
+        - Anytime
+        - Anytime for Unlimited Only
+      correct: 2
+      result: We make it easy for customers to change data options - anytime!
+    - text: What are Xfinity Mobile’s two data options?
+      options:
+        - By the Gig & Unlimited
+        - By the Ounce & Unlimited
+        - By the Gig & All You Can Eat
+        - None of These
+      correct: 0
+      result: XM offers flexible By the Gig plans, shared Mobile data or Unlimited.
+  category-2:
+    - text: How often can a customer change their data plan?
+      options:
+        - On the start of a Billing Cycle
+        - On the end of a Billing Cycle
+        - Anytime
+        - Anytime for Unlimited Only
+      correct: 2
+      result: We make it easy for customers to change data options - anytime!
+    - text: What are Xfinity Mobile’s two data options?
+      options:
+        - By the Gig & Unlimited
+        - By the Ounce & Unlimited
+        - By the Gig & All You Can Eat
+        - None of These
+      correct: 0
+      result: XM offers flexible By the Gig plans, shared Mobile data or Unlimited.
+  category-3:
+    - text: How often can a customer change their data plan?
+      options:
+        - On the start of a Billing Cycle
+        - On the end of a Billing Cycle
+        - Anytime
+        - Anytime for Unlimited Only
+      correct: 2
+      result: We make it easy for customers to change data options - anytime!
+    - text: What are Xfinity Mobile’s two data options?
+      options:
+        - By the Gig & Unlimited
+        - By the Ounce & Unlimited
+        - By the Gig & All You Can Eat
+        - None of These
+      correct: 0
+      result: XM offers flexible By the Gig plans, shared Mobile data or Unlimited.
+  category-4:
+    - text: How often can a customer change their data plan?
+      options:
+        - On the start of a Billing Cycle
+        - On the end of a Billing Cycle
+        - Anytime
+        - Anytime for Unlimited Only
+      correct: 2
+      result: We make it easy for customers to change data options - anytime!
+    - text: What are Xfinity Mobile’s two data options?
+      options:
+        - By the Gig & Unlimited
+        - By the Ounce & Unlimited
+        - By the Gig & All You Can Eat
+        - None of These
+      correct: 0
+      result: XM offers flexible By the Gig plans, shared Mobile data or Unlimited.
+  category-5:
+    - text: How often can a customer change their data plan?
+      options:
+        - On the start of a Billing Cycle
+        - On the end of a Billing Cycle
+        - Anytime
+        - Anytime for Unlimited Only
+      correct: 2
+      result: We make it easy for customers to change data options - anytime!
+    - text: What are Xfinity Mobile’s two data options?
+      options:
+        - By the Gig & Unlimited
+        - By the Ounce & Unlimited
+        - By the Gig & All You Can Eat
+        - None of These
+      correct: 0
+      result: XM offers flexible By the Gig plans, shared Mobile data or Unlimited.
