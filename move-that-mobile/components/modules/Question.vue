@@ -1,17 +1,17 @@
 <template lang='pug'>
 .question-module 
     header
-        h1 header
+        p modal
     section
-        p question
+        p {{ data.text }}
     footer
-        p answers
+        p(v-for='option in data.options') {{ option }}
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({}), ...mapState([]) }
+    computed: { ...mapGetters({ data: 'questionData' }), ...mapState([]) }
 }
 </script>
 

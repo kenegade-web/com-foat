@@ -1,11 +1,11 @@
 <template lang='pug'>
 .main-screen
     header
-        p title
+        p Move That Mobile
     section
         ModulesGame
     footer
-        p footer
+        p o_o
     ModulesAudio
 </template>
 
