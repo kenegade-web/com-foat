@@ -3,15 +3,15 @@
     .intro(v-if='!howto')
         header
         section
-            p intro works
+            p(v-html='data.copy')
         footer
-            button.primary(@click='handleView') next
+            button.primary(@click='handleView') {{data.button}}
     .howto(v-else)
         header
         section
-            p(v-for='option in data.copy') {{option}}
+            p(v-for='option in data.howto.copy') {{option}}
         footer
-            button.primary(@click='handleView') next
+            button.primary(@click='handleView') {{data.howto.button}}
 </template>
 
 <script>
@@ -42,6 +42,8 @@ export default {
         border-right: 16px solid $mtm-primary
         border-radius: 80px
         z-index: 99
+        section
+            padding: 0.25rem 2rem
     .howto
         width: 100%
         display: grid

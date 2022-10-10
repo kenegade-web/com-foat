@@ -8,23 +8,26 @@ export const state = () => ({
     animate: '',
     category: 1,
     question: 1,
+    questionBank: [],
     correct: [],
     incorrect: [],
 })
 
 export const getters = {
-    questionData: state => state.data.questions[`category-${state.category}`][state.question - 1],
+    questionData: state => state.questionBank[state.question - 1],
     category: state => state.data.categories[state.category],
-    introData: state => state.data.howto
+    introData: state => state.data.intro
 }
 
 export const mutations = {
     handleView(state) {
         switch (state.view) {
             case 'intro':
-                state.howto
-                ? state.view = 'game'
-                : state.howto = true
+                state.view = 'game'
+                // skipping howto for now
+                // state.howto
+                // ? state.view = 'game'
+                // : state.howto = true
                 break
             case 'game':
                 state.modal = !state.modal
@@ -35,6 +38,21 @@ export const mutations = {
     },
     handleAnimate(state, val) {
         state.animate = val
+    },
+    setQuestions(state) {
+        let getRandom = () => [...Array(5).keys()].map(i => i + 1).sort(() => Math.random() - 0.5).slice(0, 3)
+        let arr1 = []
+        let arr2 = []
+        let arr3 = []
+        let arr4 = []
+        let arr5 = []
+        let random = getRandom()
+        random.forEach(i => arr1 = [...arr1, state.data.questions['category-1'][i]])
+        random.forEach(i => arr2 = [...arr1, state.data.questions['category-2'][i]])
+        random.forEach(i => arr3 = [...arr1, state.data.questions['category-3'][i]])
+        random.forEach(i => arr4 = [...arr1, state.data.questions['category-4'][i]])
+        random.forEach(i => arr5 = [...arr1, state.data.questions['category-5'][i]])
+        state.questionBank = [...arr1, ...arr2, ...arr3, ...arr4, ...arr5]
     },
     handleAnswer(state, val) {
         if (val) {
@@ -49,6 +67,8 @@ export const mutations = {
         }
     },
     handleProgress(state, val) {
+        (state.question === 3 || state.question === 6 || state.question === 9 || state.question === 12)
+        && state.category++
         state.question++
         state.response = false
         state.animate = 'move'

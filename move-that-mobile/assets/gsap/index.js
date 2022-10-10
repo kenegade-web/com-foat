@@ -17,7 +17,7 @@ export const animations = {
         this.setBoard()
     },
     computed: {
-        ...mapState(['question']),
+        ...mapState(['question', 'category']),
     },
     methods: {
 // SETUP

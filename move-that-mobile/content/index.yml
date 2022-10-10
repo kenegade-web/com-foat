@@ -2,18 +2,18 @@ categories:
   -
   - Xfinity Mobile Plan
   - Hotspots & Data
-  - XM Add-Ons
   - Competition
+  - XM Add-Ons
   - True or False
 intro:
   copy: "<strong>Answer questions to move your Xfinity Mobile phone</strong> through each level of the game.<br><br><span>Answer ALL questions correctly to Unlock the Best Kept Secret in Wireless for customers.</span>"
   button: Lets Go!
-howto:
-  copy:
-    - ANSWER QUESTIONS from 5 categories
-    - ANSWER 3 QUESTIONS to complete each level
-    - GET A PERFECT SCORE to unlock the Best Kept Secret in Wireless
-  button: Start
+  howto:
+    copy:
+      - ANSWER QUESTIONS from 5 categories
+      - ANSWER 3 QUESTIONS to complete each level
+      - GET A PERFECT SCORE to unlock the Best Kept Secret in Wireless
+    button: Start
 questions:
   category-1:
     - text: How often can a customer change their Data Plan?

@@ -19,6 +19,9 @@ import { animations } from '../assets/gsap'
 export default {
     mixins: [animations],
     computed: { ...mapGetters({}), ...mapState(['view', 'animate']) },
+    mounted() {
+        this.$store.commit('setQuestions')
+    },
     watch: {
         // gsap watcher
         view(val) {

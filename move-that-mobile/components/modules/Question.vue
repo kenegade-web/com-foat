@@ -42,7 +42,7 @@ export default {
 .question-module
     display: grid
     grid-template-rows: 0.5fr 2fr 1.5fr
-    background: transparentize($mtm-white, 0.025)
+    background: transparentize($mtm-white, 0.035)
     width: 100%
     height: 100%
     max-height: 98%
@@ -55,6 +55,8 @@ export default {
     z-index: 99
     header, section, footer
         @include flex-center
+    section
+        padding: 0.25rem 2rem
     footer
         flex-flow: row wrap
         align-items: flex-start
@@ -75,4 +77,7 @@ export default {
             width: 80%
             align-self: flex-end
             padding-bottom: 20px
+            button
+                height: 80px
+                max-width: 50%
 </style>
