@@ -26,6 +26,8 @@ $mtm-green: #008656
 $mtm-blue: #2B70B8
 $mtm-purple: #5c57a5
 
+$gradient: linear-gradient(180deg, #483cbf, #5640cd)
+
 // xfinty roygbiv
 $x-red: #f60054
 $x-orange: #ff600a
@@ -79,6 +81,41 @@ $x-white: #ffffff
 .fade-enter,
 .fade-leave-to
     opacity: 0
+
+@keyframes correct
+    0%
+        background: $gradient
+        border-color: #06489e
+
+    25%
+        background: linear-gradient(180deg, #08b469, #17cd7e)
+        border-color: #069e70
+
+    50%
+        background: $gradient
+        border-color: #06489e
+
+    100%
+        background: linear-gradient(180deg, #08b469, #17cd7e)
+        border-color: #069e70
+
+@keyframes incorrect
+    0%
+        background: $gradient
+        border-color: #06489e
+
+    25%
+        background: linear-gradient(180deg, #b40853, #cd1766)
+        border-color: #9e0634
+
+    50%
+        background: $gradient
+        border-color: #06489e
+
+    100%
+        background: linear-gradient(180deg, #b40853, #cd1766)
+        border-color: #9e0634
+
 // button
 button
     width: 100%
@@ -114,6 +151,11 @@ button
             border: 3px solid $mtm-primary
             color: $mtm-primary
             background: $mtm-white
+    &.correct
+        animation: correct 0.65s ease-out
+
+    &.incorrect
+        animation: incorrect 0.65s ease-out
 
 // helpers
 .freeze

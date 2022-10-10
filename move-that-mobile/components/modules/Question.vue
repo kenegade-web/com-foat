@@ -1,20 +1,31 @@
 <template lang='pug'>
 .question-module 
     header
+        p {{ category }}
     section
         p {{ data.text }}
     footer
-        .option(v-for='option in options')
-            button.primary {{ option }}
+        .option(v-for='option, i in options')
+            button(@click='handleAnswer' :data-option='i + 1').primary {{ option }}
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters({ data: 'questionData' }), ...mapState([]),
-        options: data.options.slice(1)
-    }
+        ...mapGetters({ data: 'questionData', category: 'category' }), ...mapState([]),
+        options() { return this.data.options.slice(1) }
+    },
+    methods: {
+        handleAnswer(event) {
+            +event.target.dataset.option === this.data.correct
+                ? (this.$store.commit('handleAnswer', true),
+                    event.currentTarget.classList.add('correct'))
+                : (this.$store.commit('handleAnswer', false),
+                    event.currentTarget.classList.add('incorrect'))
+            console.log(event)
+        },
+    },
 }
 </script>
 
