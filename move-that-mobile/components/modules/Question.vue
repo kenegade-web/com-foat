@@ -58,8 +58,18 @@ export default {
     z-index: 99
     header, section, footer
         @include flex-center
+    header
+        p
+            font-weight: 400
+            font-size: 2.35rem
+            text-transform: uppercase
+            letter-spacing: 1px
+            padding-top: 1rem
+            color: $mtm-primary
     section
-        padding: 0.25rem 2rem
+        padding: 0.25rem 0.5rem
+        max-width: 80%
+        margin: 0 10%
     footer
         flex-flow: row wrap
         align-items: flex-start

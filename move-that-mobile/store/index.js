@@ -11,6 +11,7 @@ export const state = () => ({
     questionBank: [],
     correct: [],
     incorrect: [],
+    categoryCorrect: [],
 })
 
 export const getters = {
@@ -58,6 +59,10 @@ export const mutations = {
         if (val) {
             // correct
             state.correct = [...state.correct, state.question]
+            state.category === 1 && state.correct.length === 3 && (state.categoryCorrect = [...state.categoryCorrect, state.category])
+            state.category === 2 && state.correct.length === 6 && (state.categoryCorrect = [...state.categoryCorrect, state.category])
+            state.category === 3 && state.correct.length === 9 && (state.categoryCorrect = [...state.categoryCorrect, state.category])
+            state.category === 4 && state.correct.length === 12 && (state.categoryCorrect = [...state.categoryCorrect, state.category])
             // play response
             // setTimeout(() => this.commit('setPlay', 'remove'), 2000)
         } else {

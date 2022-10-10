@@ -21,7 +21,7 @@ export const animations = {
         this.setBoard()
     },
     computed: {
-        ...mapState(['question', 'category', 'correct', 'incorrect']),
+        ...mapState(['question', 'category', 'categoryCorrect', 'correct', 'incorrect']),
     },
     methods: {
 // SETUP
@@ -50,6 +50,9 @@ export const animations = {
         moveSpace() {
             let start = spaces[`s${this.question - 1}`]
             let stop = spaces[`s${this.question}`]
+            let active = this.categoryCorrect.includes(this.category - 1) ? `#C${this.category}, #C${this.category}BG, #CT${this.category}, #D${this.category} path:not(.bg)` : `#C${this.category}, #CT${this.category}, #D${this.category} path:not(.bg)`
+            console.log(this.category)
+            console.log(active)
             const tl = gsap.timeline()
             tl
               .to("#device", {
@@ -65,7 +68,7 @@ export const animations = {
                 end: stop,
                 }
               })
-              .to(`#Q${this.question}, #MQ${this.question}, #CT${this.question}`, {
+              .to(`#Q${this.question}, #MQ${this.question}`, {
                 duration: 1,
                 fill: categoryColor[this.category - 1],
                 ease: 'power1.inOut'
@@ -73,6 +76,12 @@ export const animations = {
               .to(`#Q${this.question}BG`, {
                 duration: 1,
                 fill: '#faf8ff',
+                ease: 'power1.inOut'
+              }, '<')
+              .to(active, {
+                duration: 1,
+                fill: categoryColorX[this.category - 1],
+                stroke: categoryColor[this.category - 1],
                 ease: 'power1.inOut'
               }, '<')
               .add(() => this.$store.commit('handleView'), '> +0.5')
