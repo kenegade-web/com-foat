@@ -3,17 +3,21 @@
     header
         p {{ category }}
     section
-        p {{ data.text }}
+        p(v-if='!response') {{ data.text }}
+        p(v-else) {{ data.response }}
     footer
-        .option(v-for='option, i in options')
+        .next(v-if='response')
+            button(@click='handleView').primary next
+        .option(v-else v-for='option, i in options')
             button(@click='handleAnswer' :data-option='i + 1').primary {{ option }}
+        
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters({ data: 'questionData', category: 'category' }), ...mapState([]),
+        ...mapGetters({ data: 'questionData', category: 'category' }), ...mapState(['response']),
         options() { return this.data.options.slice(1) }
     },
     methods: {
@@ -24,6 +28,11 @@ export default {
                 : (this.$store.commit('handleAnswer', false),
                     event.currentTarget.classList.add('incorrect'))
             console.log(event)
+            setTimeout(() => this.$store.commit('handleResponse', true), 2000)
+        },
+        handleView() {
+            this.$store.commit('handleView')
+            this.$store.commit('handleProgress')
         },
     },
 }
@@ -62,4 +71,8 @@ export default {
             button
                 max-width: 80%
                 height: 100%
+        .next
+            width: 80%
+            align-self: flex-end
+            padding-bottom: 20px
 </style>

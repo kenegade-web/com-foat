@@ -4,10 +4,12 @@ export const state = () => ({
     view: 'intro',
     howto: false,
     modal: false,
+    response: false,
+    animate: '',
     category: 1,
     question: 1,
     correct: [],
-    incorrect: []
+    incorrect: [],
 })
 
 export const getters = {
@@ -28,6 +30,12 @@ export const mutations = {
                 state.modal = !state.modal
                 break
     }},
+    handleResponse(state, val) {
+        state.response = val
+    },
+    handleAnimate(state, val) {
+        state.animate = val
+    },
     handleAnswer(state, val) {
         if (val) {
             // correct
@@ -39,7 +47,11 @@ export const mutations = {
             state.incorrect = [...state.incorrect, state.question]
             // play response
         }
-        setTimeout(() => this.commit('handleView'), 2000)
+    },
+    handleProgress(state, val) {
+        state.question++
+        state.response = false
+        state.animate = 'move'
     }
 
 

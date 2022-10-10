@@ -49,16 +49,18 @@ export const animations = {
             tl
             .from('g[id^="D"]', {scale: 0, opacity: 0, transformOrigin: '50%', stagger: 0.25, duration: 2, ease: "elastic.inOut"})
             .from('#device', {x: -100, scale: 0.9, opacity: 0, transformOrigin: '50%', duration: 1.5, ease: "elastic.out"}, '>-0.65')
-            .add(() => this.moveSpace(spaces[`s${this.question - 1}`], spaces[`s${this.question}`], 0), '>')
+            .add(() => this.moveSpace(), '>')
  
         },
         
-        moveSpace(start, stop, delay) {
+        moveSpace() {
+            let start = spaces[`s${this.question - 1}`]
+            let stop = spaces[`s${this.question}`]
             const tl = gsap.timeline()
             tl
               .to("#device", {
                 duration: 1,
-                delay: delay,
+                delay: 0.5,
                 ease: "power1.inOut",
                 motionPath:{
                 path: "#motion-path",
@@ -79,7 +81,7 @@ export const animations = {
                 fill: '#faf8ff',
                 ease: "power1.inOut"
               }, '<')
-              .add(() => this.$store.commit('handleView'), '> +1.5')
+              .add(() => this.$store.commit('handleView'), '> +0.5')
         }
     }
 

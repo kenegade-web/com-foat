@@ -18,7 +18,7 @@ import { animations } from '../assets/gsap'
 
 export default {
     mixins: [animations],
-    computed: { ...mapGetters({}), ...mapState(['view']) },
+    computed: { ...mapGetters({}), ...mapState(['view', 'animate']) },
     watch: {
         // gsap watcher
         view(val) {
@@ -28,6 +28,14 @@ export default {
                     this.playBoard()
                 })
             }
+        },
+        animate(val) {
+            if (val === 'move') {
+                this.$nextTick(() => {
+                    this.moveSpace()
+                })
+            }
+            setTimeout(() => this.$store.commit('handleAnimate', ''), 1000)
         }
     }
 }
