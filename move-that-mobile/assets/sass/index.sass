@@ -15,8 +15,7 @@ $mtm-secondary: #1f69ff
 $mtm-gray: #cdc6e1
 $mtm-black: #231f20
 $mtm-white: #faf8ff
-$mtm-right: #31d400
-$mtm-wrong: #ff0055
+$mtm-dark: #463da5
 
 // mtm roygbiv
 $mtm-red: #DD1251
@@ -26,7 +25,7 @@ $mtm-green: #008656
 $mtm-blue: #2B70B8
 $mtm-purple: #5c57a5
 
-$gradient: linear-gradient(180deg, #483cbf, #5640cd)
+$gradient: #483cbf
 
 // xfinty roygbiv
 $x-red: #f60054
@@ -84,37 +83,29 @@ $x-white: #ffffff
 
 @keyframes correct
     0%
-        background: $gradient
-        border-color: #06489e
-
-    25%
-        background: linear-gradient(180deg, #08b469, #17cd7e)
-        border-color: #069e70
+        background: $mtm-primary
+        border-color: $mtm-dark
 
     50%
-        background: $gradient
-        border-color: #06489e
+        background: $x-green
+        border-color: $mtm-green
 
     100%
-        background: linear-gradient(180deg, #08b469, #17cd7e)
-        border-color: #069e70
+        background: $mtm-primary
+        border-color: $mtm-dark
 
 @keyframes incorrect
     0%
-        background: $gradient
-        border-color: #06489e
-
-    25%
-        background: linear-gradient(180deg, #b40853, #cd1766)
-        border-color: #9e0634
+        background: $mtm-primary
+        border-color: $mtm-dark
 
     50%
-        background: $gradient
-        border-color: #06489e
+        background: $x-red
+        border-color: $mtm-red
 
     100%
-        background: linear-gradient(180deg, #b40853, #cd1766)
-        border-color: #9e0634
+        background: $mtm-primary
+        border-color: $mtm-dark
 
 // button
 button
@@ -142,7 +133,7 @@ button
         color: white
         &:hover
             border: 3px solid $mtm-primary
-            background: $mtm-primary
+            background: $mtm-dark
     &.secondary
         background: $mtm-white
         border: 3px solid $mtm-secondary
@@ -152,10 +143,10 @@ button
             color: $mtm-primary
             background: $mtm-white
     &.correct
-        animation: correct 0.65s ease-out
+        animation: correct ease-in-out 0.65s 3
 
     &.incorrect
-        animation: incorrect 0.65s ease-out
+        animation: incorrect ease-in-out 0.65s 3
 
 // helpers
 .freeze
