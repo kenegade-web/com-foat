@@ -66,9 +66,8 @@ export const mutations = {
             // play response
         }
     },
-    handleProgress(state, val) {
-        (state.question === 3 || state.question === 6 || state.question === 9 || state.question === 12)
-        && state.category++
+    handleProgress(state) {
+        if(state.question === 3 || state.question === 6 || state.question === 9 || state.question === 12) {state.category++}
         state.question++
         state.response = false
         state.animate = 'move'

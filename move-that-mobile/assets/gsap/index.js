@@ -10,6 +10,10 @@ const spaces = {
     s13: 0.1875, s14: 0.1435, s15: 0.0995
 }
 
+let categoryColor = ['#5c57a5', '#2B70B8', '#008656', '#FDB614', '#E45125']
+
+let categoryColorX = ['#683eff', '#1f69ff', '#00bb5d', '#ffc21c', '#ff600a']
+
 export const animations = {
 
     mounted() {
@@ -17,7 +21,7 @@ export const animations = {
         this.setBoard()
     },
     computed: {
-        ...mapState(['question', 'category']),
+        ...mapState(['question', 'category', 'correct', 'incorrect']),
     },
     methods: {
 // SETUP
@@ -31,16 +35,7 @@ export const animations = {
                     end: 1,
                 }
             })
-        // gsap.set('g[id^="D"]', {
-        //         scale: 0,
-        //         transformOrigin: '50%',
-        //     })
-        // hide marks
-        gsap.set('path[id^="MF"], path[id^="MT"]', {opacity: 0})
         gsap.set('path[id^="CT"]', {x: '-15px'})
-
-        // this.playBoard()
-
         },
 
 // TRIGGER
@@ -52,7 +47,6 @@ export const animations = {
             .add(() => this.moveSpace(), '>')
  
         },
-        
         moveSpace() {
             let start = spaces[`s${this.question - 1}`]
             let stop = spaces[`s${this.question}`]
@@ -73,16 +67,35 @@ export const animations = {
               })
               .to(`#Q${this.question}, #MQ${this.question}, #CT${this.question}`, {
                 duration: 1,
-                fill: '#5c57a5',
-                ease: "power1.inOut"
+                fill: categoryColor[this.category - 1],
+                ease: 'power1.inOut'
               }, '> -0.75')
               .to(`#Q${this.question}BG`, {
                 duration: 1,
                 fill: '#faf8ff',
-                ease: "power1.inOut"
+                ease: 'power1.inOut'
               }, '<')
               .add(() => this.$store.commit('handleView'), '> +0.5')
-        }
+        },
+    updateSpace() {
+        let active = this.correct.includes(this.question) ? `#MT${this.question}` : `#MF${this.question}`
+        let remove = this.correct.includes(this.question) ? `#MF${this.question}` : `#MT${this.question}`
+        console.log('space!!')
+        const tl = gsap.timeline()
+        tl
+          .to(active, {
+            delay: 1,
+            duration: 1,
+            fill: categoryColorX[this.category - 1],
+            opacity: 1,
+            ease: 'power1.inOut'
+          })
+          .to(`#MQ${this.question}, ${remove}`, {
+            duration: 1,
+            opacity: 0,
+            ease: 'power1.inOut'
+          }, '<')
+    }
     }
 
 } 

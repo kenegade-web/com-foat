@@ -38,6 +38,12 @@ export default {
                     this.moveSpace()
                 })
             }
+            if (val === 'space') {
+                this.$nextTick(() => {
+                    console.log('space!');
+                    this.updateSpace()
+                })
+            }
             setTimeout(() => this.$store.commit('handleAnimate', ''), 1000)
         }
     }

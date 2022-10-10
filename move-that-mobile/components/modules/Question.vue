@@ -31,8 +31,11 @@ export default {
             setTimeout(() => this.$store.commit('handleResponse', true), 2000)
         },
         handleView() {
-            this.$store.commit('handleView')
-            this.$store.commit('handleProgress')
+            this.$store.commit('handleAnimate', 'space')
+            setTimeout(() => {
+                this.$store.commit('handleView')
+                this.$store.commit('handleProgress')
+            }, 1000)
         },
     },
 }
