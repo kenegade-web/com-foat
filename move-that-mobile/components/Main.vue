@@ -1,11 +1,14 @@
 <template lang='pug'>
 .main-screen
     header
-        p Move That Mobile
+        .logo
+            svg
+                use(href='#logo')
     section
-        ModulesGame
+        ModulesIntro(v-if='view === "intro"')
+        ModulesGame(v-else)
     footer
-        p o_o
+    ModulesBackground
     ModulesAudio
 </template>
 
@@ -18,9 +21,12 @@ export default {
     computed: { ...mapGetters({}), ...mapState(['view']) },
     watch: {
         // gsap watcher
-        play(val) {
-            if (val) {
-
+        view(val) {
+            if (val === 'game') {
+                this.$nextTick(() => {
+                    this.setBoard()
+                    this.playBoard()
+                })
             }
         }
     }
@@ -32,12 +38,22 @@ export default {
     @include flex-center-absolute
     @include x-font
     display: grid
-    grid-template-rows: 1fr 4fr 1fr
+    grid-template-rows: 1fr 6fr 0fr
     overflow: hidden
     header, section, footer
         @include flex-center-fill
         width: 100vw
         z-index: 10
-        & > div
-            max-width: 1280px
+        // & > div
+        //     max-width: 1280px
+    header
+        .logo
+            width: 100%
+            max-width: 420px
+            height: 125px
+            padding-bottom: 5px
+    section
+        padding: 10px 0
+    footer
+        min-height: 50px
 </style>

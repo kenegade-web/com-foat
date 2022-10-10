@@ -10,15 +10,24 @@
     src: url('@/assets/fonts/XfinityBrownWeb-Regular.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Regular.woff2') format('woff2')
 
 // colors
-$mm-primary: #683eff
-$mm-secondary: #1f69ff
-$mm-black: #231f20
-$mm-white: #f5f3fd
-$mm-right: #31d400
-$mm-wrong: #ff0055
+$mtm-primary: #5c57a5
+$mtm-secondary: #1f69ff
+$mtm-gray: #cdc6e1
+$mtm-black: #231f20
+$mtm-white: #faf8ff
+$mtm-right: #31d400
+$mtm-wrong: #ff0055
+
+// mtm roygbiv
+$mtm-red: #DD1251
+$mtm-orange: #E45125
+$mtm-yellow: #FDB614
+$mtm-green: #008656
+$mtm-blue: #2B70B8
+$mtm-purple: #5c57a5
 
 // xfinty roygbiv
-$x-red: #e6004d
+$x-red: #f60054
 $x-orange: #ff600a
 $x-yellow: #ffc21c
 $x-green: #00bb5d
@@ -74,37 +83,37 @@ $x-white: #ffffff
 button
     width: 100%
     max-width: 300px
-    background: $mm-white
+    background: $mtm-white
     margin: 0.15rem
     padding: 0.85rem 0.25rem 0.65rem 0.25rem
-    border: 3px solid lighten($mm-primary, 2.5%)
+    border: 3px solid lighten($mtm-primary, 2.5%)
     border-radius: 8px
     @include x-font
-    font-size: 1.5rem
+    font-size: 1.25rem
     letter-spacing: 0.06rem
     text-transform: uppercase
-    color: $mm-secondary
+    color: $mtm-secondary
     transition: border 0.25s ease, background 0.25s ease
     appearance: none
     cursor: pointer
     &:hover
-        border: 3px solid $mm-secondary
+        border: 3px solid $mtm-secondary
         background: white
     &.primary
-        background: $mm-primary
-        border: 3px solid $mm-primary
+        background: $mtm-primary
+        border: 3px solid $mtm-primary
         color: white
         &:hover
-            border: 3px solid $mm-primary
-            background: $mm-secondary
+            border: 3px solid $mtm-primary
+            background: $mtm-primary
     &.secondary
-        background: $mm-white
-        border: 3px solid $mm-secondary
-        color: $mm-secondary
+        background: $mtm-white
+        border: 3px solid $mtm-secondary
+        color: $mtm-secondary
         &:hover
-            border: 3px solid $mm-primary
-            color: $mm-primary
-            background: $mm-white
+            border: 3px solid $mtm-primary
+            color: $mtm-primary
+            background: $mtm-white
 
 // helpers
 .freeze
@@ -112,4 +121,8 @@ button
 .x
     display: none
 svg
+    width: 100%
     height: 100%
+
+// svg base styles
+@import svg.sass

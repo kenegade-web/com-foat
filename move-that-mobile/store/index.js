@@ -1,8 +1,9 @@
 import data from '@/content/index.yml'
 export const state = () => ({
     data,
-    msg: 'works!',
-    view: 'test',
+    view: 'intro',
+    howto: false,
+    modal: false,
     category: 1,
     question: 1,
 })
@@ -11,5 +12,15 @@ export const getters = {
     questionData: state => state.data.questions[`category-${state.category}`][state.question - 1]
 }
 
-export const mutations = {}
+export const mutations = {
+    handleView(state) {
+        switch (state.view) {
+            case 'intro':
+                state.howto
+                ? state.view = 'game'
+                : state.howto = true
+                break
+        }}
+
+}
 export const actions = {}
