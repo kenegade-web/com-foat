@@ -55,7 +55,7 @@ export default {
     },
   },
   router: {
-    base: process.env.NODE_ENV === "production" ? "/mobile-match/game" : "/",
+    base: process.env.NODE_ENV === "production" ? "/move-that-mobile/game" : "/",
   },
   generate: {
     dir: "game",
