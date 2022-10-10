@@ -4,14 +4,17 @@
     section
         p {{ data.text }}
     footer
-        .option(v-for='option in data.options')
+        .option(v-for='option in options')
             button.primary {{ option }}
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'questionData' }), ...mapState([]) }
+    computed: {
+        ...mapGetters({ data: 'questionData' }), ...mapState([]),
+        options: data.options.slice(1)
+    }
 }
 </script>
 
