@@ -79,6 +79,7 @@ export const animations = {
                 fill: '#faf8ff',
                 ease: "power1.inOut"
               }, '<')
+              .add(() => this.$store.commit('handleView'), '> +1.5')
         }
     }
 

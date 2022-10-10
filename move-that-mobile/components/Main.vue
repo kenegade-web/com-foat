@@ -49,8 +49,8 @@ export default {
     header
         .logo
             width: 100%
-            max-width: 420px
-            height: 125px
+            max-width: 500px
+            height: 135px
             padding-bottom: 5px
     section
         padding: 10px 0

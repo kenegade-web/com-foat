@@ -1,86 +1,279 @@
+categories:
+  - Xfinity Mobile Plan
+  - Hotspots & Data
+  - XM Add-Ons
+  - Competition
+  - True or False
+intro:
+  copy: "<strong>Answer questions to move your Xfinity Mobile phone</strong> through each level of the game.<br><br><span>Answer ALL questions correctly to Unlock the Best Kept Secret in Wireless for customers.</span>"
+  button: Lets Go!
+howto:
+  copy:
+    - ANSWER QUESTIONS from 5 categories
+    - ANSWER 3 QUESTIONS to complete each level
+    - GET A PERFECT SCORE to unlock the Best Kept Secret in Wireless
+  button: Start
 questions:
   category-1:
-    - text: How often can a customer change their data plan?
+    - text: How often can a customer change their Data Plan?
       options:
-        - On the start of a Billing Cycle
-        - On the end of a Billing Cycle
+        -
+        - Annually
+        - End of a Billing Cycle
         - Anytime
         - Anytime for Unlimited Only
-      correct: 2
-      result: We make it easy for customers to change data options - anytime!
-    - text: What are Xfinity Mobile’s two data options?
+      correct: 3
+      response: Xfinity makes it easy for customers to change data options – anytime!
+    - text: Unlimited is available on any Xfinity Mobile line, whether you have a phone or __________.
       options:
-        - By the Gig & Unlimited
-        - By the Ounce & Unlimited
-        - By the Gig & All You Can Eat
-        - None of These
-      correct: 0
-      result: XM offers flexible By the Gig plans, shared Mobile data or Unlimited.
+        -
+        - Pager
+        - Landline
+        - Tablet
+        - All of the above
+      correct: 3
+      response: Each Xfinity Mobile customer may get a maximum of 10 lines, whether that's on a phone, a watch, or a tablet.
+    - text: Xfinity Mobile PlanXfinity Mobile offers 2 lines of the Unlimited data option for how much per month?
+      options:
+        -
+        - $80
+        - $60
+        - $100
+        - None of the above
+      correct: 2
+      response: 2 lines on the Xfinity Unlimited plan is $60/mo ($30 each line).
+    - text: Xfinity Mobile PlanXfinity's By the Gig shared data starts at 1 GB for ___________.
+      options:
+        -
+        - $15 per month
+        - $25 per month
+        - $60 per month
+        - $45 per month
+      correct: 1
+      response: 1 GB for $15 per month – our lowest price.
+    - text: Xfinity Mobile PlanHow much is Xfinity's one-time line setup fee?
+      options:
+        -
+        - $30/line
+        - $20/line
+        - $10/line
+        - $5/line
+      correct: 3
+      response: Xfinity's one-time line set up fee is $10 per line.
+    - text: A 10 GB By the Gig plan with Xfinity costs _______________.
+      options:
+        -
+        - $120/mo
+        - $40/mo
+        - $80/mo
+        - $60/mo
+      correct: 4
+      response: By the Gig offers the freedom to select the plan that fits customers' needs and budget. Get 10 GB on the By the Gig plan for $60/mo.
   category-2:
-    - text: How often can a customer change their data plan?
+    - text: WiFi Hotspot data counts against your ________ data usage.
       options:
-        - On the start of a Billing Cycle
-        - On the end of a Billing Cycle
-        - Anytime
-        - Anytime for Unlimited Only
+        -
+        - Mobile
+        - Xfinity Internet
+        - WiFi Hotspot Account
+        - None of the above
+      correct: 4
+      response: Hotspot usage does not count against your monthly data usage.
+    - text: Xfinity Mobile's network includes ______ of secure WiFi hotspots.
+      options:
+        -
+        - Millions
+        - Tens of thousands
+        - Thousands
+        - Hundreds
+      correct: 1
+      response: Xfinity offers unlimited access to millions of WiFi hotspots.
+    - text: sign in each time?
+      options:
+        -
+        - Comcast Hotspot
+        - Xfinity WiFi Hotspots app
+        - Super WiFi Hotspot
+        - Xfinity Spots
       correct: 2
-      result: We make it easy for customers to change data options - anytime!
+      response: The Xfinity WiFi Hotspots app will download and install the Xfinity WiFi secure profile, providing you access to secure hotspots and allowing your device to automatically connect to Xfinity WiFi Hotspots in the future.
+    - text: When in range of a hotspot, look for these network names.
+      options:
+        -
+        - XFINITY & comcast
+        - xfinitywifi & xfinity5g
+        - xfinitywifi & XFINITY
+        - hotspot & xfinityhotspot
+      correct: 3
+      response: These hotspots give you fast, convenient WiFi and are free to Xfinity Mobile customers.
+    - text: Xfinity Mobile customers have to pay how much for 5G?
+      options:
+        -
+        - $5/mo
+        - $4/mo
+        - $10/mo
+        - 5G is include for no additional cost
+      correct: 4
+      response: Xfinity Mobile offers the most reliable nationwide 5G at no extra cost.
     - text: What are Xfinity Mobile’s two data options?
       options:
+        -
         - By the Gig & Unlimited
-        - By the Ounce & Unlimited
-        - By the Gig & All You Can Eat
-        - None of These
-      correct: 0
-      result: XM offers flexible By the Gig plans, shared Mobile data or Unlimited.
+        - Unlimited & 10 Gig
+        - By the Gig & 10 Gig
+        - By the Gig & 100 Gig
+      correct: 1
+      response: XM offers flexible By the Gig plans, Shared Mobile data, or Unlimited.
   category-3:
-    - text: How often can a customer change their data plan?
+    - text: Why should I enroll in the Xfinity Mobile Protection Plan?
       options:
-        - On the start of a Billing Cycle
-        - On the end of a Billing Cycle
-        - Anytime
-        - Anytime for Unlimited Only
+        -
+        - It's required
+        - To protect your device
+        - To protect your home
+        - To protect your network
       correct: 2
-      result: We make it easy for customers to change data options - anytime!
-    - text: What are Xfinity Mobile’s two data options?
+      response: The Xfinity Mobile Protection Plan helps protect your device, helps you solve technical issues, and optimizes device performance for only $7, $12, or $15 per month.
+    - text: What is Xfinity's international travel plan called?
       options:
-        - By the Gig & Unlimited
-        - By the Ounce & Unlimited
-        - By the Gig & All You Can Eat
-        - None of These
-      correct: 0
-      result: XM offers flexible By the Gig plans, shared Mobile data or Unlimited.
+        -
+        - Travel Plan
+        - Global Travel Pass
+        - Travel Abroad
+        - International Plan
+      correct: 2
+      response: Simply use the Xfinity Mobile app to add a Global Travel Pass before your next trip.
+    - text: Besides mobile services, what other services can you add to your Xfinity plan?
+      options:
+        -
+        - Internet
+        - TV & Streaming
+        - Home Security
+        - All of the above
+      correct: 4
+      response: Better Together! Even more savings when you sign up for multiple Xfinity services.
+    - text: With Global Travel Pass, what is the cost per day for Unlimited calls and text in Mexico and Canada?
+      options:
+        -
+        - $10
+        - $5
+        - $0
+        - $8
+      correct: 2
+      response: Enjoy unlimited calls and texts for $5 a day in Canada and Mexico.
+    - text: Xfinity Mobile customers can get up to 10 lines on their plan, including lines for phones, watches, and _______.
+      options:
+        -
+        - desktop computers
+        - televisions
+        - tablets
+        - landlines
+      correct: 3
+      response: Unlimited is available on any Xfinity Mobile line, whether you have a phone, watch, or tablet.
+    - text: Tablets are now eligible for By the Gig data and ________.
+      options:
+        -
+        - Unlimited data
+        - By the Beta data
+        - By the Megabit data
+        - None of the above
+      correct: 1
+      response: Tablets are eligible for By the Gig data and Unlimited data.
   category-4:
-    - text: How often can a customer change their data plan?
+    - text: Xfinity Mobile prices for 2 or 3 lines are lower than _______.
       options:
-        - On the start of a Billing Cycle
-        - On the end of a Billing Cycle
-        - Anytime
-        - Anytime for Unlimited Only
+        -
+        - Only Verizon
+        - Only AT&T
+        - AT&T, Verizon & T-Mobile
+        - AT&T, T-Mobile & Comcast
+      correct: 3
+      response: Save hundreds a year on your wireless bill over AT&T, Verizon, and T-Mobile.
+    - text: AT&T's Unlimited plan for 1 line is $65/mo. How much does Xfinity charge?
+      options:
+        -
+        - $80/mo for 1 line
+        - $75/mo for 1 line
+        - $45/mo for 1 line
+        - $50/mo for 1 line
+      correct: 3
+      response: Xfinity has lower pricing no matter how many lines you need on your plan.
+    - text: T-Mobile Base Essential plan costs how much per month for 2 lines?
+      options:
+        -
+        - $60/mo
+        - $65/mo
+        - $75/mo
+        - $80/mo
+      correct: 4
+      response: While Xfinity costs $60/mo for 2 lines of Unlimited mobile, T-Mobile costs $80/mo for 2 lines on their Base Essentials plan.
+    - text: How much are AT&T, Verizon, and T-Mobile line setup fees?
+      options:
+        -
+        - $30-35 per line
+        - $10 per line
+        - $20 per line
+        - $0 per line
+      correct: 1
+      response: Xfinity has a one-time line setup fee of $10 per line, while AT&T, Verizon, and T-Mobile charge $30-$35 per line.
+    - text: Xfinity customers can save ______ annually on their wireless bill over AT&T, TMobile, and Verizon.
+      options:
+        -
+        - $5 dollars
+        - hundreds of dollars
+        - $0 dollars
+        - $75 dollars
       correct: 2
-      result: We make it easy for customers to change data options - anytime!
-    - text: What are Xfinity Mobile’s two data options?
+      response: Save hundreds a year on your wireless bill over AT&T, Verizon, and T-Mobile.
+    - text: Which competitor offers the option to bundle internet, mobile, entertainment, and home security in one plan, like Xfinity?
       options:
-        - By the Gig & Unlimited
-        - By the Ounce & Unlimited
-        - By the Gig & All You Can Eat
-        - None of These
-      correct: 0
-      result: XM offers flexible By the Gig plans, shared Mobile data or Unlimited.
+        -
+        - AT&T
+        - Verizon
+        - T-Mobile
+        - None of the above
+      correct: 4
+      response: Better Together! Even more savings when you sign up for multiple Xfinity services.
   category-5:
-    - text: How often can a customer change their data plan?
+    - text: Tablets can now be added as a line in the new Xfinity plan.
       options:
-        - On the start of a Billing Cycle
-        - On the end of a Billing Cycle
-        - Anytime
-        - Anytime for Unlimited Only
+        -
+        - True
+        - False
+      correct: 1
+      response: Xfinity now offers the ability to add a tablet as a line on your Xfinity Mobile plan.
+    - text: If a customer cancels Xfinity Internet service, they cannot keep their Xfinity Mobile plan.
+      options:
+        -
+        - True
+        - False
       correct: 2
-      result: We make it easy for customers to change data options - anytime!
-    - text: What are Xfinity Mobile’s two data options?
+      response: "You can keep using Xfinity Mobile if you cancel Xfinity Internet. A $25 per line monthly charge applies if at least one of the following post-pay subscriptions are not maintained on the account: Xfinity TV, Internet, or Voice service."
+    - text: You can mix shared and unlimited data plans with Xfinity.
       options:
-        - By the Gig & Unlimited
-        - By the Ounce & Unlimited
-        - By the Gig & All You Can Eat
-        - None of These
-      correct: 0
-      result: XM offers flexible By the Gig plans, shared Mobile data or Unlimited.
+        -
+        - True
+        - False
+      correct: 1
+      response: Xfinity offers the freedom to mix and match data plans, and the ability to change your plan at any time.
+    - text: Xfinity currently has over 10 million secure WiFi hotspots.
+      options:
+        -
+        - True
+        - False
+      correct: 2
+      response: Xfinity offers over 20 million secure Xfinity WiFi hotspots to save money on data.
+    - text: You cannot transfer your old number to Xfinity Mobile.
+      options:
+        -
+        - True
+        - False
+      correct: 2
+      response: Xfinity accepts phone numbers from all carriers.
+    - text: There are no term contracts with Xfinity Mobile.
+      options:
+        -
+        - True
+        - False
+      correct: 1
+      response: Customers get no term contracts and fewer fees with Xfinity.

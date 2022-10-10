@@ -9,7 +9,8 @@ export const state = () => ({
 })
 
 export const getters = {
-    questionData: state => state.data.questions[`category-${state.category}`][state.question - 1]
+    questionData: state => state.data.questions[`category-${state.category}`][state.question - 1],
+    introData: state => state.data.howto
 }
 
 export const mutations = {
@@ -19,6 +20,9 @@ export const mutations = {
                 state.howto
                 ? state.view = 'game'
                 : state.howto = true
+                break
+            case 'game':
+                state.modal = !state.modal
                 break
         }}
 

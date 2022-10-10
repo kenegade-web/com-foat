@@ -9,9 +9,7 @@
     .howto(v-else)
         header
         section
-            p howto one
-            p howto two
-            p howto three
+            p(v-for='option in data.copy') {{option}}
         footer
             button.primary(@click='handleView') next
 </template>
@@ -19,7 +17,7 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({}), ...mapState(['view', 'howto']) },
+    computed: { ...mapGetters({ data: 'introData' }), ...mapState(['view', 'howto']) },
     methods: {
         handleView() {
             this.$store.commit('handleView')
