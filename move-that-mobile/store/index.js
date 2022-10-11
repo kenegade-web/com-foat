@@ -1,7 +1,7 @@
 import data from '@/content/index.yml'
 export const state = () => ({
     data,
-    view: 'intro',
+    view: 'outro',
     howto: false,
     modal: false,
     response: false,
@@ -35,6 +35,22 @@ export const mutations = {
             case 'game':
                 state.modal = !state.modal
                 break
+            case 'outro':
+                state.view = 'intro',
+                state.howto = false,
+                state.modal = false,
+                state.response = false,
+                state.animate = '',
+                state.category = 1,
+                state.question = 1,
+                state.questionBank = [],
+                state.correct = [],
+                state.incorrect = [],
+                state.categoryCorrect = [],
+                state.win = false,
+                state.freeze = false
+                this.commit('setQuestions')
+            break
         }
     },
     handleResponse(state, val) {
