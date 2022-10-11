@@ -4,15 +4,15 @@
         header
             h1.mt-8 Xfinity Mobile Presents
         section
-            img(src="/img/mtm_logo.svg", class="w-5/6 mb-14")
+            img(src="img/mtm_logo.svg", class="w-5/6 mb-14")
         footer
             button.primary(@click='handleView') {{data.button}}
     .howto(v-else)
         header
-            img(src="/img/mtm_logo_h.svg", class="w-2/3 max-w-3xl")
+            img(src="img/mtm_logo_h.svg", class="w-2/3 max-w-3xl")
         section.flex
             //- p(v-for='option in data.howto.copy') {{option}}
-            img.board(src="/img/gameboard.jpg", class="border-2 my-14 rounded-3xl w-1/2 mr-16")
+            img.board(src="img/gameboard.jpg", class="border-2 my-14 rounded-3xl w-1/2 mr-16")
             div
               p.underline.mb-2 How to Play
               p.font-normal.text-3xl(v-html='data.copy')
