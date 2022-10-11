@@ -40,7 +40,6 @@ export default {
             }
             if (val === 'space') {
                 this.$nextTick(() => {
-                    console.log('space!');
                     this.updateSpace()
                 })
             }

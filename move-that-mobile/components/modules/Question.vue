@@ -10,6 +10,7 @@
             button(@click='handleView').primary next
         .option(v-else v-for='option, i in options')
             button(@click='handleAnswer' :data-option='i + 1').primary {{ option }}
+        .dev {{data.options[data.correct]}}
         
 </template>
 
@@ -95,4 +96,12 @@ export default {
             button
                 height: 80px
                 max-width: 50%
+        .dev
+            position: absolute
+            font-size: 1rem
+            color: $x-green
+            text-transform: uppercase
+            bottom: 2px
+            width: 90%
+            text-align: right
 </style>
