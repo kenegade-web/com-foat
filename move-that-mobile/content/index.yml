@@ -89,7 +89,7 @@ questions:
         - Hundreds
       correct: 1
       response: Xfinity offers unlimited access to millions of WiFi hotspots.
-    - text: sign in each time?
+    - text: Which app can you download to automatically connect to hotspots without having to sign in each time?
       options:
         -
         - Comcast Hotspot
@@ -102,9 +102,9 @@ questions:
       options:
         -
         - XFINITY & comcast
-        - xfinitywifi & xfinity5g
-        - xfinitywifi & XFINITY
-        - hotspot & xfinityhotspot
+        - xfinity WiFi & Xfinity 5G
+        - xfinity WiFi & XFINITY
+        - hotspot & xfinity Hotspot
       correct: 3
       response: These hotspots give you fast, convenient WiFi and are free to Xfinity Mobile customers.
     - text: Xfinity Mobile customers have to pay how much for 5G?

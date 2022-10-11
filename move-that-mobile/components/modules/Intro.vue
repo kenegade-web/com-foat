@@ -29,6 +29,8 @@ export default {
 <style lang='sass' scoped>
 .intro-module
     @include flex-center-fill
+    header, section, footer
+        @include flex-center
     .intro
         display: grid
         grid-template-rows: 0.5fr 2fr 1.5fr
@@ -43,7 +45,13 @@ export default {
         border-radius: 80px
         z-index: 99
         section
-            padding: 0.25rem 2rem
+            padding: 0.25rem 0.5rem
+            max-width: 80%
+            margin: 0 10%
+        footer
+            button
+                align-self: flex-end
+                margin-bottom: 5%
     .howto
         width: 100%
         display: grid

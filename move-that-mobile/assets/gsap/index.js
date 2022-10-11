@@ -50,9 +50,8 @@ export const animations = {
         moveSpace() {
             let start = spaces[`s${this.question - 1}`]
             let stop = spaces[`s${this.question}`]
-            let active = this.categoryCorrect.includes(this.category - 1) ? `#C${this.category}, #C${this.category}BG, #CT${this.category}, #D${this.category} path:not(.bg)` : `#C${this.category}, #CT${this.category}, #D${this.category} path:not(.bg)`
-            console.log(this.category)
-            console.log(active)
+            let active = this.categoryCorrect.includes(this.category - 1) ? `#C${this.category}BG` : null
+            let score = this.categoryCorrect.includes(this.category - 1) ? `#C${this.category}BG, #D6 #score #S${this.category}, #D6 #score #S${this.category}BG` : null
             const tl = gsap.timeline()
             tl
               .to("#device", {
@@ -68,7 +67,13 @@ export const animations = {
                 end: stop,
                 }
               })
-              .to(`#Q${this.question}, #MQ${this.question}`, {
+              .to(`#Q${this.question}`, {
+                duration: 1,
+                fill: categoryColor[this.category - 1],
+                stroke: categoryColor[this.category - 1],
+                ease: 'power1.inOut'
+              }, '> -0.75')
+              .to(`#MQ${this.question}`, {
                 duration: 1,
                 fill: categoryColor[this.category - 1],
                 ease: 'power1.inOut'
@@ -82,6 +87,29 @@ export const animations = {
                 duration: 1,
                 fill: categoryColorX[this.category - 1],
                 stroke: categoryColor[this.category - 1],
+                ease: 'power1.inOut'
+              }, '<')
+              .to(score, {
+                duration: 1,
+                fill: categoryColorX[this.category - 1],
+                stroke: categoryColorX[this.category - 1],
+                ease: 'power1.inOut'
+              }, '<')
+              .to(`#D${this.category} path:not(.bg)`, {
+                duration: 1,
+                fill: categoryColor[this.category - 1],
+                stroke: categoryColor[this.category - 1],
+                ease: 'power1.inOut'
+                }, '<')
+              .to(`#C${this.category}`, {
+                duration: 1,
+                fill: categoryColor[this.category - 1],
+                stroke: categoryColor[this.category - 1],
+                ease: 'power1.inOut'
+              }, '<')
+              .to(`#CT${this.category}`, {
+                duration: 1,
+                fill: categoryColor[this.category - 1],
                 ease: 'power1.inOut'
               }, '<')
               .add(() => this.$store.commit('handleView'), '> +0.5')
