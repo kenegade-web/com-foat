@@ -9,7 +9,7 @@
         .next(v-if='response')
             button(@click='handleView').primary next
         .option(v-else v-for='option, i in options')
-            button(@click='handleAnswer' :data-option='i + 1').primary {{ option }}
+            button(@click='handleAnswer' :data-choice="option" :data-option='i + 1').primary {{ option }}
         .dev {{data.options[data.correct]}}
 
 </template>
@@ -19,28 +19,27 @@ import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
         ...mapGetters({ data: 'questionData', category: 'category' }), ...mapState(['response', 'freeze']),
-    options() { return this.data.options.slice(1) },
-      categoryBG() {
-        let bgColor
-        switch (this.category) {
-          case 'Xfinity Mobile Plan':
-            bgColor = '#683eff'
-            break
-          case 'Hotspots & Data':
-            bgColor = '#1f69ff'
-            break
-          case 'Competition':
-            bgColor = '#00bb5d'
-            break
-          case 'True or False':
-            bgColor = '#f60054'
-            break
+        options() { return this.data.options.slice(1) },
+        categoryBG() {
+          let bgColor
+          switch (this.category) {
+            case 'Xfinity Mobile Plan':
+              bgColor = '#683eff'
+              break
+            case 'Hotspots & Data':
+              bgColor = '#1f69ff'
+              break
+            case 'Competition':
+              bgColor = '#00bb5d'
+              break
+            case 'True or False':
+              bgColor = '#f60054'
+              break
             case 'XM Add-Ons':
-            bgColor = '#ffc21c'
-            break
-
-          }
-         return bgColor
+              bgColor = '#ffc21c'
+              break
+            }
+          return bgColor
         }
     },
     methods: {
@@ -53,6 +52,13 @@ export default {
             console.log(event)
             setTimeout(() => this.$store.commit('handleResponse', true), 2000)
             this.$store.commit('handleFreeze', { val: true, time: 2500 })
+                        //SET UP ANALYTICS
+            this.$store.commit('GA_DATAHANDLE', {
+              question: this.data.text,
+              choice: event.target.dataset.choice,
+              category: 'Move That Mobile | ' + 'Category: ' + this.category,
+              }
+            )
         },
         handleView() {
             this.$store.commit('handleAnimate', 'space')

@@ -10,7 +10,7 @@
         ModulesOutro(v-if='view === "outro"')
     footer
     ModulesBackground
-    ModulesAudio
+    //- ModulesAudio
 </template>
 
 <script>
@@ -18,6 +18,7 @@ import { mapState, mapGetters } from 'vuex'
 import { animations } from '../assets/gsap'
 
 export default {
+    middleware: ['password-protect'],
     mixins: [animations],
     computed: { ...mapGetters({}), ...mapState(['view', 'animate']) },
     mounted() {
