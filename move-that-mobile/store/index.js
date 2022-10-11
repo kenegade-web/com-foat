@@ -41,19 +41,17 @@ export const mutations = {
         state.animate = val
     },
     setQuestions(state) {
-        let getRandom = () => [...Array(5).keys()].map(i => i + 1).sort(() => Math.random() - 0.5).slice(0, 3)
+        let getRandom = () => [...Array(6).keys()].map(i => i).sort(() => Math.random() - 0.5).slice(0, 3)
         let arr1 = []
         let arr2 = []
         let arr3 = []
         let arr4 = []
-        let arr5 = []
         let random = getRandom()
         random.forEach(i => arr1 = [...arr1, state.data.questions['category-1'][i]])
         random.forEach(i => arr2 = [...arr1, state.data.questions['category-2'][i]])
         random.forEach(i => arr3 = [...arr1, state.data.questions['category-3'][i]])
         random.forEach(i => arr4 = [...arr1, state.data.questions['category-4'][i]])
-        random.forEach(i => arr5 = [...arr1, state.data.questions['category-5'][i]])
-        state.questionBank = [...arr1, ...arr2, ...arr3, ...arr4, ...arr5]
+        state.questionBank = [...arr1, ...arr2, ...arr3, ...arr4]
     },
     handleAnswer(state, val) {
         if (val) {
