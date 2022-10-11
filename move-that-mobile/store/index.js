@@ -66,19 +66,10 @@ export const mutations = {
             state.category === 2 && state.correct.length === 6 && (state.categoryCorrect = [...state.categoryCorrect, 2])
             state.category === 3 && state.correct.length === 9 && (state.categoryCorrect = [...state.categoryCorrect, 3])
             state.category === 4 && state.correct.length === 12 && (state.categoryCorrect = [...state.categoryCorrect, 4])
-<<<<<<< HEAD
 
         } else {
             // incorrect
             state.incorrect = [...state.incorrect, state.question]
-=======
-                // play response
-                // setTimeout(() => this.commit('setPlay', 'remove'), 2000)
-        } else {
-            // incorrect
-            state.incorrect = [...state.incorrect, state.question]
-                // play response
->>>>>>> 138b398be5cb4c21fe940d1b25700deda15d6cee
         }
             // end / win / lose
         let allQuestions = [...state.correct, ...state.incorrect]
