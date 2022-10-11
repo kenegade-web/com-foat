@@ -1,4 +1,3 @@
-
 export const state = () => ({
     audioOn: true,
     audioTracks: [
@@ -16,7 +15,6 @@ export const state = () => ({
 
 export const getters = {}
 export const mutations = {
-
     setAudioId(state, payload) {
         state.audioId = payload
     },
