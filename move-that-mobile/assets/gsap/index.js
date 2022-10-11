@@ -50,7 +50,7 @@ export const animations = {
         moveSpace() {
             let start = spaces[`s${this.question - 1}`]
             let stop = spaces[`s${this.question}`]
-            let active = this.categoryCorrect.includes(this.category - 1) ? `#C${this.category}BG` : null
+            // let active = this.categoryCorrect.includes(this.category - 1) ? `#C${this.category}BG` : null
             let score = this.categoryCorrect.includes(this.category - 1) ? `#D6 #score #S${this.category - 1}, #D6 #score #S${this.category - 1}BG` : null
             const tl = gsap.timeline()
             tl
@@ -83,10 +83,15 @@ export const animations = {
                 fill: '#faf8ff',
                 ease: 'power1.inOut'
               }, '<')
-              .to(active, {
+              .to(`#C${this.category}BG`, {
                 duration: 1,
                 fill: categoryColorX[this.category - 1],
                 stroke: categoryColor[this.category - 1],
+                ease: 'power1.inOut'
+              }, '<')
+              .to(`#D6 #score #S${this.category - 1}`, {
+                duration: 1,
+                fill: categoryColorX[this.category - 2],
                 ease: 'power1.inOut'
               }, '<')
               .to(score, {
