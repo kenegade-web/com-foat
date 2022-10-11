@@ -23,6 +23,7 @@ export default {
     computed: { ...mapGetters({}), ...mapState(['view', 'animate']) },
     mounted() {
         this.$store.commit('setQuestions')
+        this.playIntro()
     },
     watch: {
         // gsap watcher
