@@ -23,18 +23,18 @@ export const getters = {
 
 export const mutations = {
     handleView(state) {
+
         switch (state.view) {
             case 'intro':
-                state.view = 'game'
-                // skipping howto for now
-                // state.howto
-                // ? state.view = 'game'
-                // : state.howto = true
+                state.howto ?
+                    state.view = 'game' :
+                    state.howto = true
                 break
             case 'game':
                 state.modal = !state.modal
                 break
-    }},
+        }
+    },
     handleResponse(state, val) {
         state.response = val
     },
@@ -62,18 +62,18 @@ export const mutations = {
             state.category === 2 && state.correct.length === 6 && (state.categoryCorrect = [...state.categoryCorrect, state.category])
             state.category === 3 && state.correct.length === 9 && (state.categoryCorrect = [...state.categoryCorrect, state.category])
             state.category === 4 && state.correct.length === 12 && (state.categoryCorrect = [...state.categoryCorrect, state.category])
-            // play response
-            // setTimeout(() => this.commit('setPlay', 'remove'), 2000)
+                // play response
+                // setTimeout(() => this.commit('setPlay', 'remove'), 2000)
         } else {
             // incorrect
             state.incorrect = [...state.incorrect, state.question]
-            // play response
+                // play response
         }
     },
     handleProgress(state) {
-        if(state.question === 3 || state.question === 6 || state.question === 9 || state.question === 12) {state.category++}
+        if (state.question === 3 || state.question === 6 || state.question === 9 || state.question === 12) { state.category++ }
         state.question++
-        state.response = false
+            state.response = false
         state.animate = 'move'
     },
     setFreeze(state, val) {
