@@ -1,7 +1,7 @@
 <template lang='pug'>
 .main-screen
     header
-        .logo(v-if="view !== 'intro'")
+        .logo(v-if="view !== 'intro' && view !== 'outro'")
             svg
                 use(href='#logo')
     section

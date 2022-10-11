@@ -1,13 +1,14 @@
 <template lang='pug'>
-.outro-module
-    header
+
+.outro-module.flex.flex-col.max-w-7xl
+    header.flex.flex-col.mb-12
         img.mtm(src="img/mtm_logo_h.svg")
     section
         .video
             iframe(width='100%' height='100%' src='https://www.youtube-nocookie.com/embed/kBar9b_0B0g' title='YouTube video player' frameborder='0' allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture' allowfullscreen='')
         .copy
-            p.title.text-6xl(v-if='win' v-html='data.win.title')
-            p.title.text-6xl(v-else v-html='data.lose.title')
+            p.title.text-6xl.mt-12(v-if='win' v-html='data.win.title')
+            p.title.text-6xl.mt-12(v-else v-html='data.lose.title')
             p(v-if='win' v-html='data.win.copy')
             p(v-else v-html='data.lose.copy')
     footer
@@ -37,7 +38,7 @@ export default {
     width: 100%
     height: 100%
     max-height: 98%
-    max-width: 84%
+    //max-width: 84%
     border: 8px solid $mtm-primary
     border-left: 16px solid $mtm-primary
     border-right: 16px solid $mtm-primary
@@ -51,7 +52,7 @@ export default {
             font-weight: 400
             // font-size: 2.35rem
             text-transform: uppercase
-            letter-spacing: 1px
+            letter-spacing: -2px
             line-height: 1.15
             padding-top: 1rem
             color: $mtm-primary

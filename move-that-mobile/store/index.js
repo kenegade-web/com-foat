@@ -81,16 +81,16 @@ export const mutations = {
         if (val) {
             // correct
             state.correct = [...state.correct, state.question]
-            state.category === 1 && check(state.correct, [1,2,3]) && (state.categoryCorrect = [...state.categoryCorrect, 1])
-            state.category === 2 && check(state.correct, [4,5,6]) && (state.categoryCorrect = [...state.categoryCorrect, 2])
-            state.category === 3 && check(state.correct, [7,8,9]) && (state.categoryCorrect = [...state.categoryCorrect, 3])
-            state.category === 4 && check(state.correct, [10,11,12]) && (state.categoryCorrect = [...state.categoryCorrect, 4])
+            state.category === 1 && check(state.correct, [1, 2, 3]) && (state.categoryCorrect = [...state.categoryCorrect, 1])
+            state.category === 2 && check(state.correct, [4, 5, 6]) && (state.categoryCorrect = [...state.categoryCorrect, 2])
+            state.category === 3 && check(state.correct, [7, 8, 9]) && (state.categoryCorrect = [...state.categoryCorrect, 3])
+            state.category === 4 && check(state.correct, [10, 11, 12]) && (state.categoryCorrect = [...state.categoryCorrect, 4])
 
         } else {
             // incorrect
             state.incorrect = [...state.incorrect, state.question]
         }
-            // end / win / lose
+        // end / win / lose
         let allQuestions = [...state.correct, ...state.incorrect]
         allQuestions.length === 15 && (state.end = true)
         state.correct.length === 15 && (state.win = true)

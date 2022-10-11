@@ -1,7 +1,7 @@
 <template lang='pug'>
-.question-module(:class='{ freeze }')
+.question-module.max-w-7xl(:class='{ freeze }')
     header
-        p {{ category }}
+        h1.text-4xl.uppercase(:style="{'color': categoryBG}") {{ category }}
     section
         p(v-if='!response') {{ data.text }}
         p(v-else) {{ data.response }}
@@ -19,7 +19,29 @@ import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
         ...mapGetters({ data: 'questionData', category: 'category' }), ...mapState(['response', 'freeze']),
-        options() { return this.data.options.slice(1) }
+    options() { return this.data.options.slice(1) },
+      categoryBG() {
+        let bgColor
+        switch (this.category) {
+          case 'Xfinity Mobile Plan':
+            bgColor = '#683eff'
+            break
+          case 'Hotspots & Data':
+            bgColor = '#1f69ff'
+            break
+          case 'Competition':
+            bgColor = '#00bb5d'
+            break
+          case 'True or False':
+            bgColor = '#f60054'
+            break
+            case 'XM Add-Ons':
+            bgColor = '#ffc21c'
+            break
+
+          }
+         return bgColor
+        }
     },
     methods: {
         handleAnswer(event) {
@@ -52,7 +74,7 @@ export default {
     width: 100%
     height: 100%
     max-height: 98%
-    max-width: 84%
+    // max-width: 84%
     border: 16px solid $mtm-primary
     border-left: 32px solid $mtm-primary
     border-right: 32px solid $mtm-primary
