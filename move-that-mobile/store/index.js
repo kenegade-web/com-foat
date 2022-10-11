@@ -1,7 +1,7 @@
 import data from '@/content/index.yml'
 export const state = () => ({
     data,
-    view: 'outro',
+    view: 'intro',
     howto: false,
     modal: false,
     response: false,
@@ -12,6 +12,7 @@ export const state = () => ({
     correct: [],
     incorrect: [],
     categoryCorrect: [],
+    end: false,
     win: false,
     freeze: false
 })
@@ -34,6 +35,7 @@ export const mutations = {
                 break
             case 'game':
                 state.modal = !state.modal
+                state.end && (state.view = 'outro')
                 break
             case 'outro':
                 state.view = 'intro',
@@ -69,7 +71,7 @@ export const mutations = {
         let random = getRandom()
         random.forEach(i => arr1 = [...arr1, state.data.questions['category-1'][i]])
         random.forEach(i => arr2 = [...arr2, state.data.questions['category-2'][i]])
-        random.forEach(i => arr3 = [...arr3, state.data.questions['category-4'][i]])
+        random.forEach(i => arr3 = [...arr3, state.data.questions['category-4'][i]]) // flipped 3 / 4
         random.forEach(i => arr4 = [...arr4, state.data.questions['category-3'][i]])
         random.forEach(i => arr5 = [...arr5, state.data.questions['category-5'][i]])
         state.questionBank = [...arr1, ...arr2, ...arr3, ...arr4, ...arr5]
@@ -90,7 +92,7 @@ export const mutations = {
         }
             // end / win / lose
         let allQuestions = [...state.correct, ...state.incorrect]
-        allQuestions.length === 15 && (state.view = 'outro')
+        allQuestions.length === 15 && (state.end = true)
         state.correct.length === 15 && (state.win = true)
 
     },
