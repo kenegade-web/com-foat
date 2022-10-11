@@ -33,10 +33,10 @@ export default {
             bgColor = '#00bb5d'
             break
           case 'True or False':
-            bgColor = '#ff600a'
-            break
-          case 'XM Add-Ons':
             bgColor = '#f60054'
+            break
+            case 'XM Add-Ons':
+            bgColor = '#ffc21c'
             break
 
           }
