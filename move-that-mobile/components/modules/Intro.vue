@@ -45,6 +45,7 @@ export default {
         width: 100%
         height: 100%
         max-width: 84%
+        max-height: 95%
         border: 8px solid $mtm-primary
         border-left: 16px solid $mtm-primary
         border-right: 16px solid $mtm-primary

@@ -1,13 +1,13 @@
 <template lang='pug'>
 .outro-module.flex.flex-col
-    header
+    header.flex.flex-col.mb-12
         img.mtm.max-w-2xl(src="img/mtm_logo_h.svg")
-        p.text-6xl(v-if='win' v-html='data.win.title')
-        p.text-6xl(v-else v-html='data.lose.title')
+        p.italic.text-6xl.mt-12(v-if='win' v-html='data.win.title')
+        p.italic.text-6xl.mt-12(v-else v-html='data.lose.title')
     section
         p(v-if='win' v-html='data.win.copy')
         p(v-else v-html='data.lose.copy')
-    footer.w-full
+    footer.w-full.mt-11
         button.primary(v-if='win' @click='handleView') {{data.win.button}}
         button.primary(v-else @click='handleView') {{data.lose.button}}
 </template>
@@ -46,7 +46,7 @@ export default {
             font-weight: 400
             // font-size: 2.35rem
             text-transform: uppercase
-            letter-spacing: 1px
+            letter-spacing: -2px
             line-height: 1.15
             padding-top: 1rem
             color: $mtm-primary

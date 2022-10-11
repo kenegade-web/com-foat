@@ -13,7 +13,7 @@ intro:
       - ANSWER QUESTIONS from 5 categories
       - ANSWER 3 QUESTIONS to complete each level
       - GET A PERFECT SCORE to unlock the Best Kept Secret in Wireless
-    button: Start
+    button: I'M READY TO MOVE!
 questions:
   category-1:
     - text: How often can a customer change their Data Plan?
@@ -106,7 +106,7 @@ questions:
         - xfinity WiFi & XFINITY
         - hotspot & xfinity Hotspot
       correct: 3
-      response: These hotspots give you fast, convenient WiFi and are free to Xfinity Mobile customers.
+      response: '"xfinitywifi" is open for public use, and "XFINITY" is used to provide secure, encrypted connections to customers. Hotspots are free for XM customers.'
     - text: Xfinity Mobile customers have to pay how much for 5G?
       options:
         -
@@ -217,7 +217,7 @@ questions:
         - $0 per line
       correct: 1
       response: Xfinity has a one-time line setup fee of $10 per line, while AT&T, Verizon, and T-Mobile charge $30-$35 per line.
-    - text: Xfinity customers can save ______ annually on their wireless bill over AT&T, TMobile, and Verizon.
+    - text: Xfinity customers can save up to ______ annually on their wireless bill over AT&T, TMobile, and Verizon.
       options:
         -
         - $5 dollars
@@ -257,7 +257,7 @@ questions:
         - False
       correct: 1
       response: Xfinity offers the freedom to mix and match data plans, and the ability to change your plan at any time.
-    - text: Xfinity currently has over 10 million secure WiFi hotspots.
+    - text: Xfinity currently has over 40 million secure WiFi hotspots.
       options:
         -
         - True
@@ -284,6 +284,6 @@ results:
     copy: "<strong>You got a perfect score! </strong><br><br><span>With that kind of Xfinity Mobile Knowledge, customers are sure to get the best service from you.</span>"
     button: Move Again
   lose:
-    title: You Moved That Mobile
+    title: You Moved That Mobile!
     copy: You didn’t get them all right, but you definitely <strong>Moved That Mobile</strong>. <br><br><span>Refresh your XM knowledge. Then try to get every question right to Unlock the Best Kept Secret in Wireless!</span>
     button: Move Again
