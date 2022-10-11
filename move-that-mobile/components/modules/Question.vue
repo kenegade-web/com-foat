@@ -73,6 +73,14 @@ export default {
         padding: 0.25rem 0.5rem
         max-width: 80%
         margin: 0 10%
+        p
+            flex-flow: column
+            padding: 0.25rem 0.5rem
+            max-width: 80%
+            margin: 0 10%
+            font-weight: 400
+            font-size: 1.85rem
+            line-height: 1.35
     footer
         flex-flow: row wrap
         align-items: flex-start

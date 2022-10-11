@@ -65,6 +65,7 @@ export default {
         // & > div
         //     max-width: 1280px
     header
+        min-height: 50px
         .logo
             width: 100%
             max-width: 500px

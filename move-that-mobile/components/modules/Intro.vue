@@ -4,18 +4,17 @@
         header
             h1.mt-8 Xfinity Mobile Presents
         section
-            img(src="img/mtm_logo.svg", class="w-5/6 mb-14")
+            img.mtm(src="img/mtm_logo.svg")
         footer
             button.primary(@click='handleView') {{data.button}}
     .howto(v-else)
         header
-            img(src="img/mtm_logo_h.svg", class="w-2/3 max-w-3xl")
+            img.mtm(src="img/mtm_logo_h.svg")
         section.flex
-            //- p(v-for='option in data.howto.copy') {{option}}
-            img.board(src="img/gameboard.jpg", class="border-2 my-14 rounded-3xl w-1/2 mr-16")
+            img.board(src="img/gameboard.jpg", class="border-2 rounded-3xl w-1/2")
             div
-              p.underline.mb-2 How to Play
-              p.font-normal.text-3xl(v-html='data.copy')
+                p How to Play
+                p(v-html='data.copy')
         footer
             button.primary(@click='handleView') {{data.howto.button}}
 </template>
@@ -35,10 +34,8 @@ export default {
 <style lang='sass' scoped>
 .intro-module
     @include flex-center-fill
-    height: initial
     header, section, footer
         @include flex-center
-
     .intro
         display: flex
         flex-direction: column
@@ -52,9 +49,11 @@ export default {
         border-radius: 80px
         z-index: 99
         section
-            padding: 0.25rem 0.5rem
+            padding: 0.5rem
             max-width: 80%
             margin: 0 10%
+            img.mtm
+                max-width: 82%
         footer
             button
                 align-self: flex-end
@@ -71,16 +70,36 @@ export default {
         border-right: 16px solid $mtm-primary
         border-radius: 80px
         z-index: 99
+        header
+            max-height: 150px
+            img.mtm
+                max-width: 56%
+                margin-top: 20px
         section
-            padding: 0.25rem 0.5rem
+            padding: 0.5rem
             max-width: 80%
-            margin: 0 10%
+            margin: 1% 10% 0 10%
+            min-height: 420px
             img.board
               border: 14px double #ffffff
               box-shadow: 0 0 10px #b0b0b0
-              max-width: 475px
+              max-width: 42%
+              margin-right: 4%
+            div
+                margin-left: 4%
+                p
+                    font-size: 1.7rem
+                    font-weight: 400
+                    line-height: 1.1
+                    &:first-child
+                        font-weight: bold
+                        text-transform: uppercase
+                        background: lighten($mtm-gray, 10%)
+                        padding: 1rem 0 0.6rem 0
+                        line-height: 1.25
+                        margin-bottom: 2.2rem
         footer
             button
                 align-self: flex-end
-                margin-bottom: 5%
+                margin-bottom: 4%
 </style>
