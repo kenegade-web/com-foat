@@ -113,7 +113,7 @@ questions:
         - $5/mo
         - $4/mo
         - $10/mo
-        - 5G is include for no additional cost
+        - 5G is included for no additional cost
       correct: 4
       response: Xfinity Mobile offers the most reliable nationwide 5G at no extra cost.
     - text: What are Xfinity Mobile’s two data options?
@@ -217,7 +217,7 @@ questions:
         - $0 per line
       correct: 1
       response: Xfinity has a one-time line setup fee of $10 per line, while AT&T, Verizon, and T-Mobile charge $30-$35 per line.
-    - text: Xfinity customers can save up to ______ annually on their wireless bill over AT&T, TMobile, and Verizon.
+    - text: Xfinity customers can save up to ______ annually on their wireless bill over AT&T, T-Mobile, and Verizon.
       options:
         -
         - $5 dollars
