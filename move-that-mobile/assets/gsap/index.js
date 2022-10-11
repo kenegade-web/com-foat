@@ -51,7 +51,8 @@ export const animations = {
             let start = spaces[`s${this.question - 1}`]
             let stop = spaces[`s${this.question}`]
             // let active = this.categoryCorrect.includes(this.category - 1) ? `#C${this.category}BG` : null
-            let score = this.categoryCorrect.includes(this.category - 1) ? `#D6 #score #S${this.category - 1}, #D6 #score #S${this.category - 1}BG` : null
+            let catComplete = this.categoryCorrect.includes(this.category - 1)
+            console.table([this.categoryCorrect, this.category, this.categoryCorrect.includes(this.category - 1)])
             const tl = gsap.timeline()
             tl
               .to("#device", {
@@ -89,15 +90,21 @@ export const animations = {
                 stroke: categoryColor[this.category - 1],
                 ease: 'power1.inOut'
               }, '<')
-              .to(`#D6 #score #S${this.category - 1}`, {
+              .to(`#D6 #score #S${this.category - 1}, #D6 #score #S${this.category - 1}BG` , {
                 duration: 1,
-                fill: categoryColorX[this.category - 2],
+                fill: catComplete && categoryColorX[this.category - 2],
+                stroke: catComplete && categoryColorX[this.category - 2],
                 ease: 'power1.inOut'
               }, '<')
-              .to(score, {
+              .to(`#D6 #score #S${this.category - 1}`, {
                 duration: 1,
-                fill: categoryColorX[this.category - 2],
-                stroke: categoryColorX[this.category - 2],
+                fill: !catComplete && categoryColor[this.category - 2],
+                stroke: !catComplete && categoryColor[this.category - 2],
+                ease: 'power1.inOut'
+              }, '<')
+              .to(`#D6 #score #S${this.category - 1}BG`, {
+                duration: 1,
+                fill: !catComplete && 'white',
                 ease: 'power1.inOut'
               }, '<')
               .to(`#D${this.category} path:not(.bg)`, {
@@ -122,7 +129,7 @@ export const animations = {
     updateSpace() {
         let active = this.correct.includes(this.question) ? `#MT${this.question}` : `#MF${this.question}`
         let remove = this.correct.includes(this.question) ? `#MF${this.question}` : `#MT${this.question}`
-        console.log('space!!')
+        
         const tl = gsap.timeline()
         tl
           .to(active, {

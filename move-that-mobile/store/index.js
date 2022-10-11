@@ -47,21 +47,23 @@ export const mutations = {
         let arr2 = []
         let arr3 = []
         let arr4 = []
+        let arr5 = []
         let random = getRandom()
         random.forEach(i => arr1 = [...arr1, state.data.questions['category-1'][i]])
         random.forEach(i => arr2 = [...arr2, state.data.questions['category-2'][i]])
         random.forEach(i => arr3 = [...arr3, state.data.questions['category-3'][i]])
         random.forEach(i => arr4 = [...arr4, state.data.questions['category-4'][i]])
-        state.questionBank = [...arr1, ...arr2, ...arr3, ...arr4]
+        random.forEach(i => arr5 = [...arr5, state.data.questions['category-5'][i]])
+        state.questionBank = [...arr1, ...arr2, ...arr3, ...arr4, ...arr5]
     },
     handleAnswer(state, val) {
         if (val) {
             // correct
             state.correct = [...state.correct, state.question]
-            state.category === 1 && state.correct.length === 3 && (state.categoryCorrect = [...state.categoryCorrect, state.category])
-            state.category === 2 && state.correct.length === 6 && (state.categoryCorrect = [...state.categoryCorrect, state.category])
-            state.category === 3 && state.correct.length === 9 && (state.categoryCorrect = [...state.categoryCorrect, state.category])
-            state.category === 4 && state.correct.length === 12 && (state.categoryCorrect = [...state.categoryCorrect, state.category])
+            state.category === 1 && state.correct.length === 3 && (state.categoryCorrect = [...state.categoryCorrect, 1])
+            state.category === 2 && state.correct.length === 6 && (state.categoryCorrect = [...state.categoryCorrect, 2])
+            state.category === 3 && state.correct.length === 9 && (state.categoryCorrect = [...state.categoryCorrect, 3])
+            state.category === 4 && state.correct.length === 12 && (state.categoryCorrect = [...state.categoryCorrect, 4])
             // play response
             // setTimeout(() => this.commit('setPlay', 'remove'), 2000)
         } else {
