@@ -53,8 +53,8 @@ export const mutations = {
         let random = getRandom()
         random.forEach(i => arr1 = [...arr1, state.data.questions['category-1'][i]])
         random.forEach(i => arr2 = [...arr2, state.data.questions['category-2'][i]])
-        random.forEach(i => arr3 = [...arr3, state.data.questions['category-3'][i]])
-        random.forEach(i => arr4 = [...arr4, state.data.questions['category-4'][i]])
+        random.forEach(i => arr3 = [...arr3, state.data.questions['category-4'][i]])
+        random.forEach(i => arr4 = [...arr4, state.data.questions['category-3'][i]])
         random.forEach(i => arr5 = [...arr5, state.data.questions['category-5'][i]])
         state.questionBank = [...arr1, ...arr2, ...arr3, ...arr4, ...arr5]
     },
