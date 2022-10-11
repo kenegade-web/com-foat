@@ -1,12 +1,13 @@
 <template lang='pug'>
-.outro-module
+.outro-module.flex.flex-col
     header
-        p(v-if='win' v-html='data.win.title')
-        p(v-else v-html='data.lose.title')
+        img.mtm.max-w-2xl(src="img/mtm_logo_h.svg")
+        p.text-6xl(v-if='win' v-html='data.win.title')
+        p.text-6xl(v-else v-html='data.lose.title')
     section
         p(v-if='win' v-html='data.win.copy')
         p(v-else v-html='data.lose.copy')
-    footer
+    footer.w-full
         button.primary(v-if='win' @click='handleView') {{data.win.button}}
         button.primary(v-else @click='handleView') {{data.lose.button}}
 </template>
@@ -28,8 +29,8 @@ export default {
     @include flex-center-fill
     header, section, footer
         @include flex-center
-    display: grid
-    grid-template-rows: 1fr 2fr 1fr
+    display: flex
+    //grid-template-rows: 1fr 2fr 1fr
     background: transparentize($mtm-white, 0.025)
     width: 100%
     height: 100%
@@ -43,7 +44,7 @@ export default {
     header
         p
             font-weight: 400
-            font-size: 2.35rem
+            // font-size: 2.35rem
             text-transform: uppercase
             letter-spacing: 1px
             line-height: 1.15

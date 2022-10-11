@@ -34,8 +34,10 @@ export default {
 <style lang='sass' scoped>
 .intro-module
     @include flex-center-fill
+    align-items: flex-start
     header, section, footer
         @include flex-center
+        max-height: none
     .intro
         display: flex
         flex-direction: column
@@ -71,19 +73,19 @@ export default {
         border-radius: 80px
         z-index: 99
         header
-            max-height: 150px
+            // max-height: 150px
             img.mtm
-                max-width: 56%
-                margin-top: 20px
+                max-width: 46%
+                // margin-top: 20px
         section
             padding: 0.5rem
             max-width: 80%
-            margin: 1% 10% 0 10%
+            margin: 0 auto
             min-height: 420px
             img.board
               border: 14px double #ffffff
               box-shadow: 0 0 10px #b0b0b0
-              max-width: 42%
+              max-width: 32%
               margin-right: 4%
             div
                 margin-left: 4%

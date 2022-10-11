@@ -11,7 +11,7 @@
         .option(v-else v-for='option, i in options')
             button(@click='handleAnswer' :data-option='i + 1').primary {{ option }}
         .dev {{data.options[data.correct]}}
-        
+
 </template>
 
 <script>
@@ -79,12 +79,12 @@ export default {
             max-width: 80%
             margin: 0 10%
             font-weight: 400
-            font-size: 1.85rem
+            font-size: 2.5rem
             line-height: 1.35
     footer
         flex-flow: row wrap
         align-items: flex-start
-        padding-bottom: 20px
+        padding-bottom: 60px
         .option
             width: 50%
             height: 40%
