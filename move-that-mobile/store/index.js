@@ -59,13 +59,14 @@ export const mutations = {
         state.questionBank = [...arr1, ...arr2, ...arr3, ...arr4, ...arr5]
     },
     handleAnswer(state, val) {
+        const check = (a, b) => b.every(n => a.includes(n))
         if (val) {
             // correct
             state.correct = [...state.correct, state.question]
-            state.category === 1 && state.correct.length === 3 && (state.categoryCorrect = [...state.categoryCorrect, 1])
-            state.category === 2 && state.correct.length === 6 && (state.categoryCorrect = [...state.categoryCorrect, 2])
-            state.category === 3 && state.correct.length === 9 && (state.categoryCorrect = [...state.categoryCorrect, 3])
-            state.category === 4 && state.correct.length === 12 && (state.categoryCorrect = [...state.categoryCorrect, 4])
+            state.category === 1 && check(state.correct, [1,2,3]) && (state.categoryCorrect = [...state.categoryCorrect, 1])
+            state.category === 2 && check(state.correct, [4,5,6]) && (state.categoryCorrect = [...state.categoryCorrect, 2])
+            state.category === 3 && check(state.correct, [7,8,9]) && (state.categoryCorrect = [...state.categoryCorrect, 3])
+            state.category === 4 && check(state.correct, [10,11,12]) && (state.categoryCorrect = [...state.categoryCorrect, 4])
 
         } else {
             // incorrect
