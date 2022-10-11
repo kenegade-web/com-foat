@@ -1,10 +1,10 @@
 <template lang='pug'>
 .intro-module
-    .intro.max-w-7xl(v-if='!howto')
+    #intro.intro.max-w-7xl(v-if='!howto')
         header
             h1.mt-8 Xfinity Mobile Presents
         section
-            img.mtm(src="img/mtm_logo.svg")
+            img#mtm.mtm(src="img/mtm_logo.svg")
         footer
             button.primary(@click='handleView') {{data.button}}
     .howto.max-w-7xl(v-else)
