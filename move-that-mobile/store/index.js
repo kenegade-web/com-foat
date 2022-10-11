@@ -12,13 +12,15 @@ export const state = () => ({
     correct: [],
     incorrect: [],
     categoryCorrect: [],
+    win: false,
     freeze: false
 })
 
 export const getters = {
     questionData: state => state.questionBank[state.question - 1],
     category: state => state.data.categories[state.category],
-    introData: state => state.data.intro
+    introData: state => state.data.intro,
+    outroData: state => state.data.results
 }
 
 export const mutations = {
@@ -64,13 +66,16 @@ export const mutations = {
             state.category === 2 && state.correct.length === 6 && (state.categoryCorrect = [...state.categoryCorrect, 2])
             state.category === 3 && state.correct.length === 9 && (state.categoryCorrect = [...state.categoryCorrect, 3])
             state.category === 4 && state.correct.length === 12 && (state.categoryCorrect = [...state.categoryCorrect, 4])
-            // play response
-            // setTimeout(() => this.commit('setPlay', 'remove'), 2000)
+
         } else {
             // incorrect
             state.incorrect = [...state.incorrect, state.question]
-            // play response
         }
+            // end / win / lose
+        let allQuestions = [...state.correct, ...state.incorrect]
+        allQuestions.length === 15 && (state.view = 'outro')
+        state.correct.length === 15 && (state.win = true)
+
     },
     handleProgress(state) {
         if(state.question === 3 || state.question === 6 || state.question === 9 || state.question === 12) {state.category++}

@@ -6,7 +6,8 @@
                 use(href='#logo')
     section
         ModulesIntro(v-if='view === "intro"')
-        ModulesGame(v-else)
+        ModulesGame(v-if='view === "game"')
+        ModulesOutro(v-if='view === "outro"')
     footer
     ModulesBackground
     ModulesAudio
@@ -56,6 +57,7 @@ export default {
     display: grid
     grid-template-rows: 1fr 6fr 0fr
     overflow: hidden
+    color: $mtm-black
     header, section, footer
         @include flex-center-fill
         width: 100vw

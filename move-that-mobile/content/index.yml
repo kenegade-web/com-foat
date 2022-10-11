@@ -278,3 +278,12 @@ questions:
         - False
       correct: 1
       response: Customers get no term contracts and fewer fees with Xfinity.
+results:
+  win:
+    title: You Unlocked the Best Kept Secret<br>in Wireless!
+    copy: "<strong>You got a perfect score! </strong><br><br><span>With that kind of Xfinity Mobile Knowledge, customers are sure to get the best service from you.</span>"
+    button: Move Again
+  lose:
+    title: You Moved That Mobile
+    copy: You didn’t get them all right, but you definitely <strong>Moved That Mobile</strong>. <br><br><span>Refresh your XM knowledge. Then try to get every question right to Unlock the Best Kept Secret in Wireless!</span>
+    button: Move Again
