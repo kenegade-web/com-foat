@@ -1,5 +1,5 @@
 <template lang='pug'>
-.question-module(:class='{ freeze }')
+.question-module.max-w-7xl(:class='{ freeze }')
     header
         h1.text-4xl.uppercase(:style="{'color': categoryBG}") {{ category }}
     section
@@ -74,7 +74,7 @@ export default {
     width: 100%
     height: 100%
     max-height: 98%
-    max-width: 84%
+    // max-width: 84%
     border: 16px solid $mtm-primary
     border-left: 32px solid $mtm-primary
     border-right: 32px solid $mtm-primary

@@ -1,13 +1,13 @@
 <template lang='pug'>
 .intro-module
-    .intro(v-if='!howto')
+    .intro.max-w-7xl(v-if='!howto')
         header
             h1.mt-8 Xfinity Mobile Presents
         section
             img.mtm(src="img/mtm_logo.svg")
         footer
             button.primary(@click='handleView') {{data.button}}
-    .howto(v-else)
+    .howto.max-w-7xl(v-else)
         header
             img.mtm(src="img/mtm_logo_h.svg")
         section.flex
@@ -44,7 +44,7 @@ export default {
         background: transparentize($mtm-white, 0.025)
         width: 100%
         height: 100%
-        max-width: 84%
+        // max-width: 84%
         max-height: 95%
         border: 8px solid $mtm-primary
         border-left: 16px solid $mtm-primary
@@ -67,7 +67,7 @@ export default {
         background: transparentize($mtm-white, 0.025)
         width: 100%
         max-height: 98%
-        max-width: 84%
+        // max-width: 84%
         border: 8px solid $mtm-primary
         border-left: 16px solid $mtm-primary
         border-right: 16px solid $mtm-primary
