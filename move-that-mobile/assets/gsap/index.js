@@ -51,7 +51,7 @@ export const animations = {
             let start = spaces[`s${this.question - 1}`]
             let stop = spaces[`s${this.question}`]
             let active = this.categoryCorrect.includes(this.category - 1) ? `#C${this.category}BG` : null
-            let score = this.categoryCorrect.includes(this.category - 1) ? `#C${this.category}BG, #D6 #score #S${this.category}, #D6 #score #S${this.category}BG` : null
+            let score = this.categoryCorrect.includes(this.category - 1) ? `#D6 #score #S${this.category - 1}, #D6 #score #S${this.category - 1}BG` : null
             const tl = gsap.timeline()
             tl
               .to("#device", {
@@ -91,8 +91,8 @@ export const animations = {
               }, '<')
               .to(score, {
                 duration: 1,
-                fill: categoryColorX[this.category - 1],
-                stroke: categoryColorX[this.category - 1],
+                fill: categoryColorX[this.category - 2],
+                stroke: categoryColorX[this.category - 2],
                 ease: 'power1.inOut'
               }, '<')
               .to(`#D${this.category} path:not(.bg)`, {
