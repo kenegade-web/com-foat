@@ -1,5 +1,5 @@
 <template lang='pug'>
-.question-module 
+.question-module(:class='{ freeze }')
     header
         p {{ category }}
     section
@@ -17,7 +17,7 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters({ data: 'questionData', category: 'category' }), ...mapState(['response']),
+        ...mapGetters({ data: 'questionData', category: 'category' }), ...mapState(['response', 'freeze']),
         options() { return this.data.options.slice(1) }
     },
     methods: {
@@ -29,6 +29,7 @@ export default {
                     event.currentTarget.classList.add('incorrect'))
             console.log(event)
             setTimeout(() => this.$store.commit('handleResponse', true), 2000)
+            this.$store.commit('handleFreeze', { val: true, time: 2500 })
         },
         handleView() {
             this.$store.commit('handleAnimate', 'space')
@@ -36,6 +37,7 @@ export default {
                 this.$store.commit('handleView')
                 this.$store.commit('handleProgress')
             }, 1000)
+            this.$store.commit('handleFreeze', { val: true, time: 2500 })
         },
     },
 }

@@ -34,7 +34,7 @@ questions:
         - All of the above
       correct: 3
       response: Each Xfinity Mobile customer may get a maximum of 10 lines, whether that's on a phone, a watch, or a tablet.
-    - text: Xfinity Mobile PlanXfinity Mobile offers 2 lines of the Unlimited data option for how much per month?
+    - text: Xfinity Mobile offers 2 lines of the Unlimited data option for how much per month?
       options:
         -
         - $80
@@ -43,7 +43,7 @@ questions:
         - None of the above
       correct: 2
       response: 2 lines on the Xfinity Unlimited plan is $60/mo ($30 each line).
-    - text: Xfinity Mobile PlanXfinity's By the Gig shared data starts at 1 GB for ___________.
+    - text: Xfinity's By the Gig shared data starts at 1 GB for ___________.
       options:
         -
         - $15 per month
@@ -52,7 +52,7 @@ questions:
         - $45 per month
       correct: 1
       response: 1 GB for $15 per month – our lowest price.
-    - text: Xfinity Mobile PlanHow much is Xfinity's one-time line setup fee?
+    - text: How much is Xfinity's one-time line setup fee?
       options:
         -
         - $30/line

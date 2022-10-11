@@ -12,6 +12,7 @@ export const state = () => ({
     correct: [],
     incorrect: [],
     categoryCorrect: [],
+    freeze: false
 })
 
 export const getters = {
@@ -48,9 +49,9 @@ export const mutations = {
         let arr4 = []
         let random = getRandom()
         random.forEach(i => arr1 = [...arr1, state.data.questions['category-1'][i]])
-        random.forEach(i => arr2 = [...arr1, state.data.questions['category-2'][i]])
-        random.forEach(i => arr3 = [...arr1, state.data.questions['category-3'][i]])
-        random.forEach(i => arr4 = [...arr1, state.data.questions['category-4'][i]])
+        random.forEach(i => arr2 = [...arr2, state.data.questions['category-2'][i]])
+        random.forEach(i => arr3 = [...arr3, state.data.questions['category-3'][i]])
+        random.forEach(i => arr4 = [...arr4, state.data.questions['category-4'][i]])
         state.questionBank = [...arr1, ...arr2, ...arr3, ...arr4]
     },
     handleAnswer(state, val) {
@@ -74,7 +75,14 @@ export const mutations = {
         state.question++
         state.response = false
         state.animate = 'move'
-    }
+    },
+    setFreeze(state, val) {
+        state.freeze = val
+    },
+    handleFreeze(state, { val, time }) {
+        state.freeze = val
+        setTimeout(() => this.commit('setFreeze', !val), time)
+    },
 
 
 }
