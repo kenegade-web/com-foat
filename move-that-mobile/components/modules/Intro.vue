@@ -73,6 +73,7 @@ export default {
         header
             img.mtm
                 max-width: 46%
+                max-height: 50vh
         section
             padding: 0.5rem
             max-width: 80%
