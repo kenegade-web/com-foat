@@ -14,7 +14,24 @@ export const state = () => ({
     categoryCorrect: [],
     end: false,
     win: false,
-    freeze: false
+    freeze: false,
+    gaData: {
+        event: 'QuestionAnswered',
+        category: '',
+        question: '',
+        choice: '',
+        value: 0,
+    },
+    gaStart: {
+        event: "GameStart",
+        gameId: "Move That Mobile"
+    },
+    gaResult: {
+        event: "GameEnd",
+        gameId: "Move That Mobile",
+        numCorrect: "",
+        winLose: 0
+    }
 })
 
 export const getters = {
@@ -26,11 +43,10 @@ export const getters = {
 
 export const mutations = {
     handleView(state) {
-
         switch (state.view) {
             case 'intro':
                 state.howto ?
-                    state.view = 'game' :
+                    (state.view = 'game', this.commit('GA_STARTENDDATAPUSH', 'start')) :
                     state.howto = true
                 break
             case 'game':
@@ -39,20 +55,20 @@ export const mutations = {
                 break
             case 'outro':
                 state.view = 'intro',
-                state.howto = false,
-                state.modal = false,
-                state.response = false,
-                state.animate = '',
-                state.category = 1,
-                state.question = 1,
-                state.questionBank = [],
-                state.correct = [],
-                state.incorrect = [],
-                state.categoryCorrect = [],
-                state.win = false,
-                state.freeze = false
+                    state.howto = false,
+                    state.modal = false,
+                    state.response = false,
+                    state.animate = '',
+                    state.category = 1,
+                    state.question = 1,
+                    state.questionBank = [],
+                    state.correct = [],
+                    state.incorrect = [],
+                    state.categoryCorrect = [],
+                    state.win = false,
+                    state.freeze = false
                 this.commit('setQuestions')
-            break
+                break
         }
     },
     handleResponse(state, val) {
@@ -86,13 +102,18 @@ export const mutations = {
             state.category === 3 && check(state.correct, [7, 8, 9]) && (state.categoryCorrect = [...state.categoryCorrect, 3])
             state.category === 4 && check(state.correct, [10, 11, 12]) && (state.categoryCorrect = [...state.categoryCorrect, 4])
 
+            state.gaData.value = 1
         } else {
             // incorrect
             state.incorrect = [...state.incorrect, state.question]
+            state.gaData.value = 0
         }
-        // end / win / lose
+        state.gaData.category = state.data.categories[state.category]
+        state.gaData.question = state.questionBank[state.question - 1]
+            // end / win / lose
         let allQuestions = [...state.correct, ...state.incorrect]
-        allQuestions.length === 15 && (state.end = true)
+
+        allQuestions.length === 15 && (state.end = true, this.commit('GA_RESULTSET'))
         state.correct.length === 15 && (state.win = true)
 
     },
@@ -109,7 +130,25 @@ export const mutations = {
         state.freeze = val
         setTimeout(() => this.commit('setFreeze', !val), time)
     },
-
+    GA_DATAHANDLE(state, payload) {
+        state.gaData.category = payload.category
+        state.gaData.question = payload.question
+        state.gaData.choice = payload.choice
+        window.dataLayer.push(state.gaData)
+    },
+    GA_RESULTSET(state) {
+        state.gaResult.numCorrect = state.correct.length
+        state.correct.length === 15 ? state.gaResult.winLose = 1 : state.gaResult.winLose = 0
+        this.commit('GA_STARTENDDATAPUSH', 'end')
+    },
+    GA_STARTENDDATAPUSH(state, val) {
+        val == 'start' ? window.dataLayer.push(state.gaStart) : window.dataLayer.push(state.gaResult)
+            // console.log(val === 'end' && state.gaResult)
+    }
 
 }
-export const actions = {}
+export const actions = {
+    pushData: ({ commit }) => {
+        commit('GA_DATAPUSH')
+    },
+}
