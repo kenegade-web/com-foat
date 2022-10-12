@@ -55,6 +55,7 @@ export default {
             margin: 0 10%
             img.mtm
                 max-width: 82%
+                max-height: 50vh
         footer
             button
                 align-self: flex-end
@@ -73,7 +74,6 @@ export default {
         header
             img.mtm
                 max-width: 46%
-                max-height: 50vh
         section
             padding: 0.5rem
             max-width: 80%
