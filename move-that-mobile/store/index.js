@@ -1,7 +1,7 @@
 import data from '@/content/index.yml'
 export const state = () => ({
     data,
-    view: 'intro',
+    view: 'outro',
     howto: false,
     modal: false,
     response: false,

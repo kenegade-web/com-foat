@@ -19,28 +19,28 @@ import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
         ...mapGetters({ data: 'questionData', category: 'category' }), ...mapState(['response', 'freeze']),
-    options() { return this.data.options.slice(1) },
-      categoryBG() {
-        let bgColor
-        switch (this.category) {
-          case 'Xfinity Mobile Plan':
-            bgColor = '#683eff'
-            break
-          case 'Hotspots & Data':
-            bgColor = '#1f69ff'
-            break
-          case 'Competition':
-            bgColor = '#00bb5d'
-            break
-          case 'True or False':
-            bgColor = '#f60054'
-            break
-            case 'XM Add-Ons':
-            bgColor = '#ffc21c'
-            break
+        options() { return this.data.options.slice(1) },
+        categoryBG() {
+            let bgColor
+            switch (this.category) {
+                case 'Xfinity Mobile Plan':
+                    bgColor = '#683eff'
+                    break
+                case 'Hotspots & Data':
+                    bgColor = '#1f69ff'
+                    break
+                case 'Competition':
+                    bgColor = '#00bb5d'
+                    break
+                case 'True or False':
+                    bgColor = '#f60054'
+                    break
+                case 'XM Add-Ons':
+                    bgColor = '#ffc21c'
+                    break
 
-          }
-         return bgColor
+            }
+            return bgColor
         }
     },
     methods: {
@@ -134,4 +134,72 @@ export default {
             bottom: 2px
             width: 90%
             text-align: right
+
+//
+
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+    .question-module
+        grid-template-rows: 0.5fr 3fr 1.5fr
+        header
+            padding-top: 10px
+        section
+            max-width: 95%
+            margin: 0 auto
+            p
+                max-width: 100%
+                margin: 0
+        footer
+            padding-bottom: 20px
+            .option
+                width: 50%
+                height: 40%
+                padding-bottom: 5px
+                &:nth-child(odd)
+                    text-align: right
+                    padding-right: 15px
+                &:nth-child(even)
+                    text-align: left
+                    padding-left: 15px
+                button
+                    max-width: 88%
+                    height: 65px
+                    font-size: 1.5rem
+
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+    .question-module
+        grid-template-rows: 0.5fr 3fr 1.5fr
+        max-height: 97%
+        section
+            max-width: 95%
+            margin: 0 auto
+            p
+                flex-flow: column
+                padding: 0.5rem
+                max-width: 100%
+                margin: 0
+        footer
+            .option
+                width: 50%
+                height: 40%
+                &:nth-child(odd)
+                    text-align: right
+                    padding-right: 15px
+                &:nth-child(even)
+                    text-align: left
+                    padding-left: 15px
+                button
+                    max-width: 88%
+                    font-size: 1.5rem
+                    padding: 0.25rem
+                    padding-top: 0.45rem
+            .next
+                width: 100%
+                align-self: flex-end
+                padding-bottom: 20px
+                button
+                    max-width: 80%
+                    height: 100px
+                    line-height: 1
+                    padding-bottom: 0.45rem
+                    font-size: 2rem
 </style>

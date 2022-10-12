@@ -19,15 +19,6 @@ export default {
                 audioId: id,
             })
         }
-
-        // move
-        // question
-        // answer
-        // result
-        // move ...
-        // category result
-        // fact
-
     }
 }
 </script>
@@ -47,4 +38,17 @@ export default {
         height: 100%
 #board, #path
     max-width: 1280px
+
+//
+
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+    .game-module
+            margin-bottom: -5%
+
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+    .game-module
+        margin: 3%
+        .game-board
+            padding-bottom: 0
+            
 </style>
