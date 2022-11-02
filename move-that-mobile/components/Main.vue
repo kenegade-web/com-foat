@@ -1,5 +1,5 @@
 <template lang='pug'>
-.main-screen
+.main-screen(:class='view')
     header
         .logo(v-if="view !== 'intro' && view !== 'outro'")
             svg
@@ -64,17 +64,41 @@ export default {
         @include flex-center-fill
         width: 100vw
         z-index: 10
-        // & > div
-        //     max-width: 1280px
     header
         min-height: 50px
         .logo
             width: 100%
             max-width: 500px
-            height: 135px
-            padding-bottom: 5px
-    section
-        padding: 10px 0
+            padding-bottom: 15px
     footer
         min-height: 50px
+
+//
+
+@media only screen and (max-height: 650px) and (min-width: 1000px)
+    .main-screen
+        header, footer
+            min-height: 0px
+
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+    .main-screen
+        grid-template-rows: 0.5fr 6fr 0.5fr
+        &.game
+            grid-template-rows: 0.5fr 8fr 0.5fr
+            header
+                min-height: auto
+                .logo
+                    height: 80px
+                    padding: 0
+                    margin-top: 10px
+
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+    .main-screen
+        grid-template-rows: 1fr 5fr 1fr
+        header
+            min-height: auto
+            .logo
+                max-width: 92%
+                padding-bottom: 10px
+                
 </style>
