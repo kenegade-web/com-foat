@@ -4,7 +4,8 @@
         h1.text-4xl.uppercase(:style="{'color': categoryBG}") {{ category }}
     section
         p(v-if='!response') {{ data.text }}
-        p(v-else) {{ data.response }}
+        p.result(v-if='response') {{ correct.includes(question) ? 'Correct' : 'Not Quite' }}
+        p(v-if='response') {{ data.response }}
     footer
         .next(v-if='response')
             button(@click='handleView').primary next
@@ -18,28 +19,28 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters({ data: 'questionData', category: 'category' }), ...mapState(['response', 'freeze']),
+        ...mapGetters({ data: 'questionData', category: 'category' }), ...mapState(['response', 'question', 'correct', 'freeze']),
         options() { return this.data.options.slice(1) },
         categoryBG() {
-          let bgColor
-          switch (this.category) {
-            case 'Xfinity Mobile Plan':
-              bgColor = '#683eff'
-              break
-            case 'Hotspots & Data':
-              bgColor = '#1f69ff'
-              break
-            case 'Competition':
-              bgColor = '#00bb5d'
-              break
-            case 'True or False':
-              bgColor = '#f60054'
-              break
-            case 'XM Add-Ons':
-              bgColor = '#ffc21c'
-              break
+            let bgColor
+            switch (this.category) {
+                case 'Xfinity Mobile Plan':
+                    bgColor = '#683eff'
+                    break
+                case 'Hotspots & Data':
+                    bgColor = '#1f69ff'
+                    break
+                case 'Competition':
+                    bgColor = '#00bb5d'
+                    break
+                case 'True or False':
+                    bgColor = '#f60054'
+                    break
+                case 'XM Add-Ons':
+                    bgColor = '#ffc21c'
+                    break
             }
-          return bgColor
+            return bgColor
         }
     },
     methods: {
@@ -54,10 +55,10 @@ export default {
 
             //SET UP ANALYTICS
             this.$store.commit('GA_DATAHANDLE', {
-              question: this.data.text,
-              choice: event.target.dataset.choice,
-              category: 'Move That Mobile | ' + 'Category: ' + this.category,
-              }
+                question: this.data.text,
+                choice: event.target.dataset.choice,
+                category: 'Move That Mobile | ' + 'Category: ' + this.category,
+            }
             )
         },
         handleView() {
@@ -75,7 +76,7 @@ export default {
 <style lang='sass' scoped>
 .question-module
     display: grid
-    grid-template-rows: 0.5fr 2fr 1.5fr
+    grid-template-rows: 0.5fr 2fr 1.25fr
     background: transparentize($mtm-white, 0.035)
     width: 100%
     height: 100%
@@ -98,6 +99,8 @@ export default {
             padding-top: 1rem
             color: $mtm-primary
     section
+        flex-flow: column
+        justify-content: space-around
         padding: 0.25rem 0.5rem
         max-width: 80%
         margin: 0 10%
@@ -108,11 +111,21 @@ export default {
             margin: 0 10%
             font-weight: 400
             font-size: 2.5rem
-            line-height: 1.35
+            line-height: 1.3
+            &.result
+                margin: 10px 10%
+                text-transform: uppercase
+                color: $mtm-primary
+                line-height: 1
+                font-size: 2.75rem
+                padding-bottom: 1rem
+                font-weight: 600
+                border-bottom: 5px solid $mtm-primary
+                width: 60%
     footer
         flex-flow: row wrap
         align-items: flex-start
-        padding-bottom: 60px
+        margin-bottom: 1rem
         .option
             width: 50%
             height: 40%
@@ -125,6 +138,7 @@ export default {
             button
                 max-width: 80%
                 height: 100%
+                min-height: 50px
         .next
             width: 80%
             align-self: flex-end

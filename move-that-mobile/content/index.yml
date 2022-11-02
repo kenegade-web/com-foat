@@ -190,7 +190,7 @@ questions:
         - AT&T, T-Mobile & Comcast
       correct: 3
       response: Save hundreds a year on your wireless bill over AT&T, Verizon, and T-Mobile.
-    - text: AT&T's Unlimited plan for 1 line is $65/mo. How much does Xfinity charge?
+    - text: AT&T's Unlimited plan for 1 line is $65/mo. How much does Xfinity charge for one line of Unlimited Intro?
       options:
         -
         - $80/mo for 1 line

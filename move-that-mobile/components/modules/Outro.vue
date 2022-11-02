@@ -22,7 +22,7 @@ export default {
     computed: { ...mapGetters({ data: 'outroData' }), ...mapState(['view', 'win']) },
     methods: {
         handleView() {
-            this.$store.commit('handleView')
+            this.$store.commit('handleRestart')
         },
     },
 }

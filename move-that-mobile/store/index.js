@@ -53,23 +53,24 @@ export const mutations = {
                 state.modal = !state.modal
                 state.end && (state.view = 'outro')
                 break
-            case 'outro':
-                state.view = 'intro',
-                    state.howto = false,
-                    state.modal = false,
-                    state.response = false,
-                    state.animate = '',
-                    state.category = 1,
-                    state.question = 1,
-                    state.questionBank = [],
-                    state.correct = [],
-                    state.incorrect = [],
-                    state.categoryCorrect = [],
-                    state.win = false,
-                    state.freeze = false
-                this.commit('setQuestions')
-                break
         }
+    },
+    handleRestart(state) {
+        state.view = 'intro',
+        state.howto = false,
+        state.modal = false,
+        state.response = false,
+        state.animate = '',
+        state.category = 1,
+        state.question = 1,
+        state.questionBank = [],
+        state.correct = [],
+        state.incorrect = [],
+        state.categoryCorrect = [],
+        state.end = false,
+        state.win = false,
+        state.freeze = false,
+        this.commit('setQuestions')
     },
     handleResponse(state, val) {
         state.response = val
