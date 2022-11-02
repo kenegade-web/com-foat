@@ -89,7 +89,7 @@ export default {
         },
     },
     router: {
-        base: process.env.NODE_ENV === 'production' ? '/internet-takeover/game' : '/',
+        base: process.env.NODE_ENV === 'production' ? '/color-the-internet/game' : '/',
     },
     generate: {
         dir: 'game',
