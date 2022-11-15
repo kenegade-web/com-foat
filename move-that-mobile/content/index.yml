@@ -16,25 +16,25 @@ intro:
     button: I'M READY TO MOVE!
 questions:
   category-1:
-    - text: How often can a customer change their Data Plan?
+    - text: How often can a customer switch the data options in their Xfinity Mobile plan?
       options:
         -
         - Annually
-        - End of a Billing Cycle
+        - On the End of a Billing Cycle
         - Anytime
-        - Anytime for Unlimited Only
+        - Anytime for Unlimited plans Only
       correct: 3
       response: Xfinity makes it easy for customers to change data options – anytime!
-    - text: Unlimited is available on any Xfinity Mobile line, whether you have a phone or __________.
+    - text: Unlimited is available on any Xfinity Mobile line, whether you have a phone or  __________.
       options:
         -
-        - Pager
+        - Smart Watch
         - Landline
         - Tablet
         - All of the above
       correct: 3
-      response: Each Xfinity Mobile customer may get a maximum of 10 lines, whether that's on a phone, a watch, or a tablet.
-    - text: Xfinity Mobile offers 2 lines of the Unlimited data option for how much per month?
+      response: With Xfinity Mobile's Unlimited plans, customers enjoy multi-line savings with phones and tablets. Smart watches are not included.
+    - text: Xfinity Mobile offers 2 lines of the Unlimited Intro data option for how much per month?
       options:
         -
         - $80
@@ -42,7 +42,7 @@ questions:
         - $100
         - None of the above
       correct: 2
-      response: 2 lines on the Xfinity Unlimited plan is $60/mo ($30 each line).
+      response: 2 lines on the Xfinity Unlimited plan is $60/mo ($30 each line). And customers can now choose Unlimited Plus or Unlimited Premium for even more flexibility.
     - text: Xfinity's By the Gig shared data starts at 1 GB for ___________.
       options:
         -
@@ -51,8 +51,8 @@ questions:
         - $60 per month
         - $45 per month
       correct: 1
-      response: 1 GB for $15 per month – our lowest price.
-    - text: How much is Xfinity's one-time line setup fee?
+      response: 1 GB for $15/mo – our lowest price. For those that need more data, they can choose from 3 GB at $30/mo or 10 GB at $60/mo.
+    - text: How much is Xfinity's one-time Line Setup fee for new lines?
       options:
         -
         - $30/line
@@ -60,8 +60,8 @@ questions:
         - $10/line
         - $5/line
       correct: 3
-      response: Xfinity's one-time line set up fee is $10 per line.
-    - text: A 10 GB By the Gig plan with Xfinity costs _______________.
+      response: Xfinity's one-time line setup fee is $10 per line, one of the lowest in the industry.
+    - text: The 10 GB By the Gig data option with Xfinity Mobile costs _______________.
       options:
         -
         - $120/mo
@@ -70,25 +70,68 @@ questions:
         - $60/mo
       correct: 4
       response: By the Gig offers the freedom to select the plan that fits customers' needs and budget. Get 10 GB on the By the Gig plan for $60/mo.
-  category-2:
-    - text: WiFi Hotspot data counts against your ________ data usage.
+    - text: Unlimited Plus has up to 5G speeds and reduces to 600 kbps speed after you hit the _______________ data limit.
       options:
         -
-        - Mobile
-        - Xfinity Internet
-        - WiFi Hotspot Account
-        - None of the above
+        - 5 GB
+        - 10 GB
+        - 15 GB
+        - 20 GB
       correct: 4
-      response: Hotspot usage does not count against your monthly data usage.
+      response: By the Gig offers the freedom to select the plan that fits customers' needs and budget. Get 10 GB on the By the Gig plan for $60/mo.
+    - text: The 10 GB By the Gig data option with Xfinity Mobile costs _______________.
+      options:
+        -
+        - $120/mo
+        - $40/mo
+        - $80/mo
+        - $60/mo
+      correct: 4
+      response: By the Gig offers the freedom to select the plan that fits customers' needs and budget. Get 10 GB on the By the Gig plan for $60/mo.
+    - text: Unlimited Plus has up to 5G speeds and reduces to 600 kbps speed after you hit the __________ data limit.
+      options:
+        -
+        - 5 GB
+        - 10 GB
+        - 15 GB
+        - 20 GB
+      correct: 1
+      response: Xfinity's Unlimited Plus plan includes up to 5G personal hotspot speeds, reduces to 600kbps after 5GB of data use.
+    - text: Unlimited Premium has up to 5G speeds and reduces to 600 kbps speed after you hit the ______ data limit.
+      options:
+        -
+        - 5 GB
+        - 10 GB
+        - 15 GB
+        - 20 GB
+      correct: 3
+      response: Xfinity's Unlimited Premium plan includes up to 5G personal hotspot speeds and reduces to 600kbps after 15GB of data use.
+    - text: Unlimited Plus and Premium customers can stream ______ HD video.
+      options:
+        -
+        - 480p
+        - 720p
+        - 1080p
+        - 5000P
+      correct: 2
+      response: With Unlimited Plus and Premium, customers have the option of HD video (720p), while Unlimited Intro customers can only stream in SD Video (480p).
+  category-2:
+    - text: WiFi Hotspot data counts against your data usage.
+      options:
+        -
+        - True
+        - False
+      correct: 2
+      response: Hotspot usage does not count against your monthly data usage. One more way Xfinity Mobile can save customers money.
     - text: Xfinity Mobile's network includes ______ of secure WiFi hotspots.
       options:
         -
-        - Millions
-        - Tens of thousands
-        - Thousands
-        - Hundreds
+        - 20 Million
+        - 20,000
+        - 200
+        - 50
       correct: 1
-      response: Xfinity offers unlimited access to millions of WiFi hotspots.
+      response: Xfinity Mobile customers can automatically connect to 20 million secure Xfinity WiFi hotspots nationwide to save money on data.
     - text: Which app can you download to automatically connect to hotspots without having to sign in each time?
       options:
         -
@@ -102,11 +145,11 @@ questions:
       options:
         -
         - XFINITY & comcast
-        - xfinity WiFi & Xfinity 5G
-        - xfinity WiFi & XFINITY
-        - hotspot & xfinity Hotspot
+        - xfinitywiFi & xfinity5G
+        - xfinitywiFi & XFINITY
+        - hotspot & xfinityhotspot
       correct: 3
-      response: '"xfinitywifi" is open for public use, and "XFINITY" is used to provide secure, encrypted connections to customers. Hotspots are free for XM customers.'
+      response: '"xfinitywifi" is open for public use, and "XFINITY" is used to provide secure, encrypted connections to customers. Hotspots are free for Xfinity Mobile customers.'
     - text: Xfinity Mobile customers have to pay how much for 5G?
       options:
         -
@@ -124,7 +167,16 @@ questions:
         - By the Gig & 10 Gig
         - By the Gig & 100 Gig
       correct: 1
-      response: XM offers flexible By the Gig plans, Shared Mobile data, or Unlimited.
+      response: Xfinity Mobile offers flexibility with By the Gig options of shared Mobile data or Unlimited data options, which include Intro, Plus, and Premium.
+    - text: DPFO stands for _____.
+      options:
+        -
+        - Data Limit
+        - Data Spark
+        - Data Speed
+        - Data Light
+      correct: 1
+      response: DPFO stands for Data Limit.
   category-3:
     - text: Why should I enroll in the Xfinity Mobile Protection Plan?
       options:
@@ -134,7 +186,7 @@ questions:
         - To protect your home
         - To protect your network
       correct: 2
-      response: The Xfinity Mobile Protection Plan helps protect your device, helps you solve technical issues, and optimizes device performance for only $7, $12, or $15 per month.
+      response: The Xfinity Mobile Protection Plan helps protect your device, provides resources to solve technical issues, and optimizes device performance for only $7, $12, or $15 per month.
     - text: What is Xfinity's international travel plan called?
       options:
         -
@@ -143,7 +195,7 @@ questions:
         - Travel Abroad
         - International Plan
       correct: 2
-      response: Simply use the Xfinity Mobile app to add a Global Travel Pass before your next trip.
+      response: Take Xfinity Mobile on your next adventure abroad and stay connected with Global Travel Pass. Simply use the Xfinity Mobile app to add a Global Travel Pass before your next trip.
     - text: Besides mobile services, what other services can you add to your Xfinity plan?
       options:
         -
@@ -161,14 +213,14 @@ questions:
         - $0
         - $8
       correct: 2
-      response: Enjoy unlimited calls and texts for $5 a day in Canada and Mexico.
-    - text: Xfinity Mobile customers can get up to 10 lines on their plan, including lines for phones, watches, and _______.
+      response: Enjoy unlimited calls and texts for $5/day in Canada and Mexico and only $10/day in 170+ other countries.
+    - text: Xfinity Mobile customers can get up to 10 lines on their plan, including lines for phones, watches, and ________.
       options:
         -
-        - desktop computers
-        - televisions
-        - tablets
-        - landlines
+        - Desktop Computers
+        - Televisions
+        - Tablets
+        - Landlines
       correct: 3
       response: Unlimited is available on any Xfinity Mobile line, whether you have a phone, watch, or tablet.
     - text: Tablets are now eligible for By the Gig data and ________.
@@ -179,9 +231,9 @@ questions:
         - By the Megabit data
         - None of the above
       correct: 1
-      response: Tablets are eligible for By the Gig data and Unlimited data.
+      response: Tablets are eligible for By the Gig data and now count towards the multi-line savings for Unlimited Intro, Plus and Premium data options.
   category-4:
-    - text: Xfinity Mobile prices for 2 or 3 lines are lower than _______.
+    - text: Xfinity Mobile prices for 2 or 3 lines of Unlimited Intro are lower than ______.
       options:
         -
         - Only Verizon
@@ -198,8 +250,8 @@ questions:
         - $45/mo for 1 line
         - $50/mo for 1 line
       correct: 3
-      response: Xfinity has lower pricing no matter how many lines you need on your plan.
-    - text: T-Mobile Base Essential plan costs how much per month for 2 lines?
+      response: One unlimited mobile line with Xfinity is only $45/mo.
+    - text: T-Mobile's Base Essentials plan costs how much per month for 2 lines?
       options:
         -
         - $60/mo
@@ -207,7 +259,7 @@ questions:
         - $75/mo
         - $80/mo
       correct: 4
-      response: While Xfinity costs $60/mo for 2 lines of Unlimited mobile, T-Mobile costs $80/mo for 2 lines on their Base Essentials plan.
+      response: While Xfinity costs $60/mo for 2 lines of unlimited mobile, T-Mobile costs $80/mo for 2 lines on their Base Essentials plan.
     - text: How much are AT&T, Verizon, and T-Mobile line setup fees?
       options:
         -
@@ -216,8 +268,8 @@ questions:
         - $20 per line
         - $0 per line
       correct: 1
-      response: Xfinity has a one-time line setup fee of $10 per line, while AT&T, Verizon, and T-Mobile charge $30-$35 per line.
-    - text: Xfinity customers can save up to ______ annually on their wireless bill over AT&T, T-Mobile, and Verizon.
+      response: Xfinity has a one-time line setup fee of $10 per line, while AT&T, Verizon, and T-Mobile charge $30+ per line.
+    - text: Xfinity customers can save ______ annually on their wireless bill over AT&T, T-Mobile, and Verizon.
       options:
         -
         - $5 dollars
@@ -236,20 +288,20 @@ questions:
       correct: 4
       response: Better Together! Even more savings when you sign up for multiple Xfinity services.
   category-5:
-    - text: Tablets can now be added as a line in the new Xfinity plan.
+    - text: Tablets are included for the multi-line discount as part of the new Xfinity Mobile Unlimited data options.
       options:
         -
         - True
         - False
       correct: 1
-      response: Xfinity now offers the ability to add a tablet as a line on your Xfinity Mobile plan.
+      response: No matter which Unlimited data option customers choose – Intro, Plus, or Premium – tablets lines count towards the multi-line savings.
     - text: If a customer cancels Xfinity Internet service, they cannot keep their Xfinity Mobile plan.
       options:
         -
         - True
         - False
       correct: 2
-      response: "You can keep using Xfinity Mobile if you cancel Xfinity Internet. A $25 per line monthly charge applies if at least one of the following post-pay subscriptions are not maintained on the account: Xfinity TV, Internet, or Voice service."
+      response: "Yes, you can keep using Xfinity Mobile if you cancel Xfinity Internet. A $25 per line monthly charge applies if at least one of the following post-pay subscriptions are not maintained on the account: Xfinity TV, Internet, or Voice service."
     - text: You can mix shared and unlimited data plans with Xfinity.
       options:
         -
@@ -257,27 +309,41 @@ questions:
         - False
       correct: 1
       response: Xfinity offers the freedom to mix and match data plans, and the ability to change your plan at any time.
-    - text: Xfinity currently has over 40 million secure WiFi hotspots.
+    - text: Unlimited Premium lines do not count towards multi-line savings.
       options:
         -
         - True
         - False
       correct: 2
-      response: Xfinity offers over 20 million secure Xfinity WiFi hotspots to save money on data.
-    - text: You cannot transfer your old number to Xfinity Mobile.
+      response: One of the many innovations in the Xfinity Mobile Unlimited option is that all phone and tablet lines now count towards activating the multi-line savings feature for all the Unlimited data tiers, even if they’re By the Gig.
+    - text: The three tiers of Unlimited data are Unlimited Intro, Unlimited Plus, and Unlimited Premium.
       options:
         -
         - True
         - False
-      correct: 2
-      response: Xfinity accepts phone numbers from all carriers.
+      correct: 1
+      response: Unlimited Intro, Plus, and Premium tiers give customers more value and flexibility to find the right fit for their lifestyle needs.
     - text: There are no term contracts with Xfinity Mobile.
       options:
         -
         - True
         - False
       correct: 1
-      response: Customers get no term contracts and fewer fees with Xfinity.
+      response: No term contracts and fewer fees with Xfinity.
+    - text: Unlimited Intro customers can stream 480p SD video.
+      options:
+        -
+        - True
+        - False
+      correct: 1
+      response: With Unlimited Intro, customers' streaming quality is SD Video (480p), while Unlimited Plus and Premium have the option of HD video (720p).
+    - text: Unlimited Premium has the highest data allowance and hotspots of all three tiers.
+      options:
+        -
+        - True
+        - False
+      correct: 1
+      response: During times of congestion or heavy network traffic, customers with Unlimited Premium will connect faster to their network than customers with Unlimited Plus or Intro.
 results:
   win:
     title: You Unlocked the Best Kept Secret<br>in Wireless!

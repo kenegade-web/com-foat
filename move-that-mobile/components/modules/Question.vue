@@ -4,8 +4,8 @@
         h1.text-4xl.uppercase(:style="{'color': categoryBG}") {{ category }}
     section
         p(v-if='!response') {{ data.text }}
-        p.result(v-if='response') {{ correct.includes(question) ? 'Correct' : 'Not Quite' }}
-        p(v-if='response') {{ data.response }}
+        p.result(v-if='response') {{ correct.includes(question) ? 'Correct!' : 'Not Quite' }}
+        p.response-text(v-if='response') {{ data.response }}
     footer
         .next(v-if='response')
             button(@click='handleView').primary next
@@ -108,10 +108,12 @@ export default {
             flex-flow: column
             padding: 0.25rem 0.5rem
             max-width: 80%
-            margin: 0 10%
+            margin: 3% 10% 0
             font-weight: 400
             font-size: 2.5rem
             line-height: 1.3
+            &.response-text
+              font-size: 2rem
             &.result
                 margin: 10px 10%
                 text-transform: uppercase
@@ -121,6 +123,7 @@ export default {
                 padding-bottom: 1rem
                 font-weight: 600
                 border-bottom: 5px solid $mtm-primary
+                border-radius: 20px
                 width: 60%
     footer
         flex-flow: row wrap
