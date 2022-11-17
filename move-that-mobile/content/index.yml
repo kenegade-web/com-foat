@@ -16,7 +16,7 @@ intro:
     button: I'M READY TO MOVE!
 questions:
   category-1:
-    - text: How often can a customer switch the data options in their Xfinity Mobile plan?
+    - text: How often can a customer switch the data options in their Xfinity Mobifle plan?
       options:
         -
         - Annually
@@ -46,10 +46,10 @@ questions:
     - text: Xfinity's By the Gig shared data starts at 1 GB for ___________.
       options:
         -
-        - $15 per month
-        - $25 per month
-        - $60 per month
-        - $45 per month
+        - $15/mo
+        - $25/mo
+        - $60/mo
+        - $45/mo
       correct: 1
       response: 1 GB for $15/mo – our lowest price. For those that need more data, they can choose from 3 GB at $30/mo or 10 GB at $60/mo.
     - text: How much is Xfinity's one-time Line Setup fee for new lines?
@@ -231,7 +231,7 @@ questions:
         - By the Megabit data
         - None of the above
       correct: 1
-      response: Tablets are eligible for By the Gig data and now count towards the multi-line savings for Unlimited Intro, Plus and Premium data options.
+      response: Tablets are eligible for By the Gig data and now count towards the multi-line savings for Unlimited Intro, Plus, and Premium data options.
   category-4:
     - text: Xfinity Mobile prices for 2 or 3 lines of Unlimited Intro are lower than ______.
       options:
