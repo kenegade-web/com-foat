@@ -16,7 +16,7 @@ intro:
     button: I'M READY TO MOVE!
 questions:
   category-1:
-    - text: How often can a customer switch the data options in their Xfinity Mobifle plan?
+    - text: How often can a customer switch the data options in their Xfinity Mobile plan?
       options:
         -
         - Annually
