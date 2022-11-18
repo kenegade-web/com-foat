@@ -168,15 +168,6 @@ questions:
         - By the Gig & 100 Gig
       correct: 1
       response: Xfinity Mobile offers flexibility with By the Gig options of shared Mobile data or Unlimited data options, which include Intro, Plus, and Premium.
-    - text: DPFO stands for _____.
-      options:
-        -
-        - Data Limit
-        - Data Spark
-        - Data Speed
-        - Data Light
-      correct: 1
-      response: DPFO stands for Data Limit.
   category-3:
     - text: Why should I enroll in the Xfinity Mobile Protection Plan?
       options:
