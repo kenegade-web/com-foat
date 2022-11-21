@@ -11,7 +11,7 @@
             button(@click='handleView').primary next
         .option(v-else v-for='option, i in options')
             button(@click='handleAnswer' :data-choice="option" :data-option='i + 1').primary {{ option }}
-        .dev {{data.options[data.correct]}}
+        //- .dev {{data.options[data.correct]}}
 
 </template>
 
@@ -54,11 +54,11 @@ export default {
             this.$store.commit('handleFreeze', { val: true, time: 2500 })
 
             //SET UP ANALYTICS
-            this.$store.commit('GA_DATAHANDLE', {
-                question: this.data.text,
-                choice: event.target.dataset.choice,
-                category: 'Move That Mobile | ' + 'Category: ' + this.category,
-            }
+              this.$store.commit('GA_DATAHANDLE', {
+                  question: this.data.text,
+                  choice: event.target.dataset.choice,
+                  category: 'Move That Mobile | ' + 'Category: ' + this.category,
+              }
             )
         },
         handleView() {

@@ -4,8 +4,8 @@
     header.flex.flex-col.mb-12
         img.mtm(src="img/mtm_logo_h.svg")
     section
-        .video
-            iframe(width='100%' height='100%' src='https://www.youtube-nocookie.com/embed/kBar9b_0B0g?rel=0&modestbranding=0&showinfo=0&controls=0' frameborder='0' allowfullscreen='')
+        //- .video
+        //-     iframe(width='100%' height='100%' src='https://www.youtube-nocookie.com/embed/kBar9b_0B0g?rel=0&modestbranding=0&showinfo=0&controls=0' frameborder='0' allowfullscreen='')
         .copy
             p.title.text-6xl.mt-12(v-if='win' v-html='data.win.title')
             p.title.text-6xl.mt-12(v-else v-html='data.lose.title')
@@ -146,5 +146,5 @@ export default {
                 font-size: 2rem
                 align-self: flex-end
                 margin-bottom: 5%
-                
+
 </style>

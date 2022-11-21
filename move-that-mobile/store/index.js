@@ -57,20 +57,20 @@ export const mutations = {
     },
     handleRestart(state) {
         state.view = 'intro',
-        state.howto = false,
-        state.modal = false,
-        state.response = false,
-        state.animate = '',
-        state.category = 1,
-        state.question = 1,
-        state.questionBank = [],
-        state.correct = [],
-        state.incorrect = [],
-        state.categoryCorrect = [],
-        state.end = false,
-        state.win = false,
-        state.freeze = false,
-        this.commit('setQuestions')
+            state.howto = false,
+            state.modal = false,
+            state.response = false,
+            state.animate = '',
+            state.category = 1,
+            state.question = 1,
+            state.questionBank = [],
+            state.correct = [],
+            state.incorrect = [],
+            state.categoryCorrect = [],
+            state.end = false,
+            state.win = false,
+            state.freeze = false,
+            this.commit('setQuestions')
     },
     handleResponse(state, val) {
         state.response = val
@@ -136,6 +136,7 @@ export const mutations = {
         state.gaData.question = payload.question
         state.gaData.choice = payload.choice
         window.dataLayer.push(state.gaData)
+        console.log(state.gaData.event)
     },
     GA_RESULTSET(state) {
         state.gaResult.numCorrect = state.correct.length
