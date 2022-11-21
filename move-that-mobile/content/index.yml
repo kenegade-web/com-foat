@@ -342,5 +342,5 @@ results:
     button: Move Again
   lose:
     title: You Moved That Mobile!
-    copy: You didn’t get them all right, but you definitely <strong>Moved That Mobile</strong>. <br><br><span>Refresh your XM knowledge. Then try to get every question right to Unlock the Best Kept Secret in Wireless!</span>
+    copy: You didn’t get them all right,<br>but you definitely <strong>Moved That Mobile</strong>. <br><br><span>Refresh your XM knowledge. Then try to get every question right to Unlock the Best Kept Secret in Wireless!</span>
     button: Move Again
