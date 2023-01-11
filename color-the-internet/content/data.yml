@@ -125,11 +125,11 @@ questions:
       - text: Xfinity has speeds up to ___ faster than T-Mobile.
         options:
           - 4x
-          - 6x
           - 8x
+          - 36x
           - Xfinity isn't faster than T-Mobile
-        correct: 1
-        result: Xfinity has speeds up to 1.2 Gbps, up to 6x faster than T-Mobile 5G Home Internet.
+        correct: 2
+        result: Xfinity has speeds up to 1.2 Gbps, up to 36x faster than T-Mobile 5G Home Internet.
       - text: In order to get optimal speeds, a 5G Internet customer must have a line of sight to a 5G wireless tower.
         options:
           - 'True'
