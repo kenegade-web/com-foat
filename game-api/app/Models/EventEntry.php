@@ -5,8 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class MobileEntry extends Model
+class EventEntry extends Model
 {
     use HasFactory;
-    public $fillable = ['display_name','email','score', 'time'];
+    public $fillable = ['event_id','display_name','email','score', 'time', 'timeraw'];
 }

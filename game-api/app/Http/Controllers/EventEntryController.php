@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\HolidayGameEntry;
+use App\Models\EventEntry;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
-class HolidayGameEntryController extends Controller
+class EventEntryController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -16,12 +16,12 @@ class HolidayGameEntryController extends Controller
     public function index()
     {
         //
-        $results = HolidayGameEntry::orderBy('score', 'desc')->get();
+        $results = EventEntry::orderBy(['score', 'timeraw'], 'desc')->get();
 
-        $results->map(function($item){
-            $item->last_name = Str::substr($item->last_name, 0,1).".";
-            return $item;
-        });
+        // $results->map(function($item){
+        //     $item->last_name = Str::substr($item->last_name, 0,1).".";
+        //     return $item;
+        // });
 
         return $results;
     }
@@ -46,24 +46,20 @@ class HolidayGameEntryController extends Controller
     {
         //
 		// dd($request->input()['payload']);
-        $entry = HolidayGameEntry::where('email', $request->input()['payload']['email'])->first();
+        $entry = EventEntry::where('email', $request->input()['payload']['email'])->first();
         if(isset($entry)){
+			$entry->first_name = $request->input()['payload']['display_name'];
 			$entry->score = $request->input()['payload']['score'];
-			$entry->first_name = $request->input()['payload']['first_name'];
-			$entry->last_name = $request->input()['payload']['last_name'];
+			$entry->time = $request->input()['payload']['time'];
+			$entry->timeraw = $request->input()['payload']['timeraw'];
             $entry->save();
         } else {
-            $entry = HolidayGameEntry::create(
+            $entry = EventEntry::create(
                 $request->input()['payload']
             );
         }
 
-        $results = HolidayGameEntry::orderBy('score', 'desc')->get();
-
-        $results->map(function($item){
-            $item->last_name = Str::substr($item->last_name, 0,1).".";
-            return $item;
-        });
+        $results = EventEntry::orderBy(['score', 'timeraw'], 'desc')->get();
 
         return $results;
     }
@@ -71,10 +67,10 @@ class HolidayGameEntryController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\HolidayGameEntry  $HolidayGameEntry
+     * @param  \App\Models\EventEntry  $EventEntry
      * @return \Illuminate\Http\Response
      */
-    public function show(HolidayGameEntry $HolidayGameEntry)
+    public function show(EventEntry $EventEntry)
     {
         //
     }
@@ -82,10 +78,10 @@ class HolidayGameEntryController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\HolidayGameEntry  $HolidayGameEntry
+     * @param  \App\Models\EventEntry  $EventEntry
      * @return \Illuminate\Http\Response
      */
-    public function edit(HolidayGameEntry $HolidayGameEntry)
+    public function edit(EventEntry $EventEntry)
     {
         //
     }
@@ -94,34 +90,35 @@ class HolidayGameEntryController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\HolidayGameEntry  $HolidayGameEntry
+     * @param  \App\Models\EventEntry  $EventEntry
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, HolidayGameEntry $HolidayGameEntry)
+    public function update(Request $request, EventEntry $EventEntry)
     {
         //
-		$entry = HolidayGameEntry::where('email', $request->input()['payload']['email'])->first();
+		$entry = EventEntry::where('email', $request->input()['payload']['email'])->first();
         if(isset($entry)){
 			$entry->score = $request->input()['payload']['score'];
-            $entry->first_name = $request->input()['payload']['first_name'];
-			$entry->last_name = $request->input()['payload']['last_name'];
+            $entry->display_name = $request->input()['payload']['display_name'];
+			$entry->time = $request->input()['payload']['time'];
+			$entry->timeraw = $request->input()['payload']['timeraw'];
             $entry->save();
         } else {
 			// dd($request->input()['payload']);
-            $entry = HolidayGameEntry::create(
+            $entry = EventEntry::create(
                 $request->input()['payload']
             );
         }
-        return HolidayGameEntry::all();
+        return EventEntry::all();
     }
 
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\HolidayGameEntry  $HolidayGameEntry
+     * @param  \App\Models\EventEntry  $EventEntry
      * @return \Illuminate\Http\Response
      */
-    public function destroy(HolidayGameEntry $HolidayGameEntry)
+    public function destroy(EventEntry $EventEntry)
     {
         //
     }
