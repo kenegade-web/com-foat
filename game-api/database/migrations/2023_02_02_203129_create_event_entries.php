@@ -20,7 +20,7 @@ class CreateEventEntries extends Migration
             $table->string('display_name');
             $table->string('email');
             $table->integer('score');
-            $table->varchar('time', 20);
+            $table->string('time', 20);
             $table->integer('timeraw');
             $table->timestamps();
         });
