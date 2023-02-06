@@ -2,7 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\MobileEntryController;
+use App\Http\Controllers\EventEntryController;
 
 /*
 |--------------------------------------------------------------------------
@@ -15,7 +15,7 @@ use App\Http\Controllers\MobileEntryController;
 |
 */
 
-Route::resource('/mobile-leaderboard', MobileEntryController::class);
+Route::resource('/event-leaderboard', EventEntryController::class);
 
 
 Route::post('/tokens/create', function (Request $request) {
