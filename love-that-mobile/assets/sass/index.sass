@@ -1,0 +1,163 @@
+// fonts
+@font-face
+    font-family: 'XfinityBrownWeb Bold Web'
+    src: url('@/assets/fonts/XfinityBrownWeb-Bold.eot')
+    src: url('@/assets/fonts/XfinityBrownWeb-Bold.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Bold.woff2') format('woff2')
+
+@font-face
+    font-family: 'XfinityBrownWeb Regular Web'
+    src: url('@/assets/fonts/XfinityBrownWeb-Regular.eot')
+    src: url('@/assets/fonts/XfinityBrownWeb-Regular.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Regular.woff2') format('woff2')
+
+// colors
+$mtm-primary: #5c57a5
+$mtm-secondary: #1f69ff
+$mtm-gray: #cdc6e1
+$mtm-black: #231f20
+$mtm-white: #faf8ff
+$mtm-dark: #463da5
+
+// mtm roygbiv
+$mtm-red: #DD1251
+$mtm-orange: #E45125
+$mtm-yellow: #FDB614
+$mtm-green: #008656
+$mtm-blue: #2B70B8
+$mtm-purple: #5c57a5
+
+// xfinty roygbiv
+$x-red: #f60054
+$x-orange: #ff600a
+$x-yellow: #ffc21c
+$x-green: #00bb5d
+$x-blue: #1f69ff
+$x-purple: #683eff
+
+// css variables
+:root
+    --opacity: 0
+
+// mixins
+@mixin flex-center
+    display: flex
+    justify-content: center
+    align-items: center
+    text-align: center
+@mixin flex-center-fill
+    display: flex
+    justify-content: center
+    align-items: center
+    text-align: center
+    width: 100%
+    height: 100%
+@mixin flex-center-absolute
+    display: flex
+    justify-content: center
+    align-items: center
+    position: absolute
+    width: 100%
+    height: 100%
+@mixin x-font
+    font-family: 'XfinityBrownWeb Regular Web', sans-serif
+    font-size: 2rem
+    font-weight: bold
+@mixin x-font-bold
+    font-family: 'XfinityBrownWeb Bold Web', sans-serif
+    font-size: 2rem
+    font-weight: bold
+
+// animations
+.fade-enter-active
+    transition: opacity 0.25s ease
+    transition-delay: 0.25s
+
+.fade-leave-active
+    transition: opacity 0.25s cubic-bezier(0.3, 0.5, 0.8, 1)
+
+.fade-enter,
+.fade-leave-to
+    opacity: 0
+
+@keyframes correct
+    0%
+        background: $mtm-primary
+        border-color: $mtm-dark
+
+    50%
+        background: $x-green
+        border-color: $mtm-green
+
+    100%
+        background: $mtm-primary
+        border-color: $mtm-dark
+
+@keyframes incorrect
+    0%
+        background: $mtm-primary
+        border-color: $mtm-dark
+
+    50%
+        background: $x-red
+        border-color: $mtm-red
+
+    100%
+        background: $mtm-primary
+        border-color: $mtm-dark
+
+// button
+button
+    width: 100%
+    max-width: 40%
+    height: 70px
+    background: $mtm-white
+    margin: 0.15rem
+    padding: 0.85rem 0.25rem 0.65rem 0.25rem
+    border: 3px solid lighten($mtm-primary, 2.5%)
+    border-radius: 8px
+    @include x-font
+    font-size: 1.3rem
+    letter-spacing: 1px
+    line-height: 1.1
+    text-transform: uppercase
+    color: $mtm-secondary
+    transition: border 0.25s ease, background 0.25s ease
+    appearance: none
+    cursor: pointer
+    &:hover
+        border: 3px solid $mtm-secondary
+        background: white
+    &.primary
+        background: $mtm-primary
+        border: 3px solid $mtm-primary
+        color: white
+        &:hover
+            border: 3px solid $mtm-primary
+            background: $mtm-dark
+    &.secondary
+        background: $mtm-white
+        border: 3px solid $mtm-secondary
+        color: $mtm-secondary
+        &:hover
+            border: 3px solid $mtm-primary
+            color: $mtm-primary
+            background: $mtm-white
+    &.correct
+        animation: correct ease-in-out 0.65s 3
+
+    &.incorrect
+        animation: incorrect ease-in-out 0.65s 3
+
+// helpers
+.freeze
+    pointer-events: none
+.x
+    display: none
+svg
+    width: 100%
+    height: 100%
+
+.mute-button
+    color: $mtm-dark
+
+// svg base styles
+@import svg.sass

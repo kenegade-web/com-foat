@@ -1,0 +1,150 @@
+<template lang='pug'>
+
+.outro-module.flex.flex-col.max-w-7xl
+    header.flex.flex-col.mb-12
+        img.mtm(src="img/mtm_logo_h.svg")
+    section
+        //- .video
+        //-     iframe(width='100%' height='100%' src='https://www.youtube-nocookie.com/embed/kBar9b_0B0g?rel=0&modestbranding=0&showinfo=0&controls=0' frameborder='0' allowfullscreen='')
+        .copy
+            p.title.text-6xl.mt-12(v-if='win' v-html='data.win.title')
+            p.title.text-6xl.mt-12(v-else v-html='data.lose.title')
+            p(v-if='win' v-html='data.win.copy')
+            p(v-else v-html='data.lose.copy')
+    footer
+        button.primary(v-if='win' @click='handleView') {{data.win.button}}
+        button.primary(v-else @click='handleView') {{data.lose.button}}
+</template>
+
+<script>
+import { mapState, mapGetters } from 'vuex'
+export default {
+    computed: { ...mapGetters({ data: 'outroData' }), ...mapState(['view', 'win']) },
+    methods: {
+        handleView() {
+            this.$store.commit('handleRestart')
+        },
+    },
+}
+</script>
+
+<style lang='sass' scoped>
+.outro-module
+    @include flex-center-fill
+    header, section, footer
+        @include flex-center-fill
+    flex-direction: column
+    background: transparentize($mtm-white, 0.025)
+    width: 100%
+    height: 100%
+    max-height: 98%
+    border: 8px solid $mtm-primary
+    border-left: 16px solid $mtm-primary
+    border-right: 16px solid $mtm-primary
+    border-radius: 80px
+    z-index: 99
+    header
+        width: 100%
+        img.mtm
+            max-width: 46%
+        p
+            font-weight: 400
+            text-transform: uppercase
+            letter-spacing: -2px
+            line-height: 1.15
+            padding-top: 1rem
+            color: $mtm-primary
+    section
+        .video
+            width: 90%
+            height: 100%
+            margin-left: 5%
+        .copy
+            width: 90%
+            height: 100%
+            margin-right: 5%
+        p
+            flex-flow: column
+            padding: 0.25rem 0.5rem
+            max-width: 80%
+            margin: 0 10%
+            font-weight: 400
+            font-size: 1.85rem
+            line-height: 1.15
+            &.title
+                text-transform: uppercase
+                font-weight: bold
+                margin-bottom: 1rem
+    footer
+        button
+            align-self: flex-end
+            margin-bottom: 5%
+
+//
+
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+    .outro-module
+        min-height: 110%
+        header
+            margin: 0.5% 0
+            max-height: 125px
+            img.mtm
+                max-width: 32%
+        section
+            .video
+                height: 76%
+                margin: 1% 2.5% 0 5%
+                align-self: flex-start
+            .copy
+                width: 100%
+                height: 100%
+                p
+                    max-width: 100%
+                    margin: 0
+                    line-height: 1.05
+                    &.title
+                        font-size: 2rem
+                        margin: 1rem 0 0.5rem 0
+        footer
+            height: 100px
+            button
+                max-width: 80%
+                height: 80px
+                line-height: 1
+                font-size: 2rem
+                align-self: center
+                margin-bottom: 2.5%
+
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+    .outro-module
+        max-width: 95%
+        header
+            height: 55%
+            margin-bottom: 2.5%
+            img.mtm
+                max-width: 90%
+        section
+            flex-flow: row wrap
+            .video
+                width: 86%
+                height: 60%
+                margin: 0 auto
+            .copy
+                width: 100%
+                height: 100%
+                margin: 2.5% 0 0 0
+            p
+                line-height: 1.1
+                &.title
+                    font-size: 2rem
+                    margin-bottom: 0.5rem
+        footer
+            button
+                max-width: 80%
+                height: 100px
+                line-height: 1
+                font-size: 2rem
+                align-self: flex-end
+                margin-bottom: 5%
+
+</style>

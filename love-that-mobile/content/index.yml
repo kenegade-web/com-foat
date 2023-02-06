@@ -1,0 +1,127 @@
+categories:
+  -
+  - Xfinity Mobile Plan
+  - Hotspots & Data
+  - Competition
+  - XM Extras
+  - True or False
+intro:
+  copy: "Answer questions to move your Xfinity Mobile phone through each level of the game.<br><br>Answer ALL questions to Unlock the Best Kept Secret in Wireless for customers."
+  button: Lets Go!
+  howto:
+    copy:
+      - ANSWER QUESTIONS from 5 categories
+      - ANSWER 3 QUESTIONS to complete each level
+      - GET A PERFECT SCORE to unlock the Best Kept Secret in Wireless
+    button: I'M READY TO MOVE!
+questions:
+  category-1:
+    - category: General
+      text: What milestone number of Xfinity Mobile customer lines did we recently celebrate in Q4 2022?
+      options:
+        -
+        - 2 Million Lines
+        - 3 Million Lines
+        - 5 Million Lines
+        - 7 Million Lines
+      correct: 3
+      response: Xfinity Mobile recently hit 5 million residential lines in only five years! This makes Xfinity Mobile one of the fastest-growing mobile networks in the country.
+    - category: Xfinity Mobile Plan
+      text: What are Xfinity Mobile’s two primary data options?
+      options:
+        -
+        - By the Gig and Unlimited
+        - Unlimited and 10 Gig
+        - By the Gig and 10 Gig
+        - By the Gig and 100 Gig
+      correct: 1
+      response: Xfinity Mobile gives customers the ability to create the best mobile plan to fit their needs with By the Gig options of shared Mobile data or Unlimited data options which include Intro, Plus and Premium.
+  category-2:
+    - category: Xfinity Mobile Plan
+      text: The three tiers of Unlimited data available are Unlimited Intro, Unlimited Plus, and Unlimited Premium.
+      options:
+        -
+        - True
+        - False
+      correct: 1
+      response: Unlimited Plus and Unlimited Premium tiers include HD video streaming and more data at faster speeds, providing even more value and flexibility to create the right mobile plan for their lifestyle.
+    - category: Xfinity Mobile Plan
+      text: How often can a customer switch the data options in their Xfinity Mobile plan?
+      options:
+        -
+        - Annually
+        - On the end of a Billing Cycle
+        - Anytime
+        - Anytime for Unlimited Plans Only
+      correct: 3
+      response: Xfinity makes it easy for customers to change data options - anytime!
+  category-3:
+    - category: Xfinity Mobile Plan
+      text: One line of Unlimited data is available for as low as ____ when you have two or more lines.
+      options:
+        -
+        - $30 per month
+        - $35 per month
+        - $45 per month
+        - $50 per month
+      correct: 1
+      response: The data you need at a price you'll love.
+    - category: Hotspots & Data
+      text: Xfinity Mobile's network includes ____ of secure WiFi hotspots.
+      options:
+        -
+        - 20 Million
+        - 20 Thousand
+        - 2 Hundred
+        - 50
+      correct: 1
+      response: Xfinity Mobile customers can automatically connected to 20 million secure Xfinity WiFi hotspots nationwide to save money on data.
+  category-4:
+    - category: Competition
+      text: Xfinity Mobile prices for 2 of Unlimited Intro are lower than ______.
+      options:
+        -
+        - Only Verizon
+        - Only AT&T
+        - AT&T, Verizon & T-Mobile
+        - AT&T, T-Mobile & Comcast
+      correct: 3
+      response: Save hundreds a year on your wireless bill over AT&T, Verizon, and T-Mobile.
+    - category: Competition
+      text: Which competitor offers the option to bundle internet, mobile, entertainment, and home security in one plan, like Xfinity?
+      options:
+        -
+        - AT&T
+        - Verizon
+        - T-Mobile
+        - None of the above
+      correct: 4
+      response: Better Together! Even more savings when you sign up for multiple Xfinity services.
+  category-5:
+    - category: True or False
+      text: You can mix shared and unlimited data plans with Xfinity.
+      options:
+        -
+        - True
+        - False
+      correct: 1
+      response: Xfinity offers the freedom to mix and match data plans, and the ability to change your plan at any time.
+    - category: XMPP
+      text: Customers who enroll in the Xfinity Mobile Protection Plan can protect their mobile device or tablet for as low as $___ per day.
+      options:
+        -
+        - $1.00
+        - $5.00
+        - $0.50
+        - $0.23
+      correct: 4
+      response: With XMPP, customers can now save hundreds on device repairs and enjoy peace of mind at a low monthly cost.
+results:
+  win:
+    title: You Unlocked the Best Kept Secret<br>in Wireless!
+    copy: "<strong>You got a perfect score! </strong><br><br><span>With that kind of Xfinity Mobile Knowledge, customers are sure to get the best service from you.</span>"
+    button: Move Again
+  lose:
+    title: You Moved That Mobile!
+    copy: You didn’t get them all right,<br>but you definitely <strong>Moved That Mobile</strong>. <br><br><span>Refresh your XM knowledge. Then try to get every question right to Unlock the Best Kept Secret in Wireless!</span>
+    button: Move Again
