@@ -5,8 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class BigGameEntry extends Model
+class MobileEntry extends Model
 {
     use HasFactory;
-    public $fillable = ['first_name','last_name','email','score'];
+    public $fillable = ['display_name','email','score', 'time'];
 }

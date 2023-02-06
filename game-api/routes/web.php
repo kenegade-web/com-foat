@@ -2,9 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\GolfTriviaEntryController;
-use App\Http\Controllers\HolidayGameEntryController;
-use App\Http\Controllers\BigGameEntryController;
+use App\Http\Controllers\MobileEntryController;
 
 /*
 |--------------------------------------------------------------------------
@@ -17,9 +15,7 @@ use App\Http\Controllers\BigGameEntryController;
 |
 */
 
-Route::resource('/leaderboard', GolfTriviaEntryController::class);
-Route::resource('/holiday-leaderboard', HolidayGameEntryController::class);
-Route::resource('/biggame-leaderboard', BigGameEntryController::class);
+Route::resource('/mobile-leaderboard', MobileEntryController::class);
 
 
 Route::post('/tokens/create', function (Request $request) {

@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateGolfEntries extends Migration
+class CreateBEventEntries extends Migration
 {
     /**
      * Run the migrations.
@@ -14,13 +14,14 @@ class CreateGolfEntries extends Migration
     public function up()
     {
         //
-		Schema::create('golf_trivia_entries', function (Blueprint $table) {
+		Schema::create('event_entries', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->string('first_name');
-            $table->string('last_name');
+            $table->string('event_id');
+            $table->string('display_name');
             $table->string('email');
             $table->integer('score');
-            $table->time('time', $precision = 0);
+            $table->varchar('time', 20);
+            $table->integer('timeraw');
             $table->timestamps();
         });
 
@@ -34,7 +35,7 @@ class CreateGolfEntries extends Migration
     public function down()
     {
         //
-		 Schema::dropIfExists('golf_trivia_entries');
+		 Schema::dropIfExists('event_entries');
 
     }
 }
