@@ -16,7 +16,7 @@ class EventEntryController extends Controller
     public function index()
     {
         //
-        $results = EventEntry::orderBy(['score', 'timeraw'], 'desc')->get();
+        $results = EventEntry::orderBy('score', 'desc')->get();
 
         // $results->map(function($item){
         //     $item->last_name = Str::substr($item->last_name, 0,1).".";
