@@ -11,13 +11,12 @@
         header
             img.mtm(src="img/mtm_logo_h.svg")
         section.flex
-            //- ModulesForm
-            img.board(src="img/gameboard.jpg", class="border-2 rounded-3xl w-1/2")
             div
                 p How to Play
                 p(v-html='data.copy')
+            ModulesForm
         footer
-            button.primary(@click='handleView') {{data.howto.button}}
+            //- button.primary(@click='handleView') {{data.howto.button}}
 </template>
 
 <script>
@@ -77,7 +76,7 @@ export default {
                 max-width: 46%
         section
             padding: 0.5rem
-            max-width: 80%
+            max-width: 98%
             margin: 0 auto
             min-height: 420px
             img.board

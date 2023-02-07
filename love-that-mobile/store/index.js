@@ -22,6 +22,8 @@ export const state = () => ({
     token: '',
     formResponse: '',
     showLeaderboard: false,
+    time: '',
+    timeRaw: '',
     gaData: {
         event: 'QuestionAnswered',
         category: '',
@@ -38,6 +40,13 @@ export const state = () => ({
         gameId: "Love That Mobile",
         numCorrect: "",
         winLose: 0
+    },
+    entry: {
+        display_name: '',
+        email: '',
+        score: 0,
+        time: '',
+        timeRaw: ''
     },
     axiosLink: 'https://game-api.xcentercentral.com/'
         // axiosLink: 'http://localhost:8000'
@@ -125,6 +134,7 @@ export const mutations = {
             state.category === 5 && check(state.correct, [9, 10]) && (state.categoryCorrect = [...state.categoryCorrect, 5])
 
             state.gaData.value = 1
+            state.entry.score++
         } else {
             // incorrect
             state.incorrect = [...state.incorrect, state.question]
@@ -173,6 +183,15 @@ export const mutations = {
     },
     setToken(state, payload) {
         state.token = payload
+    },
+    setUser(state, payload) {
+        state.entry.display_name = payload.display_name
+        state.entry.email = payload.email
+        this.commit('handleView')
+    },
+    handleForm(state, payload) {
+        state.entry.display_name = payload.display_name
+        state.entry.email = payload.email
     },
     handleFormResponse(state, val) {
         val === 'success' ?
