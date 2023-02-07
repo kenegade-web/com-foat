@@ -18,6 +18,10 @@ export const state = () => ({
     started: false,
     timerGo: false,
     restart: false,
+    leaderboard: [],
+    token: '',
+    formResponse: '',
+    showLeaderboard: false,
     gaData: {
         event: 'QuestionAnswered',
         category: '',
@@ -163,7 +167,19 @@ export const mutations = {
     GA_STARTENDDATAPUSH(state, val) {
         val == 'start' ? window.dataLayer.push(state.gaStart) : window.dataLayer.push(state.gaResult)
             // console.log(val === 'end' && state.gaResult)
+    },
+    setLeaderboard(state, payload) {
+        state.leaderboard = payload
+    },
+    setToken(state, payload) {
+        state.token = payload
+    },
+    handleFormResponse(state, val) {
+        val === 'success' ?
+            state.formResponse = state.data.form.formResponse :
+            state.formResponse = 'Something went wrong.<br>Please try again.'
     }
+
 
 }
 export const actions = {
