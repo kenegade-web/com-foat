@@ -15,7 +15,7 @@ use App\Http\Controllers\EventEntryController;
 |
 */
 
-Route::resource('/game-api/event-leaderboard', EventEntryController::class);
+Route::resource('/event-leaderboard', EventEntryController::class);
 
 
 Route::post('/tokens/create', function (Request $request) {
