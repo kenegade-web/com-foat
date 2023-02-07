@@ -31,11 +31,11 @@ export const state = () => ({
     },
     gaStart: {
         event: "GameStart",
-        gameId: "Move That Mobile"
+        gameId: "Love That Mobile"
     },
     gaResult: {
         event: "GameEnd",
-        gameId: "Move That Mobile",
+        gameId: "Love That Mobile",
         numCorrect: "",
         winLose: 0
     },
