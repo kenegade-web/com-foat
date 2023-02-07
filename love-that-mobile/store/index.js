@@ -34,7 +34,9 @@ export const state = () => ({
         gameId: "Move That Mobile",
         numCorrect: "",
         winLose: 0
-    }
+    },
+    axiosLink: 'https://game-api.xcentercentral.com/'
+        // axiosLink: 'http://localhost:8000'
 })
 
 export const getters = {
@@ -168,4 +170,26 @@ export const actions = {
     pushData: ({ commit }) => {
         commit('GA_DATAPUSH')
     },
+    getLeaderboard({ commit, state }) {
+        this.$axios.get(state.axiosLink + '/event-leaderboard')
+            .then(res => {
+                console.log(res.data)
+                commit('setLeaderboard', res.data)
+            }).catch(err => console.log(err))
+    },
+    postScore({ commit, state }, payload) {
+        this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
+            .then(() => {
+                this.$axios.post(state.axiosLink + '/holiday-leaderboard', payload)
+                    .then(res => {
+                        console.log(res.data)
+                        commit('handleFormResponse', 'success')
+                        commit('setLeaderboard', res.data)
+                    }).catch(err => {
+                        console.log(err)
+                        commit('handleFormResponse', 'fail')
+                    })
+            })
+    }
+
 }
