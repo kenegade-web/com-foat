@@ -6,14 +6,13 @@ categories:
   - XM Extras
   - True or False
 intro:
-  copy: "Answer questions to move your Xfinity Mobile phone through each level of the game.<br><br>Answer ALL questions to Unlock the Best Kept Secret in Wireless for customers."
   button: Lets Go!
   howto:
     copy:
       - ANSWER QUESTIONS from 5 categories
       - ANSWER 3 QUESTIONS to complete each level
       - GET A PERFECT SCORE to unlock the Best Kept Secret in Wireless
-    button: I'M READY TO MOVE!
+    button: LET'S GO!
 questions:
   category-1:
     - category: General
@@ -118,10 +117,10 @@ questions:
       response: With XMPP, customers can now save hundreds on device repairs and enjoy peace of mind at a low monthly cost.
 results:
   win:
-    title: You Unlocked the Best Kept Secret<br>in Wireless!
-    copy: "<strong>You got a perfect score! </strong><br><br><span>With that kind of Xfinity Mobile Knowledge, customers are sure to get the best service from you.</span>"
-    button: Move Again
+    title: Perfect Score!
+    copy: "You got a perfect score! You’re now entered to up to 150 Xchange Points! Thanks for playing, and don’t forget to Share the Love for Xfinity Mobile. "
+    button: I'M ALL SET
   lose:
     title: You Moved That Mobile!
-    copy: You didn’t get them all right,<br>but you definitely <strong>Moved That Mobile</strong>. <br><br><span>Refresh your XM knowledge. Then try to get every question right to Unlock the Best Kept Secret in Wireless!</span>
-    button: Move Again
+    copy: You’re entered to win! Thanks for playing Love That Mobile and being a vital member of the Xfinity team.
+    button: I'M ALL SET

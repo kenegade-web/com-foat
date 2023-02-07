@@ -4,19 +4,21 @@
       p
         label(for='display_name')
             span *
-            | Name to Display
+            | Name to Display on the Leaderboard
         input(type='text' v-model='entry.display_name')
         label.mb-0.pb-0.leading-5(for='email')
             span *
             | Comcast Employee Email
         input(type='email' v-model='entry.email')
-        span.text-sm.float-left.pl-3.pb-3 Work Email
-        span.text-sm.float-left.pl-3.pb-3.text-red-600.w-full(v-if="this.showErrors") *Please enter your information
+        span.text-sm.float-left.pl-3.pb-3.text-gray-600 Work email only, please
+        p.text-sm.float-left.pl-3.pb-3.text-red-600.w-full(v-if="this.errors.length") Please correct the following error(s):
+          ul
+            li(v-for="error in errors") {{ error }}
       //- .response(v-else)
       //-     img.max-h-64.mx-auto.pb-2(:src='data.image')
       //-     p.form-response(v-html='formResponse')
   footer
-      button.primary(@click='handleForm') Submit
+      button.primary(@click='checkForm') Submit
           //- button.secondary(@click='handleView("leaderboard")') LEADERBOARD
 </template>
 
@@ -27,23 +29,37 @@ export default {
         ...mapGetters({ data: 'formData' }), ...mapState(['view', 'formResponse', 'time', 'timeRaw']),
     },
     data() {
-        return {
-            entry: {
-                display_name: '',
-                email: '',
-                // score: '',
-                // time: '',
-                // timeRaw: '',
-          },
-            showErrors: false
+      return {
+          errors:[],
+          entry: {
+            display_name: 'Ken',
+            email: 'ken@getrenegade.com',
+          }
         }
     },
-    methods: {
-      handleForm() {
-        this.entry.display_name !== '' && this.entry.email !== '' ?
-          this.$store.commit('setUser', this.entry)
-          : this.showErrors = true
-        },
+  methods: {
+      checkForm(e) {
+        this.errors = [];
+
+          if (!this.entry.display_name) {
+            this.errors.push("Name required.");
+          }
+          if (!this.entry.email) {
+            this.errors.push('Valid Comcast email required.');
+          } else if (!this.validEmail(this.entry.email)) {
+            this.errors.push('Valid Comcast email required.');
+          }
+
+          if (!this.errors.length) {
+            this.$store.commit('setUser', this.entry)
+          }
+
+          e.preventDefault();
+    },
+    validEmail() {
+        var re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+      return re.test(this.entry.email);
+    },
     }
 }
 </script>

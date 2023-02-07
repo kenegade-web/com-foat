@@ -12,18 +12,19 @@ export const state = () => ({
     correct: [],
     incorrect: [],
     categoryCorrect: [],
-    end: false,
+    end: true,
     win: false,
     freeze: false,
     started: false,
     timerGo: false,
-    restart: false,
     leaderboard: [],
     token: '',
     formResponse: '',
     showLeaderboard: false,
+    showForm: true,
     time: '',
     timeRaw: '',
+    timeRestart: false,
     gaData: {
         event: 'QuestionAnswered',
         category: '',
@@ -49,7 +50,7 @@ export const state = () => ({
         timeRaw: ''
     },
     axiosLink: 'https://game-api.xcentercentral.com/'
-        // axiosLink: 'http://localhost:8000'
+        // axiosLink: 'http://127.0.0.1:8000'
 })
 
 export const getters = {
@@ -60,9 +61,7 @@ export const getters = {
 }
 
 export const mutations = {
-    handleTimer(state) {
-        state.started ? (state.timerGo = !state.timerGo, state.restart = true) : (state.timerGo = !state.timerGo, state.started = true)
-    },
+
     handleView(state) {
         switch (state.view) {
             case 'intro':
@@ -83,6 +82,7 @@ export const mutations = {
     },
     handleEnd(state) {
         state.view = 'outro'
+        this.dispatch('postScore')
     },
     handleRestart(state) {
         state.view = 'intro',
@@ -99,7 +99,10 @@ export const mutations = {
             state.end = false,
             state.win = false,
             state.freeze = false,
-            this.commit('setQuestions')
+            state.showForm = true,
+            state.entry = {},
+            state.timeRestart = false
+        this.commit('setQuestions')
     },
     handleResponse(state, val) {
         state.response = val
@@ -107,6 +110,12 @@ export const mutations = {
     handleAnimate(state, val) {
         state.animate = val
     },
+
+    handleTimer(state, payload) {
+        state.started ? (state.timerGo = !state.timerGo, state.restart = true) : (state.timerGo = !state.timerGo, state.started = true)
+        state.entry.timeRaw = payload
+    },
+
     setQuestions(state) {
         let getRandom = () => [...Array(2).keys()].map(i => i).sort(() => Math.random() - 0.5)
         let arr1 = []
@@ -162,6 +171,10 @@ export const mutations = {
         state.freeze = val
         setTimeout(() => this.commit('setFreeze', !val), time)
     },
+    setEntryTime(state, payload) {
+        state.entry.time = payload.time
+        state.entry.timeRaw = payload.timeRaw
+    },
     GA_DATAHANDLE(state, payload) {
         state.gaData.category = payload.category
         state.gaData.question = payload.question
@@ -187,7 +200,7 @@ export const mutations = {
     setUser(state, payload) {
         state.entry.display_name = payload.display_name
         state.entry.email = payload.email
-        this.commit('handleView')
+        state.showForm = false
     },
     handleForm(state, payload) {
         state.entry.display_name = payload.display_name
@@ -212,10 +225,17 @@ export const actions = {
                 commit('setLeaderboard', res.data)
             }).catch(err => console.log(err))
     },
-    postScore({ commit, state }, payload) {
+    postScore({ commit, state }) {
+        let tempPayload = {
+            'display_name': 'Steve',
+            'email': 'steve@steveo.com',
+            'score': 10,
+            'time': '01:01:04',
+            'timeraw': 12310
+        }
         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
             .then(() => {
-                this.$axios.post(state.axiosLink + '/holiday-leaderboard', payload)
+                this.$axios.post(state.axiosLink + '/event-leaderboard', tempPayload)
                     .then(res => {
                         console.log(res.data)
                         commit('handleFormResponse', 'success')

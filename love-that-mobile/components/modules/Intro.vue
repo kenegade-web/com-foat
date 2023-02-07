@@ -2,27 +2,34 @@
 .intro-module
     #intro.intro.max-w-7xl(v-if='!howto')
         header
-            h1.mt-8 Xfinity Mobile Presents
-        section
-            img#mtm.mtm(src="img/mtm_logo.svg")
+            h1.mt-4.mb-0 Xfinity Mobile Presents
+        section.flex-col
+            img#mtm.mtm.pb-5(src="img/mtm_logo.svg")
+            p.max-w-4xl.text-4xl.mb-3 Test your Xfinity Mobile knowledge and you could earn some sweet rewards!
         footer
             button.primary(@click='handleView') {{data.button}}
     .howto.max-w-7xl(v-else)
         header
             img.mtm(src="img/mtm_logo_h.svg")
-        section.flex
-            div
-                p How to Play
-                p(v-html='data.copy')
+        section.flex(v-if='showForm')
+            div.bg-white.rounded-2xl.shadow.py-8.pr-4
+                p You Could Be a Winner!
+                ul.font-normal.list-disc.text-2xl.text-left
+                  li.ml-10.mb-4 Play the <strong>Love That Mobile</strong> game for a chance to win 50 Xchange points
+                  li.ml-10 Answer all the questions correctly to be entered for a chance to win <strong>150 Xchange points</strong>!
             ModulesForm
+        section.flex(v-else)
+            div.bg-white.rounded-2xl.shadow.p-12
+                p You're all set!
+                p.mb-8 Remember, the clock is ticking, but it's most important to answer correctly!
+                button.primary(@click='handleView') {{data.howto.button}}
         footer
-            //- button.primary(@click='handleView') {{data.howto.button}}
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'introData' }), ...mapState(['view', 'howto']) },
+    computed: { ...mapGetters({ data: 'introData' }), ...mapState(['view', 'howto','showForm']) },
     methods: {
         handleView() {
             this.$store.commit('handleView')
@@ -54,7 +61,7 @@ export default {
             max-width: 80%
             margin: 0 10%
             img.mtm
-                max-width: 82%
+                max-width: 62%
                 max-height: 50vh
         footer
             button
@@ -91,12 +98,14 @@ export default {
                     font-weight: 400
                     line-height: 1.1
                     &:first-child
+                        font-size: 2rem
+                        color: #5c57a5
                         font-weight: bold
                         text-transform: uppercase
-                        background: lighten($mtm-gray, 10%)
+                        // background: lighten($mtm-gray, 10%)
                         padding: 1rem 0 0.6rem 0
                         line-height: 1.25
-                        margin-bottom: 2.2rem
+                        margin-bottom: 1rem
         footer
             button
                 align-self: flex-end

@@ -7,8 +7,8 @@
         //- .video
         //-     iframe(width='100%' height='100%' src='https://www.youtube-nocookie.com/embed/kBar9b_0B0g?rel=0&modestbranding=0&showinfo=0&controls=0' frameborder='0' allowfullscreen='')
         .copy
-            p.title.text-6xl.mt-12(v-if='win' v-html='data.win.title')
-            p.title.text-6xl.mt-12(v-else v-html='data.lose.title')
+            p.title.text-5xl.mt-12(v-if='win' v-html='data.win.title')
+            p.title.text-4xl.mt-12(v-else) You Scored {{ entry.score }} out of 10
             p(v-if='win' v-html='data.win.copy')
             p(v-else v-html='data.lose.copy')
     footer
@@ -19,7 +19,7 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'outroData' }), ...mapState(['view', 'win']) },
+    computed: { ...mapGetters({ data: 'outroData' }), ...mapState(['view', 'win', 'entry']) },
     methods: {
         handleView() {
             this.$store.commit('handleRestart')
@@ -69,8 +69,8 @@ export default {
             max-width: 80%
             margin: 0 10%
             font-weight: 400
-            font-size: 1.85rem
-            line-height: 1.15
+            // font-size: 1.85rem
+            line-height: 1.55
             &.title
                 text-transform: uppercase
                 font-weight: bold

@@ -66,7 +66,7 @@ export default {
     @include flex-center-absolute
     @include x-font
     display: grid
-    grid-template-rows: .75fr 5fr 1fr
+    grid-template-rows: .25fr 5fr 1fr
     overflow: hidden
     color: $mtm-black
     header, section, footer

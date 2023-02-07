@@ -15,6 +15,7 @@ class VerifyCsrfToken extends Middleware
         //
         'http://localhost:3000',
         'https://games.renegadecommunications.com',
+        'https://games.xcentercentral.com',
         'http://localhost:8000'
     ];
 }

@@ -12,6 +12,7 @@ export default {
             { name: "viewport", content: "width=device-width, initial-scale=0.6" },
             { hid: "description", name: "description", content: "" },
             { name: "format-detection", content: "telephone=no" },
+            { name: 'csrf-token', content: '{{ csrf_token() }}' },
         ],
         link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
     },
@@ -31,8 +32,17 @@ export default {
     modules: [
         "@nuxtjs/style-resources",
         'nuxt-password-protect',
-        '~/modules/integrations.js'
+        '~/modules/integrations.js',
+        '@nuxtjs/axios',
     ],
+    // Axios module configuration: https://go.nuxtjs.dev/config-axios
+    axios: {
+        proxy: false,
+        withCredentials: true
+    },
+    googleAnalytics: {
+        id: 'UA-19874756-8'
+    },
     passwordProtect: {
         enabled: false,
         formPath: '/locked',

@@ -19,15 +19,18 @@ export default {
       seconds: '00',
       milliseconds: '00',
       elapsedTime: {},
+      payload: {}
     }
   },
     computed: {
-      ...mapState(['timerGo', 'restart'])
+      ...mapState(['timerGo', 'timeRestart'])
     },
     watch: {
       timerGo(val) {
-        val && this.restart ? this.restartTime() :
-          val ? this.goTime() : this.stopTime()
+        this.payload.timeRaw = this.elapsedTime.total
+        this.payload.time = this.minutes + ":"+ this.seconds +":"+ this.milliseconds
+        val && this.timeRestart ? this.restartTime() :
+          val ? this.goTime() : (this.stopTime(), this.$store.commit('setEntryTime', this.payload) )
       }
     },
     methods: {
