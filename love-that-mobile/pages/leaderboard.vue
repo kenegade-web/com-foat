@@ -45,8 +45,7 @@ export default {
     mounted() { this.$store.dispatch('getLeaderboard') },
     computed: {
         ...mapGetters({}),
-        ...mapState({ leaderboard: 'dummy' }),
-        // ...mapState(['leaderboard']),
+        ...mapState(['leaderboard']),
         odd() { return this.leaderboard.filter((el, i) => i % 2 === 0) },
         even() { return this.leaderboard.filter((el, i) => i % 2 !== 0) }
     }
