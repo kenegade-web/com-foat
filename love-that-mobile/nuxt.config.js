@@ -37,7 +37,7 @@ export default {
     // Axios module configuration: https://go.nuxtjs.dev/config-axios
     axios: {
         proxy: false,
-        withCredentials: false
+        withCredentials: true
     },
     googleAnalytics: {
         id: 'UA-19874756-8'
