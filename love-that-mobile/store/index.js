@@ -72,10 +72,10 @@ export const mutations = {
             case 'game':
                 state.modal = !state.modal
                 state.end && (
-                    this.commit('handleAnimate', 'ender')
-                    // setTimeout(() => {
-                    //     this.commit('handleEnd')
-                    // }, 2000)
+                    this.commit('handleAnimate', 'ender'),
+                    setTimeout(() => {
+                        this.commit('handleEnd')
+                    }, 2000)
                 )
                 break
         }
@@ -112,7 +112,7 @@ export const mutations = {
     },
 
     handleTimer(state, payload) {
-        state.started ? (state.timerGo = !state.timerGo, state.restart = true) : (state.timerGo = !state.timerGo, state.started = true)
+        state.started ? (state.timerGo = !state.timerGo, state.timeRestart = true) : (state.timerGo = !state.timerGo, state.started = true)
         state.entry.timeRaw = payload
     },
 
