@@ -39,7 +39,9 @@ export default {
     axios: {
         proxy: false,
         withCredentials: false,
-        baseURL: 'https://game-api.xcentercentral.com'
+        baseURL: 'https://game-api.xcentercentral.com',
+        xsrfCookieName: 'XSRF-TOKEN',
+        xsrfHeaderName: 'X-XSRF-TOKEN'
     },
     googleAnalytics: {
         // id: 'UA-19874756-8'
