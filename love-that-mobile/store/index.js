@@ -235,8 +235,7 @@ export const actions = {
         }
         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
             .then((response) => {
-                console.log('csrf: ' + response)
-                this.$axios.post(state.axiosLink + '/event-leaderboard', tempPayload)
+                this.post(state.axiosLink + '/event-leaderboard', tempPayload)
                     .then(res => {
                         console.log(res.data)
                         commit('handleFormResponse', 'success')
