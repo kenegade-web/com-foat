@@ -2,14 +2,16 @@
 .leaderboard-page
     .modal 
         div top
-        div works
+        div
+            span(v-for='el in leaderboard') {{ el.display_name }}
         div works
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({}), ...mapState([]) }
+    mounted() { this.$store.dispatch('getLeaderboard') },
+    computed: { ...mapGetters({}), ...mapState(['leaderboard']) }
 }
 </script>
 
