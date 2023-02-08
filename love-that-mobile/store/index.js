@@ -198,6 +198,7 @@ export const mutations = {
         state.entry.display_name = payload.display_name
         state.entry.email = payload.email
         state.showForm = false
+        this.dispatch('postScore', state.entry)
     },
     handleForm(state, payload) {
         state.entry.display_name = payload.display_name
@@ -230,7 +231,6 @@ export const actions = {
         //     .then((response) => {
         this.$axios.post(state.axiosLink + '/event-leaderboard', payload)
             .then(res => {
-                console.log(res.data)
                 commit('handleFormResponse', 'success')
                 commit('setLeaderboard', res.data)
             }).catch(err => {
