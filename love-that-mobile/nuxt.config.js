@@ -38,8 +38,7 @@ export default {
     // Axios module configuration: https://go.nuxtjs.dev/config-axios
     axios: {
         proxy: false,
-        withCredentials: true,
-        baseURL: 'https://games.xcentercentral.com'
+        withCredentials: false,
     },
     googleAnalytics: {
         // id: 'UA-19874756-8'
