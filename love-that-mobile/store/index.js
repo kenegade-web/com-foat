@@ -49,7 +49,7 @@ export const state = () => ({
         time: '',
         timeRaw: ''
     },
-    axiosLink: 'https://game-api.xcentercentral.com/'
+    axiosLink: 'https://game-api.xcentercentral.com'
         // axiosLink: 'http://127.0.0.1:8000'
 })
 
