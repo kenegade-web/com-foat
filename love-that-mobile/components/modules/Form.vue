@@ -32,8 +32,8 @@ export default {
       return {
           errors:[],
           entry: {
-            display_name: 'Ken',
-            email: 'ken@getrenegade.com',
+            display_name: '',
+            email: '',
           }
         }
     },
