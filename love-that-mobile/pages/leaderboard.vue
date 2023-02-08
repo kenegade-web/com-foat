@@ -1,8 +1,13 @@
 <template lang='pug'>
 .leaderboard-page
-    .modal 
-        div top
-        .column
+    header
+        img.pt-4.mtm(src="img/ltm_logo_h.svg")
+        .accents.absolute.left
+            img(src="img/swirl-dots-heart.png")
+        .accents.absolute.right
+            img(src="img/hearts-dots.png")
+    .modal
+        .column.desk
             div
                 span name
                 span(v-for='el in odd') {{ el.display_name }}
@@ -12,7 +17,7 @@
             div
                 span time
                 span(v-for='el in odd') {{ el.time }}
-        .column
+        .column.desk
             div
                 span name
                 span(v-for='el in even') {{ el.display_name }}
@@ -22,6 +27,16 @@
             div
                 span time
                 span(v-for='el in even') {{ el.time }}
+        .column.mob
+            div
+                span name
+                span(v-for='el in leaderboard') {{ el.display_name }}
+            div
+                span score
+                span(v-for='el in leaderboard') {{ el.score }}
+            div
+                span time
+                span(v-for='el in leaderboard') {{ el.time }}
 </template>
 
 <script>
@@ -29,7 +44,9 @@ import { mapState, mapGetters } from 'vuex'
 export default {
     mounted() { this.$store.dispatch('getLeaderboard') },
     computed: {
-        ...mapGetters({}), ...mapState(['leaderboard']),
+        ...mapGetters({}),
+        ...mapState({ leaderboard: 'dummy' }),
+        // ...mapState(['leaderboard']),
         odd() { return this.leaderboard.filter((el, i) => i % 2 === 0) },
         even() { return this.leaderboard.filter((el, i) => i % 2 !== 0) }
     }
@@ -41,46 +58,58 @@ export default {
     display: flex
     justify-content: center
     align-items: center
+    flex-flow: column
     height: 98vh
-    background: $mtm-white
+    background: darken($mtm-white, 1%)
+    header
+        height: 150px
+        img.mtm
+            height: 100%
+        .accents
+            z-index: 1
+            &.left
+                top: 8%
+                left: 12%
+            &.right
+                bottom: 10%
+                right: 5%
+            img
+                max-width: 160px
     .modal
-        display: grid
-        grid-template-columns: 1fr 1fr
-        grid-template-rows: 1fr 1fr 1fr 1fr
-        height: 100%
+        display: flex
         width: 100%
         max-width: 90vw
         max-height: 90vh
+        min-height: 350px
+        background: transparentize($mtm-white, 0.025)
+        border: 8px solid $mtm-primary
+        border-left: 16px solid $mtm-primary
+        border-right: 16px solid $mtm-primary
+        border-radius: 80px
+        padding: 2rem
         .column
-            height: auto
             padding: 1rem
             div
                 width: 100%
-                height: auto
             span
                 display: block
                 width: 100%
-            
             display: flex
+        .mob
+            display: none
         & > div
             width: 100%
             height: 100%
             display: flex
-            border: 2px solid tomato
-        div:nth-child(1)
-            grid-area: 1 / 1 / 2 / 3
         div:nth-child(2)
-            grid-area: 2 / 1 / auto / 2
+            grid-area: auto
         div:nth-child(3)
-            grid-area: 2 / 2 / auto / 3
+            grid-area: auto
 @media (max-width: 720px)
     .leaderboard-page
         .modal
-            grid-template-columns: 1fr
-            div:nth-child(1)
-                grid-area: 1 / 1 / 2 / 3
-            div:nth-child(2)
-                grid-area: 2 / 1 / 3 / 2
-            div:nth-child(3)
-                grid-area: 3 / 1 / 4 / 3
+            .desk
+                display: none
+            .mob 
+                display: flex
 </style>

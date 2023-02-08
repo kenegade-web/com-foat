@@ -18,6 +18,12 @@ export const state = () => ({
     started: false,
     timerGo: false,
     leaderboard: [],
+    dummy: [
+        { id: 1, event_id: 'mobile_love', display_name: 'one', email: 'khall@renegadecommunications.com', score: 10, time: '01:01:10', timeraw: 70070, created_at: '2022-07-22T13:57:27.000000Z', updated_at: '2022-07-22T13:57:27.000000Z' },
+        { id: 2, event_id: 'mobile_love', display_name: 'two', email: 'khall@renegadecommunications.com', score: 10, time: '01:01:10', timeraw: 70070, created_at: '2022-07-22T13:57:27.000000Z', updated_at: '2022-07-22T13:57:27.000000Z' },
+        { id: 3, event_id: 'mobile_love', display_name: 'three', email: 'khall@renegadecommunications.com', score: 10, time: '01:01:10', timeraw: 70070, created_at: '2022-07-22T13:57:27.000000Z', updated_at: '2022-07-22T13:57:27.000000Z' },
+        { id: 4, event_id: 'mobile_love', display_name: 'four', email: 'khall@renegadecommunications.com', score: 10, time: '01:01:10', timeraw: 70070, created_at: '2022-07-22T13:57:27.000000Z', updated_at: '2022-07-22T13:57:27.000000Z' },
+    ],
     formResponse: '',
     showLeaderboard: false,
     showForm: true,
