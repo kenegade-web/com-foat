@@ -18,7 +18,6 @@ export const state = () => ({
     started: false,
     timerGo: false,
     leaderboard: [],
-    token: '',
     formResponse: '',
     showLeaderboard: false,
     showForm: true,
@@ -194,9 +193,6 @@ export const mutations = {
     setLeaderboard(state, payload) {
         state.leaderboard = payload
     },
-    setToken(state, payload) {
-        state.token = payload
-    },
     setUser(state, payload) {
         state.entry.display_name = payload.display_name
         state.entry.email = payload.email
@@ -228,7 +224,8 @@ export const actions = {
     postScore({ commit, state }, payload) {
 
         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
-            .then(() => {
+            .then((response) => {
+                this.$axios.setHeader('X-CSRF-TOKEN', response.data.csrf_token)
                 this.$axios.post(state.axiosLink + '/event-leaderboard', payload)
                     .then(res => {
                         console.log(res.data)

@@ -40,7 +40,7 @@ export default {
         withCredentials: true
     },
     googleAnalytics: {
-        id: 'UA-19874756-8'
+        // id: 'UA-19874756-8'
     },
     passwordProtect: {
         enabled: false,
