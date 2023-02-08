@@ -46,8 +46,8 @@ export default {
     computed: {
         ...mapGetters({}),
         ...mapState(['leaderboard']),
-        odd() { return this.leaderboard.filter((el, i) => i % 2 === 0) },
-        even() { return this.leaderboard.filter((el, i) => i % 2 !== 0) }
+        odd() { return this.leaderboard.filter((_, i) => i % 2 === 0) },
+        even() { return this.leaderboard.filter((_, i) => i % 2 !== 0) }
     }
 }
 </script>
@@ -58,10 +58,11 @@ export default {
     justify-content: center
     align-items: center
     flex-flow: column
-    height: 98vh
+    height: 100vh
     background: darken($mtm-white, 1%)
     header
         height: 150px
+        margin-bottom: 0.5rem
         img.mtm
             height: 100%
         .accents
@@ -85,25 +86,50 @@ export default {
         border-left: 16px solid $mtm-primary
         border-right: 16px solid $mtm-primary
         border-radius: 80px
-        padding: 2rem
+        padding: 0.5rem 1rem
         .column
-            padding: 1rem
+            display: flex
+            padding: 1rem 1rem
+            &:nth-child(1)
+                span
+                    &:nth-child(odd)
+                        background: darken($mtm-white, 2%)
+                    &:nth-child(1)
+                        font-size: 1.25rem
+                        font-weight: bold
+                        color: $mtm-dark
+                        background: none
+            &:nth-child(2)
+                span
+                    &:nth-child(even)
+                        background: darken($mtm-white, 2%)
+                    &:nth-child(1)
+                        font-size: 1.25rem
+                        font-weight: bold
+                        color: $mtm-dark
+                        background: none
+            &:nth-child(2)
+                border-left: 2px solid lighten($mtm-primary, 44%)
             div
                 width: 100%
-            span
-                display: block
-                width: 100%
-            display: flex
+                span
+                    display: block
+                    width: 100%
+                    font-size: 1.05rem
+                    font-weight: 500
+                    color: $mtm-black
+                    padding: 0.1rem 0.5rem
         .mob
             display: none
+            span
+                &:nth-child(odd)
+                    background: darken($mtm-white, 2%)
+                &:nth-child(1)
+                    background: none
         & > div
             width: 100%
             height: 100%
             display: flex
-        div:nth-child(2)
-            grid-area: auto
-        div:nth-child(3)
-            grid-area: auto
 @media (max-width: 720px)
     .leaderboard-page
         .modal
