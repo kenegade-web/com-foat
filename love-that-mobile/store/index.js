@@ -81,7 +81,7 @@ export const mutations = {
     },
     handleEnd(state) {
         state.view = 'outro'
-        this.dispatch('postScore')
+        this.dispatch('postScore', state.entry)
     },
     handleRestart(state) {
         state.view = 'intro',
@@ -225,7 +225,8 @@ export const actions = {
 
         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
             .then((response) => {
-                this.$axios.setHeader('X-CSRF-TOKEN', response.data.csrf_token)
+                console.log('csrf: ' + response.data)
+                this.$axios.setHeader('X-CSRF-TOKEN', response.data.XSRF - TOKEN)
                 this.$axios.post(state.axiosLink + '/event-leaderboard', payload)
                     .then(res => {
                         console.log(res.data)
