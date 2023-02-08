@@ -125,6 +125,9 @@ export default {
                 &:nth-child(odd)
                     background: darken($mtm-white, 2%)
                 &:nth-child(1)
+                    font-size: 1.25rem
+                    font-weight: bold
+                    color: $mtm-dark
                     background: none
         & > div
             width: 100%
