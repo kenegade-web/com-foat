@@ -48,7 +48,7 @@ export const state = () => ({
         time: '',
         timeRaw: ''
     },
-    axiosLink: 'https://games.renegadecommunications.com/game-api/public'
+    axiosLink: 'https://game-api.xcentercentral.com'
         // axiosLink: 'http://127.0.0.1:8000'
 })
 
@@ -223,7 +223,7 @@ export const actions = {
     },
     postScore({ commit, state }, payload) {
         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
-            .then(() => {
+            .then((response) => {
                 this.$axios.post(state.axiosLink + '/event-leaderboard', payload)
                     .then(res => {
                         console.log(res.data)

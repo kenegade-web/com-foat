@@ -39,6 +39,7 @@ export default {
     axios: {
         proxy: false,
         withCredentials: false,
+        baseURL: 'https://game-api.xcentercentral.com'
     },
     googleAnalytics: {
         // id: 'UA-19874756-8'
