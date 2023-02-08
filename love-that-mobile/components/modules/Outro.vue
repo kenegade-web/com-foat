@@ -68,6 +68,7 @@ export default {
             padding-top: 1rem
             color: $mtm-primary
     section
+        z-index: 10
         .video
             width: 90%
             height: 100%
