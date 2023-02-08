@@ -225,7 +225,7 @@ export const actions = {
 
         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
             .then((response) => {
-                console.log('csrf: ' + response.data)
+                console.log('csrf: ' + response.data['XSRF-TOKEN'])
                 this.$axios.setHeader('X-XSRF-TOKEN', response.data.XSRF - TOKEN)
                 this.$axios.post(state.axiosLink + '/event-leaderboard', payload)
                     .then(res => {
