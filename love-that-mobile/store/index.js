@@ -234,8 +234,8 @@ export const actions = {
             'timeraw': 12310
         }
         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
-            .then((response) => {
-                this.post(state.axiosLink + '/event-leaderboard', tempPayload)
+            .then(() => {
+                this.$axios.post(state.axiosLink + '/event-leaderboard', tempPayload)
                     .then(res => {
                         console.log(res.data)
                         commit('handleFormResponse', 'success')
