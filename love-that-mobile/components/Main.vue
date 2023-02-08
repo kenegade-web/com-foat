@@ -24,7 +24,7 @@ export default {
     computed: { ...mapGetters({}), ...mapState(['view', 'animate']) },
     mounted() {
       this.$store.commit('setQuestions')
-        this.$store.dispatch('getLeaderboard')
+      this.$store.dispatch('getLeaderboard')
       this.playIntro()
     },
     watch: {

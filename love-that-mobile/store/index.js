@@ -12,7 +12,7 @@ export const state = () => ({
     correct: [],
     incorrect: [],
     categoryCorrect: [],
-    end: true,
+    end: false,
     win: false,
     freeze: false,
     started: false,
@@ -72,10 +72,10 @@ export const mutations = {
             case 'game':
                 state.modal = !state.modal
                 state.end && (
-                    // this.commit('handleAnimate', 'ender'),
-                    setTimeout(() => {
-                        this.commit('handleEnd')
-                    }, 2000)
+                    this.commit('handleAnimate', 'ender')
+                    // setTimeout(() => {
+                    //     this.commit('handleEnd')
+                    // }, 2000)
                 )
                 break
         }
