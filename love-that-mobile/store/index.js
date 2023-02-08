@@ -226,18 +226,18 @@ export const actions = {
             })
     },
     postScore({ commit, state }, payload) {
-        // this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
-        //     .then((response) => {
-        this.$axios.post(state.axiosLink + '/event-leaderboard', payload)
-            .then(res => {
-                console.log(res.data)
-                commit('handleFormResponse', 'success')
-                commit('setLeaderboard', res.data)
-            }).catch(err => {
-                console.log(err)
-                commit('handleFormResponse', 'fail')
+        this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
+            .then(() => {
+                this.$axios.post(state.axiosLink + '/event-leaderboard', payload)
+                    .then(res => {
+                        console.log(res.data)
+                        commit('handleFormResponse', 'success')
+                        commit('setLeaderboard', res.data)
+                    }).catch(err => {
+                        console.log(err)
+                        commit('handleFormResponse', 'fail')
+                    })
             })
-            // })
     }
 
 }
