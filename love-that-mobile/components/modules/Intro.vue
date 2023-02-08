@@ -1,16 +1,22 @@
 <template lang='pug'>
 .intro-module
-    #intro.intro.max-w-7xl(v-if='!howto')
+    #intro.intro.max-w-7xl.relative(v-if='!howto')
         header
             h1.mt-4.mb-0 Xfinity Mobile Presents
         section.flex-col
-            img#mtm.mtm.pb-5(src="img/mtm_logo.svg")
+            img#mtm.mtm.pb-5(src="img/ltm_logo.svg")
             p.max-w-4xl.text-4xl.mb-3 Test your Xfinity Mobile knowledge and you could earn some sweet rewards!
         footer
             button.primary(@click='handleView') {{data.button}}
-    .howto.max-w-7xl(v-else)
+        .accents.absolute.left
+          img(src="img/hearts-dots.png")
+        .accents.absolute.right
+          img(src="img/swirl-dots-heart.png")
+    .howto.max-w-7xl.relative(v-else)
         header
-            img.mtm(src="img/mtm_logo_h.svg")
+          img.pt-4.mtm(src="img/ltm_logo_h.svg")
+          .accents.absolute.left
+            img(src="img/swirl-dots-heart.png")
         section.flex(v-if='showForm')
             div.bg-white.rounded-2xl.shadow.py-8.pr-4
                 p You Could Be a Winner!
@@ -23,7 +29,10 @@
                 p You're all set!
                 p.mb-8 Remember, the clock is ticking, but it's most important to answer correctly!
                 button.primary(@click='handleView') {{data.howto.button}}
+        .accents.absolute.right
+          img(src="img/hearts-dots.png")
         footer
+
 </template>
 
 <script>
@@ -67,7 +76,17 @@ export default {
             button
                 align-self: flex-end
                 margin-bottom: 5%
+        .accents
+          &.left
+            top: 10%
+            left: 11%
+          &.right
+            top: 40%
+            right: 5%
+          img
+            max-width: 200px
     .howto
+        postion: relative
         display: flex
         flex-direction: column
         background: transparentize($mtm-white, 0.025)
@@ -78,14 +97,37 @@ export default {
         border-right: 16px solid $mtm-primary
         border-radius: 80px
         z-index: 99
+        .accents
+          z-index: 1
+          &.left
+            top: 10%
+            left: 11%
+          &.right
+            bottom: 10%
+            right: 5%
+          img
+            max-width: 150px
         header
             img.mtm
                 max-width: 46%
+            .accents
+              z-index: 1
+              &.left
+                top: 10%
+                left: 11%
+              &.right
+                bottom: 10%
+                right: 5%
+              img
+                max-width: 150px
         section
             padding: 0.5rem
             max-width: 98%
             margin: 0 auto
             min-height: 420px
+            z-index: 10
+            position: relative
+
             img.board
               border: 14px double #ffffff
               box-shadow: 0 0 10px #b0b0b0

@@ -1,8 +1,12 @@
 <template lang='pug'>
 
-.outro-module.flex.flex-col.max-w-7xl
+.outro-module.flex.flex-col.max-w-7xl.relative
+    .accents.absolute.left
+      img(src="img/swirl-dots-heart.png")
+    .accents.absolute.right
+      img(src="img/hearts-dots.png")
     header.flex.flex-col.mb-12
-        img.mtm(src="img/mtm_logo_h.svg")
+        img.pt-4.mtm(src="img/ltm_logo_h.svg")
     section
         //- .video
         //-     iframe(width='100%' height='100%' src='https://www.youtube-nocookie.com/embed/kBar9b_0B0g?rel=0&modestbranding=0&showinfo=0&controls=0' frameborder='0' allowfullscreen='')
@@ -43,6 +47,15 @@ export default {
     border-right: 16px solid $mtm-primary
     border-radius: 80px
     z-index: 99
+    .accents
+          &.left
+            top: 10%
+            left: 8%
+          &.right
+            top: 50%
+            right: 5%
+          img
+            max-width: 200px
     header
         width: 100%
         img.mtm
