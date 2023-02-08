@@ -45,7 +45,7 @@ class EventEntryController extends Controller
     public function store(Request $request)
     {
         //
-		// dd($request->input()['payload']);
+		dd($request);
         $entry = EventEntry::where('email', $request->input()['payload']['email'])->first();
         if(isset($entry)){
 			$entry->first_name = $request->input()['payload']['display_name'];

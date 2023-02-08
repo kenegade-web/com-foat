@@ -42,6 +42,7 @@ export const state = () => ({
         winLose: 0
     },
     entry: {
+        event_id: 'mobile_event',
         display_name: '',
         email: '',
         score: 0,
@@ -99,7 +100,7 @@ export const mutations = {
             state.win = false,
             state.freeze = false,
             state.showForm = true,
-            state.entry = {},
+            state.entry = { event_id: 'mobile_event' },
             state.timeRestart = false
         this.commit('setQuestions')
     },
