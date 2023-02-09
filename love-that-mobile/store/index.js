@@ -49,7 +49,8 @@ export const state = () => ({
         time: '',
         timeRaw: ''
     },
-    axiosLink: 'https://game-api.xcentercentral.com'
+    axiosLink: 'https://games.renegadecommunications.com/game-api/public'
+        // axiosLink: 'https://game-api.xcentercentral.com'
         // axiosLink: 'http://127.0.0.1:8000'
 })
 
@@ -113,7 +114,7 @@ export const mutations = {
 
     handleTimer(state, payload) {
         state.started ? (state.timerGo = !state.timerGo, state.timeRestart = true) : (state.timerGo = !state.timerGo, state.started = true)
-        state.entry.timeRaw = payload
+            // state.entry.timeRaw = payload
     },
 
     setQuestions(state) {
@@ -198,7 +199,6 @@ export const mutations = {
         state.entry.display_name = payload.display_name
         state.entry.email = payload.email
         state.showForm = false
-        this.dispatch('postScore', state.entry)
     },
     handleForm(state, payload) {
         state.entry.display_name = payload.display_name

@@ -13,7 +13,8 @@ export default {
   data() {
     return{
       timeStart: Object,
-      pauseTime: Number,
+      pauseTime: 0,
+      totalTime: 0,
       quizTimer: Object,
       minutes: '00',
       seconds: '00',
@@ -27,7 +28,7 @@ export default {
     },
     watch: {
       timerGo(val) {
-        this.payload.timeRaw = this.elapsedTime.total
+        this.payload.timeRaw = this.totalTime
         this.payload.time = this.minutes + ":"+ this.seconds +":"+ this.milliseconds
         val && this.timeRestart ? this.restartTime() :
           val ? this.goTime() : (this.stopTime(), this.$store.commit('setEntryTime', this.payload) )
@@ -58,7 +59,8 @@ export default {
       updateTime() {
         this.minutes = this.elapsedTime.minutes < 10 ? '0'+ this.elapsedTime.minutes : this.elapsedTime.minutes
         this.seconds = this.elapsedTime.seconds < 10 ? '0'+ this.elapsedTime.seconds : this.elapsedTime.seconds
-        this.milliseconds = this.elapsedTime.milliseconds < 10 ? '0'+ this.elapsedTime.milliseconds : this.elapsedTime.milliseconds
+        this.milliseconds = this.elapsedTime.milliseconds < 10 ? '0' + this.elapsedTime.milliseconds : this.elapsedTime.milliseconds
+        this.totalTime = this.elapsedTime.total
       },
       restartTime () {
         let v = new Date().getTime();
