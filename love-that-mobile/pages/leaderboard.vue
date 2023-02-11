@@ -53,8 +53,7 @@ export default {
     height: 100vh
     background: darken($mtm-white, 1%)
     header
-        height: 22%
-        margin-bottom: 0.5rem
+        height: 20%
         img.mtm
             height: 100%
         .accents
@@ -69,10 +68,12 @@ export default {
             img
                 max-width: 275px
     .modal
+        position: relative
         aspect-ratio: 16 / 9
         display: flex
         width: 80vw
-        height: 74%
+        min-width: 1100px
+        height: 75%
         background: transparentize($mtm-white, 0.025)
         border: 8px solid $mtm-primary
         border-left: 16px solid $mtm-primary
@@ -138,6 +139,23 @@ export default {
                     width: 15%
             .ltm-time
                     width: 20%
+        &:after
+            content: 'Play to earn your spot on the leaderboard!'
+            position: absolute
+            display: flex
+            justify-content: center
+            align-items: center
+            bottom: -6%
+            width: 80%
+            min-width: 900px
+            height: 10%
+            margin: 0 10%
+            color: white
+            letter-spacing: 3px
+            text-transform: uppercase
+            padding-top: 0.5rem
+            background: $mtm-purple
+            border-radius: 2rem
         & > div
             width: 100%
             height: 100%
