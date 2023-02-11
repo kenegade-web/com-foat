@@ -103,16 +103,21 @@ export default {
                     span:first-of-type
                             border-right: none
                             border-radius: 8px 0 0 8px
+                            margin-left: -1rem
+                            padding-left: 1rem
                 .ltm-score
                     span:first-of-type
                             border-right: none
                             border-left: none
+                            margin-left: -1rem
+                            padding-left: 1rem
                 .ltm-time
                     span:first-of-type
                             border-left: none
                             border-radius: 0 8px 8px 0
-                            margin-left: -1vh
-                            width: calc(100% + 1vh)
+                            margin-left: -1rem
+                            width: calc(100% + 1rem)
+                            padding-left: 0
             &:nth-child(2)
                 border-left: 2px solid lighten($mtm-primary, 44%)
             div
