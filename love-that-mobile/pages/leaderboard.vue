@@ -1,42 +1,32 @@
 <template lang='pug'>
 .leaderboard-page
     header
-        img.pt-4.mtm(src="img/ltm_logo_h.svg")
-        .accents.absolute.left
+        img.mtm(src="img/ltm_logo_h.svg")
+        .accents.left
             img(src="img/swirl-dots-heart.png")
-        .accents.absolute.right
+        .accents.right
             img(src="img/hearts-dots.png")
     .modal
-        .column.desk
-            div
-                span name
-                span(v-for='el in odd') {{ el.display_name }}
-            div
-                span score
-                span(v-for='el in odd') {{ el.score }}
-            div
-                span time
-                span(v-for='el in odd') {{ el.time }}
-        .column.desk
-            div
-                span name
-                span(v-for='el in even') {{ el.display_name }}
-            div
-                span score
-                span(v-for='el in even') {{ el.score }}
-            div
-                span time
-                span(v-for='el in even') {{ el.time }}
-        .column.mob
-            div
-                span name
-                span(v-for='el in leaderboard') {{ el.display_name }}
-            div
-                span score
-                span(v-for='el in leaderboard') {{ el.score }}
-            div
-                span time
-                span(v-for='el in leaderboard') {{ el.time }}
+        .column
+            .ltm-name
+                .title name
+                span(v-for='el in top15') {{ el.display_name }}
+            .ltm-score
+                .title score
+                span(v-for='el in top15') {{ el.score }}
+            .ltm-time
+                .title time
+                span(v-for='el in top15') {{ el.time }}
+        .column
+            .ltm-name
+                .title name
+                span(v-for='el in top30') {{ el.display_name }}
+            .ltm-score
+                .title score
+                span(v-for='el in top30') {{ el.score }}
+            .ltm-time
+                .title time
+                span(v-for='el in top30') {{ el.time }}
 </template>
 
 <script>
@@ -45,42 +35,44 @@ export default {
     mounted() { this.$store.dispatch('getLeaderboard') },
     computed: {
         ...mapGetters({}),
-        ...mapState(['leaderboard']),
-        odd() { return this.leaderboard.filter((_, i) => i % 2 === 0) },
-        even() { return this.leaderboard.filter((_, i) => i % 2 !== 0) }
+        ...mapState({ leaderboard: 'dummy' }),
+        // ...mapState(['leaderboard']),
+        top15() { return this.leaderboard.slice(0, 15) },
+        top30() { return this.leaderboard.slice(15, 30) }
     }
 }
 </script>
 
 <style lang='sass' scoped>
 .leaderboard-page
+    @include x-font-bold
     display: flex
-    justify-content: center
+    justify-content: flex-start
     align-items: center
     flex-flow: column
     height: 100vh
     background: darken($mtm-white, 1%)
     header
-        height: 150px
+        height: 22%
         margin-bottom: 0.5rem
         img.mtm
             height: 100%
         .accents
+            position: absolute
             z-index: 1
             &.left
-                top: 8%
-                left: 12%
+                top: 2%
+                left: 2%
             &.right
-                bottom: 10%
-                right: 5%
+                bottom: 2%
+                right: 2%
             img
-                max-width: 160px
+                max-width: 275px
     .modal
+        aspect-ratio: 16 / 9
         display: flex
-        width: 100%
-        max-width: 90vw
-        max-height: 90vh
-        min-height: 350px
+        width: 80vw
+        height: 74%
         background: transparentize($mtm-white, 0.025)
         border: 8px solid $mtm-primary
         border-left: 16px solid $mtm-primary
@@ -90,45 +82,57 @@ export default {
         .column
             display: flex
             padding: 1rem 1rem
+            .title
+                font-size: 2.65vh
+                text-transform: uppercase
+                padding: 0.1rem 0.5rem
+                font-weight: bold
+                color: $mtm-dark
+                background: none
             &:nth-child(1)
-                span
-                    &:nth-child(odd)
-                        background: darken($mtm-white, 2%)
-                    &:nth-child(1)
-                        font-size: 1.25rem
-                        font-weight: bold
-                        color: $mtm-dark
-                        background: none
-            &:nth-child(2)
-                span
-                    &:nth-child(even)
-                        background: darken($mtm-white, 2%)
-                    &:nth-child(1)
-                        font-size: 1.25rem
-                        font-weight: bold
-                        color: $mtm-dark
-                        background: none
+                div
+                    span:first-of-type
+                            font-size: 2.65vh
+                            text-transform: uppercase
+                            color: $x-red
+                            border: 6px solid
+                            padding-top: 1vh
+                            background: transparentize($x-yellow, 0.8)
+                            margin-bottom: 0.5rem
+                .ltm-name
+                    span:first-of-type
+                            border-right: none
+                            border-radius: 8px 0 0 8px
+                .ltm-score
+                    span:first-of-type
+                            border-right: none
+                            border-left: none
+                .ltm-time
+                    span:first-of-type
+                            border-left: none
+                            border-radius: 0 8px 8px 0
+                            margin-left: -1vh
+                            width: calc(100% + 1vh)
             &:nth-child(2)
                 border-left: 2px solid lighten($mtm-primary, 44%)
             div
                 width: 100%
                 span
                     display: block
+                    position: relative
                     width: 100%
-                    font-size: 1.05rem
+                    font-size: 2.4vh
                     font-weight: 500
                     color: $mtm-black
                     padding: 0.1rem 0.5rem
-        .mob
-            display: none
-            span
-                &:nth-child(odd)
-                    background: darken($mtm-white, 2%)
-                &:nth-child(1)
-                    font-size: 1.25rem
-                    font-weight: bold
+                    z-index: 2
                     color: $mtm-dark
-                    background: none
+            .ltm-name
+                    width: 65%
+            .ltm-score
+                    width: 15%
+            .ltm-time
+                    width: 20%
         & > div
             width: 100%
             height: 100%

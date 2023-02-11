@@ -1,0 +1,101 @@
+---
+- id: 1
+  display_name: Euell Hellmore
+  score: 8
+  time: "00:05:26"
+- id: 2
+  display_name: Waylan Caunce
+  score: 9
+  time: "00:22:38"
+- id: 3
+  display_name: Ansell Danels
+  score: 5
+  time: "00:16:40"
+- id: 4
+  display_name: Celia Bedell
+  score: 10
+  time: "01:44:53"
+- id: 5
+  display_name: Giulia Haselden
+  score: 10
+  time: "00:00:04"
+- id: 6
+  display_name: Dorena Cursey
+  score: 6
+  time: "01:27:51"
+- id: 7
+  display_name: Layney Joselson
+  score: 2
+  time: "01:19:02"
+- id: 8
+  display_name: Constantino Athowe
+  score: 7
+  time: "00:50:44"
+- id: 9
+  display_name: Finlay Robberts
+  score: 9
+  time: "00:58:31"
+- id: 10
+  display_name: Sophie Lamont
+  score: 2
+  time: "00:48:28"
+- id: 11
+  display_name: Bar Olliver
+  score: 1
+  time: "00:31:37"
+- id: 12
+  display_name: Sarette Hickenbottom
+  score: 9
+  time: "00:32:32"
+- id: 13
+  display_name: Veradis Drinkwater
+  score: 3
+  time: "00:13:19"
+- id: 14
+  display_name: Isabella Suermeier
+  score: 6
+  time: "00:39:49"
+- id: 15
+  display_name: Elianora Cockcroft
+  score: 5
+  time: "00:50:28"
+- id: 16
+  display_name: Celestyna Morecomb
+  score: 4
+  time: "00:01:12"
+- id: 17
+  display_name: Denis Stobo
+  score: 8
+  time: "00:47:05"
+- id: 18
+  display_name: Nat Dalbey
+  score: 7
+  time: "00:31:12"
+- id: 19
+  display_name: Noel Blaker
+  score: 1
+  time: "00:15:29"
+- id: 20
+  display_name: Bennett Hawgood
+  score: 1
+  time: "00:03:41"
+- id: 21
+  display_name: Randene Schaffel
+  score: 7
+  time: "01:37:30"
+- id: 22
+  display_name: Juana Massimi
+  score: 6
+  time: "01:14:07"
+- id: 23
+  display_name: Donaugh Sigert
+  score: 1
+  time: "01:12:14"
+- id: 24
+  display_name: Paddie Borghese
+  score: 9
+  time: "00:48:57"
+- id: 25
+  display_name: Oralle Totton
+  score: 3
+  time: "00:09:39"
