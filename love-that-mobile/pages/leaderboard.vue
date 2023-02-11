@@ -150,10 +150,11 @@ export default {
             min-width: 900px
             height: 10%
             margin: 0 10%
+            font-size: 3.2vh
             color: white
             letter-spacing: 3px
             text-transform: uppercase
-            padding-top: 0.5rem
+            padding-top: 1vh
             background: $mtm-purple
             border-radius: 2rem
         & > div
