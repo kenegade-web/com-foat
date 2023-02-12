@@ -1,4 +1,5 @@
 import data from '@/content/index.yml'
+import dummy from '@/content/dummy.yml'
 export const state = () => ({
     data,
     view: 'intro',
@@ -49,9 +50,10 @@ export const state = () => ({
         time: '',
         timeRaw: ''
     },
-    axiosLink: 'https://games.renegadecommunications.com/game-api/public'
+    axiosLink: 'https://games.renegadecommunications.com/game-api/public',
         // axiosLink: 'https://game-api.xcentercentral.com'
         // axiosLink: 'http://127.0.0.1:8000'
+    dummy
 })
 
 export const getters = {
