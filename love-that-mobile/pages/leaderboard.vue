@@ -32,7 +32,13 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    mounted() { this.$store.dispatch('getLeaderboard') },
+  mounted() {
+    this.$store.dispatch('getLeaderboard')
+    setInterval(() => {
+      this.$store.dispatch('getLeaderboard')
+      console.log('updated leaderboard')
+    }, 30000)
+  },
     computed: {
         ...mapGetters({}),
         // ...mapState({ leaderboard: 'dummy' }),
@@ -160,6 +166,7 @@ export default {
             padding-top: 1vh
             background: $mtm-purple
             border-radius: 2rem
+            z-index: 1
         & > div
             width: 100%
             height: 100%
