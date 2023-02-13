@@ -116,11 +116,15 @@ export const mutations = {
         state.animate = val
     },
 
-    handleTimer(state, payload) {
-        state.started ? (state.timerGo = !state.timerGo, state.timeRestart = true) : (state.timerGo = !state.timerGo, state.started = true)
-            // state.entry.timeRaw = payload
+    handleTimer(state) {
+        state.started ? (state.timerGo = !state.timerGo, state.timeRestart = true) : setTimeout(() => {
+            this.commit('timerFirstGo')
+        }, 3000);
+        // state.entry.timeRaw = payload
     },
-
+    timerFirstGo(state) {
+        state.timerGo = !state.timerGo, state.started = true
+    },
     setQuestions(state) {
         let getRandom = () => [...Array(2).keys()].map(i => i).sort(() => Math.random() - 0.5)
         let arr1 = []

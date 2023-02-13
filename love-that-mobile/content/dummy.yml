@@ -1,101 +1,161 @@
 ---
-- id: 1
-  display_name: Euell Hellmore
-  score: 8
-  time: "00:05:26"
-- id: 2
-  display_name: Waylan Caunce
-  score: 9
-  time: "00:22:38"
-- id: 3
-  display_name: Ansell Danels
-  score: 5
-  time: "00:16:40"
-- id: 4
-  display_name: Celia Bedell
-  score: 10
-  time: "01:44:53"
 - id: 5
-  display_name: Giulia Haselden
+  event_id: mobile_event
+  display_name: PX team
+  email: jacky_yang@comcast.com
   score: 10
-  time: "00:00:04"
-- id: 6
-  display_name: Dorena Cursey
-  score: 6
-  time: "01:27:51"
-- id: 7
-  display_name: Layney Joselson
-  score: 2
-  time: "01:19:02"
-- id: 8
-  display_name: Constantino Athowe
-  score: 7
-  time: "00:50:44"
-- id: 9
-  display_name: Finlay Robberts
-  score: 9
-  time: "00:58:31"
-- id: 10
-  display_name: Sophie Lamont
-  score: 2
-  time: "00:48:28"
-- id: 11
-  display_name: Bar Olliver
-  score: 1
-  time: "00:31:37"
-- id: 12
-  display_name: Sarette Hickenbottom
-  score: 9
-  time: "00:32:32"
-- id: 13
-  display_name: Veradis Drinkwater
-  score: 3
-  time: "00:13:19"
-- id: 14
-  display_name: Isabella Suermeier
-  score: 6
-  time: "00:39:49"
+  time: 00:41:81
+  timeRaw: 41816
+  created_at: '2023-02-10T15:52:21.000000Z'
+  updated_at: '2023-02-10T16:30:39.000000Z'
+  rowNum: 1
+- id: 2
+  event_id: mobile_event
+  display_name: Teresa
+  email: teresa_blescia@comcast.com
+  score: 10
+  time: '00:53:03'
+  timeRaw: 53032
+  created_at: '2023-02-10T15:06:52.000000Z'
+  updated_at: '2023-02-13T19:01:14.000000Z'
+  rowNum: 2
 - id: 15
-  display_name: Elianora Cockcroft
-  score: 5
-  time: "00:50:28"
-- id: 16
-  display_name: Celestyna Morecomb
-  score: 4
-  time: "00:01:12"
-- id: 17
-  display_name: Denis Stobo
-  score: 8
-  time: "00:47:05"
-- id: 18
-  display_name: Nat Dalbey
-  score: 7
-  time: "00:31:12"
-- id: 19
-  display_name: Noel Blaker
-  score: 1
-  time: "00:15:29"
-- id: 20
-  display_name: Bennett Hawgood
-  score: 1
-  time: "00:03:41"
-- id: 21
-  display_name: Randene Schaffel
-  score: 7
-  time: "01:37:30"
-- id: 22
-  display_name: Juana Massimi
-  score: 6
-  time: "01:14:07"
-- id: 23
-  display_name: Donaugh Sigert
-  score: 1
-  time: "01:12:14"
-- id: 24
-  display_name: Paddie Borghese
+  event_id: mobile_event
+  display_name: Mike F
+  email: michael_janove@comcast.com
+  score: 10
+  time: '01:04:41'
+  timeRaw: 62455
+  created_at: '2023-02-13T20:33:02.000000Z'
+  updated_at: '2023-02-13T20:33:02.000000Z'
+  rowNum: 3
+- id: 14
+  event_id: mobile_event
+  display_name: Winner
+  email: W@w.com
+  score: 10
+  time: 02:07:72
+  timeRaw: 127724
+  created_at: '2023-02-13T18:48:19.000000Z'
+  updated_at: '2023-02-13T18:48:19.000000Z'
+  rowNum: 4
+- id: 8
+  event_id: mobile_event
+  display_name: Testo
+  email: testo@comcast.com
+  score: 10
+  time: '02:28:35'
+  timeRaw: 239011
+  created_at: '2023-02-13T17:13:59.000000Z'
+  updated_at: '2023-02-13T17:13:59.000000Z'
+  rowNum: 5
+- id: 7
+  event_id: mobile_event
+  display_name: test
+  email: test@comcast.com
+  score: 10
+  time: 05:35:67
+  timeRaw: 535067
+  created_at: '2023-02-10T19:36:13.000000Z'
+  updated_at: '2023-02-10T19:36:13.000000Z'
+  rowNum: 6
+- id: 1
+  event_id: mobile_event
+  display_name: Ken
+  email: ken@tere.com
   score: 9
-  time: "00:48:57"
-- id: 25
-  display_name: Oralle Totton
+  time: 00:40:84
+  timeRaw: 40841
+  created_at: '2023-02-09T16:07:17.000000Z'
+  updated_at: '2023-02-09T16:09:03.000000Z'
+  rowNum: 7
+- id: 3
+  event_id: mobile_event
+  display_name: CToal
+  email: Chris_toal@cable.comcast.com
+  score: 9
+  time: '00:57:17'
+  timeRaw: 57173
+  created_at: '2023-02-10T15:07:41.000000Z'
+  updated_at: '2023-02-13T22:04:34.000000Z'
+  rowNum: 8
+- id: 13
+  event_id: mobile_event
+  display_name: Jeff
+  email: jeffrey_Chin@comcast.com
+  score: 9
+  time: '01:18:00'
+  timeRaw: 78001
+  created_at: '2023-02-13T18:34:02.000000Z'
+  updated_at: '2023-02-13T18:34:02.000000Z'
+  rowNum: 9
+- id: 4
+  event_id: mobile_event
+  display_name: JAG
+  email: jg@comcast.com
+  score: 9
+  time: '01:22:31'
+  timeRaw: 122031
+  created_at: '2023-02-10T15:36:33.000000Z'
+  updated_at: '2023-02-10T15:36:33.000000Z'
+  rowNum: 10
+- id: 12
+  event_id: mobile_event
+  display_name: Jae
+  email: jae_sim@cable.comcast.com
+  score: 8
+  time: '01:02:05'
+  timeRaw: 62050
+  created_at: '2023-02-13T18:20:20.000000Z'
+  updated_at: '2023-02-13T18:20:20.000000Z'
+  rowNum: 11
+- id: 6
+  event_id: mobile_event
+  display_name: Shell
+  email: S@d.com
+  score: 8
+  time: 05:07:84
+  timeRaw: 507804
+  created_at: '2023-02-10T18:38:03.000000Z'
+  updated_at: '2023-02-10T18:38:03.000000Z'
+  rowNum: 12
+- id: 16
+  event_id: mobile_event
+  display_name: Jimbo
+  email: jimmy@comcast.com
+  score: 4
+  time: '05:02:41'
+  timeRaw: 788888
+  created_at: '2023-02-13T20:33:02.000000Z'
+  updated_at: '2023-02-13T20:33:02.000000Z'
+  rowNum: 13
+- id: 11
+  event_id: mobile_event
+  display_name: tesg 2
+  email: teshjohn1@comcast.com
   score: 3
-  time: "00:09:39"
+  time: '00:41:04'
+  timeRaw: 41004
+  created_at: '2023-02-13T17:29:04.000000Z'
+  updated_at: '2023-02-13T17:29:04.000000Z'
+  rowNum: 14
+- id: 17
+  event_id: mobile_event
+  display_name: Pete Y
+  email: pete@comcast.com
+  score: 3
+  time: 01:02:61
+  timeRaw: 62417
+  created_at: '2023-02-13T20:33:02.000000Z'
+  updated_at: '2023-02-13T20:33:02.000000Z'
+  rowNum: 15
+- id: 9
+  event_id: mobile_event
+  display_name: tesg
+  email: teshjohn@comcast.com
+  score: 0
+  time: '00:39:04'
+  timeRaw: 39004
+  created_at: '2023-02-13T17:29:04.000000Z'
+  updated_at: '2023-02-13T17:29:04.000000Z'
+  rowNum: 16

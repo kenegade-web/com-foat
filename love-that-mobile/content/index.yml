@@ -34,7 +34,7 @@ questions:
         - By the Gig & 10 Gig
         - By the Gig & 100 Gig
       correct: 1
-      response: Xfinity Mobile gives customers the ability to create the best mobile plan to fit their needs with By the Gig options of shared mobile data or Unlimited data options, which include Intro, Plus, and Premium..
+      response: Xfinity Mobile gives customers the ability to create the best mobile plan to fit their needs with By the Gig options of shared mobile data or Unlimited data options, which include Intro, Plus, and Premium.
   category-2:
     - category: Xfinity Mobile Plan
       text: The three tiers of Unlimited data available are Unlimited Intro, Unlimited Plus, and Unlimited Premium.
@@ -118,7 +118,7 @@ questions:
 results:
   win:
     title: Perfect Score!
-    copy: "You got a perfect score! You’re now entered to up to 150 Xchange Points! Thanks for playing, and don’t forget to Share the Love for Xfinity Mobile. "
+    copy: "You got a perfect score! You’re now entered to win up to 150 Xchange Points! Thanks for playing, and don’t forget to Share the Love for Xfinity Mobile."
     button: I'M ALL SET
   lose:
     title: You Moved That Mobile!

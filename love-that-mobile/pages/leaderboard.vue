@@ -8,6 +8,9 @@
             img(src="img/hearts-dots.png")
     .modal
         .column
+            .ltm-rank
+                .rank &nbsp;
+                span(v-for='el in top15') {{ el.rowNum }}
             .ltm-name
                 .title name
                 span(v-for='el in top15') {{ el.display_name }}
@@ -18,6 +21,9 @@
                 .title time
                 span(v-for='el in top15') {{ el.time }}
         .column
+            .ltm-rank
+                .rank &nbsp;
+                span(v-for='el in top30') {{ el.rowNum }}
             .ltm-name
                 .title name
                 span(v-for='el in top30') {{ el.display_name }}
@@ -36,7 +42,6 @@ export default {
     this.$store.dispatch('getLeaderboard')
     setInterval(() => {
       this.$store.dispatch('getLeaderboard')
-      console.log('updated leaderboard')
     }, 30000)
   },
     computed: {
@@ -86,9 +91,18 @@ export default {
         border-right: 16px solid $mtm-primary
         border-radius: 80px
         padding: 0.5rem 1rem
+        z-index: 1
         .column
             display: flex
             padding: 1rem 1rem
+
+            .rank
+                font-size: 2.65vh
+                // text-transform: uppercase
+                padding: 0.1rem 0.5rem
+                font-weight: bold
+                color: $mtm-dark
+                background: none
             .title
                 font-size: 2.65vh
                 text-transform: uppercase
@@ -106,10 +120,18 @@ export default {
                             padding-top: 1vh
                             background: $x-purple
                             margin-bottom: 0.5rem
+                .ltm-rank
+                    text-align: center
+                    span:first-of-type
+                            border-right: 2px
+                            border-radius: 8px 0 0 8px
+                            margin-right: -1px
+                            // padding-left: 1rem
                 .ltm-name
                     span:first-of-type
-                            border-right: none
-                            border-radius: 8px 0 0 8px
+                            border-right: 1px
+                            border-right: 1px
+                            // border-radius: 8px 0 0 8px
                             // margin-left: -1rem
                             // padding-left: 1rem
                 .ltm-score
@@ -141,6 +163,10 @@ export default {
                     border-bottom: 1px solid $mtm-gray
                     z-index: 2
                     color: $mtm-dark
+            .ltm-rank
+                    width: 3vw
+                    span
+                      color: #4e4e4e
             .ltm-name
                     width: 65%
             .ltm-score
