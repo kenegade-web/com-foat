@@ -21,7 +21,7 @@
             div.bg-white.rounded-2xl.shadow.py-8.pr-4
                 p You Could Be a Winner!
                 ul.font-normal.list-disc.text-2xl.text-left
-                  li.ml-10.mb-4 Play the <strong>Love That Mobile</strong> game for a chance to win 50 Xchange points
+                  li.ml-10.mb-4 Play the <strong>Love That Mobile</strong> game for a chance to win <strong>50 Xchange points</strong>
                   li.ml-10 Answer all the questions correctly to be entered for a chance to win <strong>150 Xchange points</strong>!
             ModulesForm
         section.flex(v-else)

@@ -35,8 +35,8 @@ export default {
     mounted() { this.$store.dispatch('getLeaderboard') },
     computed: {
         ...mapGetters({}),
-        ...mapState({ leaderboard: 'dummy' }),
-        // ...mapState(['leaderboard']),
+        // ...mapState({ leaderboard: 'dummy' }),
+        ...mapState(['leaderboard']),
         top15() { return this.leaderboard.slice(0, 15) },
         top30() { return this.leaderboard.slice(15, 30) }
     }
@@ -95,24 +95,26 @@ export default {
                     span:first-of-type
                             font-size: 2.65vh
                             text-transform: uppercase
-                            color: $x-red
-                            border: 6px solid
+                            color: white
+                            border: 1px solid
                             padding-top: 1vh
-                            background: transparentize($x-yellow, 0.8)
+                            background: $x-purple
                             margin-bottom: 0.5rem
                 .ltm-name
                     span:first-of-type
                             border-right: none
                             border-radius: 8px 0 0 8px
-                            margin-left: -1rem
-                            padding-left: 1rem
+                            // margin-left: -1rem
+                            // padding-left: 1rem
                 .ltm-score
+                    text-align: center
                     span:first-of-type
                             border-right: none
                             border-left: none
-                            margin-left: -1rem
-                            padding-left: 1rem
+                            // margin-left: -1rem
+                            // padding-left: 1rem
                 .ltm-time
+                    text-align: right
                     span:first-of-type
                             border-left: none
                             border-radius: 0 8px 8px 0
@@ -127,10 +129,10 @@ export default {
                     display: block
                     position: relative
                     width: 100%
-                    font-size: 2.4vh
+                    font-size: 2.2vh
                     font-weight: 500
-                    color: $mtm-black
-                    padding: 0.1rem 0.5rem
+                    padding: 0.3rem 0.5rem 0
+                    border-bottom: 1px solid $mtm-gray
                     z-index: 2
                     color: $mtm-dark
             .ltm-name
@@ -138,6 +140,7 @@ export default {
             .ltm-score
                     width: 15%
             .ltm-time
+                    text-align: right
                     width: 20%
         &:after
             content: 'Play to earn your spot on the leaderboard!'
@@ -166,6 +169,6 @@ export default {
         .modal
             .desk
                 display: none
-            .mob 
+            .mob
                 display: flex
 </style>

@@ -51,8 +51,8 @@ export const state = () => ({
         timeRaw: ''
     },
     axiosLink: 'https://games.renegadecommunications.com/game-api/public',
-        // axiosLink: 'https://game-api.xcentercentral.com'
-        // axiosLink: 'http://127.0.0.1:8000'
+    // axiosLink: 'https://game-api.xcentercentral.com'
+    // axiosLink: 'http://127.0.0.1:8000'
     dummy
 })
 
@@ -101,8 +101,10 @@ export const mutations = {
             state.categoryCorrect = [],
             state.end = false,
             state.win = false,
+            state.timerGo = false,
             state.freeze = false,
             state.showForm = true,
+            state.started = false,
             state.entry = { event_id: 'mobile_event' },
             state.timeRestart = false
         this.commit('setQuestions')
