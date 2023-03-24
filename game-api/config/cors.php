@@ -15,11 +15,11 @@ return [
     |
     */
 
-    'paths' => ['api/*', 'sanctum/csrf-cookie', 'game-api/public/leaderboard', 'leaderboard','api/event-leaderboard', 'token'],
+    'paths' => ['api/*', 'sanctum/csrf-cookie', 'game-api/public/leaderboard', 'leaderboard','/api/event-leaderboard', 'token'],
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => ['*.xcentercentral.com'],
+    'allowed_origins' => ['games.xcentercentral.com'],
 
     'allowed_origins_patterns' => [],
 
