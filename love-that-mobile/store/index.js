@@ -241,7 +241,7 @@ export const actions = {
     getLeaderboard({ commit, state }) {
         // this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
         // .then(() => {
-        this.$axios.get(state.axiosLink + '/event-leaderboard')
+        this.$axios.get(state.axiosLink + '/api/event-leaderboard')
             .then(res => {
                 console.log(res.data)
                 commit('setLeaderboard', res.data)
