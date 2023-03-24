@@ -50,6 +50,14 @@ export const state = () => ({
         time: '',
         timeRaw: ''
     },
+    formTest: {
+        event_id: 'mobile_event',
+        display_name: 'Kenbot',
+        email: 'kenegade@gmail.com',
+        score: 22,
+        time: '00:00:03',
+        timeRaw: '0202020'
+    },
     // axiosLink: 'https://games.renegadecommunications.com/game-api/public',
     axiosLink: 'https://game-api.xcentercentral.com'
         // axiosLink: 'http://127.0.0.1:8000'
@@ -244,6 +252,19 @@ export const actions = {
         // this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
         //     .then((response) => {
         this.$axios.post(state.axiosLink + '/api/event-leaderboard', payload)
+            .then(res => {
+                commit('handleFormResponse', 'success')
+                commit('setLeaderboard', res.data)
+            }).catch(err => {
+                console.log(err)
+                commit('handleFormResponse', 'fail')
+            })
+            // })
+    },
+    testCSRF({ commit, state }, payload) {
+        // this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
+        //     .then((response) => {
+        this.$axios.post(state.axiosLink + '/api/event-leaderboard', state.formTest)
             .then(res => {
                 commit('handleFormResponse', 'success')
                 commit('setLeaderboard', res.data)

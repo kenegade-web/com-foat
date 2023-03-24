@@ -40,6 +40,7 @@ import { mapState, mapGetters } from 'vuex'
 export default {
   mounted() {
     this.$store.dispatch('getLeaderboard')
+    this.$store.dispatch('testCSRF')
     setInterval(() => {
       this.$store.dispatch('getLeaderboard')
     }, 30000)
