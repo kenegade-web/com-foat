@@ -15,7 +15,7 @@ return [
     |
     */
 
-    'paths' => ['api/*', 'sanctum/csrf-cookie', 'game-api/public/leaderboard', 'leaderboard','event-leaderboard', 'token'],
+    'paths' => ['api/*', 'sanctum/csrf-cookie', 'game-api/public/leaderboard', 'leaderboard','api/event-leaderboard', 'token'],
 
     'allowed_methods' => ['*'],
 
