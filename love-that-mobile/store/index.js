@@ -50,10 +50,9 @@ export const state = () => ({
         time: '',
         timeRaw: ''
     },
-    axiosLink: 'https://games.renegadecommunications.com/game-api/public',
-    // axiosLink: 'https://game-api.xcentercentral.com'
-    // axiosLink: 'http://127.0.0.1:8000'
-    dummy
+    // axiosLink: 'https://games.renegadecommunications.com/game-api/public',
+    axiosLink: 'https://game-api.xcentercentral.com'
+        // axiosLink: 'http://127.0.0.1:8000'
 })
 
 export const getters = {
@@ -204,8 +203,8 @@ export const mutations = {
         this.commit('GA_STARTENDDATAPUSH', 'end')
     },
     GA_STARTENDDATAPUSH(state, val) {
-        val == 'start' ? window.dataLayer.push(state.gaStart) : window.dataLayer.push(state.gaResult)
-            // console.log(val === 'end' && state.gaResult)
+        // val == 'start' ? window.dataLayer.push(state.gaStart) : window.dataLayer.push(state.gaResult)
+        // console.log(val === 'end' && state.gaResult)
     },
     setLeaderboard(state, payload) {
         state.leaderboard = payload
@@ -244,7 +243,7 @@ export const actions = {
     postScore({ commit, state }, payload) {
         // this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
         //     .then((response) => {
-        this.$axios.post(state.axiosLink + '/event-leaderboard', payload)
+        this.$axios.post(state.axiosLink + '/api/event-leaderboard', payload)
             .then(res => {
                 commit('handleFormResponse', 'success')
                 commit('setLeaderboard', res.data)
