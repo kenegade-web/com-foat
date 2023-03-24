@@ -105,7 +105,14 @@ export const mutations = {
             state.freeze = false,
             state.showForm = true,
             state.started = false,
-            state.entry = { event_id: 'mobile_event' },
+            state.entry = {
+                event_id: 'mobile_event',
+                display_name: '',
+                email: '',
+                score: 0,
+                time: '',
+                timeRaw: ''
+            },
             state.timeRestart = false
         this.commit('setQuestions')
     },

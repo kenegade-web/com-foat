@@ -69,12 +69,12 @@ questions:
       text: Xfinity Mobile's network includes ____ secure WiFi hotspots.
       options:
         -
-        - 20 Million
+        - 22 Million
         - 20,000
         - 200
         - 50
       correct: 1
-      response: Xfinity Mobile customers can automatically connected to 20 million secure Xfinity WiFi hotspots nationwide to save money on data.
+      response: Xfinity Mobile customers can automatically connected to 22 million secure Xfinity WiFi hotspots nationwide to save money on data.
   category-4:
     - category: Competition
       text: Xfinity Mobile's advertised cost for two lines of Unlimited Intro is lower than ____.
