@@ -239,14 +239,11 @@ export const actions = {
         commit('GA_DATAPUSH')
     },
     getLeaderboard({ commit, state }) {
-        this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
-            .then(() => {
-                this.$axios.get(state.axiosLink + '/api/event-leaderboard')
-                    .then(res => {
-                        console.log(res.data)
-                        commit('setLeaderboard', res.data)
-                    }).catch(err => console.log(err))
-            })
+        this.$axios.get(state.axiosLink + '/api/event-leaderboard')
+            .then(res => {
+                console.log(res.data)
+                commit('setLeaderboard', res.data)
+            }).catch(err => console.log(err))
     },
     postScore({ commit, state }, payload) {
         // this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
@@ -262,17 +259,17 @@ export const actions = {
             // })
     },
     testCSRF({ commit, state }, payload) {
-        // this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
-        //     .then((response) => {
-        this.$axios.post(state.axiosLink + '/api/event-leaderboard', state.formTest)
-            .then(res => {
-                commit('handleFormResponse', 'success')
-                commit('setLeaderboard', res.data)
-            }).catch(err => {
-                console.log(err)
-                commit('handleFormResponse', 'fail')
+        this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
+            .then((response) => {
+                this.$axios.post(state.axiosLink + '/api/event-leaderboard', state.formTest)
+                    .then(res => {
+                        commit('handleFormResponse', 'success')
+                        commit('setLeaderboard', res.data)
+                    }).catch(err => {
+                        console.log(err)
+                        commit('handleFormResponse', 'fail')
+                    })
             })
-            // })
     }
 
 }
