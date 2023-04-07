@@ -2,7 +2,7 @@
 .main-screen
     header
     section
-        p {{ msg }}
+        ModulesIntro(v-if='view === "intro"')
     footer
 </template>
 
@@ -12,7 +12,10 @@ import { animations } from '../assets/gsap'
 
 export default {
     mixins: [animations],
-    computed: { ...mapGetters({}), ...mapState(['msg']) },
+    computed: { ...mapGetters({}), ...mapState(['view']) },
+    mounted() {
+            this.$store.commit('setQuestions')
+    },
     watch: {
         play(val) {
             if (val) { }

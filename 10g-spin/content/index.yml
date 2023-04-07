@@ -1,126 +1,152 @@
 categories:
   -
-  - Xfinity Mobile Plan
-  - Hotspots & Data
-  - Competition
-  - XM Extras
-  - True or False
+  - Incredible Reliability
+  - XFINITY 10G Network
+  - Fastest Speeds
+  - Entertainement & Gaming
 intro:
-  button: Lets Go!
-  howto:
-    copy:
-      - ANSWER QUESTIONS from 5 categories
-      - ANSWER 3 QUESTIONS to complete each level
-      - GET A PERFECT SCORE to unlock the Best Kept Secret in Wireless
-    button: LET'S GO!
+  header: The Xfinity 10G Network Presents
+  button: Get Started!
+  copy: Show off how much you know about the latest breakthrough in the evolution of connectivity – the Xfinity 10G Network <br> Answer 8 or more correctly for a chance to win.
+howto:
+  copy:
+    - Play Xfinity 10G Spin for a chance to win a $10 gift card of your choice
+    - Get the most right in the shortest time to earn the top spot on the Wall of Fame
+  form:
+    labels:
+      name: Name to display on Wall of Fame
+      email: Comcast Employee Email
+      emailSmall: Work email only, please
+      ntid: Comcast NTID
+    button: SUBMIT
+    disclaimer: All active, full-time and part-time employees of Comcast Cable and Comcast Corporation in the United States are eligible to participate. Contractors, international employees and employees of NBCUniversal and Comcast-Spectacor are not eligible.
+    confirmation:
+      header: You're Good to Go
+      button: SPIN IT
 questions:
-  category-1:
-    - category: General
-      text: What milestone number of Xfinity Mobile customer lines did we recently celebrate in Q4 2022?
+    - question-1:
+      category: Incredible Reliability
+      text: Launching later this year, Storm-Ready WiFi will mean customers can stay connected and secure even when _______.
       options:
         -
-        - 2 Million Lines
-        - 3 Million Lines
-        - 5 Million Lines
-        - 7 Million Lines
+        - A pet knocks over the Gateway
+        - Grandma comes to visit
+        - Kids are fighting over the remote
+        - The power goes out
+      correct: 4
+      response: Storm-Ready WiFi will mean customers can stay connected and secure even when the power goes out (and when Grandma comes to visit too).
+    - question-2:
+      category: Incredible Reliability
+      text: Please provide the best answer. With wall-to-wall WiFi, only Xfinity guarantees to keep every _______ connected in every room of your home.
+      options:
+        -
+        - Cell phone/ tablet
+        - Computer
+        - Device
+        - Smart home device
       correct: 3
-      response: Xfinity Mobile recently hit five million residential lines in only five years. This makes Xfinity Mobile one of the fastest-growing mobile networks in the country.
-    - category: Xfinity Mobile Plan
-      text: What are Xfinity Mobile’s two primary data options?
+      response: With wall-to-wall WiFi, only Xfinity guarantees to keep every device (computer, phone, TV, you name it) connected in every room of your home.
+    - question-3:
+      category: Incredible Reliability
+      text: An always strong connection when gaming, streaming, or making video calls, even when using multiple devices, is example of ___________.
       options:
         -
-        - By the Gig & Unlimited
-        - Unlimited & 10 Gig
-        - By the Gig & 10 Gig
-        - By the Gig & 100 Gig
-      correct: 1
-      response: Xfinity Mobile gives customers the ability to create the best mobile plan to fit their needs with By the Gig options of shared mobile data or Unlimited data options, which include Intro, Plus, and Premium.
-  category-2:
-    - category: Xfinity Mobile Plan
-      text: The three tiers of Unlimited data available are Unlimited Intro, Unlimited Plus, and Unlimited Premium.
+        - Fastest In and Out of Home
+        - Incredible Reliability
+        - Seamless Streaming
+        - Ultra Fast Speed
+      correct: 2
+      response: The Incredible Reliability of the Xfinity 10G Network means the connection on video calls, live streams, and more will always remain strong.
+    - question-4:
+      category: Fastest Speeds
+      text: The Xfinity 10G Network delivers ultra fast speeds in and out of home that are faster than _______.
       options:
         -
-        - True
-        - False
-      correct: 1
-      response: Unlimited Plus and Unlimited Premium tiers include HD video streaming and more data at faster speeds, providing even more value and flexibility to create the right mobile plan for your lifestyle.
-    - category: Xfinity Mobile Plan
-      text: How often can a customer switch the data options in their Xfinity Mobile plan?
+        - AT&T Fiber
+        - Verizon Fios
+        - T-Mobile 5G Home Internet
+        - All of the Above
+      correct: 4
+      response: Rely on the Xfinity 10G Network for a faster connection than AT&T Fiber, Verizon Fios, or T-Mobile 5G Home Internet can deliver – in and out of the home.
+    - question-5:
+      category: Fastest Speeds
+      text: We have more tools than any provider to connect people, anywhere, including more than _______ million wireless hotspots nationwide, powered by Xfinity 10G.
       options:
         -
-        - Annually
-        - On the end of a Billing Cycle
-        - Anytime
-        - Anytime for Unlimited Plans Only
-      correct: 3
-      response: Xfinity makes it easy for customers to change data options - anytime!
-  category-3:
-    - category: Xfinity Mobile Plan
-      text: One line of Unlimited data is available for as low as ____ when you have two or more lines.
-      options:
-        -
-        - $30 per month
-        - $35 per month
-        - $45 per month
-        - $50 per month
-      correct: 1
-      response: The data you need at a price you'll love. One line of Unlimited data is available for as low as $30/mo when you have two or more lines.
-    - category: Hotspots & Data
-      text: Xfinity Mobile's network includes ____ secure WiFi hotspots.
-      options:
-        -
+        - 100
+        - 500,000
+        - 10 Million
         - 22 Million
-        - 20,000
-        - 200
-        - 50
-      correct: 1
-      response: Xfinity Mobile customers can automatically connected to 22 million secure Xfinity WiFi hotspots nationwide to save money on data.
-  category-4:
-    - category: Competition
-      text: Xfinity Mobile's advertised cost for two lines of Unlimited Intro is lower than ____.
+
+      correct: 4
+      response: With the Xfinity 10G Network and more than 22 Million WiFi hotspots for faster speeds everywhere, customers get the Fastest Internet In and Out of Home.
+    - question-6:
+      category: XFINITY 10G Network
+      text: The Xfinity 10G Network is the new brand for our ________ network.
       options:
         -
-        - Only Verizon
-        - Only AT&T
-        - AT&T, Verizon & T-Mobile
-        - AT&T, T-Mobile & Comcast
+        - 10 Gig
+        - Internet service
+        - Next-generation
+        - Mobile
       correct: 3
-      response: Save hundreds a year over T-Mobile, AT&T, and Verizon with the best price for two lines of Unlimited.
-    - category: Competition
-      text: Which competitor offers the option to bundle internet, mobile, entertainment, and home security in one plan, like Xfinity?
+      response: The Xfinity 10G Network is the brand for our next-generation network.
+    - question-7:
+      category: XFINITY 10G Network
+      text: What are some of the key benefits that the Xfinity 10G Network delivers?
       options:
         -
-        - AT&T
-        - Verizon
-        - T-Mobile
-        - None of the above
+        - Fastest internet
+        - Consistent, reliable performance
+        - Best entertainment & gaming experience
+        - All of the Above
+      correct: 3
+      response: The Xfinity 10G Network is more than speed. The Xfinity 10G Network is a holistic combination of reliability, security, power, resilience, innovation, and speed.
+    - question-8:
+      category: XFINITY 10G Network
+      text: Project Genesis network enhancements are a key driver for the Xfinity 10G Network rebrand. As of April 2023, how many homes and businesses have access to Genesis network speeds, improved capacity, and reliability?
+      options:
+        -
+        - 5 Million
+        - 11 Million
+        - 30 Million
+        - 60 Million
+      correct: 2
+      response: Project Genesis, a multi-year network evolution project to bring faster download and upload speeds to customers and make our network even smarter and more reliable, is a key reason why we are well-positioned to rebrand our network.
+    - question-9:
+      category: Entertainment & Gaming
+      text: An uninterrupted experience on apps like Xumo, Peacock, Netflix, Prime Video, and more, via the Xfinity 10G Network is an example ________.
+      options:
+        -
+        - Fastest In and Out of Home
+        - Incredible Reliability
+        - Seamless Streaming
+        - Ultra Fast Speed
+      correct: 3
+      response: Entertainment buffs can Seamlessly Stream live TV, sports, movies, and more with crystal clear quality, thanks to the Xfinity 10G Network.
+    - question-10:
+      category: Entertainment & Gaming
+      text: The extra capacity and low latency of the Xfinity 10G Network creates a faster, more reliable network, which is especially important for streaming in 4K and _________.
+      options:
+        -
+        - Blogging
+        - Online shopping
+        - Web design
+        - Gaming
       correct: 4
-      response: No competitor offers the option to bundle internet, mobile, entertainment, and home security in one plan, like Xfinity.
-  category-5:
-    - category: True or False
-      text: You can mix shared and unlimited data plans with Xfinity.
-      options:
-        -
-        - True
-        - False
-      correct: 1
-      response: Xfinity offers the freedom to mix and match data plans, and the ability to change your plan at any time.
-    - category: XMPP
-      text: Customers who enroll in the Xfinity Mobile Protection Plan can protect their mobile device or tablet for as low as $___ per day.
-      options:
-        -
-        - $1.00
-        - $5.00
-        - $0.50
-        - $0.23
-      correct: 4
-      response: With XMPP, customers can now save hundreds on device repairs and enjoy peace of mind at a low monthly cost – just $0.23 per day.
+      response: The Xfinity 10G Network is built for streaming and gaming on multiple devices, even streaming in 4K.
 results:
   win:
     title: Perfect Score!
+    copy: "That’s some next-gen knowledge! You’re entered to win a $10 gift card of your choice. Thanks for playing."
+    button: I'M ALL SET
+  middle:
+    titleA: You Scored
+    titleB: out of 10
     copy: "You got a perfect score! You’re now entered to win up to 150 Xchange Points! Thanks for playing, and don’t forget to Share the Love for Xfinity Mobile."
     button: I'M ALL SET
   lose:
-    title: You Moved That Mobile!
-    copy: You’re entered to win! Thanks for playing Love That Mobile and being a vital member of the Xfinity team.
+    titleA: You Scored
+    titleB: out of 10
+    copy: Ooh, not quite! You need 8 or more right to be entered to win a $10 gift card. So why not come back and try Xfinity 10G Spin again!
     button: I'M ALL SET
