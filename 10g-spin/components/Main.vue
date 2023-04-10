@@ -1,6 +1,7 @@
 <template lang='pug'>
 .main-screen
     section
+        ModulesCenter(v-if='view !== ""')
         ModulesIntro(v-if='view === "intro"')
         ModulesQuestion(v-if='view === "game"')
         ModulesWheel(v-if='view === "intro" || view==="game"')
@@ -14,19 +15,19 @@ export default {
     mixins: [animations],
     computed: { ...mapGetters({}), ...mapState(['view', 'question', 'animate']) },
     mounted() {
-            this.$store.commit('setQuestions')
+        this.$store.commit('setQuestions')
     },
-  watch: {
-      view(val) {
-        if (val === 'game') {
-          this.$nextTick(() => {
-            setTimeout(() => {
-              this.$store.commit('handleTimer')
-            }, 500);
-          })
-        }
-      },
-      animate(val) {
+    watch: {
+        view(val) {
+            if (val === 'game') {
+                this.$nextTick(() => {
+                    setTimeout(() => {
+                        this.$store.commit('handleTimer')
+                    }, 500);
+                })
+            }
+        },
+        animate(val) {
             if (val === 'spin') {
                 this.$nextTick(() => {
                     this.spinWheel()

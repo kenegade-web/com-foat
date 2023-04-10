@@ -3,13 +3,13 @@
     header
       ModulesTimer
     section
-        p(v-if='!response') {{ data.text }}
+        p.text-3xl(v-if='!response') {{ data.text }}
         p.result(v-if='response') {{ correct.includes(question) ? 'Correct!' : 'Not Quite' }}
         p.response-text(v-if='response') {{ data.response }}
-    footer
+    footer.flex-col
         .next(v-if='response')
             button(@click='handleView').primary next
-        .option(v-else v-for='option, i in options')
+        .option.text-3xl(v-else v-for='option, i in options')
             button(@click='handleAnswer' :data-choice="option" :data-option='i + 1').primary {{ option }}
         //- .dev {{data.options[data.correct]}}
 
@@ -62,12 +62,10 @@ export default {
 <style lang='sass' scoped>
 .question-module
     display: grid
-    grid-template-rows: 0.5fr 2fr 1.25fr
-    // background: transparentize($spin-white, 0.035)
-    width: 75%
+    grid-template-rows: 0.5fr .8fr 1.25fr
+    width: 100%
     height: 100%
     max-height: 98%
-    // max-width: 84%
     position: absolute
     z-index: 99
     left: -100%
@@ -76,24 +74,21 @@ export default {
     header
         p
             font-weight: 400
-            font-size: 2.35rem
             text-transform: uppercase
             letter-spacing: 1px
             padding-top: 1rem
             color: $spin-primary
     section
         flex-flow: column
-        justify-content: space-around
-        padding: 0.25rem 0.5rem
-        max-width: 80%
-        margin: 0 10% 0 -25%
+        padding: 0.25rem 0.25rem
+        max-width: 50%
+        margin: 0 10% 0 0
         p
             flex-flow: column
             padding: 0.25rem 0.5rem
             max-width: 80%
             margin: 3% 10% 0
             font-weight: 400
-            font-size: 2.5rem
             line-height: 1.3
             &.response-text
               font-size: 2rem
@@ -109,24 +104,17 @@ export default {
                 // border-radius: 20px
                 width: 60%
     footer
-        flex-flow: row wrap
-        align-items: flex-start
         margin-bottom: 1rem
-        margin-left: -25%
+        width: 50%
         .option
-            width: 50%
-            height: 40%
-            &:nth-child(odd)
-                text-align: center
-                padding-right: 15px
-            &:nth-child(even)
-                text-align: center
-                padding-left: 15px
+            width: 70%
+            height: 16%
+            text-align: center
+            margin: 2% auto
             button
-                max-width: 80%
+                width: 90%
                 height: 100%
-                min-height: 50px
-                border: 5px
+                border: 3px solid
                 border-radius: 20px
         .next
             width: 80%

@@ -34,10 +34,10 @@ export const animations = {
             const tl = gsap.timeline()
             tl
                 .to('#question-mod', { left: "-100%", duration: 1, ease: "back.in" })
-                .to('#wheel-wrap', { left: "25%", delay: .5, duration: 1, ease: "power1.inOut" }, "<")
+                .to(['#wheel-wrap', '#wheel-center'], { left: "25%", delay: .5, duration: 1, ease: "power1.inOut" }, "<")
                 .to('#wheel', { rotation: this.questionDegrees, duration: 3, ease: "back.inOut" })
                 .to('#wheel', { rotation: this.data.wheel, duration: 0, ease: "back.inOut" })
-                .to('#wheel-wrap', { left: "50%", delay: .5, duration: 1, ease: "power1.inOut" })
+                .to(['#wheel-wrap', '#wheel-center'], { left: "50%", delay: .5, duration: 1, ease: "power1.inOut" })
             setTimeout(() => {
                 this.questionTrans()
             }, 5000);
@@ -46,7 +46,7 @@ export const animations = {
         questionTrans() {
             const tl = gsap.timeline()
             tl
-                .to('#question-mod', { left: "15%", duration: 1, ease: "power1.inOut" })
+                .to('#question-mod', { left: "0%", duration: 1, ease: "power1.inOut" })
         }
     }
 
