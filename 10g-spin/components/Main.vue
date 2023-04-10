@@ -32,6 +32,11 @@ export default {
                     this.spinWheel()
                 })
             }
+            if (val === 'introTrans') {
+                this.$nextTick(() => {
+                    this.introTrans()
+                })
+            }
             setTimeout(() => this.$store.commit('handleAnimate', ''), 1000)
         }
     }

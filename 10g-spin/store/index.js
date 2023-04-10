@@ -78,6 +78,9 @@ export const mutations = {
                 break
         }
     },
+    handleStart(state) {
+        state.animate = 'introTrans'
+    },
     handleAnimate(state, val) {
         state.animate = val
     },
@@ -93,6 +96,17 @@ export const mutations = {
     },
     timerFirstGo(state) {
         state.timerGo = !state.timerGo, state.started = true
+    },
+    setEntryTime(state, payload) {
+        state.entry.time = payload.time
+        state.entry.timeRaw = payload.timeRaw
+    },
+    setFreeze(state, val) {
+        state.freeze = val
+    },
+    handleFreeze(state, { val, time }) {
+        state.freeze = val
+        setTimeout(() => this.commit('setFreeze', !val), time)
     },
     setQuestions(state) {
         let getRandom = () => [...Array(10).keys()].map(i => i).sort(() => Math.random() - 0.5)
@@ -121,17 +135,13 @@ export const mutations = {
     handleResponse(state, val) {
         state.response = val
     },
-    setFreeze(state, val) {
-        state.freeze = val
+    handleProgress(state) {
+        state.question++
+            state.response = false
+        state.animate = 'spin'
+        this.commit('handleTimer')
     },
-    handleFreeze(state, { val, time }) {
-        state.freeze = val
-        setTimeout(() => this.commit('setFreeze', !val), time)
-    },
-    setEntryTime(state, payload) {
-        state.entry.time = payload.time
-        state.entry.timeRaw = payload.timeRaw
-    },
+    //GOOGLE ANALYTICS STUFF
     GA_DATAHANDLE(state, payload) {
         state.gaData.category = payload.category
         state.gaData.question = payload.question
@@ -148,6 +158,7 @@ export const mutations = {
         // val == 'start' ? window.dataLayer.push(state.gaStart) : window.dataLayer.push(state.gaResult)
         // console.log(val === 'end' && state.gaResult)
     },
+    ///API CALLS & FORM STUFF
     setLeaderboard(state, payload) {
         state.leaderboard = payload
     },

@@ -35,9 +35,9 @@ export default {
             event.currentTarget.classList.add('correct'))
             : (this.$store.commit('handleAnswer', false),
             event.currentTarget.classList.add('incorrect'))
-            this.$store.commit('handleFreeze', { val: true, time: 2500 })
+            this.$store.commit('handleFreeze', { val: true, time: 500 })
             this.$store.commit('handleTimer')
-            setTimeout(() => this.$store.commit('handleResponse', true), 2000)
+            setTimeout(() => this.$store.commit('handleResponse', true), 500)
 
             //SET UP ANALYTICS
               this.$store.commit('GA_DATAHANDLE', {

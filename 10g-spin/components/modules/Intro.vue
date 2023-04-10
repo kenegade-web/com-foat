@@ -18,7 +18,7 @@
             div.text-white
                 p {{data.form.confirmation.header}}
                 p.mb-8 {{data.form.confirmation.copy}}
-                button.primary(@click='handleView') {{data.form.confirmation.button}}
+                button.primary(@click='handleStart') {{data.form.confirmation.button}}
 </template>
 
 <script>
@@ -28,6 +28,9 @@ export default {
     methods: {
         handleView() {
             this.$store.commit('handleView')
+      },
+        handleStart() {
+            this.$store.commit('handleStart')
         },
     },
 }
