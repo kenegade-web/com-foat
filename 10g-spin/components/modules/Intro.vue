@@ -9,26 +9,26 @@
             footer
                 button.primary(@click='handleView') {{data.button}}
         section(v-else)
-          .how-to.flex.flex-col(v-if='showForm')
+            .how-to.flex.flex-col(v-if='showForm')
                 ul.font-normal.list-disc.text-2xl.text-left
-                  li.ml-10.mb-4 Play <strong>Xfinity 10G Spin</strong> for a chance to win a $10 gift card of your choice.
-                  li.ml-10 Get the most right in the shortest time to earn the top spot on the Wall of Fame!
+                    li.ml-10.mb-4 Play <strong>Xfinity 10G Spin</strong> for a chance to win a $10 gift card of your choice.
+                    li.ml-10 Get the most right in the shortest time to earn the top spot on the Wall of Fame!
                 ModulesForm
-          .flex(v-else)
-            div.text-white
-                p {{data.form.confirmation.header}}
-                p.mb-8 {{data.form.confirmation.copy}}
-                button.primary(@click='handleStart') {{data.form.confirmation.button}}
+            .flex(v-else)
+                div.text-white
+                    p {{data.form.confirmation.header}}
+                    p.mb-8 {{data.form.confirmation.copy}}
+                    button.primary(@click='handleStart') {{data.form.confirmation.button}}
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'introData' }), ...mapState(['view', 'howto','showForm']) },
+    computed: { ...mapGetters({ data: 'introData' }), ...mapState(['view', 'howto', 'showForm']) },
     methods: {
         handleView() {
             this.$store.commit('handleView')
-      },
+        },
         handleStart() {
             this.$store.commit('handleStart')
         },
@@ -80,8 +80,8 @@ export default {
                         padding: 1rem 0 0.6rem 0
                         line-height: 1.25
                         margin-bottom: 1rem
-        footer
-            button
+        // footer
+        //     button
     .howto
         postion: relative
         display: flex
