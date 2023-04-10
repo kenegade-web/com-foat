@@ -1,5 +1,5 @@
 <template lang='pug'>
-.question-module.text-white(:class='{ freeze }')
+#question-mod.question-module.text-white(:class='{ freeze }')
     header
       ModulesTimer
     section
@@ -70,6 +70,7 @@ export default {
     // max-width: 84%
     position: absolute
     z-index: 99
+    left: -100%
     header, section, footer
         @include flex-left-fill
     header

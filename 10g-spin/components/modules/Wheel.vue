@@ -1,5 +1,5 @@
 <template lang="pug">
-.wheel-wrap
+#wheel-wrap.wheel-wrap
   #wheel.wheel &nbsp;
 </template>
 <script>
@@ -28,8 +28,8 @@ export default {
     .wheel
       position: relative
       background: url(/img/the-wheel-temp.png)
-      height: 700px
-      width: 700px
+      height: 750px
+      width: 750px
       background-size: contain
       border-radius: 100%
 
