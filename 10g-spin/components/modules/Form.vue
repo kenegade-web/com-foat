@@ -4,13 +4,17 @@
       p
         label(for='display_name')
             span *
-            | Name to Display on the Leaderboard
+            | {{data.labels.name}}
         input(type='text' v-model='entry.display_name')
         label.mb-0.pb-0.leading-5(for='email')
             span *
-            | Comcast Employee Email
+            | {{data.labels.email}}
         input(type='email' v-model='entry.email')
-        span.text-sm.float-left.pl-3.pb-3.text-gray-600 Work email only, please
+        span.text-sm.float-left.pl-3.pb-3 Work email only, please
+        label.mb-0.pb-0.leading-5(for='ntid')
+            span *
+            | {{data.labels.ntid}}
+        input(type='email' v-model='entry.ntid')
         p.text-sm.float-left.pl-3.pb-3.text-red-600.w-full(v-if="this.errors.length") Please correct the following error(s):
           ul
             li(v-for="error in errors") {{ error }}
@@ -18,7 +22,7 @@
       //-     img.max-h-64.mx-auto.pb-2(:src='data.image')
       //-     p.form-response(v-html='formResponse')
   footer
-      button.primary(@click='checkForm') Submit
+      button.primary(@click='checkForm') {{data.button}}
           //- button.secondary(@click='handleView("leaderboard")') LEADERBOARD
 </template>
 
@@ -32,8 +36,9 @@ export default {
       return {
           errors:[],
           entry: {
-            display_name: '',
-            email: '',
+            display_name: 'Kenbot',
+            email: 'kenegade@gmail.com',
+            ntid: 'OU812',
           }
         }
     },
@@ -43,6 +48,9 @@ export default {
 
           if (!this.entry.display_name) {
             this.errors.push("Name required.");
+          }
+           if (!this.entry.ntid) {
+            this.errors.push("NTID required.");
           }
           if (!this.entry.email) {
             this.errors.push('Valid Comcast email required.');
@@ -84,6 +92,7 @@ export default {
             text-align: left
             padding: 0.5rem
             font-weight: 600
+
             span
                 font-size: 90%
                 text-align: left
@@ -96,6 +105,7 @@ export default {
             border: 1px solid #d7d7d7
             width: 100%
             font-weight: 300
+            color: #444
             &:focus-visible
                 outline-color: green
                 outline-style: solid

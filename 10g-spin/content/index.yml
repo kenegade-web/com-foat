@@ -6,12 +6,12 @@ categories:
   - Entertainement & Gaming
 intro:
   header: The Xfinity 10G Network Presents
+  copy: Show off how much you know about the latest breakthrough in the evolution of connectivity – the Xfinity 10G Network <br> <br> Answer 8 or more correctly for a chance to win.
   button: Get Started!
-  copy: Show off how much you know about the latest breakthrough in the evolution of connectivity – the Xfinity 10G Network <br> Answer 8 or more correctly for a chance to win.
-howto:
-  copy:
-    - Play Xfinity 10G Spin for a chance to win a $10 gift card of your choice
-    - Get the most right in the shortest time to earn the top spot on the Wall of Fame
+  howto:
+    copy:
+      - Play Xfinity 10G Spin for a chance to win a $10 gift card of your choice
+      - Get the most right in the shortest time to earn the top spot on the Wall of Fame
   form:
     labels:
       name: Name to display on Wall of Fame
@@ -22,6 +22,7 @@ howto:
     disclaimer: All active, full-time and part-time employees of Comcast Cable and Comcast Corporation in the United States are eligible to participate. Contractors, international employees and employees of NBCUniversal and Comcast-Spectacor are not eligible.
     confirmation:
       header: You're Good to Go
+      copy: It’s time to spin the wheel for the next-generation of broadband – the Xfinity 10G Network.
       button: SPIN IT
 questions:
     - question-1:

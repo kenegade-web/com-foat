@@ -3,7 +3,7 @@ export default {
     target: 'static',
 
     head: {
-        title: 'Comcast 10G Netwwork Spin',
+        title: 'Comcast 10G Spin',
         htmlAttrs: {
             lang: 'en'
         },
@@ -29,10 +29,13 @@ export default {
     buildModules: [
         '@nuxtjs/tailwindcss',
     ],
-
+    googleAnalytics: {
+        // id: 'UA-19874756-8'
+    },
     modules: [
         '@nuxtjs/style-resources',
         '@nuxtjs/axios',
+        '~/modules/integrations.js'
     ],
     axios: {
         proxy: false,

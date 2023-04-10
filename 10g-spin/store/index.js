@@ -1,11 +1,15 @@
 import data from '@/content/index.yml'
 export const state = () => ({
     data,
+    animate: '',
     view: 'intro',
     howto: false,
     modal: false,
     response: false,
+    question: 1,
     questionBank: [],
+    correct: [],
+    incorrect: [],
     end: false,
     win: false,
     freeze: false,
@@ -37,6 +41,7 @@ export const state = () => ({
         event_id: '10g_event',
         display_name: '',
         email: '',
+        ntid: '',
         score: 0,
         time: '',
         timeRaw: ''
@@ -51,7 +56,7 @@ export const getters = {
     category: state => state.data.categories[state.category],
     introData: state => state.data.intro,
     outroData: state => state.data.results,
-    formData: state => state.data.howto.form
+    formData: state => state.data.intro.form
 }
 
 export const mutations = {
@@ -73,6 +78,9 @@ export const mutations = {
                 break
         }
     },
+    handleAnimate(state, val) {
+        state.animate = val
+    },
     handleEnd(state) {
         state.view = 'outro'
         this.dispatch('postScore', state.entry)
@@ -91,6 +99,28 @@ export const mutations = {
         let random = getRandom()
         random.forEach(i => state.questionBank = [...state.questionBank, state.data.questions[i]])
     },
+    handleAnswer(state, val) {
+        if (val) {
+            // correct
+            state.correct = [...state.correct, state.question]
+            state.gaData.value = 1
+            state.entry.score++
+        } else {
+            // incorrect
+            state.incorrect = [...state.incorrect, state.question]
+            state.gaData.value = 0
+        }
+        // state.gaData.category = state.questionBank[state.question - 1].category
+        state.gaData.question = state.questionBank[state.question - 1]
+            // end / win / lose
+        let allQuestions = [...state.correct, ...state.incorrect]
+        allQuestions.length === 10 && (state.end = true, this.commit('GA_RESULTSET'))
+        state.correct.length === 10 && (state.win = true)
+
+    },
+    handleResponse(state, val) {
+        state.response = val
+    },
     setFreeze(state, val) {
         state.freeze = val
     },
@@ -106,7 +136,7 @@ export const mutations = {
         state.gaData.category = payload.category
         state.gaData.question = payload.question
         state.gaData.choice = payload.choice
-        window.dataLayer.push(state.gaData)
+            // window.dataLayer.push(state.gaData)
         console.log(state.gaData.event)
     },
     GA_RESULTSET(state) {
@@ -124,6 +154,7 @@ export const mutations = {
     setUser(state, payload) {
         state.entry.display_name = payload.display_name
         state.entry.email = payload.email
+        state.entry.ntid = payload.ntid
         state.showForm = false
     },
     handleForm(state, payload) {

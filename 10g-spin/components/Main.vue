@@ -1,9 +1,9 @@
 <template lang='pug'>
 .main-screen
-    header
     section
         ModulesIntro(v-if='view === "intro"')
-    footer
+        ModulesQuestion(v-if='view === "game"')
+        ModulesWheel(v-if='view === "intro" || view==="game"')
 </template>
 
 <script>
@@ -12,13 +12,27 @@ import { animations } from '../assets/gsap'
 
 export default {
     mixins: [animations],
-    computed: { ...mapGetters({}), ...mapState(['view']) },
+    computed: { ...mapGetters({}), ...mapState(['view', 'question', 'animate']) },
     mounted() {
             this.$store.commit('setQuestions')
     },
-    watch: {
-        play(val) {
-            if (val) { }
+  watch: {
+      view(val) {
+        if (val === 'game') {
+          this.$nextTick(() => {
+            setTimeout(() => {
+              this.$store.commit('handleTimer')
+            }, 500);
+          })
+        }
+      },
+      animate(val) {
+            if (val === 'spin') {
+                this.$nextTick(() => {
+                    this.spinWheel()
+                })
+            }
+            setTimeout(() => this.$store.commit('handleAnimate', ''), 1000)
         }
     }
 }
@@ -30,8 +44,6 @@ export default {
     @include x-font
     background: url(/img/10g_grad_Apr04.jpg)
     background-size: cover
-    display: grid
-    grid-template-rows: .25fr 5fr 1fr
     overflow: hidden
     color: $spin-black
     header, section, footer

@@ -41,9 +41,22 @@ $x-purple: #683eff
     width: 100%
     height: 100%
 
+@mixin flex-fill
+    display: flex
+    width: 100%
+    height: 100%
+
 @mixin flex-center-fill
     display: flex
     justify-content: center
+    align-items: center
+    text-align: center
+    width: 100%
+    height: 100%
+
+@mixin flex-left-fill
+    display: flex
+    justify-content: left
     align-items: center
     text-align: center
     width: 100%

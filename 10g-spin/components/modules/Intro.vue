@@ -1,30 +1,24 @@
 <template lang='pug'>
-.intro-module
-    #intro.intro.max-w-7xl.relative(v-if='!howto')
+.intro-module.text-white
+    #intro.intro.relative
         header
-            h1.mt-4.mb-0 Xfinity Mobile Presents
-        section.flex-col
-            img#mtm.mtm.pb-5(src="img/ltm_logo.svg")
-            p.max-w-4xl.text-4xl.mb-3 Test your Xfinity Mobile knowledge and you could earn some sweet rewards!
-        footer
-            button.primary(@click='handleView') {{data.button}}
-    .howto.max-w-7xl.relative(v-else)
-        header
-          img.pt-4.mtm(src="img/ltm_logo_h.svg")
-        section.flex(v-if='showForm')
-            div.bg-white.rounded-2xl.shadow.py-8.pr-4
-                p You Could Be a Winner!
+            h2.mt-4.mb-0.text-4xl.text-white {{data.header}}
+            h1.text-12xl.text-white 10G Spin
+        section.flex-col(v-if='!howto')
+            p.max-w-4xl.text-4xl.mb-3(v-html="data.copy")
+            footer
+                button.primary(@click='handleView') {{data.button}}
+        section(v-else)
+          .how-to.flex.flex-col(v-if='showForm')
                 ul.font-normal.list-disc.text-2xl.text-left
-                  li.ml-10.mb-4 Play the <strong>Love That Mobile</strong> game for a chance to win <strong>50 Xchange points</strong>.
-                  li.ml-10 Answer all the questions correctly to be entered for a chance to win <strong>150 Xchange points</strong>!
-            ModulesForm
-        section.flex(v-else)
-            div.bg-white.rounded-2xl.shadow.p-12
-                p You're all set!
-                p.mb-8 Remember, the clock is ticking, but it's most important to answer correctly!
-                button.primary(@click='handleView') {{data.howto.button}}
-        footer
-
+                  li.ml-10.mb-4 Play <strong>Xfinity 10G Spin</strong> for a chance to win a $10 gift card of your choice.
+                  li.ml-10 Get the most right in the shortest time to earn the top spot on the Wall of Fame!
+                ModulesForm
+          .flex(v-else)
+            div.text-white
+                p {{data.form.confirmation.header}}
+                p.mb-8 {{data.form.confirmation.copy}}
+                button.primary(@click='handleView') {{data.form.confirmation.button}}
 </template>
 
 <script>
@@ -41,21 +35,24 @@ export default {
 
 <style lang='sass' scoped>
 .intro-module
-    @include flex-center-fill
+    @include flex-left-fill
     header, section, footer
-        @include flex-center-fill
+        // @include flex-fill
+        flex-direction: column
+        text-align: left
     .intro
         display: flex
         flex-direction: column
-        background: transparentize($spin-white, 0.025)
+        background: url(/img/chevron_wedge.png)
+        background-size: cover
         width: 100%
         height: 100%
-        max-width: 95%
-        max-height: 95%
-        border: 8px solid $spin-primary
-        border-left: 16px solid $spin-primary
-        border-right: 16px solid $spin-primary
-        border-radius: 80px
+        // max-width: 95%
+        // max-height: 95%
+        // border: 8px solid $spin-primary
+        // border-left: 16px solid $spin-primary
+        // border-right: 16px solid $spin-primary
+        // border-radius: 80px
         z-index: 99
         section
             padding: 0.5rem
@@ -64,24 +61,29 @@ export default {
             img.spin
                 max-width: 62%
                 max-height: 50vh
+            .how-to
+              div
+                margin-left: 4%
+                p
+                    font-size: 1.7rem
+                    font-weight: 400
+                    line-height: 1.1
+                    &:first-child
+                        font-size: 2rem
+                        color: #5c57a5
+                        font-weight: bold
+                        text-transform: uppercase
+                        // background: lighten($spin-gray, 10%)
+                        padding: 1rem 0 0.6rem 0
+                        line-height: 1.25
+                        margin-bottom: 1rem
         footer
             button
-                align-self: flex-end
-                margin-bottom: 5%
-        .accents
-          &.left
-            top: 10%
-            left: 11%
-          &.right
-            top: 40%
-            right: 5%
-          img
-            max-width: 200px
     .howto
         postion: relative
         display: flex
         flex-direction: column
-        background: transparentize($spin-white, 0.025)
+
         width: 100%
         max-height: 98%
         border: 8px solid $spin-primary
@@ -115,21 +117,7 @@ export default {
               box-shadow: 0 0 10px #b0b0b0
               max-width: 32%
               margin-right: 4%
-            div
-                margin-left: 4%
-                p
-                    font-size: 1.7rem
-                    font-weight: 400
-                    line-height: 1.1
-                    &:first-child
-                        font-size: 2rem
-                        color: #5c57a5
-                        font-weight: bold
-                        text-transform: uppercase
-                        // background: lighten($spin-gray, 10%)
-                        padding: 1rem 0 0.6rem 0
-                        line-height: 1.25
-                        margin-bottom: 1rem
+
         footer
             button
                 align-self: flex-end
