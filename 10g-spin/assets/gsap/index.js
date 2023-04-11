@@ -4,6 +4,7 @@ import { mapState, mapGetters } from 'vuex'
 export const animations = {
 
     mounted() {
+        gsap.set('#wheel-arrow', { x: '100%', opacity: 0 })
 
     },
     computed: {
