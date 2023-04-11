@@ -86,7 +86,7 @@ export default {
             font-weight: 400
             line-height: 1.15
             &.response-text
-              font-size: 2rem
+              margin-top: 1rem
             &.result
                 margin: 10px 10%
                 text-transform: uppercase
@@ -108,11 +108,12 @@ export default {
                 padding: 0.8rem 0.8rem 0.34rem 0.8rem
         .next
             width: 80%
-            align-self: flex-end
+            align-self: center
             padding-bottom: 20px
             button
-                height: 80px
-                max-width: 50%
+                width: 60%
+                font-size: 1.4rem
+                padding: 0.8rem 0.8rem 0.34rem 0.8rem
         .dev
             position: absolute
             font-size: 1rem
