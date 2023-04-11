@@ -17,8 +17,8 @@ export const animations = {
         spinWheel() {
             const tl = gsap.timeline()
             tl
-                .to('#wheel', { rotation: 360, duration: 1, ease: "power1.inOut" })
-                .from('#mtm', { x: -250, scale: 0.9, opacity: 0, duration: 1, ease: "back.inOut" }, '<')
+                .to('#wheel', { rotation: this.questionDegrees, duration: 3, ease: "back.inOut" })
+                .to('#wheel', { rotation: this.data.wheel, duration: 0, ease: "back.inOut" })
         },
         introTrans() {
             console.log('degrees:' + this.questionDegrees)

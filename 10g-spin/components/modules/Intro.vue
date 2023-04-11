@@ -46,8 +46,8 @@ export default {
     .intro
         display: flex
         flex-direction: column
-        background: url(/img/chevron_wedge.png)
-        background-size: cover
+        // background: url(/img/chevron_wedge.png)
+        // background-size: cover
         width: 100%
         height: 100%
         // max-width: 95%

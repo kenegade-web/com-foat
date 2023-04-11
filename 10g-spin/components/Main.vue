@@ -1,9 +1,10 @@
 <template lang='pug'>
 .main-screen
-    section
-        ModulesCenter(v-if='view !== ""')
+    section.left
         ModulesIntro(v-if='view === "intro"')
         ModulesQuestion(v-if='view === "game"')
+    section.right
+        ModulesCenter(v-if='view !== ""')
         ModulesWheel(v-if='view === "intro" || view==="game"')
 </template>
 
@@ -16,6 +17,7 @@ export default {
     computed: { ...mapGetters({}), ...mapState(['view', 'question', 'animate']) },
     mounted() {
         this.$store.commit('setQuestions')
+        this.spinWheel()
     },
     watch: {
         view(val) {
@@ -52,9 +54,15 @@ export default {
     background-size: cover
     overflow: hidden
     color: $spin-black
-    header, section, footer
-        @include flex-center-fill
-        width: 100vw
+    section
+        @include flex-center-absolute
+        &.right
+            width: 60%
+            left: 40%
+        &.left
+            width: 40%
+            left: 0
+            background-color: $spin-match
     header
         min-height: 50px
         z-index: 10
