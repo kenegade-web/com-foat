@@ -6,7 +6,7 @@ export const state = () => ({
     howto: false,
     modal: false,
     response: false,
-    question: 1,
+    question: 9,
     questionBank: [],
     correct: [],
     incorrect: [],
@@ -42,7 +42,7 @@ export const state = () => ({
         display_name: '',
         email: '',
         ntid: '',
-        score: 0,
+        score: 9,
         time: '',
         timeRaw: ''
     },

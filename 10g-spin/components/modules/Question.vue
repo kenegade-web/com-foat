@@ -1,10 +1,12 @@
 <template lang='pug'>
 #question-mod.question-module.text-white(:class='{ freeze }')
+  include ../../assets/pug/index
   header
       ModulesTimer
   section
       p.text-3xl.leading-normal(v-if='!response') {{ data.text }}
-      p.result(v-if='response') {{ correct.includes(question) ? 'Correct!' : 'Not Quite' }}
+      p.result.relative(v-if='response') {{ correct.includes(question) ? 'Correct!' : 'Not Quite' }}
+          +correct
       p.response-text.mb-20.leading-normal(v-if='response') {{ data.response }}
   footer.flex-col
       .next(@click='handleView' v-if='response')
@@ -87,6 +89,7 @@ export default {
               margin-bottom: 5%
               margin-top: 1rem
             &.result
+                position: relative
                 margin: 10%
                 text-transform: uppercase
                 color: white
@@ -95,6 +98,15 @@ export default {
                 padding-bottom: 1rem
                 font-weight: 600
                 border-bottom: 3px solid white
+                #correct, #incorrect
+                      position: absolute
+                      width: 80px
+                      height: 80px
+                      top: -10px
+                      margin-left: -40%
+                      border: 5px solid
+                      border-radius: 100px
+                      padding: 10px 9px
     footer
         .option
             width: 70%
