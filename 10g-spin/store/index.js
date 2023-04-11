@@ -6,16 +6,18 @@ export const state = () => ({
     howto: false,
     modal: false,
     response: false,
-    question: 9,
+    question: 1,
     questionBank: [],
     correct: [],
     incorrect: [],
-    end: false,
     win: false,
+    mid: false,
+    end: false,
     freeze: false,
     started: false,
     timerGo: false,
     formResponse: '',
+    restart: false,
     showForm: true,
     time: '',
     timeRaw: '',
@@ -42,7 +44,7 @@ export const state = () => ({
         display_name: '',
         email: '',
         ntid: '',
-        score: 9,
+        score: 0,
         time: '',
         timeRaw: ''
     },
@@ -76,6 +78,9 @@ export const mutations = {
                     }, 2000)
                 )
                 break
+            case 'outro':
+                this.commit('handleAnimate', 'restart')
+                break
         }
     },
     handleStart(state) {
@@ -87,6 +92,36 @@ export const mutations = {
     handleEnd(state) {
         state.view = 'outro'
             // this.dispatch('postScore', state.entry)
+    },
+    handleRestart(state) {
+        state.view = 'intro',
+            state.howto = false,
+            state.modal = false,
+            state.response = false,
+            state.animate = '',
+            state.question = 1,
+            state.questionBank = [],
+            state.correct = [],
+            state.incorrect = [],
+            state.end = false,
+            state.mid = false,
+            state.win = false,
+            state.timerGo = false,
+            state.freeze = false,
+            state.showForm = true,
+            state.started = false,
+            state.entry = {
+                event_id: 'mobile_event',
+                display_name: '',
+                email: '',
+                ntid: '',
+                score: 0,
+                time: '',
+                timeRaw: ''
+            },
+            state.timeRestart = false
+        this.commit('setQuestions')
+        state.restart = !state.restart
     },
     handleTimer(state) {
         state.started ? (state.timerGo = !state.timerGo, state.timeRestart = true) : this.commit('timerFirstGo');
@@ -107,9 +142,10 @@ export const mutations = {
         setTimeout(() => this.commit('setFreeze', !val), time)
     },
     setQuestions(state) {
-        let getRandom = () => [...Array(10).keys()].map(i => i).sort(() => Math.random() - 0.5)
-        let random = getRandom()
-        random.forEach(i => state.questionBank = [...state.questionBank, state.data.questions[i]])
+        //   let getRandom = () => [...Array(10).keys()].map(i => i).sort(() => Math.random() - 0.5)
+        //   let random = getRandom()
+        // random.forEach(i => state.questionBank = [...state.questionBank, state.data.questions[i]])
+        state.questionBank = state.data.questions
     },
     handleAnswer(state, val) {
         if (val) {
@@ -125,10 +161,9 @@ export const mutations = {
         // state.gaData.category = state.questionBank[state.question - 1].category
         state.gaData.question = state.questionBank[state.question - 1]
             // end / win / lose
-        let allQuestions = [...state.correct, ...state.incorrect]
         state.question === 10 && (state.end = true, this.commit('GA_RESULTSET'))
-        state.entry.score > 7 && (state.win = true)
-
+        state.entry.score > 9 ? state.win = true :
+            state.entry.score > 7 ? state.mid = true : null
     },
     handleResponse(state, val) {
         state.response = val

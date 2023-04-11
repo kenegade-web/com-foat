@@ -4,7 +4,7 @@
         ModulesIntro(v-if='view === "intro"')
         ModulesOutro(v-if='view === "outro"')
         ModulesQuestion(v-if='view === "game"')
-    section.right
+    section.right(id="right-side")
         ModulesCenter
         ModulesWheel
 </template>
@@ -39,6 +39,11 @@ export default {
             if (val === 'introTrans') {
                 this.$nextTick(() => {
                     this.introTrans()
+                })
+            }
+            if (val === 'restart') {
+                this.$nextTick(() => {
+                    this.newGame()
                 })
             }
             setTimeout(() => this.$store.commit('handleAnimate', ''), 1000)

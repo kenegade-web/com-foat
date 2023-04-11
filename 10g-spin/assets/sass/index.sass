@@ -9,6 +9,7 @@
     src: url('@/assets/fonts/XfinityBrownWeb-Regular.eot')
     src: url('@/assets/fonts/XfinityBrownWeb-Regular.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Regular.woff2') format('woff2')
 
+
 // colors
 $spin-primary: #5A23B9
 $spin-secondary: #1f69ff
@@ -75,7 +76,7 @@ $x-purple: #683eff
 @mixin x-font
     font-family: 'XfinityBrownWeb Regular Web', sans-serif
     font-size: 2rem
-    font-weight: bold
+    font-weight: medium
 
 @mixin x-font-bold
     font-family: 'XfinityBrownWeb Bold Web', sans-serif
@@ -114,3 +115,5 @@ button
     display: none
 svg
     height: 100%
+h1, h2,h3,h4,h5
+    @include x-font-bold

@@ -1,12 +1,16 @@
 <template lang='pug'>
-.intro-module#intro
-    header
+.outro-module#outro
+    header.mb-12
         h2 {{data.header}}
         h1 10G Spin
-    section
-        header
+    section.mb-12
+        header.mb-6
+            h3.text-4xl(v-if="win" v-html="data.win.title")
+            h3.text-4xl(v-else-if="mid") {{data.middle.title}} {{entry.score}} out of 10
+            h3.text-4xl(v-else) {{data.lose.title}} {{entry.score}} out of 10
         section
             p(v-if="win" v-html="data.win.copy")
+            p(v-else-if="mid" v-html="data.middle.copy")
             p(v-else v-html="data.lose.copy")
     footer
         button.primary(@click='handleView' v-if='win') {{data.win.button}}
@@ -17,17 +21,17 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({  data: 'outroData' }), ...mapState(['view', 'win', 'entry']) },
+    computed: { ...mapGetters({  data: 'outroData' }), ...mapState(['view', 'win', 'entry', 'mid']) },
     methods: {
         handleView() {
-            this.$store.commit('handleRestart')
+            this.$store.commit('handleView')
         },
     },
 }
 </script>
 
 <style lang='sass' scoped>
-.intro-module
+.outro-module
     @include flex-center-fill
     max-width: 90%
     margin-right: -20%
@@ -52,6 +56,7 @@ export default {
     section
         p
             font-size: 1.35rem
+            font-weight: 300
         ul
             list-style: disc
             font-size: 1.35rem

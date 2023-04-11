@@ -75,9 +75,20 @@ export const animations = {
             this.$store.commit('handleView')
             const tl = gsap.timeline()
             tl
-                .to(['#wheel-wrap', '#wheel-center'], { left: "0", delay: .25, duration: .5, ease: "back.inOut" })
-                .to(['#left-side'], { left: "0%", duration: 1.5, ease: "power1.inOut" })
+                .to(['#wheel-wrap', '#wheel-center'], { left: "-30%", duration: 1.5, ease: "back.inOut" })
+                .to('#wheel-arrow', { opacity: 0, duration: 1 }, "<")
+                .to(['#wheel-wrap', '#wheel-center'], { left: "0", delay: .25, duration: 3.5, ease: "back.inOut" })
+                .to('#wheel', { rotation: 1800, duration: 3.5, ease: "back.inOut" }, "<")
+                .to(['#left-side'], { left: "0%", duration: 1.5, delay: 1, ease: "power1.inOut" }, "<")
                 .to('#wedge', { opacity: 1, left: "0%", duration: 1.5, ease: "power1.inOut" }, "<")
+        },
+        newGame() {
+            const tl = gsap.timeline()
+            tl
+                .to(['#left-side', '#right-side'], { opacity: 0, duration: 1.5 })
+            setTimeout(() => {
+                this.$store.commit('handleRestart')
+            }, 4000);
         }
     }
 

@@ -15,7 +15,7 @@ intro:
   form:
     labels:
       name: Name to display on Wall of Fame
-      email: Comcast Employee Email (Work email only, please)
+      email: Comcast Employee Email
       emailSmall: Work email only, please
       ntid: Comcast NTID
     button: SUBMIT
@@ -150,14 +150,12 @@ results:
   win:
     title: Perfect Score!
     copy: "That’s some next-gen knowledge! You’re entered to win a $10 gift card of your choice. Thanks for playing."
-    button: I'M ALL SET
+    button: NEXT PLAYER
   middle:
-    titleA: You Scored
-    titleB: out of 10
-    copy: "You got a perfect score! You’re now entered to win up to 150 Xchange Points! Thanks for playing, and don’t forget to Share the Love for Xfinity Mobile."
-    button: I'M ALL SET
+    title: You Scored
+    copy: "You’re entered to win! Thanks for playing Xfinity 10G Spin and showing your knowledge of the revolutionary Xfinity 10G Network."
+    button: NEXT PLAYER
   lose:
-    titleA: You Scored
-    titleB: out of 10
+    title: You Only Scored
     copy: Ooh, not quite! You need 8 or more right to be entered to win a $10 gift card. So why not come back and try Xfinity 10G Spin again!
-    button: GIVE IT ANOTHER SHOT
+    button: NEXT PLAYER

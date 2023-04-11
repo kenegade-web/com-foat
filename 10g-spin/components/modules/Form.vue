@@ -6,7 +6,7 @@
       input(type='email' v-model='entry.email' :placeholder='data.labels.email')
       span.text-sm.float-left.pl-3.pb-1 Work email only, please
       input(type='email' v-model='entry.ntid' :placeholder='data.labels.ntid')
-      p.text-sm.float-left.pl-3.pb-3.text-red-600.w-full(v-if="this.errors.length") Please correct the following error(s):
+      p.text-sm.float-left.pl-3.pb-3.text-red-300.w-full(v-if="this.errors.length") Please correct the following error(s):
         ul
           li(v-for="error in errors") {{ error }}
       //- label(for='display_name')
@@ -29,7 +29,7 @@
       //-     img.max-h-64.mx-auto.pb-2(:src='data.image')
       //-     p.form-response(v-html='formResponse')
   footer
-    button.primary(@click='checkForm') {{data.button}}
+    button.mt-4.primary(@click='checkForm') {{data.button}}
       //- button.secondary(@click='handleView("leaderboard")') LEADERBOARD
 </template>
 
@@ -43,12 +43,6 @@ export default {
     return {
       errors: [],
       entry: {
-        // display_name: '',
-        // email: '',
-        // ntid: '',
-        display_name: 'Kenbot',
-        email: 'kenegade@gmail.com',
-        ntid: 'OU812',
       }
     }
   },
@@ -102,6 +96,7 @@ export default {
             text-align: left
             padding: 0.5rem
             font-weight: 600
+            margin-bottom: 2rem
             span
                 font-size: 90%
                 text-align: left
@@ -117,13 +112,17 @@ export default {
             width: 100%
             font-weight: 300
             color: #444
+            &::placeholder
+              color: #777
             &:focus-visible
                 outline-color: green
                 outline-style: solid
             &:nth-child(1)
-              margin-bottom: 1.5rem
-            &:nth-child(2)
-              margin-bottom: 0.5rem
+              margin-bottom: 2rem
+
+        span
+            margin-top: -4px
+            margin-bottom: 1rem
         button
             margin: 2rem auto
 footer

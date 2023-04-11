@@ -17,7 +17,7 @@
             ModulesForm
         .flex(v-else)
             div
-                p {{data.form.confirmation.header}}
+                h3.text-4xl {{data.form.confirmation.header}}
                 p.mb-8 {{data.form.confirmation.copy}}
                 button.primary(@click='handleStart') {{data.form.confirmation.button}}
 </template>
@@ -62,13 +62,15 @@ export default {
             margin-bottom: -1rem
     section
         p
-            font-size: 1.35rem
+            font-size: 1.5rem
         ul
             list-style: disc
-            font-size: 1.35rem
-            line-height: 1.5rem
-            margin-bottom: 1rem
+            font-size: 1.5rem
+            line-height: 2rem
+            margin-bottom: 1.5rem
             margin-left: 1rem
+            li
+              margin-bottom: 1.5rem
     footer
         button
             margin-top: 2.5rem
