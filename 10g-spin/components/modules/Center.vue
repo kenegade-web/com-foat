@@ -17,6 +17,4 @@ export default {
     width: 100%
     height: 100%
     z-index: 100
-    #wheel-center
-        position: absolute
 </style>

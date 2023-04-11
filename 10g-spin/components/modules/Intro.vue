@@ -1,5 +1,5 @@
 <template lang='pug'>
-.intro-module
+.intro-module#intro
     header
         h2 {{data.header}}
         h1 10G Spin
