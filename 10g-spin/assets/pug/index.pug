@@ -82,9 +82,13 @@ mixin correct
     svg#correct(viewBox="0 0 137.1 125.3")
         defs
             style.
-                .cls-1{width: 200px; height: 200px}
-        polygon.cls-1(points='46.4,113.7 3.1,70.2 17.2,56 46.4,85.1 119.9,11.7 134.1,25.9' style='fill:#fff;')
-
-
+                .cls-1-y{width: 200px; height: 200px; }
+        polygon.cls-1-y(points='46.4,113.7 3.1,70.2 17.2,56 46.4,85.1 119.9,11.7 134.1,25.9' style='fill:#fff;')
+mixin incorrect
+    svg(viewBox='0 0 24 24')
+        defs
+            style.
+                .cls-1-z{width: 200px; height: 200px; fill: rgb(255, 255, 255);}
+        polygon.cls-1-z(points='19.48 6.27 17.7 4.48 11.98 10.2 6.27 4.48 4.48 6.27 10.2 11.98 4.48 17.7 6.27 19.48 11.98 13.77 17.7 19.48 19.48 17.7 13.77 11.98 19.48 6.27')
 
 
