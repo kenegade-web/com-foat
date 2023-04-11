@@ -82,9 +82,9 @@ export default {
         p
             flex-flow: column
             padding: 0.25rem 0.5rem
-            margin: 3% 10% 0
+            margin: 0 10%
             font-weight: 400
-            line-height: 1.3
+            line-height: 1.15
             &.response-text
               font-size: 2rem
             &.result
@@ -97,17 +97,15 @@ export default {
                 font-weight: 600
                 border-bottom: 3px solid $spin-primary
     footer
-        margin-bottom: 1rem
         .option
             width: 70%
             height: 16%
             text-align: center
             margin: 2% auto
             button
-                width: 90%
-                height: 100%
-                border: 3px solid
-                border-radius: 20px
+                width: 100%
+                font-size: 1.4rem
+                padding: 0.8rem 0.8rem 0.34rem 0.8rem
         .next
             width: 80%
             align-self: flex-end

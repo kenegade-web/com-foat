@@ -43,12 +43,12 @@ export default {
     return {
       errors: [],
       entry: {
-        display_name: '',
-        email: '',
-        ntid: '',
-        // display_name: 'Kenbot',
-        // email: 'kenegade@gmail.com',
-        // ntid: 'OU812',
+        // display_name: '',
+        // email: '',
+        // ntid: '',
+        display_name: 'Kenbot',
+        email: 'kenegade@gmail.com',
+        ntid: 'OU812',
       }
     }
   },
