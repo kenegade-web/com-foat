@@ -11,8 +11,9 @@
             button.primary(@click='handleView') {{data.button}}
     section(v-else)
         .how-to(v-if='showForm')
-            p Play <strong>Xfinity 10G Spin</strong> for a chance to win a $10 gift card of your choice.
-            p Get the most right in the shortest time to earn the top spot on the Wall of Fame!
+            ul
+                li Play <strong>Xfinity 10G Spin</strong> for a chance to win a $10 gift card of your choice.
+                li Get the most right in the shortest time to earn the top spot on the Wall of Fame!
             ModulesForm
         .flex(v-else)
             div
@@ -54,12 +55,20 @@ export default {
         h1
             @mixin x-font-bold
             font-size: 8rem
+            margin-bottom: -1rem
         h2
             font-size: 2rem
             font-weight: 400
+            margin-bottom: -1rem
     section
         p
             font-size: 1.35rem
+        ul
+            list-style: disc
+            font-size: 1.35rem
+            line-height: 1.5rem
+            margin-bottom: 1rem
+            margin-left: 1rem
     footer
         button
             margin-top: 2.5rem

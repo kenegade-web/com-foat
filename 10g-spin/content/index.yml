@@ -15,7 +15,7 @@ intro:
   form:
     labels:
       name: Name to display on Wall of Fame
-      email: Comcast Employee Email
+      email: Comcast Employee Email (Work email only, please)
       emailSmall: Work email only, please
       ntid: Comcast NTID
     button: SUBMIT
@@ -25,126 +25,126 @@ intro:
       copy: It’s time to spin the wheel for the next-generation of broadband – the Xfinity 10G Network.
       button: SPIN IT
 questions:
-    - question-1:
-      category: Incredible Reliability
-      text: Launching later this year, Storm-Ready WiFi will mean customers can stay connected and secure even when _______.
-      options:
-        -
-        - A pet knocks over the Gateway
-        - Grandma comes to visit
-        - Kids are fighting over the remote
-        - The power goes out
-      correct: 4
-      wheel: 224
-      response: Storm-Ready WiFi will mean customers can stay connected and secure even when the power goes out (and when Grandma comes to visit too).
-    - question-2:
-      category: Incredible Reliability
-      text: Please provide the best answer. With wall-to-wall WiFi, only Xfinity guarantees to keep every _______ connected in every room of your home.
-      options:
-        -
-        - Cell phone/ tablet
-        - Computer
-        - Device
-        - Smart home device
-      correct: 3
-      wheel: 178
-      response: With wall-to-wall WiFi, only Xfinity guarantees to keep every device (computer, phone, TV, you name it) connected in every room of your home.
-    - question-3:
-      category: Incredible Reliability
-      text: An always strong connection when gaming, streaming, or making video calls, even when using multiple devices, is example of ___________.
-      options:
-        -
-        - Fastest In and Out of Home
-        - Incredible Reliability
-        - Seamless Streaming
-        - Ultra Fast Speed
-      correct: 2
-      wheel: 0
-      response: The Incredible Reliability of the Xfinity 10G Network means the connection on video calls, live streams, and more will always remain strong.
-    - question-4:
-      category: Fastest Speeds
-      text: The Xfinity 10G Network delivers ultra fast speeds in and out of home that are faster than _______.
-      options:
-        -
-        - AT&T Fiber
-        - Verizon Fios
-        - T-Mobile 5G Home Internet
-        - All of the Above
-      correct: 4
-      wheel: 42
-      response: Rely on the Xfinity 10G Network for a faster connection than AT&T Fiber, Verizon Fios, or T-Mobile 5G Home Internet can deliver – in and out of the home.
-    - question-5:
-      category: Fastest Speeds
-      text: We have more tools than any provider to connect people, anywhere, including more than _______ million wireless hotspots nationwide, powered by Xfinity 10G.
-      options:
-        -
-        - 100
-        - 500,000
-        - 10 Million
-        - 22 Million
-      wheel: 134
-      correct: 4
-      response: With the Xfinity 10G Network and more than 22 Million WiFi hotspots for faster speeds everywhere, customers get the Fastest Internet In and Out of Home.
-    - question-6:
-      category: XFINITY 10G Network
-      text: The Xfinity 10G Network is the new brand for our ________ network.
-      options:
-        -
-        - 10 Gig
-        - Internet service
-        - Next-generation
-        - Mobile
-      correct: 3
-      wheel: 314
-      response: The Xfinity 10G Network is the brand for our next-generation network.
-    - question-7:
-      category: XFINITY 10G Network
-      text: What are some of the key benefits that the Xfinity 10G Network delivers?
-      options:
-        -
-        - Fastest internet
-        - Consistent, reliable performance
-        - Best entertainment & gaming experience
-        - All of the Above
-      correct: 3
-      wheel: 314
-      response: The Xfinity 10G Network is more than speed. The Xfinity 10G Network is a holistic combination of reliability, security, power, resilience, innovation, and speed.
-    - question-8:
-      category: XFINITY 10G Network
-      text: Project Genesis network enhancements are a key driver for the Xfinity 10G Network rebrand. As of April 2023, how many homes and businesses have access to Genesis network speeds, improved capacity, and reliability?
-      wheel: 0
-      options:
-        -
-        - 5 Million
-        - 11 Million
-        - 30 Million
-        - 60 Million
-      correct: 2
-      response: Project Genesis, a multi-year network evolution project to bring faster download and upload speeds to customers and make our network even smarter and more reliable, is a key reason why we are well-positioned to rebrand our network.
-    - question-9:
-      category: Entertainment & Gaming
-      text: An uninterrupted experience on apps like Xumo, Peacock, Netflix, Prime Video, and more, via the Xfinity 10G Network is an example ________.
-      options:
-        -
-        - Fastest In and Out of Home
-        - Incredible Reliability
-        - Seamless Streaming
-        - Ultra Fast Speed
-      correct: 3
-      wheel: 89
-      response: Entertainment buffs can Seamlessly Stream live TV, sports, movies, and more with crystal clear quality, thanks to the Xfinity 10G Network.
-    - question-10:
-      category: Entertainment & Gaming
-      text: The extra capacity and low latency of the Xfinity 10G Network creates a faster, more reliable network, which is especially important for streaming in 4K and _________.
-      options:
-        -
-        - Blogging
-        - Online shopping
-        - Web design
-        - Gaming
-      correct: 4
-      wheel: 268
-      response: The Xfinity 10G Network is built for streaming and gaming on multiple devices, even streaming in 4K.
+  - question-1:
+    category: Incredible Reliability
+    text: Launching later this year, Storm-Ready WiFi will mean customers can stay connected and secure even when _______.
+    options:
+      -
+      - A pet knocks over the Gateway
+      - Grandma comes to visit
+      - Kids are fighting over the remote
+      - The power goes out
+    correct: 4
+    wheel: 224
+    response: Storm-Ready WiFi will mean customers can stay connected and secure even when the power goes out (and when Grandma comes to visit too).
+  - question-2:
+    category: Incredible Reliability
+    text: Please provide the best answer. With wall-to-wall WiFi, only Xfinity guarantees to keep every _______ connected in every room of your home.
+    options:
+      -
+      - Cell phone/ tablet
+      - Computer
+      - Device
+      - Smart home device
+    correct: 3
+    wheel: 178
+    response: With wall-to-wall WiFi, only Xfinity guarantees to keep every device (computer, phone, TV, you name it) connected in every room of your home.
+  - question-3:
+    category: Incredible Reliability
+    text: An always strong connection when gaming, streaming, or making video calls, even when using multiple devices, is example of ___________.
+    options:
+      -
+      - Fastest In and Out of Home
+      - Incredible Reliability
+      - Seamless Streaming
+      - Ultra Fast Speed
+    correct: 2
+    wheel: 0
+    response: The Incredible Reliability of the Xfinity 10G Network means the connection on video calls, live streams, and more will always remain strong.
+  - question-4:
+    category: Fastest Speeds
+    text: The Xfinity 10G Network delivers ultra fast speeds in and out of home that are faster than _______.
+    options:
+      -
+      - AT&T Fiber
+      - Verizon Fios
+      - T-Mobile 5G Home Internet
+      - All of the Above
+    correct: 4
+    wheel: 42
+    response: Rely on the Xfinity 10G Network for a faster connection than AT&T Fiber, Verizon Fios, or T-Mobile 5G Home Internet can deliver – in and out of the home.
+  - question-5:
+    category: Fastest Speeds
+    text: We have more tools than any provider to connect people, anywhere, including more than _______ million wireless hotspots nationwide, powered by Xfinity 10G.
+    options:
+      -
+      - 100
+      - 500,000
+      - 10 Million
+      - 22 Million
+    wheel: 134
+    correct: 4
+    response: With the Xfinity 10G Network and more than 22 Million WiFi hotspots for faster speeds everywhere, customers get the Fastest Internet In and Out of Home.
+  - question-6:
+    category: XFINITY 10G Network
+    text: The Xfinity 10G Network is the new brand for our ________ network.
+    options:
+      -
+      - 10 Gig
+      - Internet service
+      - Next-generation
+      - Mobile
+    correct: 3
+    wheel: 314
+    response: The Xfinity 10G Network is the brand for our next-generation network.
+  - question-7:
+    category: XFINITY 10G Network
+    text: What are some of the key benefits that the Xfinity 10G Network delivers?
+    options:
+      -
+      - Fastest internet
+      - Consistent, reliable performance
+      - Best entertainment & gaming experience
+      - All of the Above
+    correct: 3
+    wheel: 314
+    response: The Xfinity 10G Network is more than speed. The Xfinity 10G Network is a holistic combination of reliability, security, power, resilience, innovation, and speed.
+  - question-8:
+    category: XFINITY 10G Network
+    text: Project Genesis network enhancements are a key driver for the Xfinity 10G Network rebrand. As of April 2023, how many homes and businesses have access to Genesis network speeds, improved capacity, and reliability?
+    wheel: 0
+    options:
+      -
+      - 5 Million
+      - 11 Million
+      - 30 Million
+      - 60 Million
+    correct: 2
+    response: Project Genesis, a multi-year network evolution project to bring faster download and upload speeds to customers and make our network even smarter and more reliable, is a key reason why we are well-positioned to rebrand our network.
+  - question-9:
+    category: Entertainment & Gaming
+    text: An uninterrupted experience on apps like Xumo, Peacock, Netflix, Prime Video, and more, via the Xfinity 10G Network is an example ________.
+    options:
+      -
+      - Fastest In and Out of Home
+      - Incredible Reliability
+      - Seamless Streaming
+      - Ultra Fast Speed
+    correct: 3
+    wheel: 89
+    response: Entertainment buffs can Seamlessly Stream live TV, sports, movies, and more with crystal clear quality, thanks to the Xfinity 10G Network.
+  - question-10:
+    category: Entertainment & Gaming
+    text: The extra capacity and low latency of the Xfinity 10G Network creates a faster, more reliable network, which is especially important for streaming in 4K and _________.
+    options:
+      -
+      - Blogging
+      - Online shopping
+      - Web design
+      - Gaming
+    correct: 4
+    wheel: 268
+    response: The Xfinity 10G Network is built for streaming and gaming on multiple devices, even streaming in 4K.
 results:
   win:
     title: Perfect Score!
