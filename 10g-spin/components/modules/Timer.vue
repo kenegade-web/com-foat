@@ -1,5 +1,5 @@
 <template lang="pug">
-.timer
+.timer.ml-4
   .text-wrap
     p.uppercase.time-title Game Timer
     p.time(:class="[timerGo ? 'active': '']")
@@ -83,7 +83,7 @@ export default {
     line-height: .5
   .time
     font-size: 3rem
-    color: $spin-secondary
+    color: darken(white, 30%)
     &.active
       color: white
     span

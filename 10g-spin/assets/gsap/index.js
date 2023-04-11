@@ -24,8 +24,8 @@ export const animations = {
             console.log('degrees:' + this.questionDegrees)
             const tl = gsap.timeline()
             tl
-                .to('#left-side', { left: "-100%", duration: 1, ease: "back.inOut" })
-                .to('#wedge', { left: "-120%", duration: 1, ease: "back.inOut" }, "<")
+                .to('#left-side', { left: "-100%", duration: 1.33, ease: "back.inOut" })
+                .to('#wedge', { left: "-120%", duration: 1.33, ease: "back.inOut" }, "<")
                 .to('#wedge', { opacity: 0 })
             this.wheelTrans()
             setTimeout(() => {
@@ -35,21 +35,21 @@ export const animations = {
         questionTransOut() {
             const tl = gsap.timeline()
             tl
-                .to(['#left-side'], { left: "-100%", duration: 1, ease: "back.in" })
-            setTimeout(() => {
-                this.wheelTrans()
-            }, 250);
+                .to(['#left-side'], { left: "-100%", duration: 1.1, ease: "back.in" })
+                // setTimeout(() => {
+            this.wheelTrans()
+                // }, 150);
             setTimeout(() => {
                 this.$store.commit('handleProgress')
-            }, 900)
+            }, 1000)
         },
         wheelTrans() {
             const tl = gsap.timeline()
             tl
-                .to(['#wheel-wrap', '#wheel-center'], { left: "-35%", delay: .25, duration: 1.5, ease: "back.inOut" }, "<")
+                .to(['#wheel-wrap', '#wheel-center'], { left: "-30%", delay: .25, duration: 1.5, ease: "back.inOut" }, "<")
                 .to('#wheel', { rotation: this.questionDegrees, duration: 3.5, ease: "back.inOut" })
                 .to('#wheel', { rotation: this.data.wheel, duration: 0, ease: "back.inOut" })
-                .to(['#wheel-wrap', '#wheel-center'], { left: "0%", delay: .25, duration: 1.5, ease: "back.inOut" })
+                .to(['#wheel-wrap', '#wheel-center'], { left: "10%", delay: .25, duration: 1.5, ease: "back.inOut" })
 
 
             setTimeout(() => {

@@ -1,17 +1,19 @@
 <template lang='pug'>
 #question-mod.question-module.text-white(:class='{ freeze }')
-    header
-        ModulesTimer
-    section
-        p.text-3xl(v-if='!response') {{ data.text }}
-        p.result(v-if='response') {{ correct.includes(question) ? 'Correct!' : 'Not Quite' }}
-        p.response-text.mb-20(v-if='response') {{ data.response }}
-    footer.flex-col
-        .next(@click='handleView' v-if='response')
-            button.primary Spin Again
-        .option.text-2xl(v-else v-for='option, i in options')
-            button(@click='handleAnswer' :data-choice="option" :data-option='i + 1').primary {{ option }}
-        //- .dev {{data.options[data.correct]}}
+  include ../../assets/pug/index
+  +correct
+  header
+      ModulesTimer
+  section
+      p.text-3xl.leading-normal(v-if='!response') {{ data.text }}
+      p.result(v-if='response') {{ correct.includes(question) ? 'Correct!' : 'Not Quite' }}
+      p.response-text.mb-20.leading-normal(v-if='response') {{ data.response }}
+  footer.flex-col
+      .next(@click='handleView' v-if='response')
+          button.primary Spin Again
+      .option.text-2xl(v-else v-for='option, i in options')
+          button(@click='handleAnswer' :data-choice="option" :data-option='i + 1').primary {{ option }}
+      //- .dev {{data.options[data.correct]}}
 
 </template>
 <script>
@@ -66,6 +68,7 @@ export default {
     header, section, footer
         @include flex-center
     header
+        margin-top: 10%
         p
             font-weight: 400
             text-transform: uppercase
@@ -78,14 +81,15 @@ export default {
         p
             flex-flow: column
             padding: 0.25rem 0.5rem
-            margin: 3% 10% 0
+            margin: 0 10%
             font-weight: 400
-            line-height: 1.3
+
             &.response-text
               font-size: 2rem
               margin-bottom: 5%
+              margin-top: 1rem
             &.result
-                margin: 10px 10%
+                margin: 10%
                 text-transform: uppercase
                 color: white
                 line-height: 1
@@ -94,31 +98,31 @@ export default {
                 font-weight: 600
                 border-bottom: 3px solid white
     footer
-        margin-bottom: 5rem
         .option
             width: 70%
-            height: 16%
+            // height: 13%
             text-align: center
             margin: 2% auto
             button
-                width: 90%
-                height: 100%
-                border: 3px solid
-                border-radius: 20px
-                padding-top: 8px
+                width: 100%
+                font-size: 1.4rem
+                padding: 1rem 0.8rem .64rem 0.8rem
+                border-width: 4px
                 &:hover
                   background: white
                   color: $spin-primary
+
         .next
-            width: 40%
-            // height: 10%
-            border: 3px solid
-            border-radius: 20px
-            padding-top: 8px
-            padding-bottom: 3px
-            &:hover
-              background: white
-              color: $spin-primary
+            width: 80%
+            align-self: center
+            padding-bottom: 20px
+            button
+                width: 60%
+                font-size: 1.4rem
+                padding: 0.8rem 0.8rem 0.34rem 0.8rem
+                &:hover
+                  background: white
+                  color: $spin-primary
         .dev
             position: absolute
             font-size: 1rem
