@@ -60,9 +60,10 @@ export default {
             width: 60%
             left: 40%
         &.left
-            width: 40%
+            width: 50%
             left: 0
             background-color: $spin-match
+            overflow: visible
     header
         min-height: 50px
         z-index: 10
@@ -70,9 +71,6 @@ export default {
             width: 100%
             max-width: 300px
             padding-bottom: 15px
-    section
-        z-index: 12
     footer
         min-height: 50px
-        z-index: 10
 </style>

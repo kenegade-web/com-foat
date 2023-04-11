@@ -1,7 +1,7 @@
 <template lang='pug'>
 #question-mod.question-module.text-white(:class='{ freeze }')
     header
-      ModulesTimer
+        ModulesTimer
     section
         p.text-3xl(v-if='!response') {{ data.text }}
         p.result(v-if='response') {{ correct.includes(question) ? 'Correct!' : 'Not Quite' }}
@@ -17,34 +17,34 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-  data() {
-    return{
+    data() {
+        return {
 
-    }
-  },
+        }
+    },
     computed: {
-      ...mapGetters({data: 'questionData'}),
-      ...mapState(['response', 'question', 'correct', 'freeze']),
-      options() { return this.data.options.slice(1) },
+        ...mapGetters({ data: 'questionData' }),
+        ...mapState(['response', 'question', 'correct', 'freeze']),
+        options() { return this.data.options.slice(1) },
     },
 
     methods: {
-      handleAnswer(event) {
+        handleAnswer(event) {
             +event.target.dataset.option === this.data.correct
-            ? (this.$store.commit('handleAnswer', true),
-            event.currentTarget.classList.add('correct'))
-            : (this.$store.commit('handleAnswer', false),
-            event.currentTarget.classList.add('incorrect'))
+                ? (this.$store.commit('handleAnswer', true),
+                    event.currentTarget.classList.add('correct'))
+                : (this.$store.commit('handleAnswer', false),
+                    event.currentTarget.classList.add('incorrect'))
             this.$store.commit('handleFreeze', { val: true, time: 500 })
             this.$store.commit('handleTimer')
             setTimeout(() => this.$store.commit('handleResponse', true), 500)
 
             //SET UP ANALYTICS
-              this.$store.commit('GA_DATAHANDLE', {
-                  question: this.data.text,
-                  choice: event.target.dataset.choice,
-                  category: '10G Spin | ' + 'Category: ' + this.question.category,
-              }
+            this.$store.commit('GA_DATAHANDLE', {
+                question: this.data.text,
+                choice: event.target.dataset.choice,
+                category: '10G Spin | ' + 'Category: ' + this.question.category,
+            }
             )
         },
         handleView() {
@@ -53,7 +53,7 @@ export default {
                 this.$store.commit('handleView')
                 this.$store.commit('handleProgress')
             }, 1000)
-          this.$store.commit('handleFreeze', { val: true, time: 2500 })
+            this.$store.commit('handleFreeze', { val: true, time: 2500 })
 
         },
     },
@@ -65,12 +65,10 @@ export default {
     grid-template-rows: 0.5fr .8fr 1.25fr
     width: 100%
     height: 100%
-    max-height: 98%
     position: absolute
-    z-index: 99
     left: -100%
     header, section, footer
-        @include flex-left-fill
+        @include flex-center
     header
         p
             font-weight: 400
@@ -81,12 +79,9 @@ export default {
     section
         flex-flow: column
         padding: 0.25rem 0.25rem
-        max-width: 50%
-        margin: 0 10% 0 0
         p
             flex-flow: column
             padding: 0.25rem 0.5rem
-            max-width: 80%
             margin: 3% 10% 0
             font-weight: 400
             line-height: 1.3
@@ -101,11 +96,8 @@ export default {
                 padding-bottom: 1rem
                 font-weight: 600
                 border-bottom: 3px solid $spin-primary
-                // border-radius: 20px
-                width: 60%
     footer
         margin-bottom: 1rem
-        width: 50%
         .option
             width: 70%
             height: 16%
