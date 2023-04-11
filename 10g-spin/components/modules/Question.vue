@@ -1,7 +1,5 @@
 <template lang='pug'>
 #question-mod.question-module.text-white(:class='{ freeze }')
-  include ../../assets/pug/index
-  +correct
   header
       ModulesTimer
   section
@@ -10,7 +8,8 @@
       p.response-text.mb-20.leading-normal(v-if='response') {{ data.response }}
   footer.flex-col
       .next(@click='handleView' v-if='response')
-          button.primary Spin Again
+          button(v-if=' this.end').primary Next
+          button(v-else).primary Spin Again
       .option.text-2xl(v-else v-for='option, i in options')
           button(@click='handleAnswer' :data-choice="option" :data-option='i + 1').primary {{ option }}
       //- .dev {{data.options[data.correct]}}
@@ -26,7 +25,7 @@ export default {
     },
     computed: {
         ...mapGetters({ data: 'questionData' }),
-        ...mapState(['response', 'question', 'correct', 'freeze']),
+        ...mapState(['response', 'question', 'correct', 'freeze', 'end']),
         options() { return this.data.options.slice(1) },
     },
 
@@ -40,18 +39,17 @@ export default {
             this.$store.commit('handleFreeze', { val: true, time: 500 })
             this.$store.commit('handleTimer')
             setTimeout(() => this.$store.commit('handleResponse', true), 500)
-
             //SET UP ANALYTICS
-            this.$store.commit('GA_DATAHANDLE', {
-                question: this.data.text,
-                choice: event.target.dataset.choice,
-                category: '10G Spin | ' + 'Category: ' + this.question.category,
-            }
+              this.$store.commit('GA_DATAHANDLE', {
+                  question: this.data.text,
+                  choice: event.target.dataset.choice,
+                  category: '10G Spin | ' + 'Category: ' + this.question.category,
+              }
             )
         },
-        handleView() {
-          this.$store.commit('handleAnimate', 'questionTrans')
-          this.$store.commit('handleFreeze', { val: true, time: 2500 })
+      handleView() {
+            this.$store.commit('handleAnimate', 'questionTrans'),
+            this.$store.commit('handleFreeze', { val: true, time: 2500 })
         },
     },
 }

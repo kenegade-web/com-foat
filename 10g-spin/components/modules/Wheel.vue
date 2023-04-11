@@ -4,6 +4,7 @@
   +wedge
   +wheel
   +wheelBase
+  +wheelArrow
 </template>
 <script>
 import { mapState } from 'vuex'
@@ -37,6 +38,9 @@ export default {
     #wedge
       position: absolute
       z-index: 3
+    #wheel-arrow
+      position: absolute
+      z-index: 10
     // .wheel
     //   position: relative
     //   background: url(/img/the-wheel-temp.png)

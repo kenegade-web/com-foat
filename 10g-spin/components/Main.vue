@@ -2,10 +2,11 @@
 .main-screen
     section.left(id="left-side" :class="[view === 'game' ? 'no-bg':'game']")
         ModulesIntro(v-if='view === "intro"')
+        ModulesOutro(v-if='view === "outro"')
         ModulesQuestion(v-if='view === "game"')
     section.right
-        ModulesCenter(v-if='view !== ""')
-        ModulesWheel(v-if='view === "intro" || view==="game"')
+        ModulesCenter
+        ModulesWheel
 </template>
 
 <script>

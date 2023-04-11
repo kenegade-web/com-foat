@@ -6,7 +6,7 @@ export const state = () => ({
     howto: false,
     modal: false,
     response: false,
-    question: 1,
+    question: 9,
     questionBank: [],
     correct: [],
     incorrect: [],
@@ -42,7 +42,7 @@ export const state = () => ({
         display_name: '',
         email: '',
         ntid: '',
-        score: 0,
+        score: 9,
         time: '',
         timeRaw: ''
     },
@@ -86,7 +86,7 @@ export const mutations = {
     },
     handleEnd(state) {
         state.view = 'outro'
-        this.dispatch('postScore', state.entry)
+            // this.dispatch('postScore', state.entry)
     },
     handleTimer(state) {
         state.started ? (state.timerGo = !state.timerGo, state.timeRestart = true) : this.commit('timerFirstGo');
@@ -126,8 +126,8 @@ export const mutations = {
         state.gaData.question = state.questionBank[state.question - 1]
             // end / win / lose
         let allQuestions = [...state.correct, ...state.incorrect]
-        allQuestions.length === 10 && (state.end = true, this.commit('GA_RESULTSET'))
-        state.correct.length === 10 && (state.win = true)
+        state.question === 10 && (state.end = true, this.commit('GA_RESULTSET'))
+        state.entry.score > 7 && (state.win = true)
 
     },
     handleResponse(state, val) {
