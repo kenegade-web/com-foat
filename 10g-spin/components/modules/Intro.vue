@@ -50,12 +50,6 @@ export default {
         background-size: cover
         width: 100%
         height: 100%
-        // max-width: 95%
-        // max-height: 95%
-        // border: 8px solid $spin-primary
-        // border-left: 16px solid $spin-primary
-        // border-right: 16px solid $spin-primary
-        // border-radius: 80px
         z-index: 99
         section
             padding: 0.5rem

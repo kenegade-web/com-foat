@@ -5,11 +5,11 @@
     section
         p.text-3xl(v-if='!response') {{ data.text }}
         p.result(v-if='response') {{ correct.includes(question) ? 'Correct!' : 'Not Quite' }}
-        p.response-text(v-if='response') {{ data.response }}
+        p.response-text.mb-20(v-if='response') {{ data.response }}
     footer.flex-col
         .next(v-if='response')
-            button(@click='handleView').primary next
-        .option.text-3xl(v-else v-for='option, i in options')
+            button(@click='handleView').primary Spin Again
+        .option.text-2xl(v-else v-for='option, i in options')
             button(@click='handleAnswer' :data-choice="option" :data-option='i + 1').primary {{ option }}
         //- .dev {{data.options[data.correct]}}
 
@@ -48,13 +48,8 @@ export default {
             )
         },
         handleView() {
-            this.$store.commit('handleAnimate', 'spin')
-            setTimeout(() => {
-                this.$store.commit('handleView')
-                this.$store.commit('handleProgress')
-            }, 1000)
+          this.$store.commit('handleAnimate', 'questionTrans')
           this.$store.commit('handleFreeze', { val: true, time: 2500 })
-
         },
     },
 }
@@ -62,7 +57,7 @@ export default {
 <style lang='sass' scoped>
 .question-module
     display: grid
-    grid-template-rows: 0.5fr .8fr 1.25fr
+    grid-template-rows: 0.5fr .5fr 1.25fr
     width: 100%
     height: 100%
     max-height: 98%
@@ -82,7 +77,8 @@ export default {
         flex-flow: column
         padding: 0.25rem 0.25rem
         max-width: 50%
-        margin: 0 10% 0 0
+        margin: 0 10% 2% 0
+        height: initial
         p
             flex-flow: column
             padding: 0.25rem 0.5rem
@@ -92,6 +88,7 @@ export default {
             line-height: 1.3
             &.response-text
               font-size: 2rem
+              margin-bottom: 5%
             &.result
                 margin: 10px 10%
                 text-transform: uppercase
@@ -106,7 +103,7 @@ export default {
     footer
         margin-bottom: 1rem
         width: 50%
-        .option
+        .option, .next
             width: 70%
             height: 16%
             text-align: center
@@ -116,13 +113,10 @@ export default {
                 height: 100%
                 border: 3px solid
                 border-radius: 20px
+                padding-top: 8px
         .next
-            width: 80%
-            align-self: flex-end
-            padding-bottom: 20px
-            button
-                height: 80px
-                max-width: 50%
+          width: 50%
+          height: 18%
         .dev
             position: absolute
             font-size: 1rem

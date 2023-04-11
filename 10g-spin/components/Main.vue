@@ -4,7 +4,8 @@
         ModulesCenter(v-if='view !== ""')
         ModulesIntro(v-if='view === "intro"')
         ModulesQuestion(v-if='view === "game"')
-        ModulesWheel(v-if='view === "intro" || view==="game"')
+        ModulesOutro(v-if='view === "outro"')
+        ModulesWheel(v-if='view !== ""')
 </template>
 
 <script>
@@ -28,9 +29,9 @@ export default {
             }
         },
         animate(val) {
-            if (val === 'spin') {
+            if (val === 'questionTrans') {
                 this.$nextTick(() => {
-                    this.spinWheel()
+                    this.questionTransOut()
                 })
             }
             if (val === 'introTrans') {

@@ -30,24 +30,36 @@ export const animations = {
                 this.$store.commit('handleView')
             }, 1000);
         },
+        questionTransOut() {
+            const tl = gsap.timeline()
+            tl
+                .to('#question-mod', { left: "-100%", duration: .8, ease: "back.in" })
+            setTimeout(() => {
+                this.wheelTrans()
+            }, 750);
+            setTimeout(() => {
+                this.$store.commit('handleProgress')
+            }, 700)
+        },
         wheelTrans() {
             const tl = gsap.timeline()
             tl
-                .to('#question-mod', { left: "-100%", duration: 1, ease: "back.in" })
                 .to(['#wheel-wrap', '#wheel-center'], { left: "25%", delay: .5, duration: 1, ease: "power1.inOut" }, "<")
                 .to('#wheel', { rotation: this.questionDegrees, duration: 3, ease: "back.inOut" })
                 .to('#wheel', { rotation: this.data.wheel, duration: 0, ease: "back.inOut" })
                 .to(['#wheel-wrap', '#wheel-center'], { left: "50%", delay: .5, duration: 1, ease: "power1.inOut" })
             setTimeout(() => {
-                this.questionTrans()
+                this.questionTransIn()
             }, 5000);
-
         },
-        questionTrans() {
+        questionTransIn() {
             const tl = gsap.timeline()
             tl
                 .to('#question-mod', { left: "0%", duration: 1, ease: "power1.inOut" })
-        }
+            setTimeout(() => {
+                this.commit('handleTimer')
+            }, 1100)
+        },
     }
 
 }

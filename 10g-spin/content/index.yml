@@ -146,6 +146,7 @@ questions:
       wheel: 268
       response: The Xfinity 10G Network is built for streaming and gaming on multiple devices, even streaming in 4K.
 results:
+  header: The Xfinity 10G Network Presents
   win:
     title: Perfect Score!
     copy: "That’s some next-gen knowledge! You’re entered to win a $10 gift card of your choice. Thanks for playing."
@@ -159,4 +160,4 @@ results:
     titleA: You Scored
     titleB: out of 10
     copy: Ooh, not quite! You need 8 or more right to be entered to win a $10 gift card. So why not come back and try Xfinity 10G Spin again!
-    button: I'M ALL SET
+    button: GIVE IT ANOTHER SHOT

@@ -138,8 +138,6 @@ export const mutations = {
     handleProgress(state) {
         state.question++
             state.response = false
-        state.animate = 'spin'
-        this.commit('handleTimer')
     },
     //GOOGLE ANALYTICS STUFF
     GA_DATAHANDLE(state, payload) {
