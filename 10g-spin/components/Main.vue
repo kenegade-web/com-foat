@@ -1,11 +1,11 @@
 <template lang='pug'>
 .main-screen
-    section
-        ModulesCenter(v-if='view !== ""')
+    section.left(id="left-side" :class="[view === 'game' ? 'no-bg':'game']")
         ModulesIntro(v-if='view === "intro"')
         ModulesQuestion(v-if='view === "game"')
-        ModulesOutro(v-if='view === "outro"')
-        ModulesWheel(v-if='view !== ""')
+    section.right
+        ModulesCenter(v-if='view !== ""')
+        ModulesWheel(v-if='view === "intro" || view==="game"')
 </template>
 
 <script>
@@ -17,17 +17,18 @@ export default {
     computed: { ...mapGetters({}), ...mapState(['view', 'question', 'animate']) },
     mounted() {
         this.$store.commit('setQuestions')
+        this.spinWheel()
     },
     watch: {
-        view(val) {
-            if (val === 'game') {
-                this.$nextTick(() => {
-                    setTimeout(() => {
-                        this.$store.commit('handleTimer')
-                    }, 500);
-                })
-            }
-        },
+        // view(val) {
+        //     if (val === 'game') {
+        //         this.$nextTick(() => {
+        //             setTimeout(() => {
+        //                 this.$store.commit('handleTimer')
+        //             }, 500);
+        //         })
+        //     }
+        // },
         animate(val) {
             if (val === 'questionTrans') {
                 this.$nextTick(() => {
@@ -53,9 +54,19 @@ export default {
     background-size: cover
     overflow: hidden
     color: $spin-black
-    header, section, footer
-        @include flex-center-fill
-        width: 100vw
+    section
+        @include flex-center-absolute
+        &.right
+            width: 60%
+            left: 40%
+        &.left
+            width: 50%
+            left: 0
+            // background-color: $spin-match
+            background: linear-gradient(45deg, #160062, #160266)
+            overflow: visible
+            &.no-bg
+              background: none !important
     header
         min-height: 50px
         z-index: 10
@@ -63,9 +74,6 @@ export default {
             width: 100%
             max-width: 300px
             padding-bottom: 15px
-    section
-        z-index: 12
     footer
         min-height: 50px
-        z-index: 10
 </style>

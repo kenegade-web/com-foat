@@ -1,7 +1,8 @@
 <template lang="pug">
 #wheel-wrap.wheel-module
   include ../../assets/pug/index
-  +wheel#wheel
+  +wedge
+  +wheel
   +wheelBase
 </template>
 <script>
@@ -13,7 +14,7 @@ export default {
     }
   },
   computed: {
-    ...mapState([''])
+    ...mapState(['view'])
   },
 
   methods: {
@@ -26,15 +27,17 @@ export default {
     position: absolute
     width: 100%
     height: 100%
-    max-width: 700px
-    max-height: 700px
-    left: 50%
     background-size: contain
-    .wheel, .wheel-center, .wheel-base
+    #wheel, #wheel-base
       position: absolute
+      left: 0
       z-index: 2
-    .wheel-base
+    #wheel-base
       z-index: 1
+    #wedge
+      position: absolute
+      left: 0
+      z-index: 3
     // .wheel
     //   position: relative
     //   background: url(/img/the-wheel-temp.png)

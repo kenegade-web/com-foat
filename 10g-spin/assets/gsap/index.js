@@ -17,48 +17,53 @@ export const animations = {
         spinWheel() {
             const tl = gsap.timeline()
             tl
-                .to('#wheel', { rotation: 360, duration: 1, ease: "power1.inOut" })
-                .from('#mtm', { x: -250, scale: 0.9, opacity: 0, duration: 1, ease: "back.inOut" }, '<')
+                .to('#wheel', { rotation: this.questionDegrees, duration: 3, ease: "back.inOut" })
+                .to('#wheel', { rotation: this.data.wheel, duration: 0, ease: "back.inOut" })
         },
         introTrans() {
             console.log('degrees:' + this.questionDegrees)
             const tl = gsap.timeline()
             tl
-                .to('#intro', { x: -1250, duration: 1, ease: "back.in" }, )
+                .to('#left-side', { left: "-100%", duration: 1, ease: "back.inOut" })
+                .to('#wedge', { left: "-120%", duration: 1, ease: "back.inOut" }, "<")
+                .to('#wedge', { opacity: 0 })
             this.wheelTrans()
             setTimeout(() => {
                 this.$store.commit('handleView')
-            }, 1000);
+            }, 500);
         },
         questionTransOut() {
             const tl = gsap.timeline()
             tl
-                .to('#question-mod', { left: "-100%", duration: .8, ease: "back.in" })
+                .to(['#left-side'], { left: "-100%", duration: 1, ease: "back.in" })
             setTimeout(() => {
                 this.wheelTrans()
-            }, 750);
+            }, 250);
             setTimeout(() => {
                 this.$store.commit('handleProgress')
-            }, 700)
+            }, 900)
         },
         wheelTrans() {
             const tl = gsap.timeline()
             tl
-                .to(['#wheel-wrap', '#wheel-center'], { left: "25%", delay: .5, duration: 1, ease: "power1.inOut" }, "<")
-                .to('#wheel', { rotation: this.questionDegrees, duration: 3, ease: "back.inOut" })
+                .to(['#wheel-wrap', '#wheel-center'], { left: "-35%", delay: .25, duration: 1.5, ease: "back.inOut" }, "<")
+                .to('#wheel', { rotation: this.questionDegrees, duration: 3.5, ease: "back.inOut" })
                 .to('#wheel', { rotation: this.data.wheel, duration: 0, ease: "back.inOut" })
-                .to(['#wheel-wrap', '#wheel-center'], { left: "50%", delay: .5, duration: 1, ease: "power1.inOut" })
+                .to(['#wheel-wrap', '#wheel-center'], { left: "0%", delay: .25, duration: 1.5, ease: "back.inOut" })
+
+
             setTimeout(() => {
                 this.questionTransIn()
-            }, 5000);
+            }, 5200);
         },
         questionTransIn() {
+            console.log('monkeys')
             const tl = gsap.timeline()
             tl
-                .to('#question-mod', { left: "0%", duration: 1, ease: "power1.inOut" })
+                .to(['#left-side'], { left: "0%", duration: 1.5, ease: "power1.inOut" })
             setTimeout(() => {
-                this.commit('handleTimer')
-            }, 1100)
+                this.$store.commit('handleTimer')
+            }, 1000)
         },
     }
 

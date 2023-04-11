@@ -89,9 +89,7 @@ export const mutations = {
         this.dispatch('postScore', state.entry)
     },
     handleTimer(state) {
-        state.started ? (state.timerGo = !state.timerGo, state.timeRestart = true) : setTimeout(() => {
-            this.commit('timerFirstGo')
-        }, 3000);
+        state.started ? (state.timerGo = !state.timerGo, state.timeRestart = true) : this.commit('timerFirstGo');
         // state.entry.timeRaw = payload
     },
     timerFirstGo(state) {

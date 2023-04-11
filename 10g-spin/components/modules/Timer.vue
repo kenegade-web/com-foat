@@ -2,7 +2,7 @@
 .timer
   .text-wrap
     p.uppercase.time-title Game Timer
-    p.time
+    p.time(:class="[timerGo ? 'active': '']")
       span {{ this.minutes }}:
       span {{ this.seconds }}:
       span {{ this.milliseconds }}
@@ -83,7 +83,9 @@ export default {
     line-height: .5
   .time
     font-size: 3rem
-    color: #5c57a5
+    color: $spin-secondary
+    &.active
+      color: white
     span
       text-align: center
       display: inline-block

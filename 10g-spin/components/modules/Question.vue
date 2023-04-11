@@ -1,14 +1,14 @@
 <template lang='pug'>
 #question-mod.question-module.text-white(:class='{ freeze }')
     header
-      ModulesTimer
+        ModulesTimer
     section
         p.text-3xl(v-if='!response') {{ data.text }}
         p.result(v-if='response') {{ correct.includes(question) ? 'Correct!' : 'Not Quite' }}
         p.response-text.mb-20(v-if='response') {{ data.response }}
     footer.flex-col
-        .next(v-if='response')
-            button(@click='handleView').primary Spin Again
+        .next(@click='handleView' v-if='response')
+            button.primary Spin Again
         .option.text-2xl(v-else v-for='option, i in options')
             button(@click='handleAnswer' :data-choice="option" :data-option='i + 1').primary {{ option }}
         //- .dev {{data.options[data.correct]}}
@@ -17,34 +17,34 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-  data() {
-    return{
+    data() {
+        return {
 
-    }
-  },
+        }
+    },
     computed: {
-      ...mapGetters({data: 'questionData'}),
-      ...mapState(['response', 'question', 'correct', 'freeze']),
-      options() { return this.data.options.slice(1) },
+        ...mapGetters({ data: 'questionData' }),
+        ...mapState(['response', 'question', 'correct', 'freeze']),
+        options() { return this.data.options.slice(1) },
     },
 
     methods: {
-      handleAnswer(event) {
+        handleAnswer(event) {
             +event.target.dataset.option === this.data.correct
-            ? (this.$store.commit('handleAnswer', true),
-            event.currentTarget.classList.add('correct'))
-            : (this.$store.commit('handleAnswer', false),
-            event.currentTarget.classList.add('incorrect'))
+                ? (this.$store.commit('handleAnswer', true),
+                    event.currentTarget.classList.add('correct'))
+                : (this.$store.commit('handleAnswer', false),
+                    event.currentTarget.classList.add('incorrect'))
             this.$store.commit('handleFreeze', { val: true, time: 500 })
             this.$store.commit('handleTimer')
             setTimeout(() => this.$store.commit('handleResponse', true), 500)
 
             //SET UP ANALYTICS
-              this.$store.commit('GA_DATAHANDLE', {
-                  question: this.data.text,
-                  choice: event.target.dataset.choice,
-                  category: '10G Spin | ' + 'Category: ' + this.question.category,
-              }
+            this.$store.commit('GA_DATAHANDLE', {
+                question: this.data.text,
+                choice: event.target.dataset.choice,
+                category: '10G Spin | ' + 'Category: ' + this.question.category,
+            }
             )
         },
         handleView() {
@@ -60,12 +60,11 @@ export default {
     grid-template-rows: 0.5fr .5fr 1.25fr
     width: 100%
     height: 100%
-    max-height: 98%
     position: absolute
-    z-index: 99
-    left: -100%
+    z-index: 100
+    // left: -100%
     header, section, footer
-        @include flex-left-fill
+        @include flex-center
     header
         p
             font-weight: 400
@@ -76,13 +75,9 @@ export default {
     section
         flex-flow: column
         padding: 0.25rem 0.25rem
-        max-width: 50%
-        margin: 0 10% 2% 0
-        height: initial
         p
             flex-flow: column
             padding: 0.25rem 0.5rem
-            max-width: 80%
             margin: 3% 10% 0
             font-weight: 400
             line-height: 1.3
@@ -92,18 +87,15 @@ export default {
             &.result
                 margin: 10px 10%
                 text-transform: uppercase
-                color: $spin-primary
+                color: white
                 line-height: 1
                 font-size: 2.75rem
                 padding-bottom: 1rem
                 font-weight: 600
-                border-bottom: 3px solid $spin-primary
-                // border-radius: 20px
-                width: 60%
+                border-bottom: 3px solid white
     footer
-        margin-bottom: 1rem
-        width: 50%
-        .option, .next
+        margin-bottom: 5rem
+        .option
             width: 70%
             height: 16%
             text-align: center
@@ -114,9 +106,19 @@ export default {
                 border: 3px solid
                 border-radius: 20px
                 padding-top: 8px
+                &:hover
+                  background: white
+                  color: $spin-primary
         .next
-          width: 50%
-          height: 18%
+            width: 40%
+            // height: 10%
+            border: 3px solid
+            border-radius: 20px
+            padding-top: 8px
+            padding-bottom: 3px
+            &:hover
+              background: white
+              color: $spin-primary
         .dev
             position: absolute
             font-size: 1rem
@@ -145,16 +147,13 @@ export default {
                 width: 50%
                 height: 40%
                 padding-bottom: 5px
-                &:nth-child(odd)
-                    text-align: right
-                    padding-right: 15px
-                &:nth-child(even)
-                    text-align: left
-                    padding-left: 15px
                 button
                     max-width: 88%
                     height: 65px
                     font-size: 1.5rem
+                    &:hover
+                      background: white
+                      color: $spin-primary
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .question-module
@@ -172,17 +171,20 @@ export default {
             .option
                 width: 50%
                 height: 40%
-                &:nth-child(odd)
-                    text-align: right
-                    padding-right: 15px
-                &:nth-child(even)
-                    text-align: left
-                    padding-left: 15px
+                // &:nth-child(odd)
+                //     text-align: right
+                //     padding-right: 15px
+                // &:nth-child(even)
+                //     text-align: left
+                //     padding-left: 15px
                 button
                     max-width: 88%
                     font-size: 1.5rem
                     padding: 0.25rem
                     padding-top: 0.45rem
+                    &:hover
+                      background: white
+                      color: $spin-primary
             .next
                 width: 100%
                 align-self: flex-end
@@ -193,4 +195,7 @@ export default {
                     line-height: 1
                     padding-bottom: 0.45rem
                     font-size: 2rem
+                    &:hover
+                      background: white
+                      color: $spin-primary
 </style>
