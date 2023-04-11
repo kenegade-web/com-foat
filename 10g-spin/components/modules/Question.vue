@@ -66,7 +66,7 @@ export default {
     width: 100%
     height: 100%
     position: absolute
-    left: -100%
+    left: -100% //
     header, section, footer
         @include flex-center
     header

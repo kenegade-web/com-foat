@@ -36,7 +36,6 @@ export default {
       z-index: 1
     #wedge
       position: absolute
-      left: 0
       z-index: 3
     // .wheel
     //   position: relative

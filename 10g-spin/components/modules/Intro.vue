@@ -10,10 +10,9 @@
         footer
             button.primary(@click='handleView') {{data.button}}
     section(v-else)
-        .how-to.flex.flex-col(v-if='showForm')
-            ul.font-normal.list-disc.text-2xl.text-left
-                li.ml-10.mb-4 Play <strong>Xfinity 10G Spin</strong> for a chance to win a $10 gift card of your choice.
-                li.ml-10 Get the most right in the shortest time to earn the top spot on the Wall of Fame!
+        .how-to(v-if='showForm')
+            p Play <strong>Xfinity 10G Spin</strong> for a chance to win a $10 gift card of your choice.
+            p Get the most right in the shortest time to earn the top spot on the Wall of Fame!
             ModulesForm
         .flex(v-else)
             div
@@ -40,12 +39,36 @@ export default {
 <style lang='sass' scoped>
 .intro-module
     @include flex-center-fill
+    max-width: 90%
     margin-right: -20%
     flex-flow: column
     color: white
     z-index: 5
+    header, section, footer
+        display: flex
+        flex-flow: column
+        justify-content: flex-start
+        text-align: left
+        width: 100%
+    header
+        h1
+            @mixin x-font-bold
+            font-size: 8rem
+        h2
+            font-size: 2rem
+            font-weight: 400
     section
-        max-width: 80%
-        margin-right: -10%
+        p
+            font-size: 1.35rem
+    footer
+        button
+            margin-top: 2.5rem
+            border: 8px solid
+            width: 40%
+            padding: 1rem 1rem 0.6rem 1rem
+            border-radius: 33px
+            font-size: 1.5rem
+            font-weight: 400
+            text-transform: uppercase
 
 </style>
