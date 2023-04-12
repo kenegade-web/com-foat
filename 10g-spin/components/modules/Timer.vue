@@ -82,6 +82,7 @@ export default {
     font-size: 1.5rem
     line-height: .5
   .time
+    @include x-font-bold
     font-size: 3rem
     color: darken(white, 30%)
     &.active

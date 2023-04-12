@@ -61,7 +61,7 @@ export default {
 .main-screen
     @include flex-center-absolute
     @include x-font
-    background: url(/img/10g_grad_Apr04.jpg)
+    background: url('~/static/img/10g_grad_Apr04.jpg')
     background-size: cover
     overflow: hidden
     color: $spin-black
