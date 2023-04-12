@@ -80,7 +80,7 @@ export default {
             border-radius: 17px
             font-size: 1.5rem
             font-weight: 400
-            text-transform: uppercase
+            // text-transform: uppercase
             &:hover
               background: white
               color: $spin-primary

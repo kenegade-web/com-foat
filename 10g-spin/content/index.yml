@@ -7,7 +7,7 @@ categories:
 intro:
   header: The Xfinity 10G Network Presents
   copy: Show off how much you know about the latest breakthrough in the evolution of connectivity – the Xfinity 10G Network <br> <br> Answer 8 or more correctly for a chance to win.
-  button: Get Started!
+  button: Get Started
   howto:
     copy:
       - Play Xfinity 10G Spin for a chance to win a $10 gift card of your choice
@@ -18,12 +18,12 @@ intro:
       email: Comcast Employee Email
       emailSmall: Work email only, please
       ntid: Comcast NTID
-    button: SUBMIT
+    button: Submit
     disclaimer: All active, full-time and part-time employees of Comcast Cable and Comcast Corporation in the United States are eligible to participate. Contractors, international employees and employees of NBCUniversal and Comcast-Spectacor are not eligible.
     confirmation:
       header: You're Good to Go
       copy: It’s time to spin the wheel for the next-generation of broadband – the Xfinity 10G Network.
-      button: SPIN IT
+      button: Spin It
 questions:
   - question-1:
     category: Incredible Reliability
@@ -150,12 +150,12 @@ results:
   win:
     title: Perfect Score!
     copy: "That’s some next-gen knowledge! You’re entered to win a $10 gift card of your choice. Thanks for playing."
-    button: NEXT PLAYER
+    button: Next Player
   middle:
     title: You Scored
     copy: "You’re entered to win! Thanks for playing Xfinity 10G Spin and showing your knowledge of the revolutionary Xfinity 10G Network."
-    button: NEXT PLAYER
+    button: Next Player
   lose:
     title: You Only Scored
     copy: Ooh, not quite! You need 8 or more right to be entered to win a $10 gift card. So why not come back and try Xfinity 10G Spin again!
-    button: NEXT PLAYER
+    button: Next Player
