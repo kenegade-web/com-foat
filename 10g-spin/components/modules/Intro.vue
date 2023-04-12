@@ -1,6 +1,6 @@
 <template lang='pug'>
 .intro-module#intro
-    header
+    header(:class="{small: howto}")
         h2 {{data.header}}
         h1 10G Spin
     section(v-if='!howto')
@@ -17,7 +17,7 @@
             ModulesForm
         .flex(v-else)
             div
-                h3.text-4xl {{data.form.confirmation.header}}
+                h3.text-6xl.my-12 {{data.form.confirmation.header}}
                 p.mb-8 {{data.form.confirmation.copy}}
                 button.primary(@click='handleStart') {{data.form.confirmation.button}}
 </template>
@@ -52,25 +52,36 @@ export default {
         text-align: left
         width: 100%
     header
+        transition: all 1s
         h1
             @mixin x-font-bold
             font-size: 8rem
             margin-bottom: -1rem
+            transition: all 1s
         h2
             font-size: 2rem
             font-weight: 400
             margin-bottom: -1rem
+            transition: all 1s
+        &.small
+          h1
+            font-size: 6rem
+          h2
+             font-size: 1.5rem
     section
+        h3
+          font-size: 2.25rem
         p
             font-size: 1.5rem
         ul
+            max-width: 600px
             list-style: disc
-            font-size: 1.5rem
+            font-size: 1.35rem
             line-height: 2rem
             margin-bottom: 1.5rem
             margin-left: 1rem
             li
-              margin-bottom: 1.5rem
+              margin-bottom: 1.15rem
     footer
         button
             margin-top: 2.5rem

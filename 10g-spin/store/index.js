@@ -1,6 +1,8 @@
 import data from '@/content/index.yml'
+import dummy from '@/content/dummy.yml'
 export const state = () => ({
     data,
+    dummy,
     animate: '',
     view: 'intro',
     howto: false,

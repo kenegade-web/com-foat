@@ -9,28 +9,9 @@
       p.text-sm.float-left.pl-3.pb-3.text-red-300.w-full(v-if="this.errors.length") Please correct the following error(s):
         ul
           li(v-for="error in errors") {{ error }}
-      //- label(for='display_name')
-      //-     span *
-      //-     | {{data.labels.name}}
-      //- input(type='text' v-model='entry.display_name')
-      //- label.mb-0.pb-0.leading-5(for='email')
-      //-     span *
-      //-     | {{data.labels.email}}
-      //- input(type='email' v-model='entry.email')
-      //- span.text-sm.float-left.pl-3.pb-3 Work email only, please
-      //- label.mb-0.pb-0.leading-5(for='ntid')
-      //-     span *
-      //-     | {{data.labels.ntid}}
-      //- input(type='email' v-model='entry.ntid')
-      //- p.text-sm.float-left.pl-3.pb-3.text-red-600.w-full(v-if="this.errors.length") Please correct the following error(s):
-      //-   ul
-      //-     li(v-for="error in errors") {{ error }}
-      //- .response(v-else)
-      //-     img.max-h-64.mx-auto.pb-2(:src='data.image')
-      //-     p.form-response(v-html='formResponse')
   footer
     button.mt-4.primary(@click='checkForm') {{data.button}}
-      //- button.secondary(@click='handleView("leaderboard")') LEADERBOARD
+    p.disclaimer {{data.disclaimer}}
 </template>
 
 <script>
@@ -106,11 +87,10 @@ export default {
         label
           margin-top: 7%
         input
-            border-radius: 10px
             padding: 0.5rem 0.75rem 0.2rem 0.75rem
             margin-bottom: .75em
-            border: 6px solid white
-            border-radius: 20px
+            border: 3px solid white
+            border-radius: 10px
             background: #d7d7d7
             width: 100%
             font-weight: 300
@@ -131,6 +111,7 @@ export default {
 footer
     width: 90%
     button
+      border-width: 3px
       font-size: 1.3rem
       padding: 0.5rem 0.5rem 0.2rem 0.5rem
       // height: 60px
@@ -142,6 +123,9 @@ footer
             height: 40px
             font-size: 1.3rem
             max-width: 230px
+    .disclaimer
+      font-size: 15px
+      margin-top: 50px
 @media only screen and (max-device-width: 550px) and (orientation: portrait)
     .option
         flex-direction: column

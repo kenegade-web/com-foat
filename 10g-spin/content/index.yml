@@ -16,13 +16,13 @@ intro:
     labels:
       name: Name to display on Wall of Fame
       email: Comcast Employee Email
-      emailSmall: Work email only, please
+      emailSmall: "*Work email only, please"
       ntid: Comcast NTID
     button: Submit
     disclaimer: All active, full-time and part-time employees of Comcast Cable and Comcast Corporation in the United States are eligible to participate. Contractors, international employees and employees of NBCUniversal and Comcast-Spectacor are not eligible.
     confirmation:
-      header: You're Good to Go
-      copy: It’s time to spin the wheel for the next-generation of broadband – the Xfinity 10G Network.
+      header: You're All Set
+      copy: It’s time to spin the wheel for the next-generation of connectivity – the Xfinity 10G Network.
       button: Spin It
 questions:
   - question-1:
@@ -54,10 +54,10 @@ questions:
     text: An always strong connection when gaming, streaming, or making video calls, even when using multiple devices, is example of ___________.
     options:
       -
-      - Fastest In and Out of Home
-      - Incredible Reliability
-      - Seamless Streaming
-      - Ultra Fast Speed
+      - Fastest in and out of home
+      - Incredible reliability
+      - Seamless streaming
+      - Ultra-fast speed
     correct: 2
     wheel: 90
     response: The Incredible Reliability of the Xfinity 10G Network means the connection on video calls, live streams, and more will always remain strong.
@@ -84,7 +84,7 @@ questions:
       - 22 Million
     wheel: 314
     correct: 4
-    response: With the Xfinity 10G Network and more than 22 Million WiFi hotspots for faster speeds everywhere, customers get the Fastest Internet In and Out of Home.
+    response: With the Xfinity 10G Network and more than 22 Million WiFi hotspots for faster speeds everywhere, customers get the fastest internet in and out of home.
   - question-6:
     category: XFINITY 10G Network
     text: The Xfinity 10G Network is the new brand for our ________ network.
@@ -102,11 +102,11 @@ questions:
     text: What are some of the key benefits that the Xfinity 10G Network delivers?
     options:
       -
-      - Fastest internet
-      - Consistent, reliable performance
+      - Fastest internet in & out of home
+      - Consistent & reliable connection
       - Best entertainment & gaming experience
       - All of the Above
-    correct: 3
+    correct: 4
     wheel: 45
     response: The Xfinity 10G Network is more than speed. The Xfinity 10G Network is a holistic combination of reliability, security, power, resilience, innovation, and speed.
   - question-8:
@@ -126,10 +126,10 @@ questions:
     text: An uninterrupted experience on apps like Xumo, Peacock, Netflix, Prime Video, and more, via the Xfinity 10G Network is an example ________.
     options:
       -
-      - Fastest In and Out of Home
-      - Incredible Reliability
-      - Seamless Streaming
-      - Ultra Fast Speed
+      - Fastest in and out of home
+      - Incredible reliability
+      - Seamless streaming
+      - Ultra-fast speed
     correct: 3
     wheel: 180
     response: Entertainment buffs can Seamlessly Stream live TV, sports, movies, and more with crystal clear quality, thanks to the Xfinity 10G Network.
@@ -148,14 +148,14 @@ questions:
 results:
   header: The Xfinity 10G Network Presents
   win:
-    title: Perfect Score!
+    title: Perfect score!
     copy: "That’s some next-gen knowledge! You’re entered to win a $10 gift card of your choice. Thanks for playing."
     button: Next Player
   middle:
-    title: You Scored
+    title: You scored
     copy: "You’re entered to win! Thanks for playing Xfinity 10G Spin and showing your knowledge of the revolutionary Xfinity 10G Network."
     button: Next Player
   lose:
-    title: You Only Scored
+    title: You only scored
     copy: Ooh, not quite! You need 8 or more right to be entered to win a $10 gift card. So why not come back and try Xfinity 10G Spin again!
     button: Next Player
