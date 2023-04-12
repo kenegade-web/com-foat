@@ -6,7 +6,7 @@ export const state = () => ({
     howto: false,
     modal: false,
     response: false,
-    question: 1,
+    question: 9,
     questionBank: [],
     correct: [],
     incorrect: [],
@@ -182,7 +182,7 @@ export const mutations = {
     },
     GA_RESULTSET(state) {
         state.gaResult.numCorrect = state.correct.length
-        state.correct.length === 15 ? state.gaResult.winLose = 1 : state.gaResult.winLose = 0
+        state.correct > 7 ? state.gaResult.winLose = 1 : state.gaResult.winLose = 0
         this.commit('GA_STARTENDDATAPUSH', 'end')
     },
     GA_STARTENDDATAPUSH(state, val) {

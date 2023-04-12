@@ -53,7 +53,7 @@ export const animations = {
             const tl = gsap.timeline()
             tl
                 .to(['#wheel-wrap', '#wheel-center'], { left: "-30%", duration: 1.5, ease: "back.inOut" })
-                .to('#wheel-arrow', { x: 0, opacity: 1, duration: .75, ease: "power.Out" }, "<")
+                .to('#wheel-arrow', { x: 90, y: 45, opacity: 1, duration: .75, ease: "power.Out" }, "<")
                 .to('#wheel', { rotation: this.questionDegrees, duration: 3.5, ease: "back.inOut" })
                 .to('#wheel', { rotation: this.data.wheel, duration: 0, ease: "back.inOut" })
                 .to(['#wheel-wrap', '#wheel-center'], { left: "5%", delay: .25, duration: 1.5, ease: "back.inOut" })
@@ -81,6 +81,11 @@ export const animations = {
                 .to('#wheel', { rotation: 1800, duration: 3.5, ease: "back.inOut" }, "<")
                 .to(['#left-side'], { left: "0%", duration: 1.5, delay: 1, ease: "power1.inOut" }, "<")
                 .to('#wedge', { opacity: 1, left: "0%", duration: 1.5, ease: "power1.inOut" }, "<")
+        },
+        endButtonFade() {
+            const tl = gsap.timeline()
+            tl
+                .to('#endButton', { opacity: 1, duration: 1.5, delay: 6 })
         },
         newGame() {
             const tl = gsap.timeline()

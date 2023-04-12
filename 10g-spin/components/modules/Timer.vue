@@ -1,5 +1,5 @@
 <template lang="pug">
-.timer.ml-4
+.timer
   .text-wrap
     p.uppercase.time-title Game Timer
     p.time(:class="[timerGo ? 'active': '']")

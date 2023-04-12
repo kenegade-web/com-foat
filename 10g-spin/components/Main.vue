@@ -41,6 +41,11 @@ export default {
                     this.introTrans()
                 })
             }
+            if (val === 'endButton') {
+                this.$nextTick(() => {
+                    this.endButtonFade()
+                })
+            }
             if (val === 'restart') {
                 this.$nextTick(() => {
                     this.newGame()

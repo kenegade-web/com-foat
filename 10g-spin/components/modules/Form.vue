@@ -43,6 +43,9 @@ export default {
     return {
       errors: [],
       entry: {
+        display_name: 'Ken',
+        email: 'Ken@getrenegade.com',
+        ntid: '123123'
       }
     }
   },

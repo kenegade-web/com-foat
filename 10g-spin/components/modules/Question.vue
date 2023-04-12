@@ -6,7 +6,10 @@
   section
       p.text-3xl.leading-normal(v-if='!response') {{ data.text }}
       p.result.relative(v-if='response') {{ correct.includes(question) ? 'Correct!' : 'Not Quite' }}
+        span(v-if="this.isCorrect")
           +correct
+        span(v-else)
+          +incorrect
       p.response-text.mb-20.leading-normal(v-if='response') {{ data.response }}
   footer.flex-col
       .next(@click='handleView' v-if='response')
@@ -22,7 +25,7 @@ import { mapState, mapGetters } from 'vuex'
 export default {
     data() {
         return {
-
+          isCorrect: true
         }
     },
     computed: {
@@ -35,9 +38,11 @@ export default {
         handleAnswer(event) {
             +event.target.dataset.option === this.data.correct
                 ? (this.$store.commit('handleAnswer', true),
-                    event.currentTarget.classList.add('correct'))
+                event.currentTarget.classList.add('correct'),
+                    this.isCorrect = true)
                 : (this.$store.commit('handleAnswer', false),
-                    event.currentTarget.classList.add('incorrect'))
+                event.currentTarget.classList.add('incorrect'),
+                this.isCorrect = false)
             this.$store.commit('handleFreeze', { val: true, time: 500 })
             this.$store.commit('handleTimer')
             setTimeout(() => this.$store.commit('handleResponse', true), 500)
@@ -95,7 +100,7 @@ export default {
                 color: white
                 line-height: 1
                 font-size: 2.75rem
-                padding-bottom: 1rem
+                padding-bottom: 0
                 font-weight: 600
                 border-bottom: 3px solid white
                 #correct, #incorrect

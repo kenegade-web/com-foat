@@ -13,14 +13,16 @@
             p(v-else-if="mid" v-html="data.middle.copy")
             p(v-else v-html="data.lose.copy")
     footer
-        button.primary(@click='handleView' v-if='win') {{data.win.button}}
-        button.primary(@click='handleView' v-else) {{data.lose.button}}
+        button.primary(id="endButton" @click='handleView') {{data.win.button}}
 </template>
 
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
+    mounted() {
+      this.$store.commit('handleAnimate', 'endButton')
+    },
     computed: { ...mapGetters({  data: 'outroData' }), ...mapState(['view', 'win', 'entry', 'mid']) },
     methods: {
         handleView() {
@@ -47,10 +49,10 @@ export default {
     header
         h1
             @mixin x-font-bold
-            font-size: 8rem
+            font-size: 7rem
             margin-bottom: -1rem
         h2
-            font-size: 2rem
+            font-size: 1.5rem
             font-weight: 400
             margin-bottom: -1rem
     section
@@ -63,6 +65,8 @@ export default {
             line-height: 1.5rem
             margin-bottom: 1rem
             margin-left: 1rem
+        h3
+          font-size: 3.2rem
     footer
         button
             margin-top: 2.5rem
@@ -73,6 +77,7 @@ export default {
             font-size: 1.5rem
             font-weight: 400
             text-transform: uppercase
+            opacity: 0
             &:hover
               background: white
               color: $spin-primary
