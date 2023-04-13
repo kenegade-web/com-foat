@@ -2,8 +2,10 @@ import gsap from 'gsap'
 import { mapState, mapGetters } from 'vuex'
 
 const landscape = window.matchMedia('only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)')
+const portrait = window.matchMedia('only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)')
 const shortLandscape = window.matchMedia('(max-height: 700px) and (orientation: landscape)')
 const isLandscape = landscape.matches
+const isPortrait = portrait.matches
 const isShortLandscape = shortLandscape.matches
 export const animations = {
     
@@ -30,14 +32,26 @@ export const animations = {
         introTrans() {
             console.log('degrees:' + this.questionDegrees)
             const tl = gsap.timeline()
-            tl
-                .to('#left-side', { left: "-100%", duration: 1.33, ease: "back.inOut" })
-                .to('#wedge', { left: "-120%", duration: 1.33, ease: "back.inOut" }, "<")
-                .to('#wedge', { opacity: 0 })
-            this.wheelTrans()
-            setTimeout(() => {
-                this.$store.commit('handleView')
-            }, 700);
+            if(isPortrait) {
+                tl
+                    .to('#left-side', { bottom: "-100%", duration: 1.33, ease: "back.inOut" })
+                    .to('#wedge', { bottom: "-120%", duration: 1.33, ease: "back.inOut" }, "<")
+                    .to('#wedge', { opacity: 0 })
+                    this.wheelTrans()
+                    setTimeout(() => {
+                        this.$store.commit('handleView')
+                    }, 700);
+            }
+            else {
+                tl
+                    .to('#left-side', { left: "-100%", duration: 1.33, ease: "back.inOut" })
+                    .to('#wedge', { left: "-120%", duration: 1.33, ease: "back.inOut" }, "<")
+                    .to('#wedge', { opacity: 0 })
+                    this.wheelTrans()
+                    setTimeout(() => {
+                        this.$store.commit('handleView')
+                    }, 700);
+            }
         },
         questionTransOut() {
             const tl = gsap.timeline()
@@ -65,6 +79,14 @@ export const animations = {
                 .to('#wheel', { rotation: this.data.wheel, duration: 0, ease: "back.inOut" })
                 .to(['#wheel-wrap', '#wheel-center'], { left: "5%", delay: .25, duration: 1.5, ease: "back.inOut" })
             }
+            else if(isPortrait) {
+                tl
+                .to(['#wheel-wrap', '#wheel-center'], { bottom: "-50%", duration: 1.5, ease: "back.inOut" })
+                .to('#wheel-arrow', { x: 90, y: 45, opacity: 1, duration: .75, ease: "power.Out" }, "<")
+                .to('#wheel', { rotation: this.questionDegrees, duration: 3.5, ease: "back.inOut" })
+                .to('#wheel', { rotation: this.data.wheel, duration: 0, ease: "back.inOut" })
+                .to(['#wheel-wrap', '#wheel-center'], { bottom: "5%", delay: .25, duration: 1.5, ease: "back.inOut" })
+            }
             else {
                 tl
                 .to(['#wheel-wrap', '#wheel-center'], { left: "-30%", duration: 1.5, ease: "back.inOut" })
@@ -73,19 +95,26 @@ export const animations = {
                 .to('#wheel', { rotation: this.data.wheel, duration: 0, ease: "back.inOut" })
                 .to(['#wheel-wrap', '#wheel-center'], { left: "5%", delay: .25, duration: 1.5, ease: "back.inOut" })
             }
-
-
             setTimeout(() => {
                 this.questionTransIn()
             }, 5200);
         },
         questionTransIn() {
             const tl = gsap.timeline()
-            tl
-                .to(['#left-side'], { left: "0%", duration: 1.5, ease: "power1.inOut" })
-            setTimeout(() => {
-                this.$store.commit('handleTimer')
-            }, 1000)
+            if(isPortrait) {
+                tl
+                    .to(['#left-side'], { bottom: "0%", duration: 1.5, ease: "power1.inOut" })
+                    setTimeout(() => {
+                        this.$store.commit('handleTimer')
+                    }, 1000)
+            }
+            else {
+                tl
+                    .to(['#left-side'], { left: "0%", duration: 1.5, ease: "power1.inOut" })
+                    setTimeout(() => {
+                        this.$store.commit('handleTimer')
+                    }, 1000)
+            }
         },
         transEnd() {
             this.$store.commit('handleView')
