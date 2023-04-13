@@ -2,10 +2,11 @@
 .timer
   .text-wrap
     p.uppercase.time-title Game Timer
-    p.time(:class="[timerGo ? 'active': '']")
-      span {{ this.minutes }}:
-      span {{ this.seconds }}:
-      span {{ this.milliseconds }}
+    p.time.flex(:class="[timerGo ? 'active': '']")
+      span {{ this.minutes }}
+      span :
+      span {{ this.seconds }}
+      //- span {{ this.milliseconds }}
 </template>
 <script>
 import { mapState } from 'vuex'
@@ -89,9 +90,11 @@ export default {
       color: white
     span
       text-align: center
-      display: inline-block
-      min-width:  74px
+      // display: inline-block
+      &:first-child
+        padding-left: 4px
       &:nth-child(3)
         text-align: left
+        min-width:  66px
 
 </style>

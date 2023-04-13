@@ -4,7 +4,7 @@
       .title
         h2 The Xfinity 10G Network Presents
         h1 10G Spin
-      .leader.bg-white.border-2.flex.items-center.justify-between.leader-highlight.p-4.rounded-2xl.mt-10.fade-enter-active
+      .leader.bg-white.border-2.flex.items-center.justify-between.leader-highlight.p-4.rounded-2xl.fade-enter-active
         .flex.flex-col.items-start
           span.mt-3.text-1xl.leading-5 Name
           span.text-2xl(v-if="this.showLeader") {{ leader.display_name }}
@@ -53,6 +53,9 @@ export default {
     setInterval(() => {
       this.$store.dispatch('getLeaderboard')
     }, 30000)
+    setInterval(() => {
+      this.boardIndex++
+    },8000)
     setTimeout(() => {
       this.showLeader = true
     },1000);
@@ -62,15 +65,36 @@ export default {
         // ...mapState({ leaderboard: 'dummy' }),
         ...mapState(['leaderboard']),
 
-        top20() { return this.leaderboard.slice(0, 20) },
-        top40() { return this.leaderboard.slice(20, 40) },
-        leader(){ return this.leaderboard.slice(0,1)[0]}
-    },
+        top20() { return this.leaderboard.slice(this.boardsLeft[0],this.boardsLeft[1]) },
+        top40() { return this.leaderboard.slice(this.boardsRight[0],this.boardsRight[1]) },
+        leader() { return this.leaderboard.slice(0, 1)[0] },
+        boardStart() {
+          return this.boardIndex*20
+        },
+        boardsLeft() {
+          return [this.boardIndex*20, parseInt(this.boardIndex*20+20)]
+      },
+        boardsRight() {
+          return [(this.boardIndex+1)*20, parseInt((this.boardIndex+1)*20+20)]
+        },
+        boardLength() {
+          return parseInt(this.leaderboard.length/20)
+        }
+  },
+
     data() {
       return {
-        showLeader : false
+        showLeader: false,
+        boardIndex: 0,
       }
-    }
+  },
+      watch: {
+        boardIndex() {
+        if (this.boardIndex === this.boardLength) {
+          this.boardIndex = 0
+        }
+      }
+    },
 }
 </script>
 
@@ -101,7 +125,7 @@ export default {
         .leader
           width: 45%
           height: 68%
-          margin-top: 4%
+          margin-top: 5%
           background: $spin-primary
           border: 2px solid white
           color: white
@@ -117,7 +141,7 @@ export default {
                 border-radius: 5px
                 border: 2px solid white
                 z-index: 1
-                top: 18px
+                top: 30px
                 padding: 4px 20px 0
     .modal
         position: relative
@@ -209,7 +233,7 @@ export default {
             display: flex
             justify-content: center
             align-items: center
-            bottom: -6%
+            bottom: -8%
             width: 70%
             min-width: 900px
             height: 10%

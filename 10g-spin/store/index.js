@@ -51,8 +51,8 @@ export const state = () => ({
         time: '',
         timeRaw: ''
     },
-    axiosLink: 'https://games.renegadecommunications.com/game-api/public',
-    // axiosLink: 'http://127.0.0.1:8000'
+    // axiosLink: 'https://games.renegadecommunications.com/game-api/public',
+    axiosLink: 'http://127.0.0.1:8000'
 })
 
 
@@ -195,6 +195,7 @@ export const mutations = {
     ///API CALLS & FORM STUFF
     setLeaderboard(state, payload) {
         state.leaderboard = payload
+
     },
     setUser(state, payload) {
         state.entry.display_name = payload.display_name
@@ -231,7 +232,6 @@ export const actions = {
     getLeaderboard({ commit, state }) {
         this.$axios.get(state.axiosLink + '/event-leaderboard')
             .then(res => {
-                console.log(res.data)
                 commit('setLeaderboard', res.data)
             }).catch(err => console.log(err))
     },
