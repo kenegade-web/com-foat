@@ -51,8 +51,8 @@ export const state = () => ({
         time: '',
         timeRaw: ''
     },
-    // axiosLink: 'https://games.renegadecommunications.com/game-api/public',
-    axiosLink: 'http://127.0.0.1:8000'
+    axiosLink: 'https://games.renegadecommunications.com/game-api/public',
+    // axiosLink: 'http://127.0.0.1:8000'
 })
 
 
