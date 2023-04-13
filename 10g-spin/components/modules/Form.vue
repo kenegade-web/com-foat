@@ -6,7 +6,7 @@
       input(type='email' v-model='entry.email' :placeholder='data.labels.email')
       span.text-sm.float-left.pl-3.pb-1 Work email only, please
       input(type='email' v-model='entry.ntid' :placeholder='data.labels.ntid')
-      p.text-sm.float-left.pl-3.pb-3.text-red-300.w-full(v-if="this.errors.length") Please correct the following error(s):
+      p.text-sm.float-left.pl-3.pb-3.text-red-300.w-full.error(v-if="this.errors.length") Please correct the following error(s):
         ul
           li(v-for="error in errors") {{ error }}
   footer
@@ -24,9 +24,9 @@ export default {
     return {
       errors: [],
       entry: {
-        // display_name: 'Ken',
-        // email: 'Ken@getrenegade.com',
-        // ntid: '123123'
+        display_name: 'Ken',
+        email: 'Ken@getrenegade.com',
+        ntid: '123123'
       }
     }
   },
@@ -126,6 +126,51 @@ footer
     .disclaimer
       font-size: 15px
       margin-top: 50px
+
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+  .form-module
+      .form
+        max-width: 100%
+        p
+          display: flex
+          &.error
+            ul
+              display: flex
+          input
+            margin-bottom: 2rem
+            width: 50%
+            margin-right: 2%
+          span
+            position: absolute
+            top: 64px
+      footer
+          .disclaimer
+              margin-top: 20px
+          button
+            margin-top: 10px
+
+@media (max-height: 700px) and (orientation: landscape)
+  .form-module
+      .form
+        max-width: 100%
+        p
+          display: flex
+          &.error
+            ul
+              display: flex
+          input
+            margin-bottom: 2rem
+            width: 50%
+            margin-right: 2%
+          span
+            position: absolute
+            top: 64px
+      footer
+          .disclaimer
+              margin-top: 20px
+          button
+            margin-top: 10px
+            
 @media only screen and (max-device-width: 550px) and (orientation: portrait)
     .option
         flex-direction: column

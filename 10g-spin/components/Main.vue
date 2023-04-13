@@ -87,4 +87,42 @@ export default {
             padding-bottom: 15px
     footer
         min-height: 50px
+
+// @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+// .main-screen
+//     flex-flow: row
+//     section
+//         &.right
+//             width: 100%
+//             height: 50%
+//             left: auto
+//             top: 0
+//         &.left
+//             width: 100%
+//             height: 50%
+//             left: auto
+//             bottom: 0
+//     .intro-module
+//         margin-left: -10% !important
+@media (max-height: 700px) and (orientation: landscape)
+    .main-screen
+            height: 101%
+            section
+                &.right
+                    width: 50%
+                    left: 50%
+                &.left
+                    width: 60%
+                    left: 0
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+    .main-screen
+        height: 101%
+        section
+            &.right
+                width: 50%
+                left: 50%
+            &.left
+                width: 60%
+                left: 0
+
 </style>
