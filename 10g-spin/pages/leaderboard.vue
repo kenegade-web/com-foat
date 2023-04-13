@@ -1,36 +1,47 @@
 <template lang='pug'>
 .leaderboard-page
-    header.mb-12
-      h2 The Xfinity 10G Network Presents
-      h1 10G Spin
+    header.flex.justify-evenly.max-w-6xl.mb-12.w-full
+      .title
+        h2 The Xfinity 10G Network Presents
+        h1 10G Spin
+      .leader.bg-white.border-2.flex.items-center.justify-between.leader-highlight.p-4.rounded-2xl.mt-10.fade-enter-active
+        .flex.flex-col.items-start
+          span.mt-3.text-1xl.leading-5 Name
+          span.text-2xl(v-if="this.showLeader") {{ leader.display_name }}
+        .flex.flex-col.items-center
+          span.mt-3.text-1xl.leading-5 Score
+          span.text-2xl(v-if="this.showLeader") {{ leader.score  }}
+        .flex.flex-col.items-center
+          span.mt-3.text-1xl.leading-5 Time
+          span.text-2xl(v-if="this.showLeader") {{ leader.time  }}
 
     .modal
         .column
             .ltm-rank
                 .rank &nbsp;
-                span(v-for='el in top15') {{ el.rowNum }}
+                span(v-for='el in top20') {{ el.rowNum }}
             .ltm-name
                 .title name
-                span(v-for='el in top15') {{ el.display_name }}
+                span(v-for='el in top20') {{ el.display_name }}
             .ltm-score
                 .title score
-                span(v-for='el in top15') {{ el.score }}
+                span(v-for='el in top20') {{ el.score }}
             .ltm-time
                 .title time
-                span(v-for='el in top15') {{ el.time }}
+                span(v-for='el in top20') {{ el.time }}
         .column
             .ltm-rank
                 .rank &nbsp;
-                span(v-for='el in top30') {{ el.rowNum }}
+                span(v-for='el in top40') {{ el.rowNum }}
             .ltm-name
                 .title name
-                span(v-for='el in top30') {{ el.display_name }}
+                span(v-for='el in top40') {{ el.display_name }}
             .ltm-score
                 .title score
-                span(v-for='el in top30') {{ el.score }}
+                span(v-for='el in top40') {{ el.score }}
             .ltm-time
                 .title time
-                span(v-for='el in top30') {{ el.time }}
+                span(v-for='el in top40') {{ el.time }}
 </template>
 
 <script>
@@ -38,17 +49,27 @@ import { mapState, mapGetters } from 'vuex'
 export default {
   mounted() {
     this.$store.dispatch('getLeaderboard')
-    this.$store.dispatch('testCSRF')
+    // this.$store.dispatch('testCSRF')
     setInterval(() => {
       this.$store.dispatch('getLeaderboard')
     }, 30000)
+    setTimeout(() => {
+      this.showLeader = true
+    },1000);
   },
     computed: {
         ...mapGetters({}),
-        ...mapState({ leaderboard: 'dummy' }),
-        // ...mapState(['leaderboard']),
-        top15() { return this.leaderboard.slice(0, 15) },
-        top30() { return this.leaderboard.slice(15, 30) }
+        // ...mapState({ leaderboard: 'dummy' }),
+        ...mapState(['leaderboard']),
+
+        top20() { return this.leaderboard.slice(0, 20) },
+        top40() { return this.leaderboard.slice(20, 40) },
+        leader(){ return this.leaderboard.slice(0,1)[0]}
+    },
+    data() {
+      return {
+        showLeader : false
+      }
     }
 }
 </script>
@@ -64,19 +85,40 @@ export default {
     background: url('~/static/img/10g_grad_Apr04.jpg')
     background-size: cover
     header
-        height: 19%
+        height: 11%
         color: white
         h1
             @mixin x-font-bold
-            font-size: 7rem
+            font-size: 6rem
             letter-spacing: -4px
 
         h2
             margin-top: 1rem
-            font-size: 1.5rem
+            font-size: 1.25rem
             font-weight: 400
             margin-bottom: -1.5rem
             text-align: center
+        .leader
+          width: 45%
+          height: 68%
+          margin-top: 4%
+          background: $spin-primary
+          border: 2px solid white
+          color: white
+          &:before
+                content: "Current 10G Spin Leader"
+                position: absolute
+                justify-content: center
+                align-items: center
+                margin: 0 125px
+                font-size: 1.9vh
+                color: white
+                background: $spin-primary
+                border-radius: 5px
+                border: 2px solid white
+                z-index: 1
+                top: 18px
+                padding: 4px 20px 0
     .modal
         position: relative
         aspect-ratio: 16 / 9
@@ -91,7 +133,7 @@ export default {
         z-index: 1
         .column
             display: flex
-            padding: 1rem 1rem
+            padding: .2rem 1rem
 
             .rank
                 font-size: 2.65vh
@@ -108,20 +150,10 @@ export default {
                 color: $spin-dark
                 background: none
             &:nth-child(1)
-                div
-                    span:first-of-type
-                            font-size: 2.25vh
-                            text-transform: uppercase
-                            color: white
-                            border: 1px solid
-                            padding-top: .6vh
-                            background: $x-purple
-                            margin-bottom: 0.5rem
                 .ltm-rank
                     text-align: center
                     span:first-of-type
                             border-right: 2px
-                            border-radius: 8px 0 0 8px
                             margin-right: -1px
                             // padding-left: 1rem
                 .ltm-name
@@ -142,7 +174,6 @@ export default {
                     text-align: right
                     span:first-of-type
                             border-left: none
-                            border-radius: 0 8px 8px 0
                             margin-left: -1rem
                             width: calc(100% + 1rem)
                             padding-left: 0
@@ -173,23 +204,22 @@ export default {
                     text-align: right
                     width: 20%
         &:after
-            content: 'Play to earn your spot on the leaderboard!'
+            content: 'Play to earn your spot on the Wall of Fame'
             position: absolute
             display: flex
             justify-content: center
             align-items: center
             bottom: -6%
-            width: 80%
+            width: 70%
             min-width: 900px
             height: 10%
-            margin: 0 10%
-            font-size: 3.2vh
+            margin: 0 15%
+            font-size: 3.5vh
             color: white
-            letter-spacing: 3px
-            text-transform: uppercase
+            // text-transform: uppercase
             padding-top: 1vh
             background: $spin-primary
-            border-radius: 2rem
+            border-radius: 10px
             z-index: 1
         & > div
             width: 100%

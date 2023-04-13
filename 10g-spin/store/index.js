@@ -24,6 +24,7 @@ export const state = () => ({
     time: '',
     timeRaw: '',
     timeRestart: false,
+    leaderboard: [],
     gaData: {
         event: 'QuestionAnswered',
         category: '',
@@ -51,7 +52,7 @@ export const state = () => ({
         timeRaw: ''
     },
     axiosLink: 'https://games.renegadecommunications.com/game-api/public',
-    // axiosLink: 'https://game-api.xcentercentral.com'
+    // axiosLink: 'http://127.0.0.1:8000'
 })
 
 
@@ -213,4 +214,25 @@ export const mutations = {
 
 
 }
-export const actions = {}
+export const actions = {
+    testCSRF({ commit, state }, payload) {
+        this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
+            .then((res) => {
+                this.$axios.post(state.axiosLink + '/event-leaderboard', state.formTest)
+                    .then(res => {
+                        commit('handleFormResponse', 'success')
+                        commit('setLeaderboard', res.data)
+                    }).catch(err => {
+                        console.log(err)
+                        commit('handleFormResponse', 'fail')
+                    })
+            })
+    },
+    getLeaderboard({ commit, state }) {
+        this.$axios.get(state.axiosLink + '/event-leaderboard')
+            .then(res => {
+                console.log(res.data)
+                commit('setLeaderboard', res.data)
+            }).catch(err => console.log(err))
+    },
+}

@@ -60,16 +60,16 @@ questions:
       - Ultra-fast speed
     correct: 2
     wheel: 90
-    response: The Incredible Reliability of the Xfinity 10G Network means the connection on video calls, live streams, and more will always remain strong.
+    response: The incredible reliability of the Xfinity 10G Network means the connection on video calls, live streams, and more will remain strong.
   - question-4:
     category: Fastest Speeds
-    text: The Xfinity 10G Network delivers ultra fast speeds in and out of home that are faster than _______.
+    text: The Xfinity 10G Network delivers ultra-fast speeds in and out of home that are faster than _______.
     options:
       -
       - AT&T Fiber
       - Verizon Fios
       - T-Mobile 5G Home Internet
-      - All of the Above
+      - All of the above
     correct: 4
     wheel: 136
     response: Rely on the Xfinity 10G Network for a faster connection than AT&T Fiber, Verizon Fios, or T-Mobile 5G Home Internet can deliver – in and out of the home.
@@ -105,7 +105,7 @@ questions:
       - Fastest internet in & out of home
       - Consistent & reliable connection
       - Best entertainment & gaming experience
-      - All of the Above
+      - All of the above
     correct: 4
     wheel: 45
     response: The Xfinity 10G Network is more than speed. The Xfinity 10G Network is a holistic combination of reliability, security, power, resilience, innovation, and speed.
@@ -132,7 +132,7 @@ questions:
       - Ultra-fast speed
     correct: 3
     wheel: 180
-    response: Entertainment buffs can Seamlessly Stream live TV, sports, movies, and more with crystal clear quality, thanks to the Xfinity 10G Network.
+    response: Entertainment buffs can seamlessly stream live TV, sports, movies, and more with crystal clear quality, thanks to the Xfinity 10G Network.
   - question-10:
     category: Entertainment & Gaming
     text: The extra capacity and low latency of the Xfinity 10G Network creates a faster, more reliable network, which is especially important for streaming in 4K and _________.
