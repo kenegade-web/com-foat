@@ -21,9 +21,9 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     mounted() {
-      this.$store.commit('handleAnimate', 'endButton')
+        this.$store.commit('handleAnimate', 'endButton')
     },
-    computed: { ...mapGetters({  data: 'outroData' }), ...mapState(['view', 'win', 'entry', 'mid']) },
+    computed: { ...mapGetters({ data: 'outroData' }), ...mapState(['view', 'win', 'entry', 'mid']) },
     methods: {
         handleView() {
             this.$store.commit('handleView')
@@ -81,5 +81,10 @@ export default {
             &:hover
               background: white
               color: $spin-primary
-
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+    .outro-module
+        margin-left: -5%
+        section
+            ul
+                max-width: 100%
 </style>

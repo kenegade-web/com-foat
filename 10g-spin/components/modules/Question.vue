@@ -1,23 +1,23 @@
 <template lang='pug'>
 #question-mod.question-module.text-white(:class='{ freeze }')
-  include ../../assets/pug/index
-  header
-      ModulesTimer
-  section
-      p.text-3xl.leading-normal(v-if='!response') {{ data.text }}
-      p.result.relative(v-if='response') {{ correct.includes(question) ? 'Correct!' : 'Not Quite' }}
-        span(v-if="this.isCorrect")
-          +correct
-        span(v-else)
-          +incorrect
-      p.response-text.mb-20.leading-normal(v-if='response') {{ data.response }}
-  footer.flex-col
-      .next(@click='handleView' v-if='response')
-          button(v-if=' this.end').primary Next
-          button(v-else).primary Spin Again
-      .option.text-2xl(v-else v-for='option, i in options')
-          button(@click='handleAnswer' :data-choice="option" :data-option='i + 1').primary {{ option }}
-      //- .dev {{data.options[data.correct]}}
+    include ../../assets/pug/index
+    header
+        ModulesTimer
+    section
+        p.text-3xl.leading-normal(v-if='!response') {{ data.text }}
+        p.result.relative(v-if='response') {{ correct.includes(question) ? 'Correct!' : 'Not Quite' }}
+            span(v-if="this.isCorrect")
+                +correct
+            span(v-else)
+                +incorrect
+        p.response-text.mb-20.leading-normal(v-if='response') {{ data.response }}
+    footer.flex-col
+        .next(@click='handleView' v-if='response')
+            button(v-if=' this.end').primary Next
+            button(v-else).primary Spin Again
+        .option.text-2xl(v-else v-for='option, i in options')
+            button(@click='handleAnswer' :data-choice="option" :data-option='i + 1').primary {{ option }}
+        //- .dev {{data.options[data.correct]}}
 
 </template>
 <script>
@@ -25,7 +25,7 @@ import { mapState, mapGetters } from 'vuex'
 export default {
     data() {
         return {
-          isCorrect: true
+            isCorrect: true
         }
     },
     computed: {
@@ -38,25 +38,25 @@ export default {
         handleAnswer(event) {
             +event.target.dataset.option === this.data.correct
                 ? (this.$store.commit('handleAnswer', true),
-                event.currentTarget.classList.add('correct'),
+                    event.currentTarget.classList.add('correct'),
                     this.isCorrect = true)
                 : (this.$store.commit('handleAnswer', false),
-                event.currentTarget.classList.add('incorrect'),
-                this.isCorrect = false)
+                    event.currentTarget.classList.add('incorrect'),
+                    this.isCorrect = false)
             this.$store.commit('handleFreeze', { val: true, time: 500 })
             this.$store.commit('handleTimer')
             setTimeout(() => this.$store.commit('handleResponse', true), 500)
             //SET UP ANALYTICS
-              this.$store.commit('GA_DATAHANDLE', {
-                  question: this.data.text,
-                  choice: event.target.dataset.choice,
-                  category: '10G Spin | ' + 'Category: ' + this.question.category,
-              }
+            this.$store.commit('GA_DATAHANDLE', {
+                question: this.data.text,
+                choice: event.target.dataset.choice,
+                category: '10G Spin | ' + 'Category: ' + this.question.category,
+            }
             )
         },
-      handleView() {
+        handleView() {
             this.$store.commit('handleAnimate', 'questionTrans'),
-            this.$store.commit('handleFreeze', { val: true, time: 2500 })
+                this.$store.commit('handleFreeze', { val: true, time: 2500 })
         },
     },
 }
@@ -146,75 +146,28 @@ export default {
             bottom: 2px
             width: 90%
             text-align: right
-
 //
-
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
     .question-module
-        grid-template-rows: 0.5fr 3fr 1.5fr
+        height: 85%
         header
-            padding-top: 10px
+            margin-top: 0
         section
-            max-width: 95%
-            margin: 0 auto
             p
-                max-width: 100%
-                margin: 0
+                line-height: 1.35
+                &.result
+                    margin: 2rem
+                &.response-text
+                    margin-bottom: 1rem
         footer
-            padding-bottom: 20px
+            flex-flow: row wrap
+            align-self: center
+            justify-self: center
+            width: 80%
             .option
-                width: 50%
-                height: 40%
-                padding-bottom: 5px
-                button
-                    max-width: 88%
-                    height: 65px
-                    font-size: 1.5rem
-                    &:hover
-                      background: white
-                      color: $spin-primary
+                width: 48%
+                margin: 1% auto
 
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
-    .question-module
-        grid-template-rows: 0.5fr 3fr 1.5fr
-        max-height: 97%
-        section
-            max-width: 95%
-            margin: 0 auto
-            p
-                flex-flow: column
-                padding: 0.5rem
-                max-width: 100%
-                margin: 0
-        footer
-            .option
-                width: 50%
-                height: 40%
-                // &:nth-child(odd)
-                //     text-align: right
-                //     padding-right: 15px
-                // &:nth-child(even)
-                //     text-align: left
-                //     padding-left: 15px
-                button
-                    max-width: 88%
-                    font-size: 1.5rem
-                    padding: 0.25rem
-                    padding-top: 0.45rem
-                    &:hover
-                      background: white
-                      color: $spin-primary
-            .next
-                width: 100%
-                align-self: flex-end
-                padding-bottom: 20px
-                button
-                    max-width: 80%
-                    height: 100px
-                    line-height: 1
-                    padding-bottom: 0.45rem
-                    font-size: 2rem
-                    &:hover
-                      background: white
-                      color: $spin-primary
+
+
 </style>

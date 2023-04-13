@@ -126,6 +126,26 @@ footer
     .disclaimer
       font-size: 15px
       margin-top: 50px
+
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+  .form-module
+      .form
+        max-width: 100%
+        p
+          display: flex
+          input
+            margin-bottom: 2rem
+            width: 50%
+            margin-right: 2%
+          span
+            position: absolute
+            top: 64px
+      footer
+          .disclaimer
+              margin-top: 20px
+          button
+            margin-top: 10px
+
 @media only screen and (max-device-width: 550px) and (orientation: portrait)
     .option
         flex-direction: column

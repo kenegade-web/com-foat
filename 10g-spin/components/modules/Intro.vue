@@ -95,5 +95,10 @@ export default {
             &:hover
               background: white
               color: $spin-primary
-
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+    .intro-module
+        margin-left: -5%
+        section
+            ul
+                max-width: 100%
 </style>
