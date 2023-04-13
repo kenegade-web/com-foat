@@ -104,7 +104,16 @@ export default {
 //             bottom: 0
 //     .intro-module
 //         margin-left: -10% !important
-
+@media (max-height: 700px) and (orientation: landscape)
+    .main-screen
+            height: 101%
+            section
+                &.right
+                    width: 50%
+                    left: 50%
+                &.left
+                    width: 60%
+                    left: 0
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
     .main-screen
         height: 101%

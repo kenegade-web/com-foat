@@ -2,11 +2,15 @@ import gsap from 'gsap'
 import { mapState, mapGetters } from 'vuex'
 
 const landscape = window.matchMedia('only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)')
+const shortLandscape = window.matchMedia('(max-height: 700px) and (orientation: landscape)')
 const isLandscape = landscape.matches
+const isShortLandscape = shortLandscape.matches
 export const animations = {
     
     mounted() {
         gsap.set('#wheel-arrow', { x: '100%', opacity: 0 })
+        console.log(isLandscape && 'isLandscape')
+        console.log(isShortLandscape && 'isShortLandscape')
 
     },
     computed: {
@@ -53,12 +57,22 @@ export const animations = {
         },
         wheelTrans() {
             const tl = gsap.timeline()
-            tl
-                .to(['#wheel-wrap', '#wheel-center'], { left: isLandscape ? "-45%" : "-30%", duration: 1.5, ease: "back.inOut" })
+            if( isLandscape || isShortLandscape) {
+                tl
+                .to(['#wheel-wrap', '#wheel-center'], { left: "-45%", duration: 1.5, ease: "back.inOut" })
+                .to('#wheel-arrow', { x: 55, y: 45, opacity: 1, duration: .75, ease: "power.Out" }, "<")
+                .to('#wheel', { rotation: this.questionDegrees, duration: 3.5, ease: "back.inOut" })
+                .to('#wheel', { rotation: this.data.wheel, duration: 0, ease: "back.inOut" })
+                .to(['#wheel-wrap', '#wheel-center'], { left: "5%", delay: .25, duration: 1.5, ease: "back.inOut" })
+            }
+            else {
+                tl
+                .to(['#wheel-wrap', '#wheel-center'], { left: "-30%", duration: 1.5, ease: "back.inOut" })
                 .to('#wheel-arrow', { x: 90, y: 45, opacity: 1, duration: .75, ease: "power.Out" }, "<")
                 .to('#wheel', { rotation: this.questionDegrees, duration: 3.5, ease: "back.inOut" })
                 .to('#wheel', { rotation: this.data.wheel, duration: 0, ease: "back.inOut" })
                 .to(['#wheel-wrap', '#wheel-center'], { left: "5%", delay: .25, duration: 1.5, ease: "back.inOut" })
+            }
 
 
             setTimeout(() => {

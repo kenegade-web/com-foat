@@ -147,8 +147,34 @@ export default {
             width: 90%
             text-align: right
 //
+@media (max-height: 700px) and (orientation: landscape)
+    .question-module
+        height: 85%
+        scale: 0.9
+        header
+            margin-top: 0
+        section
+            p
+                line-height: 1.35
+                &.result
+                    margin: 2rem
+                &.response-text
+                    margin-bottom: 1rem
+        footer
+            flex-flow: row wrap
+            align-self: center
+            justify-self: center
+            width: 90%
+            .option
+                width: 48%
+                margin: 1% auto
+                button
+                    min-height: 88px
+                    line-height: 1.2
+
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
     .question-module
+        scale: 1
         height: 85%
         header
             margin-top: 0
@@ -167,6 +193,9 @@ export default {
             .option
                 width: 48%
                 margin: 1% auto
+                button
+                    min-height: 88px
+                    line-height: 1.2
 
 
 

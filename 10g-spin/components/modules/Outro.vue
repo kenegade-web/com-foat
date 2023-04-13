@@ -81,10 +81,28 @@ export default {
             &:hover
               background: white
               color: $spin-primary
+@media (max-height: 700px) and (orientation: landscape)
+    .outro-module
+        scale: 0.9
+            margin-left: -15%
+        header
+            width: 115%
+        section
+            width: 115%
+            p
+                max-width: 90%
+            ul
+                max-width: 100%   
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
     .outro-module
-        margin-left: -5%
+        scale: 1
+            margin-left: -5%
+        header
+            width: 100%
         section
+            width: 100%
+            p
+                max-width: 90%
             ul
-                max-width: 100%
+                max-width: 100%   
 </style>
