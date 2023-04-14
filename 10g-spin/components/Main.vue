@@ -93,7 +93,7 @@ export default {
         height: 100.25%
         width: 100.25%
         flex-flow: row
-        overflow-x: hidden
+        overflow-y: visible
         section
             &.right
                 width: 100%
@@ -108,7 +108,7 @@ export default {
 @media (max-height: 700px) and (orientation: landscape)
     .main-screen
             height: 100%
-            overflow-x: hidden
+            overflow-y: visible
             section
                 &.right
                     width: 50%
