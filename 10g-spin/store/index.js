@@ -147,10 +147,10 @@ export const mutations = {
         setTimeout(() => this.commit('setFreeze', !val), time)
     },
     setQuestions(state) {
-        //   let getRandom = () => [...Array(10).keys()].map(i => i).sort(() => Math.random() - 0.5)
-        //   let random = getRandom()
-        // random.forEach(i => state.questionBank = [...state.questionBank, state.data.questions[i]])
-        state.questionBank = state.data.questions
+        let getRandom = () => [...Array(10).keys()].map(i => i).sort(() => Math.random() - 0.5)
+        let random = getRandom()
+        random.forEach(i => state.questionBank = [...state.questionBank, state.data.questions[i]])
+            // state.questionBank = state.data.questions
     },
     handleAnswer(state, val) {
         if (val) {
