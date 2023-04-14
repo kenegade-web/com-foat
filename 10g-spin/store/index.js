@@ -8,7 +8,7 @@ export const state = () => ({
     howto: false,
     modal: false,
     response: false,
-    question: 8,
+    question: 1,
     questionBank: [],
     correct: [],
     incorrect: [],
