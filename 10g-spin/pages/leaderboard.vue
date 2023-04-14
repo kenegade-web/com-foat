@@ -49,52 +49,59 @@ import { mapState, mapGetters } from 'vuex'
 export default {
   mounted() {
     this.$store.dispatch('getLeaderboard')
-    // this.$store.dispatch('testCSRF')
     setInterval(() => {
       this.$store.dispatch('getLeaderboard')
     }, 30000)
-    setInterval(() => {
-      this.boardIndex++
-    },8000)
+
     setTimeout(() => {
       this.showLeader = true
-    },1000);
+    }, 1000);
   },
-    computed: {
-        ...mapGetters({}),
-        // ...mapState({ leaderboard: 'dummy' }),
-        ...mapState(['leaderboard']),
+  computed: {
+    ...mapGetters({}),
+    // ...mapState({ leaderboard: 'dummy' }),
+    ...mapState(['leaderboard', 'boardScroll']),
 
-        top20() { return this.leaderboard.slice(this.boardsLeft[0],this.boardsLeft[1]) },
-        top40() { return this.leaderboard.slice(this.boardsRight[0],this.boardsRight[1]) },
-        leader() { return this.leaderboard.slice(0, 1)[0] },
-        boardStart() {
-          return this.boardIndex*20
-        },
-        boardsLeft() {
-          return [this.boardIndex*20, parseInt(this.boardIndex*20+20)]
-      },
-        boardsRight() {
-          return [(this.boardIndex+1)*20, parseInt((this.boardIndex+1)*20+20)]
-        },
-        boardLength() {
-          return parseInt(this.leaderboard.length/20)
-        }
+    top20() { return this.leaderboard.slice(this.boardsLeft[0], this.boardsLeft[1]) },
+    top40() { return this.leaderboard.slice(this.boardsRight[0], this.boardsRight[1]) },
+    leader() { return this.leaderboard.slice(0, 1)[0] },
+    boardStart() {
+      return this.boardIndex * 20
+    },
+    boardsLeft() {
+      return [this.boardIndex * 20, parseInt(this.boardIndex * 20 + 20)]
+    },
+    boardsRight() {
+      return [(this.boardIndex + 1) * 20, parseInt((this.boardIndex + 1) * 20 + 20)]
+    },
+    boardLength() {
+      return this.leaderboard.length / 20
+    },
+
   },
 
-    data() {
-      return {
-        showLeader: false,
-        boardIndex: 0,
-      }
+  data() {
+    return {
+      showLeader: false,
+      boardIndex: 0,
+    }
   },
-      watch: {
-        boardIndex() {
-        if (this.boardIndex === this.boardLength) {
-          this.boardIndex = 0
-        }
+  watch: {
+    boardIndex() {
+      if (this.boardIndex >= this.boardLength) {
+        this.boardIndex = 0
       }
     },
+    boardLength() {
+      this.boardLength > 2 && this.$store.commit('startBoardScroll')
+    },
+    boardScroll(val) {
+      console.log('boardScroll' +val)
+      val ? setInterval(() => {
+        this.boardIndex++
+      }, 7000) : null
+    }
+  }
 }
 </script>
 

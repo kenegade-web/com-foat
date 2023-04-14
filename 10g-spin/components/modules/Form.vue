@@ -24,9 +24,6 @@ export default {
     return {
       errors: [],
       entry: {
-        display_name: 'Ken',
-        email: 'Ken@getrenegade.com',
-        ntid: '123123'
       }
     }
   },
@@ -170,7 +167,7 @@ footer
               margin-top: 20px
           button
             margin-top: 10px
-            
+
 @media only screen and (max-device-width: 550px) and (orientation: portrait)
     .option
         flex-direction: column
