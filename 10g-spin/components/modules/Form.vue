@@ -5,7 +5,7 @@
       input(type='text' v-model='entry.display_name' :placeholder='data.labels.name')
       input(type='email' v-model='entry.email' :placeholder='data.labels.email')
       span.text-sm.float-left.pl-3.pb-1 Work email only, please
-      input(type='email' v-model='entry.ntid' :placeholder='data.labels.ntid')
+      input(type='text' v-model='entry.ntid' :placeholder='data.labels.ntid')
       p.text-sm.float-left.pl-3.pb-3.text-red-300.w-full.error(v-if="this.errors.length") Please correct the following error(s):
         ul
           li(v-for="error in errors") {{ error }}

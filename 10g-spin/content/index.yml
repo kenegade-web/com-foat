@@ -47,7 +47,7 @@ questions:
       - Device
       - Smart home device
     correct: 3
-    wheel: 90
+    wheel: 45
     response: With wall-to-wall WiFi, only Xfinity guarantees to keep every device (computer, phone, TV, you name it) connected in every room of your home.
   - question-3:
     category: Incredible Reliability
@@ -59,7 +59,7 @@ questions:
       - Seamless streaming
       - Ultra-fast speed
     correct: 2
-    wheel: 90
+    wheel: 270
     response: The incredible reliability of the Xfinity 10G Network means the connection on video calls, live streams, and more will remain strong.
   - question-4:
     category: Fastest Speeds
@@ -71,7 +71,7 @@ questions:
       - T-Mobile 5G Home Internet
       - All of the above
     correct: 4
-    wheel: 136
+    wheel: 180
     response: Rely on the Xfinity 10G Network for a faster connection than AT&T Fiber, Verizon Fios, or T-Mobile 5G Home Internet can deliver – in and out of the home.
   - question-5:
     category: Fastest Speeds
@@ -107,12 +107,11 @@ questions:
       - Best entertainment & gaming experience
       - All of the above
     correct: 4
-    wheel: 45
+    wheel: 90
     response: The Xfinity 10G Network is more than speed. The Xfinity 10G Network is a holistic combination of reliability, security, power, resilience, innovation, and speed.
   - question-8:
     category: XFINITY 10G Network
     text: Project Genesis network enhancements are a key driver for the Xfinity 10G Network rebrand. As of April 2023, how many homes and businesses have access to Genesis network speeds, improved capacity, and reliability?
-    wheel: 226
     options:
       -
       - 5 Million
@@ -120,6 +119,7 @@ questions:
       - 30 Million
       - 60 Million
     correct: 2
+    wheel: 226
     response: Project Genesis, a multi-year network evolution project to bring faster download and upload speeds to customers and make our network even smarter and more reliable, is a key reason why we are well-positioned to rebrand our network.
   - question-9:
     category: Entertainment & Gaming
@@ -131,7 +131,7 @@ questions:
       - Seamless streaming
       - Ultra-fast speed
     correct: 3
-    wheel: 180
+    wheel: 136
     response: Entertainment buffs can seamlessly stream live TV, sports, movies, and more with crystal clear quality, thanks to the Xfinity 10G Network.
   - question-10:
     category: Entertainment & Gaming
