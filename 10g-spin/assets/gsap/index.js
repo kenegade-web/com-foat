@@ -11,8 +11,9 @@ export const animations = {
     
     mounted() {
         gsap.set('#wheel-arrow', { x: '100%', opacity: 0 })
-        console.log(isLandscape && 'isLandscape')
-        console.log(isShortLandscape && 'isShortLandscape')
+        isLandscape && console.log('isLandscape')
+        isPortrait && console.log('isPortrait')
+        isShortLandscape && console.log('isShortLandscape')
 
     },
     computed: {
@@ -34,7 +35,7 @@ export const animations = {
             const tl = gsap.timeline()
             if(isPortrait) {
                 tl
-                    .to('#left-side', { bottom: "-100%", duration: 1.33, ease: "back.inOut" })
+                    .to('#left-side', { top: "100%", duration: 1.33, ease: "back.inOut" })
                     .to('#wedge', { bottom: "-120%", duration: 1.33, ease: "back.inOut" }, "<")
                     .to('#wedge', { opacity: 0 })
                     this.wheelTrans()
@@ -55,7 +56,22 @@ export const animations = {
         },
         questionTransOut() {
             const tl = gsap.timeline()
-            tl
+            if(isPortrait) {
+                tl.to('#left-side', { top: "100%", duration: .8, ease: "back.in" })
+
+                this.end ? (this.transEnd(), setTimeout(() => {
+                    this.$store.commit('handleView')
+                }, 700)) : (
+                    setTimeout(() => {
+                        this.wheelTrans()
+                    }, 710),
+                    setTimeout(() => {
+                        this.$store.commit('handleProgress')
+                    }, 700)
+                )
+            }
+            else {
+                tl
                 .to(['#left-side'], { left: "-100%", duration: .8, ease: "back.in" })
 
             this.end ? (this.transEnd(), setTimeout(() => {
@@ -68,6 +84,8 @@ export const animations = {
                     this.$store.commit('handleProgress')
                 }, 700)
             )
+            }
+            
         },
         wheelTrans() {
             const tl = gsap.timeline()
@@ -103,7 +121,7 @@ export const animations = {
             const tl = gsap.timeline()
             if(isPortrait) {
                 tl
-                    .to(['#left-side'], { bottom: "0%", duration: 1.5, ease: "power1.inOut" })
+                    .to('#left-side', { top: '38vh', duration: 1.5, ease: 'power1.inOut' })
                     setTimeout(() => {
                         this.$store.commit('handleTimer')
                     }, 1000)

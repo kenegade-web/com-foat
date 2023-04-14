@@ -46,4 +46,5 @@ export default {
   .wheel-module
     #wedge
       rotate: -90deg
+
 </style>

@@ -107,8 +107,8 @@ export default {
                       position: absolute
                       width: 80px
                       height: 80px
-                      top: -10px
-                      margin-left: -40%
+                      top: -12px
+                      margin-left: -45%
                       border: 5px solid
                       border-radius: 100px
                       padding: 10px 9px

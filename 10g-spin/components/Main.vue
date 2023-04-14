@@ -1,10 +1,10 @@
 <template lang='pug'>
 .main-screen
-    section.left(id="left-side" :class="[view === 'game' ? 'no-bg':'game']")
+    section#left-side.left(:class="[view === 'game' ? 'no-bg':'game']")
         ModulesIntro(v-if='view === "intro"')
         ModulesOutro(v-if='view === "outro"')
         ModulesQuestion(v-if='view === "game"')
-    section.right(id="right-side")
+    section#right-side.right
         ModulesCenter
         ModulesWheel
 </template>
@@ -93,25 +93,22 @@ export default {
         height: 100.25%
         width: 100.25%
         flex-flow: row
+        overflow-x: hidden
         section
             &.right
                 width: 100%
-                height: 50%
-                left: -5%
-                top: 0
-                .wheel-module
-                    #wedge
-                        rotate: -90deg
+                height: 55vh
+                left: 0
+                top: -5vh
             &.left
                 width: 100%
-                height: 60%
-                left: auto
-                bottom: 0
-        .intro-module
-            margin-right: -5%
+                height: 60vh
+                left: 0
+                top: 40vh
 @media (max-height: 700px) and (orientation: landscape)
     .main-screen
-            height: 100.25%
+            height: 100%
+            overflow-x: hidden
             section
                 &.right
                     width: 50%

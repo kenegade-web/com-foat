@@ -107,6 +107,18 @@ export default {
                 max-width: 90%
             ul
                 max-width: 100%        
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+    .intro-module
+        scale: 1
+        margin-right: -5%
+        justify-content: flex-start
+        padding: 2rem 0.5rem 0 1rem
+        header
+            h1
+                font-size: 6rem
+        section
+            p
+                max-width: 96%  
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
     .intro-module
         scale: 1

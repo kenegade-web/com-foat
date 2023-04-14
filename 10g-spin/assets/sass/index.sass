@@ -9,7 +9,6 @@
     src: url('@/assets/fonts/XfinityBrownWeb-Regular.eot')
     src: url('@/assets/fonts/XfinityBrownWeb-Regular.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Regular.woff2') format('woff2')
 
-
 // colors
 $spin-primary: #5A23B9
 $spin-secondary: #1f69ff
@@ -105,15 +104,22 @@ button
     font-weight: 400
     // text-transform: uppercase
     &:hover
-      background: white
-      color: $spin-primary
+        background: white
+        color: $spin-primary
 
 // helpers
 .freeze
     pointer-events: none
+
 .x
     display: none
-svg
-    height: 100%
+
 h1, h2,h3,h4,h5
     @include x-font-bold
+
+svg
+    height: 100%
+
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+    svg
+        width: 100%
