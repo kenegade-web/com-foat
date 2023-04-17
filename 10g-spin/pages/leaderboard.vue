@@ -1,47 +1,47 @@
 <template lang='pug'>
 .leaderboard-page
-    header.flex.justify-evenly.max-w-6xl.mb-12.w-full
-      .title
-        h2 The Xfinity 10G Network Presents
-        h1 10G Spin
-      .leader.bg-white.border-2.flex.items-center.justify-between.leader-highlight.p-4.rounded-2xl.fade-enter-active
-        .flex.flex-col.items-start
-          span.mt-3.text-1xl.leading-5 Name
-          span.text-2xl(v-if="this.showLeader") {{ leader.display_name }}
-        .flex.flex-col.items-center
-          span.mt-3.text-1xl.leading-5 Score
-          span.text-2xl(v-if="this.showLeader") {{ leader.score  }}
-        .flex.flex-col.items-center
-          span.mt-3.text-1xl.leading-5 Time
-          span.text-2xl(v-if="this.showLeader") {{ leader.time  }}
+  header.flex.justify-evenly.max-w-6xl.mb-12.w-full
+    .title
+      h2 The Xfinity 10G Network Presents
+      h1 10G Spin
+    .leader.bg-white.border-2.flex.items-center.justify-between.leader-highlight.p-4.rounded-2xl.fade-enter-active
+      .flex.flex-col.items-start
+        span.mt-3.text-1xl.leading-5 Name
+        span.text-2xl(v-if="this.showLeader") {{ leader.display_name }}
+      .flex.flex-col.items-center
+        span.mt-3.text-1xl.leading-5 Score
+        span.text-2xl(v-if="this.showLeader") {{ leader.score  }}
+      .flex.flex-col.items-center
+        span.mt-3.text-1xl.leading-5 Time
+        span.text-2xl(v-if="this.showLeader") {{ leader.time  }}
 
-    .modal
-        .column
-            .ltm-rank
-                .rank &nbsp;
-                span(v-for='el in top20') {{ el.rowNum }}
-            .ltm-name
-                .title name
-                span(v-for='el in top20') {{ el.display_name }}
-            .ltm-score
-                .title score
-                span(v-for='el in top20') {{ el.score }}
-            .ltm-time
-                .title time
-                span(v-for='el in top20') {{ el.time }}
-        .column
-            .ltm-rank
-                .rank &nbsp;
-                span(v-for='el in top40') {{ el.rowNum }}
-            .ltm-name
-                .title name
-                span(v-for='el in top40') {{ el.display_name }}
-            .ltm-score
-                .title score
-                span(v-for='el in top40') {{ el.score }}
-            .ltm-time
-                .title time
-                span(v-for='el in top40') {{ el.time }}
+  .modal
+    .column
+      .ltm-rank
+        .rank &nbsp;
+        span(v-for='el in top20') {{ el.rowNum }}
+      .ltm-name
+        .title name
+        span(v-for='el in top20') {{ el.display_name }}
+      .ltm-score
+        .title score
+        span(v-for='el in top20') {{ el.score }}
+      .ltm-time
+        .title time
+        span(v-for='el in top20') {{ el.time }}
+    .column
+      .ltm-rank
+        .rank &nbsp;
+        span(v-for='el in top40') {{ el.rowNum }}
+      .ltm-name
+        .title name
+        span(v-for='el in top40') {{ el.display_name }}
+      .ltm-score
+        .title score
+        span(v-for='el in top40') {{ el.score }}
+      .ltm-time
+        .title time
+        span(v-for='el in top40') {{ el.time }}
 </template>
 
 <script>
@@ -59,7 +59,7 @@ export default {
   },
   computed: {
     ...mapGetters({}),
-    // ...mapState({ leaderboard: 'dummy' }),
+    // ...mapState({ leaderboard: 'dummy', boardScroll: 'boardScroll' }),
     ...mapState(['leaderboard', 'boardScroll']),
 
     top20() { return this.leaderboard.slice(this.boardsLeft[0], this.boardsLeft[1]) },
@@ -96,7 +96,7 @@ export default {
       this.boardLength > 2 && this.$store.commit('startBoardScroll')
     },
     boardScroll(val) {
-      console.log('boardScroll' +val)
+      console.log('boardScroll' + val)
       val ? setInterval(() => {
         this.boardIndex++
       }, 7000) : null
@@ -118,6 +118,10 @@ export default {
     header
         height: 11%
         color: white
+        .title
+          display: flex
+          flex-flow: column
+          align-items: flex-start
         h1
             @mixin x-font-bold
             font-size: 6rem
@@ -136,20 +140,21 @@ export default {
           background: $spin-primary
           border: 2px solid white
           color: white
+          position: relative
           &:before
-                content: "Current 10G Spin Leader"
-                position: absolute
-                justify-content: center
-                align-items: center
-                margin: 0 125px
-                font-size: 1.9vh
-                color: white
-                background: $spin-primary
-                border-radius: 5px
-                border: 2px solid white
-                z-index: 1
-                top: 30px
-                padding: 4px 20px 0
+            content: "Current 10G Spin Leader"
+            position: absolute
+            width: 50%
+            top: -30px
+            left: 25%
+            padding-top: 4px
+            font-size: 1.9vh
+            text-align: center
+            color: white
+            background: #5A23B9
+            border: 2px solid white
+            border-radius: 5px
+            z-index: 1
     .modal
         position: relative
         aspect-ratio: 16 / 9
@@ -256,11 +261,51 @@ export default {
             width: 100%
             height: 100%
             display: flex
-@media (max-width: 720px)
+@media (max-width: 1080px)
     .leaderboard-page
+        header
+          height: auto
+          flex-flow: column
+          align-items: center
+          margin-bottom: 2.5%
+          .title
+            align-items: center
+          .leader
+            width: 80%
+            &:before
+              width: 100%
+              margin: 0
+              left: 0
+              top: -50px
+        height: 100%
         .modal
-            .desk
+          aspect-ratio: auto
+          flex-flow: column
+          width: 100%
+          min-width: 90%
+          width: 90%
+          height: auto
+          margin-bottom: 10%
+          .column
+            width: 100%
+            .ltm-name
+                width: 55%
+            .ltm-score
+                width: 25%
+            &:nth-child(2)
+              border: none
+              .ltm-score
+                text-align: center
+              .title, .rank
                 display: none
-            .mob
-                display: flex
+          &:after
+            display: none //
+            bottom: -5%
+            width: 90%
+            min-width: 90%
+            height: 6%
+            margin: 0 5%
+            z-index: 2
+          & > div
+            width: 90%
 </style>
