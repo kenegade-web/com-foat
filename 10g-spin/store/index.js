@@ -44,7 +44,7 @@ export const state = () => ({
         winLose: 0
     },
     entry: {
-        event_id: '10g_event_day1',
+        event_id: '10g_event_day2',
         // event_id: 'mobile_event',
         display_name: '',
         email: '',
@@ -116,7 +116,7 @@ export const mutations = {
             state.showForm = true,
             state.started = false,
             state.entry = {
-                event_id: '10g_event_day1',
+                event_id: '10g_event_day2',
                 display_name: '',
                 email: '',
                 ntid: '',
@@ -163,7 +163,7 @@ export const mutations = {
             state.incorrect = [...state.incorrect, state.question]
             state.gaData.value = 0
         }
-        // state.gaData.category = state.questionBank[state.question - 1].category
+        state.gaData.category = state.questionBank[state.question - 1].category
         state.gaData.question = state.questionBank[state.question - 1]
             // end / win / lose
         state.question === 10 && (state.end = true, this.commit('GA_RESULTSET'))
@@ -182,8 +182,8 @@ export const mutations = {
         state.gaData.category = payload.category
         state.gaData.question = payload.question
         state.gaData.choice = payload.choice
-            // window.dataLayer.push(state.gaData)
-        console.log(state.gaData.event)
+        window.dataLayer.push(state.gaData)
+            // console.log(state.gaData.event)
     },
     GA_RESULTSET(state) {
         state.gaResult.numCorrect = state.correct.length
@@ -191,8 +191,8 @@ export const mutations = {
         this.commit('GA_STARTENDDATAPUSH', 'end')
     },
     GA_STARTENDDATAPUSH(state, val) {
-        // val == 'start' ? window.dataLayer.push(state.gaStart) : window.dataLayer.push(state.gaResult)
-        // console.log(val === 'end' && state.gaResult)
+        val == 'start' ? window.dataLayer.push(state.gaStart) : window.dataLayer.push(state.gaResult)
+        console.log(val === 'end' && state.gaResult)
     },
     ///API CALLS & FORM STUFF
     setLeaderboard(state, payload) {
@@ -227,14 +227,14 @@ export const actions = {
             }).catch(err => console.log(err))
     },
     postScore({ commit, state }, payload) {
-        // this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
-        //     .then((response) => {
-        this.$axios.post(state.axiosLink + '/event-leaderboard/' + state.entry.event_id, payload)
-            .then(res => {
-                commit('setLeaderboard', res.data)
-            }).catch(err => {
-                console.log(err)
+        this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
+            .then((response) => {
+                this.$axios.post(state.axiosLink + '/event-leaderboard/' + state.entry.event_id, payload)
+                    .then(res => {
+                        commit('setLeaderboard', res.data)
+                    }).catch(err => {
+                        console.log(err)
+                    })
             })
-            //         })
     },
 }

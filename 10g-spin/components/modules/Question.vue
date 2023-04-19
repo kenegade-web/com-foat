@@ -50,7 +50,7 @@ export default {
             this.$store.commit('GA_DATAHANDLE', {
                 question: this.data.text,
                 choice: event.target.dataset.choice,
-                category: '10G Spin | ' + 'Category: ' + this.question.category,
+                category: '10G Spin | ' + 'Category: ' + this.data.category,
             }
             )
         },

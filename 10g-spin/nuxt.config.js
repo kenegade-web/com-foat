@@ -29,9 +29,9 @@ export default {
     buildModules: [
         '@nuxtjs/tailwindcss',
     ],
-    googleAnalytics: {
-        // id: 'UA-19874756-8'
-    },
+    // googleAnalytics: {
+    //     id: 'UA-19874756-8'
+    // },
     modules: [
         '@nuxtjs/style-resources',
         '@nuxtjs/axios',
