@@ -2,6 +2,7 @@ import data from '@/content/index.yml'
 import dummy from '@/content/dummy.yml'
 export const state = () => ({
     data,
+    dummy,
     view: 'intro',
     howto: false,
     modal: false,
@@ -19,6 +20,7 @@ export const state = () => ({
     started: false,
     timerGo: false,
     leaderboard: [],
+    boardScroll: false,
     formResponse: '',
     showLeaderboard: false,
     showForm: true,
@@ -216,6 +218,10 @@ export const mutations = {
     },
     setLeaderboard(state, payload) {
         state.leaderboard = payload
+    },
+    startBoardScroll(state) {
+        state.boardScroll = true
+        console.log('start')
     },
     setUser(state, payload) {
         state.entry.display_name = payload.display_name

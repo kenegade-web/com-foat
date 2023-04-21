@@ -38,19 +38,57 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-  mounted() {
-    this.$store.dispatch('getLeaderboard')
-    this.$store.dispatch('testCSRF')
-    setInterval(() => {
-      this.$store.dispatch('getLeaderboard')
-    }, 30000)
-  },
+    mounted() {
+        // this.$store.dispatch('getLeaderboard')
+        // this.$store.dispatch('testCSRF')
+        // setInterval(() => {
+        //     this.$store.dispatch('getLeaderboard')
+        // }, 30000)
+        console.log(this.boardLength)
+        // this.$store.commit('startBoardScroll')
+    },
     computed: {
         ...mapGetters({}),
-        // ...mapState({ leaderboard: 'dummy' }),
-        ...mapState(['leaderboard']),
-        top15() { return this.leaderboard.slice(0, 15) },
-        top30() { return this.leaderboard.slice(15, 30) }
+        ...mapState({ leaderboard: 'dummy' }),
+        ...mapState({ leaderboard: 'dummy', boardScroll: 'boardScroll' }),
+        // ...mapState(['leaderboard', 'boardScroll']),
+        top15() { return this.leaderboard.slice(this.boardsLeft[0], this.boardsLeft[1]) },
+        top30() { return this.leaderboard.slice(this.boardsRight[0], this.boardsRight[1]) },
+        boardStart() {
+            return this.boardIndex * 15
+        },
+        boardsLeft() {
+            return [this.boardIndex * 15, parseInt(this.boardIndex * 15 + 15)]
+        },
+        boardsRight() {
+            return [(this.boardIndex + 1) * 15, parseInt((this.boardIndex + 1) * 15 + 15)]
+        },
+        boardLength() {
+            return this.leaderboard.length / 15
+        }
+    },
+
+    data() {
+        return {
+            showLeader: false,
+            boardIndex: 0,
+        }
+    },
+    watch: {
+        boardIndex() {
+            if (this.boardIndex >= this.boardLength) {
+                this.boardIndex = 0
+            }
+        },
+        boardLength() {
+            this.boardLength > 2 && this.$store.commit('startBoardScroll')
+        },
+        boardScroll(val) {
+            console.log('boardScroll' + val)
+            val ? setInterval(() => {
+                this.boardIndex++
+            }, 7000) : null
+        }
     }
 }
 </script>
@@ -113,23 +151,26 @@ export default {
                 background: none
             &:nth-child(1)
                 div
-                    span:first-of-type
+                    span:first-of-type, span:nth-of-type(2), span:nth-of-type(3)
                             font-size: 2.65vh
                             text-transform: uppercase
                             color: white
                             border: 1px solid
-                            padding-top: 1vh
                             background: $x-purple
-                            margin-bottom: 0.5rem
+                            margin-bottom: 0.15rem
+                    span:nth-of-type(2)
+                            background: darken(desaturate($x-purple, 40%), 15%)
+                    span:nth-of-type(3)
+                            background: darken(desaturate($x-purple, 40%), 30%)
                 .ltm-rank
                     text-align: center
-                    span:first-of-type
+                    span:first-of-type, span:nth-of-type(2), span:nth-of-type(3)
                             border-right: 2px
                             border-radius: 8px 0 0 8px
                             margin-right: -1px
                             // padding-left: 1rem
                 .ltm-name
-                    span:first-of-type
+                    span:first-of-type, span:nth-of-type(2), span:nth-of-type(3)
                             border-right: 1px
                             border-right: 1px
                             // border-radius: 8px 0 0 8px
@@ -137,14 +178,14 @@ export default {
                             // padding-left: 1rem
                 .ltm-score
                     text-align: center
-                    span:first-of-type
+                    span:first-of-type, span:nth-of-type(2), span:nth-of-type(3)
                             border-right: none
                             border-left: none
                             // margin-left: -1rem
                             // padding-left: 1rem
                 .ltm-time
                     text-align: right
-                    span:first-of-type
+                    span:first-of-type, span:nth-of-type(2), span:nth-of-type(3)
                             border-left: none
                             border-radius: 0 8px 8px 0
                             margin-left: -1rem
@@ -152,6 +193,8 @@ export default {
                             padding-left: 0
             &:nth-child(2)
                 border-left: 2px solid lighten($mtm-primary, 44%)
+                div
+                    margin-bottom: 26px
             div
                 width: 100%
                 span
@@ -160,7 +203,7 @@ export default {
                     width: 100%
                     font-size: 2.2vh
                     font-weight: 500
-                    padding: 0.3rem 0.5rem 0
+                    padding: 0.25rem 0.5rem 0
                     border-bottom: 1px solid $mtm-gray
                     z-index: 2
                     color: $mtm-dark
@@ -193,7 +236,7 @@ export default {
             padding-top: 1vh
             background: $mtm-purple
             border-radius: 2rem
-            z-index: 1
+            z-index: 2
         & > div
             width: 100%
             height: 100%

@@ -9,20 +9,20 @@
         footer
             button.primary(@click='handleView') {{data.button}}
         .accents.absolute.left
-          img(src="img/hearts-dots.png")
+            img(src="img/hearts-dots.png")
         .accents.absolute.right
-          img(src="img/swirl-dots-heart.png")
+            img(src="img/swirl-dots-heart.png")
     .howto.max-w-7xl.relative(v-else)
         header
-          img.pt-4.mtm(src="img/ltm_logo_h.svg")
-          .accents.absolute.left
-            img(src="img/swirl-dots-heart.png")
+            img.pt-4.mtm(src="img/ltm_logo_h.svg")
+            .accents.absolute.left
+                img(src="img/swirl-dots-heart.png")
         section.flex(v-if='showForm')
             div.bg-white.rounded-2xl.shadow.py-8.pr-4
                 p You Could Be a Winner!
                 ul.font-normal.list-disc.text-2xl.text-left
-                  li.ml-10.mb-4 Play the <strong>Love That Mobile</strong> game for a chance to win <strong>50 Xchange points</strong>.
-                  li.ml-10 Answer all the questions correctly to be entered for a chance to win <strong>150 Xchange points</strong>!
+                    li.ml-10.mb-4 Play the <strong>Love That Mobile</strong> game for a chance to win <strong>50 Xchange points</strong>.
+                    li.ml-10 Top 3 on the leaderboard will automatically win an <strong>XM Beach Prize Pack!</strong>!
             ModulesForm
         section.flex(v-else)
             div.bg-white.rounded-2xl.shadow.p-12
@@ -30,7 +30,7 @@
                 p.mb-8 Remember, the clock is ticking, but it's most important to answer correctly!
                 button.primary(@click='handleView') {{data.howto.button}}
         .accents.absolute.right
-          img(src="img/hearts-dots.png")
+            img(src="img/hearts-dots.png")
         footer
 
 </template>
@@ -38,7 +38,7 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'introData' }), ...mapState(['view', 'howto','showForm']) },
+    computed: { ...mapGetters({ data: 'introData' }), ...mapState(['view', 'howto', 'showForm']) },
     methods: {
         handleView() {
             this.$store.commit('handleView')
@@ -195,13 +195,20 @@ export default {
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .intro-module
         .intro
+            header, section, footer
+                z-index: 2
+            header
+                align-items: flex-start
+                margin-top: 1rem
             section
                 padding: 0
                 max-width: 100%
                 margin: 0
+                p
+                    padding: 1rem 0.5rem 0 0.5rem
                 img.mtm
-                    max-width: 95%
-                    margin-left: 5%
+                    max-width: 88%
+                    margin: 0 5% 0 7%
             footer
                 button
                     align-self: center
@@ -210,6 +217,8 @@ export default {
                     height: 100px
                     line-height: 1
                     font-size: 2rem
+            .accents
+                z-index: 1
         .howto
             width: 100%
             height: 100%
@@ -218,7 +227,14 @@ export default {
             header
                 height: 50%
                 img.mtm
-                    max-width: 92%
+                    max-width: 88%
+                    margin: 0 4% 0 8%
+                    z-index: 2
+                .accents
+                    z-index: 1
+                    &.left
+                        top: 1%
+                        left: 1%
             section
                 flex-flow: row wrap
                 padding: 0
@@ -233,7 +249,8 @@ export default {
                     margin-right: 0
                     margin-bottom: 7.5%
                 div
-                    margin-left: 0
+                    margin: 1.5rem 1.5rem 0 1.5rem
+                    padding: 0.5rem 0.25rem 1.5rem 0.25rem
                     p
                         font-size: 1.7rem
                         font-weight: 400
@@ -249,5 +266,10 @@ export default {
                     margin-bottom: 7.5%
                     line-height: 1
                     font-size: 2rem
+            .accents
+                z-index: 1
+                &.right
+                    bottom: 7%
+                    right: 2%
 
 </style>

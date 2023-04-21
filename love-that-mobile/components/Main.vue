@@ -23,23 +23,23 @@ export default {
     mixins: [animations],
     computed: { ...mapGetters({}), ...mapState(['view', 'animate']) },
     mounted() {
-      this.$store.commit('setQuestions')
-      this.$store.dispatch('getLeaderboard')
-      this.playIntro()
+        this.$store.commit('setQuestions')
+        this.$store.dispatch('getLeaderboard')
+        this.playIntro()
     },
     watch: {
-      // gsap watcher
-      view(val) {
-        if (val === 'game') {
-          this.$nextTick(() => {
-            this.setBoard()
-            this.playBoard()
-            setTimeout(() => {
-              this.$store.commit('handleTimer')
-            }, 4000);
-          })
-        }
-      },
+        // gsap watcher
+        view(val) {
+            if (val === 'game') {
+                this.$nextTick(() => {
+                    this.setBoard()
+                    this.playBoard()
+                    setTimeout(() => {
+                        this.$store.commit('handleTimer')
+                    }, 4000);
+                })
+            }
+        },
         animate(val) {
             if (val === 'spin') {
                 this.$nextTick(() => {
@@ -114,5 +114,15 @@ export default {
                 max-width: 92%
                 padding-bottom: 10px
                 z-index: 1
+        &.game
+            grid-template-rows: 0.5fr 5fr 0.5fr
+            header
+                order: 3
+            section
+                order: 2
+            footer
+                padding-top: 1.5rem
+                order: 1
+
 
 </style>

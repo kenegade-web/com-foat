@@ -1,66 +1,66 @@
 <template lang='pug'>
 .form-module
   .form.text-left
-      p
-        label(for='display_name')
-            span *
-            | Name to Display on the Leaderboard
-        input(type='text' v-model='entry.display_name')
-        label.mb-0.pb-0.leading-5(for='email')
-            span *
-            | Comcast Employee Email
-        input(type='email' v-model='entry.email')
-        span.text-sm.float-left.pl-3.pb-3.text-gray-600 Work email only, please
-        p.text-sm.float-left.pl-3.pb-3.text-red-600.w-full(v-if="this.errors.length") Please correct the following error(s):
-          ul
-            li(v-for="error in errors") {{ error }}
-      //- .response(v-else)
-      //-     img.max-h-64.mx-auto.pb-2(:src='data.image')
-      //-     p.form-response(v-html='formResponse')
+    p
+      label(for='display_name')
+        span *
+        | Name to Display on the Leaderboard
+      input(type='text' v-model='entry.display_name')
+      label.mb-0.pb-0.leading-5(for='email')
+        span *
+        | Comcast Employee Email
+      input(type='email' v-model='entry.email')
+      span.text-sm.float-left.pl-3.pb-3.text-gray-600 Work email only, please
+      p.text-sm.float-left.pl-3.pb-3.text-red-600.w-full(v-if="this.errors.length") Please correct the following error(s):
+        ul
+          li(v-for="error in errors") {{ error }}
+    //- .response(v-else)
+    //-     img.max-h-64.mx-auto.pb-2(:src='data.image')
+    //-     p.form-response(v-html='formResponse')
   footer
-      button.primary(@click='checkForm') Submit
-          //- button.secondary(@click='handleView("leaderboard")') LEADERBOARD
+    button.primary(@click='checkForm') Submit
+      //- button.secondary(@click='handleView("leaderboard")') LEADERBOARD
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: {
-        ...mapGetters({ data: 'formData' }), ...mapState(['view', 'formResponse', 'time', 'timeRaw']),
-    },
-    data() {
-      return {
-          errors:[],
-          entry: {
-            display_name: '',
-            email: '',
-          }
-        }
-    },
+  computed: {
+    ...mapGetters({ data: 'formData' }), ...mapState(['view', 'formResponse', 'time', 'timeRaw']),
+  },
+  data() {
+    return {
+      errors: [],
+      entry: {
+        display_name: '',
+        email: '',
+      }
+    }
+  },
   methods: {
-      checkForm(e) {
-        this.errors = [];
+    checkForm(e) {
+      this.errors = [];
 
-          if (!this.entry.display_name) {
-            this.errors.push("Name required.");
-          }
-          if (!this.entry.email) {
-            this.errors.push('Valid Comcast email required.');
-          } else if (!this.validEmail(this.entry.email)) {
-            this.errors.push('Valid Comcast email required.');
-          }
+      if (!this.entry.display_name) {
+        this.errors.push("Name required.");
+      }
+      if (!this.entry.email) {
+        this.errors.push('Valid Comcast email required.');
+      } else if (!this.validEmail(this.entry.email)) {
+        this.errors.push('Valid Comcast email required.');
+      }
 
-          if (!this.errors.length) {
-            this.$store.commit('setUser', this.entry)
-          }
+      if (!this.errors.length) {
+        this.$store.commit('setUser', this.entry)
+      }
 
-          e.preventDefault();
+      e.preventDefault();
     },
     validEmail() {
-        var re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+      var re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
       return re.test(this.entry.email);
     },
-    }
+  }
 }
 </script>
 
@@ -119,5 +119,17 @@ footer
         flex-direction: column
         button
             margin: 4% auto
-
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+    .form-module
+      .form
+        max-width: 100%
+        label
+          margin: 0
+        input
+          padding: 1rem 0.5rem 1rem 1rem
+      footer
+        width: 100%
+        button
+          margin: 10% 0
+          max-width: 350px
 </style>

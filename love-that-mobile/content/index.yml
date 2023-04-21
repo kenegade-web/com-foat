@@ -118,9 +118,9 @@ questions:
 results:
   win:
     title: Perfect Score!
-    copy: "You got a perfect score! You’re now entered to win up to 150 Xchange Points! Thanks for playing, and don’t forget to Share the Love for Xfinity Mobile."
-    button: I'M ALL SET
+    copy: You got a perfect score and earned a chance to win. Thanks for playing, and don't forget to Share the Love for Xfinity Mobile.
+    button: PLAY AGAIN
   lose:
     title: You Moved That Mobile!
     copy: You’re entered to win! Thanks for playing Love That Mobile and being a vital member of the Xfinity team.
-    button: I'M ALL SET
+    button: PLAY AGAIN

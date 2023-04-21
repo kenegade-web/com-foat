@@ -2,15 +2,15 @@
 
 .outro-module.flex.flex-col.max-w-7xl.relative
     .accents.absolute.left
-      img(src="img/swirl-dots-heart.png")
+        img(src="img/swirl-dots-heart.png")
     .accents.absolute.right
-      img(src="img/hearts-dots.png")
+        img(src="img/hearts-dots.png")
     header.flex.flex-col.mb-12
         img.pt-4.mtm(src="img/ltm_logo_h.svg")
     section
         //- .video
         //-     iframe(width='100%' height='100%' src='https://www.youtube-nocookie.com/embed/kBar9b_0B0g?rel=0&modestbranding=0&showinfo=0&controls=0' frameborder='0' allowfullscreen='')
-        .copy
+        .copy.bg-white.rounded-2xl.shadow.p-12
             p.title.text-5xl.mt-12(v-if='win' v-html='data.win.title')
             p.title.text-4xl.mt-12(v-else) You Scored {{ entry.score }} out of 10
             p(v-if='win' v-html='data.win.copy')
@@ -139,14 +139,17 @@ export default {
                 max-width: 90%
         section
             flex-flow: row wrap
+            align-items: center
+            justify-content: center
             .video
                 width: 86%
                 height: 60%
                 margin: 0 auto
             .copy
                 width: 100%
-                height: 100%
-                margin: 2.5% 0 0 0
+                height: auto
+                margin: 1.5rem 1.5rem 0 1.5rem
+                padding: 3.5rem 0.25rem 2.5rem 0.25rem
             p
                 line-height: 1.1
                 &.title
