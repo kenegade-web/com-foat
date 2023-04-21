@@ -104,6 +104,13 @@ export default {
                     padding: 0
                     margin-top: 10px
                     z-index: 1
+            header
+                order: 3
+            section
+                order: 2
+            footer
+                padding-top: 1.5rem
+                order: 1
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .main-screen

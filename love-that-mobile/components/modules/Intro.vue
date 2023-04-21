@@ -159,6 +159,8 @@ export default {
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
     .intro-module
         .intro
+            header, section, footer
+                z-index: 2
             header
                 max-height: 50px
             section
@@ -173,15 +175,25 @@ export default {
                     margin-bottom: 5%
                     line-height: 1
                     font-size: 2rem
+            .accents
+                z-index: 1
         .howto
             header
                 img.mtm
                     max-width: 36%
+                .accents
+                    z-index: 1
+                    &.left
+                        top: 3%
+                        left: 3%
             section
                 padding: 0
-                max-width: 92%
+                max-width: 94%
                 min-height: auto
                 margin: 2.5% auto
+                div
+                    margin: 0
+                    padding-left: 1rem
                 img.mtm
                     max-width: 78%
             footer
@@ -191,6 +203,11 @@ export default {
                     margin-bottom: 2.5%
                     line-height: 1
                     font-size: 2rem
+            .accents
+                z-index: 1
+                &.right
+                    bottom: 3%
+                    right: 2%
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .intro-module

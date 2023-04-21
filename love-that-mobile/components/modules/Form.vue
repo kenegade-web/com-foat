@@ -119,6 +119,20 @@ footer
         flex-direction: column
         button
             margin: 4% auto
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+  .form-module
+        .form
+          max-width: 97%
+          margin: 0 3%
+          label
+            margin: 0
+          input
+            padding: 1rem 0.5rem 1rem 1rem
+        footer
+          width: 100%
+          text-align: right
+          button
+            max-width: 350px 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .form-module
       .form

@@ -103,15 +103,17 @@ export default {
             margin: 0.5% 0
             max-height: 125px
             img.mtm
-                max-width: 32%
+                max-width: 38%
         section
             .video
                 height: 76%
                 margin: 1% 2.5% 0 5%
                 align-self: flex-start
             .copy
-                width: 100%
-                height: 100%
+                width: 92%
+                height: auto
+                margin: 0
+                padding: 3.5rem 1.5rem 3.5rem 1.5rem
                 p
                     max-width: 100%
                     margin: 0
@@ -128,6 +130,11 @@ export default {
                 font-size: 2rem
                 align-self: center
                 margin-bottom: 2.5%
+                z-index: 2
+        .accents
+            &.left
+                top: 3%
+                left: 3%
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .outro-module
