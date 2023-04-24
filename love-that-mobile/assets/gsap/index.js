@@ -162,7 +162,8 @@ export const animations = {
         updateSpace() {
             let active = this.correct.includes(this.question) ? `#MT${this.question}` : `#MF${this.question}`
             let remove = this.correct.includes(this.question) ? `#MF${this.question}` : `#MT${this.question}`
-
+                console.log(active)
+                console.log(remove)
             const tl = gsap.timeline()
             tl
                 .to(active, {

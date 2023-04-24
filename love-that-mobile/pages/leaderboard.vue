@@ -50,7 +50,7 @@ export default {
     computed: {
         ...mapGetters({}),
         ...mapState({ leaderboard: 'dummy' }),
-        ...mapState({ leaderboard: 'dummy', boardScroll: 'boardScroll' }),
+        // ...mapState({ leaderboard: 'dummy', boardScroll: 'boardScroll' }),
         // ...mapState(['leaderboard', 'boardScroll']),
         top15() { return this.leaderboard.slice(this.boardsLeft[0], this.boardsLeft[1]) },
         top30() { return this.leaderboard.slice(this.boardsRight[0], this.boardsRight[1]) },

@@ -77,18 +77,13 @@ export const mutations = {
     handleView(state) {
         switch (state.view) {
             case 'intro':
-                state.howto ?
-                    (state.view = 'game', this.commit('GA_STARTENDDATAPUSH', 'start')) :
-                    state.howto = true
+                state.howto
+                    ? (state.view = 'game', this.commit('GA_STARTENDDATAPUSH', 'start'))
+                    : state.howto = true
                 break
             case 'game':
                 state.modal = !state.modal
-                state.end && (
-                    this.commit('handleAnimate', 'ender'),
-                    setTimeout(() => {
-                        this.commit('handleEnd')
-                    }, 2000)
-                )
+                state.end && (this.commit('handleAnimate', 'ender'), setTimeout(() => this.commit('handleEnd'), 2000))
                 break
         }
     },
@@ -98,31 +93,31 @@ export const mutations = {
     },
     handleRestart(state) {
         state.view = 'intro',
-            state.howto = false,
-            state.modal = false,
-            state.response = false,
-            state.animate = '',
-            state.category = 1,
-            state.question = 1,
-            state.questionBank = [],
-            state.correct = [],
-            state.incorrect = [],
-            state.categoryCorrect = [],
-            state.end = false,
-            state.win = false,
-            state.timerGo = false,
-            state.freeze = false,
-            state.showForm = true,
-            state.started = false,
-            state.entry = {
-                event_id: 'mobile_event',
-                display_name: '',
-                email: '',
-                score: 0,
-                time: '',
-                timeRaw: ''
-            },
-            state.timeRestart = false
+        state.howto = false,
+        state.modal = false,
+        state.response = false,
+        state.animate = '',
+        state.category = 1,
+        state.question = 1,
+        state.questionBank = [],
+        state.correct = [],
+        state.incorrect = [],
+        state.categoryCorrect = [],
+        state.end = false,
+        state.win = false,
+        state.timerGo = false,
+        state.freeze = false,
+        state.showForm = true,
+        state.started = false,
+        state.entry = {
+            event_id: 'mobile_event',
+            display_name: '',
+            email: '',
+            score: 0,
+            time: '',
+            timeRaw: ''
+        },
+        state.timeRestart = false,
         this.commit('setQuestions')
     },
     handleResponse(state, val) {

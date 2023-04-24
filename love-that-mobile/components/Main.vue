@@ -41,7 +41,7 @@ export default {
             }
         },
         animate(val) {
-            if (val === 'spin') {
+            if (val === 'move') {
                 this.$nextTick(() => {
                     this.moveSpace()
                 })
