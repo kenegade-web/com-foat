@@ -47,8 +47,11 @@ export default {
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .game-module
-        margin: 3%
+        margin: 2%
         .game-board
             padding-bottom: 0
+    #board, #path
+        width: 120%
+        margin-left: 2%
 
 </style>

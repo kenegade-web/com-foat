@@ -19,48 +19,48 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-      ...mapGetters({ data: 'questionData', category: 'category' }), ...mapState(['response', 'question', 'correct', 'freeze']),
-      questionCategory() { return this.data.category},
-      options() { return this.data.options.slice(1) },
-      categoryBG() {
-          let bgColor
-          switch (this.category) {
-              case 'Xfinity Mobile Plan':
-                  bgColor = '#683eff'
-                  break
-              case 'Hotspots & Data':
-                  bgColor = '#1f69ff'
-                  break
-              case 'Competition':
-                  bgColor = '#00bb5d'
-                  break
-              case 'True or False':
-                  bgColor = '#f60054'
-                  break
-              case 'XM Add-Ons':
-                  bgColor = '#ffc21c'
-                  break
-          }
-          return bgColor
+        ...mapGetters({ data: 'questionData', category: 'category' }), ...mapState(['response', 'question', 'correct', 'freeze']),
+        questionCategory() { return this.data.category },
+        options() { return this.data.options.slice(1) },
+        categoryBG() {
+            let bgColor
+            switch (this.category) {
+                case 'Xfinity Mobile Plan':
+                    bgColor = '#683eff'
+                    break
+                case 'Hotspots & Data':
+                    bgColor = '#1f69ff'
+                    break
+                case 'Competition':
+                    bgColor = '#00bb5d'
+                    break
+                case 'True or False':
+                    bgColor = '#f60054'
+                    break
+                case 'XM Add-Ons':
+                    bgColor = '#ffc21c'
+                    break
+            }
+            return bgColor
         }
     },
     methods: {
-      handleAnswer(event) {
+        handleAnswer(event) {
             +event.target.dataset.option === this.data.correct
-            ? (this.$store.commit('handleAnswer', true),
-            event.currentTarget.classList.add('correct'))
-            : (this.$store.commit('handleAnswer', false),
-            event.currentTarget.classList.add('incorrect'))
+                ? (this.$store.commit('handleAnswer', true),
+                    event.currentTarget.classList.add('correct'))
+                : (this.$store.commit('handleAnswer', false),
+                    event.currentTarget.classList.add('incorrect'))
             this.$store.commit('handleFreeze', { val: true, time: 2500 })
             this.$store.commit('handleTimer')
             setTimeout(() => this.$store.commit('handleResponse', true), 2000)
 
             //SET UP ANALYTICS
-              this.$store.commit('GA_DATAHANDLE', {
-                  question: this.data.text,
-                  choice: event.target.dataset.choice,
-                  category: 'Love That Mobile | ' + 'Category: ' + this.category,
-              }
+            this.$store.commit('GA_DATAHANDLE', {
+                question: this.data.text,
+                choice: event.target.dataset.choice,
+                category: 'Love That Mobile | ' + 'Category: ' + this.category,
+            }
             )
         },
         handleView() {
@@ -69,7 +69,7 @@ export default {
                 this.$store.commit('handleView')
                 this.$store.commit('handleProgress')
             }, 1000)
-          this.$store.commit('handleFreeze', { val: true, time: 2500 })
+            this.$store.commit('handleFreeze', { val: true, time: 2500 })
 
         },
     },
@@ -193,7 +193,7 @@ export default {
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .question-module
-        grid-template-rows: 0.5fr 3fr 1.5fr
+        grid-template-rows: 0.5fr 3fr 2fr
         max-height: 97%
         section
             max-width: 95%
@@ -204,27 +204,30 @@ export default {
                 max-width: 100%
                 margin: 0
         footer
+            margin-bottom: 2rem
             .option
-                width: 50%
-                height: 40%
+                width: 90%
+                height: 90px
+                margin-bottom: 0.75rem
+                margin-left: -0.25rem
                 &:nth-child(odd)
-                    text-align: right
-                    padding-right: 15px
+                    text-align: center
+                    padding-right: 0
                 &:nth-child(even)
-                    text-align: left
-                    padding-left: 15px
+                    text-align: center
+                    padding-left: 0
                 button
-                    max-width: 88%
+                    max-width:100%
                     font-size: 1.5rem
                     padding: 0.25rem
                     padding-top: 0.45rem
             .next
                 width: 100%
+                height: 90px
                 align-self: flex-end
                 padding-bottom: 20px
                 button
                     max-width: 80%
-                    height: 100px
                     line-height: 1
                     padding-bottom: 0.45rem
                     font-size: 2rem
