@@ -60,8 +60,8 @@ export const state = () => ({
         time: '00:00:03',
         timeRaw: '0202020'
     },
-    // axiosLink: 'https://games.renegadecommunications.com/game-api/public',
-    axiosLink: 'https://game-api.xcentercentral.com'
+    axiosLink: 'https://games.renegadecommunications.com/game-api/public',
+    // axiosLink: 'https://game-api.xcentercentral.com'
         // axiosLink: 'http://127.0.0.1:8000'
 })
 
@@ -240,7 +240,7 @@ export const actions = {
         commit('GA_DATAPUSH')
     },
     getLeaderboard({ commit, state }) {
-        this.$axios.get(state.axiosLink + '/api/event-leaderboard')
+        this.$axios.get(state.axiosLink + '/event-leaderboard/'+ state.entry.event_id)
             .then(res => {
                 console.log(res.data)
                 commit('setLeaderboard', res.data)
@@ -249,7 +249,7 @@ export const actions = {
     postScore({ commit, state }, payload) {
         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
         .then((response) => {
-        this.$axios.post(state.axiosLink + '/api/event-leaderboard', payload)
+        this.$axios.post(state.axiosLink + '/event-leaderboard/'+ state.entry.event_id, payload)
             .then(res => {
                 commit('handleFormResponse', 'success')
                 commit('setLeaderboard', res.data)
@@ -262,7 +262,7 @@ export const actions = {
     testCSRF({ commit, state }, payload) {
         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
             .then((response) => {
-                this.$axios.post(state.axiosLink + '/api/event-leaderboard', state.formTest)
+                this.$axios.post(state.axiosLink + '/event-leaderboard/'+ state.entry.event_id, state.formTest)
                     .then(res => {
                         commit('handleFormResponse', 'success')
                         commit('setLeaderboard', res.data)

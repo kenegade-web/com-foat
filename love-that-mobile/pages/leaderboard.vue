@@ -39,17 +39,17 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     mounted() {
-        // this.$store.dispatch('getLeaderboard')
+        this.$store.dispatch('getLeaderboard')
         // this.$store.dispatch('testCSRF')
-        // setInterval(() => {
-        //     this.$store.dispatch('getLeaderboard')
-        // }, 30000)
-        console.log(this.boardLength)
+        setInterval(() => {
+            this.$store.dispatch('getLeaderboard')
+        }, 30000)
         // this.$store.commit('startBoardScroll')
     },
     computed: {
         ...mapGetters({}),
-        ...mapState({ leaderboard: 'dummy' }),
+        // ...mapState({ leaderboard: 'leaderboard' }),
+        ...mapState(['leaderboard']),
         // ...mapState({ leaderboard: 'dummy', boardScroll: 'boardScroll' }),
         // ...mapState(['leaderboard', 'boardScroll']),
         top15() { return this.leaderboard.slice(this.boardsLeft[0], this.boardsLeft[1]) },
