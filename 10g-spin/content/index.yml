@@ -150,12 +150,12 @@ results:
   win:
     title: Perfect score!
     copy: "That’s some next-gen knowledge! You’re entered to win a $10 gift card of your choice. Thanks for playing."
-    button: Next Player
+    button: Play Again
   middle:
     title: You scored
     copy: "You’re entered to win! Thanks for playing Xfinity 10G Spin and showing your knowledge of the revolutionary Xfinity 10G Network."
-    button: Next Player
+    button: Play Again
   lose:
     title: You only scored
     copy: Ooh, not quite! You need 8 or more right to be entered to win a $10 gift card. So why not come back and try Xfinity 10G Spin again!
-    button: Next Player
+    button: Play Again

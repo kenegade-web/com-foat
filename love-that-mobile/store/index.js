@@ -36,16 +36,16 @@ export const state = () => ({
     },
     gaStart: {
         event: "GameStart",
-        gameId: "Love That Mobile"
+        gameId: "Elite Love That Mobile"
     },
     gaResult: {
         event: "GameEnd",
-        gameId: "Love That Mobile",
+        gameId: "Elite Love That Mobile",
         numCorrect: "",
         winLose: 0
     },
     entry: {
-        event_id: 'mobile_event',
+        event_id: 'elite_mobile_event',
         display_name: '',
         email: '',
         score: 0,
@@ -53,7 +53,7 @@ export const state = () => ({
         timeRaw: ''
     },
     formTest: {
-        event_id: 'mobile_event',
+        event_id: 'elite_mobile_event',
         display_name: 'Kenbot',
         email: 'kenegade@gmail.com',
         score: 22,
@@ -110,7 +110,7 @@ export const mutations = {
         state.showForm = true,
         state.started = false,
         state.entry = {
-            event_id: 'mobile_event',
+            event_id: 'elite_mobile_event',
             display_name: '',
             email: '',
             score: 0,
@@ -247,8 +247,8 @@ export const actions = {
             }).catch(err => console.log(err))
     },
     postScore({ commit, state }, payload) {
-        // this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
-        // .then((response) => {
+        this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
+        .then((response) => {
         this.$axios.post(state.axiosLink + '/api/event-leaderboard', payload)
             .then(res => {
                 commit('handleFormResponse', 'success')
@@ -257,7 +257,7 @@ export const actions = {
                 console.log(err)
                 commit('handleFormResponse', 'fail')
             })
-            // })
+            })
     },
     testCSRF({ commit, state }, payload) {
         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
