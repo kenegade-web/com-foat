@@ -41,14 +41,13 @@ export default {
     mounted() {
         this.$store.dispatch('getLeaderboard')
         // this.$store.dispatch('testCSRF')
+        // this.$store.commit('startBoardScroll')
         setInterval(() => {
             this.$store.dispatch('getLeaderboard')
         }, 30000)
-        // this.$store.commit('startBoardScroll')
     },
     computed: {
         ...mapGetters({}),
-        // ...mapState({ leaderboard: 'leaderboard' }),
         ...mapState(['leaderboard']),
         // ...mapState({ leaderboard: 'dummy', boardScroll: 'boardScroll' }),
         // ...mapState(['leaderboard', 'boardScroll']),
@@ -172,7 +171,6 @@ export default {
                 .ltm-name
                     span:first-of-type, span:nth-of-type(2), span:nth-of-type(3)
                             border-right: 1px
-                            border-right: 1px
                             // border-radius: 8px 0 0 8px
                             // margin-left: -1rem
                             // padding-left: 1rem
@@ -226,9 +224,8 @@ export default {
             align-items: center
             bottom: -6%
             width: 80%
-            min-width: 900px
             height: 10%
-            margin: 0 10%
+            margin: 0 10% 0 9%
             font-size: 3.2vh
             color: white
             letter-spacing: 3px

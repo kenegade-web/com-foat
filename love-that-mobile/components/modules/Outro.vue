@@ -16,8 +16,8 @@
             p(v-if='win' v-html='data.win.copy')
             p(v-else v-html='data.lose.copy')
     footer
-        button.primary(v-if='win' @click='handleView') {{data.win.button}}
-        button.primary(v-else @click='handleView') {{data.lose.button}}
+        //- button.primary(v-if='win' @click='handleView') {{data.win.button}}
+        //- button.primary(v-else @click='handleView') {{data.lose.button}}
 </template>
 
 <script>
@@ -76,7 +76,6 @@ export default {
         .copy
             width: 90%
             height: 100%
-            margin-right: 5%
         p
             flex-flow: column
             padding: 0.25rem 0.5rem

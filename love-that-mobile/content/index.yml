@@ -16,7 +16,7 @@ intro:
 questions:
   category-1:
     - category: General
-      text: What milestone number of Xfinity Mobile customer lines did we recently celebrate in Q4 2022?
+      text: What milestone number of Xfinity Mobile customer lines did we celebrate in Q4 2022?
       options:
         -
         - 2 Million Lines
@@ -24,7 +24,7 @@ questions:
         - 5 Million Lines
         - 7 Million Lines
       correct: 3
-      response: Xfinity Mobile recently hit five million residential lines in only five years. This makes Xfinity Mobile one of the fastest-growing mobile networks in the country.
+      response: Xfinity Mobile hit five million residential lines in only five years. This makes Xfinity Mobile one of the fastest-growing mobile networks in the country.
     - category: Xfinity Mobile Plan
       text: What are Xfinity Mobile’s two primary data options?
       options:
