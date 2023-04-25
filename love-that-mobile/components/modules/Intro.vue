@@ -22,7 +22,7 @@
                 p You Could Be a Winner!
                 ul.font-normal.list-disc.text-2xl.text-left
                     li.ml-10.mb-4 Play the <strong>Love That Mobile</strong> game for a chance to win <strong>50 Xchange points</strong>.
-                    li.ml-10 Top 3 on the leaderboard will automatically win an <strong>XM Beach Prize Pack!</strong>!
+                    li.ml-10 Top 3 on the leaderboard will automatically win a <strong>XM Beach Prize Pack!</strong>!
             ModulesForm
         section.flex(v-else)
             div.bg-white.rounded-2xl.shadow.p-12
