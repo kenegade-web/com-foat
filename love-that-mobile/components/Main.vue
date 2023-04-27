@@ -115,6 +115,7 @@ export default {
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .main-screen
         grid-template-rows: 1fr 5fr 1fr
+        overflow-y: visible
         header
             min-height: auto
             .logo

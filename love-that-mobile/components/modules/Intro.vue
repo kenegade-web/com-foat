@@ -5,7 +5,7 @@
             h1.mt-4.mb-0 Xfinity Mobile Presents
         section.flex-col
             img#mtm.mtm.pb-5(src="img/ltm_logo.svg")
-            p.max-w-4xl.text-4xl.mb-3 Test your Xfinity Mobile knowledge and you could earn some sweet rewards!
+            p.max-w-4xl.text-4xl.mb-3 Test your Xfinity Mobile knowledge and you could earn some sweet rewards
         footer
             button.primary(@click='handleView') {{data.button}}
         .accents.absolute.left
@@ -25,7 +25,7 @@
                     li.ml-10 Top 3 on the leaderboard will automatically win a <strong>XM Beach Prize Pack!</strong>!
             ModulesForm
         section.flex(v-else)
-            div.bg-white.rounded-2xl.shadow.p-12
+            div.bg-white.rounded-2xl.shadow.p-12.last-step
                 p You're all set!
                 p.mb-8 Remember, the clock is ticking, but it's most important to answer correctly!
                 button.primary(@click='handleView') {{data.howto.button}}
@@ -135,6 +135,8 @@ export default {
               margin-right: 4%
             div
                 margin-left: 4%
+                &.last-step
+                    margin-left: 0
                 p
                     font-size: 1.7rem
                     font-weight: 400
@@ -268,6 +270,8 @@ export default {
                 div
                     margin: 1.5rem 1.5rem 0 1.5rem
                     padding: 0.5rem 0.25rem 1.5rem 0.25rem
+                    &.last-step
+                        margin-left: 1.5rem
                     p
                         font-size: 1.7rem
                         font-weight: 400

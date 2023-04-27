@@ -75,6 +75,7 @@ export const getters = {
 export const mutations = {
 
     handleView(state) {
+        window.scrollTo(0, 1)
         switch (state.view) {
             case 'intro':
                 state.howto
@@ -121,6 +122,7 @@ export const mutations = {
         this.commit('setQuestions')
     },
     handleResponse(state, val) {
+        window.scrollTo(0, 1)
         state.response = val
     },
     handleAnimate(state, val) {
@@ -182,7 +184,9 @@ export const mutations = {
         state.question++
             state.response = false
         state.animate = 'move'
-        this.commit('handleTimer')
+        setTimeout(() => {
+            this.commit('handleTimer')
+        }, 2750)
     },
     setFreeze(state, val) {
         state.freeze = val
