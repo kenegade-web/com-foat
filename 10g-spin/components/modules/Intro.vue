@@ -6,9 +6,15 @@
     section(v-if='!howto')
         header
         section
-            p(v-html="data.copy")
+        p 10G Spin is no longer available.<br>Game winners from the Reliability Showcase have been notified. Visit the following to learn more about the Xfinity 10G Network:
+        p &nbsp;
+        ul
+            li
+                a(href="ComcastNow.com/Xfinity10G") ComcastNow.com/Xfinity10G
+            li Missions on Xchange
+            li mySource
         footer
-            button.primary(@click='handleView') {{data.button}}
+            //- button.primary(@click='handleView') {{data.button}}
     section(v-else)
         .how-to(v-if='showForm')
             ul
