@@ -1,7 +1,7 @@
 <template lang='pug'>
 .main-screen
     section#left-side.left(:class="[view === 'game' ? 'no-bg':'game']")
-        ModulesIntro(v-if='view === "intro"')
+        ModulesSplash(v-if='view === "intro"')
         ModulesOutro(v-if='view === "outro"')
         ModulesQuestion(v-if='view === "game"')
     section#right-side.right
