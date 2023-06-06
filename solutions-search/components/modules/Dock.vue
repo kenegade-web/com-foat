@@ -69,7 +69,7 @@ clerk
                     transition: 0.35s all ease
                     opacity: 0
                 &.complete:before
-                    content: url(img/icon-right.svg)
+                    content: url(~/static/img/icon-right.svg)
                     height: 66%
                     width: 66%
                     left: 18%

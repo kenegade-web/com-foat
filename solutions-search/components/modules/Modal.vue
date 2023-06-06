@@ -46,7 +46,7 @@ export default {
             font-size: 3.25rem
             color: $cb-secondary
         .close
-            content: url(img/icon-close.svg)
+            content: url(~/static/img/icon-close.svg)
             position: absolute
             width: 50px
             top: 20px 
