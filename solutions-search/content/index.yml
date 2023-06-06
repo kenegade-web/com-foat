@@ -1,0 +1,89 @@
+categories:
+  - Speed & Reliability
+  - Security
+  - 24/7 Support
+  - Comcast Business Mobile
+  - WiFi Backup
+  - WiFi Pro
+intro:
+  select1:
+    copy: Comcast Business is more than just fast internet — it’s all the innovative ways we power possibilities for businesses.<span style="display:block;height:12px"></span><strong>Solutions Sleuth</strong> is easy to play. Just visit each location and find all the various Comcast Business Solutions. You can play as an individual or as a team.
+    copy2: Choose your Experience
+    button: Individual player
+    button2: Team Session
+  select2:
+    copy: Comcast Business is more than just fast internet — it’s all the innovative ways we power possibilities for businesses.<br>Solutions Sleuth is easy to play. Just visit each location and find all the various Comcast Business Solutions. You can play as an individual or as a team.
+    copy2: Choose your Location
+    button: Sketch-Model-Build Graphic Design
+    button2: Magnus Manor East Hotel
+  intro1:
+    copy: The team at Sketch-Model-Build Graphic Design is out having lunch. While they’re away, double-check to make sure they have all the Comcast Business solutions they need to stay running.
+    copy2: Explore the room to find clues and solve the puzzles. But remember, the clock is ticking.
+    button: Enter the Office
+
+questions:
+  room-1:
+    - title: WiFi Pro
+      alt:
+      image: item-1-image.jpg
+      text: The folks at Sketch-Model-Build have WiFi Pro, which gives them the option to have up to 4 separate WiFi networks, a great benefit for clients or visitors who need WiFi.<br> Now that you have the WiFi password, you can access more items.
+      response:
+      button:
+    - title: Unmatched Speed & Reliability
+      alt: Enter WiFi password<br>Looks like you need the Guest WiFi password. Hm, where would someone write down the WiFi password, so it would be easy to find?
+      image: item-2-image.jpg
+      text: The folks at Sketch-Model-Build have WiFi Pro, which gives them the option to have up to 4 separate WiFi networks, a great benefit for clients or visitors who need WiFi.<br> Now that you have the WiFi password, you can access more items.
+      options:
+        - Essential (100 Mbps)
+        - Performance (250 Mbps)
+        - Advanced (500 Mbps)
+        - Gigabit Extra (1.25 Gbs)
+        - 2 Gigabit (2 Gbs)
+        - 7 devices
+        - 12 devices
+        - 15 devices
+        - 17+ devices
+        - 25+ devices
+      response:
+      button: Continue
+    - title: Advanced Security Across All Your Devices
+      alt: PC LOAD LETTER<br>Looks like they’re out of paper. Find the printer paper to access the Fax machine.
+      image: item-3-image.jpg
+      text: Comcast Business SecurityEdge™ provides near real-time threat prevention to protect all connected devices from harmful cyber attacks.<br>Click on all the devices in the room that are protected by SecurityEdge™.
+      options:
+        - Cell phone
+        - Computer
+        - Printer
+        - Copier/Fax Machine
+        - Smart Board
+      response: SecurityEdge protects all that and more.<br>Now hurry. They take really short lunch breaks.
+      button: Continue
+    - title: Comcast Business Mobile
+      alt: Enter WiFi password<br>Looks like you need the Guest WiFi password. Hm, where would someone write down the WiFi password, so it would be easy to find?
+      image: item-4-image.jpg
+      text: Comcast Business Mobile is one of the many simple solutions and additional value Comcast Business provides to customers. Use the cell phone to fill in the blank.<br>'“Comcast Business Mobile is provided over the most reliable ＿G Network Nationwide.”'
+      options:
+      correct: 5
+      response: 5 STAR ANSWER<br>Great job. Now keep going.
+      response2: NOT QUITE<br>“G” stands for Generation. We’re past the first 4 generations of the internet, so that makes the correct answer …”
+      button: Continue
+      button2: Try Again
+    - title: Comcast Business Mobile
+      alt: Enter WiFi password<br>Looks like you need the Guest WiFi password. Hm, where would someone write down the WiFi password, so it would be easy to find?
+      image: item-4-image.jpg
+      text: Comcast Business Mobile is one of the many simple solutions and additional value Comcast Business provides to customers. Use the cell phone to fill in the blank.<br>'“Comcast Business Mobile is provided over the most reliable ＿G Network Nationwide.”'
+      options:
+      correct: 5
+      response: 5 STAR ANSWER<br>Great job. Now keep going.
+      response2: NOT QUITE<br>“G” stands for Generation. We’re past the first 4 generations of the internet, so that makes the correct answer …”
+      button: Continue
+      button2: Try Again
+results:
+  win:
+    title: Perfect Score!
+    copy: You got a perfect score and earned a chance to win. Thanks for playing, and don't forget to Share the Love for Xfinity Mobile.
+    button: PLAY AGAIN
+  lose:
+    title: You Moved That Mobile!
+    copy: You’re entered to win! Thanks for playing Love That Mobile and being a vital member of the Xfinity team.
+    button: PLAY AGAIN

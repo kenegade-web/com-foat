@@ -1,0 +1,97 @@
+<template lang='pug'>
+.intro-module(:class='{ freeze }' :style='modalSize')
+    header
+        h3 CB: Solutions
+        h1 Scavenger Hunt
+    section
+        p(v-if='intro === 1' v-html='data.select1.copy')
+        p(v-if='intro === 2' v-html='data.select2.copy')
+        p(v-if='intro === 3' v-html='data.intro1.copy')
+    footer
+        p(v-if='intro === 1' v-html='data.select1.copy2')
+        p(v-if='intro === 2' v-html='data.select2.copy2')
+        p(v-if='intro === 3' v-html='data.intro1.copy2')
+        .buttons
+            button.secondary(v-if='intro === 1' @click='handleNext' v-html='data.select1.button')
+            button.secondary.xl(v-if='intro === 2' @click='handleNext' v-html='data.select2.button')
+            button.secondary(v-if='intro === 3' @click='handleNext' v-html='data.intro1.button')
+            button.secondary(v-if='intro === 1' @click='handleNext' v-html='data.select1.button2')
+            button.secondary.xl(v-if='intro === 2' @click='handleNext' v-html='data.select2.button2')
+</template>
+
+<script>
+import { mapState, mapGetters } from 'vuex'
+export default {
+    computed: {
+        ...mapGetters({ data: 'introData' }), ...mapState(['intro', 'modalSize', 'freeze']),
+    },
+    methods: {
+        handleNext() {
+            this.intro < 3 ? this.$store.commit('handleIntro') : this.$store.commit('handleView')
+        },
+        closeModal(e) {
+            console.log(e)
+            if (e.srcElement.className === 'overlay' || e.srcElement.className === 'close') {
+                this.modal && this.$store.commit('handleModal')
+            }
+        }
+    },
+}
+</script>
+
+<style lang='sass' scoped>
+.intro-module
+    @include flex-center-absolute
+    flex-flow: column wrap
+    min-height: 475px !important
+    border-radius: 3rem
+    background: transparentize($cb-primary, 0.03 )
+    z-index: 100
+    header, section, footer
+        @include flex-center
+        font-family: montserrat, sans-serif
+        font-size: 1.3rem
+        line-height: 1.2
+        height: 33.333%
+        width: 100%
+        color: $cb-white
+        z-index: 100
+    header
+        flex-flow: column
+        align-items: flex-start
+        padding: 0 10%
+        h3
+            font-family: XReg, sans-serif
+            font-size: 3.25rem
+            color: $cb-secondary
+            margin-bottom: -1.5rem
+        h1
+            font-size: 3.25rem
+            font-weight: 700
+    section
+        text-align: left
+        padding: 0 10%
+    footer
+        flex-flow: column
+        p
+            font-weight: 600
+            padding: 0 10%
+        .buttons
+            @include flex-center
+            justify-content: space-around
+            width: 100%
+            padding: 0 5%
+            margin-top: 1rem
+            button
+                line-height: 1
+                max-width: 46%
+                &.xl
+                    font-size: 1.15rem
+                    height: 64px
+    .overlay
+        position: fixed
+        width: 100%
+        height: 100%
+        z-index: 99
+        cursor: pointer
+</style>
