@@ -23,8 +23,10 @@
             img(:src='`img/${data[current].image}`')
     footer
         span(v-if='current === 5 || current === 6')
-            p(v-if='complete[1]')
-            p(v-else v-html='data[current].alt')
+            span(v-if='complete[1]')
+                p(v-html='data[current].text')
+            span(v-else)
+                p(v-html='data[current].alt')
         span(v-else-if='current === 1')
             span(v-if='complete[1]' )
                 p(v-html='data[current].alt')
