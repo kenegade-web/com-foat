@@ -29,7 +29,7 @@
             span(v-if='complete[1]' )
                 p(v-html='data[current].alt')
             span(v-else )
-                p(v-html='data[current].text')
+                p(v-html='data[current].alt')
         span(v-else-if='current === 2')
             span(v-if='complete[1]' )
                 //- button.primary.disabled start now
