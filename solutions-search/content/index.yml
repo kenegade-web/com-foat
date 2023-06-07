@@ -26,7 +26,8 @@ questions:
     - null
     - title: WiFi Pro (smart board)
       image: task-1-image.jpg
-      text: The folks at Sketch-Model-Build have <strong>WiFi Pro</strong>, which gives them the option to have up to 4 separate WiFi networks, a great benefit for clients or visitors who need WiFi.<span style="display:block;height:12px"></span>Now that you have the WiFi password, you can access more items.
+      text: The folks at Sketch-Model-Build have <strong>WiFi Pro</strong>, which gives them the option to have up to 4 separate WiFi networks, a great benefit for clients or visitors who need WiFi.<span style="display:block;height:12px"></span>
+      alt: Now that you have the WiFi password, you can access more items.
     - title: Unmatched Speed & Reliability (computer)
       alt: Looks like you need the Guest WiFi password. Hm, where would someone write down the WiFi password, so it would be easy to find?
       image: task-2-image.jpg

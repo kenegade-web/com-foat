@@ -25,11 +25,15 @@
         span(v-if='current === 5 || current === 6')
             p(v-if='complete[1]')
             p(v-else v-html='data[current].alt')
+        span(v-else-if='current === 1')
+            span(v-if='complete[1]' )
+                p(v-html='data[current].alt')
+            span(v-else )
+                p(v-html='data[current].text')
         span(v-else-if='current === 2')
             span(v-if='complete[1]' )
                 //- button.primary.disabled start now
                 button.primary(@click='handleClick') cheat!
-            p(v-else v-html='data[current].alt')
         span(v-else-if='current === 3')
             span(v-if='complete[0]' )
                 //- button.primary.disabled start now
