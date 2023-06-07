@@ -45,6 +45,9 @@
                 p(v-html='data[current].text')
             span(v-else)
                 p(v-html='data[current].alt')
+        span(v-else)
+            span
+                p(v-html='data[current].text')
     .overlay(@click='closeModal')
 </template>
 
