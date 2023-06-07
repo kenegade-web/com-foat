@@ -45,6 +45,13 @@
                 p(v-html='data[current].text')
             span(v-else)
                 p(v-html='data[current].alt')
+        span(v-else-if='current === 9')
+            span(v-if='carl === 1')
+                p(v-html='data[current].text')
+            span(v-if='carl === 2')
+                p(v-html='data[current].text2')
+            span(v-if='carl === 3')
+                p(v-html='data[current].text3')
         span(v-else)
             span
                 p(v-html='data[current].text')
@@ -54,7 +61,7 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'questionData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'freeze']) },
+    computed: { ...mapGetters({ data: 'questionData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'carl', 'freeze']) },
     methods: {
         closeModal(e) {
             console.log(e)

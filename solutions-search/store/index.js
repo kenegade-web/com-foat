@@ -10,6 +10,7 @@ export const state = () => ({
     complete: [null,0,0,0,0,0,0],
     current: '',
     category: 'room-1',
+    carl: 0,
     currentQuestion: '',
     response: false,
     animate: '',
@@ -109,6 +110,7 @@ export const mutations = {
         state.current === 5 && state.complete[1] && (state.complete[3] = 1)
         state.current === 6 && state.complete[1] && (state.complete[6] = 1)
         state.current === 7 && (state.complete[0] = 1)
+        state.current === 9 && state.carl < 3 && state.modal && state.carl++
     },
 
     setBoardSize(state, payload) {
