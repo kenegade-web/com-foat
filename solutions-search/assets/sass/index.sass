@@ -134,13 +134,13 @@ button
         color: $cb-secondary
         background: white
     &.primary
-        background: $cb-primary
+        background: $cb-white
         border: 3px solid $cb-primary
-        color: $cb-white
+        color: $cb-primary
         &:hover
-            border: 3px solid darken($cb-primary, 3%)
-            background: lighten($cb-primary, 3%)
-            color: darken($cb-white, 3%)
+            border: 3px solid $cb-black
+            background: darken($cb-white, 4%)
+            color: $cb-black
     &.secondary
         background: $cb-secondary
         border: 3px solid $cb-secondary
@@ -154,6 +154,9 @@ button
 
     &.incorrect
         animation: incorrect ease-in-out 0.65s 3
+    &.disabled
+        pointer-events: none
+        opacity: 0.5
 
 // helpers
 .freeze

@@ -4,7 +4,7 @@ import { mapState } from 'vuex'
 export const animations = {
 
     mounted() {
-        this.setBoard()
+        this.setIntro()
     },
 
     computed: {
@@ -17,13 +17,25 @@ export const animations = {
             console.log(`GSAP V${gsap.version}`)
         },
 
+        setIntro() {
+            gsap.set('.dock-module', {y: '100%'})
+        },
+
         // TRIGGER
         playIntro() {
-            const tl = gsap.timeline({ delay: 0.5 })
-            tl
-                .from('#intro', { opacity: 0, duration: 1, ease: "power1.inOut" })
-                .from('#mtm', { x: -250, scale: 0.9, opacity: 0, duration: 1, ease: "back.inOut" }, '<')
+            const tl = gsap.timeline()
+            tl.to('.dock-module', {duration: 0.5, y: '0%', ease: 'power2.out'})
         },
+        playModal() {
+            const tl = gsap.timeline()
+            tl.to('.modal-module', {delay: 0.25, duration: 0.75, opacity: 1})
+        },
+
+        // playIntro() {
+        //     const tl = gsap.timeline({ delay: 0.5 })
+        //     tl.from('#intro', { opacity: 0, duration: 1, ease: "power1.inOut" })
+        //       .from('#mtm', { x: -250, scale: 0.9, opacity: 0, duration: 1, ease: "back.inOut" }, '<')
+        // },
     }
 
 }

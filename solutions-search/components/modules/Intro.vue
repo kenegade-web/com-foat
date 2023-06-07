@@ -16,7 +16,7 @@
             button.secondary.xl(v-if='intro === 2' @click='handleNext' v-html='data.select2.button')
             button.secondary(v-if='intro === 3' @click='handleNext' v-html='data.intro1.button')
             button.secondary(v-if='intro === 1' @click='handleNext' v-html='data.select1.button2')
-            button.secondary.xl(v-if='intro === 2' @click='handleNext' v-html='data.select2.button2')
+            button.secondary.xl.disabled(v-if='intro === 2' @click='handleNext' v-html='data.select2.button2')
 </template>
 
 <script>
@@ -44,6 +44,7 @@ export default {
     @include flex-center-absolute
     flex-flow: column wrap
     min-height: 475px !important
+    padding: 0 50px
     border-radius: 3rem
     background: transparentize($cb-primary, 0.03 )
     z-index: 100
@@ -64,7 +65,7 @@ export default {
             font-family: XReg, sans-serif
             font-size: 3.25rem
             color: $cb-secondary
-            margin-bottom: -1.5rem
+            margin-bottom: -1.25rem
         h1
             font-size: 3.25rem
             font-weight: 700
@@ -80,11 +81,11 @@ export default {
             @include flex-center
             justify-content: space-around
             width: 100%
-            padding: 0 5%
+            padding: 0 2.5%
             margin-top: 1rem
             button
                 line-height: 1
-                max-width: 46%
+                max-width: 48%
                 &.xl
                     font-size: 1.15rem
                     height: 64px

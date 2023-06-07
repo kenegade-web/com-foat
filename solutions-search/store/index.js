@@ -7,8 +7,10 @@ export const state = () => ({
     modal: false,
     dock: 'false',
     intro: 1,
-    complete: [1,1,1,0,0,0],
+    complete: [null,0,0,0,0,0,0],
     current: '',
+    category: 'room-1',
+    currentQuestion: '',
     response: false,
     animate: '',
     freeze: false,
@@ -62,8 +64,8 @@ export const state = () => ({
 })
 
 export const getters = {
-    questionData: state => state.questionBank[state.question - 1],
-    categories: state => state.data.categories,
+    questionData: state => state.data.questions[state.category],
+    tasks: state => state.data.tasks,
     introData: state => state.data.intro,
     selectData: state => state.data.select
 }
@@ -79,13 +81,16 @@ export const mutations = {
                 break
             case 'game':
                 state.intro = 0
+                state.animate = 'dock'
+                setTimeout(() => this.commit('handleTimer'), 1500)
                 break
         }
     },
 
-    handleCurrent(state, payload) {
+    handleCurrent(state, val) {
         state.modal = true
-        state.current = payload
+        state.current = val
+        state.animate = 'modal'
     },
 
     handleModal(state) {
@@ -96,6 +101,21 @@ export const mutations = {
         state.intro++
     },
 
+    handleComplete(state, val) {
+        state.current === 1 && (state.complete[1] = 1)
+        state.current === 2 && val === 'correct' && (state.complete[5] = 1)
+        state.current === 3 && val === 'correct' && (state.complete[2] = 1)
+        state.current === 4 && val === 'correct' && (state.complete[4] = 1)
+        state.current === 5 && state.complete[1] && (state.complete[3] = 1)
+        state.current === 6 && state.complete[1] && (state.complete[6] = 1)
+        state.current === 7 && (state.complete[0] = 1)
+    },
+
+    setBoardSize(state, payload) {
+        state.boardSize = {width: payload[0] + 'px', height: payload[1] + 'px'}
+        state.modalSize = {width: (payload[0] - 50) + 'px', height: (payload[1] - 50) + 'px'}
+
+    },
 // 
 
     handleEnd(state) {},
@@ -191,11 +211,6 @@ export const mutations = {
     },
     setLeaderboard(state, payload) {
         state.leaderboard = payload
-    },
-    setBoardSize(state, payload) {
-        state.boardSize = {width: payload[0] + 'px', height: payload[1] + 'px'}
-        state.modalSize = {width: (payload[0] - 100) + 'px', height: (payload[1] - 100) + 'px'}
-
     },
     startBoardScroll(state) {
         state.boardScroll = true

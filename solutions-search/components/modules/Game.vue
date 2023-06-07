@@ -2,23 +2,24 @@
 .game-module
     include ../../assets/pug/index
     ModulesModal(v-if='modal')
-    .game-board
+    .game-board(:class='{intro: intro }')
+        .over(v-if='complete[6]' :style='boardSize')
         +board
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({}), ...mapState(['view', 'modal', 'dock']) },
+    computed: { ...mapGetters({}), ...mapState(['view', 'modal', 'intro', 'dock', 'complete', 'boardSize']) },
     mounted() {
         // this.$store.commit('timerFirstGo')
-        this.boardSize()
+        this.getSize()
         this.handleClicks()
     },
     watch: {
     },
     methods: {
-        boardSize() {
+        getSize() {
             const box = document.querySelector('.game-module #board #image')
             let init = box.getBoundingClientRect()
             this.$store.commit('setBoardSize', [init.width, init.height])
@@ -28,11 +29,23 @@ export default {
             })
         },
         handleClicks() {
-            const items = ['poster', 'fax', 'light', 'smartboard', 'printer', 'computer', 'keyboard', 'phone', 'trash']
-            items.forEach((item) => {
+            const items = ['smartboard', 'computer', 'fax', 'phone', 'keyboard', 'light', 'printer', 'trash', 'postit', 'poster']
+            items.forEach((item, id) => {
                 document.querySelector(`#${item}`).addEventListener('click', () => {
-                    this.$store.commit('handleCurrent', item)
+                    this.$store.commit('handleCurrent', id + 1)
+                    // add phone click
+                    if (id + 1 === 4 && this.complete[1]) {
+                        setTimeout(() => {
+                            let num = document.querySelector('#num5')
+                            num.addEventListener('click', () => {
+                                this.$store.commit('handleComplete', 'correct')
+                                this.$store.commit('handleModal')
+                            })
+                        }, 1500);
+
+                    }
                 })
+
 
             })
         }
@@ -50,6 +63,15 @@ export default {
         position: relative
         width: calc(100% - 50px)
         height: calc(100% - 50px)
+        transition: filter 1.5s ease
+        &.intro
+            filter: blur(10px) saturate(0.5)
+        .over
+            margin: 0 auto
+            background-image: url('~static/img/bg-room-1-over.png')
+            z-index: 1
+            pointer-events: none
+            background-size: cover
     #board
         position: absolute
         overflow: visible

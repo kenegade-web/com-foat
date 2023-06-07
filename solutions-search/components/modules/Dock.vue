@@ -1,26 +1,33 @@
 <template lang='pug'>
-.dock-module(ref='dock')
+.dock-module
+    include ../../assets/pug/index
     ModulesTimer
-    .check-list
-        template(v-for='(item, i) in categories')
+    .task-list
+        template(v-for='(item, i) in tasks')
             .item {{ item }}
-                .check(:class='{complete: complete[i]}')
+                .check(v-if='modal || !modal' :class='{complete: complete[i + 1]}')
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters(['categories']), ...mapState(['dock', 'complete'])
+        ...mapGetters(['tasks']), ...mapState(['dock', 'complete', 'modal'])
+    },
+    watch: {
+        modal() {
+            // idk / force update
+            this.$store.commit('handleComplete')
+        }
     },
 }
 </script>
-clerk
+
 <style lang='sass' scoped>
 .dock-module
     @include flex-center-fill
     bottom: 0
-    background: white
+    background: $cb-primary
     font-size: 1.65rem
     border-top: 4px solid $cb-black
     box-shadow: 0 -50px 70px rgb(0 0 0 / 20%)
@@ -37,11 +44,12 @@ clerk
         color: white
         border-bottom: 4px solid $cb-black
         border-left: 4px solid $cb-black
-    .check-list
+    .task-list
         display: flex
         flex-flow: row wrap
         width: 81%
         font-size: 1.1rem
+        background: $cb-white
         border-left: 4px solid $cb-black
         border-right: 4px solid $cb-black
         .item

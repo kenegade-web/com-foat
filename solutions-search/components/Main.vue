@@ -26,9 +26,14 @@ export default {
             }
         },
         animate(val) {
-            if (val) {
+            if (val === 'dock') {
                 this.$nextTick(() => {
-                    console.log(val)
+                    this.playIntro()
+                })
+            }
+            if (val === 'modal') {
+                this.$nextTick(() => {
+                    this.playModal()
                 })
             }
             setTimeout(() => this.$store.commit('handleAnimate', ''), 1000)
