@@ -24,8 +24,8 @@ export default {
     },
     watch: {
         wonPick(val) {
+            this.$store.commit('handleComplete', 'correct')
             val && setTimeout(() => this.$store.commit('handleModal'), 1500)
-
         }
     },
 
