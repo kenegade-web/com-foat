@@ -6,7 +6,7 @@
     footer
         ModulesDock(v-if='dock')
         .logo
-            img(v-if='intro' src='img/cb-logo.png')
+            img(v-if='intro === 1' src='img/cb-logo.png')
     ModulesBackground
 </template>
 
@@ -17,7 +17,7 @@ import { animations } from '../assets/gsap'
 export default {
     middleware: ['password-protect'],
     mixins: [animations],
-    computed: { ...mapGetters({}), ...mapState(['view', 'intro', 'animate']) },
+    computed: { ...mapGetters({}), ...mapState(['view', 'intro', 'animate', 'dock']) },
     watch: {
         // gsap watcher
         animate(val) {
