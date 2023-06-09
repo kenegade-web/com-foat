@@ -17,7 +17,7 @@ import { animations } from '../assets/gsap'
 export default {
     middleware: ['password-protect'],
     mixins: [animations],
-    computed: { ...mapGetters({}), ...mapState(['view', 'intro', 'animate', 'dock']) },
+    computed: { ...mapGetters({}), ...mapState(['view', 'intro', 'animate']) },
     watch: {
         // gsap watcher
         animate(val) {

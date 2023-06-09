@@ -10,7 +10,7 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({}), ...mapState(['modal', 'intro', 'complete', 'boardSize']) },
+    computed: { ...mapGetters({}), ...mapState(['view', 'modal', 'intro', 'dock', 'complete', 'boardSize']) },
     mounted() {
         this.getSize()
         this.handleClicks()
