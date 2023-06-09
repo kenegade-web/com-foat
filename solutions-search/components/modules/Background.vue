@@ -1,12 +1,14 @@
 <template lang='pug'>
 .background-module
-    img(src='img/bg-over.png')
+    transition(name='fade')
+        img(v-if='intro' src='img/bg-room-1-backdrop-2.jpg')
+        img(v-else src='img/bg-room-1-backdrop.jpg')
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({}), ...mapState(['view']) }
+    computed: { ...mapGetters({}), ...mapState(['view', 'intro']) }
 }
 </script>
 
@@ -18,6 +20,6 @@ export default {
     img
         position: absolute
         width: 100%
-        height: auto
+        height: 100%
         z-index: 0
 </style>

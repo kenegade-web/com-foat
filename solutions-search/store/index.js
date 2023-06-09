@@ -9,9 +9,14 @@ export const state = () => ({
     intro: 1,
     complete: [null,0,0,0,0,0,0],
     current: '',
-    category: 'room-1',
+    round: 1,
+    players: 1,
     carl: 0,
     currentQuestion: '',
+    matchRight: [0],
+    firstMatch: 0,
+    prevMatch: 0,
+    wonMatch: false,
     response: false,
     animate: '',
     freeze: false,
@@ -25,6 +30,7 @@ export const state = () => ({
     time: '',
     timeRaw: '',
     timerGo: false,
+    timeStopped: false,
     timeRestart: false,
     gaData: {
         event: 'QuestionAnswered',
@@ -65,7 +71,7 @@ export const state = () => ({
 })
 
 export const getters = {
-    questionData: state => state.data.questions[state.category],
+    questionData: state => state.data.questions['round-'+state.round],
     tasks: state => state.data.tasks,
     introData: state => state.data.intro,
     selectData: state => state.data.select
@@ -104,12 +110,12 @@ export const mutations = {
 
     handleComplete(state, val) {
         state.current === 1 && (state.complete[1] = 1)
-        state.current === 2 && val === 'correct' && (state.complete[5] = 1)
-        state.current === 3 && val === 'correct' && (state.complete[2] = 1)
+        state.current === 2 && val === 'correct' && (state.complete[2] = 1)
+        state.current === 3 && val === 'correct' && (state.complete[3] = 1)
         state.current === 4 && val === 'correct' && (state.complete[4] = 1)
-        state.current === 5 && state.complete[1] && (state.complete[3] = 1)
-        state.current === 6 && state.complete[1] && (state.complete[6] = 1)
-        state.current === 7 && (state.complete[0] = 1)
+        state.current === 5 && state.complete[1] && (state.complete[5] = 1)
+        state.current === 6 && (state.complete[6] = 1)
+        state.current === 7 && (state.complete[7] = 1)
         state.current === 9 && state.carl < 3 && state.modal && state.carl++
     },
 
@@ -117,6 +123,18 @@ export const mutations = {
         state.boardSize = {width: payload[0] + 'px', height: payload[1] + 'px'}
         state.modalSize = {width: (payload[0] - 50) + 'px', height: (payload[1] - 50) + 'px'}
 
+    },
+
+    handleMatch(state, val) {
+        state.firstMatch === 0
+        ? (state.firstMatch = +val.target.dataset.match, state.prevMatch = val.target)
+        : state.firstMatch === +val.target.dataset.match
+            ? (state.matchRight = [+val.target.dataset.match, ...state.matchRight],
+                (state.firstMatch = 0))
+            : state.firstMatch = 0
+
+            const all = [0,1,2,3,4,5]
+            all.every(el => state.matchRight.includes(el)) && (state.wonMatch = true)
     },
 // 
 
@@ -130,6 +148,16 @@ export const mutations = {
     handleTimer(state) {
         this.commit('timerFirstGo')
         // state.entry.timeRaw = payload
+    },
+    stopTimer(state) {
+        state.timeStopped = true
+    },
+    startTimer(state) {
+        state.timeStopped = false
+    },
+    handlePlayers(state, val) {
+        state.players = val
+        console.log(val)
     },
     timerFirstGo(state) {
         state.timerGo = !state.timerGo, state.started = true

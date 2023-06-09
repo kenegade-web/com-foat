@@ -2,7 +2,7 @@
 .game-module
     include ../../assets/pug/index
     ModulesModal(v-if='modal')
-    .game-board(:class='{intro: intro }')
+    .game-board(:class='{intro: !intro }')
         .over(v-if='complete[6]' :style='boardSize')
         +board
 </template>
@@ -57,19 +57,23 @@ export default {
 .game-module
     @include flex-center-fill
     min-height: 575px !important
+    z-index: 1
     .game-board
         @include flex-center
         justify-content: flex-start
         position: relative
         width: calc(100% - 50px)
         height: calc(100% - 50px)
+        filter: blur(6px) saturate(0.5)
         transition: filter 1.5s ease
+        opacity: 0
         &.intro
-            filter: blur(10px) saturate(0.5)
+            filter: none
+            opacity: 1
         .over
             margin: 0 auto
             background-image: url('~static/img/bg-room-1-over.png')
-            z-index: 1
+            z-index: 2
             pointer-events: none
             background-size: cover
     #board
@@ -77,8 +81,9 @@ export default {
         overflow: visible
         max-width: 80%
         margin: 0 10%
-        z-index: 0
+        z-index: 1
         #border 
             stroke: $cb-black
-            stroke-width: 8px
+            stroke-width: 12px
+            filter: blur(16px)
 </style>

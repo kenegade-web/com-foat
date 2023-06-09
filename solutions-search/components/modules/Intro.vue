@@ -1,7 +1,7 @@
 <template lang='pug'>
-.intro-module(:class='{ freeze }' :style='modalSize')
+.intro-module(:class='`intro-${intro}`' :style='modalSize')
     header
-        h3 CB: Solutions
+        h3 Comcast Business Solutions
         h1 Scavenger Hunt
     section
         p(v-if='intro === 1' v-html='data.select1.copy')
@@ -12,10 +12,10 @@
         p(v-if='intro === 2' v-html='data.select2.copy2')
         p(v-if='intro === 3' v-html='data.intro1.copy2')
         .buttons
-            button.secondary(v-if='intro === 1' @click='handleNext' v-html='data.select1.button')
+            button.secondary(v-if='intro === 1' @click='handleNext(1)' v-html='data.select1.button')
             button.secondary.xl(v-if='intro === 2' @click='handleNext' v-html='data.select2.button')
             button.secondary(v-if='intro === 3' @click='handleNext' v-html='data.intro1.button')
-            button.secondary(v-if='intro === 1' @click='handleNext' v-html='data.select1.button2')
+            button.secondary(v-if='intro === 1' @click='handleNext(2)' v-html='data.select1.button2')
             button.secondary.xl.disabled(v-if='intro === 2' @click='handleNext' v-html='data.select2.button2')
 </template>
 
@@ -26,8 +26,9 @@ export default {
         ...mapGetters({ data: 'introData' }), ...mapState(['intro', 'modalSize', 'freeze']),
     },
     methods: {
-        handleNext() {
+        handleNext(val) {
             this.intro < 3 ? this.$store.commit('handleIntro') : this.$store.commit('handleView')
+            this.intro == 1 && val && this.$store.commit('handlePlayers', val)
         },
         closeModal(e) {
             console.log(e)
@@ -43,8 +44,8 @@ export default {
 .intro-module
     @include flex-center-absolute
     flex-flow: column wrap
-    min-height: 475px !important
-    padding: 0 50px
+    min-height: 525px !important
+    padding: 0 2.5%
     border-radius: 3rem
     background: transparentize($cb-primary, 0.03 )
     z-index: 100
@@ -60,26 +61,25 @@ export default {
     header
         flex-flow: column
         align-items: flex-start
-        padding: 0 10%
+        padding: 0 2.5%
         h3
             font-family: XReg, sans-serif
-            font-size: 3.25rem
+            font-size: 2.25rem
             color: $cb-secondary
-            margin-bottom: -1.25rem
+            margin-bottom: -0.5rem
         h1
-            font-size: 3.25rem
+            font-size: 2.25rem
             font-weight: 700
     section
         text-align: left
-        padding: 0 10%
+        padding: 0 2.5%
     footer
         flex-flow: column
         p
             font-weight: 600
-            padding: 0 10%
         .buttons
             @include flex-center
-            justify-content: space-around
+            justify-content: space-between
             width: 100%
             padding: 0 2.5%
             margin-top: 1rem
@@ -89,6 +89,9 @@ export default {
                 &.xl
                     font-size: 1.15rem
                     height: 64px
+    &.intro-3
+        .buttons
+            justify-content: center
     .overlay
         position: fixed
         width: 100%

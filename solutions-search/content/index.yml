@@ -12,8 +12,8 @@ intro:
     button: Individual player
     button2: Team Session
   select2:
-    copy: Comcast Business is more than just fast internet — it’s all the innovative ways we power possibilities for businesses.<br>Solutions Sleuth is easy to play. Just visit each location and find all the various Comcast Business Solutions. You can play as an individual or as a team.
-    copy2: Choose your Location
+    copy: Comcast Business solutions come in all sizes — mom and pop shops and cafes, medium-size offices, enterprise locations like hotels and campuses, and more.
+    copy2: Choose Your Location
     button: Sketch-Model-Build Graphic Design
     button2: Magnus Manor East Hotel
   intro1:
@@ -22,16 +22,16 @@ intro:
     button: Enter the Office
 
 questions:
-  room-1:
+  round-1:
     - null
-    - title: WiFi Pro (smart board)
+    - title: WiFi Pro
       image: task-1-image.jpg
       text: The folks at Sketch-Model-Build have <strong>WiFi Pro</strong>, which gives them the option to have up to 4 separate WiFi networks, a great benefit for clients or visitors who need WiFi.<span style="display:block;height:12px"></span>
       alt: Now that you have the WiFi password, you can access more items.
-    - title: Unmatched Speed & Reliability (computer)
+    - title: Speed & Reliability
       alt: Looks like you need the Guest WiFi password. Hm, where would someone write down the WiFi password, so it would be easy to find?
       image: task-2-image.jpg
-      altImage: task-2b-image.jpg
+      image2: task-2b-image.jpg
       text: "The Sketch-Model-Build team is going to come back to a huge client request: Upload a full resolution CAD rendering ASAP. Lucky for them, they have Comcast Business Internet with speeds up to 2 Gigs."
       game:
         copy: <strong>Click to match each speed tier to the correct number of devices that speed can support.</strong>
@@ -46,26 +46,28 @@ questions:
           - 15 devices
           - 17+ devices
           - 25+ devices
-      response: Correct. Keep searching. Time is running out.
+      response: <strong>Correct.</strong><br>Keep searching.<br>Time is running out.
       button: Continue
-    - title: Advanced Security Across All Your Devices (fax)
+    - title: Advanced Security
       alt: Looks like they’re out of paper. Find the printer paper to access the Fax machine.
-      image: task-3-image.jpg
+      image: task-2-image.jpg
+      image2: task-3-image.jpg
       text: <strong>Comcast Business SecurityEdge™</strong> provides near real-time threat prevention to protect all connected devices from harmful cyber attacks.
       game:
         copy: Click on all the devices in the room that are protected by SecurityEdge.
         options:
-          - 1
-          - 2
-          - 3
-          - 4
-          - 7
+          - Light
+          - Computer
+          - Paper
+          - Copier
+          - Cell Phone
+          - Smart Board
       response: <strong>SecurityEdge</strong> protects all that and more.<span style="display:block;height:12px"></span>Now hurry. They take really short lunch breaks.
       button: Continue
-    - title: Comcast Business Mobile (phone)
+    - title: Comcast Business Mobile
       alt: Looks like you need the Guest WiFi password. Hm, where would someone write down the WiFi password, so it would be easy to find?
       image: task-4-image.jpg
-      altImage: task-4-image.jpg
+      image2: task-4-image.jpg
       text: Use the cell phone to fill in the blank.
       options:
         - 5
@@ -73,19 +75,19 @@ questions:
       response2: 'NOT QUITE<span style="display:block;height:12px"></span>“G” stands for Generation. We’re past the first 4 generations of the internet, so that makes the correct answer …'
       button: Continue
       button2: Try Again
-    - title: Advanced Security Across All Your Devices (keyboard)
+    - title: Advanced Security
       alt: Looks like you need the Guest WiFi password. Hm, where would someone write down the WiFi password, so it would be easy to find?
-      image: task-5-image.jpg
-      altImage: task-5-image.jpg
+      image: task-5b-image.jpg
+      image2: task-5-image.jpg
       text: <strong>Comcast Business SecurityEdge™</strong> helps protect all network-connected devices network from malware, phishing scams, ransomware, and botnet attacks.
       response: 5 STAR ANSWER<br>Great job. Now keep going.
       response2: NOT QUITE<br>“G” stands for Generation. We’re past the first 4 generations of the internet, so that makes the correct answer …”
       button: Continue
       button2: Try Again
-    - title: Connection Pro (light)
+    - title: Connection Pro
       alt: Looks like you need the Guest WiFi password. Hm, where would someone write down the WiFi password, so it would be easy to find?
       image: task-6b-image.jpg
-      altImage: task-6-image.jpg
+      image2: task-6-image.jpg
       text: There have been rolling brownouts in the area. But even if there is a power outage, <strong>Connection Pro</strong> provides an automatic reliable 4G LTE backup for up to 16 hours.
     - title: Printer
       image: task-7-image.jpg
@@ -99,6 +101,8 @@ questions:
       text: Why are you going through someone’s garbage? We don’t have a lot of time.
     - title: Post-It
       image: task-9-image.jpg
+      image2: task-9b-image.jpg
+      image3: task-9c-image.jpg
       text: No one sits in Carl’s chair. NO. ONE.
       text2: Did you not read the first note about my chair?
       text3: You just really don’t like notes, do you?

@@ -1,10 +1,13 @@
 <template lang="pug">
 .timer
-  p.uppercase.time-title Clock
-  p.time
-    span {{ this.minutes }}:
-    span {{ this.seconds }}:
-    span {{ this.milliseconds }}
+  span(v-if='timeStopped')
+    p.uppercase.time-title Times Up!
+  span(v-else)
+    p.uppercase.time-title Clock
+    p.time
+      span {{ this.minutes }}:
+      span {{ this.seconds }}:
+      span {{ this.milliseconds }}
 </template>
 <script>
 import { mapState } from 'vuex'
@@ -23,7 +26,7 @@ export default {
     }
   },
   computed: {
-    ...mapState(['timerGo', 'timeRestart'])
+    ...mapState(['timerGo', 'timeRestart', 'players', 'round', 'timeStopped'])
   },
   watch: {
     timerGo(val) {
@@ -42,7 +45,7 @@ export default {
     },
     setTimer() {
       let u = new Date().getTime();
-      let t = u - this.timeStart;
+      let t = this.players === 1 ? 180100 - (u - this.timeStart) : 300100 - (u - this.timeStart)
       let milliseconds = Math.floor((t / 10) % 100);
       let seconds = Math.floor((t / 1000) % 60);
       let minutes = Math.floor((t / 1000 / 60) % 60);
@@ -54,6 +57,14 @@ export default {
       }
       this.updateTime();
       this.pauseTime = t;
+      let current = t;
+
+      if (current <= 0) {
+        this.stopTime()
+        this.$store.commit('stopTimer')
+        console.log('times up')
+      }
+
     },
     updateTime() {
       this.minutes = this.elapsedTime.minutes < 10 ? '0' + this.elapsedTime.minutes : this.elapsedTime.minutes
@@ -74,10 +85,11 @@ export default {
 </script>
 <style lang="sass">
   .timer
-    display: flex
-    .time
-      margin-left: 0.75rem
-      span
-        display: inline-flex
-        width: 2.55vw
+    span
+      display: flex
+      .time
+        margin-left: 0.75rem
+        span
+          display: inline-flex
+          width: 2.55vw
 </style>

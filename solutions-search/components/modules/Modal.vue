@@ -1,24 +1,37 @@
 <template lang='pug'>
-.modal-module(:class='{ freeze }' :style='modalSize')
+.modal-module(:class='`current-${current}`' :style='modalSize')
     include ../../assets/pug/index
     header
         .close(@click='closeModal')
-        h1 
+        span(v-if='current < 7')
+            h1(v-html='data[current].title')
     section
-        span(v-if='current === 2 || current === 5 || current === 6')
+        //- 1-smartbaord 2-computer 3-fax 4-phone 5-keyboard 6-light 7-paper 8-garbage 9-postit 10-poster
+        //- 1-wifi 2-speed 3-asecurity 4-mobile 5-support 6-connection 7-paper
+        span(v-if='current === 5')
             img(v-if='complete[1]' :src='`img/${data[current].image}`')
-            img(v-else :src='`img/${data[current].altImage}`')
-        span(v-else-if='current === 3')
-            span(v-if='complete[0]' )
-                p(v-html='data[current].text')
-                br
-                p(v-html='data[current].game.copy')
-            span(v-else)
+            img(v-else :src='`img/${data[current].image2}`')
+        span(v-else-if='current === 2')
+            span.mini(v-if='complete[1]')
                 img(:src='`img/${data[current].image}`')
+                MinisMatch
+            img(v-else :src='`img/${data[current].image2}`')
+        span(v-else-if='current === 3')
+            span.mini(v-if='complete[7]')
+                img(:src='`img/${data[current].image}`')
+                MinisPick
+            img(v-else :src='`img/${data[current].image2}`')
         span.w-full(v-else-if='current === 4')
             span(v-if='complete[1]')
                 +phone
             img(v-else :src='`img/${data[current].image}`')
+        span(v-else-if='current === 9')
+            span(v-if='carl === 1')
+                img(:src='`img/${data[current].image}`')
+            span(v-if='carl === 2')
+                img(:src='`img/${data[current].image2}`')
+            span(v-if='carl === 3')
+                img(:src='`img/${data[current].image3}`')
         span(v-else)
             img(:src='`img/${data[current].image}`')
     footer
@@ -26,21 +39,23 @@
             span(v-if='complete[1]')
                 p(v-html='data[current].text')
             span(v-else)
+                p(v-html='data[current].text')
                 p(v-html='data[current].alt')
         span(v-else-if='current === 1')
-            span(v-if='complete[1]' )
-                p(v-html='data[current].alt')
-            span(v-else )
+            span
+                p(v-html='data[current].text')
                 p(v-html='data[current].alt')
         span(v-else-if='current === 2')
-            span(v-if='complete[1]' )
-                //- button.primary.disabled start now
-                button.primary(@click='handleClick') cheat!
-        span(v-else-if='current === 3')
-            span(v-if='complete[0]' )
-                //- button.primary.disabled start now
-                button.primary(@click='handleClick') cheat!
+            span(v-if='complete[1]')
+                p(v-html='data[current].game.copy')
             span(v-else)
+                p(v-html='data[current].text')
+                p(v-html='data[current].alt')
+        span(v-else-if='current === 3')
+            span(v-if='complete[7]')
+                p(v-html='data[current].text')
+            span(v-else)
+                p(v-html='data[current].text')
                 p(v-html='data[current].alt')
         span(v-else-if='current === 4')
             span(v-if='complete[1]')
@@ -48,12 +63,7 @@
             span(v-else)
                 p(v-html='data[current].alt')
         span(v-else-if='current === 9')
-            span(v-if='carl === 1')
-                p(v-html='data[current].text')
-            span(v-if='carl === 2')
-                p(v-html='data[current].text2')
-            span(v-if='carl === 3')
-                p(v-html='data[current].text3')
+            span
         span(v-else)
             span
                 p(v-html='data[current].text')
@@ -82,36 +92,50 @@ export default {
 <style lang='sass' scoped>
 .modal-module
     @include flex-center-absolute
-    flex-flow: column wrap
+    flex-flow: column
+    justify-content: space-around
+    min-height: 525px !important
     border-radius: 3rem
+    padding: 0 2.5%
     background: transparentize($cb-primary, 0.03 )
     z-index: 100
     opacity: 0 // gsap
     header, section, footer
         @include flex-center
         font-family: montserrat, sans-serif
-        font-size: 1.35rem
+        font-size: 1.3rem
         line-height: 1.15
         width: 100%
-        padding: 0 10%
         color: $cb-white
         z-index: 100
+        p:nth-child(2)
+            font-weight: 500
+            color: $cb-secondary
+            margin-top: 10px
     header
+        padding: 0.75rem 0.25rem 0rem 0.25rem
         z-index: 101
         h1
             font-family: XReg, sans-serif
-            font-size: 3.25rem
+            font-size: 2.25rem
             color: $cb-secondary
         .close
             content: url(~/static/img/icon-close.svg)
             position: absolute
-            width: 50px
+            width: 40px
             top: 20px 
             right: 20px
             cursor: pointer
     section
-        padding: 1rem 10%
+        height: 60%
+        overflow: hidden
+        img
+            margin-top: 20px
+        .mini
+            display: flex
+            position: relative
     footer
+        padding: 0rem 0.15rem 0.75rem 0.15rem
         flex-flow: column
         button
             min-width: 250px
@@ -126,4 +150,12 @@ export default {
         height: 100%
         z-index: 99
         cursor: pointer
+    &.current-4
+        footer
+            p
+                font-weight: 500
+                color: $cb-secondary
+    &.current-8, &.current-9, &.current-10
+        section
+            height: auto
 </style>

@@ -5,6 +5,9 @@
         ModulesGame(v-if='view === "game"')
     footer
         ModulesDock(v-if='dock')
+        .logo
+            img(v-if='intro' src='img/cb-logo.png')
+    ModulesBackground
 </template>
 
 <script>
@@ -48,7 +51,7 @@ export default {
     @include x-font
     flex-flow: column
     color: $cb-black
-    background: $cb-primary
+    // background: $cb-primary
     overflow: hidden
     header, section, footer
         @include flex-center-fill
@@ -57,6 +60,15 @@ export default {
     footer
         bottom: 0
         height: auto
+        .logo
+            @include flex-center-absolute
+            @include gradient
+            bottom: 0
+            width: 100%
+            height: 100px
+            z-index: 1
+            img
+                max-height: 68px
 
 // @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
 
