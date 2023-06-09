@@ -18,11 +18,13 @@ export const animations = {
         },
 
         setIntro() {
+            console.log('set')
             gsap.set('.dock-module', {y: '100%'})
         },
 
         // TRIGGER
         playIntro() {
+            console.log('play')
             const tl = gsap.timeline()
             tl.to('.dock-module', {duration: 0.5, y: '0%', ease: 'power2.out'})
         },

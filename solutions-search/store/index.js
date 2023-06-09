@@ -4,6 +4,7 @@ export const state = () => ({
     data,
     dummy,
     view: 'game',
+    animate: '',
     modal: false,
     dock: 'false',
     intro: 1,
