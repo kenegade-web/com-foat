@@ -4,7 +4,7 @@
         ModulesIntro(v-if='intro')
         ModulesGame(v-if='view === "game"')
     footer
-        ModulesDock
+        ModulesDock(v-if='dock')
         .logo
             img(v-if='intro' src='img/cb-logo.png')
     ModulesBackground
@@ -17,7 +17,7 @@ import { animations } from '../assets/gsap'
 export default {
     middleware: ['password-protect'],
     mixins: [animations],
-    computed: { ...mapGetters({}), ...mapState(['view', 'intro', 'animate']) },
+    computed: { ...mapGetters({}), ...mapState(['view', 'intro', 'animate', 'dock']) },
     watch: {
         // gsap watcher
         animate(val) {
