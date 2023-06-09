@@ -86,8 +86,8 @@ questions:
       button2: Try Again
     - title: Connection Pro
       alt: Looks like you need the Guest WiFi password. Hm, where would someone write down the WiFi password, so it would be easy to find?
-      image: task-6b-image.jpg
-      image2: task-6-image.jpg
+      image: task-6-image.jpg
+      image2: task-6b-image.jpg
       text: There have been rolling brownouts in the area. But even if there is a power outage, <strong>Connection Pro</strong> provides an automatic reliable 4G LTE backup for up to 16 hours.
     - title: Printer
       image: task-7-image.jpg

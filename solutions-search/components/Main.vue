@@ -4,7 +4,7 @@
         ModulesIntro(v-if='intro')
         ModulesGame(v-if='view === "game"')
     footer
-        ModulesDock(v-if='dock')
+        ModulesDock
         .logo
             img(v-if='intro' src='img/cb-logo.png')
     ModulesBackground
@@ -17,17 +17,9 @@ import { animations } from '../assets/gsap'
 export default {
     middleware: ['password-protect'],
     mixins: [animations],
-    computed: { ...mapGetters({}), ...mapState(['view', 'intro', 'animate', 'dock']) },
-    mounted() { },
+    computed: { ...mapGetters({}), ...mapState(['view', 'intro', 'animate']) },
     watch: {
         // gsap watcher
-        view(val) {
-            if (val) {
-                this.$nextTick(() => {
-                    console.log(val)
-                })
-            }
-        },
         animate(val) {
             if (val === 'dock') {
                 this.$nextTick(() => {
@@ -51,7 +43,6 @@ export default {
     @include x-font
     flex-flow: column
     color: $cb-black
-    // background: $cb-primary
     overflow: hidden
     header, section, footer
         @include flex-center-fill
@@ -69,8 +60,4 @@ export default {
             z-index: 1
             img
                 max-height: 68px
-
-// @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
-
-
 </style>

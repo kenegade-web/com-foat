@@ -6,12 +6,9 @@
         span(v-if='current < 7')
             h1(v-html='data[current].title')
     section
-        //- 1-smartbaord 2-computer 3-fax 4-phone 5-keyboard 6-light 7-paper 8-garbage 9-postit 10-poster
-        //- 1-wifi 2-speed 3-asecurity 4-mobile 5-support 6-connection 7-paper
-        span(v-if='current === 5')
-            img(v-if='complete[1]' :src='`img/${data[current].image}`')
-            img(v-else :src='`img/${data[current].image2}`')
-        span(v-else-if='current === 2')
+        //- CURRENT  1-smartbaord 2-computer 3-fax 4-phone 5-keyboard 6-light 7-paper 8-garbage 9-postit 10-poster
+        //- COMPLETE 1-wifi 2-speed 3-asecurity 4-mobile 5-support 6-connection 7-paper
+        span(v-if='current === 2')
             span.mini(v-if='complete[1]')
                 img(:src='`img/${data[current].image}`')
                 MinisMatch
@@ -25,6 +22,12 @@
             span(v-if='complete[1]')
                 +phone
             img(v-else :src='`img/${data[current].image}`')
+        span(v-else-if='current === 5')
+            img(v-if='complete[1]' :src='`img/${data[current].image}`')
+            img(v-else :src='`img/${data[current].image2}`')
+        span(v-else-if='current === 6')
+            img(v-if='complete[6]' :src='`img/${data[current].image2}`')
+            img(v-else :src='`img/${data[current].image}`')
         span(v-else-if='current === 9')
             span(v-if='carl === 1')
                 img(:src='`img/${data[current].image}`')
@@ -35,13 +38,7 @@
         span(v-else)
             img(:src='`img/${data[current].image}`')
     footer
-        span(v-if='current === 5 || current === 6')
-            span(v-if='complete[1]')
-                p(v-html='data[current].text')
-            span(v-else)
-                p(v-html='data[current].text')
-                p(v-html='data[current].alt')
-        span(v-else-if='current === 1')
+        span(v-if='current === 1')
             span
                 p(v-html='data[current].text')
                 p(v-html='data[current].alt')
@@ -61,6 +58,12 @@
             span(v-if='complete[1]')
                 p(v-html='data[current].text')
             span(v-else)
+                p(v-html='data[current].alt')
+        span(v-else-if='current === 5')
+            span(v-if='complete[1]')
+                p(v-html='data[current].text')
+            span(v-else)
+                p(v-html='data[current].text')
                 p(v-html='data[current].alt')
         span(v-else-if='current === 9')
             span
@@ -94,7 +97,7 @@ export default {
     @include flex-center-absolute
     flex-flow: column
     justify-content: space-around
-    min-height: 525px !important
+    // min-height: 525px !important
     border-radius: 3rem
     padding: 0 2.5%
     background: transparentize($cb-primary, 0.03 )
@@ -103,8 +106,8 @@ export default {
     header, section, footer
         @include flex-center
         font-family: montserrat, sans-serif
-        font-size: 1.3rem
-        line-height: 1.15
+        font-size: 1.18rem
+        line-height: 1.18
         width: 100%
         color: $cb-white
         z-index: 100
@@ -113,7 +116,7 @@ export default {
             color: $cb-secondary
             margin-top: 10px
     header
-        padding: 0.75rem 0.25rem 0rem 0.25rem
+        padding: 0.75rem 0.25rem 0.25rem 0.25rem
         z-index: 101
         h1
             font-family: XReg, sans-serif
@@ -127,15 +130,15 @@ export default {
             right: 20px
             cursor: pointer
     section
-        height: 60%
+        height: 50%
         overflow: hidden
         img
-            margin-top: 20px
+            margin-top: 75px
         .mini
             display: flex
             position: relative
     footer
-        padding: 0rem 0.15rem 0.75rem 0.15rem
+        padding: 0.75rem 0rem 0.75rem 0rem
         flex-flow: column
         button
             min-width: 250px
@@ -150,12 +153,32 @@ export default {
         height: 100%
         z-index: 99
         cursor: pointer
+    &.current-7, &.current-8, &.current-9, &.current-10
+        header
+            margin-bottom: -50px
+        section
+            height: auto
+        footer
+            p
+                margin-bottom: 5px
+    &.current-2
+        section
+            img
+                margin-top: 25px
+    &.current-3
+        section
+            img
+                margin-top: -50px
     &.current-4
+        section
+            #dial
+                margin-top: 50px
         footer
             p
                 font-weight: 500
                 color: $cb-secondary
-    &.current-7, &.current-8, &.current-9, &.current-10
+    &.current-6
         section
-            height: auto
+            img
+                margin-top: -15px
 </style>

@@ -10,19 +10,18 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({}), ...mapState(['view', 'modal', 'intro', 'dock', 'complete', 'boardSize']) },
+    computed: { ...mapGetters({}), ...mapState(['modal', 'intro', 'complete', 'boardSize']) },
     mounted() {
-        // this.$store.commit('timerFirstGo')
         this.getSize()
         this.handleClicks()
-    },
-    watch: {
     },
     methods: {
         getSize() {
             const box = document.querySelector('.game-module #board #image')
             let init = box.getBoundingClientRect()
+
             this.$store.commit('setBoardSize', [init.width, init.height])
+
             window.addEventListener('resize', () => {
                 let size = box.getBoundingClientRect()
                 this.$store.commit('setBoardSize', [size.width, size.height])
@@ -30,6 +29,7 @@ export default {
         },
         handleClicks() {
             const items = ['smartboard', 'computer', 'fax', 'phone', 'keyboard', 'light', 'printer', 'trash', 'postit', 'poster']
+
             items.forEach((item, id) => {
                 document.querySelector(`#${item}`).addEventListener('click', () => {
                     this.$store.commit('handleCurrent', id + 1)
@@ -41,12 +41,9 @@ export default {
                                 this.$store.commit('handleComplete', 'correct')
                                 this.$store.commit('handleModal')
                             })
-                        }, 1500);
-
+                        }, 1500)
                     }
                 })
-
-
             })
         }
     }

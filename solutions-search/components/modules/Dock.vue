@@ -30,7 +30,7 @@ export default {
     background: $cb-primary
     font-size: 1.65rem
     border-top: 4px solid $cb-black
-    box-shadow: 0 -50px 70px rgb(0 0 0 / 20%)
+    box-shadow: 0 -10px 100px rgb(0 0 0 / 20%)
     z-index: 200
     .timer
         @include flex-center
@@ -83,5 +83,4 @@ export default {
                     left: 18%
                     top: 18%
                     opacity: 1
-
 </style>
