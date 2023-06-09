@@ -17,6 +17,10 @@ export const state = () => ({
     firstMatch: 0,
     prevMatch: 0,
     wonMatch: false,
+    pickRight: [0],
+    firstPick: 0,
+    prevPick: 0,
+    wonPick: false,
     response: false,
     animate: '',
     freeze: false,
@@ -135,6 +139,27 @@ export const mutations = {
 
             const all = [0,1,2,3,4,5]
             all.every(el => state.matchRight.includes(el)) && (state.wonMatch = true)
+    },
+
+    handlePick(state, val) {
+        const all = [0,2,4,5,6]
+        state.pickRight.includes(+val.target.dataset.pick) 
+            ? (state.pickRight.splice(state.pickRight.indexOf(+val.target.dataset.pick), 1))
+            : state.pickRight = [+val.target.dataset.pick, ...state.pickRight]
+
+        // state.pickRight.sort() === all && (state.wonPick = true)
+        all.every(el => state.pickRight.sort().includes(el)) && all.length === state.pickRight.length && (state.wonPick = true)
+
+        
+        // state.firstPick === 0
+        // ? (state.firstPick = +val.target.dataset.pick, state.prevPick = val.target)
+        // : state.firstPick === +val.target.dataset.pick
+        //     ? (state.pickRight = [+val.target.dataset.pick, ...state.pickRight],
+        //         (state.firstPick = 0))
+        //     : state.firstPick = 0
+
+        //     const all = [0,1,2,3,4,5]
+        //     all.every(el => state.pickRight.includes(el)) && (state.wonPick = true)
     },
 // 
 

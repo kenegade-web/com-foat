@@ -61,7 +61,7 @@ export default {
     top: 15%
     z-index: 10
     .result
-        font-size: 1.75rem
+        font-size: 1.5rem
         font-weight: 500
         color: $cb-primary
     .left, .right

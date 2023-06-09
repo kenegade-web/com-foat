@@ -1,29 +1,29 @@
 <template lang='pug'>
-.pick-mini(:class='handleClass')
-    template(v-if='wonMatch')
+.pick-mini
+    template(v-if='wonPick')
         .result(v-html='data[current].response')
     template(v-else)
         .full
-            .tile(v-for='item, i in data[current].game.options' v-html='item' :data-match='i + 1' @click='handleClick' ref='tile')
+            .tile(v-for='item, i in data[current].game.options' v-html='item' :data-pick='i + 1' @click='handleClick' ref='tile')
 </template>
     
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters({ data: 'questionData' }), ...mapState(['current', 'matchRight', 'firstMatch', 'prevMatch', 'wonMatch']),
+        ...mapGetters({ data: 'questionData' }), ...mapState(['current', 'pickRight', 'firstPick', 'prevPick', 'wonPick']),
         handleClass() {
             return {
-                c1: this.matchRight.includes(1),
-                c2: this.matchRight.includes(2),
-                c3: this.matchRight.includes(3),
-                c4: this.matchRight.includes(4),
-                c5: this.matchRight.includes(5)
+                c1: this.pickRight.includes(1),
+                c2: this.pickRight.includes(2),
+                c3: this.pickRight.includes(3),
+                c4: this.pickRight.includes(4),
+                c5: this.pickRight.includes(5)
             }
         }
     },
     watch: {
-        wonMatch(val) {
+        wonPick(val) {
             val && setTimeout(() => this.$store.commit('handleModal'), 1500)
 
         }
@@ -31,19 +31,21 @@ export default {
 
     methods: {
         handleClick(e) {
-            this.$store.commit('handleMatch', e)
-            this.firstMatch === 0 ? (
-                e.target.classList.remove('active'),
-                e.target.classList.add('wrong'),
-                this.prevMatch.classList.add('wrong'),
-                this.$refs.tile.forEach((item) => {
-                    item.classList.remove('active')
-                }),
-                setTimeout(() => {
-                    e.target.classList.remove('wrong'),
-                        this.prevMatch.classList.remove('wrong')
-                }, 650)
-            ) : e.target.classList.add('active')
+            e.target.classList.toggle('active')
+
+            this.$store.commit('handlePick', e)
+            // this.firstPick === 0 ? (
+            //     e.target.classList.remove('active'),
+            //     e.target.classList.add('wrong'),
+            //     this.prevPick.classList.add('wrong'),
+            //     this.$refs.tile.forEach((item) => {
+            //         item.classList.remove('active')
+            //     }),
+            //     setTimeout(() => {
+            //         e.target.classList.remove('wrong'),
+            //             this.prevPick.classList.remove('wrong')
+            //     }, 650)
+            // ) : e.target.classList.add('active')
         }
     },
 }
@@ -59,7 +61,7 @@ export default {
     top: 15%
     z-index: 10
     .result
-        font-size: 1.75rem
+        font-size: 1.5rem
         font-weight: 500
         color: $cb-primary
     .full

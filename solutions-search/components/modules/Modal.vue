@@ -155,7 +155,7 @@ export default {
             p
                 font-weight: 500
                 color: $cb-secondary
-    &.current-8, &.current-9, &.current-10
+    &.current-7, &.current-8, &.current-9, &.current-10
         section
             height: auto
 </style>

@@ -7,7 +7,7 @@ tasks:
   - Connection Pro
 intro:
   select1:
-    copy: Comcast Business is more than just fast internet — it’s all the innovative ways we power possibilities for businesses.<span style="display:block;height:12px"></span><strong>Solutions Sleuth</strong> is easy to play. Just visit each location and find all the various Comcast Business Solutions. You can play as an individual or as a team.
+    copy: Comcast Business is more than just fast internet — it’s all the innovative ways we power possibilities for businesses.<span style="display:block;height:10px"></span><strong>Solutions Sleuth</strong> is easy to play. Just visit each location and find all the various Comcast Business Solutions. You can play as an individual or as a team.
     copy2: Choose your Experience
     button: Individual player
     button2: Team Session
@@ -26,7 +26,7 @@ questions:
     - null
     - title: WiFi Pro
       image: task-1-image.jpg
-      text: The folks at Sketch-Model-Build have <strong>WiFi Pro</strong>, which gives them the option to have up to 4 separate WiFi networks, a great benefit for clients or visitors who need WiFi.<span style="display:block;height:12px"></span>
+      text: The folks at Sketch-Model-Build have <strong>WiFi Pro</strong>, which gives them the option to have up to 4 separate WiFi networks, a great benefit for clients or visitors who need WiFi.<span style="display:block;height:10px"></span>
       alt: Now that you have the WiFi password, you can access more items.
     - title: Speed & Reliability
       alt: Looks like you need the Guest WiFi password. Hm, where would someone write down the WiFi password, so it would be easy to find?
@@ -62,7 +62,7 @@ questions:
           - Copier
           - Cell Phone
           - Smart Board
-      response: <strong>SecurityEdge</strong> protects all that and more.<span style="display:block;height:12px"></span>Now hurry. They take really short lunch breaks.
+      response: <strong>SecurityEdge</strong> protects all that and more.<span style="display:block;height:10px"></span>Now hurry. They take really short lunch breaks.
       button: Continue
     - title: Comcast Business Mobile
       alt: Looks like you need the Guest WiFi password. Hm, where would someone write down the WiFi password, so it would be easy to find?
@@ -71,8 +71,8 @@ questions:
       text: Use the cell phone to fill in the blank.
       options:
         - 5
-      response: 5 STAR ANSWER<span style="display:block;height:12px"></span>Great job. Now keep going.
-      response2: 'NOT QUITE<span style="display:block;height:12px"></span>“G” stands for Generation. We’re past the first 4 generations of the internet, so that makes the correct answer …'
+      response: 5 STAR ANSWER<span style="display:block;height:10px"></span>Great job. Now keep going.
+      response2: 'NOT QUITE<span style="display:block;height:10px"></span>“G” stands for Generation. We’re past the first 4 generations of the internet, so that makes the correct answer …'
       button: Continue
       button2: Try Again
     - title: Advanced Security
