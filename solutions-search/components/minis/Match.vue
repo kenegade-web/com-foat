@@ -4,16 +4,16 @@
         .result(v-html='data[current].response')
     template(v-else)
         .left
-            .tile(v-for='item, i in data[current].game.options.slice(0,5)' v-html='item' :data-match='i + 1' @click='handleClick' ref='tile')
+            .tile(v-for='item, i in data[current].game.options.slice(0,5)' v-html='item' :data-match='i + 1' :style='random(i)' @click='handleClick' ref='tile')
         .right
-            .tile(v-for='item, i in data[current].game.options.slice(5,10)' v-html='item' :data-match='i + 1' @click='handleClick' ref='tile')
+            .tile(v-for='item, i in data[current].game.options.slice(5,10)' v-html='item' :data-match='i + 1' :style='random(i)' @click='handleClick' ref='tile')
 </template>
     
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters({ data: 'questionData' }), ...mapState(['current', 'matchRight', 'firstMatch', 'prevMatch', 'wonMatch']),
+        ...mapGetters({ data: 'taskData' }), ...mapState(['current', 'matchRight', 'firstMatch', 'prevMatch', 'wonMatch']),
         handleClass() {
             return {
                 c1: this.matchRight.includes(1),
@@ -46,6 +46,10 @@ export default {
                         this.prevMatch.classList.remove('wrong')
                 }, 650)
             ) : e.target.classList.add('active')
+        },
+        random(i) {
+            const random = [...Array(5).keys()].sort(() => 0.5 - Math.random())
+            return { order: random[i] }
         }
     },
 }
