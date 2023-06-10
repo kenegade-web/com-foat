@@ -32,6 +32,11 @@ export const animations = {
             const tl = gsap.timeline()
             tl.to('.modal-module', {delay: 0.25, duration: 0.75, opacity: 1})
         },
+        playOutro() {
+            console.log('play')
+            const tl = gsap.timeline()
+            tl.to('.dock-module', {duration: 0.5, y: '100%', ease: 'power2.out'})
+        },
 
         // playIntro() {
         //     const tl = gsap.timeline({ delay: 0.5 })

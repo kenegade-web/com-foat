@@ -1,5 +1,5 @@
 <template lang='pug'>
-.modal-module(:class='[`current-${current}`, {"step-2": complete[1]}, {"step-3": complete[7] }]' :style='modalSize')
+.modal-module(:class='[`current-${current}`, {outro}, {"step-2": complete[1]}, {"step-3": complete[7] }]' :style='modalSize')
     include ../../assets/pug/index
     header
         .close(@click='closeModal')
@@ -79,7 +79,7 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'questionData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'carl', 'wonPick']) },
+    computed: { ...mapGetters({ data: 'taskData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'outro', 'carl', 'wonPick']) },
     watch: {
         wonPick(val) {
             this.$store.commit('handleComplete', 'correct')
@@ -92,10 +92,6 @@ export default {
             if (e.srcElement.className === 'overlay' || e.srcElement.className === 'close') {
                 this.modal && this.$store.commit('handleModal')
             }
-        },
-        handleClick() {
-            this.$store.commit('handleComplete', 'correct')
-            this.$store.commit('handleModal')
         }
     },
 }
@@ -192,6 +188,8 @@ export default {
                 margin-top: 0
     &.current-3
         section
+            img
+                margin-top: -50px
             #pick-game
                 margin-top: 50px
         footer
@@ -215,4 +213,6 @@ export default {
         section
             img
                 margin-top: -15px
+    &.outro
+        opacity: 0 !important
 </style>

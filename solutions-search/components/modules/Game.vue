@@ -2,7 +2,7 @@
 .game-module
     include ../../assets/pug/index
     ModulesModal(v-if='modal')
-    .game-board(:class='{intro: !intro }')
+    .game-board(:class='{intro: !intro, outro: outro }')
         .over(v-if='complete[6]' :style='boardSize')
         +board
 </template>
@@ -10,7 +10,7 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({}), ...mapState(['view', 'modal', 'intro', 'dock', 'complete', 'boardSize']) },
+    computed: { ...mapGetters({}), ...mapState(['view', 'modal', 'intro', 'outro', 'dock', 'complete', 'boardSize']) },
     mounted() {
         this.getSize()
         this.handleClicks()
@@ -79,6 +79,9 @@ export default {
         &.intro
             filter: none
             opacity: 1
+        &.intro.outro
+            filter: blur(6px) saturate(0.5)
+            opacity: 0
         .over
             margin: 0 auto
             background-image: url('~static/img/bg-room-1-over.png')

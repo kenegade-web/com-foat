@@ -1,14 +1,14 @@
 <template lang='pug'>
 .background-module
     transition(name='fade')
-        img(v-if='intro' src='img/bg-room-1-backdrop-2.jpg')
+        img(v-if='intro || outro' src='img/bg-room-1-backdrop-2.jpg')
         img(v-else src='img/bg-room-1-backdrop-a.jpg')
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({}), ...mapState(['view', 'intro']) }
+    computed: { ...mapGetters({}), ...mapState(['view', 'intro', 'outro']) }
 }
 </script>
 

@@ -14,7 +14,7 @@
         .buttons
             button.secondary(v-if='intro === 1' @click='handleNext(1)' v-html='data.select1.button')
             button.secondary.xl(v-if='intro === 2' @click='handleNext' v-html='data.select2.button')
-            button.secondary(v-if='intro === 3' @click='handleNext' v-html='data.intro1.button')
+            button.secondary.xl(v-if='intro === 3' @click='handleNext' v-html='data.intro1.button')
             button.secondary(v-if='intro === 1' @click='handleNext(2)' v-html='data.select1.button2')
             button.secondary.xl.disabled(v-if='intro === 2' @click='handleNext' v-html='data.select2.button2')
 </template>
@@ -41,12 +41,6 @@ export default {
         handleNext(val) {
             this.intro < 3 ? this.$store.commit('handleIntro') : this.$store.commit('handleView')
             this.intro == 1 && val && this.$store.commit('handlePlayers', val)
-        },
-        closeModal(e) {
-            console.log(e)
-            if (e.srcElement.className === 'overlay' || e.srcElement.className === 'close') {
-                this.modal && this.$store.commit('handleModal')
-            }
         }
     },
 }

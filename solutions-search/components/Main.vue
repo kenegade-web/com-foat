@@ -3,6 +3,7 @@
     section
         ModulesIntro(v-if='intro')
         ModulesGame(v-if='view === "game"')
+        ModulesOutro(v-if='outro')
     footer
         ModulesDock
         .logo
@@ -17,13 +18,18 @@ import { animations } from '../assets/gsap'
 export default {
     middleware: ['password-protect'],
     mixins: [animations],
-    computed: { ...mapGetters({}), ...mapState(['view', 'intro', 'animate']) },
+    computed: { ...mapGetters({}), ...mapState(['view', 'intro', 'outro', 'animate']) },
     watch: {
         // gsap watcher
         animate(val) {
-            if (val === 'dock') {
+            if (val === 'intro') {
                 this.$nextTick(() => {
                     this.playIntro()
+                })
+            }
+            if (val === 'outro') {
+                this.$nextTick(() => {
+                    this.playOutro()
                 })
             }
             if (val === 'modal') {

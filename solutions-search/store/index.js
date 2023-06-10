@@ -8,24 +8,25 @@ export const state = () => ({
     modal: false,
     dock: 'false',
     intro: 1,
-    complete: [null,0,0,0,0,0,0],
-    current: '',
+    outro: false,
+    carl: 0,
     round: 1,
     players: 1,
-    carl: 0,
+    current: '',
+    complete: [0,0,0,0,0,0,0],
     matchRight: [0],
+    pickRight: [0],
     firstMatch: 0,
     prevMatch: 0,
     wonMatch: false,
-    pickRight: [0],
-    firstPick: 0,
-    prevPick: 0,
     wonPick: false,
+    result: '',
+    boardSize: {},
+    modalSize: {},
+    //
     freeze: false,
     leaderboard: [],
     boardScroll: false,
-    boardSize: {},
-    modalSize: {},
     formResponse: '',
     showLeaderboard: false,
     showForm: true,
@@ -73,33 +74,28 @@ export const state = () => ({
 })
 
 export const getters = {
-    questionData: state => state.data.questions['round-'+state.round],
     tasks: state => state.data.tasks,
+    taskData: state => state.data.questions['round-'+state.round],
     introData: state => state.data.intro,
-    selectData: state => state.data.select
+    outroData: state => state.data.results,
 }
 
 export const mutations = {
 
     handleView(state) {
-        window.scrollTo(0, 1)
         switch (state.view) {
-            case 'intro':
-                state.view = 'game'
-                state.intro = 0
-                break
             case 'game':
                 state.intro = 0
-                state.animate = 'dock'
+                state.animate = 'intro'
                 setTimeout(() => this.commit('handleTimer'), 1500)
                 break
         }
     },
 
-    handleCurrent(state, val) {
-        state.modal = true
-        state.current = val
-        state.animate = 'modal'
+    handleRestart(state) {},
+
+    handleAnimate(state, val) {
+        state.animate = val
     },
 
     handleModal(state) {
@@ -108,6 +104,16 @@ export const mutations = {
 
     handleIntro(state) {
         state.intro++
+    },
+
+    handlePlayers(state, val) {
+        state.players = val
+    },
+
+    handleCurrent(state, val) {
+        state.modal = true
+        state.current = val
+        state.animate = 'modal'
     },
 
     handleComplete(state, val) {
@@ -119,6 +125,12 @@ export const mutations = {
         state.current === 6 && (state.complete[6] = 1)
         state.current === 7 && (state.complete[7] = 1)
         state.current === 9 && state.carl < 3 && state.modal && state.carl++
+
+        state.complete.length === 7 && state.complete.reduceRight((a, b) => a + b) === 6 && (
+            state.result = 'win',
+            state.outro = true,
+            state.animate = 'outro'
+        )
     },
 
     setBoardSize(state, payload) {
@@ -140,122 +152,44 @@ export const mutations = {
     },
 
     handlePick(state, val) {
-
         state.pickRight.includes(+val.currentTarget.dataset.pick) 
             ? (state.pickRight.splice(state.pickRight.indexOf(+val.currentTarget.dataset.pick), 1))
             : state.pickRight = [+val.currentTarget.dataset.pick, ...state.pickRight]
 
             state.pickRight.reduceRight((a, b) => a + b) === 15 && state.pickRight.length === 6 && (state.wonPick = true)
     },
+    
     preloadImages(state, val) {
         let dir = process.env.NODE_ENV === "production" ? '/solutions-search/game/img/' : '/img/'
         let imgs = []
         val.forEach(img => (imgs = [...imgs, `${dir}${img}`]))
         imgs.forEach(path => (new Image().src = path))
     },
-    
-// 
-
-    handleEnd(state) {},
-    handleRestart(state) {},
-    handleResponse(state, val) {},
-    handleAnimate(state, val) {
-        state.animate = val
-    },
 
     handleTimer(state) {
         this.commit('timerFirstGo')
         // state.entry.timeRaw = payload
     },
+
     stopTimer(state) {
         state.timeStopped = true
+        state.result = 'lose',
+        state.outro = true,
+        state.animate = 'outro'
     },
-    startTimer(state) {
-        state.timeStopped = false
-    },
-    handlePlayers(state, val) {
-        state.players = val
-        console.log(val)
-    },
+
     timerFirstGo(state) {
         state.timerGo = !state.timerGo, state.started = true
     },
-    setQuestions(state) {
-        let getRandom = () => [...Array(2).keys()].map(i => i).sort(() => Math.random() - 0.5)
-        let arr1 = []
-        let arr2 = []
-        let arr3 = []
-        let arr4 = []
-        let arr5 = []
-        let random = getRandom()
-        random.forEach(i => arr1 = [...arr1, state.data.questions['category-1'][i]])
-        random.forEach(i => arr2 = [...arr2, state.data.questions['category-2'][i]])
-        random.forEach(i => arr3 = [...arr3, state.data.questions['category-4'][i]]) // flipped 3 / 4
-        random.forEach(i => arr4 = [...arr4, state.data.questions['category-3'][i]])
-        random.forEach(i => arr5 = [...arr5, state.data.questions['category-5'][i]])
-        state.questionBank = [...arr1, ...arr2, ...arr3, ...arr4, ...arr5]
-    },
-    handleAnswer(state, val) {
-        const check = (a, b) => b.every(n => a.includes(n))
-        if (val) {
-            // correct
-            state.correct = [...state.correct, state.question]
-            state.category === 1 && check(state.correct, [1, 2]) && (state.categoryCorrect = [...state.categoryCorrect, 1])
-            state.category === 2 && check(state.correct, [3, 4]) && (state.categoryCorrect = [...state.categoryCorrect, 2])
-            state.category === 3 && check(state.correct, [5, 6]) && (state.categoryCorrect = [...state.categoryCorrect, 3])
-            state.category === 4 && check(state.correct, [7, 8]) && (state.categoryCorrect = [...state.categoryCorrect, 4])
-            state.category === 5 && check(state.correct, [9, 10]) && (state.categoryCorrect = [...state.categoryCorrect, 5])
 
-            state.gaData.value = 1
-            state.entry.score++
-        } else {
-            // incorrect
-            state.incorrect = [...state.incorrect, state.question]
-            state.gaData.value = 0
-        }
-        state.gaData.category = state.data.categories[state.category]
-        state.gaData.question = state.questionBank[state.question - 1]
-            // end / win / lose
-        let allQuestions = [...state.correct, ...state.incorrect]
-        allQuestions.length === 10 && (state.end = true, this.commit('GA_RESULTSET'))
-        state.correct.length === 10 && (state.win = true)
-
-    },
-    handleProgress(state) {
-        if (state.question === 2 || state.question === 4 || state.question === 6 || state.question === 8) { state.category++ }
-        state.question++
-            state.response = false
-        state.animate = 'move'
-        setTimeout(() => {
-            this.commit('handleTimer')
-        }, 2750)
-    },
-    setFreeze(state, val) {
-        state.freeze = val
-    },
     handleFreeze(state, { val, time }) {
         state.freeze = val
         setTimeout(() => this.commit('setFreeze', !val), time)
     },
+
     setEntryTime(state, payload) {
         state.entry.time = payload.time
         state.entry.timeRaw = payload.timeRaw
-    },
-    GA_DATAHANDLE(state, payload) {
-        state.gaData.category = payload.category
-        state.gaData.question = payload.question
-        state.gaData.choice = payload.choice
-        window.dataLayer.push(state.gaData)
-        console.log(state.gaData.event)
-    },
-    GA_RESULTSET(state) {
-        state.gaResult.numCorrect = state.correct.length
-        state.correct.length === 15 ? state.gaResult.winLose = 1 : state.gaResult.winLose = 0
-        this.commit('GA_STARTENDDATAPUSH', 'end')
-    },
-    GA_STARTENDDATAPUSH(state, val) {
-        // val == 'start' ? window.dataLayer.push(state.gaStart) : window.dataLayer.push(state.gaResult)
-        // console.log(val === 'end' && state.gaResult)
     },
     setLeaderboard(state, payload) {
         state.leaderboard = payload
@@ -277,6 +211,22 @@ export const mutations = {
         val === 'success' ?
             state.formResponse = state.data.form.formResponse :
             state.formResponse = 'Something went wrong.<br>Please try again.'
+    },
+    GA_DATAHANDLE(state, payload) {
+        state.gaData.category = payload.category
+        state.gaData.question = payload.question
+        state.gaData.choice = payload.choice
+        window.dataLayer.push(state.gaData)
+        console.log(state.gaData.event)
+    },
+    GA_RESULTSET(state) {
+        state.gaResult.numCorrect = state.correct.length
+        state.correct.length === 15 ? state.gaResult.winLose = 1 : state.gaResult.winLose = 0
+        this.commit('GA_STARTENDDATAPUSH', 'end')
+    },
+    GA_STARTENDDATAPUSH(state, val) {
+        // val == 'start' ? window.dataLayer.push(state.gaStart) : window.dataLayer.push(state.gaResult)
+        // console.log(val === 'end' && state.gaResult)
     }
 
 

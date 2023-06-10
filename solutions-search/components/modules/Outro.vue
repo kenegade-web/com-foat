@@ -1,32 +1,33 @@
 <template lang='pug'>
-
-.outro-module.flex.flex-col.max-w-7xl.relative
-    .accents.absolute.left
-        img(src="img/swirl-dots-heart.png")
-    .accents.absolute.right
-        img(src="img/hearts-dots.png")
-    header.flex.flex-col.mb-12
-        img.pt-4.mtm(src="img/ltm_logo_h.svg")
+.outro-module(:style='modalSize')
+    header
+        h3 Comcast Business Solutions
+        h1 Scavenger Hunt
     section
-        //- .video
-        //-     iframe(width='100%' height='100%' src='https://www.youtube-nocookie.com/embed/kBar9b_0B0g?rel=0&modestbranding=0&showinfo=0&controls=0' frameborder='0' allowfullscreen='')
-        .copy.bg-white.rounded-2xl.shadow.p-12
-            p.title.text-5xl.mt-12(v-if='win' v-html='data.win.title')
-            p.title.text-4xl.mt-12(v-else) You Scored {{ entry.score }} out of 10
-            p(v-if='win' v-html='data.win.copy')
-            p(v-else v-html='data.lose.copy')
+        span(v-if='result === "win"')
+            h3(v-html='data.win.title')
+            p(v-html='data.win.copy')
+        span(v-else)
+            h3(v-html='data.lose.title')
+            p(v-html='data.lose.copy')
     footer
-        //- button.primary(v-if='win' @click='handleView') {{data.win.button}}
-        //- button.primary(v-else @click='handleView') {{data.lose.button}}
+        .buttons(v-if='result === "win"')
+            button.secondary.xl(@click='handleNext' v-html='data.win.button')
+            button.secondary.xl(@click='handleNext' v-html='data.win.button2')
+        .buttons(v-else)
+            button.secondary.xl(@click='handleNext' v-html='data.lose.button')
+            button.secondary.xl(@click='handleNext' v-html='data.lose.button2')
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'outroData' }), ...mapState(['view', 'win', 'entry']) },
+    computed: {
+        ...mapGetters({ data: 'outroData' }), ...mapState(['outro', 'modalSize', 'result']),
+    },
     methods: {
-        handleView() {
-            this.$store.commit('handleRestart')
+        handleNext(val) {
+            location.reload()
         },
     },
 }
@@ -34,140 +35,68 @@ export default {
 
 <style lang='sass' scoped>
 .outro-module
-    @include flex-center-fill
+    @include flex-center-absolute
+    flex-flow: column wrap
+    min-height: 525px !important
+    padding: 0 2.5%
+    border-radius: 3rem
+    background: transparentize($cb-primary, 0.03 )
+    z-index: 100
     header, section, footer
-        @include flex-center-fill
-    flex-direction: column
-    background: transparentize($mtm-white, 0.025)
-    width: 100%
-    height: 100%
-    max-height: 98%
-    border: 8px solid $mtm-primary
-    border-left: 16px solid $mtm-primary
-    border-right: 16px solid $mtm-primary
-    border-radius: 80px
-    z-index: 99
-    .accents
-          &.left
-            top: 10%
-            left: 8%
-          &.right
-            top: 50%
-            right: 5%
-          img
-            max-width: 200px
-    header
+        @include flex-center
+        font-family: montserrat, sans-serif
+        font-size: 1.3rem
+        line-height: 1.2
+        height: 33.333%
         width: 100%
-        img.mtm
-            max-width: 46%
-        p
-            font-weight: 400
-            text-transform: uppercase
-            letter-spacing: -2px
-            line-height: 1.15
-            padding-top: 1rem
-            color: $mtm-primary
+        color: $cb-white
+        z-index: 100
+    header
+        flex-flow: column
+        align-items: flex-start
+        padding: 0 2.5%
+        h3
+            font-family: XReg, sans-serif
+            font-size: 2.25rem
+            color: $cb-secondary
+            margin-bottom: -0.5rem
+        h1
+            font-size: 2.25rem
+            font-weight: 700
     section
-        z-index: 10
-        .video
-            width: 90%
-            height: 100%
-            margin-left: 5%
-        .copy
-            width: 90%
-            height: 100%
+        text-align: left
+        font-size: 1.25rem
+        line-height: 1.25
+        padding: 0 2.5%
         p
-            flex-flow: column
-            padding: 0.25rem 0.5rem
-            max-width: 80%
-            margin: 0 10%
-            font-weight: 400
-            // font-size: 1.85rem
-            line-height: 1.55
-            &.title
-                text-transform: uppercase
-                font-weight: bold
-                margin-bottom: 1rem
+            padding: 0 7.5%
+        h3
+            font-size: 1.5rem
+            font-weight: 700
+            padding: 0 7.5% 10px 7.5%
     footer
-        button
-            align-self: flex-end
-            margin-bottom: 5%
-
-//
-
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
-    .outro-module
-        min-height: 110%
-        header
-            margin: 0.5% 0
-            max-height: 125px
-            img.mtm
-                max-width: 38%
-        section
-            .video
-                height: 76%
-                margin: 1% 2.5% 0 5%
-                align-self: flex-start
-            .copy
-                width: 92%
-                height: auto
-                margin: 0
-                padding: 3.5rem 1.5rem 3.5rem 1.5rem
-                p
-                    max-width: 100%
-                    margin: 0
-                    line-height: 1.05
-                    &.title
-                        font-size: 2rem
-                        margin: 1rem 0 0.5rem 0
-        footer
-            height: 100px
+        flex-flow: column
+        p
+            font-weight: 600
+        .buttons
+            @include flex-center
+            justify-content: space-between
+            width: 100%
+            padding: 0 2.5%
+            margin-top: 1rem
             button
-                max-width: 80%
-                height: 80px
                 line-height: 1
-                font-size: 2rem
-                align-self: center
-                margin-bottom: 2.5%
-                z-index: 2
-        .accents
-            &.left
-                top: 3%
-                left: 3%
-
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
-    .outro-module
-        max-width: 95%
-        header
-            height: 55%
-            margin-bottom: 2.5%
-            img.mtm
-                max-width: 90%
-        section
-            flex-flow: row wrap
-            align-items: center
+                max-width: 48%
+                &.xl
+                    font-size: 1.15rem
+                    height: 64px
+    &.intro-3
+        .buttons
             justify-content: center
-            .video
-                width: 86%
-                height: 60%
-                margin: 0 auto
-            .copy
-                width: 100%
-                height: auto
-                margin: 1.5rem 1.5rem 0 1.5rem
-                padding: 3.5rem 0.25rem 2.5rem 0.25rem
-            p
-                line-height: 1.1
-                &.title
-                    font-size: 2rem
-                    margin-bottom: 0.5rem
-        footer
-            button
-                max-width: 80%
-                height: 100px
-                line-height: 1
-                font-size: 2rem
-                align-self: flex-end
-                margin-bottom: 5%
-
+    .overlay
+        position: fixed
+        width: 100%
+        height: 100%
+        z-index: 99
+        cursor: pointer
 </style>
