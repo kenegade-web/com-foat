@@ -140,13 +140,16 @@ export const mutations = {
     },
 
     handlePick(state, val) {
-        const all = [0,2,4,5,6]
-        state.pickRight.includes(+val.target.dataset.pick) 
-            ? (state.pickRight.splice(state.pickRight.indexOf(+val.target.dataset.pick), 1))
-            : state.pickRight = [+val.target.dataset.pick, ...state.pickRight]
+
+        state.pickRight.includes(+val.currentTarget.dataset.pick) 
+            ? (state.pickRight.splice(state.pickRight.indexOf(+val.currentTarget.dataset.pick), 1))
+            : state.pickRight = [+val.currentTarget.dataset.pick, ...state.pickRight]
+
+            state.pickRight.reduceRight((a, b) => a + b) === 15 && state.pickRight.length === 6 && (state.wonPick = true)
+
 
         // state.pickRight.sort() === all && (state.wonPick = true)
-        all.every(el => state.pickRight.sort().includes(el)) && all.length === state.pickRight.length && (state.wonPick = true)
+        // all.every(el => state.pickRight.sort().includes(el)) && all.length === state.pickRight.length && (state.wonPick = true)
 
         
         // state.firstPick === 0

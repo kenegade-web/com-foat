@@ -33,13 +33,25 @@ export default {
             items.forEach((item, id) => {
                 document.querySelector(`#${item}`).addEventListener('click', () => {
                     this.$store.commit('handleCurrent', id + 1)
-                    // add phone click
+                    // add phone game
                     if (id + 1 === 4 && this.complete[1]) {
                         setTimeout(() => {
                             let num = document.querySelector('#num5')
                             num.addEventListener('click', () => {
                                 this.$store.commit('handleComplete', 'correct')
                                 this.$store.commit('handleModal')
+                            })
+                        }, 1500)
+                    }
+                    // add pick game
+                    if (id + 1 === 3 && this.complete[7]) {
+                        setTimeout(() => {
+                            let picks = document.querySelectorAll('#pick')
+                            picks.forEach((pick) => {
+                                pick.addEventListener('click', (e) => {
+                                    e.currentTarget.classList.toggle('active')
+                                    this.$store.commit('handlePick', e)
+                                })
                             })
                         }, 1500)
                     }

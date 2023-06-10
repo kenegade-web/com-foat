@@ -40,7 +40,7 @@ export default {
         min-width: 250px
         padding-top: 0.25rem
         background: $cb-primary
-        font-size: 1.65vw
+        font-size: 2vw
         color: white
         border-bottom: 4px solid $cb-black
         border-left: 4px solid $cb-black

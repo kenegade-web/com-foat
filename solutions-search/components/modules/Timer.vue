@@ -5,8 +5,8 @@
   span(v-else)
     p.uppercase.time-title Clock
     p.time
-      span {{ this.minutes }}:
-      span {{ this.seconds }}:
+      span {{ this.minutes }}
+      span {{ this.seconds }}
       span {{ this.milliseconds }}
 </template>
 <script>
@@ -87,9 +87,19 @@ export default {
   .timer
     span
       display: flex
+      justify-content: center
+      width: 18vw
       .time
-        margin-left: 0.75rem
+        margin-left: 5px
         span
           display: inline-flex
-          width: 2.55vw
+          position: relative
+          width: 3vw
+          &:after
+            content: ':'
+            position: absolute
+            top: -0.12vw
+            left: 2.7vw
+          &:last-child:after
+            display: none
 </style>

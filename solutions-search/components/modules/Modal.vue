@@ -1,5 +1,5 @@
 <template lang='pug'>
-.modal-module(:class='`current-${current}`' :style='modalSize')
+.modal-module(:class='[`current-${current}`, {"step-2": complete[1]}, {"step-3": complete[7] }]' :style='modalSize')
     include ../../assets/pug/index
     header
         .close(@click='closeModal')
@@ -13,14 +13,17 @@
                 img(:src='`img/${data[current].image}`')
                 MinisMatch
             img(v-else :src='`img/${data[current].image2}`')
-        span(v-else-if='current === 3')
+        span.w-full(v-else-if='current === 3')
             span.mini(v-if='complete[7]')
-                img(:src='`img/${data[current].image}`')
-                MinisPick
+                template(v-if='wonPick')
+                    .result
+                        p(v-html='data[current].response')
+                template(v-else)
+                    +pickGame
             img(v-else :src='`img/${data[current].image2}`')
         span.w-full(v-else-if='current === 4')
-            span(v-if='complete[1]')
-                +phone
+            span.mini(v-if='complete[1]')
+                +phoneGame
             img(v-else :src='`img/${data[current].image}`')
         span(v-else-if='current === 5')
             img(v-if='complete[1]' :src='`img/${data[current].image}`')
@@ -76,7 +79,13 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'questionData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'carl', 'freeze']) },
+    computed: { ...mapGetters({ data: 'questionData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'carl', 'wonPick']) },
+    watch: {
+        wonPick(val) {
+            this.$store.commit('handleComplete', 'correct')
+            val && setTimeout(() => this.$store.commit('handleModal'), 1500)
+        }
+    },
     methods: {
         closeModal(e) {
             console.log(e)
@@ -98,7 +107,9 @@ export default {
     flex-flow: column
     justify-content: space-around
     // min-height: 525px !important
-    border-radius: 3rem
+    // border-radius: 3rem
+    border: 8px solid $cb-white
+    box-shadow: 0 0 12px transparentize($cb-primary, 0.5 )
     padding: 0 2.5%
     background: transparentize($cb-primary, 0.03 )
     z-index: 100
@@ -125,18 +136,27 @@ export default {
         .close
             content: url(~/static/img/icon-close.svg)
             position: absolute
-            width: 40px
-            top: 20px 
-            right: 20px
+            width: 38px
+            top: 10px 
+            right: 9px
             cursor: pointer
     section
         height: 50%
+        border-radius: 2.5rem
         overflow: hidden
         img
             margin-top: 75px
         .mini
             display: flex
             position: relative
+        .result
+            @include flex-center
+            width: 100%
+            height: 350px
+            font-size: 1.5rem
+            font-weight: 500
+            color: $cb-primary
+            background: white
     footer
         padding: 0.75rem 0rem 0.75rem 0rem
         flex-flow: column
@@ -165,13 +185,27 @@ export default {
         section
             img
                 margin-top: 25px
+        &.step-2
+            section
+                height: auto
+            img
+                margin-top: 0
     &.current-3
         section
+            #pick-game
+                margin-top: 50px
+        footer
+            p
+                font-weight: 500
+                color: $cb-secondary
+        &.step-3
+            section
+                height: auto
             img
-                margin-top: -50px
+                margin-top: 0
     &.current-4
         section
-            #dial
+            #phone-game
                 margin-top: 50px
         footer
             p

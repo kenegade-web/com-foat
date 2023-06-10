@@ -2,7 +2,7 @@
 .background-module
     transition(name='fade')
         img(v-if='intro' src='img/bg-room-1-backdrop-2.jpg')
-        img(v-else src='img/bg-room-1-backdrop.jpg')
+        img(v-else src='img/bg-room-1-backdrop-a.jpg')
 </template>
 
 <script>
@@ -19,7 +19,9 @@ export default {
     z-index: 0
     img
         position: absolute
+        object-fit: cover
         width: 100%
         height: 100%
+        top: 0
         z-index: 0
 </style>
