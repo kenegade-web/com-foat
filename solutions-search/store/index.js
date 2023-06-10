@@ -146,22 +146,14 @@ export const mutations = {
             : state.pickRight = [+val.currentTarget.dataset.pick, ...state.pickRight]
 
             state.pickRight.reduceRight((a, b) => a + b) === 15 && state.pickRight.length === 6 && (state.wonPick = true)
-
-
-        // state.pickRight.sort() === all && (state.wonPick = true)
-        // all.every(el => state.pickRight.sort().includes(el)) && all.length === state.pickRight.length && (state.wonPick = true)
-
-        
-        // state.firstPick === 0
-        // ? (state.firstPick = +val.target.dataset.pick, state.prevPick = val.target)
-        // : state.firstPick === +val.target.dataset.pick
-        //     ? (state.pickRight = [+val.target.dataset.pick, ...state.pickRight],
-        //         (state.firstPick = 0))
-        //     : state.firstPick = 0
-
-        //     const all = [0,1,2,3,4,5]
-        //     all.every(el => state.pickRight.includes(el)) && (state.wonPick = true)
     },
+    preloadImages(state, val) {
+        let dir = process.env.NODE_ENV === "production" ? '/solutions-search/game/img/' : '/img/'
+        let imgs = []
+        val.forEach(img => (imgs = [...imgs, `${dir}${img}`]))
+        imgs.forEach(path => (new Image().src = path))
+    },
+    
 // 
 
     handleEnd(state) {},

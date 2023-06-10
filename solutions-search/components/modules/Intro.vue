@@ -23,7 +23,19 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters({ data: 'introData' }), ...mapState(['intro', 'modalSize', 'freeze']),
+        ...mapGetters({ data: 'introData' }), ...mapState(['intro', 'modalSize']),
+    },
+    mounted() {
+        this.$store.commit('preloadImages',
+            ['bg-room-1-backdrop-c.jpg', 'bg-room-1.jpg'])
+    },
+    watch: {
+        intro(val) {
+            if (val === 3) {
+                this.$store.commit('preloadImages',
+                    ['bg-room-1-backdrop-c.jpg', 'bg-room-1.jpg', 'task-1-image.jpg', 'task-2-image.jpg', 'task-3-image.jpg', 'task-4-image.jpg', 'task-5b-image.jpg', 'task-6-image.jpg', 'task-7-image.jpg', 'task-8-image.jpg', 'task-9-image.jpg', 'task-10-image.jpg', 'task-2b-image.jpg', 'task-5-image.jpg', 'task-6b-image.jpg', 'task-9b-image.jpg', 'task-9c-image.jpg', 'task-3-game.jpg'])
+            }
+        }
     },
     methods: {
         handleNext(val) {
@@ -72,7 +84,11 @@ export default {
             font-weight: 700
     section
         text-align: left
+        font-size: 1.35rem
+        line-height: 1.3
         padding: 0 2.5%
+        p
+            padding: 0 7.5%
     footer
         flex-flow: column
         p
