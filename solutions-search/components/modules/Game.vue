@@ -65,11 +65,9 @@ export default {
 <style lang='sass' scoped>
 .game-module
     @include flex-center-fill
-    min-height: 575px !important
     z-index: 1
     .game-board
         @include flex-center
-        justify-content: flex-start
         position: relative
         width: calc(100% - 50px)
         height: calc(100% - 50px)
@@ -91,8 +89,9 @@ export default {
     #board
         position: absolute
         overflow: visible
-        max-width: 80%
-        margin: 0 10%
+        width: 80%
+        max-width: 1020px
+        max-height: 690px
         z-index: 1
         #border 
             stroke: $cb-black

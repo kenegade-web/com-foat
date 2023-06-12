@@ -4,9 +4,9 @@
         .result(v-html='data[current].response')
     template(v-else)
         .left
-            .tile(v-for='item, i in data[current].game.options.slice(0,5)' v-html='item' :data-match='i + 1' :style='random(i)' @click='handleClick' ref='tile')
+            .tile(v-for='item, i in data[current].game.options.slice(0,5)' v-html='item' :data-match='i + 1' :style='{order: random1[i]}' @click='handleClick' ref='tile')
         .right
-            .tile(v-for='item, i in data[current].game.options.slice(5,10)' v-html='item' :data-match='i + 1' :style='random(i)' @click='handleClick' ref='tile')
+            .tile(v-for='item, i in data[current].game.options.slice(5,10)' v-html='item' :data-match='i + 1' :style='{order: random2[i]}' @click='handleClick' ref='tile')
 </template>
     
 <script>
@@ -22,6 +22,12 @@ export default {
                 c4: this.matchRight.includes(4),
                 c5: this.matchRight.includes(5)
             }
+        },
+        random1() {
+            return [...Array(5).keys()].sort(() => 0.5 - Math.random())
+        },
+        random2() {
+            return [...Array(5).keys()].sort(() => 0.5 - Math.random())
         }
     },
     watch: {
@@ -46,12 +52,8 @@ export default {
                         this.prevMatch.classList.remove('wrong')
                 }, 650)
             ) : e.target.classList.add('active')
-        },
-        random(i) {
-            const random = [...Array(5).keys()].sort(() => 0.5 - Math.random())
-            return { order: random[i] }
         }
-    },
+    }
 }
 </script>
     
@@ -59,10 +61,10 @@ export default {
 .match-mini
     @include flex-center-absolute
     flex-flow: row wrap
-    width: 74%
-    left: 14%
-    height: 72%
-    top: 15%
+    width: 68%
+    left: 17.5%
+    height: 66%
+    top: 17%
     z-index: 10
     .result
         font-size: 1.5rem

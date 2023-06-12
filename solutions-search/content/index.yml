@@ -8,7 +8,7 @@ tasks:
 intro:
   select1:
     copy: Comcast Business is more than just fast internet — it’s all the innovative ways we power possibilities for businesses.<span style="display:block;height:10px"></span><strong>Solutions Sleuth</strong> is easy to play. Just visit each location and find all the various Comcast Business Solutions. You can play as an individual or as a team.
-    copy2: Choose your Experience
+    copy2: Choose Your Experience
     button: Individual player
     button2: Team Session
   select2:
@@ -28,7 +28,7 @@ questions:
       image: task-1-image.jpg
       text: The folks at Sketch-Model-Build have <strong>WiFi Pro</strong>, which gives them the option to have up to 4 separate WiFi networks, a great benefit for clients or visitors who need WiFi.<span style="display:block;height:10px"></span>
       alt: Now that you have the WiFi password, you can access more items.
-    - title: Speed & Reliability
+    - title: Unmatched Speed & Reliability
       alt: Looks like you need the Guest WiFi password. Hm, where would someone write down the WiFi password, so it would be easy to find?
       image: task-2-image.jpg
       image2: task-2b-image.jpg
@@ -67,19 +67,21 @@ questions:
     - title: Comcast Business Mobile
       alt: Looks like you need the Guest WiFi password. Hm, where would someone write down the WiFi password, so it would be easy to find?
       image: task-4-image.jpg
-      image2: task-4-image.jpg
-      text: Use the cell phone to fill in the blank.
-      options:
-        - 5
+      image2: task-4b-image.jpg
+      text: <strong>Comcast Business Mobile</strong> is one of the many simple solutions and additional value Comcast Business provides to customers.
+      game:
+        copy: Use the cell phone to fill in the blank.
+        options:
+          - 5
       response: 5 STAR ANSWER<span style="display:block;height:10px"></span>Great job. Now keep going.
       response2: 'NOT QUITE<span style="display:block;height:10px"></span>“G” stands for Generation. We’re past the first 4 generations of the internet, so that makes the correct answer …'
       button: Continue
       button2: Try Again
-    - title: Advanced Security
+    - title: 24/7 SUPPORT
       alt: Looks like you need the Guest WiFi password. Hm, where would someone write down the WiFi password, so it would be easy to find?
       image: task-5b-image.jpg
       image2: task-5-image.jpg
-      text: <strong>Comcast Business SecurityEdge™</strong> helps protect all network-connected devices network from malware, phishing scams, ransomware, and botnet attacks.
+      text: Easy to use tools give customers control to quickly troubleshoot, check for service interruptions, access their account, and more. Plus, dedicated 24/7 support is only a click or a call away.
       response: 5 STAR ANSWER<br>Great job. Now keep going.
       response2: NOT QUITE<br>“G” stands for Generation. We’re past the first 4 generations of the internet, so that makes the correct answer …”
       button: Continue

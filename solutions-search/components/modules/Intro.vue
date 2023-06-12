@@ -40,7 +40,7 @@ export default {
     methods: {
         handleNext(val) {
             this.intro < 3 ? this.$store.commit('handleIntro') : this.$store.commit('handleView')
-            this.intro == 1 && val && this.$store.commit('handlePlayers', val)
+            this.intro <= 2 && val && this.$store.commit('handlePlayers', val)
         }
     },
 }
@@ -50,7 +50,6 @@ export default {
 .intro-module
     @include flex-center-absolute
     flex-flow: column wrap
-    min-height: 525px !important
     padding: 0 2.5%
     border-radius: 3rem
     background: transparentize($cb-primary, 0.03 )
@@ -108,4 +107,10 @@ export default {
         height: 100%
         z-index: 99
         cursor: pointer
+
+@media (max-height: 650px)
+    .intro-module
+        width: 90% !important
+        height: 80% !important
+        padding-bottom: 1rem
 </style>

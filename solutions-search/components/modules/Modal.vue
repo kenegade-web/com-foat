@@ -24,7 +24,8 @@
         span.w-full(v-else-if='current === 4')
             span.mini(v-if='complete[1]')
                 +phoneGame
-            img(v-else :src='`img/${data[current].image}`')
+            span(v-else)
+                img(:src='`img/${data[current].image2}`')
         span(v-else-if='current === 5')
             img(v-if='complete[1]' :src='`img/${data[current].image}`')
             img(v-else :src='`img/${data[current].image2}`')
@@ -47,19 +48,20 @@
                 p(v-html='data[current].alt')
         span(v-else-if='current === 2')
             span(v-if='complete[1]')
-                p(v-html='data[current].game.copy')
-            span(v-else)
                 p(v-html='data[current].text')
+                p.info(v-html='data[current].game.copy')
+            span(v-else)
                 p(v-html='data[current].alt')
         span(v-else-if='current === 3')
             span(v-if='complete[7]')
                 p(v-html='data[current].text')
+                p.info(v-html='data[current].game.copy')
             span(v-else)
-                p(v-html='data[current].text')
                 p(v-html='data[current].alt')
         span(v-else-if='current === 4')
             span(v-if='complete[1]')
                 p(v-html='data[current].text')
+                p.info(v-html='data[current].game.copy')
             span(v-else)
                 p(v-html='data[current].alt')
         span(v-else-if='current === 5')
@@ -163,6 +165,17 @@ export default {
             width: 100%
             button
                 min-width: 48%
+        p.info
+            width: 90%
+            margin: 0 5%
+            margin-top: 20px
+            &:before
+                content: url(~/static/img/icon-info.svg)
+                position: absolute
+                margin-left: -33px
+                margin-top: -3px
+                width: 25px
+                height: 25px
     .overlay
         position: fixed
         width: 100%
@@ -183,7 +196,7 @@ export default {
                 margin-top: 25px
         &.step-2
             section
-                height: auto
+                height: 52%
             img
                 margin-top: 0
     &.current-3
@@ -195,12 +208,11 @@ export default {
         footer
             p
                 font-weight: 500
-                color: $cb-secondary
         &.step-3
             section
-                height: auto
-            img
-                margin-top: 0
+                height: 54%
+            #pick-game
+                margin-top: -35px
     &.current-4
         section
             #phone-game
@@ -208,7 +220,6 @@ export default {
         footer
             p
                 font-weight: 500
-                color: $cb-secondary
     &.current-6
         section
             img

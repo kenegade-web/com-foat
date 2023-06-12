@@ -107,6 +107,7 @@ export const mutations = {
     },
 
     handlePlayers(state, val) {
+        console.log(val)
         state.players = val
     },
 
@@ -126,7 +127,7 @@ export const mutations = {
         state.current === 7 && (state.complete[7] = 1)
         state.current === 9 && state.carl < 3 && state.modal && state.carl++
 
-        state.complete.length === 7 && state.complete.reduceRight((a, b) => a + b) === 6 && (
+        state.complete.length === 8 && state.complete.reduceRight((a, b) => a + b) === 7 && (
             state.result = 'win',
             state.outro = true,
             state.animate = 'outro'
