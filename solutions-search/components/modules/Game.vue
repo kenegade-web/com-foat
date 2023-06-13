@@ -36,11 +36,27 @@ export default {
                     // add phone game
                     if (id + 1 === 4 && this.complete[1]) {
                         setTimeout(() => {
-                            let num = document.querySelector('#num5')
-                            num.addEventListener('click', () => {
-                                this.$store.commit('handleComplete', 'correct')
-                                this.$store.commit('handleModal')
+                            let num = document.querySelectorAll('#num')
+                            console.log(num)
+                            num.forEach((el) => {
+                                el.addEventListener('click', (e) => {
+                                    e.currentTarget.classList.contains('num5') ? (
+                                        e.currentTarget.classList.add('right'),
+                                        this.$store.commit('handlePhone'),
+                                        this.$store.commit('handleComplete', 'correct')
+                                    ) : (
+                                        setTimeout(() => {
+                                            this.$store.commit('handlePhone', 'wrong')
+                                        }, 1500),
+                                        e.currentTarget.classList.add('wrong')
+                                    )
+                                    setTimeout(() => {
+                                        el.classList.remove('wrong')
+                                    }, 1500)
+                                })
+
                             })
+
                         }, 1500)
                     }
                     // add pick game

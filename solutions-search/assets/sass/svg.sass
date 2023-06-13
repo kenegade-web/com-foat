@@ -26,3 +26,44 @@ svg#pick-game
             &:hover, &.active
                 .item-fill
                     stroke: $cb-secondary
+
+svg#phone-game
+    #areas
+        & > g
+            &.right
+                .item-stroke, .item-fill
+                    animation: phone-right ease-in-out 0.65s 3 forwards
+            &.wrong
+                .item-stroke, .item-fill
+                    animation: phone-wrong ease-in-out 0.65s 2
+
+@keyframes phone-right
+    0%
+        fill-opacity: 0.65
+        stroke: $cb-white
+        fill: $x-green
+
+    50%
+        fill-opacity: 0.25
+        stroke: $cb-white
+        fill: $cb-white
+
+    100%
+        fill-opacity: 0.65
+        stroke: $cb-white
+        fill: $x-green
+@keyframes phone-wrong
+    0%
+        fill-opacity: 0.25
+        stroke: $cb-white
+        fill: $cb-white
+
+    50%
+        fill-opacity: 0.65
+        stroke: $cb-white
+        fill: $x-red
+
+    100%
+        fill-opacity: 0.25
+        stroke: $cb-white
+        fill: $cb-white

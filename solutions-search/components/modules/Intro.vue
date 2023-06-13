@@ -1,8 +1,8 @@
 <template lang='pug'>
 .intro-module(:class='`intro-${intro}`' :style='modalSize')
     header
-        h3 Comcast Business Solutions
-        h1 Scavenger Hunt
+        h3 Comcast Business
+        h1 Solutions Sleuth
     section
         p(v-if='intro === 1' v-html='data.select1.copy')
         p(v-if='intro === 2' v-html='data.select2.copy')
@@ -71,7 +71,7 @@ export default {
             font-family: XReg, sans-serif
             font-size: 2.25rem
             color: $cb-secondary
-            margin-bottom: -0.5rem
+            margin-bottom: -0.15rem
         h1
             font-size: 2.25rem
             font-weight: 700

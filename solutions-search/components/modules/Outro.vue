@@ -13,10 +13,10 @@
     footer
         .buttons(v-if='result === "win"')
             button.secondary.xl(@click='handleNext' v-html='data.win.button')
-            button.secondary.xl(@click='handleNext' v-html='data.win.button2')
+            button.secondary.xl(@click='handleNext.disabled' v-html='data.win.button2')
         .buttons(v-else)
             button.secondary.xl(@click='handleNext' v-html='data.lose.button')
-            button.secondary.xl(@click='handleNext' v-html='data.lose.button2')
+            button.secondary.xl.disabled(@click='handleNext' v-html='data.lose.button2')
 </template>
 
 <script>

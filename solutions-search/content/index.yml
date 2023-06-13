@@ -74,7 +74,7 @@ questions:
         options:
           - 5
       response: 5 STAR ANSWER<span style="display:block;height:10px"></span>Great job. Now keep going.
-      response2: 'NOT QUITE<span style="display:block;height:10px"></span>“G” stands for Generation. We’re past the first 4 generations of the internet, so that makes the correct answer …'
+      response2: "<strong>“G” stands for Generation.</strong> We’re past the first 4 generations of the internet, so that makes the correct answer …"
       button: Continue
       button2: Try Again
     - title: 24/7 SUPPORT

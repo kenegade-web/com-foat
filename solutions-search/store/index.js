@@ -18,8 +18,10 @@ export const state = () => ({
     pickRight: [0],
     firstMatch: 0,
     prevMatch: 0,
+    wonPhone: false,
     wonMatch: false,
     wonPick: false,
+    wrongPhone: false,
     result: '',
     boardSize: {},
     modalSize: {},
@@ -127,11 +129,7 @@ export const mutations = {
         state.current === 7 && (state.complete[7] = 1)
         state.current === 9 && state.carl < 3 && state.modal && state.carl++
 
-        state.complete.length === 8 && state.complete.reduceRight((a, b) => a + b) === 7 && (
-            state.result = 'win',
-            state.outro = true,
-            state.animate = 'outro'
-        )
+        state.complete.length === 8 && state.complete.reduceRight((a, b) => a + b) === 7 && setTimeout(() => this.commit('handleEnd'), 1500)
     },
 
     setBoardSize(state, payload) {
@@ -152,12 +150,22 @@ export const mutations = {
             all.every(el => state.matchRight.includes(el)) && (state.wonMatch = true)
     },
 
+    handleEnd(state) {
+        state.result = 'win'
+        state.outro = true
+        state.animate = 'outro'
+    },
+
     handlePick(state, val) {
         state.pickRight.includes(+val.currentTarget.dataset.pick) 
             ? (state.pickRight.splice(state.pickRight.indexOf(+val.currentTarget.dataset.pick), 1))
             : state.pickRight = [+val.currentTarget.dataset.pick, ...state.pickRight]
 
             state.pickRight.reduceRight((a, b) => a + b) === 15 && state.pickRight.length === 6 && (state.wonPick = true)
+    },
+
+    handlePhone(state, val) {
+        val ? state.wrongPhone = true : state.wonPhone = true
     },
     
     preloadImages(state, val) {

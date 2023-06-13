@@ -1,13 +1,29 @@
 <template lang='pug'>
 .modal-module(:class='[`current-${current}`, {outro}, {"step-2": complete[1]}, {"step-3": complete[7] }]' :style='modalSize')
     include ../../assets/pug/index
+    //- CURRENT  1-smartbaord 2-computer 3-fax 4-phone 5-keyboard 6-light 7-paper 8-garbage 9-postit 10-poster
+    //- COMPLETE 1-wifi 2-speed 3-asecurity 4-mobile 5-support 6-connection 7-paper
     header
         .close(@click='closeModal')
         span(v-if='current < 7')
             h1(v-html='data[current].title')
+        span(v-if='current === 1')
+            p(v-html='data[current].text')
+        span(v-if='current === 2')
+            span(v-if='complete[1]')
+                p(v-html='data[current].text')
+        span(v-if='current === 3')
+            span(v-if='complete[7]')
+                p(v-html='data[current].text')
+        span(v-if='current === 4')
+            span(v-if='complete[1]')
+                p.info(v-html='data[current].text')
+        span(v-if='current === 5')
+            span(v-if='complete[1]')
+                p(v-html='data[current].text')
+        span(v-if='current === 6')
+            p(v-html='data[current].text')
     section
-        //- CURRENT  1-smartbaord 2-computer 3-fax 4-phone 5-keyboard 6-light 7-paper 8-garbage 9-postit 10-poster
-        //- COMPLETE 1-wifi 2-speed 3-asecurity 4-mobile 5-support 6-connection 7-paper
         span(v-if='current === 2')
             span.mini(v-if='complete[1]')
                 img(:src='`img/${data[current].image}`')
@@ -22,10 +38,14 @@
                     +pickGame
             img(v-else :src='`img/${data[current].image2}`')
         span.w-full(v-else-if='current === 4')
-            span.mini(v-if='complete[1]')
-                +phoneGame
-            span(v-else)
-                img(:src='`img/${data[current].image2}`')
+            template(v-if='wonPhone')
+                .result
+                    p(v-html='data[current].response')
+            template(v-else)
+                span.mini(v-if='complete[1]')
+                    +phoneGame
+                span(v-else)
+                    img(:src='`img/${data[current].image2}`')
         span(v-else-if='current === 5')
             img(v-if='complete[1]' :src='`img/${data[current].image}`')
             img(v-else :src='`img/${data[current].image2}`')
@@ -44,36 +64,28 @@
     footer
         span(v-if='current === 1')
             span
-                p(v-html='data[current].text')
                 p(v-html='data[current].alt')
         span(v-else-if='current === 2')
             span(v-if='complete[1]')
-                p(v-html='data[current].text')
                 p.info(v-html='data[current].game.copy')
             span(v-else)
                 p(v-html='data[current].alt')
         span(v-else-if='current === 3')
             span(v-if='complete[7]')
-                p(v-html='data[current].text')
                 p.info(v-html='data[current].game.copy')
             span(v-else)
                 p(v-html='data[current].alt')
         span(v-else-if='current === 4')
             span(v-if='complete[1]')
-                p(v-html='data[current].text')
+                p(v-if='wrongPhone' v-html='data[current].response2')
                 p.info(v-html='data[current].game.copy')
             span(v-else)
                 p(v-html='data[current].alt')
         span(v-else-if='current === 5')
-            span(v-if='complete[1]')
-                p(v-html='data[current].text')
-            span(v-else)
-                p(v-html='data[current].text')
+            span(v-if='!complete[1]')
                 p(v-html='data[current].alt')
-        span(v-else-if='current === 9')
-            span
-        span(v-else)
-            span
+        span(v-else-if='current === 7')
+            span(v-if='!complete[7]')
                 p(v-html='data[current].text')
     .overlay(@click='closeModal')
 </template>
@@ -81,11 +93,11 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'taskData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'outro', 'carl', 'wonPick']) },
+    computed: { ...mapGetters({ data: 'taskData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'outro', 'carl', 'wonPick', 'wonPhone', 'wrongPhone']) },
     watch: {
         wonPick(val) {
             this.$store.commit('handleComplete', 'correct')
-            val && setTimeout(() => this.$store.commit('handleModal'), 1500)
+            // val && setTimeout(() => this.$store.commit('handleModal'), 1500)
         }
     },
     methods: {
@@ -122,15 +134,16 @@ export default {
         z-index: 100
         p:nth-child(2)
             font-weight: 500
-            color: $cb-secondary
             margin-top: 10px
     header
+        flex-flow: column
         padding: 0.75rem 0.25rem 0.25rem 0.25rem
+        color: $cb-secondary
         z-index: 101
         h1
             font-family: XReg, sans-serif
             font-size: 2.25rem
-            color: $cb-secondary
+            margin-bottom: 1rem
         .close
             content: url(~/static/img/icon-close.svg)
             position: absolute
@@ -165,17 +178,18 @@ export default {
             width: 100%
             button
                 min-width: 48%
-        p.info
-            width: 90%
-            margin: 0 5%
-            margin-top: 20px
-            &:before
-                content: url(~/static/img/icon-info.svg)
-                position: absolute
-                margin-left: -33px
-                margin-top: -3px
-                width: 25px
-                height: 25px
+        p
+            font-weight: 600
+            &.info
+                margin-right: -33px
+                margin-top: 20px
+                &:before
+                    content: url(~/static/img/icon-info.svg)
+                    position: absolute
+                    margin-left: -33px
+                    margin-top: -3px
+                    width: 25px
+                    height: 25px
     .overlay
         position: fixed
         width: 100%
@@ -205,9 +219,6 @@ export default {
                 margin-top: -50px
             #pick-game
                 margin-top: 50px
-        footer
-            p
-                font-weight: 500
         &.step-3
             section
                 height: 54%
@@ -217,13 +228,15 @@ export default {
         section
             #phone-game
                 margin-top: 50px
-        footer
-            p
-                font-weight: 500
+        &.step-2
+            footer
+                p:first-child
+                    font-weight: 400
     &.current-6
         section
+            height: 60%
             img
-                margin-top: -15px
+                margin-top: -50px
     &.outro
         opacity: 0 !important
 </style>

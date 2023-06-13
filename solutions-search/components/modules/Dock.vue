@@ -12,12 +12,27 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters(['tasks']), ...mapState(['dock', 'complete', 'modal'])
+        ...mapGetters(['tasks']), ...mapState(['dock', 'complete', 'modal', 'wonPhone', 'wonPick', 'wonMatch'])
     },
     watch: {
         modal() {
             // idk / force update
             this.$store.commit('handleComplete')
+        },
+        wonPhone() {
+            // hack
+            const checkPhone = document.querySelector('.task-list .item:nth-child(4) .check')
+            checkPhone.classList.add('complete')
+        },
+        wonMatch() {
+            // hack
+            const checkMatch = document.querySelector('.task-list .item:nth-child(2) .check')
+            checkMatch.classList.add('complete')
+        },
+        wonPick() {
+            // hack
+            const checkPick = document.querySelector('.task-list .item:nth-child(3) .check')
+            checkPick.classList.add('complete')
         }
     },
 }
