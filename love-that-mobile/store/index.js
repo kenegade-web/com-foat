@@ -62,7 +62,7 @@ export const state = () => ({
     },
     axiosLink: 'https://games.renegadecommunications.com/game-api/public',
     // axiosLink: 'https://game-api.xcentercentral.com'
-        // axiosLink: 'http://127.0.0.1:8000'
+    // axiosLink: 'http://127.0.0.1:8000'
 })
 
 export const getters = {
@@ -78,9 +78,9 @@ export const mutations = {
         window.scrollTo(0, 1)
         switch (state.view) {
             case 'intro':
-                state.howto
-                    ? (state.view = 'game', this.commit('GA_STARTENDDATAPUSH', 'start'))
-                    : state.howto = true
+                state.howto ?
+                    (state.view = 'game', this.commit('GA_STARTENDDATAPUSH', 'start')) :
+                    state.howto = true
                 break
             case 'game':
                 state.modal = !state.modal
@@ -94,32 +94,32 @@ export const mutations = {
     },
     handleRestart(state) {
         state.view = 'intro',
-        state.howto = false,
-        state.modal = false,
-        state.response = false,
-        state.animate = '',
-        state.category = 1,
-        state.question = 1,
-        state.questionBank = [],
-        state.correct = [],
-        state.incorrect = [],
-        state.categoryCorrect = [],
-        state.end = false,
-        state.win = false,
-        state.timerGo = false,
-        state.freeze = false,
-        state.showForm = true,
-        state.started = false,
-        state.entry = {
-            event_id: 'elite_mobile_event',
-            display_name: '',
-            email: '',
-            score: 0,
-            time: '',
-            timeRaw: ''
-        },
-        state.timeRestart = false,
-        this.commit('setQuestions')
+            state.howto = false,
+            state.modal = false,
+            state.response = false,
+            state.animate = '',
+            state.category = 1,
+            state.question = 1,
+            state.questionBank = [],
+            state.correct = [],
+            state.incorrect = [],
+            state.categoryCorrect = [],
+            state.end = false,
+            state.win = false,
+            state.timerGo = false,
+            state.freeze = false,
+            state.showForm = true,
+            state.started = false,
+            state.entry = {
+                event_id: 'elite_mobile_event',
+                display_name: '',
+                email: '',
+                score: 0,
+                time: '',
+                timeRaw: ''
+            },
+            state.timeRestart = false,
+            this.commit('setQuestions')
     },
     handleResponse(state, val) {
         window.scrollTo(0, 1)
@@ -244,7 +244,7 @@ export const actions = {
         commit('GA_DATAPUSH')
     },
     getLeaderboard({ commit, state }) {
-        this.$axios.get(state.axiosLink + '/event-leaderboard/'+ state.entry.event_id)
+        this.$axios.get(state.axiosLink + '/event-leaderboard/' + state.entry.event_id)
             .then(res => {
                 console.log(res.data)
                 commit('setLeaderboard', res.data)
@@ -252,21 +252,21 @@ export const actions = {
     },
     postScore({ commit, state }, payload) {
         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
-        .then((response) => {
-        this.$axios.post(state.axiosLink + '/event-leaderboard/'+ state.entry.event_id, payload)
-            .then(res => {
-                commit('handleFormResponse', 'success')
-                commit('setLeaderboard', res.data)
-            }).catch(err => {
-                console.log(err)
-                commit('handleFormResponse', 'fail')
-            })
+            .then((response) => {
+                this.$axios.post(state.axiosLink + '/event-leaderboard/' + state.entry.event_id, payload)
+                    .then(res => {
+                        commit('handleFormResponse', 'success')
+                        commit('setLeaderboard', res.data)
+                    }).catch(err => {
+                        console.log(err)
+                        commit('handleFormResponse', 'fail')
+                    })
             })
     },
     testCSRF({ commit, state }, payload) {
         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
             .then((response) => {
-                this.$axios.post(state.axiosLink + '/event-leaderboard/'+ state.entry.event_id, state.formTest)
+                this.$axios.post(state.axiosLink + '/event-leaderboard/' + state.entry.event_id, state.formTest)
                     .then(res => {
                         commit('handleFormResponse', 'success')
                         commit('setLeaderboard', res.data)

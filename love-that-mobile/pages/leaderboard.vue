@@ -10,16 +10,16 @@
         .column
             .ltm-rank
                 .rank &nbsp;
-                span(v-for='el in top15') {{ el.rowNum }}
+                span(v-for='el in top15' :class="{'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.rowNum }}
             .ltm-name
                 .title name
-                span(v-for='el in top15') {{ el.display_name }}
+                span(v-for='el in top15' :class="{'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.display_name }}
             .ltm-score
                 .title score
-                span(v-for='el in top15') {{ el.score }}
+                span(v-for='el in top15' :class="{'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.score }}
             .ltm-time
                 .title time
-                span(v-for='el in top15') {{ el.time }}
+                span(v-for='el in top15' :class="{'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.time }}
         .column
             .ltm-rank
                 .rank &nbsp;
@@ -41,16 +41,16 @@ export default {
     mounted() {
         this.$store.dispatch('getLeaderboard')
         // this.$store.dispatch('testCSRF')
-        // this.$store.commit('startBoardScroll')
+        this.$store.commit('startBoardScroll')
         setInterval(() => {
             this.$store.dispatch('getLeaderboard')
         }, 30000)
     },
     computed: {
         ...mapGetters({}),
-        ...mapState(['leaderboard']),
+        // ...mapState(['leaderboard']),
         // ...mapState({ leaderboard: 'dummy', boardScroll: 'boardScroll' }),
-        // ...mapState(['leaderboard', 'boardScroll']),
+        ...mapState(['leaderboard', 'boardScroll']),
         top15() { return this.leaderboard.slice(this.boardsLeft[0], this.boardsLeft[1]) },
         top30() { return this.leaderboard.slice(this.boardsRight[0], this.boardsRight[1]) },
         boardStart() {
@@ -150,22 +150,22 @@ export default {
                 background: none
             &:nth-child(1)
                 div
-                    span:first-of-type, span:nth-of-type(2), span:nth-of-type(3)
-                            font-size: 2.65vh
+                    span.rank-1:first-of-type, span.rank-2:nth-of-type(2), span.rank-3:nth-of-type(3)
+                            font-size: 2.5vh
                             text-transform: uppercase
                             color: white
                             border: 1px solid
                             background: $x-purple
                             margin-bottom: 0.15rem
-                    span:nth-of-type(2)
+                    span.rank-2:nth-of-type(2)
                             background: darken(desaturate($x-purple, 40%), 15%)
-                    span:nth-of-type(3)
+                    span.rank-3:nth-of-type(3)
                             background: darken(desaturate($x-purple, 40%), 30%)
                 .ltm-rank
                     text-align: center
                     span:first-of-type, span:nth-of-type(2), span:nth-of-type(3)
                             border-right: 2px
-                            border-radius: 8px 0 0 8px
+                            border-radius: 12px 0 0 12px
                             margin-right: -1px
                             // padding-left: 1rem
                 .ltm-name
@@ -185,14 +185,14 @@ export default {
                     text-align: right
                     span:first-of-type, span:nth-of-type(2), span:nth-of-type(3)
                             border-left: none
-                            border-radius: 0 8px 8px 0
+                            border-radius: 0 12px 12px 0
                             margin-left: -1rem
                             width: calc(100% + 1rem)
                             padding-left: 0
             &:nth-child(2)
                 border-left: 2px solid lighten($mtm-primary, 44%)
                 div
-                    margin-bottom: 26px
+                    //margin-bottom: 26px
             div
                 width: 100%
                 span
