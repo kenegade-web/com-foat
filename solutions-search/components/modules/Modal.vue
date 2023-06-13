@@ -212,6 +212,12 @@ export default {
             img
                 margin-top: 25px
         &.step-2
+            header
+                p
+                    font-size: 1.17
+                    line-height: 1.16
+                    margin-top: -10px
+                    margin-bottom: 5px
             section
                 height: 52%
             img
@@ -237,8 +243,10 @@ export default {
                     font-weight: 400
                 p.hint
                     opacity: 0
-                    transition: opacity 0.35s ease
+                    height: 15px
+                    transition: opacity, height 0.35s ease
                     &.active
+                        height: 35px
                         opacity: 1
     &.current-6
         section
@@ -247,4 +255,9 @@ export default {
                 margin-top: -50px
     &.outro
         opacity: 0 !important
+@media (max-height: 650px)
+    .modal-module
+        width: 60% !important
+        height: 84% !important
+        padding-bottom: 1rem
 </style>

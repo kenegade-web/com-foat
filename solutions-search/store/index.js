@@ -176,7 +176,7 @@ export const mutations = {
     },
 
     handleTimer(state) {
-        this.commit('timerFirstGo')
+        // this.commit('timerFirstGo')
         // state.entry.timeRaw = payload
     },
 
