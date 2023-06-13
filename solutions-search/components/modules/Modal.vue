@@ -77,7 +77,7 @@
                 p(v-html='data[current].alt')
         span(v-else-if='current === 4')
             span(v-if='complete[1]')
-                p(v-if='wrongPhone' v-html='data[current].response2')
+                p.hint(v-html='data[current].response2' :class='{active: wrongPhone}')
                 p.info(v-html='data[current].game.copy')
             span(v-else)
                 p(v-html='data[current].alt')
@@ -85,7 +85,10 @@
             span(v-if='!complete[1]')
                 p(v-html='data[current].alt')
         span(v-else-if='current === 7')
-            span(v-if='!complete[7]')
+            span
+                p(v-html='data[current].text')
+        span(v-else-if='current === 8')
+            span
                 p(v-html='data[current].text')
     .overlay(@click='closeModal')
 </template>
@@ -232,6 +235,11 @@ export default {
             footer
                 p:first-child
                     font-weight: 400
+                p.hint
+                    opacity: 0
+                    transition: opacity 0.35s ease
+                    &.active
+                        opacity: 1
     &.current-6
         section
             height: 60%

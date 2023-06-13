@@ -14,10 +14,10 @@ intro:
   select2:
     copy: Comcast Business solutions come in all sizes — mom and pop shops and cafes, medium-size offices, enterprise locations like hotels and campuses, and more.
     copy2: Choose Your Location
-    button: Sketch-Model-Build<br>Graphic Design
+    button: Stemper Luxury Suites
     button2: Magnus Manor<br>East Hotel
   intro1:
-    copy: The team at Sketch-Model-Build Graphic Design is out having lunch. While they’re away, double-check to make sure they have all the Comcast Business solutions they need to stay running.
+    copy: The team at Stemper Luxury Suites is out having lunch. While they’re away, double-check to make sure they have all the Comcast Business solutions they need to stay running.
     copy2: Explore the room to find clues and solve the puzzles. But remember, the clock is ticking.
     button: Enter the Office
 
@@ -26,13 +26,13 @@ questions:
     - null
     - title: WiFi Pro
       image: task-1-image.jpg
-      text: The folks at Sketch-Model-Build have <strong>WiFi Pro</strong>, which gives them the option to have up to 4 separate WiFi networks, a great benefit for clients or visitors who need WiFi.<span style="display:block;height:10px"></span>
+      text: The folks at Stemper Luxury Suites have <strong>WiFi Pro</strong>, which gives them the option to have up to 4 separate WiFi networks, a great benefit for clients or visitors who need WiFi.<span style="display:block;height:10px"></span>
       alt: Now that you have the WiFi password, you can access more items.
     - title: Unmatched Speed & Reliability
       alt: Looks like you need the Guest WiFi password. Hm, where would someone write down the WiFi password, so it would be easy to find?
       image: task-2-image.jpg
       image2: task-2b-image.jpg
-      text: "The Sketch-Model-Build team is going to come back to a huge client request: Upload a full resolution CAD rendering ASAP. Lucky for them, they have Comcast Business Internet with speeds up to 2 Gigs."
+      text: "The Stemper Luxury Suites team is going to come back to a huge client request: Upload a full resolution CAD rendering ASAP. Lucky for them, they have Comcast Business Internet with speeds up to 2 Gigs."
       game:
         copy: <strong>Click to match each speed tier to the correct number of devices that speed can support.</strong>
         options:
@@ -113,11 +113,11 @@ questions:
 results:
   win:
     title: Stellar Sleuthing!
-    copy: You found all the solutions at Sketch-Model-Build graphic design. But that’s not everything. You can explore even more small business solutions at <a href='comcastbusiness.com'>ComcastBusiness.com</a>.<span style="display:block;height:10px"></span>Now visit our other location — Magnus Manor East Hotel or see how your time compares to other players on the Solutions Sleuth leaderboard.
+    copy: You found all the solutions at Stemper Luxury Suites. But that’s not everything. You can explore even more small business solutions at <a href='comcastbusiness.com'>ComcastBusiness.com</a>.<span style="display:block;height:10px"></span>Now visit our other location — Magnus Manor East Hotel or see how your time compares to other players on the Solutions Sleuth leaderboard.
     button: GO TO MAGNUS MANOR<br>EAST HOTEL
     button2: VISIT THE SOLUTIONS<br>SLEUTH LEADERBOARD
   lose:
     title: You Ran Out of Time!
-    copy: Good try, but you didn’t find ALL the solutions in time. Visit <a href='comcastbusiness.com'>ComcastBusiness.com</a> to brush up on your CB knowledge. Then play again to see if you can discover all 6 solutions at Sketch-Model-Build.<span style="display:block;height:10px"></span>You can also visit our other location – Magnus Manor East Hotel to explore Mid-Market and Enterprise level business solutions.
+    copy: Good try, but you didn’t find ALL the solutions in time. Visit <a href='comcastbusiness.com'>ComcastBusiness.com</a> to brush up on your CB knowledge. Then play again to see if you can discover all 6 solutions at Stemper Luxury Suites.<span style="display:block;height:10px"></span>You can also visit our other location – Magnus Manor East Hotel to explore Mid-Market and Enterprise level business solutions.
     button: PLAY AGAIN
     button2: GO TO MAGNUS MANOR<br>EAST HOTEL
