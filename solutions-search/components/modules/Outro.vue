@@ -1,8 +1,8 @@
 <template lang='pug'>
 .outro-module(:style='modalSize')
     header
-        h3 Comcast Business Solutions
-        h1 Scavenger Hunt
+        h3 Comcast Business
+        h1 Solutions Sleuth
     section
         span(v-if='result === "win"')
             h3(v-html='data.win.title')
