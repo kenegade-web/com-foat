@@ -40,7 +40,7 @@ export default {
     methods: {
         handleNext(val) {
             this.intro < 3 ? this.$store.commit('handleIntro') : this.$store.commit('handleView')
-            this.intro <= 2 && val && this.$store.commit('handlePlayers', val)
+            this.intro === 2 && val && this.$store.commit('handlePlayers', val)
         }
     },
 }
