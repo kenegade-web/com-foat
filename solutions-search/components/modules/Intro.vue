@@ -1,0 +1,116 @@
+<template lang='pug'>
+.intro-module(:class='`intro-${intro}`' :style='modalSize')
+    header
+        h3 Comcast Business
+        h1 Solutions Sleuth
+    section
+        p(v-if='intro === 1' v-html='data.select1.copy')
+        p(v-if='intro === 2' v-html='data.select2.copy')
+        p(v-if='intro === 3' v-html='data.intro1.copy')
+    footer
+        p(v-if='intro === 1' v-html='data.select1.copy2')
+        p(v-if='intro === 2' v-html='data.select2.copy2')
+        p(v-if='intro === 3' v-html='data.intro1.copy2')
+        .buttons
+            button.secondary(v-if='intro === 1' @click='handleNext(1)' v-html='data.select1.button')
+            button.secondary.xl(v-if='intro === 2' @click='handleNext' v-html='data.select2.button')
+            button.secondary.xl(v-if='intro === 3' @click='handleNext' v-html='data.intro1.button')
+            button.secondary(v-if='intro === 1' @click='handleNext(2)' v-html='data.select1.button2')
+            button.secondary.xl.disabled(v-if='intro === 2' @click='handleNext' v-html='data.select2.button2')
+</template>
+
+<script>
+import { mapState, mapGetters } from 'vuex'
+export default {
+    computed: {
+        ...mapGetters({ data: 'introData' }), ...mapState(['intro', 'modalSize']),
+    },
+    mounted() {
+        this.$store.commit('preloadImages',
+            ['bg-room-1-backdrop-c.jpg', 'bg-room-1.jpg'])
+    },
+    watch: {
+        intro(val) {
+            if (val === 3) {
+                this.$store.commit('preloadImages',
+                    ['bg-room-1-backdrop-c.jpg', 'bg-room-1.jpg', 'task-1-image.jpg', 'task-2-image.jpg', 'task-3-image.jpg', 'task-4-image.jpg', 'task-5b-image.jpg', 'task-6-image.jpg', 'task-7-image.jpg', 'task-8-image.jpg', 'task-9-image.jpg', 'task-10-image.jpg', 'task-2b-image.jpg', 'task-5-image.jpg', 'task-6b-image.jpg', 'task-9b-image.jpg', 'task-9c-image.jpg', 'task-3-game.jpg'])
+            }
+        }
+    },
+    methods: {
+        handleNext(val) {
+            this.intro < 3 ? this.$store.commit('handleIntro') : this.$store.commit('handleView')
+            this.intro === 2 && val && this.$store.commit('handlePlayers', val)
+        }
+    },
+}
+</script>
+
+<style lang='sass' scoped>
+.intro-module
+    @include flex-center-absolute
+    flex-flow: column wrap
+    padding: 0 2.5%
+    border-radius: 3rem
+    background: transparentize($cb-primary, 0.03 )
+    z-index: 100
+    header, section, footer
+        @include flex-center
+        font-family: montserrat, sans-serif
+        font-size: 1.3rem
+        line-height: 1.2
+        height: 33.333%
+        width: 100%
+        color: $cb-white
+        z-index: 100
+    header
+        flex-flow: column
+        align-items: flex-start
+        padding: 0 2.5%
+        h3
+            font-family: XReg, sans-serif
+            font-size: 2.25rem
+            color: $cb-secondary
+            margin-bottom: -0.15rem
+        h1
+            font-size: 2.25rem
+            font-weight: 700
+    section
+        text-align: left
+        font-size: 1.35rem
+        line-height: 1.3
+        padding: 0 2.5%
+        p
+            padding: 0 7.5%
+    footer
+        flex-flow: column
+        p
+            font-weight: 600
+        .buttons
+            @include flex-center
+            justify-content: space-between
+            width: 100%
+            padding: 0 2.5%
+            margin-top: 1rem
+            button
+                line-height: 1
+                max-width: 48%
+                &.xl
+                    font-size: 1.15rem
+                    height: 64px
+    &.intro-3
+        .buttons
+            justify-content: center
+    .overlay
+        position: fixed
+        width: 100%
+        height: 100%
+        z-index: 99
+        cursor: pointer
+
+@media (max-height: 650px)
+    .intro-module
+        width: 90% !important
+        height: 80% !important
+        padding-bottom: 1rem
+</style>

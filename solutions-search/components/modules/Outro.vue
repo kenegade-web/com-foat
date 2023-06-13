@@ -1,0 +1,102 @@
+<template lang='pug'>
+.outro-module(:style='modalSize')
+    header
+        h3 Comcast Business Solutions
+        h1 Scavenger Hunt
+    section
+        span(v-if='result === "win"')
+            h3(v-html='data.win.title')
+            p(v-html='data.win.copy')
+        span(v-else)
+            h3(v-html='data.lose.title')
+            p(v-html='data.lose.copy')
+    footer
+        .buttons(v-if='result === "win"')
+            button.secondary.xl(@click='handleNext' v-html='data.win.button')
+            button.secondary.xl(@click='handleNext.disabled' v-html='data.win.button2')
+        .buttons(v-else)
+            button.secondary.xl(@click='handleNext' v-html='data.lose.button')
+            button.secondary.xl.disabled(@click='handleNext' v-html='data.lose.button2')
+</template>
+
+<script>
+import { mapState, mapGetters } from 'vuex'
+export default {
+    computed: {
+        ...mapGetters({ data: 'outroData' }), ...mapState(['outro', 'modalSize', 'result']),
+    },
+    methods: {
+        handleNext(val) {
+            location.reload()
+        },
+    },
+}
+</script>
+
+<style lang='sass' scoped>
+.outro-module
+    @include flex-center-absolute
+    flex-flow: column wrap
+    min-height: 525px !important
+    padding: 0 2.5%
+    border-radius: 3rem
+    background: transparentize($cb-primary, 0.03 )
+    z-index: 100
+    header, section, footer
+        @include flex-center
+        font-family: montserrat, sans-serif
+        font-size: 1.3rem
+        line-height: 1.2
+        height: 33.333%
+        width: 100%
+        color: $cb-white
+        z-index: 100
+    header
+        flex-flow: column
+        align-items: flex-start
+        padding: 0 2.5%
+        h3
+            font-family: XReg, sans-serif
+            font-size: 2.25rem
+            color: $cb-secondary
+            margin-bottom: -0.5rem
+        h1
+            font-size: 2.25rem
+            font-weight: 700
+    section
+        text-align: left
+        font-size: 1.25rem
+        line-height: 1.25
+        padding: 0 2.5%
+        p
+            padding: 0 7.5%
+        h3
+            font-size: 1.5rem
+            font-weight: 700
+            padding: 0 7.5% 10px 7.5%
+    footer
+        flex-flow: column
+        p
+            font-weight: 600
+        .buttons
+            @include flex-center
+            justify-content: space-between
+            width: 100%
+            padding: 0 2.5%
+            margin-top: 1rem
+            button
+                line-height: 1
+                max-width: 48%
+                &.xl
+                    font-size: 1.15rem
+                    height: 64px
+    &.intro-3
+        .buttons
+            justify-content: center
+    .overlay
+        position: fixed
+        width: 100%
+        height: 100%
+        z-index: 99
+        cursor: pointer
+</style>

@@ -1,0 +1,101 @@
+<template lang='pug'>
+.dock-module
+    include ../../assets/pug/index
+    ModulesTimer
+    .task-list
+        template(v-for='(item, i) in tasks')
+            .item {{ item }}
+                .check(v-if='modal || !modal' :class='{complete: complete[i + 1]}')
+</template>
+
+<script>
+import { mapState, mapGetters } from 'vuex'
+export default {
+    computed: {
+        ...mapGetters(['tasks']), ...mapState(['dock', 'complete', 'modal', 'wonPhone', 'wonPick', 'wonMatch'])
+    },
+    watch: {
+        modal() {
+            // idk / force update
+            this.$store.commit('handleComplete')
+        },
+        wonPhone() {
+            // hack
+            const checkPhone = document.querySelector('.task-list .item:nth-child(4) .check')
+            checkPhone.classList.add('complete')
+        },
+        wonMatch() {
+            // hack
+            const checkMatch = document.querySelector('.task-list .item:nth-child(2) .check')
+            checkMatch.classList.add('complete')
+        },
+        wonPick() {
+            // hack
+            const checkPick = document.querySelector('.task-list .item:nth-child(3) .check')
+            checkPick.classList.add('complete')
+        }
+    },
+}
+</script>
+
+<style lang='sass' scoped>
+.dock-module
+    @include flex-center-fill
+    bottom: 0
+    background: $cb-primary
+    font-size: 1.65rem
+    border-top: 4px solid $cb-black
+    box-shadow: 0 -10px 100px rgb(0 0 0 / 20%)
+    z-index: 200
+    .timer
+        @include flex-center
+        @include x-font-bold
+        align-self: stretch
+        width: 19%
+        min-width: 250px
+        padding-top: 0.25rem
+        background: $cb-primary
+        font-size: 2vw
+        color: white
+        border-bottom: 4px solid $cb-black
+        border-left: 4px solid $cb-black
+    .task-list
+        display: flex
+        flex-flow: row wrap
+        width: 81%
+        font-size: 1.1rem
+        background: $cb-white
+        border-left: 4px solid $cb-black
+        border-right: 4px solid $cb-black
+        .item
+            display: flex
+            justify-content: space-between
+            align-items: center
+            width: 33.333%
+            padding-left: 1rem
+            font-size: 1.25vw
+            border-bottom: 4px solid $cb-black
+            .check
+                position: relative
+                width: 11%
+                padding-left: 1rem
+                aspect-ratio: 1/1
+                outline: 4px solid $cb-black
+                overflow: hidden
+                &:before
+                    content: ''
+                    position: absolute
+                    width: 100% 
+                    height: 100%
+                    left: 0
+                    top: 0
+                    transition: 0.35s all ease
+                    opacity: 0
+                &.complete:before
+                    content: url(~/static/img/icon-right.svg)
+                    height: 66%
+                    width: 66%
+                    left: 18%
+                    top: 18%
+                    opacity: 1
+</style>

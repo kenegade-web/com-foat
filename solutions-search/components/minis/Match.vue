@@ -1,0 +1,117 @@
+<template lang='pug'>
+.match-mini(:class='handleClass')
+    template(v-if='wonMatch')
+        .result(v-html='data[current].response')
+    template(v-else)
+        .left
+            .tile(v-for='item, i in data[current].game.options.slice(0,5)' v-html='item' :data-match='i + 1' :style='{order: random1[i]}' @click='handleClick' ref='tile')
+        .right
+            .tile(v-for='item, i in data[current].game.options.slice(5,10)' v-html='item' :data-match='i + 1' :style='{order: random2[i]}' @click='handleClick' ref='tile')
+</template>
+    
+<script>
+import { mapState, mapGetters } from 'vuex'
+export default {
+    computed: {
+        ...mapGetters({ data: 'taskData' }), ...mapState(['current', 'matchRight', 'firstMatch', 'prevMatch', 'wonMatch']),
+        handleClass() {
+            return {
+                c1: this.matchRight.includes(1),
+                c2: this.matchRight.includes(2),
+                c3: this.matchRight.includes(3),
+                c4: this.matchRight.includes(4),
+                c5: this.matchRight.includes(5)
+            }
+        },
+        random1() {
+            return [...Array(5).keys()].sort(() => 0.5 - Math.random())
+        },
+        random2() {
+            return [...Array(5).keys()].sort(() => 0.5 - Math.random())
+        }
+    },
+    watch: {
+        wonMatch(val) {
+            this.$store.commit('handleComplete', 'correct')
+        }
+    },
+
+    methods: {
+        handleClick(e) {
+            this.$store.commit('handleMatch', e)
+            this.firstMatch === 0 ? (
+                e.target.classList.remove('active'),
+                e.target.classList.add('wrong'),
+                this.prevMatch.classList.add('wrong'),
+                this.$refs.tile.forEach((item) => {
+                    item.classList.remove('active')
+                }),
+                setTimeout(() => {
+                    e.target.classList.remove('wrong'),
+                        this.prevMatch.classList.remove('wrong')
+                }, 650)
+            ) : e.target.classList.add('active')
+        }
+    }
+}
+</script>
+    
+<style lang='sass' scoped>
+.match-mini
+    @include flex-center-absolute
+    flex-flow: row wrap
+    width: 68%
+    left: 17.5%
+    height: 66%
+    top: 17%
+    z-index: 10
+    .result
+        font-size: 1.5rem
+        font-weight: 500
+        color: $cb-primary
+    .left, .right
+        @include flex-center
+        flex-flow: row wrap
+        width: 50%
+        height: 100%
+        .tile
+            @include flex-center
+            width: 96%
+            height: 16%
+            font-size: 1rem
+            font-weight: 600
+            padding: 1rem
+            background: darken($cb-secondary, 20%)
+            border: $cb-secondary 4px solid
+            transition: border-color 0.35s ease
+            cursor: pointer
+            &:hover, &.active
+                border-color: $cb-primary
+            &.wrong
+                animation: wrong ease-in-out 0.65s 2
+    &.c1
+        .tile:nth-child(1)
+            background: darken($x-green, 8%)
+            border-color: $x-green
+            animation: none
+    &.c2
+        .tile:nth-child(2)
+            background: darken($x-green, 8%)
+            border-color: $x-green
+            animation: none
+    &.c3
+        .tile:nth-child(3)
+            background: darken($x-green, 8%)
+            border-color: $x-green
+            animation: none
+    &.c4
+        .tile:nth-child(4)
+            background: darken($x-green, 8%)
+            border-color: $x-green
+            animation: none
+    &.c5
+        .tile:nth-child(5)
+            background: darken($x-green, 8%)
+            border-color: $x-green
+            animation: none
+</style>
