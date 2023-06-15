@@ -1,13 +1,12 @@
 <template lang="pug">
-.timer
+.timer(:class='{last: lastMinute}')
   span(v-if='timeStopped')
     p.uppercase.time-title Times Up!
   span(v-else)
-    p.uppercase.time-title Clock
     p.time
       span {{ this.minutes }}
       span {{ this.seconds }}
-      span {{ this.milliseconds }}
+      //- span {{ this.milliseconds }}
 </template>
 <script>
 import { mapState } from 'vuex'
@@ -26,7 +25,7 @@ export default {
     }
   },
   computed: {
-    ...mapState(['timerGo', 'timeRestart', 'players', 'round', 'timeStopped'])
+    ...mapState(['timerGo', 'timeRestart', 'players', 'round', 'timeStopped', 'lastMinute'])
   },
   watch: {
     timerGo(val) {
@@ -45,7 +44,8 @@ export default {
     },
     setTimer() {
       let u = new Date().getTime();
-      let t = this.players === 1 ? 180100 - (u - this.timeStart) : 300100 - (u - this.timeStart)
+      // let t = this.players === 1 ? 180100 - (u - this.timeStart) : 300100 - (u - this.timeStart)
+      let t = u - this.timeStart;
       let milliseconds = Math.floor((t / 10) % 100);
       let seconds = Math.floor((t / 1000) % 60);
       let minutes = Math.floor((t / 1000 / 60) % 60);
@@ -59,7 +59,11 @@ export default {
       this.pauseTime = t;
       let current = t;
 
-      if (current <= 0) {
+      if (current >= (this.players === 1 ? 120000 : 240000)) {
+        this.$store.commit('lastMinute')
+      }
+
+      if (current >= (this.players === 1 ? 180000 : 300000)) {
         this.stopTime()
         this.$store.commit('stopTimer')
         console.log('times up')
@@ -90,16 +94,18 @@ export default {
       justify-content: center
       width: 18vw
       .time
-        margin-left: 5px
         span
           display: inline-flex
           position: relative
-          width: 3vw
+          width: 4vw
           &:after
             content: ':'
             position: absolute
-            top: -0.12vw
-            left: 2.7vw
+            top: -0.2vw
+            left: 3.65vw
           &:last-child:after
             display: none
+    &.last
+      span
+          color: $x-red !important
 </style>

@@ -19,14 +19,14 @@ export const animations = {
 
         setIntro() {
             console.log('set')
-            gsap.set('.dock-module', {y: '100%'})
+            gsap.set('.dock-module', {y: '100%', opacity: 0})
         },
 
         // TRIGGER
         playIntro() {
             console.log('play')
             const tl = gsap.timeline()
-            tl.to('.dock-module', {duration: 0.5, y: '0%', ease: 'power2.out'})
+            tl.to('.dock-module', {duration: 0.5, y: '0%', opacity: 1, ease: 'power2.out'})
         },
         playModal() {
             const tl = gsap.timeline()
@@ -35,7 +35,7 @@ export const animations = {
         playOutro() {
             console.log('play')
             const tl = gsap.timeline()
-            tl.to('.dock-module', {duration: 0.5, y: '100%', ease: 'power2.out'})
+            tl.to('.dock-module', {duration: 0.5, y: '100%', opacity: 0, ease: 'power2.out'})
         },
 
         // playIntro() {
