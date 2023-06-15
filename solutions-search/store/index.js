@@ -22,6 +22,7 @@ export const state = () => ({
     wonMatch: false,
     wonPick: false,
     wrongPhone: false,
+    lastMinute: false,
     result: '',
     boardSize: {},
     modalSize: {},
@@ -174,8 +175,12 @@ export const mutations = {
         imgs.forEach(path => (new Image().src = path))
     },
 
+    lastMinute(state) {
+        state.lastMinute = true
+    },
+
     handleTimer(state) {
-        // this.commit('timerFirstGo')
+        this.commit('timerFirstGo')
         // state.entry.timeRaw = payload
     },
 

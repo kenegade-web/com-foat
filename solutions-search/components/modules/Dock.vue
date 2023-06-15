@@ -55,7 +55,7 @@ export default {
         min-width: 250px
         padding-top: 0.25rem
         background: $cb-primary
-        font-size: 2vw
+        font-size: 2.35vw
         color: white
         border-bottom: 4px solid $cb-black
         border-left: 4px solid $cb-black
