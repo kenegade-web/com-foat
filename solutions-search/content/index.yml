@@ -1,7 +1,7 @@
 tasks:
   - WiFi Pro
   - Speed & Reliability
-  - Advanced Security
+  - SecurityEdge
   - Comcast Business Mobile
   - 24/7 Support
   - Connection Pro
@@ -15,7 +15,7 @@ intro:
     copy: Comcast Business solutions come in all sizes — mom and pop shops and cafes, medium-size offices, enterprise locations like hotels and campuses, and more.
     copy2: Choose Your Location
     button: Sketch-Model-Build<br>Graphic Design
-    button2: Stemper Luxury<br>Suites
+    button2: Stemper Suites<br>International
   intro1:
     copy: The team at Sketch-Model-Build Graphic Design is out having lunch. While they’re away, double-check to make sure they have all the Comcast Business solutions they need to stay running.
     copy2: Explore the room to find clues and solve the puzzles. But remember, the clock is ticking.
@@ -29,7 +29,7 @@ questions:
       text: The folks at Sketch-Model-Build have <strong>WiFi Pro</strong>, which gives them the option to have up to 4 separate WiFi networks, a great benefit for clients or visitors who need WiFi.<span style="display:block;height:10px"></span>
       alt: Now that you have the WiFi password, you can access more items.
     - title: Unmatched Speed & Reliability
-      alt: Looks like you need the Guest WiFi password. Hm, where would someone write down the WiFi password, so it would be easy to find?
+      alt: Looks like you need the WiFi password. Hm, where would someone write down the WiFi password, so it would be easy to find?
       image: task-2-image.jpg
       image2: task-2b-image.jpg
       text: "The Sketch-Model-Build team is going to come back to a huge client request: Upload a full resolution CAD rendering ASAP. Lucky for them, they have Comcast Business Internet with speeds up to 2 Gigs."
@@ -48,7 +48,7 @@ questions:
           - 25+ devices
       response: <strong>Correct.</strong><br>Keep searching.<br>Time is running out.
       button: Continue
-    - title: Advanced Security
+    - title: SecurityEdge
       alt: Looks like they’re out of paper. Find the printer paper to access the Fax machine.
       image: task-2-image.jpg
       image2: task-3-image.jpg
@@ -65,7 +65,7 @@ questions:
       response: <strong>SecurityEdge</strong> protects all that and more.<span style="display:block;height:10px"></span>Now hurry. They take really short lunch breaks.
       button: Continue
     - title: Comcast Business Mobile
-      alt: Looks like you need the Guest WiFi password. Hm, where would someone write down the WiFi password, so it would be easy to find?
+      alt: Looks like you need the WiFi password. Hm, where would someone write down the WiFi password, so it would be easy to find?
       image: task-4-image.jpg
       image2: task-4b-image.jpg
       text: <strong>Comcast Business Mobile</strong> is one of the many simple solutions and additional value Comcast Business provides to customers.
@@ -78,7 +78,7 @@ questions:
       button: Continue
       button2: Try Again
     - title: 24/7 SUPPORT
-      alt: Looks like you need the Guest WiFi password. Hm, where would someone write down the WiFi password, so it would be easy to find?
+      alt: Looks like you need the WiFi password. Hm, where would someone write down the WiFi password, so it would be easy to find?
       image: task-5b-image.jpg
       image2: task-5-image.jpg
       text: Easy to use tools give customers control to quickly troubleshoot, check for service interruptions, access their account, and more. Plus, dedicated 24/7 support is only a click or a call away.
@@ -87,7 +87,7 @@ questions:
       button: Continue
       button2: Try Again
     - title: Connection Pro
-      alt: Looks like you need the Guest WiFi password. Hm, where would someone write down the WiFi password, so it would be easy to find?
+      alt: Looks like you need the WiFi password. Hm, where would someone write down the WiFi password, so it would be easy to find?
       image: task-6-image.jpg
       image2: task-6b-image.jpg
       text: There have been rolling brownouts in the area. But even if there is a power outage, <strong>Connection Pro</strong> provides an automatic reliable 4G LTE backup for up to 16 hours.
@@ -113,11 +113,11 @@ questions:
 results:
   win:
     title: Stellar Sleuthing!
-    copy: You found all the solutions at Sketch-Model-Build graphic design. But that’s not everything. You can explore even more small business solutions at <a href='comcastbusiness.com'>ComcastBusiness.com</a>.<span style="display:block;height:10px"></span>Now visit our other location — Stemper Luxury Suites or see how your time compares to other players on the Solutions Sleuth leaderboard.
-    button: GO TO Stemper<br>Luxury Suites
+    copy: You found all the solutions at Sketch-Model-Build graphic design. But that’s not everything. You can explore even more small business solutions at <a href='comcastbusiness.com'>ComcastBusiness.com</a>.<span style="display:block;height:10px"></span>Now visit our other location — Stemper Suites International or see how your time compares to other players on the Solutions Sleuth leaderboard.
+    button: GO TO  Stemper Suites<br>International
     button2: VISIT THE SOLUTIONS<br>SLEUTH LEADERBOARD
   lose:
     title: You Ran Out of Time!
-    copy: Good try, but you didn’t find ALL the solutions in time. Visit <a href='comcastbusiness.com'>ComcastBusiness.com</a> to brush up on your CB knowledge. Then play again to see if you can discover all 6 solutions at Sketch-Model-Build.<span style="display:block;height:10px"></span>You can also visit our other location – Stemper Luxury Suites Hotel to explore Mid-Market and Enterprise level business solutions.
+    copy: Good try, but you didn’t find ALL the solutions in time. Visit <a href='comcastbusiness.com'>ComcastBusiness.com</a> to brush up on your CB knowledge. Then play again to see if you can discover all 6 solutions at Sketch-Model-Build.<span style="display:block;height:10px"></span>You can also visit our other location –  Stemper Suites International Hotel to explore Mid-Market and Enterprise level business solutions.
     button: PLAY AGAIN
-    button2: GO TO Stemper<br>Luxury Suites
+    button2: GO TO  Stemper Suites<br>International
