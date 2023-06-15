@@ -37,9 +37,11 @@ export default {
     ],
     // Axios module configuration: https://go.nuxtjs.dev/config-axios
     axios: {
+       baseUrl: 'http://api.monkeys.test',
         proxy: false,
-        withCredentials: true,
-    },
+        credentials: true,
+  },
+
     googleAnalytics: {
         // id: 'UA-19874756-8'
     },

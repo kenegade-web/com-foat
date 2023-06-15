@@ -47,16 +47,16 @@ export const state = () => ({
     },
     gaStart: {
         event: "GameStart",
-        gameId: "Elite Love That Mobile"
+        gameId: "Solutions Sleuth"
     },
     gaResult: {
         event: "GameEnd",
-        gameId: "Elite Love That Mobile",
+        gameId: "Solutions Sleuth",
         numCorrect: "",
         winLose: 0
     },
     entry: {
-        event_id: 'elite_mobile_event',
+        event_id: 'solutions_sleuth',
         display_name: '',
         email: '',
         score: 0,
@@ -64,15 +64,15 @@ export const state = () => ({
         timeRaw: ''
     },
     formTest: {
-        event_id: 'elite_mobile_event',
+        event_id: 'solutions_sleuth',
         display_name: 'Kenbot',
         email: 'kenegade@gmail.com',
         score: 22,
         time: '00:00:03',
         timeRaw: '0202020'
     },
-    axiosLink: 'http://api.monkeys.test',
-    // axiosLink: 'https://game-api.xcentercentral.com'
+    // axiosLink: 'http://api.monkeys.test',
+    axiosLink: 'https://game-api.xcentercentral.com'
     // axiosLink: 'https://games.renegadecommunications.com/game-api/public',
 })
 
@@ -266,18 +266,18 @@ export const actions = {
             }).catch(err => console.log(err))
     },
     postScore({ commit, state }, payload) {
-        this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
-        .then((response) => {
-        this.$axios.post(state.axiosLink + '/event-leaderboard/'+ state.entry.event_id, payload)
-            .then(res => {
-                commit('handleFormResponse', 'success')
-                commit('setLeaderboard', res.data)
-            }).catch(err => {
-                console.log(err)
-                commit('handleFormResponse', 'fail')
-            })
-            })
-    },
+      this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
+          .then((response) => {
+              this.$axios.post(state.axiosLink + '/event-leaderboard/'+ state.entry.event_id, payload)
+              .then(res => {
+                  commit('handleFormResponse', 'success')
+                  commit('setLeaderboard', res.data)
+              }).catch(err => {
+                  console.log(err)
+                  commit('handleFormResponse', 'fail')
+              })
+        })
+  },
     testCSRF({ commit, state }, payload) {
         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
             .then((response) => {
