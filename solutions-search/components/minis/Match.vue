@@ -114,4 +114,16 @@ export default {
             background: darken($x-green, 8%)
             border-color: $x-green
             animation: none
+@keyframes wrong
+    0%
+        background: darken($cb-secondary, 20%)
+        border-color: $cb-secondary
+
+    50%
+        background: darken($x-red, 8%)
+        border-color: $x-red
+
+    100%
+        background: darken($cb-secondary, 20%)
+        border-color: $cb-secondary
 </style>

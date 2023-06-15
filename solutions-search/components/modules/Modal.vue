@@ -72,6 +72,7 @@
                 p(v-html='data[current].alt')
         span(v-else-if='current === 3')
             span(v-if='complete[7]')
+                p.tally(v-html='`<strong>${pickRight.length - 1}</strong> / 5`' :class='{complete: wonPick}')
                 p.info(v-html='data[current].game.copy')
             span(v-else)
                 p(v-html='data[current].alt')
@@ -96,7 +97,7 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'taskData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'outro', 'carl', 'wonPick', 'wonPhone', 'wrongPhone']) },
+    computed: { ...mapGetters({ data: 'taskData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'outro', 'carl', 'pickRight', 'wonPick', 'wonPhone', 'wrongPhone']) },
     watch: {
         wonPick(val) {
             this.$store.commit('handleComplete', 'correct')
@@ -183,6 +184,14 @@ export default {
                 min-width: 48%
         p
             font-weight: 600
+            &.tally
+                height: 20px
+                margin-top: -20px
+                font-family: XBold, sans-serif
+                font-size: 1.6rem
+                font-weight: 600
+                &.complete
+                    color: $cb-secondary
             &.info
                 margin-right: -33px
                 margin-top: 20px
