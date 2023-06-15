@@ -1,21 +1,22 @@
 <template lang='pug'>
 .intro-module(:class='`intro-${intro}`' :style='modalSize')
-    header
+    header(:class="{'form':form}")
         h3 Comcast Business
         h1 Solutions Sleuth
     section
-        p(v-if='intro === 1' v-html='data.select1.copy')
+        ModulesForm(v-if='form')
+        p(v-if='intro === 1 && !form' v-html='data.select1.copy')
         p(v-if='intro === 2' v-html='data.select2.copy')
         p(v-if='intro === 3' v-html='data.intro1.copy')
-    footer
+    footer(v-if='!form')
         p(v-if='intro === 1' v-html='data.select1.copy2')
         p(v-if='intro === 2' v-html='data.select2.copy2')
         p(v-if='intro === 3' v-html='data.intro1.copy2')
         .buttons
-            button.secondary(v-if='intro === 1' @click='handleNext(1)' v-html='data.select1.button')
+            button.secondary(v-if='intro === 1' @click='goForm(1)' v-html='data.select1.button')
             button.secondary.xl(v-if='intro === 2' @click='handleNext' v-html='data.select2.button')
             button.secondary.xl(v-if='intro === 3' @click='handleNext' v-html='data.intro1.button')
-            button.secondary(v-if='intro === 1' @click='handleNext(2)' v-html='data.select1.button2')
+            button.secondary(v-if='intro === 1' @click='goForm(2)' v-html='data.select1.button2')
             button.secondary.xl.disabled(v-if='intro === 2' @click='handleNext' v-html='data.select2.button2')
 </template>
 
@@ -23,7 +24,7 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters({ data: 'introData' }), ...mapState(['intro', 'modalSize']),
+        ...mapGetters({ data: 'introData' }), ...mapState(['intro', 'modalSize', 'form']),
     },
     mounted() {
         this.$store.commit('preloadImages',
@@ -41,6 +42,9 @@ export default {
         handleNext(val) {
             this.intro < 3 ? this.$store.commit('handleIntro') : this.$store.commit('handleView')
             this.intro === 2 && val && this.$store.commit('handlePlayers', val)
+        },
+      goForm(val) {
+           this.$store.dispatch('setPlayersAndForm', val)
         }
     },
 }
@@ -75,6 +79,11 @@ export default {
         h1
             font-size: 2.25rem
             font-weight: 700
+        &.form
+          justify-content: flex-start
+          margin-top: -3.2rem
+          margin-bottom: 2rem
+
     section
         text-align: left
         font-size: 1.35rem

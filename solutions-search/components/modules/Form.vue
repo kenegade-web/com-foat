@@ -1,6 +1,6 @@
 <template lang='pug'>
 .form-module
-  .form.text-left
+  .form.mx-auto.text-left
     p
       label(for='display_name')
         span *
@@ -10,14 +10,14 @@
         span *
         | Comcast Employee Email
       input(type='email' v-model='entry.email')
-      span.text-sm.float-left.pl-3.pb-3.text-gray-600 Work email only, please
+      span.text-sm.float-left.pl-3.pb-3 Work email only, please
       p.text-sm.float-left.pl-3.pb-3.text-red-600.w-full(v-if="this.errors.length") Please correct the following error(s):
         ul
           li(v-for="error in errors") {{ error }}
     //- .response(v-else)
     //-     img.max-h-64.mx-auto.pb-2(:src='data.image')
     //-     p.form-response(v-html='formResponse')
-  footer
+  footer.pb-24.text-center.mt-8
     button.primary(@click='checkForm') Submit
       //- button.secondary(@click='handleView("leaderboard")') LEADERBOARD
 </template>
@@ -26,19 +26,20 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
   computed: {
-    ...mapGetters({ data: 'formData' }), ...mapState(['view', 'formResponse', 'time', 'timeRaw']),
+     ...mapState(['view', 'formResponse', 'time', 'timeRaw']),
   },
   data() {
     return {
       errors: [],
       entry: {
-        display_name: '',
-        email: '',
+        display_name: 'Ken',
+        email: 'kenegade@gmail.com',
       }
     }
   },
   methods: {
     checkForm(e) {
+
       this.errors = [];
 
       if (!this.entry.display_name) {
@@ -51,6 +52,7 @@ export default {
       }
 
       if (!this.errors.length) {
+              console.log('monkeys2!')
         this.$store.commit('setUser', this.entry)
       }
 
@@ -71,6 +73,7 @@ export default {
     position: relative
     width: 100%
     z-index: 1
+    // height: 66%
     .form
         display: flex
         flex-flow: column
@@ -79,19 +82,20 @@ export default {
         max-width: 80%
         input, label
             display: flex
-            font-size: 70%
+            font-size: 85%
             font-weight: 500
             text-align: left
             padding: 0.5rem
             font-weight: 600
             span
-                font-size: 90%
+                // font-size: 100%
                 text-align: left
         label
-          margin-top: 7%
+            margin-top: 7%
         input
+            color: black
             border-radius: 10px
-            padding: 0.5rem .5rem 0rem 1rem
+            padding: 1rem 1rem 1rem 1rem
             margin-bottom: .5em
             border: 1px solid #d7d7d7
             width: 100%
@@ -102,7 +106,7 @@ export default {
         button
             margin: 2rem auto
 footer
-    width: 90%
+    width: 100%
     button
       padding: 0.75rem 0.25rem 0.45rem 0.25rem
       height: 60px
@@ -132,7 +136,7 @@ footer
           width: 100%
           text-align: right
           button
-            max-width: 350px 
+            max-width: 350px
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .form-module
       .form

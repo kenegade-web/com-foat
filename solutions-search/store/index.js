@@ -17,6 +17,8 @@ export const state = () => ({
     matchRight: [0],
     pickRight: [0],
     firstMatch: 0,
+    form: false,
+    formResponse: '',
     prevMatch: 0,
     wonPhone: false,
     wonMatch: false,
@@ -29,9 +31,7 @@ export const state = () => ({
     freeze: false,
     leaderboard: [],
     boardScroll: false,
-    formResponse: '',
     showLeaderboard: false,
-    showForm: true,
     time: '',
     timeRaw: '',
     timerGo: false,
@@ -70,7 +70,7 @@ export const state = () => ({
         time: '00:00:03',
         timeRaw: '0202020'
     },
-    axiosLink: 'http://127.0.0.1:8000',
+    axiosLink: 'http://api.monkeys.test',
     // axiosLink: 'https://game-api.xcentercentral.com'
     // axiosLink: 'https://games.renegadecommunications.com/game-api/public',
 })
@@ -109,8 +109,8 @@ export const mutations = {
     },
 
     handlePlayers(state, val) {
-        console.log(val)
-        state.players = val
+      console.log(val)
+      state.players = val
     },
 
     handleCurrent(state, val) {
@@ -157,7 +157,7 @@ export const mutations = {
     },
 
     handlePick(state, val) {
-        state.pickRight.includes(+val.currentTarget.dataset.pick) 
+        state.pickRight.includes(+val.currentTarget.dataset.pick)
             ? (state.pickRight.splice(state.pickRight.indexOf(+val.currentTarget.dataset.pick), 1))
             : state.pickRight = [+val.currentTarget.dataset.pick, ...state.pickRight]
 
@@ -167,7 +167,7 @@ export const mutations = {
     handlePhone(state, val) {
         val ? state.wrongPhone = true : state.wonPhone = true
     },
-    
+
     preloadImages(state, val) {
         let dir = process.env.NODE_ENV === "production" ? '/solutions-search/game/img/' : '/img/'
         let imgs = []
@@ -180,6 +180,9 @@ export const mutations = {
         // state.entry.timeRaw = payload
     },
 
+    showForm(state) {
+        state.form = true
+    },
     stopTimer(state) {
         state.timeStopped = true
         state.result = 'lose',
@@ -209,13 +212,14 @@ export const mutations = {
     },
     setUser(state, payload) {
         state.entry.display_name = payload.display_name
-        state.entry.email = payload.email
-        state.showForm = false
+      state.entry.email = payload.email
+      this.dispatch('postScore', state.entry)
+        // state.form = false
     },
-    handleForm(state, payload) {
-        state.entry.display_name = payload.display_name
-        state.entry.email = payload.email
-    },
+    // handleForm(state, payload) {
+    //     state.entry.display_name = payload.display_name
+    //     state.entry.email = payload.email
+    // },
     handleFormResponse(state, val) {
         val === 'success' ?
             state.formResponse = state.data.form.formResponse :
@@ -241,6 +245,12 @@ export const mutations = {
 
 }
 export const actions = {
+
+    setPlayersAndForm({ commit }, val) {
+      commit('handlePlayers', val)
+      commit('showForm', true)
+    },
+
     pushData: ({ commit }) => {
         commit('GA_DATAPUSH')
     },

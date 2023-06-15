@@ -1,8 +1,8 @@
 <template lang='pug'>
 .main-screen(:class='view')
     section
-        ModulesIntro(v-if='intro')
         ModulesGame(v-if='view === "game"')
+        ModulesIntro(v-if='intro')
         ModulesOutro(v-if='outro')
     footer
         ModulesDock
@@ -18,7 +18,7 @@ import { animations } from '../assets/gsap'
 export default {
     middleware: ['password-protect'],
     mixins: [animations],
-    computed: { ...mapGetters({}), ...mapState(['view', 'intro', 'outro', 'animate']) },
+    computed: { ...mapGetters({}), ...mapState(['view', 'intro', 'outro',  'animate']) },
     watch: {
         // gsap watcher
         animate(val) {
