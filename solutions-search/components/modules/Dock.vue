@@ -47,15 +47,31 @@ export default {
     border-top: 4px solid $cb-black
     box-shadow: 0 -10px 100px rgb(0 0 0 / 20%)
     z-index: 200
+    &:before
+        content: 'Solutions Tracker'
+        @include flex-center
+        position: absolute
+        color: white
+        font-size: 1.2rem
+        padding-top: 0.35rem
+        width: 19%
+        min-width: 250px
+        text-transform: uppercase
+        background: $cb-secondary
+        outline: 4px solid $cb-black
+        border-radius: 12px 12px 0 0
+        top: -44px
+        left: 2px
+        height: 40px
     .timer
         @include flex-center
         @include x-font-bold
         align-self: stretch
         width: 19%
         min-width: 250px
-        padding-top: 0.25rem
+        padding-top: 0.5rem
         background: $cb-primary
-        font-size: 2.35vw
+        font-size: 2.65vw
         color: white
         border-bottom: 4px solid $cb-black
         border-left: 4px solid $cb-black

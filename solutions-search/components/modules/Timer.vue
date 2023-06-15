@@ -94,19 +94,18 @@ export default {
       justify-content: center
       width: 18vw
       .time
-        margin-left: 5px
         span
           display: inline-flex
           position: relative
-          width: 3.65vw
+          width: 4vw
           &:after
             content: ':'
             position: absolute
             top: -0.2vw
-            left: 3.25vw
+            left: 3.65vw
           &:last-child:after
             display: none
     &.last
       span
-          color: $x-red
+          color: $x-red !important
 </style>
