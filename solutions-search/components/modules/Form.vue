@@ -52,7 +52,6 @@ export default {
       }
 
       if (!this.errors.length) {
-              console.log('monkeys2!')
         this.$store.commit('setUser', this.entry)
       }
 

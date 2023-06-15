@@ -13,7 +13,7 @@ class VerifyCsrfToken extends Middleware
      */
     protected $except = [
         //
-        'https://training.cutlersalon.com',
+        '/event-leaderboard',
         'http://localhost:3000',
         'https://games.renegadecommunications.com',
         'http://localhost:8000'

@@ -15,11 +15,14 @@ return [
     |
     */
 
-    'paths' => ['/cutler','game-api/public/event-leaderboard', 'game-api/public/event-leaderboard/*','/game-api/public/*','api/*', 'game-api/public/sanctum/csrf-cookie', '/game-api/public/leaderboard', '/leaderboard','/holiday-leaderboard', '/token','/game-api/public/cutler'],
+    'paths' => ['api/*', '/sanctum/csrf-cookie', '/game-api/public/leaderboard','/event-leaderboard','/event-leaderboard/*', '/event-leaderboard/solutions-sleuth', 'token'],
 
-    'allowed_methods' => ['GET', 'POST','OPTIONS'],
+    'allowed_methods' => ['*'],
 
-    'allowed_origins' => [],
+    // 'allowed_origins' => ['https://games.xcentercentral.com'],
+    'allowed_origins' => explode(',', env('FRONTEND_URLS')),
+
+    'allowed_origins_patterns' => [],
 
     'allowed_headers' => ['*'],
 
@@ -27,6 +30,6 @@ return [
 
     'max_age' => 0,
 
-    'supports_credentials' => false,
+    'supports_credentials' => true,
 
 ];

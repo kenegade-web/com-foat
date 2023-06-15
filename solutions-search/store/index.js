@@ -47,16 +47,16 @@ export const state = () => ({
     },
     gaStart: {
         event: "GameStart",
-        gameId: "Solutions Sleuth"
+        gameId: "Solutions Search"
     },
     gaResult: {
         event: "GameEnd",
-        gameId: "Solutions Sleuth",
+        gameId: "Solutions Search",
         numCorrect: "",
         winLose: 0
     },
     entry: {
-        event_id: 'solutions_sleuth',
+        event_id: 'solutions-search',
         display_name: '',
         email: '',
         score: 0,
