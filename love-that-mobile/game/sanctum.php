@@ -13,8 +13,7 @@ return [
     |
     */
 
-    'stateful' => explode(',', env('SANCTUM_STATEFUL_DOMAINS',
-        'localhost,localhost:3000,127.0.0.1, localhost:8000,127.0.0.1:8000,::1,games.renegadecommunications.com,training-api.cutlersalon.com,sknowballfight.renegadecommunications.com')),
+    'stateful' => explode(',', env('SANCTUM_STATEFUL_DOMAINS', 'localhost, localhost:3000, 127.0.0.1, localhost:8000, 127.0.0.1:8000,games.xcentercentral.com, ::1')),
 
     /*
     |--------------------------------------------------------------------------

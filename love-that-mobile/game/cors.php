@@ -15,21 +15,21 @@ return [
     |
     */
 
-    'paths' => ['api/*', '/sanctum/csrf-cookie', '/game-api/public/leaderboard','/event-leaderboard','/event-leaderboard/*', '/event-leaderboard/solutions-sleuth', 'token'],
+    'paths' => ['sanctum/csrf-cookie'],
 
-    'allowed_methods' => ['*'],
+     'allowed_methods' => ['OPTIONS', 'GET'],
 
-    // 'allowed_origins' => ['https://games.xcentercentral.com'],
-    'allowed_origins' => explode(',', env('FRONTEND_URLS')),
+     'allowed_origins' => ['https://games.xcentercentral.com'],
+    // 'allowed_origins' => explode(',', env('FRONTEND_URLS')),
 
-    'allowed_origins_patterns' => [],
+     'allowed_origins_patterns' => ['/https?:\/\/games\.xcentercentral\.com\/?\z/'],
 
-    'allowed_headers' => ['*'],
+    // 'allowed_headers' => ['*'],
 
-    'exposed_headers' => ['*'],
+    // 'exposed_headers' => ['*'],
 
-    'max_age' => 0,
+    // 'max_age' => 0,
 
-    'supports_credentials' => true,
+    // 'supports_credentials' => true,
 
 ];
