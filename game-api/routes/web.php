@@ -24,7 +24,8 @@ Route::post('/tokens/create', function (Request $request) {
     return ['token' => $token->plainTextToken];
 });
 
-
+Route::get('event-leaderboard', [EventEntryController::class, 'index']);
+Route::post('event-leaderboard', [EventEntryController::class, 'store']);
 Route::get('/', function (){
     return view('welcome');
 });
