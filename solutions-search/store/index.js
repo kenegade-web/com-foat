@@ -183,10 +183,10 @@ export const mutations = {
         this.commit('timerFirstGo')
         // state.entry.timeRaw = payload
     },
-
-    showForm(state) {
-        state.form = true
+    handleForm(state) {
+        state.form = !state.form
     },
+
     stopTimer(state) {
         state.timeStopped = true
         state.result = 'lose',
@@ -269,8 +269,8 @@ export const actions = {
 
               this.$axios.post(state.axiosLink + '/event-leaderboard/'+ state.entry.event_id, payload)
               .then(res => {
-                  commit('handleFormResponse', 'success')
-                  commit('setLeaderboard', res.data)
+                  commit('handleForm')
+                //   commit('setLeaderboard', res.data)
               }).catch(err => {
                   console.log(err)
                   commit('handleFormResponse', 'fail')

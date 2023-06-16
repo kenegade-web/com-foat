@@ -45,23 +45,22 @@ class EventEntryController extends Controller
     public function store(Request $request)
     {
         //
-		dd($request);
-        $entry = EventEntry::where('email', $request->input()['payload']['email'])->first();
+        $entry = EventEntry::where('email', $request->input('email'))->first();
+        // dd($entry->display_name);
         if(isset($entry)){
-			$entry->first_name = $request->input()['payload']['display_name'];
-			$entry->score = $request->input()['payload']['score'];
-			$entry->time = $request->input()['payload']['time'];
-			$entry->timeraw = $request->input()['payload']['timeraw'];
+            $entry->display_name = $request->input('display_name');
+			$entry->score = $request->input('score');
+			$entry->time = $request->input('time');
+			$entry->timeraw = $request->input('timeraw');
             $entry->save();
         } else {
             $entry = EventEntry::create(
-                $request->input()['payload']
+                $request->input()
             );
         }
 
-        $results = EventEntry::orderBy(['score', 'timeraw'], 'desc')->get();
-
-        return $results;
+        $results = EventEntry::orderBy('score', 'desc')->orderBy('timeraw', 'desc')->get();
+        return response('success', 200);
     }
 
     /**
@@ -96,17 +95,17 @@ class EventEntryController extends Controller
     public function update(Request $request, EventEntry $EventEntry)
     {
         //
-		$entry = EventEntry::where('email', $request->input()['payload']['email'])->first();
+		$entry = EventEntry::where('email', $request->input('email'))->first();
         if(isset($entry)){
-			$entry->score = $request->input()['payload']['score'];
-            $entry->display_name = $request->input()['payload']['display_name'];
-			$entry->time = $request->input()['payload']['time'];
-			$entry->timeraw = $request->input()['payload']['timeraw'];
+			$entry->display_name = $request->input('display_name');
+			$entry->score = $request->input('score');
+			$entry->time = $request->input('time');
+			$entry->timeraw = $request->input('timeraw');
             $entry->save();
         } else {
 			// dd($request->input()['payload']);
             $entry = EventEntry::create(
-                $request->input()['payload']
+                $request->input()
             );
         }
         return EventEntry::all();
