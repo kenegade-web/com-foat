@@ -16,6 +16,9 @@ import { mapState, mapGetters } from 'vuex'
 import { animations } from '../assets/gsap'
 
 export default {
+  mounted() {
+      this.$store.dispatch('getCSRF')
+    },
     middleware: ['password-protect'],
     mixins: [animations],
     computed: { ...mapGetters({}), ...mapState(['view', 'intro', 'outro',  'animate']) },
