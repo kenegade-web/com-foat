@@ -269,7 +269,8 @@ export const actions = {
 
               this.$axios.post(state.axiosLink + '/event-leaderboard/'+ state.entry.event_id, payload)
               .then(res => {
-                  commit('handleForm', false)
+                commit('handleForm', false)
+                commit('handleIntro')
                 //   commit('setLeaderboard', res.data)
               }).catch(err => {
                   console.log(err)
