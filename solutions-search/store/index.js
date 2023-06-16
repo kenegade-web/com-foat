@@ -277,7 +277,7 @@ export const actions = {
               })
 
   },
-   getCSRF() {
+  getCSRF({ state }) {
         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
     }
 
