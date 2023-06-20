@@ -1,30 +1,30 @@
 <template lang='pug'>
-.intro-module(:class='`intro-${intro}`' :style='modalSize')
-    header(:class="{'form':form}")
+.intro-module(:class='[`intro-${intro}`, `room-${room}`]' :style='modalSize')
+    header(:class='{form}')
         h3 Comcast Business
         h1 Solutions Sleuth
     section
         ModulesForm(v-if='form')
         p(v-if='intro === 1 && !form' v-html='data.select1.copy')
         p(v-if='intro === 2' v-html='data.select2.copy')
-        p(v-if='intro === 3' v-html='data.intro1.copy')
+        p(v-if='intro === 3' v-html='data.intro.copy')
     footer(v-if='!form')
         p(v-if='intro === 1' v-html='data.select1.copy2')
         p(v-if='intro === 2' v-html='data.select2.copy2')
-        p(v-if='intro === 3' v-html='data.intro1.copy2')
+        p(v-if='intro === 3' v-html='data.intro.copy2')
         .buttons
             button.secondary(v-if='intro === 1' @click='goForm(1)' v-html='data.select1.button')
-            button.secondary.xl(v-if='intro === 2' @click='handleNext' v-html='data.select2.button')
-            button.secondary.xl(v-if='intro === 3' @click='handleNext' v-html='data.intro1.button')
+            button.secondary.xl(v-if='intro === 2' @click='handleNext(1)' v-html='data.select2.button')
+            button.secondary.xl(v-if='intro === 3' @click='handleNext' v-html='data.intro.button')
             button.secondary(v-if='intro === 1' @click='goForm(2)' v-html='data.select1.button2')
-            button.secondary.xl.disabled(v-if='intro === 2' @click='handleNext' v-html='data.select2.button2')
+            button.secondary.xl.disabled(v-if='intro === 2' @click='handleNext(2)' v-html='data.select2.button2')
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters({ data: 'introData' }), ...mapState(['intro', 'modalSize', 'form']),
+        ...mapGetters({ data: 'introData' }), ...mapState(['intro', 'modalSize', 'form', 'room']),
     },
     mounted() {
         this.$store.commit('preloadImages',
@@ -34,17 +34,17 @@ export default {
         intro(val) {
             if (val === 3) {
                 this.$store.commit('preloadImages',
-                    ['bg-room-1-backdrop-c.jpg', 'bg-room-1.jpg', 'task-1-image.jpg', 'task-2-image.jpg', 'task-3-image.jpg', 'task-4-image.jpg', 'task-5b-image.jpg', 'task-6-image.jpg', 'task-7-image.jpg', 'task-8-image.jpg', 'task-9-image.jpg', 'task-10-image.jpg', 'task-2b-image.jpg', 'task-5-image.jpg', 'task-6b-image.jpg', 'task-9b-image.jpg', 'task-9c-image.jpg', 'task-3-game.jpg'])
+                    ['bg-room-1-backdrop-c.jpg', 'bg-room-1.jpg', 'task-1-1-image.jpg', 'task-1-2-image.jpg', 'task-1-3-image.jpg', 'task-1-4-image.jpg', 'task-1-5b-image.jpg', 'task-1-6-image.jpg', 'task-1-7-image.jpg', 'task-1-8-image.jpg', 'task-1-9-image.jpg', 'task-1-10-image.jpg', 'task-1-2b-image.jpg', 'task-1-5-image.jpg', 'task-1-6b-image.jpg', 'task-1-9b-image.jpg', 'task-1-9c-image.jpg', 'task-1-3-game.jpg'])
             }
         }
     },
     methods: {
         handleNext(val) {
+            this.intro === 2 && val && this.$store.commit('handleRoom', val)
             this.intro < 3 ? this.$store.commit('handleIntro') : this.$store.commit('handleView')
-            this.intro === 2 && val && this.$store.commit('handlePlayers', val)
         },
-      goForm(val) {
-           this.$store.dispatch('setPlayersAndForm', val)
+        goForm(val) {
+            this.$store.dispatch('setPlayersAndForm', val)
         }
     },
 }
@@ -110,6 +110,14 @@ export default {
     &.intro-3
         .buttons
             justify-content: center
+    &.room-2
+        footer
+            p
+                font-size: 1.15rem
+                font-weight: 500
+                margin-bottom: 10px
+                margin-top: -5px
+
     .overlay
         position: fixed
         width: 100%

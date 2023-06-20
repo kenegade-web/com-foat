@@ -1,4 +1,4 @@
-svg#board, svg#phone-game, svg#pick-game
+svg#board, svg#phone-game, svg#pick-game, svg#map-intro, svg#map-game
     #areas
         & > g
             pointer-events: all
@@ -16,6 +16,30 @@ svg#board, svg#phone-game, svg#pick-game
                     stroke: $cb-white
                     stroke-width: 4px
                     fill-opacity: 0.25
+svg#map-intro
+    #areas
+        & > g
+            .item-stroke
+                filter: blur(8px)
+            &:hover, &.active
+                .item-stroke
+                    fill-opacity: 1
+                .item-fill
+                    fill-opacity: 0.35
+svg#map-game
+    #areas
+        & > g
+            .item-stroke
+                filter: blur(8px)
+                fill: $cb-secondary
+            .item-fill
+                fill: $cb-secondary
+            &:hover, &.active
+                .item-stroke
+                    fill-opacity: 1
+                .item-fill
+                    fill-opacity: 0.35
+                    stroke: $cb-secondary
 svg#pick-game
     #areas
         & > g
@@ -26,7 +50,6 @@ svg#pick-game
             &:hover, &.active
                 .item-fill
                     stroke: $cb-secondary
-
 svg#phone-game
     #areas
         & > g

@@ -1,9 +1,9 @@
 <template lang='pug'>
 .main-screen(:class='view')
     section
-        ModulesGame(v-if='view === "game"')
-        ModulesIntro(v-if='intro')
-        ModulesOutro(v-if='outro')
+        Game(v-if='view === "game"')
+        Intro(v-if='intro')
+        Outro(v-if='outro')
     footer
         ModulesDock
         .logo
@@ -16,12 +16,12 @@ import { mapState, mapGetters } from 'vuex'
 import { animations } from '../assets/gsap'
 
 export default {
-  mounted() {
-      this.$store.dispatch('getCSRF')
+    mounted() {
+        this.$store.dispatch('getCSRF')
     },
     middleware: ['password-protect'],
     mixins: [animations],
-    computed: { ...mapGetters({}), ...mapState(['view', 'intro', 'outro',  'animate']) },
+    computed: { ...mapGetters({}), ...mapState(['view', 'intro', 'outro', 'animate']) },
     watch: {
         // gsap watcher
         animate(val) {

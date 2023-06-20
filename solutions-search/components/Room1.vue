@@ -1,6 +1,6 @@
 <template lang='pug'>
 .modal-module(:class='[`current-${current}`, {outro}, {"step-2": complete[1]}, {"step-3": complete[7] }]' :style='modalSize')
-    include ../../assets/pug/index
+    include ../assets/pug/index
     //- CURRENT  1-smartbaord 2-computer 3-fax 4-phone 5-keyboard 6-light 7-paper 8-garbage 9-postit 10-poster
     //- COMPLETE 1-wifi 2-speed 3-asecurity 4-mobile 5-support 6-connection 7-paper
     header
@@ -101,7 +101,6 @@ export default {
     watch: {
         wonPick(val) {
             this.$store.commit('handleComplete', 'correct')
-            // val && setTimeout(() => this.$store.commit('handleModal'), 1500)
         }
     },
     methods: {

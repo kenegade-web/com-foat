@@ -1,5 +1,5 @@
 <template lang="pug">
-.timer(:class='{last: lastMinute}')
+.timer(:class='{red: lastMinute, blink: lastSecond}')
   span(v-if='timeStopped')
     p.uppercase.time-title Times Up!
   span(v-else)
@@ -25,7 +25,7 @@ export default {
     }
   },
   computed: {
-    ...mapState(['timerGo', 'timeRestart', 'players', 'round', 'timeStopped', 'lastMinute'])
+    ...mapState(['timerGo', 'timeRestart', 'players', 'round', 'timeStopped', 'lastMinute', 'lastSecond'])
   },
   watch: {
     timerGo(val) {
@@ -61,6 +61,10 @@ export default {
 
       if (current >= (this.players === 1 ? 120000 : 240000)) {
         this.$store.commit('lastMinute')
+      }
+
+      if (current >= (this.players === 1 ? 150000 : 270000)) {
+        this.$store.commit('lastSecond')
       }
 
       if (current >= (this.players === 1 ? 180000 : 300000)) {
@@ -105,7 +109,10 @@ export default {
             left: 3.65vw
           &:last-child:after
             display: none
-    &.last
+    &.red
       span
-          color: $x-red !important
+          color: $x-red
+    &.blink
+      span
+        animation: blink 1s steps(5, start) infinite
 </style>

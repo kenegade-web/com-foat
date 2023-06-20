@@ -10,12 +10,15 @@ export const state = () => ({
     intro: 1,
     outro: false,
     carl: 0,
-    round: 1,
+    room: 1,
     players: 1,
     current: '',
     complete: [0,0,0,0,0,0,0],
     matchRight: [0],
     pickRight: [0],
+    kioskRight: [0],
+    officeRight: [0],
+    mapRight: [0],
     firstMatch: 0,
     form: false,
     formResponse: '',
@@ -23,8 +26,14 @@ export const state = () => ({
     wonPhone: false,
     wonMatch: false,
     wonPick: false,
+    wonKiosk: false,
+    wonOffice: false,
+    wonMap: false,
+    metaGameOpen: false,
     wrongPhone: false,
+    mapIntro: false,
     lastMinute: false,
+    lastSecond: false,
     result: '',
     boardSize: {},
     modalSize: {},
@@ -72,15 +81,18 @@ export const state = () => ({
         timeRaw: '0202020'
     },
     // axiosLink: 'http://api.monkeys.test',
-    axiosLink: 'https://game-api.xcentercentral.com'
+    // axiosLink: 'https://game-api.xcentercentral.com'
     // axiosLink: 'https://games.renegadecommunications.com/game-api/public',
 })
 
 export const getters = {
-    tasks: state => state.data.tasks,
-    taskData: state => state.data.questions['round-'+state.round],
-    introData: state => state.data.intro,
+    tasks: state => state.data.tasks[`room${state.room}`],
+    taskData: state => state.data.questions[`room${state.room}`],
+    introData: state => state.data.intro[`room${state.room}`],
     outroData: state => state.data.results,
+    modalData: state => state.room === 1 
+        ? ['smartboard', 'computer', 'fax', 'phone', 'keyboard', 'light', 'printer', 'trash', 'postit', 'poster']
+        : ['kiosk', 'tv', 'table', 'sign', 'desk', 'light', 'pillow']
 }
 
 export const mutations = {
@@ -109,6 +121,18 @@ export const mutations = {
         state.intro++
     },
 
+    handleRoom(state, val) {
+        state.room = val
+    },
+
+    handleTV(state) {
+        state.complete[1] = 1
+    },
+
+    handleMetaGame(state) {
+        state.metaGameOpen = !state.metaGameOpen
+    },
+
     handlePlayers(state, val) {
       console.log(val)
       state.players = val
@@ -121,15 +145,25 @@ export const mutations = {
     },
 
     handleComplete(state, val) {
-        state.current === 1 && (state.complete[1] = 1)
-        state.current === 2 && val === 'correct' && (state.complete[2] = 1)
-        state.current === 3 && val === 'correct' && (state.complete[3] = 1)
-        state.current === 4 && val === 'correct' && (state.complete[4] = 1)
-        state.current === 5 && state.complete[1] && (state.complete[5] = 1)
-        state.current === 6 && (state.complete[6] = 1)
-        state.current === 7 && (state.complete[7] = 1)
-        state.current === 9 && state.carl < 3 && state.modal && state.carl++
-        state.complete.length === 8 && state.complete.reduceRight((a, b) => a + b) === 7 && setTimeout(() => this.commit('handleEnd'), 1500)
+        if(state.room === 1) {
+            state.current === 1 && (state.complete[1] = 1)
+            state.current === 2 && val === 'correct' && (state.complete[2] = 1)
+            state.current === 3 && val === 'correct' && (state.complete[3] = 1)
+            state.current === 4 && val === 'correct' && (state.complete[4] = 1)
+            state.current === 5 && state.complete[1] && (state.complete[5] = 1)
+            state.current === 6 && (state.complete[6] = 1)
+            state.current === 7 && (state.complete[7] = 1)
+            state.current === 9 && state.carl < 3 && state.modal && state.carl++
+            state.complete.length === 8 && state.complete.reduceRight((a, b) => a + b) === 7 && setTimeout(() => this.commit('handleEnd'), 1500)
+        }
+        if(state.room === 2) {
+            state.current === 1 && val === 'correct' && (state.complete[3] = 1)
+            state.current === 2 && state.complete[3] && (state.complete[1] = 1)
+            state.current === 3 && (state.complete[2] = 1)
+            state.current === 5 && val === 1 && (state.complete[5] = 1)
+            state.current === 5 && val === 2 && (state.complete[6] = 1)
+
+        }
     },
 
     setBoardSize(state, payload) {
@@ -150,6 +184,13 @@ export const mutations = {
             all.every(el => state.matchRight.includes(el)) && (state.wonMatch = true)
     },
 
+    handleOffice(state, val) {
+        !state.officeRight.includes(val) && (state.officeRight = [val, ...state.officeRight])
+
+        const all = [0,1,2]
+        all.every(el => state.officeRight.includes(el)) && state.officeRight.length === 3 && (state.wonOffice = true)
+    },
+
     handleEnd(state) {
         state.result = 'win'
         state.outro = true
@@ -168,6 +209,46 @@ export const mutations = {
         val ? state.wrongPhone = true : state.wonPhone = true
     },
 
+    setKiosk(state) {
+        state.wonKiosk = true
+    },
+
+    setMap(state) {
+        state.wonMap = true
+    },
+
+    setMapIntro(state) {
+        !state.mapIntro && (state.mapIntro = true)
+    },
+
+    handleKiosk(state, val) {
+        state.kioskRight.includes(+val.currentTarget.dataset.pick)
+            ? (state.kioskRight.splice(state.kioskRight.indexOf(+val.currentTarget.dataset.pick), 1))
+            : state.kioskRight = [+val.currentTarget.dataset.pick, ...state.kioskRight]
+
+            const active = document.querySelectorAll('#pick.active')
+            const all = [0,1,2,3]
+            all.every(el => state.kioskRight.includes(el)) && state.kioskRight.length === 4 && (
+                active.forEach((el) => el.classList.add('right')),
+                this.commit('handleFreeze', { val: true, time: 1500 }),
+                setTimeout(() => this.commit('setKiosk'), 1500)
+                )
+    },
+
+    handleMap(state, val) {
+        state.mapRight.includes(+val.currentTarget.dataset.pick)
+            ? (state.kioskRight.splice(state.mapRight.indexOf(+val.currentTarget.dataset.pick), 1))
+            : state.mapRight = [+val.currentTarget.dataset.pick, ...state.mapRight]
+
+            const active = document.querySelectorAll('#map-game #areas g.active')
+            const all = [0,2,3,6,9]
+            all.every(el => state.mapRight.includes(el)) && state.mapRight.length === 5 && (
+                active.forEach((el) => el.classList.add('right')),
+                this.commit('handleFreeze', { val: true, time: 1500 }),
+                setTimeout(() => this.commit('setMap'), 1500)
+                )
+    },
+
     preloadImages(state, val) {
         let dir = process.env.NODE_ENV === "production" ? '/solutions-search/game/img/' : '/img/'
         let imgs = []
@@ -179,6 +260,9 @@ export const mutations = {
         state.lastMinute = true
     },
 
+    lastSecond(state) {
+        state.lastSecond = true
+    },
     handleTimer(state) {
         this.commit('timerFirstGo')
         // state.entry.timeRaw = payload
@@ -197,7 +281,9 @@ export const mutations = {
     timerFirstGo(state) {
         state.timerGo = !state.timerGo, state.started = true
     },
-
+    setFreeze(state, val) {
+        state.freeze = val
+    },
     handleFreeze(state, { val, time }) {
         state.freeze = val
         setTimeout(() => this.commit('setFreeze', !val), time)
@@ -216,8 +302,8 @@ export const mutations = {
     },
     setUser(state, payload) {
         state.entry.display_name = payload.display_name
-      state.entry.email = payload.email
-      this.dispatch('postScore', state.entry)
+        state.entry.email = payload.email
+        this.dispatch('postScore', state.entry)
         // state.form = false
     },
     // handleForm(state, payload) {

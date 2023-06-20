@@ -26,41 +26,45 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
   computed: {
-     ...mapState(['view', 'formResponse', 'time', 'timeRaw']),
+    ...mapState(['view', 'formResponse', 'time', 'timeRaw']),
   },
   data() {
     return {
       errors: [],
       entry: {
-        display_name: '',
-        email: '',
+        display_name: 'test',
+        email: 'test@testerson.com',
       }
     }
   },
   methods: {
-    checkForm(e) {
-
-      this.errors = [];
-
-      if (!this.entry.display_name) {
-        this.errors.push("Name required.");
-      }
-      if (!this.entry.email) {
-        this.errors.push('Valid Comcast email required.');
-      } else if (!this.validEmail(this.entry.email)) {
-        this.errors.push('Valid Comcast email required.');
-      }
-
-      if (!this.errors.length) {
-        this.$store.commit('setUser', this.entry)
-      }
-
-      e.preventDefault();
+    checkForm() {
+      this.$store.commit('handleForm', false)
+      this.$store.commit('handleIntro')
     },
-    validEmail() {
-      var re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-      return re.test(this.entry.email);
-    },
+    // checkForm(e) {
+
+    //   this.errors = [];
+
+    //   if (!this.entry.display_name) {
+    //     this.errors.push("Name required.");
+    //   }
+    //   if (!this.entry.email) {
+    //     this.errors.push('Valid Comcast email required.');
+    //   } else if (!this.validEmail(this.entry.email)) {
+    //     this.errors.push('Valid Comcast email required.');
+    //   }
+
+    //   if (!this.errors.length) {
+    //     this.$store.commit('setUser', this.entry)
+    //   }
+
+    //   e.preventDefault();
+    // },
+    // validEmail() {
+    //   var re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+    //   return re.test(this.entry.email);
+    // },
   }
 }
 </script>

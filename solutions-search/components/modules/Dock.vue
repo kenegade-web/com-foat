@@ -12,27 +12,63 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters(['tasks']), ...mapState(['dock', 'complete', 'modal', 'wonPhone', 'wonPick', 'wonMatch'])
+        ...mapGetters(['tasks']), ...mapState(['dock', 'room', 'current', 'complete', 'modal', 'wonPhone', 'wonPick', 'wonMatch', 'wonKiosk', 'wonMap', 'officeRight'])
     },
     watch: {
-        modal() {
-            // idk / force update
+        // idk / force update
+        // hacky hack hack
+        // maybe use $el instead of document
+        modal(val) {
             this.$store.commit('handleComplete')
+            if (val) {
+                setTimeout(() => {
+                    this.$store.commit('handleComplete')
+                }, 500)
+            } else {
+                this.$store.commit('handleComplete')
+            }
+            if (this.room === 2) {
+                setTimeout(() => {
+                    if (this.current === 2 && this.complete[1]) {
+                        const check = document.querySelector('.task-list .item:nth-child(1) .check')
+                        check.classList.add('complete')
+                    }
+                    if (this.current === 3 && this.complete[2]) {
+                        const check = document.querySelector('.task-list .item:nth-child(2) .check')
+                        check.classList.add('complete')
+                    }
+                }, 500)
+            }
+        },
+        officeRight() {
+            if (this.current === 5 && this.complete[5]) {
+                const check = document.querySelector('.task-list .item:nth-child(5) .check')
+                check.classList.add('complete')
+            }
+            if (this.current === 5 && this.complete[6]) {
+                const check = document.querySelector('.task-list .item:nth-child(6) .check')
+                check.classList.add('complete')
+            }
         },
         wonPhone() {
-            // hack
-            const checkPhone = document.querySelector('.task-list .item:nth-child(4) .check')
-            checkPhone.classList.add('complete')
+            const check = document.querySelector('.task-list .item:nth-child(4) .check')
+            check.classList.add('complete')
         },
         wonMatch() {
-            // hack
-            const checkMatch = document.querySelector('.task-list .item:nth-child(2) .check')
-            checkMatch.classList.add('complete')
+            const check = document.querySelector('.task-list .item:nth-child(2) .check')
+            check.classList.add('complete')
         },
         wonPick() {
-            // hack
-            const checkPick = document.querySelector('.task-list .item:nth-child(3) .check')
-            checkPick.classList.add('complete')
+            const check = document.querySelector('.task-list .item:nth-child(3) .check')
+            check.classList.add('complete')
+        },
+        wonKiosk() {
+            const check = document.querySelector('.task-list .item:nth-child(3) .check')
+            check.classList.add('complete')
+        },
+        wonMap() {
+            const check = document.querySelector('.task-list .item:nth-child(4) .check')
+            check.classList.add('complete')
         }
     },
 }

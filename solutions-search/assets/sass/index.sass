@@ -110,6 +110,10 @@ $x-purple: #683eff
         background: $mtm-primary
         border-color: $mtm-dark
 
+@keyframes blink
+    to
+        visibility: hidden
+
 // button
 button
     width: 100%
@@ -152,7 +156,6 @@ button
             color: darken($cb-primary, 3%)
     &.correct
         animation: correct ease-in-out 0.65s 3
-
     &.incorrect
         animation: incorrect ease-in-out 0.65s 3
     &.disabled
