@@ -39,7 +39,8 @@ export default {
                     g.style.pointerEvents = 'auto'
                 )),
                     all.every(el => this.mapRight.includes(el)) && this.mapRight.length === 5 && (
-                        this.$store.commit('setMap')
+                        this.$store.commit('setMap'),
+                        this.$store.commit('handleComplete')
                     )
                 )
         },
@@ -74,6 +75,8 @@ export default {
     position: relative
     width: 100%
     margin-top: -33px
+    img
+        margin-top: 25px
     .overlay
         @include flex-center-fill
         position: absolute
@@ -106,6 +109,7 @@ export default {
         width: 100%
         height: 100%
         font-size: 1.5rem
+        padding: 0.5rem 1.5rem
         font-weight: 600
         color: $cb-primary
         background: $cb-white

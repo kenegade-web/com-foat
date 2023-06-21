@@ -6,14 +6,16 @@
     .game-board(v-if='room === 1' :class='{intro: !intro, outro: outro }')
         .over(v-if='complete[6]' :style='boardSize')
         +room1
-    .game-board(v-if='room === 2' :class='{intro: !intro, outro: outro }')
+    .game-board(v-if='room === 2 && !isOffice' :class='{intro: !intro, outro: outro }')
         +room2
+    .game-board(v-if='room === 2 && isOffice' :class='{intro: !intro, outro: outro }')
+        +room3
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ items: 'modalData' }), ...mapState(['room', 'modal', 'intro', 'outro', 'dock', 'complete', 'boardSize', 'freeze']) },
+    computed: { ...mapGetters({ items: 'modalData' }), ...mapState(['room', 'modal', 'intro', 'outro', 'dock', 'complete', 'boardSize', 'isOffice', 'freeze']) },
     mounted() {
         this.getSize()
         this.handleClicks(this.items)
@@ -23,6 +25,13 @@ export default {
     watch: {
         room(val) {
             if (val === 2) {
+                this.$nextTick(() => {
+                    this.handleClicks(this.items)
+                })
+            }
+        },
+        isOffice(val) {
+            if (val) {
                 this.$nextTick(() => {
                     this.handleClicks(this.items)
                 })
@@ -47,7 +56,9 @@ export default {
                 document.querySelector(`#${item}`).addEventListener('click', () => {
                     console.log(id + 1)
                     console.log(item)
-                    this.$store.commit('handleCurrent', id + 1)
+                    this.room === 2 && this.isOffice
+                        ? this.$store.commit('handleCurrent', id + 8)
+                        : this.$store.commit('handleCurrent', id + 1)
 
 
                     if (this.room === 1) {

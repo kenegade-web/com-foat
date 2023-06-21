@@ -172,7 +172,7 @@ export default {
             color: $cb-primary
             background: white
     footer
-        padding: 0.75rem 0rem 0.75rem 0rem
+        padding: 0.75rem 0.25rem 0.75rem 0.25rem
         flex-flow: column
         button
             min-width: 250px

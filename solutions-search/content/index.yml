@@ -164,14 +164,8 @@ questions:
     - title: Hotel Office
       image: task-2-5-game.jpg
       alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring the Stemper Suites International. Find the kiosk.
-      text: You’ve entered the office. Search for more Comcast Business Solutions.
-      game:
-        copy: "Comcast Business Data Network Solutions help employees stay reliably connected with speeds up to:"
-        options:
-          - A. 10 Gbps
-          - B. 20 Gbps
-          - C. 50 Gbps
-          - D. 100 Gbps
+      text: Enter the office to search for more Comcast Business Solutions.
+      button: Enter The Office
       response: ALL THAT DATA & MORE<span style="display:block;height:10px"></span>Comcast Business reliably handles all that data, plus a lot more, including network traffic from thousands of guests.
       response2: You’re doing great. Don’t stop now.
     - title: Light
@@ -180,14 +174,47 @@ questions:
     - title: Pillow
       image: task-2-7-image.jpg
       text: Sure it’s soft, but that’s not the kind of software that’s protected by Comcast Business.
+    - title: Unified Communications
+      image: task-2-8-image.jpg
+      text: Today’s hotels require coordination between teams communicating via email, text, instant message, or voice. Comcast Business UCaaS solutions enhance collaboration and productivity at all touchpoints.
+    - title: "SD-WAN"
+      title2: 'SD-WAN<br><span style="font-size: 75%">(Software Defined — Wide Area Networking)</span>'
+      image: task-2-9-image.jpg
+      text: Companies depend on fast, reliable, and secure networks. Comcast Business’ range of SD-WAN secure networking solutions delivers greater resilience and business continuity without having to worry about losing connection.
+      game:
+        copy: "Comcast Business Data Network Solutions help employees stay reliably connected with speeds up to:"
+        options:
+          - A. 10 Gbps
+          - B. 20 Gbps
+          - C. 50 Gbps
+          - D. 100 Gbps
+      response: 100% RIGHT<span style="display:block;height:10px"></span>You got it. Now keep it up.
+    - title: Postit Notes
+      image: task-2-10a-image.jpg
+      image2: task-2-10b-image.jpg
+      image3: task-2-10c-image.jpg
+    - title: Table Tent
+      image: task-2-11-image.jpg
 results:
-  win:
-    title: Stellar Sleuthing!
-    copy: You found all the solutions at Sketch-Model-Build graphic design. But that’s not everything. You can explore even more small business solutions at <a href='comcastbusiness.com'>ComcastBusiness.com</a>.<span style="display:block;height:10px"></span>Now visit our other location — Stemper Suites International or see how your time compares to other players on the Solutions Sleuth leaderboard.
-    button: GO TO  Stemper Suites<br>International
-    button2: VISIT THE SOLUTIONS<br>SLEUTH LEADERBOARD
-  lose:
-    title: You Ran Out of Time!
-    copy: Good try, but you didn’t find ALL the solutions in time. Visit <a href='comcastbusiness.com'>ComcastBusiness.com</a> to brush up on your CB knowledge. Then play again to see if you can discover all 6 solutions at Sketch-Model-Build.<span style="display:block;height:10px"></span>You can also visit our other location –  Stemper Suites International Hotel to explore Mid-Market and Enterprise level business solutions.
-    button: PLAY AGAIN
-    button2: GO TO  Stemper Suites<br>International
+  room1:
+    win:
+      title: Stellar Sleuthing!
+      copy: You found all the solutions at Sketch-Model-Build graphic design. But that’s not everything. You can explore even more small business solutions at <a href='comcastbusiness.com'>ComcastBusiness.com</a>.<span style="display:block;height:10px"></span>Now visit our other location — Stemper Suites International or see how your time compares to other players on the Solutions Sleuth leaderboard.
+      button: GO TO Stemper Suites<br>International
+      button2: VISIT THE SOLUTIONS<br>SLEUTH LEADERBOARD
+    lose:
+      title: You Ran Out of Time!
+      copy: Good try, but you didn’t find ALL the solutions in time. Visit <a href='comcastbusiness.com'>ComcastBusiness.com</a> to brush up on your CB knowledge. Then play again to see if you can discover all 6 solutions at Sketch-Model-Build.<span style="display:block;height:10px"></span>You can also visit our other location –  Stemper Suites International Hotel to explore Mid-Market and Enterprise level business solutions.
+      button: PLAY AGAIN
+      button2: GO TO  Stemper Suites<br>International
+  room2:
+    win:
+      title: ENTERPRISING ACHIEVEMENT!
+      copy: You found all the solutions at the Stemper Suites International. But there’s a lot more to Comcast business. Find out even more at <a href='comcastbusiness.com/enterprise'>ComcastBusiness.com/Enterprise</a>.<span style="display:block;height:10px"></span>If you haven’t yet, be sure to visit our other location — Sketch-Model Build Graphic Design — or see how your time compares to other players on the Solutions Sleuth leaderboard.
+      button: GO TO Sketch-Model-Build<br>Graphic Design
+      button2: VISIT THE SOLUTIONS<br>SLEUTH LEADERBOARD
+    lose:
+      title: You Ran Out of Time!
+      copy: Comcast Business provides a lot of solutions, and it looks like you didn’t find them all in time. Visit <a href='comcastbusiness.com'>ComcastBusiness.com</a> to brush up on your CB knowledge. Then play again to see if you can discover all 6 solutions at the Stemper Suites International.<span style="display:block;height:10px"></span>You can also visit our other location – Sketch-Model-Build Graphic Design to explore Small to Medium size business solutions.
+      button: PLAY AGAIN
+      button2: GO TO Sketch-Model-Build<br>Graphic Design

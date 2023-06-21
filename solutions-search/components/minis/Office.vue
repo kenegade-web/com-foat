@@ -1,7 +1,6 @@
 <template lang='pug'>
 .office-mini 
     include ../../assets/pug/index
-    +officeGame
     //- template(v-if='wonOffice')
     //-     .result(v-html='data[current].response')
     template(v-if='metaGameOpen')
@@ -18,6 +17,8 @@ export default {
     },
     mounted() {
         this.handleItemClick()
+        this.$store.commit('preloadImages',
+            ['bg-room-3-backdrop.jpg'])
     },
     watch: {
         wonOffice(val) {

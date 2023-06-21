@@ -22,6 +22,12 @@
             h1(v-html='data[current].title')
             span(v-if='complete[3]')
                 p(v-html='data[current].text')
+        span(v-if='current === 8')
+            h1(v-html='data[current].title')
+            p(v-html='data[current].text')
+        span(v-if='current === 9')
+            h1(v-html='data[current].title')
+            p(v-html='data[current].text')
     section
         span.mini(v-if='current === 1')
             img(:src='`img/${data[current].image}`')
@@ -35,14 +41,31 @@
                 MinisMap
             span(v-else)
                 img(:src='`img/${data[current].image}`')
-        span.w-full(v-if='current === 5')
-            span.mini(v-if='complete[3]')
-                MinisOffice
+        span(v-if='current === 5')
+            span(v-if='complete[3]')
+                .cta
+                    button.secondary(@click='handleOffice') Enter The Office
+                img(:src='`img/${data[current].image}`')
             span(v-else)
                 img(:src='`img/${data[current].image}`')
         span(v-if='current === 6')
             img(:src='`img/${data[current].image}`')
         span(v-if='current === 7')
+            img(:src='`img/${data[current].image}`')
+        span(v-if='current === 8')
+            img(:src='`img/${data[current].image}`')
+        span.w-full(v-if='current === 9')
+            span.mini
+                MinisLaptop
+            img(:src='`img/${data[current].image}`')
+        span(v-if='current === 10')
+            span(v-if='note === 1')
+                img(:src='`img/${data[current].image}`')
+            span(v-if='note === 2')
+                img(:src='`img/${data[current].image2}`')
+            span(v-if='note === 3')
+                img(:src='`img/${data[current].image3}`')
+        span(v-if='current === 11')
             img(:src='`img/${data[current].image}`')
     footer
         span(v-if='current === 1')
@@ -63,9 +86,7 @@
             span(v-else)
                 p(v-html='data[current].alt')
         span(v-if='current === 5')
-            span(v-if='complete[3]')
-                p.tally(v-html='`<strong>${officeRight.length - 1}</strong> / 2`' :class='{complete: wonOffice}')
-            span(v-else)
+            span(v-if='!complete[3]')
                 p(v-html='data[current].alt')
         span(v-if='current === 6')
             p(v-html='data[current].text')
@@ -77,7 +98,7 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'taskData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'outro', 'carl', 'officeRight', 'wonKiosk', 'wonOffice', 'metaGameOpen', 'mapIntro', 'wonMap']) },
+    computed: { ...mapGetters({ data: 'taskData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'outro', 'carl', 'officeRight', 'wonKiosk', 'wonOffice', 'metaGameOpen', 'mapIntro', 'wonMap', 'note']) },
     methods: {
 
         closeModal(e) {
@@ -85,6 +106,11 @@ export default {
             if (e.srcElement.className === 'overlay' || e.srcElement.className === 'close') {
                 this.modal && this.$store.commit('handleModal')
             }
+        },
+
+        handleOffice() {
+            this.$store.commit('handleModal')
+            this.$store.commit('setOffice')
         }
     },
 }
@@ -132,11 +158,18 @@ export default {
         height: 50%
         border-radius: 2.5rem
         overflow: hidden
+        position: relative
         img
             margin-top: 75px
         .mini
             display: flex
             position: relative
+        .cta
+            @include flex-center-absolute
+            align-items: flex-end
+            margin-top: 75px
+            button
+                margin-bottom: 15px
         .result
             @include flex-center
             width: 100%
@@ -146,7 +179,7 @@ export default {
             color: $cb-primary
             background: white
     footer
-        padding: 0.75rem 0rem 0.75rem 0rem
+        padding: 0.75rem 0.25rem 0.75rem 0.25rem
         flex-flow: column
         button
             min-width: 250px
@@ -189,6 +222,23 @@ export default {
     &.current-2, &.current-3, &.current-4, &.current-5
         section
             height: 65%
+            img
+                margin-top: 0px
+    &.current-8
+        section
+            height: 55%
+            img
+                margin-top: 0px
+    &.current-9
+        section
+            height: 56%
+            img
+                margin-top: 60px
+    &.current-10, &.current-11
+        header
+            margin-top: 10px
+        section
+            height: auto
             img
                 margin-top: 0px
     &.current-5

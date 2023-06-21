@@ -3,13 +3,14 @@
     transition(name='fade')
         img(v-if='intro || outro' src='img/bg-room-1-backdrop-2.jpg')
         img(v-else-if='room === 1' src='img/bg-room-1-backdrop-a.jpg')
-        img(v-else-if='room === 2' src='img/bg-room-2-backdrop.jpg')
+        img(v-else-if='room === 2 && !isOffice' src='img/bg-room-2-backdrop.jpg')
+        img(v-else-if='room === 2 && isOffice' src='img/bg-room-3-backdrop.jpg')
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({}), ...mapState(['view', 'intro', 'outro', 'room']) }
+    computed: { ...mapGetters({}), ...mapState(['view', 'intro', 'outro', 'room', 'isOffice']) }
 }
 </script>
 

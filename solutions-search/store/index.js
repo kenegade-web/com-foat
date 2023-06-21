@@ -10,6 +10,7 @@ export const state = () => ({
     intro: 1,
     outro: false,
     carl: 0,
+    note: 0,
     room: 1,
     players: 1,
     current: '',
@@ -29,6 +30,7 @@ export const state = () => ({
     wonKiosk: false,
     wonOffice: false,
     wonMap: false,
+    isOffice: false,
     metaGameOpen: false,
     wrongPhone: false,
     mapIntro: false,
@@ -91,10 +93,12 @@ export const getters = {
     tasks: state => state.data.tasks[`room${state.room}`],
     taskData: state => state.data.questions[`room${state.room}`],
     introData: state => state.data.intro[`room${state.room}`],
-    outroData: state => state.data.results,
+    outroData: state => state.data.results[`room${state.room}`],
     modalData: state => state.room === 1 
         ? ['smartboard', 'computer', 'fax', 'phone', 'keyboard', 'light', 'printer', 'trash', 'postit', 'poster']
-        : ['kiosk', 'tv', 'table', 'sign', 'desk', 'light', 'pillow']
+        : state.room === 2 && !state.isOffice
+        ? ['kiosk', 'tv', 'table', 'sign', 'desk', 'light', 'pillow']
+        : ['cell', 'laptop', 'note', 'tent']
 }
 
 export const mutations = {
@@ -156,14 +160,17 @@ export const mutations = {
             state.current === 6 && (state.complete[6] = 1)
             state.current === 7 && (state.complete[7] = 1)
             state.current === 9 && state.carl < 3 && state.modal && state.carl++
-            state.complete.length === 8 && state.complete.reduceRight((a, b) => a + b) === 7 && setTimeout(() => this.commit('handleEnd'), 1500)
+            state.complete.length === 7 && state.complete.reduceRight((a, b) => a + b) === 6 && setTimeout(() => this.commit('handleEnd'), 1500)
         }
         if(state.room === 2) {
             state.current === 1 && val === 'correct' && (state.complete[3] = 1)
             state.current === 2 && state.complete[3] && (state.complete[1] = 1)
             state.current === 3 && (state.complete[2] = 1)
-            state.current === 5 && val === 1 && (state.complete[5] = 1)
-            state.current === 5 && val === 2 && (state.complete[6] = 1)
+            state.current === 4 && (state.complete[4] = 1)
+            state.current === 8 && (state.complete[5] = 1)
+            state.current === 9 && val === 2 && (state.complete[6] = 1)
+            state.current === 10 && state.note < 3 && state.modal && state.note++
+            state.complete.length === 7 && state.complete.reduceRight((a, b) => a + b) === 6 && setTimeout(() => this.commit('handleEnd'), 1500)
 
         }
     },
@@ -187,10 +194,11 @@ export const mutations = {
     },
 
     handleOffice(state, val) {
-        !state.officeRight.includes(val) && (state.officeRight = [val, ...state.officeRight])
+        state.wonOffice = true
+        // !state.officeRight.includes(val) && (state.officeRight = [val, ...state.officeRight])
 
-        const all = [0,1,2]
-        all.every(el => state.officeRight.includes(el)) && state.officeRight.length === 3 && (state.wonOffice = true)
+        // const all = [0,1,2]
+        // all.every(el => state.officeRight.includes(el)) && state.officeRight.length === 3 && (state.wonOffice = true)
     },
 
     handleEnd(state) {
@@ -217,6 +225,10 @@ export const mutations = {
 
     setMap(state) {
         state.wonMap = true
+    },
+
+    setOffice(state) {
+        state.isOffice = true
     },
 
     setMapIntro(state) {

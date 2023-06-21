@@ -41,11 +41,11 @@ export default {
             }
         },
         officeRight() {
-            if (this.current === 5 && this.complete[5]) {
+            if (this.current === 8 && this.complete[5]) {
                 const check = document.querySelector('.task-list .item:nth-child(5) .check')
                 check.classList.add('complete')
             }
-            if (this.current === 5 && this.complete[6]) {
+            if (this.current === 9 && this.complete[6]) {
                 const check = document.querySelector('.task-list .item:nth-child(6) .check')
                 check.classList.add('complete')
             }
