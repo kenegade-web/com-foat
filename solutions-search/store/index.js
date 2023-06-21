@@ -32,6 +32,8 @@ export const state = () => ({
     metaGameOpen: false,
     wrongPhone: false,
     mapIntro: false,
+    mapSelect: 0,
+    mapDetail: false,
     lastMinute: false,
     lastSecond: false,
     result: '',
@@ -221,6 +223,10 @@ export const mutations = {
         !state.mapIntro && (state.mapIntro = true)
     },
 
+    handleMapDetail(state) {
+        state.mapDetail = !state.mapDetail
+    },
+
     handleKiosk(state, val) {
         state.kioskRight.includes(+val.currentTarget.dataset.pick)
             ? (state.kioskRight.splice(state.kioskRight.indexOf(+val.currentTarget.dataset.pick), 1))
@@ -236,17 +242,16 @@ export const mutations = {
     },
 
     handleMap(state, val) {
+        state.mapSelect = +val.currentTarget.dataset.pick - 1
         state.mapRight.includes(+val.currentTarget.dataset.pick)
             ? (state.kioskRight.splice(state.mapRight.indexOf(+val.currentTarget.dataset.pick), 1))
             : state.mapRight = [+val.currentTarget.dataset.pick, ...state.mapRight]
 
-            const active = document.querySelectorAll('#map-game #areas g.active')
-            const all = [0,2,3,6,9]
-            all.every(el => state.mapRight.includes(el)) && state.mapRight.length === 5 && (
-                active.forEach((el) => el.classList.add('right')),
-                this.commit('handleFreeze', { val: true, time: 1500 }),
-                setTimeout(() => this.commit('setMap'), 1500)
-                )
+            // const active = document.querySelectorAll('#map-game #areas g.active')
+            // const all = [0,1,2,3,4]
+            // all.every(el => state.mapRight.includes(el)) && state.mapRight.length === 5 && (
+
+            //     )
     },
 
     preloadImages(state, val) {

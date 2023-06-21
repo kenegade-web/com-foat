@@ -149,15 +149,16 @@ questions:
       text: Hotel guests expect seamless connectivity, and this weekend the Stemper Suites International will welcome hundreds of high schoolers. With Comcast Business, they know their WiFi will be up to the challenge.
     - title: Data Networking
       alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring the Stemper Suites International. Find the kiosk.
-      image: task-2-4-image.jpg
+      copy: Networking means more than just connecting to the internet.
+      image: task-2-4a-image.jpg
       text: Everything from scheduling housekeeping to automatically turning on lights to adjusting digital displays is done electronically. Hotels need a fast, reliable, secure network to handle that level of data.
       game:
-        copy: Networking means more than just connecting to the internet.<br>Find areas that are connected via the hotel’s network.
+        copy: Find areas that are connected via the hotel’s network.
         options:
-          - Gym/Pool<span style="display:block;height:10px"></span>The temperature of the gym, pool, and other areas can easily be adjusted remotely.
-          - Restaurant/Café/Salon<span style="display:block;height:10px"></span>Guests can quickly make reservations in the hotel restaurant or salon online or via the hotel’s app.
-          - Front Desk/Kiosk<span style="display:block;height:10px"></span>Guests can be checked in/out via the front desk or a convenient kiosk.
-          - Laundry Room/Wet Floor Sign in Lobby<span style="display:block;height:10px"></span>The hotel’s property management system makes it easy to track housekeeping, custodial services, and more.
+          - The temperature of the gym, pool, and other areas can easily be adjusted remotely.
+          - Guests can quickly make reservations in the hotel restaurant or salon online or via the hotel’s app.
+          - Guests can be checked in/out via the front desk or a convenient kiosk.
+          - The hotel’s property management system makes it easy to track housekeeping, custodial services, and more.
       response: ALL THAT DATA & MORE<span style="display:block;height:10px"></span>Comcast Business reliably handles all that data, plus a lot more, including network traffic from thousands of guests.
       response2: You’re doing great. Don’t stop now.
     - title: Hotel Office

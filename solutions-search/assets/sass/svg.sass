@@ -1,11 +1,9 @@
 svg#board, svg#phone-game, svg#pick-game, svg#map-intro, svg#map-game
     #areas
         & > g
-            pointer-events: all
             cursor: pointer
             z-index: 2
             .item-stroke, .item-fill
-                pointer-events: all
                 transition: fill-opacity, 0.35s ease
             .item-stroke
                 filter: blur(5px)
@@ -30,16 +28,20 @@ svg#map-game
     #areas
         & > g
             .item-stroke
-                filter: blur(8px)
+                filter: blur(0)
                 fill: $cb-secondary
             .item-fill
                 fill: $cb-secondary
-            &:hover, &.active
+            &:hover
                 .item-stroke
                     fill-opacity: 1
                 .item-fill
                     fill-opacity: 0.35
                     stroke: $cb-secondary
+            &.active
+                pointer-events: none !important
+                .item-stroke, .item-fill
+                    animation: phone-right ease-in-out 0.65s 3 forwards
 svg#pick-game
     #areas
         & > g

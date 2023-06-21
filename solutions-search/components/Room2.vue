@@ -55,9 +55,11 @@
                 p(v-html='data[current].alt')
         span(v-if='current === 4')
             span(v-if='complete[3] && !mapIntro')
-                p.info Click the map to view the network
-            span(v-else-if='complete[3] && mapIntro')
+                p(v-html='data[current].copy')
+            span(v-else-if='complete[3] && mapIntro && !wonMap')
                 p.info(v-html='data[current].game.copy')
+            span(v-else-if='complete[3] && mapIntro && wonMap')
+                p(v-html='data[current].response2')
             span(v-else)
                 p(v-html='data[current].alt')
         span(v-if='current === 5')
@@ -75,7 +77,7 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'taskData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'outro', 'carl', 'officeRight', 'wonKiosk', 'wonOffice', 'metaGameOpen', 'mapIntro']) },
+    computed: { ...mapGetters({ data: 'taskData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'outro', 'carl', 'officeRight', 'wonKiosk', 'wonOffice', 'metaGameOpen', 'mapIntro', 'wonMap']) },
     methods: {
 
         closeModal(e) {
