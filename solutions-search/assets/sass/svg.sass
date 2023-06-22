@@ -26,6 +26,9 @@ svg#map-intro
                     fill-opacity: 0.35
 svg#map-game
     #areas
+        .text-white
+            opacity: 0
+            transition: opacity 0.35s ease
         & > g
             .item-stroke
                 filter: blur(0)
@@ -42,6 +45,25 @@ svg#map-game
                 pointer-events: none !important
                 .item-stroke, .item-fill
                     animation: phone-right ease-in-out 0.65s 3 forwards
+            &#lobby:hover
+                & ~ #T1
+                    opacity: 1
+            &#gym:hover
+                & ~ #T2
+                    opacity: 1
+            &#bar:hover
+                & ~ #T3
+                    opacity: 1
+            &#pool:hover
+                & ~ #T4
+                    opacity: 1
+            &#salon:hover
+                & ~ #T5
+                    opacity: 1
+            &#laundry:hover
+                & ~ #T6
+                    opacity: 1
+
 svg#pick-game
     #areas
         & > g
