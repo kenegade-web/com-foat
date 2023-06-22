@@ -9,14 +9,15 @@
     .game-board(v-if='room === 2 && !isOffice' :class='{intro: !intro, outro: outro}')
         +room2
     .game-board.office(v-if='room === 2 && isOffice' :class='{intro: !intro, outro: outro}')
-        button.secondary(@click='handleRoom') ← Return to Lobby
+        .cta( :style='modalSize')
+            button.secondary(@click='handleRoom') ← Return to Lobby
         +room3
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ items: 'modalData' }), ...mapState(['room', 'modal', 'intro', 'outro', 'dock', 'complete', 'boardSize', 'isOffice', 'freeze']) },
+    computed: { ...mapGetters({ items: 'modalData' }), ...mapState(['modalSize', 'room', 'modal', 'intro', 'outro', 'dock', 'complete', 'boardSize', 'isOffice', 'freeze']) },
     mounted() {
         this.getSize()
         //
@@ -180,10 +181,12 @@ export default {
             pointer-events: none
             background-size: cover
         &.office
+            .cta
+                position: relative
             button
                 position: absolute
-                left: 220px
-                bottom: 18%
+                left: 20px
+                bottom: 0
                 z-index: 2
                 max-width: 275px
                 font-size: 1.1rem

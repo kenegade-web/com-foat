@@ -38,7 +38,7 @@ export default {
             }
             if (val === 3 && this.room === 2) {
                 this.$store.commit('preloadImages',
-                    ['bg-room-2.jpg', 'task-2-1-image.jpg', 'task-2-2-image.jpg', 'task-2-3-image.jpg', 'task-2-4a-image.jpg', 'task-2-4b-image.png', 'task-2-5-game.jpg', 'task-2-6-image.jpg', 'task-2-7-image.jpg', 'task-2-8-image.jpg', 'task-2-9-image.jpg', 'task-2-10a-image.jpg', 'task-2-10b-image.jpg', 'task-2-10c-image.jpg', 'task-2-11-image.jpg',])
+                    ['bg-room-2.jpg', 'bg-room-3.jpg', 'task-2-1-image.jpg', 'task-2-2-image.jpg', 'task-2-3-image.jpg', 'task-2-4a-image.jpg', 'task-2-4b-image.png', 'task-2-5-game.jpg', 'task-2-6-image.jpg', 'task-2-7-image.jpg', 'task-2-8-image.jpg', 'task-2-9-image.jpg', 'task-2-10a-image.jpg', 'task-2-10b-image.jpg', 'task-2-10c-image.jpg', 'task-2-11-image.jpg',])
             }
         }
     },
