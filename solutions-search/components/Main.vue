@@ -53,6 +53,7 @@ export default {
     flex-flow: column
     color: $cb-black
     overflow: hidden
+    user-select: none
     header, section, footer
         @include flex-center-fill
     section

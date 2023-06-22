@@ -28,13 +28,17 @@ export default {
     },
     mounted() {
         this.$store.commit('preloadImages',
-            ['bg-room-1-backdrop-c.jpg', 'bg-room-1.jpg'])
+            ['bg-room-1-backdrop-2.jpg', 'bg-room-2-backdrop-a.jpg'])
     },
     watch: {
         intro(val) {
-            if (val === 3) {
+            if (val === 3 && this.room === 1) {
                 this.$store.commit('preloadImages',
-                    ['bg-room-1-backdrop-c.jpg', 'bg-room-1.jpg', 'task-1-1-image.jpg', 'task-1-2-image.jpg', 'task-1-3-image.jpg', 'task-1-4-image.jpg', 'task-1-5b-image.jpg', 'task-1-6-image.jpg', 'task-1-7-image.jpg', 'task-1-8-image.jpg', 'task-1-9-image.jpg', 'task-1-10-image.jpg', 'task-1-2b-image.jpg', 'task-1-5-image.jpg', 'task-1-6b-image.jpg', 'task-1-9b-image.jpg', 'task-1-9c-image.jpg', 'task-1-3-game.jpg'])
+                    ['bg-room-1.jpg', 'task-1-1-image.jpg', 'task-1-2-image.jpg', 'task-1-3-image.jpg', 'task-1-4-image.jpg', 'task-1-5b-image.jpg', 'task-1-6-image.jpg', 'task-1-7-image.jpg', 'task-1-8-image.jpg', 'task-1-9-image.jpg', 'task-1-10-image.jpg', 'task-1-2b-image.jpg', 'task-1-5-image.jpg', 'task-1-6b-image.jpg', 'task-1-9b-image.jpg', 'task-1-9c-image.jpg', 'task-1-3-game.jpg'])
+            }
+            if (val === 3 && this.room === 2) {
+                this.$store.commit('preloadImages',
+                    ['bg-room-2.jpg', 'task-2-1-image.jpg', 'task-2-2-image.jpg', 'task-2-3-image.jpg', 'task-2-4a-image.jpg', 'task-2-4b-image.png', 'task-2-5-game.jpg', 'task-2-6-image.jpg', 'task-2-7-image.jpg', 'task-2-8-image.jpg', 'task-2-9-image.jpg', 'task-2-10a-image.jpg', 'task-2-10b-image.jpg', 'task-2-10c-image.jpg', 'task-2-11-image.jpg',])
             }
         }
     },
@@ -89,9 +93,8 @@ export default {
         font-size: 1.35rem
         line-height: 1.3
         padding: 0 2.5%
-        p
-            padding: 0 7.5%
     footer
+        padding: 0 2.5%
         flex-flow: column
         p
             font-weight: 600
@@ -99,7 +102,6 @@ export default {
             @include flex-center
             justify-content: space-between
             width: 100%
-            padding: 0 2.5%
             margin-top: 1rem
             button
                 line-height: 1
@@ -110,13 +112,6 @@ export default {
     &.intro-3
         .buttons
             justify-content: center
-    &.room-2
-        footer
-            p
-                font-size: 1.15rem
-                font-weight: 500
-                margin-bottom: 10px
-                margin-top: -5px
 
     .overlay
         position: fixed

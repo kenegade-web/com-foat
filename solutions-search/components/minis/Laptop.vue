@@ -37,7 +37,9 @@ export default {
                     setTimeout(() => {
                         this.$store.commit('handleMetaGame')
                     }, 1500))
-                : e.currentTarget.classList.add('wrong')
+                : (e.currentTarget.classList.add('wrong'),
+                    this.$store.commit('handleFreeze', { val: true, time: 1000 })
+                )
             this.$refs.tile.forEach((item) => {
                 item.classList.remove('active')
             })
@@ -57,7 +59,7 @@ export default {
         @include flex-center-absolute
         top: 0
         bottom: 0
-        margin-top: 50px
+        margin-top: 100px
         flex-flow: column
         width: 100%
         height: 100%

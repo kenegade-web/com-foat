@@ -166,7 +166,7 @@ export const mutations = {
             state.current === 1 && val === 'correct' && (state.complete[3] = 1)
             state.current === 2 && state.complete[3] && (state.complete[1] = 1)
             state.current === 3 && (state.complete[2] = 1)
-            state.current === 4 && (state.complete[4] = 1)
+            state.current === 4 && val === 'correct' && (state.complete[4] = 1)
             state.current === 8 && (state.complete[5] = 1)
             state.current === 9 && val === 2 && (state.complete[6] = 1)
             state.current === 10 && state.note < 3 && state.modal && state.note++
@@ -228,7 +228,7 @@ export const mutations = {
     },
 
     setOffice(state) {
-        state.isOffice = true
+        state.isOffice = !state.isOffice
     },
 
     setMapIntro(state) {
@@ -293,6 +293,10 @@ export const mutations = {
         state.result = 'lose',
         state.outro = true,
         state.animate = 'outro'
+    },
+
+    pauseTimer(state) {
+        state.timerGo = !state.timerGo
     },
 
     timerFirstGo(state) {

@@ -17,7 +17,8 @@
             p(v-html='data[current].text')
         span(v-if='current === 4')
             h1(v-html='data[current].title')
-            p(v-html='data[current].text')
+            span(v-if='complete[3]')
+                p(v-html='data[current].text')
         span(v-if='current === 5')
             h1(v-html='data[current].title')
             span(v-if='complete[3]')
@@ -91,6 +92,8 @@
         span(v-if='current === 6')
             p(v-html='data[current].text')
         span(v-if='current === 7')
+            p(v-html='data[current].text')
+        span(v-if='current === 11')
             p(v-html='data[current].text')
     .overlay(@click='closeModal')
 </template>

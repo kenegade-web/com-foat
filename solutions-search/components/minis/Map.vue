@@ -40,7 +40,7 @@ export default {
                 )),
                     all.every(el => this.mapRight.includes(el)) && this.mapRight.length === 5 && (
                         this.$store.commit('setMap'),
-                        this.$store.commit('handleComplete')
+                        this.$store.commit('handleComplete', 'correct')
                     )
                 )
         },
