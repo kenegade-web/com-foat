@@ -113,7 +113,7 @@ export default {
 
         handleOffice() {
             this.$store.commit('handleModal')
-            this.$store.commit('setOffice')
+            this.$store.commit('setOffice', true)
         }
     },
 }

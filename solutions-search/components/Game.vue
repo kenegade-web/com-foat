@@ -44,7 +44,7 @@ export default {
     },
     methods: {
         handleRoom() {
-            this.$store.commit('setOffice')
+            this.$store.commit('setOffice', false)
         },
         getSize() {
             const box = document.querySelector('.game-module #board #image')

@@ -24,7 +24,6 @@ export const animations = {
 
         // TRIGGER
         playIntro() {
-            console.log('play')
             const tl = gsap.timeline()
             tl.to('.dock-module', {duration: 0.5, y: '0%', opacity: 1, ease: 'power2.out'})
         },
@@ -33,10 +32,21 @@ export const animations = {
             tl.to('.modal-module', {delay: 0.25, duration: 0.75, opacity: 1})
         },
         playOutro() {
-            console.log('play')
             const tl = gsap.timeline()
             tl.to('.dock-module', {duration: 0.5, y: '100%', opacity: 0, ease: 'power2.out'})
         },
+        playOffice() {
+            console.log('office in')
+            const tl = gsap.timeline()
+            tl.set('.game-board', {opacity: 0})
+              .to('.game-board', {duration: 0.5, opacity: 1, ease: 'power2.out'}, '> +0.25')
+        },
+        playOfficeOut() {
+            console.log('office out')
+            const tl = gsap.timeline()
+            tl.to('.game-board.office', {duration: 0, opacity: 0, ease: 'power2.out'})
+              .to('.game-board', {duration: 0.5, opacity: 1, ease: 'power2.out'})
+        }
 
         // playIntro() {
         //     const tl = gsap.timeline({ delay: 0.5 })

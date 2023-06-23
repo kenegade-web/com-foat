@@ -227,8 +227,10 @@ export const mutations = {
         state.wonMap = true
     },
 
-    setOffice(state) {
-        state.isOffice = !state.isOffice
+    setOffice(state, val) {
+        state.isOffice = val
+        val ? (state.animate = 'officeIn') : (state.animate = 'officeOut') 
+        
     },
 
     setMapIntro(state) {

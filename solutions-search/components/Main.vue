@@ -40,6 +40,16 @@ export default {
                     this.playModal()
                 })
             }
+            if (val === 'officeIn') {
+                this.$nextTick(() => {
+                    this.playOffice()
+                })
+            }
+            if (val === 'officeOut') {
+                this.$nextTick(() => {
+                    this.playOffice()
+                })
+            }
             setTimeout(() => this.$store.commit('handleAnimate', ''), 1000)
         }
     }
