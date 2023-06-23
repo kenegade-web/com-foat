@@ -39,16 +39,14 @@ export default {
             }
         },
         isOffice(val) {
-            if (val) {
-                this.$nextTick(() => {
-                    this.handleClicks(this.items)
-                })
-            }
+
+            this.$nextTick(() => {
+                this.handleClicks(this.items)
+            })
         }
     },
     methods: {
         handleRoom() {
-            console.log('first')
             this.$store.commit('setOffice')
         },
         getSize() {
