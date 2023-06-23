@@ -34,7 +34,7 @@ export default {
         intro(val) {
             if (val === 3 && this.room === 1) {
                 this.$store.commit('preloadImages',
-                    ['bg-room-1.jpg', 'task-1-1-image.jpg', 'task-1-2-image.jpg', 'task-1-3-image.jpg', 'task-1-4-image.jpg', 'task-1-5b-image.jpg', 'task-1-6-image.jpg', 'task-1-7-image.jpg', 'task-1-8-image.jpg', 'task-1-9-image.jpg', 'task-1-10-image.jpg', 'task-1-2b-image.jpg', 'task-1-5-image.jpg', 'task-1-6b-image.jpg', 'task-1-9b-image.jpg', 'task-1-9c-image.jpg', 'task-1-3-game.jpg'])
+                    ['bg-room-1.jpg', 'task-1-1-image.jpg', 'task-1-2-image.jpg', 'task-1-3-image.jpg', 'task-1-4-image.jpg', 'task-1-5b-image.jpg', 'task-1-6-image.jpg', 'task-1-7-image.jpg', 'task-1-8-image.jpg', 'task-1-9-image.jpg', 'task-1-9b-image.jpg', 'task-1-9c-image.jpg', 'task-1-10-image.jpg', 'task-1-2b-image.jpg', 'task-1-5-image.jpg', 'task-1-6b-image.jpg', 'task-1-9b-image.jpg', 'task-1-9c-image.jpg', 'task-1-3-game.jpg'])
             }
             if (val === 3 && this.room === 2) {
                 this.$store.commit('preloadImages',
