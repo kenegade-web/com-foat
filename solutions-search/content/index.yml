@@ -33,7 +33,7 @@ intro:
   room2:
     title: Upper Market
     intro:
-      copy: <strong>Upper Market</strong><span style="display:block;height:10px"></span><br>Stemper Suites International is a luxury hotel chain with dozens of destinations around the world. They need secure, reliable solutions, especially during a busy event like they have this weekend.<span style="display:block;height:10px"></span>Explore the lobby to find clues and solve the puzzles in time.
+      copy: <strong>Upper Market</strong><span style="display:block;height:10px"></span><br>Stemper Suites International is a luxury hotel chain with dozens of destinations around the world. They need secure, reliable solutions, especially during a busy event like they have this weekend.<span style="display:block;height:10px"></span>Explore the hotel to find clues and solve the puzzles in time.
       copy2: "HINT: Some puzzles are in the back-of-house office.<br>Now, how might an employee get there?"
       button: Enter the Hotel
 
@@ -160,7 +160,7 @@ questions:
           - The temperature of the gym, pool, and other areas can easily be adjusted remotely.
           - Guests can quickly make reservations in the hotel restaurant or salon online or via the hotel’s app.
           - Guests can be checked in/out via the front desk or a convenient kiosk.
-          - The hotel’s property management system makes it easy to track housekeeping, custodial services, and more.
+          - The hotel’s property management system makes it easy to track housekeeping, custodial services, and more.lore
       response: ALL THAT DATA & MORE<span style="display:block;height:10px"></span>Comcast Business reliably handles all that data, plus a lot more, including network traffic from thousands of guests.
       response2: You’re doing great. Don’t stop now.
     - title: Hotel Office

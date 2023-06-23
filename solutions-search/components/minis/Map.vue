@@ -17,6 +17,9 @@ export default {
     computed: {
         ...mapGetters({ data: 'taskData' }), ...mapState(['current', 'mapIntro', 'mapRight', 'mapSelect', 'mapDetail', 'wonMap']),
     },
+    mounted() {
+        this.handleClick()
+    },
     watch: {
         mapIntro(val) {
             this.$nextTick(() => {
@@ -116,7 +119,7 @@ export default {
     button
         position: absolute
         left: calc(50% - 162.5px)
-        bottom: 35px
+        bottom: 40px
         border-color: $cb-primary
     #map-game
         padding: 1.5rem

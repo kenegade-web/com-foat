@@ -79,7 +79,7 @@
                 p(v-html='data[current].alt')
         span(v-if='current === 4')
             span(v-if='complete[3] && !mapIntro')
-                p(v-html='data[current].copy')
+                p
             span(v-else-if='complete[3] && mapIntro && !wonMap')
                 p.info(v-html='data[current].game.copy')
             span(v-else-if='complete[3] && mapIntro && wonMap')

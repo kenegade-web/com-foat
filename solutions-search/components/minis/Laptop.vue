@@ -34,6 +34,7 @@ export default {
                     setTimeout(() => {
                         this.$store.commit('handleOffice', 2)
                     }, 650),
+                    this.$store.commit('handleFreeze', { val: true, time: 2000 }),
                     setTimeout(() => {
                         this.$store.commit('handleMetaGame')
                     }, 1500))
