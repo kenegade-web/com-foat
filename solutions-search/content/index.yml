@@ -160,7 +160,7 @@ questions:
           - The temperature of the gym, pool, and other areas can easily be adjusted remotely.
           - Guests can quickly make reservations in the hotel restaurant or salon online or via the hotel’s app.
           - Guests can be checked in/out via the front desk or a convenient kiosk.
-          - The hotel’s property management system makes it easy to track housekeeping, custodial services, and more.lore
+          - The hotel’s property management system makes it easy to track housekeeping, custodial services, and more.
       response: ALL THAT DATA & MORE<span style="display:block;height:10px"></span>Comcast Business reliably handles all that data, plus a lot more, including network traffic from thousands of guests.
       response2: You’re doing great. Don’t stop now.
     - title: Hotel Office
@@ -213,7 +213,7 @@ results:
   room2:
     win:
       title: ENTERPRISING ACHIEVEMENT!
-      copy: You found all the solutions at the Stemper Suites International. But there’s a lot more to Comcast business. Find out even more at <a href='comcastbusiness.com/enterprise'>ComcastBusiness.com/Enterprise</a>.<span style="display:block;height:10px"></span>If you haven’t yet, be sure to visit our other location — Sketch-Model Build Graphic Design — or see how your time compares to other players on the Solutions Sleuth leaderboard.
+      copy: You found all the solutions at the Stemper Suites International. But there’s a lot more to Comcast business. Find out even more at <a href='comcastbusiness.com/enterprise'>ComcastBusiness.com/Enterprise</a>.<span style="display:block;height:10px"></span>If you haven’t yet, be sure to visit our other location — Sketch-Model-Build Graphic Design — or see how your time compares to other players on the Solutions Sleuth leaderboard.
       button: GO TO Sketch-Model-Build<br>Graphic Design
       button2: VISIT THE SOLUTIONS<br>SLEUTH LEADERBOARD
     lose:

@@ -159,7 +159,7 @@ export const mutations = {
             state.current === 5 && state.complete[1] && (state.complete[5] = 1)
             state.current === 6 && (state.complete[6] = 1)
             state.current === 7 && (state.complete[7] = 1)
-            state.current === 9 && state.carl < 3 && state.modal && state.carl++
+            state.current === 9 && state.carl < 6 && state.modal && state.carl++
             state.complete.length === 7 && state.complete.reduceRight((a, b) => a + b) === 6 && setTimeout(() => this.commit('handleEnd'), 1500)
         }
         if(state.room === 2) {
