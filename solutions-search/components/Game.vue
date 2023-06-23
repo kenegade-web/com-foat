@@ -20,8 +20,6 @@ export default {
     computed: { ...mapGetters({ items: 'modalData' }), ...mapState(['modalSize', 'room', 'modal', 'intro', 'outro', 'dock', 'complete', 'boardSize', 'isOffice', 'freeze']) },
     mounted() {
         this.getSize()
-        //
-        this.enableCheats()
     },
     watch: {
         room(val) {
@@ -39,7 +37,6 @@ export default {
             }
         },
         isOffice(val) {
-
             this.$nextTick(() => {
                 this.handleClicks(this.items)
             })

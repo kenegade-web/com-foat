@@ -59,11 +59,9 @@ export default {
     .result
         @include flex-center-absolute
         top: 0
-        bottom: 0
-        margin-top: 100px
         flex-flow: column
         width: 100%
-        height: 100%
+        height: 500px
         font-size: 1.5rem
         font-weight: 600
         color: $cb-primary

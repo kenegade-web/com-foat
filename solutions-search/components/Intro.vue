@@ -17,7 +17,7 @@
             button.secondary.xl(v-if='intro === 2' @click='handleNext(1)' v-html='data.select2.button')
             button.secondary.xl(v-if='intro === 3' @click='handleNext' v-html='data.intro.button')
             button.secondary(v-if='intro === 1' @click='goForm(2)' v-html='data.select1.button2')
-            button.secondary.xl.disabled(v-if='intro === 2' @click='handleNext(2)' v-html='data.select2.button2')
+            button.secondary.xl(v-if='intro === 2' @click='handleNext(2)' v-html='data.select2.button2')
 </template>
 
 <script>
