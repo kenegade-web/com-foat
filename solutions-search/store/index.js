@@ -367,28 +367,28 @@ export const actions = {
     pushData: ({ commit }) => {
         commit('GA_DATAPUSH')
     },
-    getLeaderboard({ commit, state }) {
-        this.$axios.get(state.axiosLink + '/event-leaderboard/'+ state.entry.event_id)
-            .then(res => {
-                console.log(res.data)
-                commit('setLeaderboard', res.data)
-            }).catch(err => console.log(err))
-    },
-    postScore({ commit, state }, payload) {
+//     getLeaderboard({ commit, state }) {
+//         this.$axios.get(state.axiosLink + '/event-leaderboard/'+ state.entry.event_id)
+//             .then(res => {
+//                 console.log(res.data)
+//                 commit('setLeaderboard', res.data)
+//             }).catch(err => console.log(err))
+//     },
+//     postScore({ commit, state }, payload) {
 
-              this.$axios.post(state.axiosLink + '/event-leaderboard/'+ state.entry.event_id, payload)
-              .then(res => {
-                commit('handleForm', false)
-                commit('handleIntro')
-                //   commit('setLeaderboard', res.data)
-              }).catch(err => {
-                  console.log(err)
-                  commit('handleFormResponse', 'fail')
-              })
+//               this.$axios.post(state.axiosLink + '/event-leaderboard/'+ state.entry.event_id, payload)
+//               .then(res => {
+//                 commit('handleForm', false)
+//                 commit('handleIntro')
+//                 //   commit('setLeaderboard', res.data)
+//               }).catch(err => {
+//                   console.log(err)
+//                   commit('handleFormResponse', 'fail')
+//               })
 
-  },
-  getCSRF({ state }) {
-        this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
-    }
+//   },
+//   getCSRF({ state }) {
+//         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
+//     }
 
 }
