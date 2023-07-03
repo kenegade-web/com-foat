@@ -19,9 +19,9 @@ class CreateEventEntries extends Migration
             $table->string('event_id');
             $table->string('display_name');
             $table->string('email');
-            $table->integer('score');
-            $table->string('time', 20);
-            $table->integer('timeraw');
+            $table->integer('score')->nullable();
+            $table->string('time', 20)->nullable();
+            $table->integer('timeraw')->nullable();
             $table->timestamps();
         });
 

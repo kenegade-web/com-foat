@@ -1,6 +1,6 @@
 <template lang='pug'>
 .form-module
-  .form.mx-auto.text-left
+  .form.mx-auto.text-left(v-if="players < 2")
     p
       label(for='display_name')
         span *
@@ -9,6 +9,23 @@
       label.mb-0.pb-0.leading-5(for='email')
         span *
         | Comcast Employee Email
+      input(type='email' v-model='entry.email')
+      span.text-sm.float-left.pl-3.pb-3 Work email only, please
+      p.text-sm.float-left.pl-3.pb-3.text-red-600.w-full(v-if="this.errors.length") Please correct the following error(s):
+        ul
+          li(v-for="error in errors") {{ error }}
+    //- .response(v-else)
+    //-     img.max-h-64.mx-auto.pb-2(:src='data.image')
+    //-     p.form-response(v-html='formResponse')
+  .form.mx-auto.text-left.pt-12(v-else)
+    p We need one team leader to enter your info.
+      label(for='display_name')
+        span *
+        | Name to Display on the Leaderboard
+      input(type='text' v-model='entry.display_name')
+      label.mb-0.pb-0.leading-5(for='email')
+        span *
+        | Team Leader Employee Email
       input(type='email' v-model='entry.email')
       span.text-sm.float-left.pl-3.pb-3 Work email only, please
       p.text-sm.float-left.pl-3.pb-3.text-red-600.w-full(v-if="this.errors.length") Please correct the following error(s):
@@ -26,7 +43,7 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
   computed: {
-    ...mapState(['view', 'formResponse', 'time', 'timeRaw']),
+    ...mapState(['view', 'formResponse', 'time', 'timeRaw', 'players']),
   },
   data() {
     return {
@@ -94,7 +111,7 @@ export default {
                 // font-size: 100%
                 text-align: left
         label
-            margin-top: 7%
+            margin-top: 2%
         input
             color: black
             border-radius: 10px

@@ -80,7 +80,7 @@ export const state = () => ({
         time: '00:00:03',
         timeRaw: '0202020'
     },
-    // axiosLink: 'http://api.monkeys.test',
+    axiosLink: 'http://api.monkeys.test',
     // axiosLink: 'https://game-api.xcentercentral.com'
     // axiosLink: 'https://games.renegadecommunications.com/game-api/public',
 })
@@ -90,7 +90,7 @@ export const getters = {
     taskData: state => state.data.questions[`room${state.room}`],
     introData: state => state.data.intro[`room${state.room}`],
     outroData: state => state.data.results,
-    modalData: state => state.room === 1 
+    modalData: state => state.room === 1
         ? ['smartboard', 'computer', 'fax', 'phone', 'keyboard', 'light', 'printer', 'trash', 'postit', 'poster']
         : ['kiosk', 'tv', 'table', 'sign', 'desk', 'light', 'pillow']
 }
