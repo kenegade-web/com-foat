@@ -17,7 +17,7 @@ import { animations } from '../assets/gsap'
 
 export default {
     mounted() {
-        this.$store.dispatch('getCSRF')
+        // this.$store.dispatch('getCSRF')
     },
     middleware: ['password-protect'],
     mixins: [animations],
@@ -40,6 +40,16 @@ export default {
                     this.playModal()
                 })
             }
+            if (val === 'officeIn') {
+                this.$nextTick(() => {
+                    this.playOffice()
+                })
+            }
+            if (val === 'officeOut') {
+                this.$nextTick(() => {
+                    this.playOffice()
+                })
+            }
             setTimeout(() => this.$store.commit('handleAnimate', ''), 1000)
         }
     }
@@ -53,6 +63,7 @@ export default {
     flex-flow: column
     color: $cb-black
     overflow: hidden
+    user-select: none
     header, section, footer
         @include flex-center-fill
     section

@@ -53,11 +53,11 @@
             img(v-if='complete[6]' :src='`img/${data[current].image2}`')
             img(v-else :src='`img/${data[current].image}`')
         span(v-else-if='current === 9')
-            span(v-if='carl === 1')
-                img(:src='`img/${data[current].image}`')
             span(v-if='carl === 2')
+                img(:src='`img/${data[current].image}`')
+            span(v-if='carl === 4')
                 img(:src='`img/${data[current].image2}`')
-            span(v-if='carl === 3')
+            span(v-if='carl === 6')
                 img(:src='`img/${data[current].image3}`')
         span(v-else)
             img(:src='`img/${data[current].image}`')
@@ -172,7 +172,7 @@ export default {
             color: $cb-primary
             background: white
     footer
-        padding: 0.75rem 0rem 0.75rem 0rem
+        padding: 0.75rem 0.25rem 0.75rem 0.25rem
         flex-flow: column
         button
             min-width: 250px
@@ -208,13 +208,10 @@ export default {
         z-index: 99
         cursor: pointer
     &.current-7, &.current-8, &.current-9, &.current-10
-        header
-            margin-bottom: -50px
         section
             height: auto
-        footer
-            p
-                margin-bottom: 5px
+            img
+                margin-top: 0
     &.current-2
         section
             img

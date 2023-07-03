@@ -59,15 +59,15 @@ export default {
       this.pauseTime = t;
       let current = t;
 
-      if (current >= (this.players === 1 ? 120000 : 240000)) {
+      if (current >= (this.players === 1 ? 240000 : 540000)) {
         this.$store.commit('lastMinute')
       }
 
-      if (current >= (this.players === 1 ? 150000 : 270000)) {
+      if (current >= (this.players === 1 ? 270000 : 570000)) {
         this.$store.commit('lastSecond')
       }
 
-      if (current >= (this.players === 1 ? 180000 : 300000)) {
+      if (current >= (this.players === 1 ? 300000 : 600000)) {
         this.stopTime()
         this.$store.commit('stopTimer')
         console.log('times up')

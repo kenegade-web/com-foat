@@ -49,8 +49,8 @@ export default {
     return {
       errors: [],
       entry: {
-        display_name: 'test',
-        email: 'test@testerson.com',
+        display_name: '',
+        email: '',
       }
     }
   },

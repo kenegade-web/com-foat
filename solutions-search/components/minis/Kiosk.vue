@@ -1,6 +1,7 @@
 <template lang='pug'>
 .kiosk-mini
     template(v-if='wonKiosk')
+        .overlay
         .result(v-html='data[current].response')
     template(v-else)
         .full
@@ -53,12 +54,14 @@ export default {
     top: 25%
     right: 50px
     z-index: 10
+    .overlay
+        position: absolute
     .result
         font-size: 1.5rem
         font-weight: 500
         color: $cb-white
         font-weight: 600
-        text-shadow: 0 0 40px rgb(0 0 0 / 70%)
+        text-shadow: 0 0 40px rgb(0 0 0 / 88%)
     .full
         @include flex-center
         flex-flow: row wrap

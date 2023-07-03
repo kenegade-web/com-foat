@@ -10,6 +10,7 @@ export const state = () => ({
     intro: 1,
     outro: false,
     carl: 0,
+    note: 0,
     room: 1,
     players: 1,
     current: '',
@@ -29,9 +30,12 @@ export const state = () => ({
     wonKiosk: false,
     wonOffice: false,
     wonMap: false,
+    isOffice: false,
     metaGameOpen: false,
     wrongPhone: false,
     mapIntro: false,
+    mapSelect: 0,
+    mapDetail: false,
     lastMinute: false,
     lastSecond: false,
     result: '',
@@ -89,10 +93,12 @@ export const getters = {
     tasks: state => state.data.tasks[`room${state.room}`],
     taskData: state => state.data.questions[`room${state.room}`],
     introData: state => state.data.intro[`room${state.room}`],
-    outroData: state => state.data.results,
+    outroData: state => state.data.results[`room${state.room}`],
     modalData: state => state.room === 1
         ? ['smartboard', 'computer', 'fax', 'phone', 'keyboard', 'light', 'printer', 'trash', 'postit', 'poster']
-        : ['kiosk', 'tv', 'table', 'sign', 'desk', 'light', 'pillow']
+        : state.room === 2 && !state.isOffice
+        ? ['kiosk', 'tv', 'table', 'sign', 'desk', 'light', 'pillow']
+        : ['cell', 'laptop', 'note', 'tent']
 }
 
 export const mutations = {
@@ -153,15 +159,18 @@ export const mutations = {
             state.current === 5 && state.complete[1] && (state.complete[5] = 1)
             state.current === 6 && (state.complete[6] = 1)
             state.current === 7 && (state.complete[7] = 1)
-            state.current === 9 && state.carl < 3 && state.modal && state.carl++
-            state.complete.length === 8 && state.complete.reduceRight((a, b) => a + b) === 7 && setTimeout(() => this.commit('handleEnd'), 1500)
+            state.current === 9 && state.carl < 6 && state.modal && state.carl++
+            state.complete.length === 7 && state.complete.reduceRight((a, b) => a + b) === 6 && setTimeout(() => this.commit('handleEnd'), 1500)
         }
         if(state.room === 2) {
             state.current === 1 && val === 'correct' && (state.complete[3] = 1)
             state.current === 2 && state.complete[3] && (state.complete[1] = 1)
             state.current === 3 && (state.complete[2] = 1)
-            state.current === 5 && val === 1 && (state.complete[5] = 1)
-            state.current === 5 && val === 2 && (state.complete[6] = 1)
+            state.current === 4 && val === 'correct' && (state.complete[4] = 1)
+            state.current === 8 && (state.complete[5] = 1)
+            state.current === 9 && val === 2 && (state.complete[6] = 1)
+            state.current === 10 && state.note < 3 && state.modal && state.note++
+            state.complete.length === 7 && state.complete.reduceRight((a, b) => a + b) === 6 && setTimeout(() => this.commit('handleEnd'), 1500)
 
         }
     },
@@ -185,10 +194,11 @@ export const mutations = {
     },
 
     handleOffice(state, val) {
-        !state.officeRight.includes(val) && (state.officeRight = [val, ...state.officeRight])
+        state.wonOffice = true
+        // !state.officeRight.includes(val) && (state.officeRight = [val, ...state.officeRight])
 
-        const all = [0,1,2]
-        all.every(el => state.officeRight.includes(el)) && state.officeRight.length === 3 && (state.wonOffice = true)
+        // const all = [0,1,2]
+        // all.every(el => state.officeRight.includes(el)) && state.officeRight.length === 3 && (state.wonOffice = true)
     },
 
     handleEnd(state) {
@@ -217,8 +227,18 @@ export const mutations = {
         state.wonMap = true
     },
 
+    setOffice(state, val) {
+        state.isOffice = val
+        val ? (state.animate = 'officeIn') : (state.animate = 'officeOut')
+
+    },
+
     setMapIntro(state) {
         !state.mapIntro && (state.mapIntro = true)
+    },
+
+    handleMapDetail(state) {
+        state.mapDetail = !state.mapDetail
     },
 
     handleKiosk(state, val) {
@@ -236,17 +256,16 @@ export const mutations = {
     },
 
     handleMap(state, val) {
+        state.mapSelect = +val.currentTarget.dataset.pick - 1
         state.mapRight.includes(+val.currentTarget.dataset.pick)
             ? (state.kioskRight.splice(state.mapRight.indexOf(+val.currentTarget.dataset.pick), 1))
             : state.mapRight = [+val.currentTarget.dataset.pick, ...state.mapRight]
 
-            const active = document.querySelectorAll('#map-game #areas g.active')
-            const all = [0,2,3,6,9]
-            all.every(el => state.mapRight.includes(el)) && state.mapRight.length === 5 && (
-                active.forEach((el) => el.classList.add('right')),
-                this.commit('handleFreeze', { val: true, time: 1500 }),
-                setTimeout(() => this.commit('setMap'), 1500)
-                )
+            // const active = document.querySelectorAll('#map-game #areas g.active')
+            // const all = [0,1,2,3,4]
+            // all.every(el => state.mapRight.includes(el)) && state.mapRight.length === 5 && (
+
+            //     )
     },
 
     preloadImages(state, val) {
@@ -276,6 +295,10 @@ export const mutations = {
         state.result = 'lose',
         state.outro = true,
         state.animate = 'outro'
+    },
+
+    pauseTimer(state) {
+        state.timerGo = !state.timerGo
     },
 
     timerFirstGo(state) {
@@ -344,28 +367,28 @@ export const actions = {
     pushData: ({ commit }) => {
         commit('GA_DATAPUSH')
     },
-    getLeaderboard({ commit, state }) {
-        this.$axios.get(state.axiosLink + '/event-leaderboard/'+ state.entry.event_id)
-            .then(res => {
-                console.log(res.data)
-                commit('setLeaderboard', res.data)
-            }).catch(err => console.log(err))
-    },
-    postScore({ commit, state }, payload) {
+//     getLeaderboard({ commit, state }) {
+//         this.$axios.get(state.axiosLink + '/event-leaderboard/'+ state.entry.event_id)
+//             .then(res => {
+//                 console.log(res.data)
+//                 commit('setLeaderboard', res.data)
+//             }).catch(err => console.log(err))
+//     },
+//     postScore({ commit, state }, payload) {
 
-              this.$axios.post(state.axiosLink + '/event-leaderboard/'+ state.entry.event_id, payload)
-              .then(res => {
-                commit('handleForm', false)
-                commit('handleIntro')
-                //   commit('setLeaderboard', res.data)
-              }).catch(err => {
-                  console.log(err)
-                  commit('handleFormResponse', 'fail')
-              })
+//               this.$axios.post(state.axiosLink + '/event-leaderboard/'+ state.entry.event_id, payload)
+//               .then(res => {
+//                 commit('handleForm', false)
+//                 commit('handleIntro')
+//                 //   commit('setLeaderboard', res.data)
+//               }).catch(err => {
+//                   console.log(err)
+//                   commit('handleFormResponse', 'fail')
+//               })
 
-  },
-  getCSRF({ state }) {
-        this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
-    }
+//   },
+//   getCSRF({ state }) {
+//         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
+//     }
 
 }

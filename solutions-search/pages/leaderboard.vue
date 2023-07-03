@@ -21,8 +21,8 @@
                         .title name
                         span(v-for='el in top15') {{ el.display_name }}
                     .cb-score
-                        .title score
-                        span(v-for='el in top15') {{ el.score }}
+                        .title &nbsp;
+                        span(v-for='el in top15') &nbsp;
                     .cb-time
                         .title time
                         span(v-for='el in top15') {{ el.time }}
@@ -33,9 +33,9 @@
                     .cb-name
                         .title name
                         span(v-for='el in top30') {{ el.display_name }}
-                    .cb-score
-                        .title score
-                        span(v-for='el in top30') {{ el.score }}
+                    .cb-score 
+                        .title &nbsp;
+                        span(v-for='el in top30') &nbsp;
                     .cb-time
                         .title time
                         span(v-for='el in top30') {{ el.time }}
@@ -155,7 +155,7 @@ export default {
                     margin: 0 1rem
         section
             padding: 0 2.5%
-            height: 100%
+            height: 77%
             .row
                 position: relative
                 display: flex

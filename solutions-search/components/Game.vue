@@ -3,22 +3,23 @@
     include ../assets/pug/index
     Room1(v-if='modal && room === 1')
     Room2(v-if='modal && room === 2')
-    .game-board(v-if='room === 1' :class='{intro: !intro, outro: outro }')
+    .game-board(v-if='room === 1' :class='{intro: !intro, outro: outro}')
         .over(v-if='complete[6]' :style='boardSize')
         +room1
-    .game-board(v-if='room === 2' :class='{intro: !intro, outro: outro }')
+    .game-board(v-if='room === 2 && !isOffice' :class='{intro: !intro, outro: outro}')
         +room2
+    .game-board.office(v-if='room === 2 && isOffice' :class='{intro: !intro, outro: outro}')
+        .cta( :style='modalSize')
+            button.secondary(@click='handleRoom') ← Return to Lobby
+        +room3
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ items: 'modalData' }), ...mapState(['room', 'modal', 'intro', 'outro', 'dock', 'complete', 'boardSize', 'freeze']) },
+    computed: { ...mapGetters({ items: 'modalData' }), ...mapState(['modalSize', 'room', 'modal', 'intro', 'outro', 'dock', 'complete', 'boardSize', 'isOffice', 'freeze']) },
     mounted() {
         this.getSize()
-        this.handleClicks(this.items)
-        //
-        this.enableRoom2()
     },
     watch: {
         room(val) {
@@ -27,9 +28,24 @@ export default {
                     this.handleClicks(this.items)
                 })
             }
+        },
+        intro(val) {
+            if (val === 0 && this.room === 1) {
+                this.$nextTick(() => {
+                    this.handleClicks(this.items)
+                })
+            }
+        },
+        isOffice(val) {
+            this.$nextTick(() => {
+                this.handleClicks(this.items)
+            })
         }
     },
     methods: {
+        handleRoom() {
+            this.$store.commit('setOffice', false)
+        },
         getSize() {
             const box = document.querySelector('.game-module #board #image')
             let init = box.getBoundingClientRect()
@@ -47,7 +63,9 @@ export default {
                 document.querySelector(`#${item}`).addEventListener('click', () => {
                     console.log(id + 1)
                     console.log(item)
-                    this.$store.commit('handleCurrent', id + 1)
+                    this.room === 2 && this.isOffice
+                        ? this.$store.commit('handleCurrent', id + 8)
+                        : this.$store.commit('handleCurrent', id + 1)
 
 
                     if (this.room === 1) {
@@ -107,7 +125,12 @@ export default {
                 })
             })
         },
-        enableRoom2() {
+        fixClicks() {
+            console.log('works')
+            const prev = ['smartboard', 'computer', 'fax', 'phone', 'keyboard', 'light', 'printer', 'trash', 'postit', 'poster']
+            prev.forEach((el) => el.removeEventListener('click', () => console.log('room 2')))
+        },
+        enableCheats() {
             const logo = document.querySelector('.logo')
             logo.addEventListener('click', (e) => {
                 if (e.shiftKey === true) {
@@ -116,6 +139,13 @@ export default {
                     btns.forEach((el) => el.classList.remove('disabled'))
                 }
             })
+
+            // const timer = document.querySelector('.timer')
+            // timer.addEventListener('click', (e) => {
+            //     if (e.shiftKey === true) {
+            //         this.$store.commit('pauseTimer')
+            //     }
+            // })
         }
     }
 }
@@ -145,6 +175,18 @@ export default {
             z-index: 2
             pointer-events: none
             background-size: cover
+        &.office
+            .cta
+                position: relative
+            button
+                position: absolute
+                left: 20px
+                bottom: 0
+                z-index: 2
+                max-width: 275px
+                font-size: 1.1rem
+                // &:before
+                //     content: '‹'
     #board
         position: absolute
         overflow: visible
