@@ -15,6 +15,7 @@ export const state = () => ({
     players: 1,
     current: '',
     complete: [0,0,0,0,0,0,0],
+    roomWin: 0,
     matchRight: [0],
     pickRight: [0],
     kioskRight: [0],
@@ -160,7 +161,7 @@ export const mutations = {
             state.current === 6 && (state.complete[6] = 1)
             state.current === 7 && (state.complete[7] = 1)
             state.current === 9 && state.carl < 6 && state.modal && state.carl++
-            state.complete.length === 7 && state.complete.reduceRight((a, b) => a + b) === 6 && setTimeout(() => this.commit('handleEnd'), 1500)
+            state.complete.length === 8 && state.complete.reduceRight((a, b) => a + b) === 7 && setTimeout(() => this.commit('handleEnd'), 1500)
         }
         if(state.room === 2) {
             state.current === 1 && val === 'correct' && (state.complete[3] = 1)
@@ -205,6 +206,21 @@ export const mutations = {
         state.result = 'win'
         state.outro = true
         state.animate = 'outro'
+        state.roomWin = state.roomWin++
+    },
+
+    handleNextRoom(state) {
+        state.room = state.room === 1 ? 2 : 1
+        state.result = ''
+        state.outro = false
+        state.animate = 'intro'
+        state.complete = [0,0,0,0,0,0,0]
+        state.current = ''
+        state.modal = false
+    },
+
+    handleReset(state) {
+
     },
 
     handlePick(state, val) {

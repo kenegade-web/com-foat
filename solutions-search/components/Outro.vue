@@ -12,24 +12,30 @@
             p(v-html='data.lose.copy')
     footer
         .buttons(v-if='result === "win"')
-            button.secondary.xl(@click='handleNext(1)' v-html='data.win.button')
+            button.secondary.xl(v-if='roomWin !== 2' @click='handleNext(1)' v-html='data.win.button')
+            button.secondary.xl(v-else @click='handleNext(3)') play Again
             button.secondary.xl(@click='handleNext(2)' v-html='data.win.button2')
         .buttons(v-else)
             button.secondary.xl(@click='handleNext(3)' v-html='data.lose.button')
-            button.secondary.xl.disabled(@click='handleNext(4)' v-html='data.lose.button2')
+            button.secondary.xl(@click='handleNext(4)' v-html='data.lose.button2')
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters({ data: 'outroData' }), ...mapState(['outro', 'modalSize', 'result', 'room']),
+        ...mapGetters({ data: 'outroData' }), ...mapState(['outro', 'modalSize', 'result', 'room', 'roomWin']),
     },
     methods: {
         handleNext(val) {
-            this.room === 1 && val === 2
-                ? window.location.href = '/leaderboard'
-                : location.reload()
+            // this.room === 1 && val === 2
+            //     ? window.location.href = '/leaderboard'
+            //     : location.reload()
+            val === 1 || val === 4
+                ? this.$store.commit('handleNextRoom')
+                : val === 2
+                    ? window.location.href = '/leaderboard'
+                    : location.reload()
         },
     },
 }
