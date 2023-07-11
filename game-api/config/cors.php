@@ -20,7 +20,7 @@ return [
     'allowed_methods' => ['*'],
 
     // 'allowed_origins' => ['http://monkeys.test'],
-    'allowed_origins' => ['games.renegadecommunications.com'],
+    'allowed_origins' => ['https://games.renegadecommunications.com'],
 
     'allowed_origins_patterns' => [],
 
