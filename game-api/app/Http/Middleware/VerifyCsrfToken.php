@@ -15,7 +15,7 @@ class VerifyCsrfToken extends Middleware
         //
         // '/event-leaderboard',
         // '/solutions-leaderboard/solutions/single',
-        'http://monkeys.test/solutions-leaderboard/solutions-single',
+        'solutions-leaderboard/*',
         'http://localhost:3000',
         'https://games.renegadecommunications.com',
         'https://games.xcentercentral.com',

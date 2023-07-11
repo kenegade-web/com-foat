@@ -46,7 +46,7 @@ class SolutionsEntryController extends Controller
     public function store(Request $request)
     {
         //
-        dd($request);
+        // dd($request);
         $entry = SolutionsEntry::where([['email', '=', $request->input('email')],['event_id', '=', $request->input('event_id')]])->first();
         // dd($entry->display_name);
         if(isset($entry)){
