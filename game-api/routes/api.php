@@ -2,7 +2,6 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\EventEntryController;
 
 /*
 |--------------------------------------------------------------------------
@@ -18,5 +17,6 @@ use App\Http\Controllers\EventEntryController;
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
-
-Route::resource('event-leaderboard', EventEntryController::class);
+// Route::get('/solutions-leaderboard/{version?}', [SolutionsEntryController::class, 'index']);
+// Route::post('/solutions-leaderboard/{version?}', [SolutionsEntryController::class, 'store']);
+// Route::resource('event-leaderboard', EventEntryController::class);

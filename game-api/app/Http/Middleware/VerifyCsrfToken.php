@@ -13,7 +13,9 @@ class VerifyCsrfToken extends Middleware
      */
     protected $except = [
         //
-        '/event-leaderboard',
+        // '/event-leaderboard',
+        // '/solutions-leaderboard/solutions/single',
+        'http://monkeys.test/solutions-leaderboard/solutions-single',
         'http://localhost:3000',
         'https://games.renegadecommunications.com',
         'https://games.xcentercentral.com',

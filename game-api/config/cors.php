@@ -15,11 +15,12 @@ return [
     |
     */
 
-    'paths' => ['api/*', '/sanctum/csrf-cookie', 'game-api/public/leaderboard', 'leaderboard','/event-leaderboard/*', 'token'],
+    'paths' => ['api/*', '/sanctum/csrf-cookie', 'game-api/public/leaderboard', 'leaderboard','/event-leaderboard/*','/solutions-leaderboard/*', 'token'],
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => ['games.xcentercentral.com'],
+    // 'allowed_origins' => ['http://monkeys.test'],
+    'allowed_origins' => ['games.renegadecommunications.com'],
 
     'allowed_origins_patterns' => [],
 

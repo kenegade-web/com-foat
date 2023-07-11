@@ -17,7 +17,7 @@ import { animations } from '../assets/gsap'
 
 export default {
     mounted() {
-        // this.$store.dispatch('getCSRF')
+        this.$store.dispatch('getCSRF')
     },
     middleware: ['password-protect'],
     mixins: [animations],

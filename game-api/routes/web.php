@@ -2,7 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\SolutionsEntryController;
 
 /*
 |--------------------------------------------------------------------------
@@ -18,14 +18,16 @@ use Illuminate\Support\Facades\Route;
 
 
 
-Route::post('/tokens/create', function (Request $request) {
-    $token = $request->user()->createToken($request->token_name);
+// Route::post('/tokens/create', function (Request $request) {
+//     $token = $request->user()->createToken($request->token_name);
 
-    return ['token' => $token->plainTextToken];
-});
+//     return ['token' => $token->plainTextToken];
+// });
 
+Route::get('/solutions-leaderboard/{version?}', [SolutionsEntryController::class, 'index']);
+Route::post('/solutions-leaderboard/{version?}', [SolutionsEntryController::class, 'store']);
 Route::get('/event-leaderboard', [EventEntryController::class, 'index']);
-Route::post('/event-leaderboard', [EventEntryController::class, 'store']);
+// Route::post('/event-leaderboard', [EventEntryController::class, 'store']);
 Route::get('/', function (){
     return view('welcome');
 });

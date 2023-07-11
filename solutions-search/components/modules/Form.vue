@@ -5,11 +5,11 @@
       label(for='display_name')
         span *
         | Name to Display on the Leaderboard
-      input(type='text' v-model='entry.display_name')
+      input(type='text' v-model='formData.display_name')
       label.mb-0.pb-0.leading-5(for='email')
         span *
         | Comcast Employee Email
-      input(type='email' v-model='entry.email')
+      input(type='email' v-model='formData.email')
       span.text-sm.float-left.pl-3.pb-3 Work email only, please
       p.text-sm.float-left.pl-3.pb-3.text-red-600.w-full(v-if="this.errors.length") Please correct the following error(s):
         ul
@@ -22,11 +22,11 @@
       label(for='display_name')
         span *
         | Name to Display on the Leaderboard
-      input(type='text' v-model='entry.display_name')
+      input(type='text' v-model='formData.display_name')
       label.mb-0.pb-0.leading-5(for='email')
         span *
         | Team Leader Employee Email
-      input(type='email' v-model='entry.email')
+      input(type='email' v-model='formData.email')
       span.text-sm.float-left.pl-3.pb-3 Work email only, please
       p.text-sm.float-left.pl-3.pb-3.text-red-600.w-full(v-if="this.errors.length") Please correct the following error(s):
         ul
@@ -48,40 +48,40 @@ export default {
   data() {
     return {
       errors: [],
-      entry: {
-        display_name: '',
-        email: '',
+      formData: {
+        display_name: 'ken',
+        email: 'ken@ken.com',
       }
     }
   },
   methods: {
-    checkForm() {
-      this.$store.commit('handleForm', false)
-      this.$store.commit('handleIntro')
+    // checkForm() {
+    //   this.$store.commit('handleForm', false)
+    //   this.$store.commit('handleIntro')
+    // },
+    checkForm(e) {
+
+      this.errors = [];
+
+      if (!this.formData.display_name) {
+        this.errors.push("Name required.");
+      }
+      if (!this.formData.email) {
+        this.errors.push('Valid Comcast email required.');
+      } else if (!this.validEmail(this.formData.email)) {
+        this.errors.push('Valid Comcast email required.');
+      }
+
+      if (!this.errors.length) {
+        this.$store.commit('setUser', this.formData)
+      }
+
+      e.preventDefault();
     },
-    // checkForm(e) {
-
-    //   this.errors = [];
-
-    //   if (!this.entry.display_name) {
-    //     this.errors.push("Name required.");
-    //   }
-    //   if (!this.entry.email) {
-    //     this.errors.push('Valid Comcast email required.');
-    //   } else if (!this.validEmail(this.entry.email)) {
-    //     this.errors.push('Valid Comcast email required.');
-    //   }
-
-    //   if (!this.errors.length) {
-    //     this.$store.commit('setUser', this.entry)
-    //   }
-
-    //   e.preventDefault();
-    // },
-    // validEmail() {
-    //   var re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-    //   return re.test(this.entry.email);
-    // },
+    validEmail() {
+      var re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+      return re.test(this.formData.email);
+    },
   }
 }
 </script>

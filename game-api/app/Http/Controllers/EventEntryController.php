@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\EventEntry;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
+
 
 class EventEntryController extends Controller
 {

@@ -72,9 +72,8 @@ export const state = () => ({
         event_id: 'solutions-search',
         display_name: '',
         email: '',
-        score: 0,
-        time: '',
-        timeRaw: ''
+        time_1: '',
+        time_1_raw: ''
     },
     formTest: {
         event_id: 'solutions_sleuth',
@@ -84,8 +83,8 @@ export const state = () => ({
         time: '00:00:03',
         timeRaw: '0202020'
     },
-    axiosLink: 'http://api.monkeys.test',
-    // axiosLink: 'https://game-api.xcentercentral.com'
+    // axiosLink: 'http://api.monkeys.test',
+    axiosLink: 'https://game-api.xcentercentral.com'
     // axiosLink: 'https://games.renegadecommunications.com/game-api/public',
 })
 
@@ -139,10 +138,7 @@ export const mutations = {
         state.metaGameOpen = !state.metaGameOpen
     },
 
-    handlePlayers(state, val) {
-      console.log(val)
-      state.players = val
-    },
+
 
     handleCurrent(state, val) {
         state.modal = true
@@ -275,21 +271,29 @@ export const mutations = {
         imgs.forEach(path => (new Image().src = path))
     },
 
+    handlePlayers(state, val) {
+      state.players = val
+      state.entry.event_id = val > 1 ? 'solutions-group' : 'solutions-single'
+    },
+    handleForm(state, val) {
+      state.form = val
+    },
+    handleEntry(state, payload) {
+      state.entry.display_name = payload.display_name
+      state.entry.email = payload.email
+    },
+
+    handleTimer(state) {
+      this.commit('timerFirstGo')
+      // state.entry.timeRaw = payload
+    },
     lastMinute(state) {
-        state.lastMinute = true
+      state.lastMinute = true
     },
 
     lastSecond(state) {
-        state.lastSecond = true
+          state.lastSecond = true
     },
-    handleTimer(state) {
-        this.commit('timerFirstGo')
-        // state.entry.timeRaw = payload
-    },
-    handleForm(state, val) {
-        state.form = val
-    },
-
     stopTimer(state) {
         state.timeStopped = true
         state.result = 'lose',
@@ -329,10 +333,6 @@ export const mutations = {
         this.dispatch('postScore', state.entry)
         // state.form = false
     },
-    // handleForm(state, payload) {
-    //     state.entry.display_name = payload.display_name
-    //     state.entry.email = payload.email
-    // },
     handleFormResponse(state, val) {
         val === 'success' ?
             state.formResponse = state.data.form.formResponse :
@@ -367,28 +367,39 @@ export const actions = {
     pushData: ({ commit }) => {
         commit('GA_DATAPUSH')
     },
-//     getLeaderboard({ commit, state }) {
-//         this.$axios.get(state.axiosLink + '/event-leaderboard/'+ state.entry.event_id)
-//             .then(res => {
-//                 console.log(res.data)
-//                 commit('setLeaderboard', res.data)
-//             }).catch(err => console.log(err))
-//     },
-//     postScore({ commit, state }, payload) {
-
-//               this.$axios.post(state.axiosLink + '/event-leaderboard/'+ state.entry.event_id, payload)
-//               .then(res => {
-//                 commit('handleForm', false)
-//                 commit('handleIntro')
-//                 //   commit('setLeaderboard', res.data)
-//               }).catch(err => {
-//                   console.log(err)
-//                   commit('handleFormResponse', 'fail')
-//               })
-
-//   },
-//   getCSRF({ state }) {
-//         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
-//     }
+    getLeaderboard({ commit, state }) {
+        this.$axios.get(state.axiosLink + '/solutions-leaderboard/'+ state.entry.event_id)
+            .then(res => {
+                console.log(res.data)
+                commit('setLeaderboard', res.data)
+            }).catch(err => console.log(err))
+    },
+  //   setUpUser({ commit, state }, payload) {
+  //             this.$axios.post(state.axiosLink + '/solution-leaderboard/'+ state.entry.event_id, payload)
+  //             .then(res => {
+  //               commit('handleForm', false)
+  //               // commit('handleIntro')
+  //               //   commit('setLeaderboard', res.data)
+  //             }).catch(err => {
+  //                 console.log(err)
+  //                 commit('handleFormResponse', 'fail')
+  //             })
+  // },
+    postScore({ commit, state }, payload) {
+              this.$axios.post(state.axiosLink + '/solutions-leaderboard/'+ state.entry.event_id, payload)
+              .then(res => {
+                commit('handleForm', false)
+                commit('handleIntro')
+                //   commit('setLeaderboard', res.data)
+              }).catch(err => {
+                commit('handleForm', false)
+                commit('handleIntro')
+                  console.log(err)
+                  commit('handleFormResponse', 'fail')
+              })
+  },
+  getCSRF({ state }) {
+        this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
+    }
 
 }
