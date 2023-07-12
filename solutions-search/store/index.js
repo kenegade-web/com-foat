@@ -84,8 +84,8 @@ export const state = () => ({
         time: '00:00:03',
         timeRaw: '0202020'
     },
-    // axiosLink: 'http://api.monkeys.test',
-    axiosLink: 'https://game-api.xcentercentral.com'
+    axiosLink: 'http://api.monkeys.test',
+    // axiosLink: 'https://game-api.xcentercentral.com'
     // axiosLink: 'https://games.renegadecommunications.com/game-api/public',
 })
 
@@ -167,7 +167,7 @@ export const mutations = {
             state.current === 8 && (state.complete[5] = 1)
             state.current === 9 && val === 2 && (state.complete[6] = 1)
             state.current === 10 && state.note < 3 && state.modal && state.note++
-            state.complete.length === 7 && state.complete.reduceRight((a, b) => a + b) === 6 && setTimeout(() => this.commit('handleEnd'), 1500)
+            state.complete.length === 7 && state.complete.reduceRight((a, b) => a + b) === 6 && setTimeout(() => this.dispatch('endRound'), 1500)
 
         }
     },
@@ -389,7 +389,13 @@ export const actions = {
                 console.log(res.data)
                 commit('setLeaderboard', res.data)
             }).catch(err => console.log(err))
-    },
+  },
+
+  endRound({ commit }, state) {
+    commit('handleEnd')
+    this.postScore()
+
+  },
   //   setUpUser({ commit, state }, payload) {
   //             this.$axios.post(state.axiosLink + '/solution-leaderboard/'+ state.entry.event_id, payload)
   //             .then(res => {
