@@ -107,4 +107,9 @@ export default {
         height: 100%
         z-index: 99
         cursor: pointer
+@media (max-height: 650px)
+    .outro-module
+        width: 90% !important
+        height: 80% !important
+        padding-bottom: 1rem
 </style>

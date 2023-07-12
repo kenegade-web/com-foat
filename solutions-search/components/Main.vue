@@ -7,7 +7,7 @@
     footer
         ModulesDock
         .logo
-            img(v-if='intro' src='img/cb-logo.png')
+            img(v-if='intro || outro' src='img/cb-logo.png')
     ModulesBackground
 </template>
 

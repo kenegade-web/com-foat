@@ -1,40 +1,43 @@
 <template lang='pug'>
 .form-module
+  p.text-center.-mb-10(v-if='players >= 2') We need one team leader to enter your info.
   .form.mx-auto.text-left(v-if="players < 2")
     p
-      label(for='display_name')
+      label.mb-0.pb-0.leading-5(for='display_name')
         span *
         | Name to Display on the Leaderboard
       input(type='text' v-model='formData.display_name')
+    p
       label.mb-0.pb-0.leading-5(for='email')
         span *
         | Comcast Employee Email
       input(type='email' v-model='formData.email')
       span.text-sm.float-left.pl-3.pb-3 Work email only, please
-      p.text-sm.float-left.pl-3.pb-3.text-red-600.w-full(v-if="this.errors.length") Please correct the following error(s):
+      span.text-sm.float-left.pl-3.pb-3.text-red-600.w-full(v-if="this.errors.length") Please correct the following error(s):
         ul
           li(v-for="error in errors") {{ error }}
     //- .response(v-else)
     //-     img.max-h-64.mx-auto.pb-2(:src='data.image')
     //-     p.form-response(v-html='formResponse')
   .form.mx-auto.text-left.pt-12(v-else)
-    p We need one team leader to enter your info.
+    p 
       label(for='display_name')
         span *
         | Name to Display on the Leaderboard
       input(type='text' v-model='formData.display_name')
+    p
       label.mb-0.pb-0.leading-5(for='email')
         span *
         | Team Leader Employee Email
       input(type='email' v-model='formData.email')
       span.text-sm.float-left.pl-3.pb-3 Work email only, please
-      p.text-sm.float-left.pl-3.pb-3.text-red-600.w-full(v-if="this.errors.length") Please correct the following error(s):
+      span.text-sm.float-left.pl-3.pb-3.text-red-600.w-full(v-if="this.errors.length") Please correct the following error(s):
         ul
           li(v-for="error in errors") {{ error }}
     //- .response(v-else)
     //-     img.max-h-64.mx-auto.pb-2(:src='data.image')
     //-     p.form-response(v-html='formResponse')
-  footer.pb-24.text-center.mt-8
+  footer.pb-8.text-center
     button.primary(@click='checkForm') Submit
       //- button.secondary(@click='handleView("leaderboard")') LEADERBOARD
 </template>
@@ -125,49 +128,28 @@ export default {
                 outline-style: solid
         button
             margin: 2rem auto
-footer
-    width: 100%
-    button
-      padding: 0.75rem 0.25rem 0.45rem 0.25rem
-      height: 60px
-    .option
+    footer
         width: 100%
-        display: flex
-        justify-content: space-evenly
         button
-            height: 40px
-            font-size: 1.3rem
-            max-width: 230px
-@media only screen and (max-device-width: 550px) and (orientation: portrait)
-    .option
-        flex-direction: column
-        button
-            margin: 4% auto
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+          padding: 0.75rem 0.25rem 0.45rem 0.25rem
+          height: 60px
+        .option
+            width: 100%
+            display: flex
+            justify-content: space-evenly
+            button
+                height: 40px
+                font-size: 1.3rem
+                max-width: 230px
+
+@media (max-height: 650px)
   .form-module
-        .form
-          max-width: 97%
-          margin: 0 3%
-          label
-            margin: 0
-          input
-            padding: 1rem 0.5rem 1rem 1rem
-        footer
-          width: 100%
-          text-align: right
-          button
-            max-width: 350px
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
-    .form-module
       .form
-        max-width: 100%
-        label
-          margin: 0
-        input
-          padding: 1rem 0.5rem 1rem 1rem
+        flex-flow: row
+        p
+          width: 48%
+          margin: 0 1%
       footer
-        width: 100%
-        button
-          margin: 10% 0
-          max-width: 350px
+        padding-top: 1rem
+
 </style>

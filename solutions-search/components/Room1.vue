@@ -224,9 +224,11 @@ export default {
                     margin-top: -10px
                     margin-bottom: 5px
             section
-                height: 52%
+                height: 54%
             img
                 margin-top: 0
+                max-width: 110%
+                margin-left: -6.5%
     &.current-3
         section
             img
@@ -262,7 +264,24 @@ export default {
         opacity: 0 !important
 @media (max-height: 650px)
     .modal-module
-        width: 60% !important
-        height: 84% !important
+        width: 57% !important
+        height: 77% !important
         padding-bottom: 1rem
+        &.current-2
+            &.step-2
+                padding-bottom: 0.15rem
+                header
+                    h1
+                        font-size: 2rem
+                    p
+                        font-size: 1.05rem
+                        line-height: 1.05
+                        margin-top: -15px
+                        margin-bottom: 5px
+                footer
+                    p
+                        font-size: 1.05rem
+                        line-height: 1.05
+                        margin: 0
+
 </style>
