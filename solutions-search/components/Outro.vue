@@ -14,11 +14,11 @@
             h3(v-html='finish.title')
             p(v-html='finish.copy')
     footer
-        .buttons(v-if='result === "win"  &&  combo == false')
+        .buttons(v-if='result === "win" && combo == false')
             button.secondary.xl(v-if='roomWin !== 2' @click='handleNext(1)' v-html='data.win.button')
             button.secondary.xl(v-else @click='handleNext(3)') play Again
             button.secondary.xl(@click='handleNext(2)' v-html='data.win.button2')
-        .buttons(v-else-if='result === "lose" &&  combo == false' )
+        .buttons(v-else-if='result === "lose" && combo == false')
             button.secondary.xl(@click='handleNext(3)' v-html='data.lose.button')
             button.secondary.xl(@click='handleNext(4)' v-html='data.lose.button2')
         .buttons(v-else)
@@ -29,7 +29,7 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters({ data: 'outroData', finish :'finishData' }), ...mapState(['outro', 'modalSize', 'result', 'room', 'roomWin', 'combo']),
+        ...mapGetters({ data: 'outroData', finish: 'finishData' }), ...mapState(['outro', 'modalSize', 'result', 'room', 'roomWin', 'combo']),
     },
     methods: {
         handleNext(val) {

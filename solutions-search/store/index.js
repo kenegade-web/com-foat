@@ -205,7 +205,7 @@ export const mutations = {
       state.result = 'win'
       state.outro = true
       state.animate = 'outro'
-      state.roomWin = state.roomWin++
+      state.roomWin++
     },
 
     handleNextRoom(state) {

@@ -28,6 +28,11 @@ export default {
                     this.handleClicks(this.items)
                 })
             }
+            if (val === 1) {
+                this.$nextTick(() => {
+                    this.handleClicks(this.items)
+                })
+            }
         },
         intro(val) {
             if (val === 0 && this.room === 1) {
