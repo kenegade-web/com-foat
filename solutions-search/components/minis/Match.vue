@@ -60,10 +60,10 @@ export default {
 .match-mini
     @include flex-center-absolute
     flex-flow: row wrap
-    width: 68%
-    left: 17.5%
-    height: 66%
-    top: 17%
+    width: 82%
+    left: 9%
+    height: 60%
+    top: 20%
     z-index: 10
     .result
         font-size: 1.5rem
@@ -126,4 +126,13 @@ export default {
     100%
         background: darken($cb-secondary, 20%)
         border-color: $cb-secondary
+@media (max-height: 650px)
+    .match-mini
+        @include flex-center-absolute
+        flex-flow: row wrap
+        width: 82%
+        left: 9%
+        height: 56%
+        top: 22%
+        z-index: 10
 </style>
