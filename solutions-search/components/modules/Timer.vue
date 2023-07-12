@@ -29,6 +29,7 @@ export default {
   },
   watch: {
     timerGo(val) {
+      console.log('TIMER!')
       this.payload.timeRaw = this.totalTime
       this.payload.time = this.minutes + ":" + this.seconds + ":" + this.milliseconds
       val && this.timeRestart ? this.restartTime() :

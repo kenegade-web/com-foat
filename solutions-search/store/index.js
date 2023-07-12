@@ -12,6 +12,7 @@ export const state = () => ({
     carl: 0,
     note: 0,
     room: 1,
+    combo: false,
     players: 1,
     current: '',
     complete: [0,0,0,0,0,0,0],
@@ -74,7 +75,11 @@ export const state = () => ({
         display_name: '',
         email: '',
         time_1: '',
-        time_1_raw: ''
+        time_1_raw: '',
+        time_2: '',
+        time_2_raw: '',
+        time_3: '',
+        time_3_raw: ''
     },
     formTest: {
         event_id: 'solutions_sleuth',
@@ -94,6 +99,7 @@ export const getters = {
     taskData: state => state.data.questions[`room${state.room}`],
     introData: state => state.data.intro[`room${state.room}`],
     outroData: state => state.data.results[`room${state.room}`],
+    finishData: state => state.data.results.finish,
     modalData: state => state.room === 1
         ? ['smartboard', 'computer', 'fax', 'phone', 'keyboard', 'light', 'printer', 'trash', 'postit', 'poster']
         : state.room === 2 && !state.isOffice
@@ -157,7 +163,7 @@ export const mutations = {
             state.current === 6 && (state.complete[6] = 1)
             state.current === 7 && (state.complete[7] = 1)
             state.current === 9 && state.carl < 6 && state.modal && state.carl++
-            state.complete.length === 8 && state.complete.reduceRight((a, b) => a + b) === 7 && setTimeout(() => this.commit('handleEnd'), 1500)
+            state.complete.length === 8 && state.complete.reduceRight((a, b) => a + b) === 7 && setTimeout(() => this.dispatch('endRound'), 1500)
         }
         if(state.room === 2) {
             state.current === 1 && val === 'correct' && (state.complete[3] = 1)
@@ -192,17 +198,14 @@ export const mutations = {
 
     handleOffice(state, val) {
         state.wonOffice = true
-        // !state.officeRight.includes(val) && (state.officeRight = [val, ...state.officeRight])
-
-        // const all = [0,1,2]
-        // all.every(el => state.officeRight.includes(el)) && state.officeRight.length === 3 && (state.wonOffice = true)
     },
 
     handleEnd(state) {
-        state.result = 'win'
-        state.outro = true
-        state.animate = 'outro'
-        state.roomWin = state.roomWin++
+      (state.entry.time_1 !== '' && state.entry.time_2 !== '') ? state.combo = true : null
+      state.result = 'win'
+      state.outro = true
+      state.animate = 'outro'
+      state.roomWin = state.roomWin++
     },
 
     handleNextRoom(state) {
@@ -213,6 +216,9 @@ export const mutations = {
         state.complete = [0,0,0,0,0,0,0]
         state.current = ''
         state.modal = false
+        state.timerStopped = false
+        state.timerFirstGo = true
+        state.timerGo = true
     },
 
     handleReset(state) {
@@ -310,13 +316,16 @@ export const mutations = {
     lastSecond(state) {
           state.lastSecond = true
     },
-    stopTimer(state) {
+    stopTimerFail(state) {
         state.timeStopped = true
         state.result = 'lose',
         state.outro = true,
         state.animate = 'outro'
     },
-
+    stopTimerWin(state) {
+        // state.timeStopped = true
+        state.timerGo = false
+    },
     pauseTimer(state) {
         state.timerGo = !state.timerGo
     },
@@ -333,8 +342,15 @@ export const mutations = {
     },
 
     setEntryTime(state, payload) {
-        state.entry.time = payload.time
-        state.entry.timeRaw = payload.timeRaw
+      state.room == 1 ? (
+        state.entry.time_1 = payload.time,
+        state.entry.time_1_raw = payload.timeRaw
+      ) : (
+        state.entry.time_2 = payload.time,
+        state.entry.time_2_raw = payload.timeRaw
+        )
+      state.entry.time_3_raw = (state.entry.time_1_raw + state.entry.time_2_raw)
+      state.timeStopped = false
     },
     setLeaderboard(state, payload) {
         state.leaderboard = payload
@@ -391,9 +407,10 @@ export const actions = {
             }).catch(err => console.log(err))
   },
 
-  endRound({ commit }, state) {
+  endRound({ commit }) {
     commit('handleEnd')
-    this.postScore()
+    commit('stopTimerWin')
+    //this.$axios.post(state.axiosLink + '/solutions-leaderboard/'+ state.entry.event_id, state.entry)
 
   },
   //   setUpUser({ commit, state }, payload) {

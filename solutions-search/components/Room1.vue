@@ -151,7 +151,7 @@ export default {
             content: url(~/static/img/icon-close.svg)
             position: absolute
             width: 38px
-            top: 10px 
+            top: 10px
             right: 9px
             cursor: pointer
     section
@@ -194,6 +194,7 @@ export default {
             &.info
                 margin-right: -33px
                 margin-top: 20px
+                max-width: 700px
                 &:before
                     content: url(~/static/img/icon-info.svg)
                     position: absolute

@@ -4,27 +4,32 @@
         h3 Comcast Business
         h1 Solutions Sleuth
     section
-        span(v-if='result === "win"')
+        span(v-if='result === "win" && combo == false')
             h3(v-html='data.win.title')
             p(v-html='data.win.copy')
-        span(v-else)
+        span(v-else-if='result === "lose" && combo == false')
             h3(v-html='data.lose.title')
             p(v-html='data.lose.copy')
+        span(v-else)
+            h3(v-html='finish.title')
+            p(v-html='finish.copy')
     footer
-        .buttons(v-if='result === "win"')
+        .buttons(v-if='result === "win"  &&  combo == false')
             button.secondary.xl(v-if='roomWin !== 2' @click='handleNext(1)' v-html='data.win.button')
             button.secondary.xl(v-else @click='handleNext(3)') play Again
             button.secondary.xl(@click='handleNext(2)' v-html='data.win.button2')
-        .buttons(v-else)
+        .buttons(v-else-if='result === "lose" &&  combo == false' )
             button.secondary.xl(@click='handleNext(3)' v-html='data.lose.button')
             button.secondary.xl(@click='handleNext(4)' v-html='data.lose.button2')
+        .buttons(v-else)
+            button.secondary.xl(@click='handleNext(3)' v-html='finish.button')
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters({ data: 'outroData' }), ...mapState(['outro', 'modalSize', 'result', 'room', 'roomWin']),
+        ...mapGetters({ data: 'outroData', finish :'finishData' }), ...mapState(['outro', 'modalSize', 'result', 'room', 'roomWin', 'combo']),
     },
     methods: {
         handleNext(val) {
