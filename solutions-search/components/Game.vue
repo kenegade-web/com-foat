@@ -3,12 +3,12 @@
     include ../assets/pug/index
     Room1(v-if='modal && room === 1')
     Room2(v-if='modal && room === 2')
-    .game-board(v-if='room === 1' :class='{intro: !intro, outro: outro}')
+    .game-board(v-if='room === 1' :class='{intro: !intro, outro: outro}' :key='1')
         .over(v-if='complete[6]' :style='boardSize')
         +room1
-    .game-board(v-if='room === 2 && !isOffice' :class='{intro: !intro, outro: outro}')
+    .game-board(v-if='room === 2 && !isOffice' :class='{intro: !intro, outro: outro}' :key='2')
         +room2
-    .game-board.office(v-if='room === 2 && isOffice' :class='{intro: !intro, outro: outro}')
+    .game-board.office(v-if='room === 2 && isOffice' :class='{intro: !intro, outro: outro}' :key='3')
         .cta( :style='modalSize')
             button.secondary(@click='handleRoom') ← Return to Lobby
         +room3
@@ -23,12 +23,12 @@ export default {
     },
     watch: {
         room(val) {
-            if (val === 2) {
+            if (val === 1) {
                 this.$nextTick(() => {
                     this.handleClicks(this.items)
                 })
             }
-            if (val === 1) {
+            if (val === 2) {
                 this.$nextTick(() => {
                     this.handleClicks(this.items)
                 })
@@ -42,9 +42,16 @@ export default {
             }
         },
         isOffice(val) {
-            this.$nextTick(() => {
-                this.handleClicks(this.items)
-            })
+            if (val === true) {
+                this.$nextTick(() => {
+                    this.handleClicks(this.items)
+                })
+            }
+            if (val === false) {
+                this.$nextTick(() => {
+                    this.handleClicks(this.items)
+                })
+            }
         }
     },
     methods: {

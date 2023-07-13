@@ -12,7 +12,7 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters(['tasks']), ...mapState(['dock', 'room', 'current', 'complete', 'modal', 'wonPhone', 'wonPick', 'wonMatch', 'wonKiosk', 'wonMap', 'officeRight'])
+        ...mapGetters(['tasks']), ...mapState(['dock', 'room', 'current', 'complete', 'modal', 'wonPhone', 'wonPick', 'wonMatch', 'wonKiosk', 'wonMap', 'officeRight', 'clearChecks'])
     },
     watch: {
         // idk / force update
@@ -69,6 +69,10 @@ export default {
         wonMap() {
             const check = document.querySelector('.task-list .item:nth-child(4) .check')
             check.classList.add('complete')
+        },
+        clearChecks() {
+            const checks = document.querySelectorAll('.task-list .item .check')
+            checks.forEach((el) => el.classList.remove('complete'))
         }
     },
 }

@@ -17,6 +17,7 @@ export const state = () => ({
     current: '',
     complete: [0,0,0,0,0,0,0],
     roomWin: 0,
+    clearChecks: false,
     matchRight: [0],
     pickRight: [0],
     kioskRight: [0],
@@ -219,6 +220,7 @@ export const mutations = {
         state.timerStopped = false
         state.timerFirstGo = true
         state.timerGo = true
+        state.clearChecks = true
     },
 
     handleReset(state) {
