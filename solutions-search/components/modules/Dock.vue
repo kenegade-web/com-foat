@@ -4,8 +4,9 @@
     ModulesTimer
     .task-list
         template(v-for='(item, i) in tasks')
-            .item {{ item }}
-                .check(v-if='modal || !modal' :class='{complete: complete[i + 1]}')
+            .item
+              span {{ item }}
+              .check(v-if='modal || !modal' :class='{complete: complete[i + 1]}')
 </template>
 
 <script>
@@ -87,29 +88,30 @@ export default {
     border-top: 4px solid $cb-black
     box-shadow: 0 -10px 100px rgb(0 0 0 / 20%)
     z-index: 200
+    max-width: 80%
     &:before
         content: 'Solutions Tracker'
         @include flex-center
         position: absolute
         color: white
-        font-size: 1.2rem
-        padding-top: 0.35rem
-        width: 19%
-        min-width: 250px
+        font-size:1.7vh
+        // padding-top: 0.35rem
+        width: 10%
+        min-width: 200px
         text-transform: uppercase
-        background: $cb-secondary
-        outline: 4px solid $cb-black
-        border-radius: 12px 12px 0 0
-        top: -44px
+        //background: $cb-secondary
+        // outline: 4px solid $cb-black
+        // border-radius: 12px 12px 0 0
+        top: 1vh
         left: 2px
-        height: 40px
+        height: 10px
     .timer
         @include flex-center
         @include x-font-bold
         align-self: stretch
-        width: 19%
-        min-width: 250px
-        padding-top: 0.5rem
+        width: 10%
+        min-width: 200px
+        padding-top: .8rem
         background: $cb-primary
         font-size: 2.65vw
         color: white
@@ -118,7 +120,7 @@ export default {
     .task-list
         display: flex
         flex-flow: row wrap
-        width: 81%
+        width: 90%
         font-size: 1.1rem
         background: $cb-white
         border-left: 4px solid $cb-black
@@ -129,8 +131,14 @@ export default {
             align-items: center
             width: 33.333%
             padding-left: 1rem
+            padding-bottom: 0
+
             font-size: 1.25vw
+            // line-height: .5rem
             border-bottom: 4px solid $cb-black
+            span
+              height: 70%
+              //padding-top: .4rem
             .check
                 position: relative
                 width: 11%
@@ -141,7 +149,7 @@ export default {
                 &:before
                     content: ''
                     position: absolute
-                    width: 100% 
+                    width: 100%
                     height: 100%
                     left: 0
                     top: 0

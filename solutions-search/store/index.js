@@ -13,7 +13,11 @@ export const state = () => ({
     note: 0,
     room: 1,
     combo: false,
-    players: 1,
+    isTeam: false,
+    isLeader: true,
+    addTeam: false,
+    teamMembers: [],
+    teamLeader:{},
     current: '',
     complete: [0,0,0,0,0,0,0],
     roomWin: 0,
@@ -54,6 +58,7 @@ export const state = () => ({
     timerGo: false,
     timeStopped: false,
     timeRestart: false,
+    timerReset: false,
     gaData: {
         event: 'QuestionAnswered',
         category: '',
@@ -73,6 +78,7 @@ export const state = () => ({
     },
     entry: {
         event_id: 'solutions-search',
+        team_name: '',
         display_name: '',
         email: '',
         time_1: '',
@@ -81,14 +87,6 @@ export const state = () => ({
         time_2_raw: '',
         time_3: '',
         time_3_raw: ''
-    },
-    formTest: {
-        event_id: 'solutions_sleuth',
-        display_name: 'Kenbot',
-        email: 'kenegade@gmail.com',
-        score: 22,
-        time: '00:00:03',
-        timeRaw: '0202020'
     },
     axiosLink: 'http://api.monkeys.test',
     // axiosLink: 'https://game-api.xcentercentral.com'
@@ -146,8 +144,6 @@ export const mutations = {
         state.metaGameOpen = !state.metaGameOpen
     },
 
-
-
     handleCurrent(state, val) {
         state.modal = true
         state.current = val
@@ -175,14 +171,12 @@ export const mutations = {
             state.current === 9 && val === 2 && (state.complete[6] = 1)
             state.current === 10 && state.note < 3 && state.modal && state.note++
             state.complete.length === 7 && state.complete.reduceRight((a, b) => a + b) === 6 && setTimeout(() => this.dispatch('endRound'), 1500)
-
         }
     },
 
     setBoardSize(state, payload) {
         state.boardSize = {width: payload[0] + 'px', height: payload[1] + 'px'}
         state.modalSize = {width: (payload[0] - 50) + 'px', height: (payload[1] - 50) + 'px'}
-
     },
 
     handleMatch(state, val) {
@@ -202,11 +196,10 @@ export const mutations = {
     },
 
     handleEnd(state) {
-      (state.entry.time_1 !== '' && state.entry.time_2 !== '') ? state.combo = true : null
       state.result = 'win'
       state.outro = true
       state.animate = 'outro'
-      state.roomWin++
+      // state.roomWin++
     },
 
     handleNextRoom(state) {
@@ -219,8 +212,11 @@ export const mutations = {
         state.modal = false
         state.timerStopped = false
         state.timerFirstGo = true
-        state.timerGo = true
+        state.timerGo = false
+        state.timerReset = true
         state.clearChecks = true
+        state.intro = 3
+        state.combo = true
     },
 
     handleReset(state) {
@@ -280,12 +276,6 @@ export const mutations = {
         state.mapRight.includes(+val.currentTarget.dataset.pick)
             ? (state.kioskRight.splice(state.mapRight.indexOf(+val.currentTarget.dataset.pick), 1))
             : state.mapRight = [+val.currentTarget.dataset.pick, ...state.mapRight]
-
-            // const active = document.querySelectorAll('#map-game #areas g.active')
-            // const all = [0,1,2,3,4]
-            // all.every(el => state.mapRight.includes(el)) && state.mapRight.length === 5 && (
-
-            //     )
     },
 
     preloadImages(state, val) {
@@ -296,8 +286,18 @@ export const mutations = {
     },
 
     handlePlayers(state, val) {
-      state.players = val
-      state.entry.event_id = val > 1 ? 'solutions-group' : 'solutions-single'
+      state.isTeam = val > 1 ?? true
+      state.entry.event_id = state.isTeam ? 'solutions-group' : 'solutions-single'
+    },
+
+    handleLeader(state, val) {
+        state.teamLeader = Object.assign({}, state.entry)
+        state.isLeader = val
+    },
+
+    addTeamMember(state) {
+      let tempEntry = Object.assign({}, state.entry)
+      state.teamMembers.push(tempEntry)
     },
     handleForm(state, val) {
       state.form = val
@@ -306,11 +306,15 @@ export const mutations = {
       state.entry.display_name = payload.display_name
       state.entry.email = payload.email
     },
+    resetEntry(state) {
+      state.entry.display_name = state.teamLeader.display_name
+      state.entry.email = state.teamLeader.email
+    },
 
     handleTimer(state) {
       this.commit('timerFirstGo')
-      // state.entry.timeRaw = payload
     },
+
     lastMinute(state) {
       state.lastMinute = true
     },
@@ -318,16 +322,18 @@ export const mutations = {
     lastSecond(state) {
           state.lastSecond = true
     },
+
     stopTimerFail(state) {
         state.timeStopped = true
         state.result = 'lose',
         state.outro = true,
         state.animate = 'outro'
-    },
+   },
+
     stopTimerWin(state) {
-        // state.timeStopped = true
         state.timerGo = false
     },
+
     pauseTimer(state) {
         state.timerGo = !state.timerGo
     },
@@ -335,12 +341,18 @@ export const mutations = {
     timerFirstGo(state) {
         state.timerGo = !state.timerGo, state.started = true
     },
+
     setFreeze(state, val) {
         state.freeze = val
     },
+
     handleFreeze(state, { val, time }) {
         state.freeze = val
         setTimeout(() => this.commit('setFreeze', !val), time)
+    },
+
+    setComboTime(state, val) {
+      state.entry.time_3 = val
     },
 
     setEntryTime(state, payload) {
@@ -352,26 +364,45 @@ export const mutations = {
         state.entry.time_2_raw = payload.timeRaw
         )
       state.entry.time_3_raw = (state.entry.time_1_raw + state.entry.time_2_raw)
+      // if (state.entry.time_2 != '' && state.entry.time_1 != '') {
+      //   state.combo = true
+      //   this.dispatch('convertComboTime')
+      // }
+      if (state.combo) {
+        // state.combo = true
+        this.dispatch('convertComboTime')
+      }
       state.timeStopped = false
     },
+
     setLeaderboard(state, payload) {
         state.leaderboard = payload
     },
+
     startBoardScroll(state) {
         state.boardScroll = true
         console.log('start')
     },
-    setUser(state, payload) {
+
+    setUser(state, payload, commit) {
+        state.entry.team_name = payload.team_name !== '' ? payload.team_name : ''
         state.entry.display_name = payload.display_name
         state.entry.email = payload.email
-        this.dispatch('postScore', state.entry)
+        state.isLeader? this.dispatch('postScore', state.entry) : this.commit('addTeamMember')
         // state.form = false
     },
+
+    setTeam(state) {
+        this.dispatch('postTeam')
+        // state.form = false
+    },
+
     handleFormResponse(state, val) {
         val === 'success' ?
             state.formResponse = state.data.form.formResponse :
             state.formResponse = 'Something went wrong.<br>Please try again.'
     },
+
     GA_DATAHANDLE(state, payload) {
         state.gaData.category = payload.category
         state.gaData.question = payload.question
@@ -379,68 +410,86 @@ export const mutations = {
         window.dataLayer.push(state.gaData)
         console.log(state.gaData.event)
     },
+
     GA_RESULTSET(state) {
         state.gaResult.numCorrect = state.correct.length
         state.correct.length === 15 ? state.gaResult.winLose = 1 : state.gaResult.winLose = 0
         this.commit('GA_STARTENDDATAPUSH', 'end')
     },
+
     GA_STARTENDDATAPUSH(state, val) {
         // val == 'start' ? window.dataLayer.push(state.gaStart) : window.dataLayer.push(state.gaResult)
         // console.log(val === 'end' && state.gaResult)
     }
-
-
 }
 export const actions = {
 
-    setPlayersAndForm({ commit }, val) {
-      commit('handlePlayers', val)
-      commit('handleForm', true)
-    },
-
-    pushData: ({ commit }) => {
-        commit('GA_DATAPUSH')
-    },
-    getLeaderboard({ commit, state }) {
-        this.$axios.get(state.axiosLink + '/solutions-leaderboard/'+ state.entry.event_id)
-            .then(res => {
-                console.log(res.data)
-                commit('setLeaderboard', res.data)
-            }).catch(err => console.log(err))
+  setPlayersAndForm({ commit }, val) {
+    commit('handlePlayers', val)
+    commit('handleForm', true)
   },
 
+  pushData: ({ commit }) => {
+      commit('GA_DATAPUSH')
+  },
+  getLeaderboard({ commit, state }) {
+      this.$axios.get(state.axiosLink + '/solutions-leaderboard/')
+          .then(res => {
+              console.log(res.data)
+              commit('setLeaderboard', res.data)
+          }).catch(err => console.log(err))
+  },
+  convertComboTime({ commit , state}) {
+      let milliseconds = Math.floor((state.entry.time_3_raw / 10) % 100);
+      let seconds = Math.floor((state.entry.time_3_raw / 1000) % 60);
+      let minutes = Math.floor((state.entry.time_3_raw / 1000 / 60) % 60);
+      let totalTime= minutes + ":" + seconds + ":" + milliseconds
+      commit('setComboTime', totalTime)
+  },
   endRound({ commit }) {
     commit('handleEnd')
     commit('stopTimerWin')
-    //this.$axios.post(state.axiosLink + '/solutions-leaderboard/'+ state.entry.event_id, state.entry)
-
+    this.dispatch('postScore')
   },
-  //   setUpUser({ commit, state }, payload) {
-  //             this.$axios.post(state.axiosLink + '/solution-leaderboard/'+ state.entry.event_id, payload)
-  //             .then(res => {
-  //               commit('handleForm', false)
-  //               // commit('handleIntro')
-  //               //   commit('setLeaderboard', res.data)
-  //             }).catch(err => {
-  //                 console.log(err)
-  //                 commit('handleFormResponse', 'fail')
-  //             })
-  // },
-    postScore({ commit, state }, payload) {
-              this.$axios.post(state.axiosLink + '/solutions-leaderboard/'+ state.entry.event_id, payload)
-              .then(res => {
-                commit('handleForm', false)
-                commit('handleIntro')
-                //   commit('setLeaderboard', res.data)
-              }).catch(err => {
-                commit('handleForm', false)
-                commit('handleIntro')
-                  console.log(err)
-                  commit('handleFormResponse', 'fail')
-              })
+  postTeam({ commit, state }) {
+    this.$axios.post(state.axiosLink + '/solutions-leaderboard/' + state.entry.event_id, state.teamMembers)
+      .then(res => {
+        commit('handleForm', false)
+        commit('handleIntro')
+        commit('resetEntry')
+      }).catch(err => {
+        //this.dispatch('formResponse')
+            // commit('handleForm', false)
+            // commit('handleIntro')
+            // console.log(err)
+            // commit('handleFormResponse', 'fail')
+      })
+  },
+  postScore({ commit, state }) {
+    this.$axios.post(state.axiosLink + '/solutions-leaderboard/' + state.entry.event_id, state.entry)
+      .then(res => {
+        this.dispatch('formResponse')
+
+      }).catch(err => {
+        this.dispatch('formResponse')
+            // commit('handleForm', false)
+            // commit('handleIntro')
+            // console.log(err)
+            // commit('handleFormResponse', 'fail')
+      })
   },
   getCSRF({ state }) {
-        this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
+      this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
+  },
+  formResponse({ commit, state }) {
+    if (state.isTeam && state.isLeader) {
+          commit('handleLeader', false)
+          commit('addTeamMember')
+    } else if(state.isTeam && !state.isLeader){
+          commit('addTeamMember')
+    } else {
+      commit('handleForm', false)
+      !state.outro ?  commit('handleIntro') : null
     }
-
+  }
 }

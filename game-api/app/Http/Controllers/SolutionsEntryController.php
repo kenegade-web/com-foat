@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\SolutionsEntry;
+use App\Models\TeamMember;
+use Illuminate\Support\Arr;
 
 
 class SolutionsEntryController extends Controller
@@ -14,10 +16,11 @@ class SolutionsEntryController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index($version = null)
     {
         //
-        $results = SolutionsEntry::orderBy('score', 'desc')->get();
+        ddh($version);
+        $results = SolutionsEntry::where('event_id', $version)->get();
 
         // $results->map(function($item){
         //     $item->last_name = Str::substr($item->last_name, 0,1).".";
@@ -43,33 +46,52 @@ class SolutionsEntryController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(Request $request, $version = null)
     {
-        //
-        // dd($request);
-        $entry = SolutionsEntry::where([['email', '=', $request->input('email')],['event_id', '=', $request->input('event_id')]])->first();
-        // dd($entry->display_name);
-        if(isset($entry)){
-            if(isset($entry->time_1)) {
-                $entry->time_1 = $request->input('time_1');
-                $entry->time_1_raw = $request->input('time_1_raw');
-            }
-            if(isset($entry->time_2)) {
-                $entry->time_2 = $request->input('time_2');
-                $entry->time_2_raw = $request->input('time_2_raw');
-            }
-            if(isset($entry->time_3)) {
-                $entry->time_3 = $request->input('time_3');
-                $entry->time_3_raw = $request->input('time_3_raw');
-            }
-            $entry->save();
+        $teamLeaderInput = Arr::exists($request->input(), 'display_name');
+        // ddh($teamLeaderInput);
+        if($version == 'solutions-group' && $teamLeaderInput){
+            $this->addEntry($request->input());
         } else {
-            $entry = SolutionsEntry::create(
-                $request->input()
-            );
+            foreach($request->input() as $entryData){
+                $this->addTeamEntry($entryData);
+            }
         }
 
         return response('success', 200);
+    }
+
+    public function addEntry($entryData){
+        $entry = SolutionsEntry::where([['email', '=', $entryData["email"]],['event_id', '=', $entryData["event_id"]]])->first();
+        if(isset($entry)){
+            if($entryData['time_1'] !== '') {
+                $entry->time_1 = $entryData['time_1'];
+                $entry->time_1_raw = $entryData['time_1_raw'];
+            }
+            if($entryData['time_2'] !== '') {
+                $entry->time_2 = $entryData['time_2'];
+                $entry->time_2_raw = $entryData['time_2_raw'];
+            }
+            if($entryData['time_3_raw'] !== '') {
+                $entry->time_3 = $entryData['time_3'];
+                $entry->time_3_raw = $entryData['time_3_raw'];
+            }
+            $entry->save();
+            } else {
+                $entry = SolutionsEntry::create(
+                    $entryData
+                );
+            }
+        }
+    public function addTeamEntry($entryData){
+        $teamMember = TeamMember::where([['email', '=', $entryData["email"]],['event_id', '=', $entryData["event_id"]]])->first();
+        if(isset($teamMember)){
+            $teamMember->update($entryData);
+        } else {
+            TeamMember::create(
+                $entryData
+            );
+        }
     }
 
     /**

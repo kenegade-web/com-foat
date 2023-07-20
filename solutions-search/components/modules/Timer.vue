@@ -25,15 +25,17 @@ export default {
     }
   },
   computed: {
-    ...mapState(['timerGo', 'timeRestart', 'players', 'round', 'timeStopped', 'lastMinute', 'lastSecond'])
+    ...mapState(['timerGo', 'timeRestart', 'players', 'round', 'timeStopped', 'lastMinute', 'lastSecond','timerReset'])
   },
   watch: {
     timerGo(val) {
-      console.log('TIMER!')
       this.payload.timeRaw = this.totalTime
       this.payload.time = this.minutes + ":" + this.seconds + ":" + this.milliseconds
       val && this.timeRestart ? this.restartTime() :
         val ? this.goTime() : (this.stopTime(), this.$store.commit('setEntryTime', this.payload))
+    },
+    timerReset(val) {
+      val ? (this.minutes = '00', this.seconds = '00', this.milliseconds ='00'): null
     }
   },
   methods: {
@@ -99,6 +101,8 @@ export default {
       justify-content: center
       width: 18vw
       .time
+        padding-top: .4rem
+        line-height: 1rem
         span
           display: inline-flex
           position: relative

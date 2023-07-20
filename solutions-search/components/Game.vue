@@ -202,11 +202,11 @@ export default {
     #board
         position: absolute
         overflow: visible
-        width: 80%
-        max-width: 1020px
-        max-height: 690px
+        width: 90%
+        max-width: 1080px
+        max-height: 750px
         z-index: 1
-        #border 
+        #border
             stroke: $cb-black
             stroke-width: 12px
             filter: blur(16px)

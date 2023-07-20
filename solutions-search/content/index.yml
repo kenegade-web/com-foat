@@ -8,7 +8,7 @@ tasks:
     - Connection Pro
   room2:
     - X1 for Hospitality
-    - Managed WiFi with Analytics
+    - Managed WiFi w/ Analytics
     - Cybersecurity
     - Data Networking
     - Unified Communications
@@ -36,6 +36,7 @@ intro:
       copy: <strong>Upper Market</strong><span style="display:block;height:10px"></span><br>Stemper Suites International is a luxury hotel chain with dozens of destinations around the world. They need secure, reliable solutions, especially during a busy event like they have this weekend.<span style="display:block;height:10px"></span>Explore the hotel to find clues and solve the puzzles in time.
       copy2: "HINT: Some puzzles are in the back-of-house office.<br>Now, how might an employee get there?"
       button: Enter the Hotel
+
 
 questions:
   room1:

@@ -2,9 +2,9 @@
 .intro-module(:class='[`intro-${intro}`, `room-${room}`]' :style='modalSize')
     header(:class='{form}')
         h3 Comcast Business
-        h1 Solutions Sleuth
+        h1 Solutions Search
     section
-        ModulesForm(v-if='form')
+        ModulesFormWrap(v-if='form')
         p(v-if='intro === 1 && !form' v-html='data.select1.copy')
         p(v-if='intro === 2' v-html='data.select2.copy')
         p(v-if='intro === 3' v-html='data.intro.copy')

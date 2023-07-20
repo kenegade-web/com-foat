@@ -33,14 +33,11 @@ export default {
     },
     methods: {
         handleNext(val) {
-            // this.room === 1 && val === 2
-            //     ? window.location.href = '/leaderboard'
-            //     : location.reload()
-            val === 1 || val === 4
-                ? this.$store.commit('handleNextRoom')
-                : val === 2
-                    ? window.location.href = '/leaderboard'
-                    : location.reload()
+          val === 1 || val === 4
+            ? this.$store.commit('handleNextRoom')
+            : val === 2
+              ? window.location.href = '/leaderboard'
+              : location.reload()
         },
     },
 }

@@ -17,8 +17,9 @@ class CreateTeamMembers extends Migration
 		Schema::create('team_members', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('event_id');
-            $table->string('name');
-            $table->string('leader_email');
+            $table->string('team_name');
+            $table->foreign('team_name')->references('team_name')->on('solutions_entries');
+            $table->string('display_name');
             $table->string('email');
             $table->timestamps();
         });

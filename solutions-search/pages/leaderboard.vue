@@ -33,7 +33,7 @@
                     .cb-name
                         .title name
                         span(v-for='el in top30') {{ el.display_name }}
-                    .cb-score 
+                    .cb-score
                         .title &nbsp;
                         span(v-for='el in top30') &nbsp;
                     .cb-time
@@ -46,8 +46,12 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
+    mounted() {
+      console.log('jerky')
+      this.$store.dispatch('getLeaderboard')
+    },
     computed: {
-        ...mapGetters({}), ...mapState({ leaderboard: 'dummy', boardScroll: 'boardScroll' }),
+        ...mapGetters({}), ...mapState({ leaderboard: 'leaderboard', boardScroll: 'boardScroll' }),
         top15() { return this.leaderboard.slice(this.boardsLeft[0], this.boardsLeft[1]) },
         top30() { return this.leaderboard.slice(this.boardsRight[0], this.boardsRight[1]) },
         boardStart() {
@@ -85,7 +89,6 @@ export default {
             }, 7000) : null
         }
     },
-    mounted() { },
     methods: {},
 }
 </script>
@@ -93,7 +96,7 @@ export default {
 <style lang='sass' scoped>
 .leaderboard-page
     @include flex-center-absolute
-    background: url(~static/img/bg-room-1-backdrop-2.jpg)   
+    background: url(~static/img/bg-room-1-backdrop-2.jpg)
     background-size: cover
     .modal
         @include flex-center-absolute
@@ -228,7 +231,7 @@ export default {
                             width: 100%
                             font-size: 2.5vh
                             font-weight: 500
-                            padding: 0.25rem 0.5rem 0.15rem 0 
+                            padding: 0.25rem 0.5rem 0.15rem 0
                             border-bottom: 1px solid $mtm-gray
                             z-index: 2
                             color: $mtm-dark

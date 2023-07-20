@@ -25,7 +25,7 @@ export const animations = {
         // TRIGGER
         playIntro() {
             const tl = gsap.timeline()
-            tl.to('.dock-module', {duration: 0.5, y: '0%', opacity: 1, ease: 'power2.out'})
+            tl.to('.dock-module', {duration: 0.5, y: '-20%', opacity: 1, ease: 'power2.out'})
         },
         playModal() {
             const tl = gsap.timeline()
