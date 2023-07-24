@@ -59,6 +59,7 @@ export const state = () => ({
     timeStopped: false,
     timeRestart: false,
     timerReset: false,
+    leaderVersion:'groupResults',
     gaData: {
         event: 'QuestionAnswered',
         category: '',
@@ -376,7 +377,14 @@ export const mutations = {
     },
 
     setLeaderboard(state, payload) {
-        state.leaderboard = payload
+      state.leaderboard = JSON.parse(JSON.stringify(payload))
+  },
+  sortLeaderboard(state, payload) {
+      state.sortedLeaderboard =  payload.leaderboardData.sort((a, b) => { return b[payload.sortMetric] - a[payload.sortMetric]})
+    },
+
+    setLeaderVersion(state, payload) {
+      state.leaderVersion = payload
     },
 
     startBoardScroll(state) {
@@ -433,9 +441,8 @@ export const actions = {
       commit('GA_DATAPUSH')
   },
   getLeaderboard({ commit, state }) {
-      this.$axios.get(state.axiosLink + '/solutions-leaderboard/')
+      this.$axios.get(state.axiosLink + '/solutions-leaderboard')
           .then(res => {
-              console.log(res.data)
               commit('setLeaderboard', res.data)
           }).catch(err => console.log(err))
   },
@@ -491,5 +498,8 @@ export const actions = {
       commit('handleForm', false)
       !state.outro ?  commit('handleIntro') : null
     }
+  },
+  openLeaderboard() {
+      window.open(window.location.href+'/leaderboard')
   }
 }

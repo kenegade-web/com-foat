@@ -17,12 +17,12 @@
         .buttons(v-if='result === "win" && combo == false')
             button.secondary.xl(v-if='roomWin !== 2' @click='handleNext(1)' v-html='data.win.button')
             button.secondary.xl(v-else @click='handleNext(3)') play Again
-            button.secondary.xl(@click='handleNext(2)' v-html='data.win.button2')
+            button.secondary.xl(@click='goLeader' v-html='data.win.button2')
         .buttons(v-else-if='result === "lose" && combo == false')
             button.secondary.xl(@click='handleNext(3)' v-html='data.lose.button')
             button.secondary.xl(@click='handleNext(4)' v-html='data.lose.button2')
         .buttons(v-else)
-            button.secondary.xl(@click='handleNext(3)' v-html='finish.button')
+            button.secondary.xl(@click='goLeader' v-html='finish.button')
 </template>
 
 <script>
@@ -38,7 +38,10 @@ export default {
             : val === 2
               ? window.location.href = '/leaderboard'
               : location.reload()
-        },
+      },
+      goLeader() {
+          this.$store.dispatch('openLeaderboard')
+      }
     },
 }
 </script>

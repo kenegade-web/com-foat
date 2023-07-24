@@ -17,7 +17,7 @@ class CreateSolutionsEntries extends Migration
 		Schema::create('solutions_entries', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('event_id');
-            $table->string('team_name');
+            $table->string('team_name')->nullable();
             $table->string('display_name');
             $table->string('email');
             $table->string('time_1', 100)->nullable();

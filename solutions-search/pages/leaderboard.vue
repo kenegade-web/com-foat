@@ -4,41 +4,34 @@
         header
             .logo
                 h3 Comcast Business
-                h1 Solutions Sleuth
-            .title
-                h1 Individual
-                h1 Sketch-Model-Build Graphic Design
-            //- .buttons
-            //-     button.secondary button
-            //-     button.secondary button
+                h1 Solutions Search
+
+        .buttons.flex.mb-4(class="w-3/4")
+            button.secondary(@click="setLeaderVersion('singleResults')") Individuals
+            button.secondary(@click="setLeaderVersion('groupResults')") Teams
+        .title.font-medium.mb-3.text-3xl.text-white
+            h1 {{leaderVersion == 'singleResults' ? 'Individual': 'Teams'}} Leaderboard
         section
             .row
                 .column
-                    .cb-rank
-                        .rank &nbsp;
-                        span(v-for='el in top15') {{ el.rowNum }}
-                    .cb-name
-                        .title name
-                        span(v-for='el in top15') {{ el.display_name }}
-                    .cb-score
-                        .title &nbsp;
-                        span(v-for='el in top15') &nbsp;
-                    .cb-time
-                        .title time
-                        span(v-for='el in top15') {{ el.time }}
-                .column
-                    .cb-rank
-                        .rank &nbsp;
-                        span(v-for='el in top30') {{ el.rowNum }}
-                    .cb-name
-                        .title name
-                        span(v-for='el in top30') {{ el.display_name }}
-                    .cb-score
-                        .title &nbsp;
-                        span(v-for='el in top30') &nbsp;
-                    .cb-time
-                        .title time
-                        span(v-for='el in top30') {{ el.time }}
+                  .cb-rank
+                      .rank &nbsp;
+                      span(v-for='(el, index) in this.leaderboardData' :key="index") {{ index+1 }}
+                  .cb-name(v-if="leaderVersion == 'singleResults'")
+                      .title name
+                      span(v-for='el in this.leaderboardData') {{ el.display_name }}
+                  .cb-name(v-else)
+                      .title Team Name
+                      span(v-for='el in this.leaderboardData') {{ el.team_name }}
+                  .cb-time
+                      .title(@click="sortLeaderboard('time_1_raw')") Sketch Model Build
+                      span(v-for='el in this.leaderboardData') {{ el.time_1 != null ? el.time_1 : 'N/A' }}
+                  .cb-time
+                      .title(@click="sortLeaderboard('time_2_raw')") Stemper Suites
+                      span(v-for='el in this.leaderboardData') {{ el.time_2 != null ? el.time_2 : 'N/A' }}
+                  .cb-time
+                      .title(@click="sortLeaderboard('time_3_raw')") Combined Time
+                      span(v-for='el in this.leaderboardData') {{ el.time_3 != null ? el.time_3 : 'N/A'}}
         footer
 
 </template>
@@ -46,32 +39,40 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    mounted() {
-      console.log('jerky')
+    beforeMount() {
       this.$store.dispatch('getLeaderboard')
-    },
-    computed: {
-        ...mapGetters({}), ...mapState({ leaderboard: 'leaderboard', boardScroll: 'boardScroll' }),
-        top15() { return this.leaderboard.slice(this.boardsLeft[0], this.boardsLeft[1]) },
-        top30() { return this.leaderboard.slice(this.boardsRight[0], this.boardsRight[1]) },
-        boardStart() {
-            return this.boardIndex * 15
-        },
-        boardsLeft() {
-            return [this.boardIndex * 15, parseInt(this.boardIndex * 15 + 15)]
-        },
-        boardsRight() {
-            return [(this.boardIndex + 1) * 15, parseInt((this.boardIndex + 1) * 15 + 15)]
-        },
-        boardLength() {
-            return this.leaderboard.length / 15
-        }
     },
     data() {
         return {
-            showLeader: false,
-            boardIndex: 0,
+          showLeader: false,
+          boardIndex: 0,
+          sortedLeaderboard: []
         }
+    },
+    computed: {
+        ...mapGetters({}), ...mapState(['leaderboard','boardScroll','leaderVersion']),
+      // top15() {
+      //   return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].slice(this.boardsLeft[0], this.boardsLeft[1]) : []
+      // },
+      // top30() {
+      //   return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].slice(this.boardsRight[0], this.boardsRight[1]) : []
+      // },
+      leaderboardData() {
+        return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion] : []
+      },
+      boardLength() {
+          return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].length / 15 : .5
+      },
+      boardStart() {
+          return this.boardIndex * 15
+      },
+      boardsLeft() {
+          return [this.boardIndex * 15, parseInt(this.boardIndex * 15 + 15)]
+      },
+      boardsRight() {
+          return [(this.boardIndex + 1) * 15, parseInt((this.boardIndex + 1) * 15 + 15)]
+      },
+
     },
     watch: {
         boardIndex() {
@@ -89,7 +90,20 @@ export default {
             }, 7000) : null
         }
     },
-    methods: {},
+    methods: {
+      setLeaderVersion(val) {
+        this.$store.commit('setLeaderVersion', val)
+      },
+      sortLeaderboard(val) {
+        let payload = {
+          'leaderboardData': this.leaderboardData,
+          'sortMetric': val
+        }
+        this.$store.commit('sortLeaderboard', payload)
+        // console.log('leader'+ leaderData)
+        // this.sortedLeaderboard = leaderData.sort((a, b) => { return b.time_1_raw - a.time_1_raw})
+      }
+    },
 }
 </script>
 
@@ -112,7 +126,7 @@ export default {
             font-family: montserrat, sans-serif
             font-size: 1.3rem
             line-height: 1.2
-            height: 33.333%
+            height: 20.333%
             width: 100%
             color: $cb-white
             z-index: 100
@@ -150,12 +164,11 @@ export default {
                 span
                     padding: 0 0.25rem
 
-            .buttons
-                display: flex
-                justify-content: flex-end
-                width: 65%
-                button
-                    margin: 0 1rem
+        button
+            justify-content: space-around
+            width: 40%
+            // button
+            //     margin: 0 1rem
         section
             padding: 0 2.5%
             height: 77%
@@ -169,83 +182,56 @@ export default {
                 z-index: 1
                 .column
                     display: flex
-                    width: 50%
+                    width: 100%
                     justify-content: space-between
                     text-align: left
                     padding: 1rem 1rem
                     .rank
-                        font-size: 2.75vh
+                        font-size: 1.8vh
                         // text-transform: uppercase
-                        padding: 0.1rem 0.5rem
+                        // padding: 0.1rem 0.5rem
                         font-weight: bold
                         color: $mtm-dark
                         background: none
                     .title
-                        font-size: 2.75vh
+                        font-size: 1.8vh
                         text-transform: uppercase
-                        padding: 0.1rem 0.5rem
+                        // padding: 0.1rem 0.5rem
                         font-weight: bold
                         color: $mtm-dark
                         background: none
-                    &:nth-child(1)
-                        div
-                            span:first-of-type, span:nth-of-type(2), span:nth-of-type(3)
-                                    font-size: 2.75vh
-                                    text-transform: uppercase
-                                    color: white
-                                    background: lighten($cb-primary, 30%)
-                                    margin-bottom: 0.15rem
-                            span:nth-of-type(2)
-                                    background: lighten($cb-primary, 15%)
-                            span:nth-of-type(3)
-                                    background: $cb-primary
-                        .cb-rank
-                            text-align: center
-                            span:first-of-type, span:nth-of-type(2), span:nth-of-type(3)
-                                    border-radius: 8px 0 0 8px
-                        .cb-name
-                            span:first-of-type, span:nth-of-type(2), span:nth-of-type(3)
-                                    border-right: 0
-                        .cb-score
-                            text-align: center
-                            span:first-of-type, span:nth-of-type(2), span:nth-of-type(3)
-                                    border-right: none
-                                    border-left: none
-                        .cb-time
-                            text-align: right
-                            span:first-of-type, span:nth-of-type(2), span:nth-of-type(3)
-                                    border-left: none
-                                    border-radius: 0 8px 8px 0
-                                    margin-left: -1rem
-                                    width: calc(100% + 1rem)
-                                    padding-left: 0
-                    &:nth-child(2)
-                        border-left: 2px solid lighten($mtm-primary, 44%)
-                        div div
-                            margin-bottom: 1rem
+                    .cb-time
+                      .title
+                        cursor: pointer
+                        text-align: center
+                      span
+                        text-align: center
                     div
                         width: 100%
                         span
                             display: block
                             position: relative
                             width: 100%
-                            font-size: 2.5vh
+                            font-size: 1.9vh
                             font-weight: 500
-                            padding: 0.25rem 0.5rem 0.15rem 0
+                            padding: 0.35rem 0.5rem 0.25rem 0
                             border-bottom: 1px solid $mtm-gray
                             z-index: 2
                             color: $mtm-dark
                     .cb-rank
-                            width: 3vw
+                            width: 2%
+                            text-align: center
                             span
-                                olor: #4e4e4e
+                                color: #4e4e4e
                     .cb-name
-                            width: 65%
-                    .cb-score
-                            width: 15%
+                          width: 23%
+                          span
+                              padding-left: 10px
+                          .title
+                            padding-left:10px
                     .cb-time
                             text-align: right
-                            width: 20%
+                            width: 25%
         footer
             height: 100px
 </style>

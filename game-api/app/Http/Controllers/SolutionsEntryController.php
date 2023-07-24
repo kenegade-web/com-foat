@@ -19,14 +19,9 @@ class SolutionsEntryController extends Controller
     public function index($version = null)
     {
         //
-        ddh($version);
-        $results = SolutionsEntry::where('event_id', $version)->get();
-
-        // $results->map(function($item){
-        //     $item->last_name = Str::substr($item->last_name, 0,1).".";
-        //     return $item;
-        // });
-
+        $groupResults = SolutionsEntry::where('event_id','solutions-group')->get(['team_name', 'time_1','time_2','time_3', 'time_1_raw', 'time_2_raw', 'time_3_raw']);
+        $singleResults = SolutionsEntry::where('event_id','solutions-single')->get(['display_name', 'time_1','time_2','time_3', 'time_1_raw', 'time_2_raw', 'time_3_raw']);
+        $results = ['groupResults'=>$groupResults, 'singleResults'=>$singleResults];
         return $results;
     }
 
@@ -49,8 +44,7 @@ class SolutionsEntryController extends Controller
     public function store(Request $request, $version = null)
     {
         $teamLeaderInput = Arr::exists($request->input(), 'display_name');
-        // ddh($teamLeaderInput);
-        if($version == 'solutions-group' && $teamLeaderInput){
+        if(($version == 'solutions-group' && $teamLeaderInput) || $version == 'solutions-single'){
             $this->addEntry($request->input());
         } else {
             foreach($request->input() as $entryData){
