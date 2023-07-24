@@ -53,13 +53,14 @@ export const state = () => ({
     leaderboard: [],
     boardScroll: false,
     showLeaderboard: false,
+    sortMetric:'time_3_raw',
     time: '',
     timeRaw: '',
     timerGo: false,
     timeStopped: false,
     timeRestart: false,
     timerReset: false,
-    leaderVersion:'groupResults',
+    leaderVersion:'singleResults',
     gaData: {
         event: 'QuestionAnswered',
         category: '',
@@ -378,8 +379,9 @@ export const mutations = {
 
     setLeaderboard(state, payload) {
       state.leaderboard = JSON.parse(JSON.stringify(payload))
-  },
+    },
   sortLeaderboard(state, payload) {
+      state.sortMetric = payload.sortMetric
       state.sortedLeaderboard =  payload.leaderboardData.sort((a, b) => { return b[payload.sortMetric] - a[payload.sortMetric]})
     },
 

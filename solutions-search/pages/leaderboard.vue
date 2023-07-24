@@ -7,8 +7,8 @@
                 h1 Solutions Search
 
         .buttons.flex.mb-4(class="w-3/4")
-            button.secondary(@click="setLeaderVersion('singleResults')") Individuals
-            button.secondary(@click="setLeaderVersion('groupResults')") Teams
+            button.secondary(@click="setLeaderVersion('singleResults')" :class="{'active': leaderVersion == 'singleResults'}") Individuals
+            button.secondary(@click="setLeaderVersion('groupResults')" :class="{'active': leaderVersion == 'groupResults'}") Teams
         .title.font-medium.mb-3.text-3xl.text-white
             h1 {{leaderVersion == 'singleResults' ? 'Individual': 'Teams'}} Leaderboard
         section
@@ -24,13 +24,13 @@
                       .title Team Name
                       span(v-for='el in this.leaderboardData') {{ el.team_name }}
                   .cb-time
-                      .title(@click="sortLeaderboard('time_1_raw')") Sketch Model Build
+                      .title(@click="sortLeaderboard('time_1_raw')" :class="{'active': sortMetric == 'time_1_raw'}") Sketch Model Build
                       span(v-for='el in this.leaderboardData') {{ el.time_1 != null ? el.time_1 : 'N/A' }}
                   .cb-time
-                      .title(@click="sortLeaderboard('time_2_raw')") Stemper Suites
+                      .title(@click="sortLeaderboard('time_2_raw')" :class="{'active': sortMetric == 'time_2_raw'}") Stemper Suites
                       span(v-for='el in this.leaderboardData') {{ el.time_2 != null ? el.time_2 : 'N/A' }}
                   .cb-time
-                      .title(@click="sortLeaderboard('time_3_raw')") Combined Time
+                      .title(@click="sortLeaderboard('time_3_raw')" :class="{'active': sortMetric == 'time_3_raw'}") Combined Time
                       span(v-for='el in this.leaderboardData') {{ el.time_3 != null ? el.time_3 : 'N/A'}}
         footer
 
@@ -50,7 +50,7 @@ export default {
         }
     },
     computed: {
-        ...mapGetters({}), ...mapState(['leaderboard','boardScroll','leaderVersion']),
+        ...mapGetters({}), ...mapState(['leaderboard','boardScroll','leaderVersion', 'sortMetric']),
       // top15() {
       //   return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].slice(this.boardsLeft[0], this.boardsLeft[1]) : []
       // },
@@ -167,6 +167,8 @@ export default {
         button
             justify-content: space-around
             width: 40%
+            &.active
+              background: white
             // button
             //     margin: 0 1rem
         section
@@ -204,6 +206,9 @@ export default {
                       .title
                         cursor: pointer
                         text-align: center
+                        font-weight: 500
+                        &.active
+                          font-weight: bold
                       span
                         text-align: center
                     div
