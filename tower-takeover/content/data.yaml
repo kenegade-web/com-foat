@@ -13,7 +13,7 @@ questions:
   category-1:
     title: Mobile Plan
     easy:
-      - text: How often can a customer change their data plan?
+      - text: How often can a mobile customer change their data plan?
         options:
           - On the start of a Billing Cycle
           - On the end of a Billing Cycle
