@@ -382,7 +382,7 @@ export const mutations = {
     },
   sortLeaderboard(state, payload) {
       state.sortMetric = payload.sortMetric
-      state.sortedLeaderboard =  payload.leaderboardData.sort((a, b) => { return b[payload.sortMetric] - a[payload.sortMetric]})
+      state.sortedLeaderboard =  payload.leaderboardData.sort((a, b) => { return a[payload.sortMetric] - b[payload.sortMetric]})
     },
 
     setLeaderVersion(state, payload) {
