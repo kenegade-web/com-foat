@@ -90,8 +90,8 @@ export const state = () => ({
         time_3: '',
         time_3_raw: ''
     },
-    axiosLink: 'http://api.monkeys.test',
-    // axiosLink: 'https://game-api.xcentercentral.com'
+    // axiosLink: 'http://api.monkeys.test',
+    axiosLink: 'https://game-api.xcentercentral.com'
     // axiosLink: 'https://games.renegadecommunications.com/game-api/public',
 })
 
