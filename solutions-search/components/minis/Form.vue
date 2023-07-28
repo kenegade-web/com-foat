@@ -1,5 +1,5 @@
 <template lang='pug'>
-div(:class="{'-mt-60': this.isConfirm}")
+div(:class="{'mt-0': this.isConfirm}")
   .confirmation.flex.flex-col(v-if="(this.isConfirm)")
     h2.text-3xl.text-center.font-bold.mb-4 Team {{this.formData.team_name}} is All Set?
     ul.text-center.mb-12.flex.flex-wrap
@@ -8,14 +8,9 @@ div(:class="{'-mt-60': this.isConfirm}")
       button(@click='submitTeam') LET'S GO
       button.mb-4.secondary.small(@click='confirmTeam') GO BACK
   .flex(v-else)
-    .form.mx-auto.text-left(:class="{'w-7/12': (isTeam && !isLeader) || !isTeam}")
+    .form.mx-auto.text-left.cb-inner(:class="{'w-7/12': (isTeam && !isLeader) || !isTeam, isTeam, isLeader}")
       p.text-center.font-bold.mb-2(v-if='isTeam && isLeader') We need one team leader to enter your info.
-      div
-        p(v-if="isTeam && isLeader")
-          label.mb-0.pb-0.leading-5(for='team_name')
-            span *
-            | Team Name to Display on the Leaderboard
-          input(type='text' v-model='formData.team_name')
+      div.w-100.flex
         p
           label.mb-0.pb-0.leading-5(for='display_name')
             span(v-if="isLeader && isTeam") *
@@ -28,13 +23,18 @@ div(:class="{'-mt-60': this.isConfirm}")
             span *
               | Comcast Employee Email
           input(type='email' v-model='formData.email')
-          span.text-sm.float-left.pl-3.pb-3 Work email only, please
+          span.text-sm.float-left.pl-3 Work email only, please
+        p(v-if="isTeam && isLeader")
+          label.mb-0.pb-0.leading-5(for='team_name')
+            span *
+            | Team Name to Display on the Leaderboard
+          input(type='text' v-model='formData.team_name')
       div.text-sm.float-left.pl-3.pb-3.text-red-600.w-full(v-if="this.errors.length") Please correct the following error(s):
         ul
           li(v-for="error in errors") {{ error }}
       footer.pb-8.text-center
-          button.primary(@click='checkForm' v-if='isTeam && !isLeader') Add Team Member
-          button.primary(@click='checkForm' v-else) Submit
+        button.primary(@click='checkForm' v-if='isTeam && !isLeader') Add Team Member
+        button.primary(@click='checkForm' v-else) Submit
     .team-list.text-center(class="w-5/12" v-if="isTeam && !isLeader")
       h2.font-bold.text-2xl {{this.formData.team_name}} Members
         ul
@@ -151,14 +151,62 @@ footer
       height: 20px
       padding: 6px 0 25px
 
+// ////
+.cb-inner
+  max-width: 98%
+  & > div
+    flex-flow: row wrap
+    p
+      width: 98%
+      margin: 0 1%
+      &:last-child
+        label
+          margin-top:  0.25rem
+  &.isTeam
+    & > p
+      width: 100%
+      margin-top: 1rem
+    & > div
+      flex-flow: row wrap
+      p
+        width: 48%
+        margin: 0 1%
+        label
+          min-height: 58px
+        &:last-child
+          width: 100%
+          label
+            min-height: auto
+            margin-top:  0.25rem
+    &.isLeader
+      & > div
+        p
+          width: 98%
+
 @media (max-height: 650px)
-  .form
-    flex-flow: row
+.cb-inner
+  width: 100%
+  max-width: 98%
+  & > div
+    flex-flow: row wrap
     p
       width: 48%
       margin: 0 1%
-  footer
-    padding-top: 1rem
-
+      display: flex
+      flex-flow: column
+      align-items: flex-start
+      &:last-child
+        label
+          margin-top:  2%
+  &.isTeam
+    & > p
+        width: 100%
+        margin-top: 2rem
+    & > div
+      p
+        label
+          min-height: auto
+footer
+  margin-top: -1rem
 </style>
 

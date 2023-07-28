@@ -24,8 +24,8 @@ intro:
     select2:
       copy: Comcast Business solutions come in all sizes — mom and pop shops and cafes, medium-size offices, enterprise locations like hotels and campuses, and more.
       copy2: Choose Your Location
-      button: Sketch-Model-Build<br>Graphic Design
-      button2: Stemper Suites<br>International
+      button: Small to Midsize<br>Business
+      button2: Upper Market/Enterprise<br>Business
     intro:
       copy: <strong>SMALL TO MID-SIZE BUSINESS</strong><span style="display:block;height:10px"></span><br>The team at Sketch-Model-Build Graphic Design is out having lunch. While they’re away, double-check to make sure they have all the Comcast Business solutions they need to stay running.
       copy2: Explore the room to find clues and solve the puzzles.<br>But remember, the clock is ticking.
@@ -36,7 +36,6 @@ intro:
       copy: <strong>Upper Market</strong><span style="display:block;height:10px"></span><br>Stemper Suites International is a luxury hotel chain with dozens of destinations around the world. They need secure, reliable solutions, especially during a busy event like they have this weekend.<span style="display:block;height:10px"></span>Explore the hotel to find clues and solve the puzzles in time.
       copy2: "HINT: Some puzzles are in the back-of-house office.<br>Now, how might an employee get there?"
       button: Enter the Hotel
-
 
 questions:
   room1:
