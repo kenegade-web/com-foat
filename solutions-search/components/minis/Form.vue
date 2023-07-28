@@ -8,7 +8,7 @@ div(:class="{'mt-0': this.isConfirm}")
       button(@click='submitTeam') LET'S GO
       button.mb-4.secondary.small(@click='confirmTeam') GO BACK
   .flex(v-else)
-    .form.mx-auto.text-left.cb-inner(:class="{'w-7/12': (isTeam && !isLeader) || !isTeam, isTeam, isLeader}")
+    .form.mx-auto.text-left.cb-inner(:class="{'w-7/12': (isTeam && !isLeader) || !isTeam, isTeam, isLeader: !isLeader}")
       p.text-center.font-bold.mb-2(v-if='isTeam && isLeader') We need one team leader to enter your info.
       div.w-100.flex
         p
