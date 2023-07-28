@@ -90,8 +90,8 @@ export const state = () => ({
         time_3: '',
         time_3_raw: ''
     },
-    // axiosLink: 'http://api.monkeys.test',
-    axiosLink: 'https://game-api.xcentercentral.com'
+    axiosLink: 'http://api.monkeys.test',
+    // axiosLink: 'https://game-api.xcentercentral.com'
     // axiosLink: 'https://games.renegadecommunications.com/game-api/public',
 })
 
@@ -380,7 +380,7 @@ export const mutations = {
     setLeaderboard(state, payload) {
       state.leaderboard = JSON.parse(JSON.stringify(payload))
     },
-  sortLeaderboard(state, payload) {
+    sortLeaderboard(state, payload) {
       state.sortMetric = payload.sortMetric
       state.sortedLeaderboard =  payload.leaderboardData.sort((a, b) => { return a[payload.sortMetric] - b[payload.sortMetric]})
     },

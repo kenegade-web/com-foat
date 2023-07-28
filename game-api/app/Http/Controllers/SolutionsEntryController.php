@@ -19,8 +19,8 @@ class SolutionsEntryController extends Controller
     public function index($version = null)
     {
         //
-        $groupResults = SolutionsEntry::where('event_id','solutions-group')->get(['team_name', 'time_1','time_2','time_3', 'time_1_raw', 'time_2_raw', 'time_3_raw']);
-        $singleResults = SolutionsEntry::where('event_id','solutions-single')->get(['display_name', 'time_1','time_2','time_3', 'time_1_raw', 'time_2_raw', 'time_3_raw']);
+        $groupResults = SolutionsEntry::where('event_id','solutions-group')->orderBy('time_3_raw', 'asc')->get(['team_name', 'time_1','time_2','time_3', 'time_1_raw', 'time_2_raw', 'time_3_raw']);
+        $singleResults = SolutionsEntry::where('event_id','solutions-single')->orderBy('time_3_raw', 'asc')->get(['display_name', 'time_1','time_2','time_3', 'time_1_raw', 'time_2_raw', 'time_3_raw']);
         $results = ['groupResults'=>$groupResults, 'singleResults'=>$singleResults];
         return $results;
     }
