@@ -21,11 +21,12 @@ export const state = () => ({
     current: '',
     complete: [0,0,0,0,0,0,0],
     roomWin: 0,
+    isRestart: false,
     clearChecks: false,
     matchRight: [0],
     pickRight: [0],
     kioskRight: [0],
-    officeRight: [0],
+    officeRight: 0,
     mapRight: [0],
     firstMatch: 0,
     form: false,
@@ -48,6 +49,7 @@ export const state = () => ({
     result: '',
     boardSize: {},
     modalSize: {},
+    dismissRound: false,
     //
     freeze: false,
     leaderboard: [],
@@ -120,7 +122,140 @@ export const mutations = {
         }
     },
 
-    handleRestart(state) {},
+    handleExit(state) {
+        switch (state.intro) {
+            case 1 :
+            case 2 :
+            case 3 :
+                this.commit('handleIntroRestart')
+                break
+            case 0 :
+                !state.outro ? (this.commit('handleRestart'), console.log('reg')) : (this.commit('handleOutroRestart'), console.log('alt'))
+                break
+        }
+    },
+
+    handleIntroRestart(state) {
+        state.intro = 1
+        state.form = false
+        state.isTeam = false
+        state.isLeader = true
+        state.addTeam = false
+        state.teamMembers = []
+        state.teamLeader ={}
+    },
+    
+    handleOutroRestart(state) {
+        state.room = 1
+        state.result = ''
+        state.outro = false
+        state.animate = ''
+        state.complete = [0,0,0,0,0,0,0]
+        state.current = ''
+        state.dock = 'false'
+        state.modal = false
+        state.timerReset = true
+        state.clearChecks = true
+        state.isRestart = true
+        state.intro = 2
+        state.outro = false
+        state.carl = 0
+        state.note = 0
+        state.isTeam = false
+        state.isLeader = true
+        state.addTeam = false
+        state.teamMembers = []
+        state.teamLeader = {}
+        state.matchRight = [0]
+        state.pickRight = [0]
+        state.kioskRight = [0]
+        state.officeRight = 0
+        state.mapRight = [0]
+        state.firstMatch = 0
+        state.form = false
+        state.formResponse = ''
+        state.prevMatch = 0
+        state.wonPhone = false
+        state.wonMatch = false
+        state.wonPick = false
+        state.wonKiosk = false
+        state.wonOffice = false
+        state.wonMap = false
+        state.isOffice = false
+        state.metaGameOpen = false
+        state.wrongPhone = false
+        state.mapIntro = false
+        state.mapSelect = 0
+        state.mapDetail = false
+        state.lastMinute = false
+        state.lastSecond = false
+        state.dismissRound = false
+        state.freeze = false
+        state.time = ''
+        state.timeRaw = ''
+        state.timerGo = false
+        state.timeStopped = false
+        state.timeRestart = false
+        state.timerReset = false
+    },
+    
+    handleRestart(state) {
+        state.room = 1
+        state.result = ''
+        state.outro = false
+        state.animate = 'intro'
+        state.complete = [0,0,0,0,0,0,0]
+        state.current = ''
+        state.dock = 'false'
+        state.modal = false
+        state.timerReset = true
+        state.clearChecks = true
+        state.isRestart = true
+        state.intro = 2
+        state.outro = false
+        state.carl = 0
+        state.note = 0
+        state.isTeam = false
+        state.isLeader = true
+        state.addTeam = false
+        state.teamMembers = []
+        state.teamLeader = {}
+        state.matchRight = [0]
+        state.pickRight = [0]
+        state.kioskRight = [0]
+        state.officeRight = 0
+        state.mapRight = [0]
+        state.firstMatch = 0
+        state.form = false
+        state.formResponse = ''
+        state.prevMatch = 0
+        state.wonPhone = false
+        state.wonMatch = false
+        state.wonPick = false
+        state.wonKiosk = false
+        state.wonOffice = false
+        state.wonMap = false
+        state.isOffice = false
+        state.metaGameOpen = false
+        state.wrongPhone = false
+        state.mapIntro = false
+        state.mapSelect = 0
+        state.mapDetail = false
+        state.lastMinute = false
+        state.lastSecond = false
+        state.dismissRound = false
+        state.freeze = false
+        state.time = ''
+        state.timeRaw = ''
+        state.timerGo = false
+        state.timeStopped = false
+        state.timeRestart = false
+        state.timerReset = false
+    },
+
+    handleIsRestart() {
+        state.isRestart = !state.isRestart
+    },
 
     handleAnimate(state, val) {
         state.animate = val
@@ -162,7 +297,7 @@ export const mutations = {
             state.current === 6 && (state.complete[6] = 1)
             state.current === 7 && (state.complete[7] = 1)
             state.current === 9 && state.carl < 6 && state.modal && state.carl++
-            state.complete.length === 8 && state.complete.reduceRight((a, b) => a + b) === 7 && setTimeout(() => this.dispatch('endRound'), 1500)
+            state.complete.length === 8 && state.complete.reduceRight((a, b) => a + b) === 7 && this.commit('handleDismissRound')
         }
         if(state.room === 2) {
             state.current === 1 && val === 'correct' && (state.complete[3] = 1)
@@ -171,8 +306,8 @@ export const mutations = {
             state.current === 4 && val === 'correct' && (state.complete[4] = 1)
             state.current === 8 && (state.complete[5] = 1)
             state.current === 9 && val === 2 && (state.complete[6] = 1)
-            state.current === 10 && state.note < 3 && state.modal && state.note++
-            state.complete.length === 7 && state.complete.reduceRight((a, b) => a + b) === 6 && setTimeout(() => this.dispatch('endRound'), 1500)
+            state.current === 10 && state.note < 4 && state.modal && state.note++
+            state.complete.length === 7 && state.complete.reduceRight((a, b) => a + b) === 6 && this.commit('handleDismissRound')
         }
     },
 
@@ -193,15 +328,24 @@ export const mutations = {
             all.every(el => state.matchRight.includes(el)) && (state.wonMatch = true)
     },
 
-    handleOffice(state, val) {
+    handleOffice(state,) {
         state.wonOffice = true
     },
 
+    handleOfficeRight(state) {
+        state.officeRight <= 2 && state.officeRight++
+    },
+
+    handleDismissRound(state) {
+        state.dismissRound = true
+    },
+
     handleEnd(state) {
-      state.result = 'win'
-      state.outro = true
-      state.animate = 'outro'
-      // state.roomWin++
+        state.result = 'win',
+        state.outro = true,
+        state.animate = 'outro'
+        state.dismissRound = false
+        state.roomWin = state.room
     },
 
     handleNextRoom(state) {
@@ -219,10 +363,6 @@ export const mutations = {
         state.clearChecks = true
         state.intro = 3
         state.combo = true
-    },
-
-    handleReset(state) {
-
     },
 
     handlePick(state, val) {
@@ -455,8 +595,9 @@ export const actions = {
       let totalTime= minutes + ":" + seconds + ":" + milliseconds
       commit('setComboTime', totalTime)
   },
-  endRound({ commit }) {
-    commit('handleEnd')
+  endRound({ commit, state }) {
+    console.log('end round')
+    this.commit('handleEnd')
     commit('stopTimerWin')
     this.dispatch('postScore')
   },
@@ -467,11 +608,12 @@ export const actions = {
         commit('handleIntro')
         commit('resetEntry')
       }).catch(err => {
+        console.log(err)
         //this.dispatch('formResponse')
-            // commit('handleForm', false)
-            // commit('handleIntro')
-            // console.log(err)
-            // commit('handleFormResponse', 'fail')
+        // commit('handleForm', false)
+        // commit('handleIntro')
+        // console.log(err)
+        // commit('handleFormResponse', 'fail')
       })
   },
   postScore({ commit, state }) {
@@ -498,7 +640,7 @@ export const actions = {
           commit('addTeamMember')
     } else {
       commit('handleForm', false)
-      !state.outro ?  commit('handleIntro') : null
+      !state.outro ? commit('handleIntro') : null
     }
   },
   openLeaderboard() {

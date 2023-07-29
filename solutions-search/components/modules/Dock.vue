@@ -5,15 +5,15 @@
     .task-list
         template(v-for='(item, i) in tasks')
             .item
-              span {{ item }}
-              .check(v-if='modal || !modal' :class='{complete: complete[i + 1]}')
+                span {{ item }}
+                .check(v-if='modal || !modal' :class='{complete: complete[i + 1]}')
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters(['tasks']), ...mapState(['dock', 'room', 'current', 'complete', 'modal', 'wonPhone', 'wonPick', 'wonMatch', 'wonKiosk', 'wonMap', 'officeRight', 'clearChecks'])
+        ...mapGetters(['tasks']), ...mapState(['dock', 'room', 'current', 'complete', 'modal', 'wonPhone', 'wonPick', 'wonMatch', 'wonKiosk', 'wonMap', 'wonOffice', 'officeRight', 'clearChecks'])
     },
     watch: {
         // idk / force update
@@ -39,6 +39,15 @@ export default {
                         check.classList.add('complete')
                     }
                 }, 500)
+                if (this.current === 9 && this.wonOffice) {
+                    this.$store.commit('handleOfficeRight')
+                }
+                if (val) {
+                    if (this.current === 8) {
+                        this.$store.commit('handleOfficeRight')
+                    }
+
+                }
             }
         },
         officeRight() {

@@ -60,11 +60,11 @@
                 MinisLaptop
             img(:src='`img/${data[current].image}`')
         span(v-if='current === 10')
-            span(v-if='note === 1')
-                img(:src='`img/${data[current].image}`')
             span(v-if='note === 2')
-                img(:src='`img/${data[current].image2}`')
+                img(:src='`img/${data[current].image}`')
             span(v-if='note === 3')
+                img(:src='`img/${data[current].image2}`')
+            span(v-if='note === 4')
                 img(:src='`img/${data[current].image3}`')
         span(v-if='current === 11')
             img(:src='`img/${data[current].image}`')
@@ -101,13 +101,12 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'taskData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'outro', 'carl', 'officeRight', 'wonKiosk', 'wonOffice', 'metaGameOpen', 'mapIntro', 'wonMap', 'note']) },
+    computed: { ...mapGetters({ data: 'taskData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'outro', 'carl', 'officeRight', 'wonKiosk', 'wonOffice', 'metaGameOpen', 'mapIntro', 'wonMap', 'note', 'dismissRound']) },
     methods: {
 
         closeModal(e) {
-            console.log(e)
             if (e.srcElement.className === 'overlay' || e.srcElement.className === 'close') {
-                this.modal && this.$store.commit('handleModal')
+                this.dismissRound ? this.$store.dispatch('endRound') : this.modal && this.$store.commit('handleModal')
             }
         },
 

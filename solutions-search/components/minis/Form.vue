@@ -5,7 +5,7 @@ div(:class="{'mt-0': this.isConfirm}")
     ul.text-center.mb-12.flex.flex-wrap
       li.font-normal.text-xl.border(v-for="member in teamMembers" class="w-1/3") {{ member.display_name }}
     .flex.flex-col
-      button(@click='submitTeam') LET'S GO
+      button.primary(@click='submitTeam') LET'S GO
       button.mb-4.secondary.small(@click='confirmTeam') GO BACK
   .flex(v-else)
     .form.mx-auto.text-left.cb-inner(:class="{'w-7/12': (isTeam && !isLeader) || !isTeam, isTeam, isLeader: !isLeader}")
@@ -52,9 +52,9 @@ export default {
     return {
       errors: [],
       formData: {
-        team_name: '',
-        display_name: '',
-        email: ''
+        team_name: 'test',
+        display_name: 'test',
+        email: 'test@test.com'
       },
       isConfirm: false
     }

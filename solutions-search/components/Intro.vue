@@ -1,6 +1,6 @@
 <template lang='pug'>
 .intro-module(:class='[`intro-${intro}`, `room-${room}`]' :style='modalSize')
-    header(:class='{form}')
+    header(:class='{form}' @click='handleExit')
         h3 Comcast Business
         h1 Solutions Search
     section
@@ -14,17 +14,17 @@
         p(v-if='intro === 3' v-html='data.intro.copy2')
         .buttons
             button.secondary(v-if='intro === 1' @click='goForm(1)' v-html='data.select1.button')
-            button.secondary.xl(v-if='intro === 2' @click='handleNext(1)' v-html='data.select2.button')
+            button.secondary.xl(v-if='intro === 2' @click='handleNext(1)' v-html='data.select2.button' :class='{disabled: roomWin === 1}')
             button.secondary.xl(v-if='intro === 3' @click='handleNext' v-html='data.intro.button')
             button.secondary(v-if='intro === 1' @click='goForm(2)' v-html='data.select1.button2')
-            button.secondary.xl(v-if='intro === 2' @click='handleNext(2)' v-html='data.select2.button2')
+            button.secondary.xl(v-if='intro === 2' @click='handleNext(2)' v-html='data.select2.button2' :class='{disabled: roomWin === 2}')
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters({ data: 'introData' }), ...mapState(['intro', 'modalSize', 'form', 'room']),
+        ...mapGetters({ data: 'introData' }), ...mapState(['intro', 'modalSize', 'form', 'room', 'roomWin']),
     },
     mounted() {
         this.$store.commit('preloadImages',
@@ -46,6 +46,9 @@ export default {
         handleNext(val) {
             this.intro === 2 && val && this.$store.commit('handleRoom', val)
             this.intro < 3 ? this.$store.commit('handleIntro') : this.$store.commit('handleView')
+        },
+        handleExit() {
+            this.$store.commit('handleExit')
         },
         goForm(val) {
             this.$store.dispatch('setPlayersAndForm', val)

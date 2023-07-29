@@ -14,24 +14,24 @@
         section
             .row
                 .column
-                  .cb-rank
-                      .rank &nbsp;
-                      span(v-for='(el, index) in this.leaderboardData' :key="index") {{ index+1 }}
-                  .cb-name(v-if="leaderVersion == 'singleResults'")
-                      .title name
-                      span(v-for='el in this.leaderboardData') {{ el.display_name }}
-                  .cb-name(v-else)
-                      .title Team Name
-                      span(v-for='el in this.leaderboardData') {{ el.team_name }}
-                  .cb-time
-                      .title(@click="sortLeaderboard('time_1_raw')" :class="{'active': sortMetric == 'time_1_raw'}") Sketch Model Build
-                      span(v-for='el in this.leaderboardData') {{ el.time_1 != null ? el.time_1 : 'N/A' }}
-                  .cb-time
-                      .title(@click="sortLeaderboard('time_2_raw')" :class="{'active': sortMetric == 'time_2_raw'}") Stemper Suites
-                      span(v-for='el in this.leaderboardData') {{ el.time_2 != null ? el.time_2 : 'N/A' }}
-                  .cb-time
-                      .title(@click="sortLeaderboard('time_3_raw')" :class="{'active': sortMetric == 'time_3_raw'}") Combined Time
-                      span(v-for='el in this.leaderboardData') {{ el.time_3 != null ? el.time_3 : 'N/A'}}
+                    .cb-rank
+                        .rank &nbsp;
+                        span(v-for='(el, index) in this.leaderboardData' :key="index") {{ index+1 }}
+                    .cb-name(v-if="leaderVersion == 'singleResults'")
+                        .title name
+                        span(v-for='el in this.leaderboardData') {{ el.display_name }}
+                    .cb-name(v-else)
+                        .title Team Name
+                        span(v-for='el in this.leaderboardData') {{ el.team_name }}
+                    .cb-time
+                        .title(@click="sortLeaderboard('time_1_raw')" :class="{'active': sortMetric == 'time_1_raw'}") Sketch Model Build
+                        span(v-for='el in this.leaderboardData') {{ el.time_1 != null ? el.time_1 : 'N/A' }}
+                    .cb-time
+                        .title(@click="sortLeaderboard('time_2_raw')" :class="{'active': sortMetric == 'time_2_raw'}") Stemper Suites
+                        span(v-for='el in this.leaderboardData') {{ el.time_2 != null ? el.time_2 : 'N/A' }}
+                    .cb-time
+                        .title(@click="sortLeaderboard('time_3_raw')" :class="{'active': sortMetric == 'time_3_raw'}") Combined Time
+                        span(v-for='el in this.leaderboardData') {{ el.time_3 != null ? el.time_3 : 'N/A'}}
         footer
 
 </template>
@@ -40,38 +40,41 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     beforeMount() {
-      this.$store.dispatch('getLeaderboard')
+        this.$store.dispatch('getLeaderboard')
+    },
+    mounted() {
+        this.isTeam && setLeaderVersion('groupResults')
     },
     data() {
         return {
-          showLeader: false,
-          boardIndex: 0,
-          sortedLeaderboard: []
+            showLeader: false,
+            boardIndex: 0,
+            sortedLeaderboard: []
         }
     },
     computed: {
-        ...mapGetters({}), ...mapState(['leaderboard','boardScroll','leaderVersion', 'sortMetric']),
-      // top15() {
-      //   return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].slice(this.boardsLeft[0], this.boardsLeft[1]) : []
-      // },
-      // top30() {
-      //   return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].slice(this.boardsRight[0], this.boardsRight[1]) : []
-      // },
-      leaderboardData() {
-        return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion] : []
-      },
-      boardLength() {
-          return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].length / 15 : .5
-      },
-      boardStart() {
-          return this.boardIndex * 15
-      },
-      boardsLeft() {
-          return [this.boardIndex * 15, parseInt(this.boardIndex * 15 + 15)]
-      },
-      boardsRight() {
-          return [(this.boardIndex + 1) * 15, parseInt((this.boardIndex + 1) * 15 + 15)]
-      },
+        ...mapGetters({}), ...mapState(['leaderboard', 'boardScroll', 'leaderVersion', 'sortMetric', 'isTeam']),
+        // top15() {
+        //   return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].slice(this.boardsLeft[0], this.boardsLeft[1]) : []
+        // },
+        // top30() {
+        //   return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].slice(this.boardsRight[0], this.boardsRight[1]) : []
+        // },
+        leaderboardData() {
+            return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion] : []
+        },
+        boardLength() {
+            return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].length / 15 : .5
+        },
+        boardStart() {
+            return this.boardIndex * 15
+        },
+        boardsLeft() {
+            return [this.boardIndex * 15, parseInt(this.boardIndex * 15 + 15)]
+        },
+        boardsRight() {
+            return [(this.boardIndex + 1) * 15, parseInt((this.boardIndex + 1) * 15 + 15)]
+        },
 
     },
     watch: {
@@ -91,18 +94,18 @@ export default {
         }
     },
     methods: {
-      setLeaderVersion(val) {
-        this.$store.commit('setLeaderVersion', val)
-      },
-      sortLeaderboard(val) {
-        let payload = {
-          'leaderboardData': this.leaderboardData,
-          'sortMetric': val
+        setLeaderVersion(val) {
+            this.$store.commit('setLeaderVersion', val)
+        },
+        sortLeaderboard(val) {
+            let payload = {
+                'leaderboardData': this.leaderboardData,
+                'sortMetric': val
+            }
+            this.$store.commit('sortLeaderboard', payload)
+            // console.log('leader'+ leaderData)
+            // this.sortedLeaderboard = leaderData.sort((a, b) => { return b.time_1_raw - a.time_1_raw})
         }
-        this.$store.commit('sortLeaderboard', payload)
-        // console.log('leader'+ leaderData)
-        // this.sortedLeaderboard = leaderData.sort((a, b) => { return b.time_1_raw - a.time_1_raw})
-      }
     },
 }
 </script>

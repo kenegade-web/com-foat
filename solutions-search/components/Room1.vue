@@ -97,7 +97,7 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'taskData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'outro', 'carl', 'pickRight', 'wonPick', 'wonPhone', 'wrongPhone']) },
+    computed: { ...mapGetters({ data: 'taskData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'outro', 'carl', 'pickRight', 'wonPick', 'wonPhone', 'wrongPhone', 'dismissRound']) },
     watch: {
         wonPick(val) {
             this.$store.commit('handleComplete', 'correct')
@@ -105,9 +105,8 @@ export default {
     },
     methods: {
         closeModal(e) {
-            console.log(e)
             if (e.srcElement.className === 'overlay' || e.srcElement.className === 'close') {
-                this.modal && this.$store.commit('handleModal')
+                this.dismissRound ? this.$store.dispatch('endRound') : this.modal && this.$store.commit('handleModal')
             }
         }
     },

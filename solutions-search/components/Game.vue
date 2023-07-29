@@ -1,6 +1,8 @@
 <template lang='pug'>
 .game-module(:class='{freeze}')
     include ../assets/pug/index
+    .exit-icon(v-if='intro === 0 && !outro' @click='handleExit')
+        +exit
     Room1(v-if='modal && room === 1')
     Room2(v-if='modal && room === 2')
     .game-board(v-if='room === 1' :class='{intro: !intro, outro: outro}' :key='1')
@@ -10,6 +12,7 @@
         +room2
     .game-board.office(v-if='room === 2 && isOffice' :class='{intro: !intro, outro: outro}' :key='3')
         .cta( :style='modalSize')
+            p.tally(v-html='`<strong>${officeRight}</strong>&nbsp;/ 2`' :class='{complete: officeRight === 2}')
             button.secondary(@click='handleRoom') ← Return to Lobby
         +room3
 </template>
@@ -17,17 +20,12 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ items: 'modalData' }), ...mapState(['modalSize', 'room', 'modal', 'intro', 'outro', 'dock', 'complete', 'boardSize', 'isOffice', 'freeze']) },
+    computed: { ...mapGetters({ items: 'modalData' }), ...mapState(['modalSize', 'room', 'modal', 'intro', 'outro', 'dock', 'complete', 'boardSize', 'isOffice', 'freeze', 'roomWin', 'officeRight', 'isRestart']) },
     mounted() {
         this.getSize()
     },
     watch: {
         room(val) {
-            if (val === 1) {
-                this.$nextTick(() => {
-                    this.handleClicks(this.items)
-                })
-            }
             if (val === 2) {
                 this.$nextTick(() => {
                     this.handleClicks(this.items)
@@ -58,6 +56,9 @@ export default {
         handleRoom() {
             this.$store.commit('setOffice', false)
         },
+        handleExit() {
+            this.$store.commit('handleExit')
+        },
         getSize() {
             const box = document.querySelector('.game-module #board #image')
             let init = box.getBoundingClientRect()
@@ -70,8 +71,18 @@ export default {
             })
         },
         handleClicks(val) {
+            // fix clicks 
+            if (this.isRestart) {
+                console.log('clear clicks')
+                val.forEach((item) => {
+                    let el = document.querySelector(`#${item}`)
+                    el.replaceWith(el.cloneNode(true))
+                })
+                this.$store.commit('handleIsRestart')
+            }
 
             val.forEach((item, id) => {
+                console.log('set clicks')
                 document.querySelector(`#${item}`).addEventListener('click', () => {
                     console.log(id + 1)
                     console.log(item)
@@ -115,6 +126,7 @@ export default {
                                     pick.addEventListener('click', (e) => {
                                         e.currentTarget.classList.toggle('active')
                                         this.$store.commit('handlePick', e)
+                                        console.log(e)
                                     })
                                 })
                             }, 1500)
@@ -129,6 +141,7 @@ export default {
                                     pick.addEventListener('click', (e) => {
                                         e.currentTarget.classList.toggle('active')
                                         this.$store.commit('handleKiosk', e)
+                                        console.log(e)
                                     })
                                 })
                             }, 1500)
@@ -136,11 +149,6 @@ export default {
                     }
                 })
             })
-        },
-        fixClicks() {
-            console.log('works')
-            const prev = ['smartboard', 'computer', 'fax', 'phone', 'keyboard', 'light', 'printer', 'trash', 'postit', 'poster']
-            prev.forEach((el) => el.removeEventListener('click', () => console.log('room 2')))
         },
         enableCheats() {
             const logo = document.querySelector('.logo')
@@ -190,6 +198,25 @@ export default {
         &.office
             .cta
                 position: relative
+                .tally
+                    position: absolute
+                    right: 20px
+                    bottom: 0
+                    z-index: 2
+                    height: 52px
+                    width: 100px
+                    display: flex
+                    align-items: center
+                    justify-content: center
+                    padding-top: 0.25rem
+                    border-radius: 1.25rem
+                    font-family: XBold, sans-serif
+                    font-size: 1.6rem
+                    font-weight: 600
+                    background: $cb-primary
+                    color: white
+                    &.complete
+                        color: $cb-secondary
             button
                 position: absolute
                 left: 20px
@@ -210,4 +237,14 @@ export default {
             stroke: $cb-black
             stroke-width: 12px
             filter: blur(16px)
+    .exit-icon
+        position: fixed
+        top: 1vw
+        left: 1vw
+        z-index: 100
+        rotate: 180deg
+        background: transparentize($cb-primary, 0.7)
+        border-radius: 8px
+        path
+            fill: $cb-white
 </style>

@@ -34,6 +34,7 @@ export const animations = {
         playOutro() {
             const tl = gsap.timeline()
             tl.to('.dock-module', {duration: 0.5, y: '100%', opacity: 0, ease: 'power2.out'})
+              .to('.game-board', {duration: 0.5, opacity: 0, ease: 'power2.out'}, '<')
         },
         playOffice() {
             console.log('office in')
