@@ -245,6 +245,11 @@ export default {
         rotate: 180deg
         background: transparentize($cb-primary, 0.7)
         border-radius: 8px
+        cursor: pointer
+        opacity: 1
+        transition: opacity 0.35s ease
+        &:hover
+            opacity: 0.78
         path
             fill: $cb-white
 </style>

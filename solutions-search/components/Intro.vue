@@ -1,8 +1,9 @@
 <template lang='pug'>
 .intro-module(:class='[`intro-${intro}`, `room-${room}`]' :style='modalSize')
-    header(:class='{form}' @click='handleExit')
-        h3 Comcast Business
-        h1 Solutions Search
+    header(:class='{form}')
+        span(@click='handleExit')
+            h3 Comcast Business
+            h1 Solutions Search
     section
         ModulesFormWrap(v-if='form')
         p(v-if='intro === 1 && !form' v-html='data.select1.copy')
@@ -90,7 +91,13 @@ export default {
           justify-content: flex-start
           margin-top: -3.2rem
           margin-bottom: 2rem
-
+        span
+            text-align: left
+            cursor: pointer
+            opacity: 1
+            transition: opacity 0.35s ease
+            &:hover
+                opacity: 0.78
     section
         text-align: left
         font-size: 1.35rem

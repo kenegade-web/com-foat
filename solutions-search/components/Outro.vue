@@ -1,8 +1,9 @@
 <template lang='pug'>
 .outro-module(:style='modalSize')
-    header(@click='handleExit')
-        h3 Comcast Business
-        h1 Solutions Sleuth
+    header
+        span(@click='handleExit')
+            h3 Comcast Business
+            h1 Solutions Sleuth
     section
         span(v-if='result === "win" && combo == false')
             h3(v-html='data.win.title')
@@ -78,6 +79,13 @@ export default {
         h1
             font-size: 2.25rem
             font-weight: 700
+        span
+            text-align: left
+            cursor: pointer
+            opacity: 1
+            transition: opacity 0.35s ease
+            &:hover
+                opacity: 0.78
     section
         text-align: left
         font-size: 1.25rem
