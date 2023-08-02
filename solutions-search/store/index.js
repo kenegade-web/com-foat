@@ -297,7 +297,7 @@ export const mutations = {
             state.current === 6 && (state.complete[6] = 1)
             state.current === 7 && (state.complete[7] = 1)
             state.current === 9 && state.carl < 6 && state.modal && state.carl++
-            state.complete.length === 8 && state.complete.reduceRight((a, b) => a + b) === 7 && this.commit('handleDismissRound')
+            state.complete.length === 8 && state.complete.reduceRight((a, b) => a + b) === 7 && this.commit('handleDismissRound', 'true')
         }
         if(state.room === 2) {
             state.current === 1 && val === 'correct' && (state.complete[3] = 1)
@@ -307,7 +307,7 @@ export const mutations = {
             state.current === 8 && (state.complete[5] = 1)
             state.current === 9 && val === 2 && (state.complete[6] = 1)
             state.current === 10 && state.note < 4 && state.modal && state.note++
-            state.complete.length === 7 && state.complete.reduceRight((a, b) => a + b) === 6 && this.commit('handleDismissRound')
+            state.complete.length === 7 && state.complete.reduceRight((a, b) => a + b) === 6 && this.commit('handleDismissRound', 'true')
         }
     },
 
@@ -336,8 +336,8 @@ export const mutations = {
         state.officeRight <= 2 && state.officeRight++
     },
 
-    handleDismissRound(state) {
-        state.dismissRound = true
+    handleDismissRound(state, val) {
+        state.dismissRound = val
     },
 
     handleEnd(state) {
