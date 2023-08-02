@@ -103,16 +103,14 @@ import { mapState, mapGetters } from 'vuex'
 export default {
     computed: { ...mapGetters({ data: 'taskData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'outro', 'carl', 'officeRight', 'wonKiosk', 'wonOffice', 'metaGameOpen', 'mapIntro', 'wonMap', 'note', 'dismissRound']) },
     methods: {
-
         closeModal(e) {
             if (e.srcElement.className === 'overlay' || e.srcElement.className === 'close') {
                 this.dismissRound ? (this.$store.dispatch('endRound'),
                     setTimeout(() => {
-                        this.$store.commit('handleDismissRound', 'false')
+                        this.$store.commit('handleDismissRound', false)
                     }, 1000)) : this.modal && this.$store.commit('handleModal')
             }
         },
-
         handleOffice() {
             this.$store.commit('handleModal')
             this.$store.commit('setOffice', true)
