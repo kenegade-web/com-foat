@@ -184,6 +184,8 @@ export default {
                 height: 100%
                 background: transparentize($cb-white, 0.025)
                 padding: 0.5rem 1rem
+                overflow-y: scroll
+                max-height: 55vh
                 z-index: 1
                 .column
                     display: flex
