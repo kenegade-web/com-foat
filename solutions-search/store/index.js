@@ -523,7 +523,7 @@ export const mutations = {
       }
       state.timeStopped = false
       //
-      console.log(`state entry ${state.entry}`)
+      console.log(`state entry - time1 ${state.entry.time_1} - time2 ${state.entry.time_2} - time3 ${state.entry.time_3} `)
     },
 
     setLeaderboard(state, payload) {

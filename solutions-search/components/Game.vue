@@ -96,7 +96,6 @@ export default {
                         if (id + 1 === 4 && this.complete[1]) {
                             setTimeout(() => {
                                 let num = document.querySelectorAll('#num')
-                                console.log(num)
                                 num.forEach((el) => {
                                     el.addEventListener('click', (e) => {
                                         e.currentTarget.classList.contains('num5') ? (
