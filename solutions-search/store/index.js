@@ -344,7 +344,6 @@ export const mutations = {
         state.result = 'win',
         state.outro = true,
         state.animate = 'outro'
-        state.dismissRound = false
         state.roomWin = state.room
     },
 
@@ -606,6 +605,7 @@ export const actions = {
   postTeam({ commit, state }) {
     this.$axios.post(state.axiosLink + '/solutions-leaderboard/' + state.entry.event_id, state.teamMembers)
       .then(res => {
+        console.log(res)
         commit('handleForm', false)
         commit('handleIntro')
         commit('resetEntry')
@@ -622,9 +622,11 @@ export const actions = {
     this.$axios.post(state.axiosLink + '/solutions-leaderboard/' + state.entry.event_id, state.entry)
       .then(res => {
         this.dispatch('formResponse')
+        console.log(res)
 
       }).catch(err => {
         this.dispatch('formResponse')
+        console.log(err)
             // commit('handleForm', false)
             // commit('handleIntro')
             // console.log(err)

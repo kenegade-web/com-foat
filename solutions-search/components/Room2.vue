@@ -106,7 +106,10 @@ export default {
 
         closeModal(e) {
             if (e.srcElement.className === 'overlay' || e.srcElement.className === 'close') {
-                this.dismissRound ? this.$store.dispatch('endRound') : this.modal && this.$store.commit('handleModal')
+                this.dismissRound ? (this.$store.dispatch('endRound'),
+                    setTimeout(() => {
+                        this.$store.commit('handleDismissRound', 'false')
+                    }, 1000)) : this.modal && this.$store.commit('handleModal')
             }
         },
 

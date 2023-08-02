@@ -113,7 +113,6 @@ export default {
                                             el.classList.remove('wrong')
                                         }, 1500)
                                     })
-
                                 })
 
                             }, 1500)
@@ -126,7 +125,6 @@ export default {
                                     pick.addEventListener('click', (e) => {
                                         e.currentTarget.classList.toggle('active')
                                         this.$store.commit('handlePick', e)
-                                        console.log(e)
                                     })
                                 })
                             }, 1500)
@@ -141,7 +139,6 @@ export default {
                                     pick.addEventListener('click', (e) => {
                                         e.currentTarget.classList.toggle('active')
                                         this.$store.commit('handleKiosk', e)
-                                        console.log(e)
                                     })
                                 })
                             }, 1500)
