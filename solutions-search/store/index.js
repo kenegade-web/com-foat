@@ -130,7 +130,7 @@ export const mutations = {
                 this.commit('handleIntroRestart')
                 break
             case 0 :
-                !state.outro ? (this.commit('handleRestart'), console.log('reg')) : (this.commit('handleOutroRestart'), console.log('alt'))
+                !state.outro ? (this.commit('handleRestart')) : (this.commit('handleOutroRestart'))
                 break
         }
     },
@@ -503,6 +503,8 @@ export const mutations = {
     },
 
     setEntryTime(state, payload) {
+      console.log(`room ${state.room} time ${payload.time}`)
+      //
       state.room == 1 ? (
         state.entry.time_1 = payload.time,
         state.entry.time_1_raw = payload.timeRaw
@@ -520,6 +522,8 @@ export const mutations = {
         this.dispatch('convertComboTime')
       }
       state.timeStopped = false
+      //
+      console.log(`state entry ${state.entry}`)
     },
 
     setLeaderboard(state, payload) {
@@ -602,18 +606,18 @@ export const actions = {
   },
   endRound({ commit, state }) {
     console.log('end round')
+    this.dispatch('postScore')
     this.commit('handleEnd')
     commit('stopTimerWin')
-    this.dispatch('postScore')
   },
   postTeam({ commit, state }) {
     this.$axios.post(state.axiosLink + '/solutions-leaderboard/' + state.entry.event_id, state.teamMembers)
       .then(res => {
-        console.log(res)
         commit('handleForm', false)
         commit('handleIntro')
         commit('resetEntry')
-      }).catch(err => {
+        console.log(res)
+    }).catch(err => {
         console.log(err)
         //this.dispatch('formResponse')
         // commit('handleForm', false)
@@ -631,7 +635,7 @@ export const actions = {
       }).catch(err => {
         this.dispatch('formResponse')
         console.log(err)
-            // commit('handleForm', false)
+            // commit('handleForm', false)`
             // commit('handleIntro')
             // console.log(err)
             // commit('handleFormResponse', 'fail')
