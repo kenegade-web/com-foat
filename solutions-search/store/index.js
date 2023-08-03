@@ -144,7 +144,7 @@ export const mutations = {
         state.teamMembers = []
         state.teamLeader ={}
     },
-    
+
     handleOutroRestart(state) {
         state.room = 1
         state.result = ''
@@ -198,7 +198,7 @@ export const mutations = {
         state.timeRestart = false
         state.timerReset = false
     },
-    
+
     handleRestart(state) {
         state.room = 1
         state.result = ''
@@ -513,14 +513,13 @@ export const mutations = {
         state.entry.time_2_raw = payload.timeRaw
         )
       state.entry.time_3_raw = (state.entry.time_1_raw + state.entry.time_2_raw)
-      // if (state.entry.time_2 != '' && state.entry.time_1 != '') {
-      //   state.combo = true
-      //   this.dispatch('convertComboTime')
-      // }
+
       if (state.combo) {
         // state.combo = true
         this.dispatch('convertComboTime')
       }
+
+      this.dispatch('postScore')
       state.timeStopped = false
       //
       console.log(`state entry - time1 ${state.entry.time_1} - time2 ${state.entry.time_2} - time3 ${state.entry.time_3} `)
@@ -605,8 +604,6 @@ export const actions = {
       commit('setComboTime', totalTime)
   },
   endRound({ commit, state }) {
-    console.log('end round')
-    this.dispatch('postScore')
     this.commit('handleEnd')
     commit('stopTimerWin')
   },
@@ -626,7 +623,8 @@ export const actions = {
         // commit('handleFormResponse', 'fail')
       })
   },
-  postScore({ commit, state }) {
+    postScore({ commit, state }) {
+      console.log('monkey:' + state.entry.time_1_raw)
     this.$axios.post(state.axiosLink + '/solutions-leaderboard/' + state.entry.event_id, state.entry)
       .then(res => {
         this.dispatch('formResponse')
