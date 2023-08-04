@@ -44,16 +44,13 @@ export default {
     },
     mounted() {
         this.isTeam && setLeaderVersion('groupResults')
-        setTimeout(() => {
-            console.log(this.leaderboardData)
-            console.log(this.leaderboardData.filter((n) => n.time_3_raw).sort((a, b) => b.time_3_raw - a.time_3_raw))
-        }, 2000)
+        console.log(sortedLeaderboard)
     },
     data() {
         return {
             showLeader: false,
             boardIndex: 0,
-            sortedLeaderboard: []
+            sortedLeaderboard: leaderboardData.filter((n) => n.time_3_raw).sort((a, b) => b.time_3_raw - a.time_3_raw)
         }
     },
     computed: {
