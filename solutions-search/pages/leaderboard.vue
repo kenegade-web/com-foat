@@ -62,7 +62,7 @@ export default {
         //   return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].slice(this.boardsRight[0], this.boardsRight[1]) : []
         // },
         leaderboardData() {
-            return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion] : []
+            return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].slice(29) : []
         },
         boardLength() {
             return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].length / 15 : .5
