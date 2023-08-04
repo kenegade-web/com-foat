@@ -32,9 +32,7 @@ export default {
       this.payload.timeRaw = this.totalTime
       this.payload.time = this.minutes + ":" + this.seconds + ":" + this.milliseconds
       val && this.timeRestart ? this.restartTime() :
-        val ? this.goTime() : (this.stopTime(), setTimeout(() => {
-          this.$store.commit('setEntryTime', this.payload)
-        }, 1000))
+        val ? this.goTime() : (this.stopTime(), this.$store.commit('setEntryTime', this.payload))
     },
     timerReset(val) {
       val ? (this.minutes = '00', this.seconds = '00', this.milliseconds = '00') : null

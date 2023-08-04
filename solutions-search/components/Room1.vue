@@ -98,6 +98,9 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: { ...mapGetters({ data: 'taskData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'outro', 'carl', 'pickRight', 'wonPick', 'wonPhone', 'wrongPhone', 'dismissRound']) },
+    mounted() {
+        this.getSize()
+    },
     watch: {
         wonPick(val) {
             this.$store.commit('handleComplete', 'correct')
@@ -109,8 +112,20 @@ export default {
                 this.dismissRound ? (this.$store.dispatch('endRound'),
                     setTimeout(() => {
                         this.$store.commit('handleDismissRound', false)
+                        this.dispatch('postScore')
                     }, 1000)) : this.modal && this.$store.commit('handleModal')
             }
+        },
+        getSize() {
+            let box = document.querySelector('.game-module #board #image')
+            let init = box.getBoundingClientRect()
+
+            this.$store.commit('setBoardSize', [init.width, init.height])
+
+            window.addEventListener('resize', () => {
+                let size = box.getBoundingClientRect()
+                this.$store.commit('setBoardSize', [size.width, size.height])
+            })
         }
     },
 }

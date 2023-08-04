@@ -102,18 +102,34 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: { ...mapGetters({ data: 'taskData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'outro', 'carl', 'officeRight', 'wonKiosk', 'wonOffice', 'metaGameOpen', 'mapIntro', 'wonMap', 'note', 'dismissRound']) },
+    mounted() {
+        this.getSize()
+    },
     methods: {
         closeModal(e) {
             if (e.srcElement.className === 'overlay' || e.srcElement.className === 'close') {
                 this.dismissRound ? (this.$store.dispatch('endRound'),
                     setTimeout(() => {
                         this.$store.commit('handleDismissRound', false)
+                        this.dispatch('postScore')
                     }, 1000)) : this.modal && this.$store.commit('handleModal')
             }
         },
         handleOffice() {
             this.$store.commit('handleModal')
             this.$store.commit('setOffice', true)
+        },
+
+        getSize() {
+            let box = document.querySelector('.game-module #board #image')
+            let init = box.getBoundingClientRect()
+
+            this.$store.commit('setBoardSize', [init.width, init.height])
+
+            window.addEventListener('resize', () => {
+                let size = box.getBoundingClientRect()
+                this.$store.commit('setBoardSize', [size.width, size.height])
+            })
         }
     },
 }
