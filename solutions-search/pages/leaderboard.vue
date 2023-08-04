@@ -62,7 +62,10 @@ export default {
         //   return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].slice(this.boardsRight[0], this.boardsRight[1]) : []
         // },
         leaderboardData() {
-            return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].slice(29) : []
+            if (this.leaderboard[this.leaderVersion]) {
+                return this.leaderVersion === 'singleResults' ? this.leaderboard[this.leaderVersion].split(29) : this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion] : []
+            }
+            // return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion] : []
         },
         boardLength() {
             return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].length / 15 : .5
