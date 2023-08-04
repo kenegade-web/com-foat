@@ -434,6 +434,7 @@ export const mutations = {
 
     handlePlayers(state, val) {
       state.isTeam = val > 1 ?? true
+      val > 1 ? localStorage.setItem('team', true) : localStorage.setItem('team', false)
       state.entry.event_id = state.isTeam ? 'solutions-group' : 'solutions-single'
     },
 

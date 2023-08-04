@@ -43,8 +43,8 @@ export default {
         this.$store.dispatch('getLeaderboard')
     },
     mounted() {
-        this.isTeam && setLeaderVersion('groupResults')
-        console.log(this.sortish)
+        const isTeam = localStorage.getItem('team')
+        isTeam && this.setLeaderVersion('groupResults')
     },
     data() {
         return {
@@ -54,7 +54,7 @@ export default {
         }
     },
     computed: {
-        ...mapGetters({}), ...mapState(['leaderboard', 'boardScroll', 'leaderVersion', 'sortMetric', 'isTeam']),
+        ...mapGetters({}), ...mapState(['leaderboard', 'boardScroll', 'leaderVersion', 'sortMetric']),
         // top15() {
         //   return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].slice(this.boardsLeft[0], this.boardsLeft[1]) : []
         // },
