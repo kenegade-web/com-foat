@@ -30,6 +30,8 @@
             h1(v-html='data[current].title')
             p(v-html='data[current].text')
     section
+        .checked
+            img(src='img/over-complete.png')
         span.mini(v-if='current === 1')
             img(:src='`img/${data[current].image}`')
             MinisKiosk
@@ -180,6 +182,11 @@ export default {
         position: relative
         img
             margin-top: 75px
+        .checked
+            position: absolute
+            opacity: 0
+            pointer-events: none
+            z-index: 2
         .mini
             display: flex
             position: relative

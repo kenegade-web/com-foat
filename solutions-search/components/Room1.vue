@@ -24,6 +24,8 @@
         span(v-if='current === 6')
             p(v-html='data[current].text')
     section
+        .checked
+            img(src='img/over-complete.png')
         span(v-if='current === 2')
             span.mini(v-if='complete[1]')
                 img(:src='`img/${data[current].image}`')
@@ -51,8 +53,8 @@
             img(v-if='complete[1]' :src='`img/${data[current].image}`')
             img(v-else :src='`img/${data[current].image2}`')
         span(v-else-if='current === 6')
-            img(v-if='complete[6]' :src='`img/${data[current].image2}`')
-            img(v-else :src='`img/${data[current].image}`')
+            img.light-on(:src='`img/${data[current].image2}`')
+            img(:src='`img/${data[current].image}`')
         span(v-else-if='current === 9')
             span(v-if='carl === 2')
                 img(:src='`img/${data[current].image}`')
@@ -178,8 +180,14 @@ export default {
         position: relative
         img
             margin-top: 75px
-        .over
+            &.light-on
+                position: absolute
+                opacity: 0
+        .checked
             position: absolute
+            opacity: 0
+            pointer-events: none
+            z-index: 2
             img
                 margin-top: -5% !important
         .mini

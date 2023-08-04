@@ -40,6 +40,16 @@ export default {
                     this.playModal()
                 })
             }
+            if (val === 'check') {
+                this.$nextTick(() => {
+                    this.playCheck()
+                })
+            }
+            if (val === 'checkLight') {
+                this.$nextTick(() => {
+                    this.playCheckLight()
+                })
+            }
             if (val === 'officeIn') {
                 this.$nextTick(() => {
                     this.playOffice()
