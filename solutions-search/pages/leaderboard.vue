@@ -19,7 +19,7 @@
                         span(v-for='(el, index) in this.leaderboardData' :key="index") {{ index+1 }}
                     .cb-name(v-if="leaderVersion == 'singleResults'")
                         .title name
-                        span(v-for='el in this.leaderboardData.slice(29)') {{ el.display_name }}
+                        span(v-for='el in this.leaderboardData') {{ el.display_name }}
                     .cb-name(v-else)
                         .title Team Name
                         span(v-for='el in this.leaderboardData') {{ el.team_name }}
