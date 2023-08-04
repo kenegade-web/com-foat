@@ -44,13 +44,13 @@ export default {
     },
     mounted() {
         this.isTeam && setLeaderVersion('groupResults')
-        console.log(this.sortedLeaderboard)
+        console.log(sortish)
     },
     data() {
         return {
             showLeader: false,
             boardIndex: 0,
-            sortedLeaderboard: this.leaderboardData.filter((n) => n.time_3_raw).sort((a, b) => b.time_3_raw - a.time_3_raw)
+            sortedLeaderboard: []
         }
     },
     computed: {
@@ -76,6 +76,9 @@ export default {
         boardsRight() {
             return [(this.boardIndex + 1) * 15, parseInt((this.boardIndex + 1) * 15 + 15)]
         },
+        sortish() {
+            return this.leaderboardData.filter((n) => n.time_3_raw).sort((a, b) => b.time_3_raw - a.time_3_raw)
+        }
 
     },
     watch: {
