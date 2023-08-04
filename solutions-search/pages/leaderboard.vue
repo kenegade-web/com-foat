@@ -44,6 +44,7 @@ export default {
     },
     mounted() {
         this.isTeam && setLeaderVersion('groupResults')
+        console.log(this.leaderboardData)
     },
     data() {
         return {
@@ -61,7 +62,9 @@ export default {
         //   return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].slice(this.boardsRight[0], this.boardsRight[1]) : []
         // },
         leaderboardData() {
-            return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion] : []
+            return this.leaderboard[this.leaderVersion].filter((n) => n.time_3_raw).sort((a, b) => b.time_3_raw - a.time_3_raw)
+                ? this.leaderboard[this.leaderVersion].filter((n) => n.time_3_raw).sort((a, b) => b.time_3_raw - a.time_3_raw)
+                : []
         },
         boardLength() {
             return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].length / 15 : .5
