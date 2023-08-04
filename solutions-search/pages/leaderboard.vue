@@ -44,7 +44,7 @@ export default {
     },
     mounted() {
         this.isTeam && setLeaderVersion('groupResults')
-        console.log(sortish)
+        console.log(this.sortish)
     },
     data() {
         return {
