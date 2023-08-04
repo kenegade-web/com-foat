@@ -63,8 +63,11 @@ export default {
         // },
         leaderboardData() {
             if (this.leaderboard[this.leaderVersion]) {
-                return this.leaderVersion === 'singleResults' ? this.leaderboard[this.leaderVersion].split(29) : this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion] : []
+                return this.leaderVersion === 'singleResults' ? this.leaderboard[this.leaderVersion].split(29) : this.leaderboard[this.leaderVersion]
+            } else {
+                return []
             }
+
             // return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion] : []
         },
         boardLength() {
