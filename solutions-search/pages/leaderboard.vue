@@ -111,7 +111,7 @@ export default {
             // this.sortedLeaderboard = leaderData.sort((a, b) => { return b.time_1_raw - a.time_1_raw})
         },
         handleExit() {
-            window.open(window.location.href.replace('leaderboard', ''), '_self')
+            window.open(window.location.href.replace('leaderboard/', ''), '_self')
         }
     },
 }
