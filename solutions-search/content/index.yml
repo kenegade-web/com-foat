@@ -165,7 +165,7 @@ questions:
       response2: You’re doing great. Don’t stop now.
     - title: Hotel Office
       image: task-2-5-game.jpg
-      alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring the Upmaren Resorts Worldwide. Find the kiosk.
+      alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring the Upmaren Resorts. Find the kiosk.
       text: Enter the office to search for more Comcast Business Solutions.
       button: Enter The Office
       response: ALL THAT DATA & MORE<span style="display:block;height:10px"></span>Comcast Business reliably handles all that data, plus a lot more, including network traffic from thousands of guests.
