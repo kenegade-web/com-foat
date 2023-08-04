@@ -31,6 +31,7 @@
             img(v-else :src='`img/${data[current].image2}`')
         span.w-full(v-else-if='current === 3')
             span.mini(v-if='complete[7]')
+                p.tally(v-html='`<strong>${pickRight.length - 1}</strong>&nbsp;/ 5`' :class='{complete: wonPick}')
                 template(v-if='wonPick')
                     .result
                         p(v-html='data[current].response')
@@ -72,7 +73,6 @@
                 p(v-html='data[current].alt')
         span(v-else-if='current === 3')
             span(v-if='complete[7]')
-                p.tally(v-html='`<strong>${pickRight.length - 1}</strong> / 5`' :class='{complete: wonPick}')
                 p.info(v-html='data[current].game.copy')
             span(v-else)
                 p(v-html='data[current].alt')
@@ -175,8 +175,13 @@ export default {
         height: 50%
         border-radius: 2.5rem
         overflow: hidden
+        position: relative
         img
             margin-top: 75px
+        .over
+            position: absolute
+            img
+                margin-top: -5% !important
         .mini
             display: flex
             position: relative
@@ -188,6 +193,25 @@ export default {
             font-weight: 500
             color: $cb-primary
             background: white
+        .tally
+            position: absolute
+            left: 4%
+            bottom: 8%
+            z-index: 2
+            height: 38px
+            width: 100px
+            display: flex
+            align-items: center
+            justify-content: center
+            padding-top: 0.25rem
+            border-radius: 0.75rem
+            font-family: XBold, sans-serif
+            font-size: 1.6rem
+            font-weight: 600
+            background: $cb-primary
+            color: white
+            &.complete
+                color: $cb-secondary
     footer
         padding: 0.75rem 0.25rem 0.75rem 0.25rem
         flex-flow: column
@@ -200,14 +224,6 @@ export default {
                 min-width: 48%
         p
             font-weight: 600
-            &.tally
-                height: 20px
-                margin-top: -20px
-                font-family: XBold, sans-serif
-                font-size: 1.6rem
-                font-weight: 600
-                &.complete
-                    color: $cb-secondary
             &.info
                 margin-right: -33px
                 margin-top: 20px
@@ -254,8 +270,18 @@ export default {
             #pick-game
                 margin-top: 50px
         &.step-3
+            header
+                p
+                    width: 106%
+                    margin-left: -3%
+                    margin-top: -2%
             section
-                height: 54%
+                width: 80%
+                height: 58%
+                .mini
+                    flex-flow: column
+            footer
+                margin-top: -2%
             #pick-game
                 margin-top: -35px
     &.current-4

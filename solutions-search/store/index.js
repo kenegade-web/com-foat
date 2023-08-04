@@ -308,7 +308,7 @@ export const mutations = {
             state.current === 4 && val === 'correct' && (state.complete[4] = 1)
             state.current === 8 && (state.complete[5] = 1)
             state.current === 9 && val === 2 && (state.complete[6] = 1)
-            state.current === 10 && state.note < 4 && state.modal && state.note++
+            state.current === 10 && state.note < 6 && state.modal && state.note++
             state.complete.length === 7 && state.complete.reduceRight((a, b) => a + b) === 6 && setTimeout(() => {
                 this.commit('handleDismissRound', true)
             }, 1000)
@@ -652,6 +652,6 @@ export const actions = {
     }
   },
   openLeaderboard() {
-      window.open(window.location.href+'/leaderboard')
+      window.open(window.location.href+'leaderboard', '_self')
   }
 }

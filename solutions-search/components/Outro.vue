@@ -3,7 +3,7 @@
     header
         span(@click='handleExit')
             h3 Comcast Business
-            h1 Solutions Sleuth
+            h1 Solutions Search
     section
         span(v-if='result === "win" && combo == false')
             h3(v-html='data.win.title')
@@ -35,9 +35,7 @@ export default {
         handleNext(val) {
             val === 1 || val === 4
                 ? this.$store.commit('handleNextRoom')
-                : val === 2
-                    ? window.location.href = '/leaderboard'
-                    : location.reload()
+                : location.reload()
         },
         handleExit() {
             this.$store.commit('handleExit')

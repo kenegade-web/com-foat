@@ -2,7 +2,7 @@
 .leaderboard-page
     .modal
         header
-            .logo
+            .logo(@click='handleExit')
                 h3 Comcast Business
                 h1 Solutions Search
 
@@ -27,7 +27,7 @@
                         .title(@click="sortLeaderboard('time_1_raw')" :class="{'active': sortMetric == 'time_1_raw'}") Sketch Model Build
                         span(v-for='el in this.leaderboardDataSortish') {{ el.time_1 != null ? el.time_1 : 'N/A' }}
                     .cb-time
-                        .title(@click="sortLeaderboard('time_2_raw')" :class="{'active': sortMetric == 'time_2_raw'}") Stemper Suites
+                        .title(@click="sortLeaderboard('time_2_raw')" :class="{'active': sortMetric == 'time_2_raw'}") Upmaren Resorts Worldwide
                         span(v-for='el in this.leaderboardDataSortish') {{ el.time_2 != null ? el.time_2 : 'N/A' }}
                     .cb-time
                         .title(@click="sortLeaderboard('time_3_raw')" :class="{'active': sortMetric == 'time_3_raw'}") Combined Time
@@ -109,6 +109,9 @@ export default {
             this.$store.commit('sortLeaderboard', payload)
             // console.log('leader'+ leaderData)
             // this.sortedLeaderboard = leaderData.sort((a, b) => { return b.time_1_raw - a.time_1_raw})
+        },
+        handleExit() {
+            window.open(window.location.href.replace('leaderboard', ''), '_self')
         }
     },
 }
@@ -119,6 +122,21 @@ export default {
     @include flex-center-absolute
     background: url(~static/img/bg-room-1-backdrop-2.jpg)
     background-size: cover
+    .exit-icon
+        position: fixed
+        top: 1vw
+        left: 1vw
+        z-index: 100
+        rotate: 180deg
+        background: transparentize($cb-primary, 0.7)
+        border-radius: 8px
+        cursor: pointer
+        opacity: 1
+        transition: opacity 0.35s ease
+        &:hover
+            opacity: 0.78
+        path
+            fill: $cb-white
     .modal
         @include flex-center-absolute
         flex-flow: column
@@ -147,6 +165,11 @@ export default {
                 justify-content: flex-end
                 width: 35%
                 height: 100%
+                cursor: pointer
+                opacity: 1
+                transition: opacity 0.35s ease
+                &:hover
+                    opacity: 0.78
                 h3
                     font-family: XReg, sans-serif
                     font-size: 2.25rem
@@ -220,6 +243,10 @@ export default {
                           font-weight: bold
                       span
                         text-align: center
+                      &:nth-child(4)
+                        width: 30%
+                      &:nth-child(5)
+                        width: 20%
                     div
                         width: 100%
                         span
@@ -248,4 +275,5 @@ export default {
                             width: 25%
         footer
             height: 100px
+
 </style>
