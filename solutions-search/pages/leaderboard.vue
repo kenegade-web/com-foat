@@ -19,7 +19,7 @@
                         span(v-for='(el, index) in this.leaderboardData' :key="index") {{ index+1 }}
                     .cb-name(v-if="leaderVersion == 'singleResults'")
                         .title name
-                        span(v-for='el in this.leaderboardData') {{ el.display_name }}
+                        span(v-for='el in this.leaderboardData.slice(29)') {{ el.display_name }}
                     .cb-name(v-else)
                         .title Team Name
                         span(v-for='el in this.leaderboardData') {{ el.team_name }}
@@ -62,13 +62,7 @@ export default {
         //   return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].slice(this.boardsRight[0], this.boardsRight[1]) : []
         // },
         leaderboardData() {
-            if (this.leaderboard[this.leaderVersion]) {
-                return this.leaderVersion === 'singleResults' ? this.leaderboard[this.leaderVersion].split(29) : this.leaderboard[this.leaderVersion]
-            } else {
-                return []
-            }
-
-            // return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion] : []
+            return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion] : []
         },
         boardLength() {
             return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].length / 15 : .5
