@@ -112,7 +112,7 @@ export default {
                 this.dismissRound ? (this.$store.dispatch('endRound'),
                     setTimeout(() => {
                         this.$store.commit('handleDismissRound', false)
-                        this.dispatch('postScore')
+                        this.$store.dispatch('postScore')
                     }, 1000)) : this.modal && this.$store.commit('handleModal')
             }
         },
