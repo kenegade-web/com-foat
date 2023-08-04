@@ -16,22 +16,22 @@
                 .column
                     .cb-rank
                         .rank &nbsp;
-                        span(v-for='(el, index) in this.sortish' :key="index") {{ index+1 }}
+                        span(v-for='(el, index) in this.leaderboardData' :key="index") {{ index+1 }}
                     .cb-name(v-if="leaderVersion == 'singleResults'")
                         .title name
-                        span(v-for='el in this.sortish') {{ el.display_name }}
+                        span(v-for='el in this.leaderboardData') {{ el.display_name }}
                     .cb-name(v-else)
                         .title Team Name
-                        span(v-for='el in this.sortish') {{ el.team_name }}
+                        span(v-for='el in this.leaderboardData') {{ el.team_name }}
                     .cb-time
                         .title(@click="sortLeaderboard('time_1_raw')" :class="{'active': sortMetric == 'time_1_raw'}") Sketch Model Build
-                        span(v-for='el in this.sortish') {{ el.time_1 != null ? el.time_1 : 'N/A' }}
+                        span(v-for='el in this.leaderboardData') {{ el.time_1 != null ? el.time_1 : 'N/A' }}
                     .cb-time
                         .title(@click="sortLeaderboard('time_2_raw')" :class="{'active': sortMetric == 'time_2_raw'}") Stemper Suites
-                        span(v-for='el in this.sortish') {{ el.time_2 != null ? el.time_2 : 'N/A' }}
+                        span(v-for='el in this.leaderboardData') {{ el.time_2 != null ? el.time_2 : 'N/A' }}
                     .cb-time
                         .title(@click="sortLeaderboard('time_3_raw')" :class="{'active': sortMetric == 'time_3_raw'}") Combined Time
-                        span(v-for='el in this.sortish') {{ el.time_3 != null ? el.time_3 : 'N/A'}}
+                        span(v-for='el in this.leaderboardData') {{ el.time_3 != null ? el.time_3 : 'N/A'}}
         footer
 
 </template>
@@ -76,8 +76,8 @@ export default {
         boardsRight() {
             return [(this.boardIndex + 1) * 15, parseInt((this.boardIndex + 1) * 15 + 15)]
         },
-        sortish() {
-            return this.leaderboardData.filter((n) => n.time_3_raw).sort((a, b) => b.time_3_raw - a.time_3_raw)
+        leaderboardDataSortish() {
+            return this.leaderboardData.filter((n) => n.time_1 && n.time_2 && n.time_3_raw && n.time_3_raw < 600000).sort((a, b) => a.time_3_raw - b.time_3_raw)
         }
 
     },
