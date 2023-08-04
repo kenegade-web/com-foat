@@ -16,22 +16,22 @@
                 .column
                     .cb-rank
                         .rank &nbsp;
-                        span(v-for='(el, index) in this.leaderboardData' :key="index") {{ index+1 }}
+                        span(v-for='(el, index) in this.leaderboardDataSortish' :key="index") {{ index+1 }}
                     .cb-name(v-if="leaderVersion == 'singleResults'")
                         .title name
-                        span(v-for='el in this.leaderboardData') {{ el.display_name }}
+                        span(v-for='el in this.leaderboardDataSortish') {{ el.display_name }}
                     .cb-name(v-else)
                         .title Team Name
-                        span(v-for='el in this.leaderboardData') {{ el.team_name }}
+                        span(v-for='el in this.leaderboardDataSortish') {{ el.team_name }}
                     .cb-time
                         .title(@click="sortLeaderboard('time_1_raw')" :class="{'active': sortMetric == 'time_1_raw'}") Sketch Model Build
-                        span(v-for='el in this.leaderboardData') {{ el.time_1 != null ? el.time_1 : 'N/A' }}
+                        span(v-for='el in this.leaderboardDataSortish') {{ el.time_1 != null ? el.time_1 : 'N/A' }}
                     .cb-time
                         .title(@click="sortLeaderboard('time_2_raw')" :class="{'active': sortMetric == 'time_2_raw'}") Stemper Suites
-                        span(v-for='el in this.leaderboardData') {{ el.time_2 != null ? el.time_2 : 'N/A' }}
+                        span(v-for='el in this.leaderboardDataSortish') {{ el.time_2 != null ? el.time_2 : 'N/A' }}
                     .cb-time
                         .title(@click="sortLeaderboard('time_3_raw')" :class="{'active': sortMetric == 'time_3_raw'}") Combined Time
-                        span(v-for='el in this.leaderboardData') {{ el.time_3 != null ? el.time_3 : 'N/A'}}
+                        span(v-for='el in this.leaderboardDataSortish') {{ el.time_3 != null ? el.time_3 : 'N/A'}}
         footer
 
 </template>
