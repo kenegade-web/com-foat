@@ -142,15 +142,15 @@ questions:
       response: Comcast Business Cybersecurity protects businesses from Botnet infections, DDoS, attacks, ransomware, malware, and more. <span style="display:block;height:10px"></span>
       response2: Incorrect<span style="display:block;height:10px"></span>Take your time and answer again … but not too much time. The clock is ticking.
     - title: X1 for Hospitality
-      alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring the Upmaren Resorts Worldwide. Find the kiosk.
+      alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring the Upmaren Resort. Find the kiosk.
       image: task-2-2-image.jpg
       text: X1 for Hospitality delivers the innovative X1 video platform — a just-like-home viewing experience for guests that streamlines management of video devices for staff and features the award-winning Voice Remote.
     - title: Managed WiFi with Analytics
-      alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring the Upmaren Resorts Worldwide. Find the kiosk.
+      alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring the Upmaren Resort. Find the kiosk.
       image: task-2-3-image.jpg
-      text: Hotel guests expect seamless connectivity, and this weekend the Upmaren Resorts Worldwide will welcome hundreds of high schoolers. With Comcast Business, they know their WiFi will be up to the challenge.
+      text: Hotel guests expect seamless connectivity, and this weekend the Upmaren Resort will welcome hundreds of high schoolers. With Comcast Business, they know their WiFi will be up to the challenge.
     - title: Data Networking
-      alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring the Upmaren Resorts Worldwide. Find the kiosk.
+      alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring the Upmaren Resort. Find the kiosk.
       copy: Networking means more than just connecting to the internet.
       image: task-2-4a-image.jpg
       text: Everything from scheduling housekeeping to automatically turning on lights to adjusting digital displays is done electronically. Hotels need a fast, reliable, secure network to handle that level of data.
@@ -202,7 +202,7 @@ results:
   room1:
     win:
       title: Stellar Sleuthing!
-      copy: You found all the solutions at Sketch-Model-Build graphic design. But that’s not everything. You can explore even more small business solutions at <a href='https://business.comcast.com' target="_blank">business.comcast.com</a>.<span style="display:block;height:10px"></span>Now visit our other location — Upmaren Resorts Worldwide or see how your time compares to other players on the Solutions Search leaderboard.
+      copy: You found all the solutions at Sketch-Model-Build graphic design. But that’s not everything. You can explore even more small business solutions at <a href='https://business.comcast.com' target="_blank">business.comcast.com</a>.<span style="display:block;height:10px"></span>Now visit our other location — Upmaren Resorts Worldwide Hotel or see how your time compares to other players on the Solutions Search leaderboard.
       button: GO TO Upper Market/Enterprise<br>Business
       button2: VISIT THE SOLUTIONS<br>SEARCH LEADERBOARD
     lose:
@@ -213,12 +213,12 @@ results:
   room2:
     win:
       title: ENTERPRISING ACHIEVEMENT!
-      copy: You found all the solutions at the Upmaren Resorts Worldwide. But there’s a lot more to Comcast business. Find out even more at <a href='https://business.comcast.com/enterprise' target="_blank">business.comcast.com/enterprise</a>.<span style="display:block;height:10px"></span>If you haven’t yet, be sure to visit our other location — Sketch-Model-Build Graphic Design — or see how your time compares to other players on the Solutions Search leaderboard.
+      copy: You found all the solutions at the Upmaren Resort. But there’s a lot more to Comcast business. Find out even more at <a href='https://business.comcast.com/enterprise' target="_blank">business.comcast.com/enterprise</a>.<span style="display:block;height:10px"></span>If you haven’t yet, be sure to visit our other location — Sketch-Model-Build Graphic Design — or see how your time compares to other players on the Solutions Search leaderboard.
       button: GO TO Small to Midsize<br>Business
       button2: VISIT THE SOLUTIONS<br>SEARCH LEADERBOARD
     lose:
       title: You Ran Out of Time!
-      copy: Comcast Business provides a lot of solutions, and it looks like you didn’t find them all in time. Visit <a href='https://business.comcast.com/enterprise' target="_blank">business.comcast.com/enterprise</a> to brush up on your CB knowledge. Then play again to see if you can discover all 6 solutions at the Upmaren Resorts Worldwide.<span style="display:block;height:10px"></span>You can also visit our other location – Sketch-Model-Build Graphic Design to explore Small to Medium size business solutions.
+      copy: Comcast Business provides a lot of solutions, and it looks like you didn’t find them all in time. Visit <a href='https://business.comcast.com/enterprise' target="_blank">business.comcast.com/enterprise</a> to brush up on your CB knowledge. Then play again to see if you can discover all 6 solutions at the Upmaren Resort.<span style="display:block;height:10px"></span>You can also visit our other location – Sketch-Model-Build Graphic Design to explore Small to Medium size business solutions.
       button: PLAY AGAIN
       button2: GO TO Small to Midsize<br>Business
   finish:

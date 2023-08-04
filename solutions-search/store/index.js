@@ -518,6 +518,7 @@ export const mutations = {
         // state.combo = true
         this.dispatch('convertComboTime')
       }
+      this.dispatch('postScore')
       state.timeStopped = false
       //
       console.log(`state entry - time1 ${state.entry.time_1} - time2 ${state.entry.time_2} - time3 ${state.entry.time_3} `)
@@ -648,7 +649,7 @@ export const actions = {
           commit('addTeamMember')
     } else {
       commit('handleForm', false)
-      !state.outro ? commit('handleIntro') : null
+      state.intro === 1 ? commit('handleIntro') : null
     }
   },
   openLeaderboard() {
