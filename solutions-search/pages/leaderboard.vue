@@ -25,13 +25,13 @@
                         span(v-for='el in this.leaderboardData') {{ el.team_name }}
                     .cb-time
                         .title(@click="sortLeaderboard('time_1_raw')" :class="{'active': sortMetric == 'time_1_raw'}") Sketch Model Build
-                        span(v-for='el in this.leaderboardData') {{ el.time_1 != null ? el.time_1 : 'N/A' }}
+                        span(v-for='el in this.leaderboardData') {{ el.time_1 != null ? el.time_1 : '--' }}
                     .cb-time
                         .title(@click="sortLeaderboard('time_2_raw')" :class="{'active': sortMetric == 'time_2_raw'}") Upmaren Resorts Worldwide
-                        span(v-for='el in this.leaderboardData') {{ el.time_2 != null ? el.time_2 : 'N/A' }}
+                        span(v-for='el in this.leaderboardData') {{ el.time_2 != null ? el.time_2 : '--' }}
                     .cb-time
                         .title(@click="sortLeaderboard('time_3_raw')" :class="{'active': sortMetric == 'time_3_raw'}") Combined Time
-                        span(v-for='el in this.leaderboardData') {{ el.time_3 != null ? el.time_3 : 'N/A'}}
+                        span(v-for='el in this.leaderboardData') {{ el.time_3 != null ? el.time_3 : '--'}}
         footer
 
 </template>
