@@ -9,8 +9,8 @@
         .buttons.flex.mb-4(class="w-3/4")
             button.secondary(@click="setLeaderVersion('singleResults')" :class="{'active': leaderVersion == 'singleResults'}") Individuals
             button.secondary(@click="setLeaderVersion('groupResults')" :class="{'active': leaderVersion == 'groupResults'}") Teams
-        .title.font-medium.mb-3.text-3xl.text-white
-            h1 {{leaderVersion == 'singleResults' ? 'Individual': 'Teams'}} Leaderboard
+        .title.font-medium.mb-3.text-white.text-center
+            h1.text-3xl {{leaderVersion == 'singleResults' ? 'Individual': 'Teams'}} Leaderboard
             p To sort a column, click the location name.  Click the "Combined Time" header to see the fastest single-session combined times.
         section
             .row
