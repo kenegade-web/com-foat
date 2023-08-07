@@ -17,22 +17,22 @@
                 .column
                     .cb-rank
                         .rank &nbsp;
-                        span(v-for='(el, index) in this.leaderboardData' :key="index") {{ index+1 }}
+                        span(v-for='(el, index) in this.filterData' :key="index") {{ index+1 }}
                     .cb-name(v-if="leaderVersion == 'singleResults'")
                         .title Player Name
-                        span(v-for='el in this.leaderboardData') {{ el.display_name }}
+                        span(v-for='el in this.filterData') {{ el.display_name }}
                     .cb-name(v-else)
                         .title Team Name
-                        span(v-for='el in this.leaderboardData') {{ el.team_name }}
+                        span(v-for='el in this.filterData') {{ el.team_name }}
                     .cb-time
                         .title(@click="sortLeaderboard('time_1_raw')" :class="{'active': sortMetric == 'time_1_raw'}") Sketch Model Build
-                        span(v-for='el in this.leaderboardData') {{ el.time_1 != null ? el.time_1 : '--' }}
+                        span(v-for='el in this.filterData') {{ el.time_1 != null ? el.time_1 : '--' }}
                     .cb-time
                         .title(@click="sortLeaderboard('time_2_raw')" :class="{'active': sortMetric == 'time_2_raw'}") Upmaren Resorts Worldwide
-                        span(v-for='el in this.leaderboardData') {{ el.time_2 != null ? el.time_2 : '--' }}
+                        span(v-for='el in this.filterData') {{ el.time_2 != null ? el.time_2 : '--' }}
                     .cb-time
-                        .title(@click="sortLeaderboard('time_3_raw')" :class="{'active': sortMetric == 'time_3_raw'}") Combined Time
-                        span(v-for='el in this.leaderboardData') {{ el.time_3 != null ? el.time_3 : '--'}}
+                        .title(@click="sortLeaderboard('time_3_raw')" :class="{'active': sortMetric == 'time_3_raw'}") Single Session Combined Time
+                        span(v-for='el in this.filterData') {{ el.time_3 != null ? el.time_3 : '--'}}
         footer
 
 </template>
@@ -55,7 +55,7 @@ export default {
         }
     },
     computed: {
-        ...mapGetters({}), ...mapState(['leaderboard', 'boardScroll', 'leaderVersion', 'sortMetric']),
+        ...mapGetters({}), ...mapState({ leaderboard: 'dummy', boardScroll: 'boardScroll', leaderVersion: 'leaderVersion', sortMetric: 'sortMetric' }),
         // top15() {
         //   return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].slice(this.boardsLeft[0], this.boardsLeft[1]) : []
         // },
@@ -77,8 +77,9 @@ export default {
         boardsRight() {
             return [(this.boardIndex + 1) * 15, parseInt((this.boardIndex + 1) * 15 + 15)]
         },
-        leaderboardDataSortish() {
-            return this.leaderboardData.filter((n) => n.time_1 && n.time_2 && n.time_3_raw && n.time_3_raw < 600000).sort((a, b) => a.time_3_raw - b.time_3_raw)
+        filterData() {
+            return this.leaderboardData.filter((n) => n.time_1 + n.time_2 + n.time_3)
+            // this.leaderboardData.filter((n) => n.time_1 && n.time_2 && n.time_3_raw && n.time_3_raw < 600000).sort((a, b) => a.time_3_raw - b.time_3_raw)
         }
 
     },
@@ -228,6 +229,7 @@ export default {
                         font-weight: bold
                         color: $mtm-dark
                         background: none
+                        min-height: 38px
                     .title
                         font-size: 1.8vh
                         text-transform: uppercase
@@ -235,6 +237,7 @@ export default {
                         font-weight: bold
                         color: $mtm-dark
                         background: none
+                        min-height: 38px
                     .cb-time
                       .title
                         cursor: pointer
