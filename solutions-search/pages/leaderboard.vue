@@ -11,6 +11,7 @@
             button.secondary(@click="setLeaderVersion('groupResults')" :class="{'active': leaderVersion == 'groupResults'}") Teams
         .title.font-medium.mb-3.text-3xl.text-white
             h1 {{leaderVersion == 'singleResults' ? 'Individual': 'Teams'}} Leaderboard
+            p To sort a column, click the location name.  Click the "Combined Time" header to see the fastest single-session combined times.
         section
             .row
                 .column
@@ -18,7 +19,7 @@
                         .rank &nbsp;
                         span(v-for='(el, index) in this.leaderboardData' :key="index") {{ index+1 }}
                     .cb-name(v-if="leaderVersion == 'singleResults'")
-                        .title name
+                        .title Player Name
                         span(v-for='el in this.leaderboardData') {{ el.display_name }}
                     .cb-name(v-else)
                         .title Team Name
@@ -30,7 +31,7 @@
                         .title(@click="sortLeaderboard('time_2_raw')" :class="{'active': sortMetric == 'time_2_raw'}") Upmaren Resorts Worldwide
                         span(v-for='el in this.leaderboardData') {{ el.time_2 != null ? el.time_2 : '--' }}
                     .cb-time
-                        .title(@click="sortLeaderboard('time_3_raw')" :class="{'active': sortMetric == 'time_3_raw'}") Combined Time
+                        .title(@click="sortLeaderboard('time_3_raw')" :class="{'active': sortMetric == 'time_3_raw'}") Single Session Combined Time
                         span(v-for='el in this.leaderboardData') {{ el.time_3 != null ? el.time_3 : '--'}}
         footer
 
