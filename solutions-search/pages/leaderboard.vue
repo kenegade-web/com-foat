@@ -33,7 +33,6 @@
                     .cb-time
                         .title(@click="sortLeaderboard('time_3_raw')" :class="{'active': sortMetric == 'time_3_raw'}") Single Session Combined Time
                         span(v-for='el in this.filterData') {{ el.time_3 != null ? el.time_3 : '--'}}
-                        filterData
         footer
 
 </template>
@@ -42,11 +41,12 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     beforeMount() {
-        this.$store.dispatch('getLeaderboard')
+        // this.$store.dispatch('getLeaderboard')
     },
     mounted() {
         const isTeam = localStorage.getItem('team')
         isTeam && this.setLeaderVersion('groupResults')
+        this.leaderVersion && this.sortLeaderboard('time_3_raw')
     },
     data() {
         return {
@@ -57,6 +57,7 @@ export default {
     },
     computed: {
         ...mapGetters({}), ...mapState(['leaderboard', 'boardScroll', 'leaderVersion', 'sortMetric']),
+        // ...mapGetters({}), ...mapState({ leaderboard: 'dummy', boardScroll: 'boardScroll', leaderVersion: 'leaderVersion', sortMetric: 'sortMetric' }),
         // top15() {
         //   return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].slice(this.boardsLeft[0], this.boardsLeft[1]) : []
         // },
@@ -79,7 +80,7 @@ export default {
             return [(this.boardIndex + 1) * 15, parseInt((this.boardIndex + 1) * 15 + 15)]
         },
         filterData() {
-            return this.leaderboardData.filter((n) => n.time_1 + n.time_2 + n.time_3)
+            return this.leaderboardData.filter((n) => (n.time_1 + n.time_2 + n.time_3))
             // this.leaderboardData.filter((n) => n.time_1 && n.time_2 && n.time_3_raw && n.time_3_raw < 600000).sort((a, b) => a.time_3_raw - b.time_3_raw)
         }
 
