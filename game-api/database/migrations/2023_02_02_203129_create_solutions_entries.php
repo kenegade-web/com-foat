@@ -21,11 +21,11 @@ class CreateSolutionsEntries extends Migration
             $table->string('display_name');
             $table->string('email');
             $table->string('time_1', 100)->nullable();
-            $table->integer('time_1_raw')->nullable();
+            $table->integer('time_1_raw')->default(1000000);
             $table->string('time_2', 100)->nullable();
-            $table->integer('time_2_raw')->nullable();
+            $table->integer('time_2_raw')->default(1000000);
             $table->string('time_3', 100)->nullable();
-            $table->integer('time_3_raw')->nullable();
+            $table->integer('time_3_raw')->default(1000000);
             $table->timestamps();
         });
 

@@ -58,15 +58,15 @@ class SolutionsEntryController extends Controller
     public function addEntry($entryData){
         $entry = SolutionsEntry::where([['email', '=', $entryData["email"]],['event_id', '=', $entryData["event_id"]]])->first();
         if(isset($entry)){
-            if($entryData['time_1'] !== '') {
+            if($entryData['time_1'] !== '' && $entryData['time_1_raw'] !== '1000000') {
                 $entry->time_1 = $entryData['time_1'];
                 $entry->time_1_raw = $entryData['time_1_raw'];
             }
-            if($entryData['time_2'] !== '') {
+            if($entryData['time_2'] !== '' &&  $entryData['time_2_raw'] !== '1000000') {
                 $entry->time_2 = $entryData['time_2'];
                 $entry->time_2_raw = $entryData['time_2_raw'];
             }
-            if($entryData['time_3_raw'] !== '') {
+            if($entryData['time_3_raw'] !== '' &&  $entryData['time_3_raw'] !== '1000000') {
                 $entry->time_3 = $entryData['time_3'];
                 $entry->time_3_raw = $entryData['time_3_raw'];
             }
