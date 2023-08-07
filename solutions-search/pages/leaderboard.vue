@@ -2,7 +2,7 @@
 .leaderboard-page
     .modal
         header
-            .logo
+            .logo(@click='handleExit')
                 h3 Comcast Business
                 h1 Solutions Search
 
@@ -25,13 +25,13 @@
                         span(v-for='el in this.leaderboardData') {{ el.team_name }}
                     .cb-time
                         .title(@click="sortLeaderboard('time_1_raw')" :class="{'active': sortMetric == 'time_1_raw'}") Sketch Model Build
-                        span(v-for='el in this.leaderboardData') {{ el.time_1 != null ? el.time_1 : 'N/A' }}
+                        span(v-for='el in this.leaderboardData') {{ el.time_1 != null ? el.time_1 : '--' }}
                     .cb-time
-                        .title(@click="sortLeaderboard('time_2_raw')" :class="{'active': sortMetric == 'time_2_raw'}") Stemper Suites
-                        span(v-for='el in this.leaderboardData') {{ el.time_2 != null ? el.time_2 : 'N/A' }}
+                        .title(@click="sortLeaderboard('time_2_raw')" :class="{'active': sortMetric == 'time_2_raw'}") Upmaren Resorts Worldwide
+                        span(v-for='el in this.leaderboardData') {{ el.time_2 != null ? el.time_2 : '--' }}
                     .cb-time
                         .title(@click="sortLeaderboard('time_3_raw')" :class="{'active': sortMetric == 'time_3_raw'}") Combined Time
-                        span(v-for='el in this.leaderboardData') {{ el.time_3 != null ? el.time_3 : 'N/A'}}
+                        span(v-for='el in this.leaderboardData') {{ el.time_3 != null ? el.time_3 : '--'}}
         footer
 
 </template>
@@ -43,7 +43,8 @@ export default {
         this.$store.dispatch('getLeaderboard')
     },
     mounted() {
-        this.isTeam && setLeaderVersion('groupResults')
+        const isTeam = localStorage.getItem('team')
+        isTeam && this.setLeaderVersion('groupResults')
     },
     data() {
         return {
@@ -53,7 +54,7 @@ export default {
         }
     },
     computed: {
-        ...mapGetters({}), ...mapState(['leaderboard', 'boardScroll', 'leaderVersion', 'sortMetric', 'isTeam']),
+        ...mapGetters({}), ...mapState(['leaderboard', 'boardScroll', 'leaderVersion', 'sortMetric']),
         // top15() {
         //   return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].slice(this.boardsLeft[0], this.boardsLeft[1]) : []
         // },
@@ -75,6 +76,9 @@ export default {
         boardsRight() {
             return [(this.boardIndex + 1) * 15, parseInt((this.boardIndex + 1) * 15 + 15)]
         },
+        leaderboardDataSortish() {
+            return this.leaderboardData.filter((n) => n.time_1 && n.time_2 && n.time_3_raw && n.time_3_raw < 600000).sort((a, b) => a.time_3_raw - b.time_3_raw)
+        }
 
     },
     watch: {
@@ -105,6 +109,9 @@ export default {
             this.$store.commit('sortLeaderboard', payload)
             // console.log('leader'+ leaderData)
             // this.sortedLeaderboard = leaderData.sort((a, b) => { return b.time_1_raw - a.time_1_raw})
+        },
+        handleExit() {
+            window.open(window.location.href.replace('leaderboard/', ''), '_self')
         }
     },
 }
@@ -115,6 +122,21 @@ export default {
     @include flex-center-absolute
     background: url(~static/img/bg-room-1-backdrop-2.jpg)
     background-size: cover
+    .exit-icon
+        position: fixed
+        top: 1vw
+        left: 1vw
+        z-index: 100
+        rotate: 180deg
+        background: transparentize($cb-primary, 0.7)
+        border-radius: 8px
+        cursor: pointer
+        opacity: 1
+        transition: opacity 0.35s ease
+        &:hover
+            opacity: 0.78
+        path
+            fill: $cb-white
     .modal
         @include flex-center-absolute
         flex-flow: column
@@ -143,6 +165,11 @@ export default {
                 justify-content: flex-end
                 width: 35%
                 height: 100%
+                cursor: pointer
+                opacity: 1
+                transition: opacity 0.35s ease
+                &:hover
+                    opacity: 0.78
                 h3
                     font-family: XReg, sans-serif
                     font-size: 2.25rem
@@ -216,6 +243,10 @@ export default {
                           font-weight: bold
                       span
                         text-align: center
+                      &:nth-child(4)
+                        width: 30%
+                      &:nth-child(5)
+                        width: 20%
                     div
                         width: 100%
                         span
@@ -244,4 +275,5 @@ export default {
                             width: 25%
         footer
             height: 100px
+
 </style>

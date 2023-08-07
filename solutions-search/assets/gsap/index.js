@@ -26,6 +26,7 @@ export const animations = {
         playIntro() {
             const tl = gsap.timeline()
             tl.to('.dock-module', {duration: 0.5, y: '-20%', opacity: 1, ease: 'power2.out'})
+            .to('.game-board', {duration: 0.5, opacity: 1, ease: 'power2.out'}, '<')
         },
         playModal() {
             const tl = gsap.timeline()
@@ -47,6 +48,17 @@ export const animations = {
             const tl = gsap.timeline()
             tl.to('.game-board.office', {duration: 0, opacity: 0, ease: 'power2.out'})
               .to('.game-board', {duration: 0.5, opacity: 1, ease: 'power2.out'})
+        },
+        playCheck() {
+            gsap.set('.checked', {scale: 1.5, opacity: 0}) 
+            const tl = gsap.timeline({delay: 0.5})
+            tl.to('.checked', {duration: 1, scale: 1, opacity: 1, ease: 'power2.out'}) 
+        },
+        playCheckLight() {
+            gsap.set('.checked', {scale: 1.5, opacity: 0}) 
+            const tl = gsap.timeline({delay: 0.5})
+            tl.to('.checked', {duration: 1, scale: 1, opacity: 1, ease: 'power2.out'}) 
+              .to('.light-on', {duration: 1, opacity: 1, ease: 'power2.out'}, '<') 
         }
 
         // playIntro() {

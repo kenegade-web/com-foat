@@ -289,13 +289,13 @@ export const mutations = {
 
     handleComplete(state, val) {
         if(state.room === 1) {
-            state.current === 1 && (state.complete[1] = 1)
+            state.current === 1 && (state.complete[1] = 1, state.animate = 'check')
             state.current === 2 && val === 'correct' && (state.complete[2] = 1)
             state.current === 3 && val === 'correct' && (state.complete[3] = 1)
             state.current === 4 && val === 'correct' && (state.complete[4] = 1)
-            state.current === 5 && state.complete[1] && (state.complete[5] = 1)
-            state.current === 6 && (state.complete[6] = 1)
-            state.current === 7 && (state.complete[7] = 1)
+            state.current === 5 && state.complete[1] && (state.complete[5] = 1, state.animate = 'check')
+            state.current === 6 && (state.complete[6] = 1, state.animate = 'checkLight')
+            state.current === 7 && (state.complete[7] = 1, state.animate = 'check')
             state.current === 9 && state.carl < 6 && state.modal && state.carl++
             state.complete.length === 8 && state.complete.reduceRight((a, b) => a + b) === 7 && setTimeout(() => {
                 this.commit('handleDismissRound', true)
@@ -303,12 +303,12 @@ export const mutations = {
         }
         if(state.room === 2) {
             state.current === 1 && val === 'correct' && (state.complete[3] = 1)
-            state.current === 2 && state.complete[3] && (state.complete[1] = 1)
-            state.current === 3 && (state.complete[2] = 1)
+            state.current === 2 && state.complete[3] && (state.complete[1] = 1, state.animate = 'check')
+            state.current === 3 && (state.complete[2] = 1, state.animate = 'check')
             state.current === 4 && val === 'correct' && (state.complete[4] = 1)
-            state.current === 8 && (state.complete[5] = 1)
+            state.current === 8 && (state.complete[5] = 1, state.animate = 'check')
             state.current === 9 && val === 2 && (state.complete[6] = 1)
-            state.current === 10 && state.note < 4 && state.modal && state.note++
+            state.current === 10 && state.note < 6 && state.modal && state.note++
             state.complete.length === 7 && state.complete.reduceRight((a, b) => a + b) === 6 && setTimeout(() => {
                 this.commit('handleDismissRound', true)
             }, 1000)
@@ -434,6 +434,7 @@ export const mutations = {
 
     handlePlayers(state, val) {
       state.isTeam = val > 1 ?? true
+      val > 1 ? localStorage.setItem('team', true) : localStorage.setItem('team', false)
       state.entry.event_id = state.isTeam ? 'solutions-group' : 'solutions-single'
     },
 
@@ -518,7 +519,6 @@ export const mutations = {
         // state.combo = true
           this.dispatch('convertComboTime')
       }
-
       this.dispatch('postScore')
       state.timeStopped = false
       //
@@ -650,10 +650,10 @@ export const actions = {
           commit('addTeamMember')
     } else {
       commit('handleForm', false)
-      !state.outro ? commit('handleIntro') : null
+      state.intro === 1 ? commit('handleIntro') : null
     }
   },
   openLeaderboard() {
-      window.open(window.location.href+'/leaderboard')
+      window.open(window.location.href+'leaderboard', '_self')
   }
 }

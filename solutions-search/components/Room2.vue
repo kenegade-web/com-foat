@@ -30,6 +30,8 @@
             h1(v-html='data[current].title')
             p(v-html='data[current].text')
     section
+        .checked
+            img(src='img/over-complete.png')
         span.mini(v-if='current === 1')
             img(:src='`img/${data[current].image}`')
             MinisKiosk
@@ -62,9 +64,9 @@
         span(v-if='current === 10')
             span(v-if='note === 2')
                 img(:src='`img/${data[current].image}`')
-            span(v-if='note === 3')
-                img(:src='`img/${data[current].image2}`')
             span(v-if='note === 4')
+                img(:src='`img/${data[current].image2}`')
+            span(v-if='note === 6')
                 img(:src='`img/${data[current].image3}`')
         span(v-if='current === 11')
             img(:src='`img/${data[current].image}`')
@@ -102,18 +104,34 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: { ...mapGetters({ data: 'taskData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'outro', 'carl', 'officeRight', 'wonKiosk', 'wonOffice', 'metaGameOpen', 'mapIntro', 'wonMap', 'note', 'dismissRound']) },
+    mounted() {
+        this.getSize()
+    },
     methods: {
         closeModal(e) {
             if (e.srcElement.className === 'overlay' || e.srcElement.className === 'close') {
                 this.dismissRound ? (this.$store.dispatch('endRound'),
                     setTimeout(() => {
                         this.$store.commit('handleDismissRound', false)
+                        this.$store.dispatch('postScore')
                     }, 1000)) : this.modal && this.$store.commit('handleModal')
             }
         },
         handleOffice() {
             this.$store.commit('handleModal')
             this.$store.commit('setOffice', true)
+        },
+
+        getSize() {
+            let box = document.querySelector('.game-module #board #image')
+            let init = box.getBoundingClientRect()
+
+            this.$store.commit('setBoardSize', [init.width, init.height])
+
+            window.addEventListener('resize', () => {
+                let size = box.getBoundingClientRect()
+                this.$store.commit('setBoardSize', [size.width, size.height])
+            })
         }
     },
 }
@@ -164,6 +182,11 @@ export default {
         position: relative
         img
             margin-top: 75px
+        .checked
+            position: absolute
+            opacity: 0
+            pointer-events: none
+            z-index: 2
         .mini
             display: flex
             position: relative

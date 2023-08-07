@@ -69,6 +69,8 @@ export default {
                 let size = box.getBoundingClientRect()
                 this.$store.commit('setBoardSize', [size.width, size.height])
             })
+
+            console.log(`${this.modalSize.width} ${this.modalSize.height}`)
         },
         handleClicks(val) {
             // fix clicks 

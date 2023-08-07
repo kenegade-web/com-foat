@@ -17,7 +17,7 @@ intro:
   room1:
     title:
     select1:
-      copy: Comcast Business is more than just fast internet — it’s all the innovative ways we power possibilities for businesses.<span style="display:block;height:10px"></span><strong>Solutions Sleuth</strong> is easy to play. Just visit each location and find all the various Comcast Business Solutions. You can play as an individual or as a team.
+      copy: Comcast Business is more than just fast internet — it’s all the innovative ways we power possibilities for businesses.<span style="display:block;height:10px"></span><strong>Solutions Search</strong> is easy to play. Just visit each location and find all the various Comcast Business Solutions. You can play as an individual or as a team.
       copy2: Choose Your Experience
       button: Individual player
       button2: Team Session
@@ -33,7 +33,7 @@ intro:
   room2:
     title: Upper Market
     intro:
-      copy: <strong>THE SITUATION</strong><span style="display:block;height:10px"></span><br>Stemper Suites International is a luxury hotel chain with dozens of destinations around the world. They need secure, reliable solutions, especially during a busy event like they have this weekend.<span style="display:block;height:10px"></span>Explore the hotel to find clues and solve the puzzles in time.
+      copy: <strong>THE SITUATION</strong><span style="display:block;height:10px"></span><br>Upmaren Resorts Worldwide is a luxury hotel chain with dozens of destinations around the world. They need secure, reliable solutions, especially during a busy event like they have this weekend.<span style="display:block;height:10px"></span>Explore the hotel to find clues and solve the puzzles in time.
       copy2: "HINT: Some puzzles are in the back-of-house office.<br>Now, how might an employee get there?"
       button: Enter the Hotel
 
@@ -142,15 +142,15 @@ questions:
       response: Comcast Business Cybersecurity protects businesses from Botnet infections, DDoS, attacks, ransomware, malware, and more. <span style="display:block;height:10px"></span>
       response2: Incorrect<span style="display:block;height:10px"></span>Take your time and answer again … but not too much time. The clock is ticking.
     - title: X1 for Hospitality
-      alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring the Stemper Suites International. Find the kiosk.
+      alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring the Upmaren Resort. Find the kiosk.
       image: task-2-2-image.jpg
       text: X1 for Hospitality delivers the innovative X1 video platform — a just-like-home viewing experience for guests that streamlines management of video devices for staff and features the award-winning Voice Remote.
     - title: Managed WiFi with Analytics
-      alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring the Stemper Suites International. Find the kiosk.
+      alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring the Upmaren Resort. Find the kiosk.
       image: task-2-3-image.jpg
-      text: Hotel guests expect seamless connectivity, and this weekend the Stemper Suites International will welcome hundreds of high schoolers. With Comcast Business, they know their WiFi will be up to the challenge.
+      text: Hotel guests expect seamless connectivity, and this weekend the Upmaren Resort will welcome hundreds of high schoolers. With Comcast Business, they know their WiFi will be up to the challenge.
     - title: Data Networking
-      alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring the Stemper Suites International. Find the kiosk.
+      alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring the Upmaren Resort. Find the kiosk.
       copy: Networking means more than just connecting to the internet.
       image: task-2-4a-image.jpg
       text: Everything from scheduling housekeeping to automatically turning on lights to adjusting digital displays is done electronically. Hotels need a fast, reliable, secure network to handle that level of data.
@@ -165,7 +165,7 @@ questions:
       response2: You’re doing great. Don’t stop now.
     - title: Hotel Office
       image: task-2-5-game.jpg
-      alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring the Stemper Suites International. Find the kiosk.
+      alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring the Upmaren Resorts. Find the kiosk.
       text: Enter the office to search for more Comcast Business Solutions.
       button: Enter The Office
       response: ALL THAT DATA & MORE<span style="display:block;height:10px"></span>Comcast Business reliably handles all that data, plus a lot more, including network traffic from thousands of guests.
@@ -202,25 +202,25 @@ results:
   room1:
     win:
       title: Stellar Sleuthing!
-      copy: You found all the solutions at Sketch-Model-Build graphic design. But that’s not everything. You can explore even more small business solutions at <a href='https://business.comcast.com' target="_blank">business.comcast.com</a>.<span style="display:block;height:10px"></span>Now visit our other location — Stemper Suites International or see how your time compares to other players on the Solutions Sleuth leaderboard.
-      button: GO TO Stemper Suites<br>International
+      copy: You found all the solutions at Sketch-Model-Build graphic design. But that’s not everything. You can explore even more small business solutions at <a href='https://business.comcast.com' target="_blank">business.comcast.com</a>.<span style="display:block;height:10px"></span>Now visit our other location — Upmaren Resorts Worldwide Hotel or see how your time compares to other players on the Solutions Search leaderboard.
+      button: GO TO Upper Market/Enterprise<br>Business
       button2: VISIT THE SOLUTIONS<br>SEARCH LEADERBOARD
     lose:
       title: You Ran Out of Time!
-      copy: Good try, but you didn’t find ALL the solutions in time. Visit <a href='https://business.comcast.com' target="_blank">business.comcast.com</a> to brush up on your CB knowledge. Then play again to see if you can discover all 6 solutions at Sketch-Model-Build.<span style="display:block;height:10px"></span>You can also visit our other location –  Stemper Suites International Hotel to explore Mid-Market and Enterprise level business solutions.
+      copy: Good try, but you didn’t find ALL the solutions in time. Visit <a href='https://business.comcast.com' target="_blank">business.comcast.com</a> to brush up on your CB knowledge. Then play again to see if you can discover all 6 solutions at Sketch-Model-Build.<span style="display:block;height:10px"></span>You can also visit our other location –  Upmaren Resorts Worldwide Hotel to explore Mid-Market and Enterprise level business solutions.
       button: PLAY AGAIN
-      button2: GO TO  Stemper Suites<br>International
+      button2: GO TO Upper Market/Enterprise<br>Business
   room2:
     win:
       title: ENTERPRISING ACHIEVEMENT!
-      copy: You found all the solutions at the Stemper Suites International. But there’s a lot more to Comcast business. Find out even more at <a href='https://business.comcast.com/enterprise' target="_blank">business.comcast.com/enterprise</a>.<span style="display:block;height:10px"></span>If you haven’t yet, be sure to visit our other location — Sketch-Model-Build Graphic Design — or see how your time compares to other players on the Solutions Sleuth leaderboard.
-      button: GO TO Sketch-Model-Build<br>Graphic Design
+      copy: You found all the solutions at the Upmaren Resort. But there’s a lot more to Comcast business. Find out even more at <a href='https://business.comcast.com/enterprise' target="_blank">business.comcast.com/enterprise</a>.<span style="display:block;height:10px"></span>If you haven’t yet, be sure to visit our other location — Sketch-Model-Build Graphic Design — or see how your time compares to other players on the Solutions Search leaderboard.
+      button: GO TO Small to Midsize<br>Business
       button2: VISIT THE SOLUTIONS<br>SEARCH LEADERBOARD
     lose:
       title: You Ran Out of Time!
-      copy: Comcast Business provides a lot of solutions, and it looks like you didn’t find them all in time. Visit <a href='https://business.comcast.com/enterprise' target="_blank">business.comcast.com/enterprise</a> to brush up on your CB knowledge. Then play again to see if you can discover all 6 solutions at the Stemper Suites International.<span style="display:block;height:10px"></span>You can also visit our other location – Sketch-Model-Build Graphic Design to explore Small to Medium size business solutions.
+      copy: Comcast Business provides a lot of solutions, and it looks like you didn’t find them all in time. Visit <a href='https://business.comcast.com/enterprise' target="_blank">business.comcast.com/enterprise</a> to brush up on your CB knowledge. Then play again to see if you can discover all 6 solutions at the Upmaren Resort.<span style="display:block;height:10px"></span>You can also visit our other location – Sketch-Model-Build Graphic Design to explore Small to Medium size business solutions.
       button: PLAY AGAIN
-      button2: GO TO Sketch-Model-Build<br>Graphic Design
+      button2: GO TO Small to Midsize<br>Business
   finish:
     title: You're a Business Expert
     copy: But there’s a lot more to Comcast business. Find out even more at <a href='https://business.comcast.com/enterprise' target="_blank">business.comcast.com/enterprise</a>.
