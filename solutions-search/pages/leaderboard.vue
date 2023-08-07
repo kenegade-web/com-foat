@@ -33,6 +33,7 @@
                     .cb-time
                         .title(@click="sortLeaderboard('time_3_raw')" :class="{'active': sortMetric == 'time_3_raw'}") Single Session Combined Time
                         span(v-for='el in this.filterData') {{ el.time_3 != null ? el.time_3 : '--'}}
+                        filterData
         footer
 
 </template>
@@ -55,7 +56,7 @@ export default {
         }
     },
     computed: {
-        ...mapGetters({}), ...mapState({ leaderboard: 'dummy', boardScroll: 'boardScroll', leaderVersion: 'leaderVersion', sortMetric: 'sortMetric' }),
+        ...mapGetters({}), ...mapState(['leaderboard', 'boardScroll', 'leaderVersion', 'sortMetric']),
         // top15() {
         //   return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].slice(this.boardsLeft[0], this.boardsLeft[1]) : []
         // },

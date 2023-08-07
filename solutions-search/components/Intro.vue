@@ -4,6 +4,7 @@
         span(@click='handleExit')
             h3 Comcast Business
             h1 Solutions Search
+        .lb-link(v-if='intro' @click='goLeader' v-html='"View Leaderboard"')
     section
         ModulesFormWrap(v-if='form')
         p(v-if='intro === 1 && !form' v-html='data.select1.copy')
@@ -53,6 +54,9 @@ export default {
         },
         goForm(val) {
             this.$store.dispatch('setPlayersAndForm', val)
+        },
+        goLeader() {
+            this.$store.dispatch('openLeaderboard')
         }
     },
 }
@@ -93,6 +97,19 @@ export default {
           margin-bottom: 2rem
         span
             text-align: left
+            cursor: pointer
+            opacity: 1
+            transition: opacity 0.35s ease
+            &:hover
+                opacity: 0.78
+        .lb-link
+            position: absolute
+            right: 7.5%
+            height: 10%
+            font-size: 0.9rem
+            text-decoration: underline
+            text-transform: uppercase
+            text-underline-offset: 0.25rem
             cursor: pointer
             opacity: 1
             transition: opacity 0.35s ease
