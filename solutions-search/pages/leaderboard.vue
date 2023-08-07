@@ -163,7 +163,7 @@ export default {
                 flex-flow: column
                 align-items: flex-start
                 justify-content: flex-end
-                width: 35%
+                width: 45%
                 height: 100%
                 cursor: pointer
                 opacity: 1

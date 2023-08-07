@@ -86,11 +86,11 @@ export const state = () => ({
         display_name: '',
         email: '',
         time_1: '',
-        time_1_raw: '',
+        time_1_raw: '100000000',
         time_2: '',
-        time_2_raw: '',
+        time_2_raw: '100000000',
         time_3: '',
-        time_3_raw: ''
+        time_3_raw: '100000000'
     },
     // axiosLink: 'http://api.monkeys.test',
     axiosLink: 'https://game-api.xcentercentral.com'
