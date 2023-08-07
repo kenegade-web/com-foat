@@ -512,11 +512,11 @@ export const mutations = {
         state.entry.time_2 = payload.time,
         state.entry.time_2_raw = payload.timeRaw
         )
-      state.entry.time_3_raw = (state.entry.time_1_raw + state.entry.time_2_raw)
 
-      if (state.combo) {
+        if (state.combo) {
+          state.entry.time_3_raw = (state.entry.time_1_raw + state.entry.time_2_raw)
         // state.combo = true
-        this.dispatch('convertComboTime')
+          this.dispatch('convertComboTime')
       }
 
       this.dispatch('postScore')
