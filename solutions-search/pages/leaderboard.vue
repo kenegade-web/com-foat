@@ -41,7 +41,7 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     beforeMount() {
-        // this.$store.dispatch('getLeaderboard')
+        this.$store.dispatch('getLeaderboard')
     },
     mounted() {
         const isTeam = localStorage.getItem('team')
