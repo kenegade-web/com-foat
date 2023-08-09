@@ -224,22 +224,13 @@ export default {
                     justify-content: space-between
                     text-align: left
                     padding: 1rem 1rem
-                    .rank
-                        font-size: 1.8vh
-                        // text-transform: uppercase
-                        // padding: 0.1rem 0.5rem
-                        font-weight: bold
-                        color: $mtm-dark
-                        background: none
-                        min-height: 38px
-                    .title
+                    .rank, .title
                         font-size: 1.8vh
                         text-transform: uppercase
-                        // padding: 0.1rem 0.5rem
                         font-weight: bold
                         color: $mtm-dark
                         background: none
-                        min-height: 38px
+                        min-height: 52px
                     .cb-time
                       .title
                         cursor: pointer
