@@ -4,8 +4,8 @@
         header
             h1.mt-4.mb-0 Xfinity Mobile Presents
         section.flex-col
-            img#mtm.mtm.pb-5(src="img/ltm_logo.svg")
-            p.max-w-4xl.text-4xl.mb-3 Test your Xfinity Mobile knowledge and you could earn some sweet rewards
+            img#mtm.mtm.pb-5(src="img/mm-logo.svg")
+            p.text-3xl.my-3 Comcast employees now save big with Xfinity Mobile. You can win even more with our latest Xfinity Mobile quiz.
         footer
             button.primary(@click='handleView') {{data.button}}
         .accents.absolute.left
@@ -14,20 +14,20 @@
             img(src="img/swirl-dots-heart.png")
     .howto.max-w-7xl.relative(v-else)
         header
-            img.pt-4.mtm(src="img/ltm_logo_h.svg")
+            img.pt-4.mtm(src="img/mm-logo.svg")
             .accents.absolute.left
                 img(src="img/swirl-dots-heart.png")
         section.flex(v-if='showForm')
             div.bg-white.rounded-2xl.shadow.py-8.pr-4
-                p You Could Be a Winner!
+                p Ready To Win Big!
                 ul.font-normal.list-disc.text-2xl.text-left
-                    li.ml-10.mb-4 Play the <strong>Love That Mobile</strong> game for a chance to win <strong>50 Xchange points</strong>.
-                    li.ml-10 Top 3 on the leaderboard will automatically win a <strong>XM Beach Prize Pack!</strong>
+                    li.ml-10.mb-4 Take the <strong>Mobile Mover</strong> quiz for a chance to win <strong>Xchange points</strong>.
+                    li.ml-10 Every Comcast employee wins with big new discounts on <strong>Xfinity Mobile</strong>!
             ModulesForm
         section.flex(v-else)
             div.bg-white.rounded-2xl.shadow.p-12.last-step
-                p You're all set!
-                p.mb-8 Remember, the clock is ticking, but it's most important to answer correctly!
+                p NOW LET’S DO THIS!
+                p.mb-8 HINT: Answering quickly is good, but answering correctly is better.
                 button.primary(@click='handleView') {{data.howto.button}}
         .accents.absolute.right
             img(src="img/hearts-dots.png")
@@ -60,9 +60,9 @@ export default {
         height: 100%
         max-width: 95%
         max-height: 95%
-        border: 8px solid $mtm-primary
-        border-left: 16px solid $mtm-primary
-        border-right: 16px solid $mtm-primary
+        // border: 8px solid $mtm-primary
+        // border-left: 16px solid $mtm-primary
+        // border-right: 16px solid $mtm-primary
         border-radius: 80px
         z-index: 99
         section
@@ -75,16 +75,22 @@ export default {
         footer
             button
                 align-self: flex-end
-                margin-bottom: 5%
+                margin-bottom: 1.5rem
+                &.primary
+                    background: #672375
+                    border: 3px solid #230954
+                    &:hover
+                        background: #7C2A8D
         .accents
-          &.left
-            top: 10%
-            left: 11%
-          &.right
-            top: 40%
-            right: 5%
-          img
-            max-width: 200px
+            display: none
+            &.left
+                top: 10%
+                left: 11%
+            &.right
+                top: 40%
+                right: 5%
+            img
+                max-width: 200px
     .howto
         postion: relative
         display: flex
@@ -92,34 +98,37 @@ export default {
         background: transparentize($mtm-white, 0.025)
         width: 100%
         max-height: 98%
-        border: 8px solid $mtm-primary
-        border-left: 16px solid $mtm-primary
-        border-right: 16px solid $mtm-primary
+        // border: 8px solid $mtm-primary
+        // border-left: 16px solid $mtm-primary
+        // border-right: 16px solid $mtm-primary
         border-radius: 80px
         z-index: 99
         .accents
-          z-index: 1
-          &.left
-            top: 10%
-            left: 11%
-          &.right
-            bottom: 10%
-            right: 5%
-          img
-            max-width: 150px
-        header
-            img.mtm
-                max-width: 46%
-            .accents
-              z-index: 1
-              &.left
+            display: none
+            z-index: 1
+            &.left
                 top: 10%
                 left: 11%
-              &.right
+            &.right
                 bottom: 10%
                 right: 5%
-              img
+            img
                 max-width: 150px
+        header
+            img.mtm
+                max-width: 26%
+                margin-top: 0.75rem
+            .accents
+                display: none
+                z-index: 1
+                &.left
+                    top: 10%
+                    left: 11%
+                &.right
+                    bottom: 10%
+                    right: 5%
+                img
+                    max-width: 150px
         section
             padding: 0.5rem
             max-width: 98%
@@ -150,6 +159,14 @@ export default {
                         padding: 1rem 0 0.6rem 0
                         line-height: 1.25
                         margin-bottom: 1rem
+            button
+                align-self: flex-end
+                margin-bottom: 1.5rem
+                &.primary
+                    background: #672375
+                    border: 3px solid #230954
+                    &:hover
+                        background: #7C2A8D
         footer
             button
                 align-self: flex-end

@@ -17,6 +17,7 @@
         display: none
     path[id^='MF'], path[id^='MT']
         opacity: 0
+
     // #C6
     //     fill: $mtm-purple
     //     stroke: $mtm-purple
@@ -39,11 +40,11 @@
 
 #path
     path[id^='CT']
-        fill: $mtm-purple
-    #D6 #score
-        path
-            fill: lighten($mtm-gray, 10%)
-            stroke: lighten($mtm-gray, 10%)
+        display: none
+    // #D6 #score
+    //     path
+    //         fill: lighten($mtm-gray, 10%)
+    //         stroke: lighten($mtm-gray, 10%)
     // #D6 path:not(.bg)
     //     fill: $mtm-red
     //     stroke: $mtm-red
@@ -194,7 +195,7 @@
         fill: $mtm-primary
         stroke-width: 1px
         stroke: $mtm-primary
-    #device path:not(.bg)
+    #device path
         fill: $mtm-primary
-        &.frame
-            fill: lighten($mtm-gray, 10%)
+        &.outline
+            fill: white

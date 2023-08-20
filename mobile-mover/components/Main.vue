@@ -1,6 +1,7 @@
 <template lang='pug'>
 .main-screen(:class='view')
     header
+        h1(v-if='view === "game"') Mobile Mover
         //- .logo(v-if="view !== 'intro' && view !== 'outro'")
         //-     svg
         //-         use(href='#logo')
@@ -36,7 +37,7 @@ export default {
                     this.playBoard()
                     setTimeout(() => {
                         this.$store.commit('handleTimer')
-                    }, 4000);
+                    }, 4000)
                 })
             }
         },
@@ -74,15 +75,24 @@ export default {
         @include flex-center-fill
         width: 100vw
     header
-        min-height: 50px
+        background: #230954
+        min-height: 55px
         z-index: 10
+        h1
+            color: white
+            font-size: 86%
+            padding-top: 5px
+            text-transform: uppercase
+            font-style: italic
         .logo
             width: 100%
             max-width: 300px
             padding-bottom: 15px
     section
+        padding: 1rem 0
         z-index: 12
     footer
+        background: #230954
         min-height: 50px
         z-index: 10
 //

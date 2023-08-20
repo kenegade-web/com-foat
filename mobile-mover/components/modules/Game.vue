@@ -30,7 +30,7 @@ export default {
     position: relative
     .game-board
         @include flex-center-fill
-        background: transparentize($mtm-primary, 0.96)
+        // background: transparentize($mtm-primary, 0.96)
         // height: 104%
         // padding-bottom: 2%
     .game-path, .game-icons, .game-piece

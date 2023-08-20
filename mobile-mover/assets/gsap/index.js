@@ -36,6 +36,7 @@ export const animations = {
                 }
             })
             gsap.set('path[id^="CT"]', { x: '-15px' })
+            gsap.set('.clpIcon', {opacity: 0})
         },
 
         // TRIGGER
@@ -51,6 +52,13 @@ export const animations = {
                 .from('g[id^="D"]', { scale: 0, opacity: 0, transformOrigin: '50%', stagger: 0.25, duration: 2, ease: "elastic.inOut" })
                 .from('#device', { x: -100, scale: 0.3, opacity: 0, transformOrigin: '50%', duration: 1.5, ease: "elastic.out" }, '>-0.65')
                 .to('#device', { scale: .85, duration: .15, ease: "back.in" })
+                .to('.clpIcon', {opacity: 1})
+                .to('#board path[id$=BG][id^=C]', {
+                    duration: 0.5,
+                    fill: 'transparent',
+                    stroke: 'transparent',
+                    ease: 'power1.inOut'
+                }, '< - 1')
                 .add(() => this.moveSpace(), '>')
 
         },
@@ -110,40 +118,41 @@ export const animations = {
                     // fill: '#faf8ff',
                     ease: 'power1.inOut'
                 }, '<')
-                .to(`#C${this.category}BG`, {
-                    duration: 1,
-                    fill: 'transparent',
-                    // fill: categoryColorX[this.category - 1],
-                    // stroke: categoryColor[this.category - 1],
-                    ease: 'power1.inOut'
-                }, '<')
-                .to(`#D6 #score #S${this.category - 1}, #D6 #score #S${this.category - 1}BG`, {
-                    duration: 1,
-                    fill: catComplete && categoryColorX[this.category - 2],
-                    stroke: catComplete && categoryColorX[this.category - 2],
-                    ease: 'power1.inOut'
-                }, '<')
-                .to(`#D6 #score #S${this.category - 1}`, {
-                    duration: 1,
-                    fill: !catComplete && categoryColor[this.category - 2],
-                    stroke: !catComplete && categoryColor[this.category - 2],
-                    ease: 'power1.inOut'
-                }, '<')
-                .to(`#D6 #score #S${this.category - 1}BG`, {
-                    duration: 1,
-                    fill: !catComplete && 'white',
-                    ease: 'power1.inOut'
-                }, '<')
+
+                // .to(`#D6 #score #S${this.category - 1}, #D6 #score #S${this.category - 1}BG`, {
+                //     duration: 1,
+                //     fill: catComplete && categoryColorX[this.category - 2],
+                //     stroke: catComplete && categoryColorX[this.category - 2],
+                //     ease: 'power1.inOut'
+                // }, '<')
+                // .to(`#D6 #score #S${this.category - 1}`, {
+                //     duration: 1,
+                //     fill: !catComplete && categoryColor[this.category - 2],
+                //     stroke: !catComplete && categoryColor[this.category - 2],
+                //     ease: 'power1.inOut'
+                // }, '<')
+                // .to(`#D6 #score #S${this.category - 1}BG`, {
+                //     duration: 1,
+                //     fill: !catComplete && 'white',
+                //     ease: 'power1.inOut'
+                // }, '<')
                 .to(`#D${this.category} path:not(.bg)`, {
                     duration: 1,
-                    fill: categoryColor[this.category - 1],
-                    stroke: categoryColor[this.category - 1],
+                    fill: 'white',
+                    stroke: 'white',
+                    ease: 'power1.inOut'
+                }, '<')
+                .to(`#D${this.category} path.bg`, {
+                    duration: 1,
+                    fill: 'transparent',
                     ease: 'power1.inOut'
                 }, '<')
                 .to(`#C${this.category}`, {
                     duration: 1,
-                    fill: categoryColor[this.category - 1],
-                    stroke: categoryColor[this.category - 1],
+                    fill: 'white',
+                    stroke: 'white',
+                    // fill: categoryColor[this.category - 1],
+                    // stroke: categoryColor[this.category - 1],
                     ease: 'power1.inOut'
                 }, '<')
                 .to(`#CT${this.category}`, {
@@ -163,13 +172,25 @@ export const animations = {
                 .to(active, {
                     delay: 1,
                     duration: 1,
-                    fill: categoryColorX[this.category - 1],
+                    fill: 'white',
                     opacity: 1,
                     ease: 'power1.inOut'
                 })
                 .to(`#MQ${this.question}, ${remove}`, {
                     duration: 1,
                     opacity: 0,
+                    ease: 'power1.inOut'
+                }, '<')
+                .to(` #Q${this.question}BG`, {
+                    duration: 0.75,
+                    fill: 'transparent',
+                    stroke: 'transparent',
+                    ease: 'power1.inOut'
+                }, '> + 0.75')
+                .to(`#Q${this.question}`, {
+                    duration: 0.75,
+                    fill: 'white',
+                    stroke: 'white',
                     ease: 'power1.inOut'
                 }, '<')
         }

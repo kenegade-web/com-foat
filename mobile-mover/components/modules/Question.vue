@@ -1,7 +1,7 @@
 <template lang='pug'>
 .question-module.max-w-7xl(:class='{ freeze }')
     header
-        h1.text-4xl.uppercase(:style="{'color': categoryBG}") {{ questionCategory }}
+        h1.text-4xl.uppercase {{ category }}
     section
         p(v-if='!response') {{ data.text }}
         p.result(v-if='response') {{ correct.includes(question) ? 'Correct!' : 'Not Quite' }}
@@ -56,12 +56,12 @@ export default {
             setTimeout(() => this.$store.commit('handleResponse', true), 2000)
 
             //SET UP ANALYTICS
-            this.$store.commit('GA_DATAHANDLE', {
-                question: this.data.text,
-                choice: event.target.dataset.choice,
-                category: 'Love That Mobile | ' + 'Category: ' + this.category,
-            }
-            )
+            // this.$store.commit('GA_DATAHANDLE', {
+            //     question: this.data.text,
+            //     choice: event.target.dataset.choice,
+            //     category: 'Love That Mobile | ' + 'Category: ' + this.category,
+            // }
+            // )
         },
         handleView() {
             this.$store.commit('handleAnimate', 'space')
@@ -81,13 +81,13 @@ export default {
     display: grid
     grid-template-rows: 0.5fr 2fr 1.25fr
     background: transparentize($mtm-white, 0.035)
-    width: 100%
+    width: 96%
     height: 100%
     max-height: 98%
     // max-width: 84%
-    border: 16px solid $mtm-primary
-    border-left: 32px solid $mtm-primary
-    border-right: 32px solid $mtm-primary
+    // border: 16px solid $mtm-primary
+    // border-left: 32px solid $mtm-primary
+    // border-right: 32px solid $mtm-primary
     border-radius: 80px
     position: absolute
     z-index: 99
@@ -101,6 +101,15 @@ export default {
             letter-spacing: 1px
             padding-top: 1rem
             color: $mtm-primary
+        h1
+            @mixin x-font-bold
+            color: white
+            font-size: 1.35rem
+            text-transform: uppercase
+            opacity: 0.35
+            padding: 0.3rem 1.5rem 0rem 1.5rem
+            background: $mtm-primary
+            border-radius: 20px
     section
         flex-flow: column
         justify-content: space-around

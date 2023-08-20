@@ -106,6 +106,13 @@ footer
     button
       padding: 0.75rem 0.25rem 0.45rem 0.25rem
       height: 60px
+      align-self: flex-end
+      margin-bottom: 1.5rem
+      &.primary
+          background: #672375
+          border: 3px solid #230954
+          &:hover
+              background: #7C2A8D
     .option
         width: 100%
         display: flex
@@ -114,6 +121,11 @@ footer
             height: 40px
             font-size: 1.3rem
             max-width: 230px
+            &.primary
+              background: #672375
+              border: 3px solid #230954
+              &:hover
+                  background: #7C2A8D
 @media only screen and (max-device-width: 550px) and (orientation: portrait)
     .option
         flex-direction: column
