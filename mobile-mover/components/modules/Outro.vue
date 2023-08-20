@@ -6,18 +6,20 @@
     .accents.absolute.right
         img(src="img/hearts-dots.png")
     header.flex.flex-col.mb-12
-        img.pt-4.mtm(src="img/ltm_logo_h.svg")
+        img.pt-4.mtm(src="img/mm-logo.svg")
     section
         //- .video
         //-     iframe(width='100%' height='100%' src='https://www.youtube-nocookie.com/embed/kBar9b_0B0g?rel=0&modestbranding=0&showinfo=0&controls=0' frameborder='0' allowfullscreen='')
-        .copy.bg-white.rounded-2xl.shadow.p-12
-            p.title.text-5xl.mt-12(v-if='win' v-html='data.win.title')
+        .copy.bg-white.rounded-2xl.shadow.py-6
+            p.title.text-4xl.mt-12(v-if='win' v-html='data.win.title')
             p.title.text-4xl.mt-12(v-else) You Scored {{ entry.score }} out of 10
             p(v-if='win' v-html='data.win.copy')
-            p(v-else v-html='data.lose.copy')
+            p(v-if='win' v-html='data.win.copy2')
+            p(v-if='!win' v-html='data.lose.copy')
+            p(v-if='!win' v-html='data.lose.copy2')
     footer
-        //- button.primary(v-if='win' @click='handleView') {{data.win.button}}
-        //- button.primary(v-else @click='handleView') {{data.lose.button}}
+        button.primary(v-if='win' @click='handleView') {{data.win.button}}
+        button.primary(v-else @click='handleView') {{data.lose.button}}
 </template>
 
 <script>
@@ -41,25 +43,28 @@ export default {
     background: transparentize($mtm-white, 0.025)
     width: 100%
     height: 100%
-    max-height: 98%
-    border: 8px solid $mtm-primary
-    border-left: 16px solid $mtm-primary
-    border-right: 16px solid $mtm-primary
+    max-width: 95%
+    max-height: 95%
+    // border: 8px solid $mtm-primary
+    // border-left: 16px solid $mtm-primary
+    // border-right: 16px solid $mtm-primary
     border-radius: 80px
     z-index: 99
     .accents
-          &.left
+        display: none
+        &.left
             top: 10%
             left: 8%
-          &.right
+        &.right
             top: 50%
             right: 5%
-          img
+        img
             max-width: 200px
     header
         width: 100%
         img.mtm
-            max-width: 46%
+            max-width: 26%
+            margin-top: 0.75rem
         p
             font-weight: 400
             text-transform: uppercase
@@ -77,17 +82,24 @@ export default {
             width: 90%
             height: 100%
         p
-            flex-flow: column
             padding: 0.25rem 0.5rem
             max-width: 80%
-            margin: 0 10%
+            margin: 0 10% 0.5rem 10%
             font-weight: 400
-            // font-size: 1.85rem
-            line-height: 1.55
+            font-size: 1.85rem
+            line-height: 1.15
             &.title
                 text-transform: uppercase
+                font-size: 2.25rem
                 font-weight: bold
+                margin: 10px 20%
+                width: 60%
+                text-transform: uppercase
+                color: $mtm-primary
+                padding-bottom: 0.5rem
                 margin-bottom: 1rem
+                font-weight: 600
+                border-bottom: 3px solid $mtm-primary
     footer
         button
             align-self: flex-end

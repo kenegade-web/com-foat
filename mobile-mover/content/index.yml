@@ -53,7 +53,7 @@ questions:
       -
       - At the close of their billing cycle
       - At anytime during the month
-      - At anytime during the month
+      - At the beginning of their billing cycle
       - On the monthly paper bill
     correct: 1
     response: The discount will be applied at the close of the bill cycle. Because of this, the discount will not appear on the account until the time the bill is generated. Auto pay runs approximately 20 days after the bill is generated.

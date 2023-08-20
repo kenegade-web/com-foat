@@ -3,6 +3,7 @@
     include ../../assets/pug/index
     ModulesQuestion(v-if='modal')
     .game-board
+        .tally(v-html='`${correct.length} / 15`')
         +board
         +path
         +grad
@@ -12,7 +13,7 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({}), ...mapState(['view', 'modal']) },
+    computed: { ...mapGetters({}), ...mapState(['view', 'modal', 'correct']) },
     methods: {
         handleAudio(mode, id) {
             this.$store.dispatch('audio/handleAudio', {
@@ -33,6 +34,19 @@ export default {
         // background: transparentize($mtm-primary, 0.96)
         // height: 104%
         // padding-bottom: 2%
+        .tally
+            @mixin x-font-bold
+            color: white
+            font-size: 1.35rem
+            line-height: 2.5rem
+            text-transform: uppercase
+            opacity: 0.35
+            padding: 0.3rem 1.5rem 0rem 1.5rem
+            background: $mtm-primary
+            border-radius: 20px
+            position: absolute
+            top: 1.5rem
+            right: 3rem
     .game-path, .game-icons, .game-piece
         position: absolute
         width: 100%

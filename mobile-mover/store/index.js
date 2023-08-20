@@ -97,7 +97,7 @@ export const mutations = {
             state.howto = false,
             state.modal = false,
             state.response = false,
-            state.animate = '',
+            state.animate = 'intro',
             state.category = 1,
             state.question = 1,
             state.questionBank = [],
@@ -159,11 +159,11 @@ export const mutations = {
         if (val) {
             // correct
             state.correct = [...state.correct, state.question]
-            state.category === 1 && check(state.correct, [1, 2]) && (state.categoryCorrect = [...state.categoryCorrect, 1])
-            state.category === 2 && check(state.correct, [3, 4]) && (state.categoryCorrect = [...state.categoryCorrect, 2])
-            state.category === 3 && check(state.correct, [5, 6]) && (state.categoryCorrect = [...state.categoryCorrect, 3])
-            state.category === 4 && check(state.correct, [7, 8]) && (state.categoryCorrect = [...state.categoryCorrect, 4])
-            state.category === 5 && check(state.correct, [9, 10]) && (state.categoryCorrect = [...state.categoryCorrect, 5])
+            state.category === 1 && check(state.correct, [1, 2, 3]) && (state.categoryCorrect = [...state.categoryCorrect, 1])
+            state.category === 2 && check(state.correct, [4, 5, 6]) && (state.categoryCorrect = [...state.categoryCorrect, 2])
+            state.category === 3 && check(state.correct, [7, 8, 9]) && (state.categoryCorrect = [...state.categoryCorrect, 3])
+            state.category === 4 && check(state.correct, [10, 11, 12]) && (state.categoryCorrect = [...state.categoryCorrect, 4])
+            state.category === 5 && check(state.correct, [13, 14, 15]) && (state.categoryCorrect = [...state.categoryCorrect, 5])
 
             state.gaData.value = 1
             state.entry.score++
@@ -176,8 +176,8 @@ export const mutations = {
         state.gaData.question = state.questionBank[state.question - 1]
             // end / win / lose
         let allQuestions = [...state.correct, ...state.incorrect]
-        allQuestions.length === 10 && (state.end = true, this.commit('GA_RESULTSET'))
-        state.correct.length === 10 && (state.win = true)
+        allQuestions.length === 15 && (state.end = true, this.commit('GA_RESULTSET'))
+        state.correct.length === 15 && (state.win = true)
 
     },
     handleProgress(state) {

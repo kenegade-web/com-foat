@@ -52,6 +52,11 @@ export default {
                     this.updateSpace()
                 })
             }
+            if (val === 'intro') {
+                this.$nextTick(() => {
+                    this.playIntro()
+                })
+            }
             if (val === 'ender') {
                 this.$nextTick(() => {
                     this.endAnimate()
