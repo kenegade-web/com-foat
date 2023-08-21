@@ -50,6 +50,8 @@ export default {
 <style lang='sass' scoped>
 .intro-module
     @include flex-center-fill
+    width: 96%
+    height: 100%
     header, section, footer
         @include flex-center-fill
     .intro
@@ -58,8 +60,6 @@ export default {
         background: transparentize($mtm-white, 0.025)
         width: 100%
         height: 100%
-        max-width: 95%
-        max-height: 95%
         // border: 8px solid $mtm-primary
         // border-left: 16px solid $mtm-primary
         // border-right: 16px solid $mtm-primary

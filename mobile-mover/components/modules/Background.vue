@@ -15,6 +15,8 @@ export default {
     @include flex-center-absolute
     background-color: #e9e6f3
     z-index: 0
+    // background-image: linear-gradient(to right, rgba(233,230,243,0.21) 20%,rgba(233,230,243,1) 20%,rgba(233,230,243,1) 80%,rgba(233,230,243,1) 80%,rgba(233,230,243,0) 80%),url(/img/mm-gradient.png)
+    // background-size: cover
     img
         position: absolute
         width: 100%

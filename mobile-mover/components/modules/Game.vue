@@ -31,9 +31,12 @@ export default {
     position: relative
     .game-board
         @include flex-center-fill
-        // background: transparentize($mtm-primary, 0.96)
-        // height: 104%
-        // padding-bottom: 2%
+        background: rgba(250, 248, 255, 0.965)
+        width: 96%
+        height: 100%
+        max-height: 98%
+        z-index: 1
+        border-radius: 80px
         .tally
             @mixin x-font-bold
             color: white
@@ -45,8 +48,8 @@ export default {
             background: $mtm-primary
             border-radius: 20px
             position: absolute
-            top: 1.5rem
-            right: 3rem
+            top: 2.5rem
+            right: 3.75rem
     .game-path, .game-icons, .game-piece
         position: absolute
         width: 100%
