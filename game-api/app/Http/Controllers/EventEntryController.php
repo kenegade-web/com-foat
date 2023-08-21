@@ -16,12 +16,14 @@ class EventEntryController extends Controller
     public function index(Request $request, $eventId = null)
     {
         //
-        $results = EventEntry::where('event_id', $eventId)->orderBy('score', 'desc')->orderBy('timeraw', 'asc')->get();
 
-        // $results->map(function($item){
-        //     $item->last_name = Str::substr($item->last_name, 0,1).".";
-        //     return $item;
-        // });
+        $results = EventEntry::where('event_id', $eventId)->orderBy('score', 'desc')->orderBy('timeRaw', 'asc')->get(['score', 'display_name', 'time', 'timeRaw']);
+        $k = 1;
+        $results->map(function($item, $k){
+            $item->rowNum = $k+1;
+            $k = $k + 1;
+            return $item;
+        });
 
         return $results;
     }
