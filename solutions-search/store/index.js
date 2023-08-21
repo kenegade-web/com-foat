@@ -563,11 +563,14 @@ export const mutations = {
     },
 
     GA_DATAHANDLE(state, payload) {
-        state.gaData.category = payload.category
-        state.gaData.question = payload.question
-        state.gaData.choice = payload.choice
-        window.dataLayer.push(state.gaData)
-        console.log(state.gaData.event)
+        // state.gaData.category = payload.category
+        // state.gaData.question = payload.question
+        // state.gaData.choice = payload.choice
+       gtag('event', 'room_click', {
+        'category': 'myAppName',
+        'screen_name': 'Home'
+      });
+        // console.log(state.gaData.event)
     },
 
     GA_RESULTSET(state) {

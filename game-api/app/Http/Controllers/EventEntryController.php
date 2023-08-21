@@ -13,10 +13,10 @@ class EventEntryController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request, $eventId = null)
     {
         //
-        $results = EventEntry::orderBy('score', 'desc')->get();
+        $results = EventEntry::where('event_id', $eventId)->orderBy('score', 'desc')->orderBy('timeraw', 'asc')->get();
 
         // $results->map(function($item){
         //     $item->last_name = Str::substr($item->last_name, 0,1).".";

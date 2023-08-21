@@ -7,6 +7,6 @@ use app\Models\Traits\EventEntryRelationship;
 
 class EventEntry extends Model
 {
-    use EventEntryRelationship;
+    // use EventEntryRelationship;
     public $fillable = ['event_id', 'display_name','email','score', 'time', 'timeraw'];
 }

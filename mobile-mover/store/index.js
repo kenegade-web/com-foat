@@ -36,16 +36,16 @@ export const state = () => ({
     },
     gaStart: {
         event: "GameStart",
-        gameId: "Elite Love That Mobile"
+        gameId: "Mobile Mover"
     },
     gaResult: {
         event: "GameEnd",
-        gameId: "Elite Love That Mobile",
+        gameId: "Mobile Mover",
         numCorrect: "",
         winLose: 0
     },
     entry: {
-        event_id: 'elite_mobile_event',
+        event_id: 'mobile_mover_event',
         display_name: '',
         email: '',
         score: 0,
@@ -53,16 +53,16 @@ export const state = () => ({
         timeRaw: ''
     },
     formTest: {
-        event_id: 'elite_mobile_event',
+        event_id: 'mobile_mover_event',
         display_name: 'Kenbot',
         email: 'kenegade@gmail.com',
         score: 22,
         time: '00:00:03',
         timeRaw: '0202020'
     },
-    axiosLink: 'https://games.renegadecommunications.com/game-api/public',
-    // axiosLink: 'https://game-api.xcentercentral.com'
-    // axiosLink: 'http://127.0.0.1:8000'
+    // axiosLink: 'http://api.monkeys.test',
+    axiosLink: 'https://game-api.xcentercentral.com'
+    // axiosLink: 'https://games.renegadecommunications.com/game-api/public',
 })
 
 export const getters = {

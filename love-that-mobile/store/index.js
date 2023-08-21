@@ -36,16 +36,16 @@ export const state = () => ({
     },
     gaStart: {
         event: "GameStart",
-        gameId: "Elite Love That Mobile"
+        gameId: "Mobile Mover"
     },
     gaResult: {
         event: "GameEnd",
-        gameId: "Elite Love That Mobile",
+        gameId: "Mobile Mover",
         numCorrect: "",
         winLose: 0
     },
     entry: {
-        event_id: 'elite_mobile_event',
+        event_id: 'mobile_mover_event',
         display_name: '',
         email: '',
         score: 0,
@@ -53,7 +53,7 @@ export const state = () => ({
         timeRaw: ''
     },
     formTest: {
-        event_id: 'elite_mobile_event',
+        event_id: 'mobile_mover_event',
         display_name: 'Kenbot',
         email: 'kenegade@gmail.com',
         score: 22,

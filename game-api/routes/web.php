@@ -27,7 +27,8 @@ use App\Http\Controllers\EventEntryController;
 
 Route::get('/solutions-leaderboard', [SolutionsEntryController::class, 'index']);
 Route::post('/solutions-leaderboard/{version?}', [SolutionsEntryController::class, 'store']);
-Route::get('/event-leaderboard', [EventEntryController::class, 'index']);
+Route::get('/event-leaderboard/{version?}', [EventEntryController::class, 'index']);
+Route::post('/event-leaderboard/{version?}', [EventEntryController::class, 'store']);
 // Route::post('/event-leaderboard', [EventEntryController::class, 'store']);
 Route::get('/', function (){
     return view('welcome');
