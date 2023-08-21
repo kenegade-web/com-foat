@@ -42,10 +42,10 @@ class EventEntryController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(Request $request, $eventId = null)
     {
         //
-        $entry = EventEntry::where('email', $request->input('email'))->first();
+        $entry = EventEntry::where([['email', '=', $request->input('email')], ['event_id', '=', $eventId]])->first();
         // dd($entry->display_name);
         if(isset($entry)){
             $entry->display_name = $request->input('display_name');
