@@ -32,8 +32,8 @@ export default {
     return {
       errors: [],
       entry: {
-        display_name: 'test@test.com',
-        email: 'test@test.com',
+        display_name: '',
+        email: '',
       }
     }
   },
