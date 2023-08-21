@@ -5,7 +5,7 @@
             h1.mt-4.mb-0 Xfinity Mobile Presents
         section.flex-col
             img#mtm.mtm.pb-5(src="img/mm-logo.svg")
-            p.text-3xl.my-3 Comcast employees now save big with Xfinity Mobile. You can win even more with our latest Xfinity Mobile quiz.
+            p.text-3xl.my-3 Comcast employees now save big with Xfinity Mobile.<br/>You can win even more with our latest Xfinity Mobile quiz.
         footer
             button.primary(@click='handleView') {{data.button}}
         .accents.absolute.left

@@ -12,7 +12,7 @@
         //-     iframe(width='100%' height='100%' src='https://www.youtube-nocookie.com/embed/kBar9b_0B0g?rel=0&modestbranding=0&showinfo=0&controls=0' frameborder='0' allowfullscreen='')
         .copy.bg-white.rounded-2xl.shadow.py-6
             p.title.text-4xl.mt-12(v-if='win' v-html='data.win.title')
-            p.title.text-4xl.mt-12(v-else) You Scored {{ entry.score }} out of 10
+            p.title.text-4xl.mt-12(v-else) You Scored {{ entry.score }} out of 15
             p(v-if='win' v-html='data.win.copy')
             p(v-if='win' v-html='data.win.copy2')
             p(v-if='!win' v-html='data.lose.copy')

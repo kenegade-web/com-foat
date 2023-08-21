@@ -1,7 +1,7 @@
 <template lang='pug'>
 .question-module.max-w-7xl(:class='{ freeze }')
     header
-        h4.text-4xl.uppercase {{ category }}
+        //- h4.text-4xl.uppercase {{ category }}
         h1.text-4xl.uppercase {{ data.category }}
     section
         p(v-if='!response') {{ data.text }}

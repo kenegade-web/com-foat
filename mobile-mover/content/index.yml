@@ -96,7 +96,7 @@ questions:
       - Unlimited & 10 Gig
       - By the Gig & 10 Gig
       - By the Gig & 100 Gig
-    correct: 3
+    correct: 1
     response: Xfinity Mobile gives customers the ability to create the best mobile plan to fit their needs with By the Gig options of shared mobile data or Unlimited, which include Intro, Plus, and Premium options.
   - category: Xfinity Mobile Plan
     text: One line of Unlimited data is available for as low as ____ when you have two or more lines.
