@@ -5,7 +5,7 @@
         img(src="img/swirl-dots-heart.png")
     .accents.absolute.right
         img(src="img/hearts-dots.png")
-    header.flex.flex-col.mb-12
+    header.flex.flex-col.mb-6
         img.pt-4.mtm(src="img/mm-logo.svg")
     section
         //- .video
@@ -20,6 +20,7 @@
     footer
         button.primary(v-if='win' @click='handleView') {{data.win.button}}
         button.primary(v-else @click='handleView') {{data.lose.button}}
+        button.primary(@click='openLeaderboard') view the leaderboard
 </template>
 
 <script>
@@ -30,6 +31,9 @@ export default {
         handleView() {
             this.$store.commit('handleRestart')
         },
+        openLeaderboard() {
+            window.open(window.location.href + 'leaderboard', '_self')
+        }
     },
 }
 </script>
@@ -49,6 +53,7 @@ export default {
     // border-left: 16px solid $mtm-primary
     // border-right: 16px solid $mtm-primary
     border-radius: 80px
+    padding-bottom: 1rem
     z-index: 99
     .accents
         display: none
@@ -64,7 +69,7 @@ export default {
         width: 100%
         img.mtm
             max-width: 26%
-            margin-top: 0.75rem
+            margin-top: 1rem
         p
             font-weight: 400
             text-transform: uppercase
@@ -80,6 +85,7 @@ export default {
             margin-left: 5%
         .copy
             width: 90%
+            max-width: 900px
             height: 100%
         p
             padding: 0.25rem 0.5rem
@@ -103,7 +109,8 @@ export default {
     footer
         button
             align-self: flex-end
-            margin-bottom: 5%
+            margin: 1rem 0.5rem
+            max-width: 325px
 
 //
 
