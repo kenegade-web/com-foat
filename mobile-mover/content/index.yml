@@ -136,12 +136,12 @@ questions:
     text: Xfinity Mobile's network includes ____ secure WiFi hotspots.
     options:
       -
-      - 20 million
+      - 22 million
       - 20,000
       - 200
       - 50
     correct: 1
-    response: Xfinity Mobile customers can automatically connect to 20 million secure Xfinity WiFi hotspots nationwide to save money on data.
+    response: Xfinity Mobile customers can automatically connect to 22 million secure Xfinity WiFi hotspots nationwide to save money on data.
   - category: Xfinity Mobile
     text: Global Travel pass costs as little as $___ per line per day.
     options:
