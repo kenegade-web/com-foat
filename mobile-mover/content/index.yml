@@ -71,13 +71,13 @@ questions:
     correct: 1
     response: The discount is automatically applied at the end of the bill cycle beginning September 1, 2023.
   - category: XPE Xfinity Mobile
-    text: What does the XPE Xfinity Mobile service discount include?
+    text: The XPE Xfinity Mobile service discount includes monthly service plans and ______.
     options:
       -
-      - Monthly service plans, data overages, and Global Travel Pass
-      - Monthly service plans and line fees for tablets and smart watches
-      - Monthly service plans and Xfinity Mobile Protection Plan (XMPP)
-      - All of the Above
+      - Data overages & Global Travel Pass
+      - Line fees for tablets & smart watches
+      - Xfinity Mobile Protection Plan (XMPP)
+      - All of these
     # options:
     #   -
     #   - Monthly service plans and line fees for tablets and smart watches
