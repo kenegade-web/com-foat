@@ -74,10 +74,16 @@ questions:
     text: What does the XPE Xfinity Mobile service discount include?
     options:
       -
+      - Monthly service plans, data overages, and Global Travel Pass
       - Monthly service plans and line fees for tablets and smart watches
-      - Data overages, monthly service plans, and line fees for tablets and smart watches
-      - Monthly service plans, line fees for tablets and smart watches, data overages, Xfinity Mobile Protection Plan (XMPP), and Global Travel Pass
-      - Xfinity Mobile Protection Plan (XMPP), Global Travel Pass, and monthly service plans
+      - Monthly service plans and Xfinity Mobile Protection Plan (XMPP)
+      - All of the Above
+    # options:
+    #   -
+    #   - Monthly service plans and line fees for tablets and smart watches
+    #   - Data overages, monthly service plans, and line fees for tablets and smart watches
+    #   - Monthly service plans, line fees for tablets and smart watches, data overages, Xfinity Mobile Protection Plan (XMPP), and Global Travel Pass
+    #   - Xfinity Mobile Protection Plan (XMPP), Global Travel Pass, and monthly service plans
     correct: 3
     response: The new 20% XPE Xfinity Mobile service discount is on your monthly service plans, line fees for tablets and smart watches, data overages, Xfinity Mobile Protection Plan (XMPP), and Global Travel Pass.
   - category: XPE Xfinity Mobile

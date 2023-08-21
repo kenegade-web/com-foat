@@ -3,7 +3,7 @@
     include ../../assets/pug/index
     ModulesQuestion(v-if='modal')
     .game-board
-        .tally(v-html='`${correct.length} / 15`')
+        .tally(v-show='!modal' v-html='`${correct.length} / 15`')
         +board
         +path
         +grad
