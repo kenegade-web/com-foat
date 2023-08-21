@@ -69,7 +69,9 @@ export default {
         .game-board
             padding-bottom: 0
     #board, #path
-        width: 120%
-        margin-left: 2%
-
+        width: 102%
+        height: 102%
+    #grad
+        width: 100%
+        height: 100%
 </style>
