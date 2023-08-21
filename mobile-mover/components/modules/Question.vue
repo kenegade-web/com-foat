@@ -1,7 +1,8 @@
 <template lang='pug'>
 .question-module.max-w-7xl(:class='{ freeze }')
     header
-        h1.text-4xl.uppercase {{ category }}
+        h4.text-4xl.uppercase {{ category }}
+        h1.text-4xl.uppercase {{ data.category }}
     section
         p(v-if='!response') {{ data.text }}
         p.result(v-if='response') {{ correct.includes(question) ? 'Correct!' : 'Not Quite' }}
@@ -94,6 +95,8 @@ export default {
     header, section, footer
         @include flex-center
     header
+        flex-flow: column
+        padding-top: 1rem
         p
             font-weight: 400
             font-size: 2.35rem
@@ -102,6 +105,11 @@ export default {
             padding-top: 1rem
             color: $mtm-primary
         h1
+            padding-top: 0.75rem
+            font-size: 2.35rem
+            color: $mtm-primary
+            opacity: 0.75
+        h4
             @mixin x-font-bold
             color: white
             font-size: 1.35rem
@@ -123,7 +131,7 @@ export default {
             margin: 3% 10% 0
             font-weight: 400
             font-size: 2.5rem
-            line-height: 1.3
+            line-height: 1.15
             &.response-text
               font-size: 2rem
             &.result
