@@ -100,7 +100,7 @@ export default {
     align-items: center
     flex-flow: column
     height: 100vh
-    background-image: url('/img/mm-gradient.png')
+    background-image: url('~static/img/mm-gradient.png')
     background-size: cover
     background-color: #230954
     // background-color: #e9e6f3
