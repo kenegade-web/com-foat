@@ -1,7 +1,7 @@
 <template lang='pug'>
 .leaderboard-page
     header
-        img.mtm(src="img/ltm_logo_h.svg")
+        img.mtm(src="img/mm-logo-h.svg")
         .accents.left
             img(src="img/swirl-dots-heart.png")
         .accents.right
@@ -100,12 +100,20 @@ export default {
     align-items: center
     flex-flow: column
     height: 100vh
-    background: darken($mtm-white, 1%)
+    background-image: url('/img/mm-gradient.png')
+    background-size: cover
+    background-color: #230954
+    // background-color: #e9e6f3
     header
-        height: 20%
+        height: 15%
+        width: 100%
+        background-color: #230954
         img.mtm
-            height: 100%
+            height: 98%
+            padding: 1rem 0
+            margin: 0 auto
         .accents
+            display: none
             position: absolute
             z-index: 1
             &.left
@@ -124,9 +132,9 @@ export default {
         min-width: 1100px
         height: 75%
         background: transparentize($mtm-white, 0.025)
-        border: 8px solid $mtm-primary
-        border-left: 16px solid $mtm-primary
-        border-right: 16px solid $mtm-primary
+        // border: 8px solid $mtm-primary
+        // border-left: 16px solid $mtm-primary
+        // border-right: 16px solid $mtm-primary
         border-radius: 80px
         padding: 0.5rem 1rem
         z-index: 1
@@ -218,21 +226,19 @@ export default {
                     width: 20%
         &:after
             content: 'Play to earn your spot on the leaderboard!'
-            position: absolute
+            position: fixed
             display: flex
             justify-content: center
             align-items: center
-            bottom: -6%
-            width: 80%
+            bottom: 0
+            left: 0
+            width: 100%
             height: 10%
-            margin: 0 10% 0 9%
             font-size: 3.2vh
             color: white
             letter-spacing: 3px
             text-transform: uppercase
-            padding-top: 1vh
-            background: $mtm-purple
-            border-radius: 2rem
+            background: #230954
             z-index: 2
         & > div
             width: 100%
