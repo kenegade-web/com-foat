@@ -252,11 +252,47 @@ export default {
             width: 100%
             height: 100%
             display: flex
-@media (max-width: 720px)
+@media (max-width: 980px)
     .leaderboard-page
+        header
+          height: auto
+          flex-flow: column
+          align-items: center
+          margin-bottom: 2.5%
+          img.mtm
+            max-width: 90%
+            padding: 2rem 0
+        height: 100%
         .modal
-            .desk
+          aspect-ratio: auto
+          flex-flow: column
+          width: 100%
+          min-width: 100%
+          height: 100%
+          min-height: 100vh
+          margin-bottom: 10%
+          .column
+            width: 100%
+            padding: 0 0.5rem
+            .ltm-rank
+                width: 10%
+            .ltm-name
+                width: 45%
+                overflow: hidden
+                white-space: nowrap
+            .ltm-score
+                width: 20%
+            .ltm-time
+                width: 25%
+            &:nth-child(2)
+              border: none
+              .ltm-score
+                text-align: center
+              .title, .rank
                 display: none
-            .mob
-                display: flex
+          &:after
+            display: none
+          & > div
+            width: 90%
+
 </style>
