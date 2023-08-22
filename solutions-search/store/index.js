@@ -658,6 +658,6 @@ export const actions = {
     }
   },
   openLeaderboard() {
-      window.open(window.location.href+'leaderboard', '_self')
+      window.open(window.location.href+'leaderboard', '_blank')
   }
 }
