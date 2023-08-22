@@ -9,7 +9,7 @@
     .modal
         .column
             .ltm-rank
-                .rank &nbsp;
+                .rank #
                 span(v-for='el in top15' :class="{'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.rowNum }}
             .ltm-name
                 .title name
@@ -22,7 +22,7 @@
                 span(v-for='el in top15' :class="{'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.time }}
         .column
             .ltm-rank
-                .rank &nbsp;
+                .rank #
                 span(v-for='el in top30') {{ el.rowNum }}
             .ltm-name
                 .title name
@@ -131,7 +131,8 @@ export default {
         width: 80vw
         min-width: 1100px
         height: 75%
-        background: transparentize($mtm-white, 0.025)
+        background: none
+        // background: transparentize($mtm-white, 0.025)
         // border: 8px solid $mtm-primary
         // border-left: 16px solid $mtm-primary
         // border-right: 16px solid $mtm-primary
@@ -147,15 +148,17 @@ export default {
                 // text-transform: uppercase
                 padding: 0.1rem 0.5rem
                 font-weight: bold
-                color: $mtm-dark
+                color: white
                 background: none
+                border-bottom: 1px solid #ffffff69
             .title
                 font-size: 2.65vh
                 text-transform: uppercase
                 padding: 0.1rem 0.5rem
                 font-weight: bold
-                color: $mtm-dark
+                color: white
                 background: none
+                border-bottom: 1px solid #ffffff69
             &:nth-child(1)
                 div
                     span.rank-1:first-of-type, span.rank-2:nth-of-type(2), span.rank-3:nth-of-type(3)
@@ -209,21 +212,25 @@ export default {
                     width: 100%
                     font-size: 2.2vh
                     font-weight: 500
-                    padding: 0.25rem 0.5rem 0
+                    padding: 0.45rem 0.5rem 0
                     border-bottom: 1px solid $mtm-gray
                     z-index: 2
-                    color: $mtm-dark
+                    color: white
+                    // color: $mtm-dark
             .ltm-rank
                     width: 3vw
                     span
-                      color: #4e4e4e
+                      color: white
             .ltm-name
                     width: 65%
+                    color: white
             .ltm-score
                     width: 15%
+                    color: white
             .ltm-time
                     text-align: right
                     width: 20%
+                    color: white
         &:after
             content: 'Play to earn your spot on the leaderboard!'
             position: fixed
