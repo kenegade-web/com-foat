@@ -87,12 +87,12 @@ questions:
     correct: 4
     response: The new 20% XPE Xfinity Mobile service discount is on your monthly service plans, line fees for tablets and smart watches, data overages, Xfinity Mobile Protection Plan (XMPP), and Global Travel Pass.
   - category: XPE Xfinity Mobile
-    text: With the new XPE Xfinity Mobile service discount, employees can NOT stack on other XM promotions marketed to our customers.
+    text: With the new XPE Xfinity Mobile service discount, employees can stack on other XM promotions marketed to our customers.
     options:
       -
       - True
       - False
-    correct: 2
+    correct: 1
     response: The savings keep coming. On top of the XPE Xfinity Mobile service discount, eligible employees can take advantage of additional Xfinity Mobile promotions for which they qualify.
   - category: Xfinity Mobile Plan
     text: What are Xfinity Mobile’s two primary data options?

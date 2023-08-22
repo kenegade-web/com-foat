@@ -26,7 +26,7 @@
             ModulesForm
         section.flex(v-else)
             div.bg-white.rounded-2xl.shadow.p-12.last-step
-                p YOU'RE ALL SET!
+                p ALL SET!
                 p.mb-8 HINT: Answering quickly is good, but answering correctly is better.
                 button.primary(@click='handleView') {{data.howto.button}}
         .accents.absolute.right
