@@ -128,7 +128,7 @@ export default {
         position: relative
         aspect-ratio: 16 / 9
         display: flex
-        width: 80vw
+        width: 90vw
         min-width: 1100px
         height: 75%
         background: none
