@@ -23,16 +23,16 @@
         .column
             .ltm-rank
                 .rank #
-                span(v-for='el in top30') {{ el.rowNum }}
+                span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.rowNum }}
             .ltm-name
                 .title name
-                span(v-for='el in top30') {{ el.display_name }}
+                span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.display_name }}
             .ltm-score
                 .title score
-                span(v-for='el in top30') {{ el.score }}
+                span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.score }}
             .ltm-time
                 .title time
-                span(v-for='el in top30') {{ el.time }}
+                span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.time }}
 </template>
 
 <script>
@@ -159,38 +159,39 @@ export default {
                 color: white
                 background: none
                 border-bottom: 1px solid #ffffff69
-            &:nth-child(1)
-                div
-                    span.rank-20
-                        font-size: 2.3vh
-                        line-height: 2.7vh
-                        text-transform: uppercase
-                        color: white
-                        border: 1px solid
-                        background: $x-purple
-                        margin-bottom: 0.15rem
-                .ltm-rank
-                    text-align: center
-                    span.rank-20
-                        border-right: 2px
-                        border-radius: 12px 0 0 12px
-                        margin-right: -1px
-                .ltm-name
-                    span.rank-20
-                        border-right: 1px
-                .ltm-score
-                    text-align: center
-                    span.rank-20
-                        border-right: none
-                        border-left: none
-                .ltm-time
-                    text-align: right
-                    span.rank-20
-                        border-left: none
-                        border-radius: 0 12px 12px 0
-                        margin-left: -1rem
-                        width: calc(100% + 1rem)
-                        padding-left: 0
+            div
+                span
+                    line-height: 3.15vh
+                span.rank-20
+                    font-size: 2.3vh
+                    line-height: 2.7vh
+                    text-transform: uppercase
+                    color: white
+                    border: 1px solid
+                    background: $x-purple
+                    margin-bottom: 0.15rem
+            .ltm-rank
+                text-align: center
+                span.rank-20
+                    border-right: 2px
+                    border-radius: 12px 0 0 12px
+                    margin-right: -1px
+            .ltm-name
+                span.rank-20
+                    border-right: 1px
+            .ltm-score
+                text-align: center
+                span.rank-20
+                    border-right: none
+                    border-left: none
+            .ltm-time
+                text-align: right
+                span.rank-20
+                    border-left: none
+                    border-radius: 0 12px 12px 0
+                    margin-left: -1rem
+                    width: calc(100% + 1rem)
+                    padding-left: 0
                     // span.rank-1:first-of-type, span.rank-2:nth-of-type(2), span.rank-3:nth-of-type(3)
                     //         font-size: 2.3vh
                     //         text-transform: uppercase
@@ -204,9 +205,6 @@ export default {
                     //         background: darken(desaturate($x-purple, 40%), 30%)
             &:nth-child(2)
                 border-left: 2px solid lighten($mtm-primary, 44%)
-                div
-                    span
-                        line-height: 3.15vh
             div
                 width: 100%
                 span
