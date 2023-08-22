@@ -25,7 +25,7 @@ export const state = () => ({
     showLeaderboard: false,
     showForm: true,
     time: '',
-    timeRaw: '',
+    timeraw: '',
     timeRestart: false,
     gaData: {
         event: 'QuestionAnswered',
@@ -50,7 +50,7 @@ export const state = () => ({
         email: '',
         score: 0,
         time: '',
-        timeRaw: ''
+        timeraw: ''
     },
     formTest: {
         event_id: 'mobile_mover_event',
@@ -58,7 +58,7 @@ export const state = () => ({
         email: 'kenegade@gmail.com',
         score: 22,
         time: '00:00:03',
-        timeRaw: '0202020'
+        timeraw: '0202020'
     },
     // axiosLink: 'http://api.monkeys.test',
     axiosLink: 'https://game-api.xcentercentral.com'
@@ -116,7 +116,7 @@ export const mutations = {
                 email: '',
                 score: 0,
                 time: '',
-                timeRaw: ''
+                timeraw: ''
             },
             state.timeRestart = false,
             this.commit('setQuestions')
@@ -133,7 +133,7 @@ export const mutations = {
         state.started ? (state.timerGo = !state.timerGo, state.timeRestart = true) : setTimeout(() => {
             this.commit('timerFirstGo')
         }, 3000);
-        // state.entry.timeRaw = payload
+        // state.entry.timeraw = payload
     },
     timerFirstGo(state) {
         state.timerGo = !state.timerGo, state.started = true
@@ -198,7 +198,7 @@ export const mutations = {
     },
     setEntryTime(state, payload) {
         state.entry.time = payload.time
-        state.entry.timeRaw = payload.timeRaw
+        state.entry.timeraw = payload.timeraw
     },
     GA_DATAHANDLE(state, payload) {
         state.gaData.category = payload.category

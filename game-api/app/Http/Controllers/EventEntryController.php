@@ -17,7 +17,7 @@ class EventEntryController extends Controller
     {
         //
 
-        $results = EventEntry::where('event_id', $eventId)->orderBy('score', 'desc')->orderBy('timeRaw', 'asc')->get(['score', 'display_name', 'time', 'timeRaw']);
+        $results = EventEntry::where('event_id', $eventId)->orderBy('score', 'desc')->orderBy('timeraw', 'asc')->get(['score', 'display_name', 'time', 'timeraw']);
         $k = 1;
         $results->map(function($item, $k){
             $item->rowNum = $k+1;

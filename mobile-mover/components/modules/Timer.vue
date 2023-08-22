@@ -28,7 +28,7 @@ export default {
   },
   watch: {
     timerGo(val) {
-      this.payload.timeRaw = this.totalTime
+      this.payload.timeraw = this.totalTime
       this.payload.time = this.minutes + ":" + this.seconds + ":" + this.milliseconds
       val && this.timeRestart ? this.restartTime() :
         val ? this.goTime() : (this.stopTime(), this.$store.commit('setEntryTime', this.payload))
