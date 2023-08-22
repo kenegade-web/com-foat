@@ -6,13 +6,13 @@ categories:
   - NATIONWIDE 5G
   - "#1 IN QUALITY"
 intro:
-  button: Lets Go!
+  button: NEXT
   howto:
     copy:
       - ANSWER QUESTIONS from 5 categories
       - ANSWER 3 QUESTIONS to complete each level
       - GET A PERFECT SCORE to unlock the Best Kept Secret in Wireless
-    button: Let's Move It!
+    button: GET MOVING!
 questions:
   - category: XPE Xfinity Mobile
     text: As of September 1, 2023, the new XPE Xfinity Mobile service discount is ____ off per month.
@@ -171,6 +171,6 @@ results:
   lose:
     title: YOU SCORED
     title2: OUT OF 15!
-    copy: Congratulations! You’re entered to win.
+    copy: Congratulations! You will be entered to win Xchange points.
     copy2: And don’t forget, every Comcast employee wins with big discounts on Xfinity Mobile.
     button: MOVE AGAIN

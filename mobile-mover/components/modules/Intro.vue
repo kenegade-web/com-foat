@@ -5,7 +5,7 @@
             h1.mt-4.mb-0 Xfinity Mobile Presents
         section.flex-col
             img#mtm.mtm.pb-5(src="img/mm-logo.svg")
-            p.text-3xl.my-3 Comcast employees now save big with Xfinity Mobile.<br/>You can win even more with our latest Xfinity Mobile quiz.
+            p.text-3xl.my-3 Comcast employees can now save big with Xfinity Mobile.<br/>Plus, complete the latest Xfinity Mobile game for a chance to win Xchange points!
         footer
             button.primary(@click='handleView') {{data.button}}
         .accents.absolute.left
@@ -19,14 +19,14 @@
                 img(src="img/swirl-dots-heart.png")
         section.flex(v-if='showForm')
             div.bg-white.rounded-2xl.shadow.py-8.pr-4
-                p Ready To Win Big!
+                p Get Ready To Win Big!
                 ul.font-normal.list-disc.text-2xl.text-left
-                    li.ml-10.mb-4 Take the <strong>Mobile Mover</strong> quiz for a chance to win <strong>Xchange points</strong>.
-                    li.ml-10 Every Comcast employee wins with big new discounts on <strong>Xfinity Mobile</strong>!
+                    li.ml-10.mb-4 Play the <strong>Mobile Mover</strong> game for a chance to win <strong>Xchange points</strong>.
+                    //- li.ml-10 Every Comcast employee wins with big new discounts on <strong>Xfinity Mobile</strong>!
             ModulesForm
         section.flex(v-else)
             div.bg-white.rounded-2xl.shadow.p-12.last-step
-                p NOW LET’S DO THIS!
+                p YOU'RE ALL SET!
                 p.mb-8 HINT: Answering quickly is good, but answering correctly is better.
                 button.primary(@click='handleView') {{data.howto.button}}
         .accents.absolute.right

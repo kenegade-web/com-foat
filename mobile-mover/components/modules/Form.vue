@@ -5,11 +5,11 @@
       label(for='display_name')
         span *
         | Name to Display on the Leaderboard
-      input(type='text' v-model='entry.display_name')
+      input(type='text' v-model='entry.display_name' placeholder="Name to Display")
       label.mb-0.pb-0.leading-5(for='email')
         span *
         | Comcast Employee Email
-      input(type='email' v-model='entry.email')
+      input(type='email' v-model='entry.email' placeholder="first_last@comcast.com" )
       span.text-sm.float-left.pl-3.pb-3.text-gray-600 Work email only, please
       p.text-sm.float-left.pl-3.pb-3.text-red-600.w-full(v-if="this.errors.length") Please correct the following error(s):
         ul
@@ -144,7 +144,7 @@ footer
           width: 100%
           text-align: right
           button
-            max-width: 350px 
+            max-width: 350px
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .form-module
       .form
