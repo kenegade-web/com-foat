@@ -162,7 +162,7 @@ export default {
             &:nth-child(1)
                 div
                     span.rank-1:first-of-type, span.rank-2:nth-of-type(2), span.rank-3:nth-of-type(3)
-                            font-size: 2.5vh
+                            font-size: 2.3vh
                             text-transform: uppercase
                             color: white
                             border: 1px solid
