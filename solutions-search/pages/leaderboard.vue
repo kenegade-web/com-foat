@@ -44,8 +44,8 @@ export default {
         this.$store.dispatch('getLeaderboard')
     },
     mounted() {
-        const isTeam = localStorage.getItem('team')
-        isTeam && this.setLeaderVersion('groupResults')
+        const isTeam = sessionStorage.getItem('team')
+        isTeam ? this.setLeaderVersion('groupResults') : this.setLeaderVersion('singleResults')
         this.leaderVersion && this.sortLeaderboard('time_3_raw')
     },
     data() {
