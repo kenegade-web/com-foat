@@ -212,7 +212,7 @@ export default {
                     width: 100%
                     font-size: 2.2vh
                     font-weight: 500
-                    padding: 0.45rem 0.5rem 0
+                    padding: 0.45rem 0.5rem .1rem
                     border-bottom: 1px solid $mtm-gray
                     z-index: 2
                     color: white
