@@ -264,18 +264,18 @@ export const actions = {
                     })
             })
     },
-    testCSRF({ commit, state }, payload) {
-        this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
-            .then((response) => {
-                this.$axios.post(state.axiosLink + '/event-leaderboard/' + state.entry.event_id, state.formTest)
-                    .then(res => {
-                        commit('handleFormResponse', 'success')
-                        commit('setLeaderboard', res.data)
-                    }).catch(err => {
-                        console.log(err)
-                        commit('handleFormResponse', 'fail')
-                    })
-            })
-    }
+    // testCSRF({ commit, state }, payload) {
+    //     this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
+    //         .then((response) => {
+    //             this.$axios.post(state.axiosLink + '/event-leaderboard/' + state.entry.event_id, state.formTest)
+    //                 .then(res => {
+    //                     commit('handleFormResponse', 'success')
+    //                     commit('setLeaderboard', res.data)
+    //                 }).catch(err => {
+    //                     console.log(err)
+    //                     commit('handleFormResponse', 'fail')
+    //                 })
+    //         })
+    // }
 
 }
