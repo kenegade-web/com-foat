@@ -6,8 +6,8 @@
             img(src="img/swirl-dots-heart.png")
         .accents.right
             img(src="img/hearts-dots.png")
-    .modal
-        .column
+    .modal(:class='{"items-center": !gameLive}')
+        .column(v-if='gameLive')
             .ltm-rank
                 .rank #
                 span(v-for='el in top15' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.rowNum }}
@@ -20,7 +20,7 @@
             .ltm-time
                 .title time
                 span(v-for='el in top15' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.time }}
-        .column
+        .column(v-if='gameLive')
             .ltm-rank
                 .rank #
                 span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.rowNum }}
@@ -33,6 +33,7 @@
             .ltm-time
                 .title time
                 span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.time }}
+        p(v-else class="md:w-2/4 text-2xl lg:text-4xl mt-12 leading-normal text-white text-center mx-auto") Check back on August 31st to see where you rank on the leaderboard!
 </template>
 
 <script>
@@ -50,7 +51,7 @@ export default {
         ...mapGetters({}),
         // ...mapState(['leaderboard']),
         // ...mapState({ leaderboard: 'dummy', boardScroll: 'boardScroll' }),
-        ...mapState(['leaderboard', 'boardScroll']),
+        ...mapState(['leaderboard', 'boardScroll', 'gameLive']),
         top15() { return this.leaderboard.slice(this.boardsLeft[0], this.boardsLeft[1]) },
         top30() { return this.leaderboard.slice(this.boardsRight[0], this.boardsRight[1]) },
         boardStart() {
