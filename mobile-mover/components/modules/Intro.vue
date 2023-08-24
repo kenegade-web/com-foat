@@ -5,9 +5,10 @@
             h1.mt-4.mb-0 Xfinity Mobile Presents
         section.flex-col
             img#mtm.mtm.pb-5(src="img/mm-logo.svg")
-            p.text-3xl.my-3 Comcast employees can now save big with Xfinity Mobile.<br/>Plus, complete the latest Xfinity Mobile game for a chance to win Xchange points!
+            p(v-if='gameLive').text-3xl.my-3 Comcast employees can now save big with Xfinity Mobile.<br/>Plus, complete the latest Xfinity Mobile game for a chance to win Xchange points!
+            p(v-else class="lg:w-3/4 text-4xl mt-12 leading-normal") Get ready to <i>'MOVE'</i> on August 31st and play for a chance to win Xchange points!
         footer
-            button.primary(@click='handleView') {{data.button}}
+            button.primary(@click='handleView' v-if='gameLive') {{data.button}}
         .accents.absolute.left
             img(src="img/hearts-dots.png")
         .accents.absolute.right
@@ -38,7 +39,7 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'introData' }), ...mapState(['view', 'howto', 'showForm']) },
+    computed: { ...mapGetters({ data: 'introData' }), ...mapState(['view', 'howto', 'showForm', 'gameLive']) },
     methods: {
         handleView() {
             this.$store.commit('handleView')

@@ -3,7 +3,8 @@ import dummy from '@/content/dummy.yml'
 export const state = () => ({
     data,
     dummy,
-    view: 'intro',
+  view: 'intro',
+    gameLive: false,
     howto: false,
     modal: false,
     response: false,
