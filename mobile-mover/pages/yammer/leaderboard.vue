@@ -1,7 +1,7 @@
 <template lang='pug'>
 .leaderboard-page
     header
-        img.mtm(src="img/mm-logo-h.svg")
+        img.mtm(src="img/mm-logo-h.svg" @click='handlePreview')
         .accents.left
             img(src="img/swirl-dots-heart.png")
         .accents.right
@@ -72,6 +72,11 @@ export default {
         return {
             showLeader: false,
             boardIndex: 0,
+        }
+  },
+    methods: {
+       handlePreview(event) {
+          event.shiftKey ? this.$store.commit('handleGameLive') : null
         }
     },
     watch: {
