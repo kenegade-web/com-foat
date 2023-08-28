@@ -24,8 +24,11 @@ export default {
     mixins: [animations],
     computed: { ...mapGetters({}), ...mapState(['view', 'animate']) },
     mounted() {
-        this.$store.commit('setQuestions')
+      this.$store.commit('setQuestions')
+      this.$store.commit('handleEventId')
+      this.$nextTick(() => {
         this.$store.dispatch('getLeaderboard')
+      })
         this.playIntro()
     },
     watch: {

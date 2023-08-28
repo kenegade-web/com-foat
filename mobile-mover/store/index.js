@@ -3,8 +3,8 @@ import dummy from '@/content/dummy.yml'
 export const state = () => ({
     data,
     dummy,
-  view: 'intro',
-    gameLive: false,
+    view: 'intro',
+    gameLive: true,
     howto: false,
     modal: false,
     response: false,
@@ -46,7 +46,7 @@ export const state = () => ({
         winLose: 0
     },
     entry: {
-        event_id: 'mobile_mover_event',
+        event_id: '',
         display_name: '',
         email: '',
         score: 0,
@@ -92,6 +92,9 @@ export const mutations = {
     handleEnd(state) {
         state.view = 'outro'
         this.dispatch('postScore', state.entry)
+    },
+    handleEventId(state) {
+      document.location.pathname.indexOf('yammer') > -1 ? state.entry.event_id = 'mobile_mover_yammer' : state.entry.event_id = 'mobile_mover_event'
     },
     handleRestart(state) {
         state.view = 'intro',
