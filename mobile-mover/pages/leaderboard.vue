@@ -39,10 +39,13 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    mounted() {
+  mounted() {
+       this.$store.commit('handleEventId')
+      this.$nextTick(() => {
         this.$store.dispatch('getLeaderboard')
-        this.$store.dispatch('testCSRF')
         this.$store.commit('startBoardScroll')
+      })
+        //this.$store.dispatch('getLeaderboard')
         setInterval(() => {
             this.$store.dispatch('getLeaderboard')
         }, 30000)
