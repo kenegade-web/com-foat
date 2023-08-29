@@ -228,10 +228,8 @@ export const mutations = {
         val == 'start' ? window.dataLayer.push(state.gaStart) : window.dataLayer.push(state.gaResult)
         console.log(val === 'end' && state.gaResult)
     },
-  setLeaderboard(state, payload) {
-
+    setLeaderboard(state, payload) {
         state.leaderboard = payload
-
     },
     startBoardScroll(state) {
         state.boardScroll = true
@@ -261,9 +259,6 @@ export const actions = {
                 console.log(res.data)
                 commit('setLeaderboard', res.data)
             }).catch(err => console.log(err))
-
-    commit('setLeaderboard', state.dummy)
-            state.dummy.data
     },
     postScore({ commit, state }, payload) {
         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
