@@ -98,7 +98,7 @@ export default {
             console.log('boardScroll' + val)
             val ? setInterval(() => {
                 this.boardIndex++
-            }, 70000000) : null
+            }, 7000) : null
         }
     }
 }
