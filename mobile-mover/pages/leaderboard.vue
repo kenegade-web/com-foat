@@ -40,7 +40,7 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
   mounted() {
-       this.$store.commit('handleEventId')
+      this.$store.commit('handleEventId')
       this.$nextTick(() => {
         this.$store.dispatch('getLeaderboard')
         this.$store.commit('startBoardScroll')

@@ -55,11 +55,11 @@ export const state = () => ({
     },
     formTest: {
         event_id: 'mobile_mover_event',
-        display_name: 'Kenbot',
-        email: 'kenegade@gmail.com',
-        score: 22,
-        time: '00:00:03',
-        timeraw: '0202020'
+        display_name: '',
+        email: '',
+        score: '',
+        time: '',
+        timeraw: ''
     },
     // axiosLink: 'http://api.monkeys.test',
     axiosLink: 'https://game-api.xcentercentral.com'
@@ -77,9 +77,9 @@ export const mutations = {
     handleEventId(state) {
       document.location.pathname.indexOf('yammer') > -1 ? state.entry.event_id = 'mobile_mover_yammer' : state.entry.event_id = 'mobile_mover_event'
   },
-  handleGameLive(state) {
-    state.gameLive = true
-  },
+    handleGameLive(state) {
+      state.gameLive = true
+    },
     handleView(state) {
         window.scrollTo(0, 1)
         switch (state.view) {
@@ -180,7 +180,8 @@ export const mutations = {
             state.gaData.value = 0
         }
         state.gaData.category = state.data.categories[state.category]
-        state.gaData.question = state.questionBank[state.question - 1]
+        state.gaData.question = state.questionBank[state.question - 1].text
+        this.commit('GA_DATAPUSH')
             // end / win / lose
         let allQuestions = [...state.correct, ...state.incorrect]
         allQuestions.length === 15 && (state.end = true, this.commit('GA_RESULTSET'))
@@ -208,11 +209,14 @@ export const mutations = {
         state.entry.timeraw = payload.timeraw
     },
     GA_DATAHANDLE(state, payload) {
-        state.gaData.category = payload.category
-        state.gaData.question = payload.question
+        // state.gaData.category = payload.category
+        // state.gaData.question = payload.question
         state.gaData.choice = payload.choice
+        // window.dataLayer.push(state.gaData)
+        // console.log(state.gaData.event)
+      },
+    GA_DATAPUSH(state) {
         window.dataLayer.push(state.gaData)
-        console.log(state.gaData.event)
     },
     GA_RESULTSET(state) {
         state.gaResult.numCorrect = state.correct.length
@@ -220,8 +224,8 @@ export const mutations = {
         this.commit('GA_STARTENDDATAPUSH', 'end')
     },
     GA_STARTENDDATAPUSH(state, val) {
-        // val == 'start' ? window.dataLayer.push(state.gaStart) : window.dataLayer.push(state.gaResult)
-        // console.log(val === 'end' && state.gaResult)
+        val == 'start' ? window.dataLayer.push(state.gaStart) : window.dataLayer.push(state.gaResult)
+        console.log(val === 'end' && state.gaResult)
     },
     setLeaderboard(state, payload) {
         state.leaderboard = payload
@@ -248,9 +252,6 @@ export const mutations = {
 
 }
 export const actions = {
-    pushData: ({ commit }) => {
-        commit('GA_DATAPUSH')
-    },
     getLeaderboard({ commit, state }) {
         this.$axios.get(state.axiosLink + '/event-leaderboard/' + state.entry.event_id)
             .then(res => {

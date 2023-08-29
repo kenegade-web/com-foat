@@ -47,22 +47,22 @@ export default {
     },
     methods: {
         handleAnswer(event) {
-            +event.target.dataset.option === this.data.correct
-                ? (this.$store.commit('handleAnswer', true),
-                    event.currentTarget.classList.add('correct'))
-                : (this.$store.commit('handleAnswer', false),
-                    event.currentTarget.classList.add('incorrect'))
-            this.$store.commit('handleFreeze', { val: true, time: 2500 })
-            this.$store.commit('handleTimer')
-            setTimeout(() => this.$store.commit('handleResponse', true), 2000)
 
-            //SET UP ANALYTICS
-            // this.$store.commit('GA_DATAHANDLE', {
-            //     question: this.data.text,
-            //     choice: event.target.dataset.choice,
-            //     category: 'Love That Mobile | ' + 'Category: ' + this.category,
-            // }
-            // )
+          +event.target.dataset.option === this.data.correct
+          ? (this.$store.commit('handleAnswer', true),
+          event.currentTarget.classList.add('correct'))
+          : (this.$store.commit('handleAnswer', false),
+          event.currentTarget.classList.add('incorrect'))
+          this.$store.commit('handleFreeze', { val: true, time: 2500 })
+          this.$store.commit('handleTimer')
+          setTimeout(() => this.$store.commit('handleResponse', true), 2000)
+          ///SET UP ANALYTICS
+          this.$store.commit('GA_DATAHANDLE', {
+              // question: this.data.text,
+              choice: event.target.dataset.choice,
+              // category: 'Love That Mobile | ' + 'Category: ' + this.category,
+            }
+          )
         },
         handleView() {
             this.$store.commit('handleAnimate', 'space')
