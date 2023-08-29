@@ -118,7 +118,7 @@ export const mutations = {
             state.showForm = true,
             state.started = false,
             state.entry = {
-                event_id: 'elite_mobile_event',
+                event_id: '',
                 display_name: '',
                 email: '',
                 score: 0,
@@ -127,6 +127,7 @@ export const mutations = {
             },
             state.timeRestart = false,
             this.commit('setQuestions')
+            this.commit('handleEventId')
     },
     handleResponse(state, val) {
         window.scrollTo(0, 1)
@@ -227,8 +228,10 @@ export const mutations = {
         val == 'start' ? window.dataLayer.push(state.gaStart) : window.dataLayer.push(state.gaResult)
         console.log(val === 'end' && state.gaResult)
     },
-    setLeaderboard(state, payload) {
+  setLeaderboard(state, payload) {
+
         state.leaderboard = payload
+
     },
     startBoardScroll(state) {
         state.boardScroll = true
@@ -258,6 +261,9 @@ export const actions = {
                 console.log(res.data)
                 commit('setLeaderboard', res.data)
             }).catch(err => console.log(err))
+
+    commit('setLeaderboard', state.dummy)
+            state.dummy.data
     },
     postScore({ commit, state }, payload) {
         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')

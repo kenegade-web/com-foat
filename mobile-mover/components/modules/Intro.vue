@@ -5,8 +5,8 @@
             h1.mt-4.mb-0 Xfinity Mobile Presents
         section.flex-col
             img#mtm.mtm.pb-5(src="img/mm-logo.svg" @click='handlePreview')
-            p(v-if='gameLive').text-3xl.my-3 Comcast employees can now save big with Xfinity Mobile.<br/>Plus, play this latest Xfinity Mobile game for a chance to win Xchange points!
-            p(v-else class="lg:w-3/4 text-4xl mt-12 leading-normal") Get ready to <i>'MOVE'</i> on August 31st and play for a chance to win Xchange points!
+            p(v-if='gameLive').text-3xl.my-3 Comcast employees can now save big with Xfinity Mobile.<br/>Plus, play this latest Xfinity Mobile game for a chance to win a great prize!
+            p(v-else class="lg:w-3/4 text-4xl mt-12 leading-normal") Get ready to <i>'MOVE'</i> on August 31st and play for your chance to win a great prize!
         footer
             button.primary(@click='handleView' v-if='gameLive') {{data.button}}
         .accents.absolute.left
@@ -22,7 +22,7 @@
             div.bg-white.rounded-2xl.shadow.py-8.pr-4
                 p Get Ready To Win Big!
                 ul.font-normal.list-disc.text-2xl.text-left
-                    li.ml-10.mb-4 Play the <strong>Mobile Mover</strong> game for a chance to win <strong>Xchange points</strong>.
+                    li.ml-10.mb-4 Play the <strong>Mobile Mover</strong> game for your chance to win <strong>a great prize</strong>!
                     //- li.ml-10 Every Comcast employee wins with big new discounts on <strong>Xfinity Mobile</strong>!
             ModulesForm
         section.flex(v-else)
