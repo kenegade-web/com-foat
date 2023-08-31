@@ -5,6 +5,7 @@ export const state = () => ({
     dummy,
     view: 'intro',
     gameLive: true,
+    isYammer: false,
     howto: false,
     modal: false,
     response: false,
@@ -75,10 +76,10 @@ export const getters = {
 
 export const mutations = {
     handleEventId(state) {
-      document.location.pathname.indexOf('yammer') > -1 ? state.entry.event_id = 'mobile_mover_yammer' : state.entry.event_id = 'mobile_mover_event'
-  },
-    handleGameLive(state) {
-      state.gameLive = true
+      document.location.pathname.indexOf('yammer') > -1 ? (this.commit('handleGameLive', false), state.entry.event_id = 'mobile_mover_yammer', state.isYammer = true) : state.entry.event_id = 'mobile_mover_event'
+    },
+    handleGameLive(state, payload) {
+      state.gameLive = payload
     },
     handleView(state) {
         window.scrollTo(0, 1)

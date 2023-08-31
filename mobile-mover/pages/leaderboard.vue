@@ -82,7 +82,7 @@ export default {
   },
     methods: {
        handlePreview(event) {
-          event.shiftKey ? this.$store.commit('handleGameLive') : null
+          event.shiftKey ? this.$store.commit('handleGameLive', true) : null
         }
     },
     watch: {

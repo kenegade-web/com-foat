@@ -6,6 +6,7 @@
         section.flex-col
             img#mtm.mtm.pb-5(src="img/mm-logo.svg" @click='handlePreview')
             p(v-if='gameLive').text-3xl.my-3 Comcast employees can now save big with Xfinity Mobile.<br/>Plus, play this latest Xfinity Mobile game for a chance to win a great prize!
+            p(v-else-if='isYammer && !gameLive' class="lg:w-3/4 text-4xl mt-12 leading-normal") Get ready to <i>'MOVE'</i> on September 4th and play for your chance to win a great prize!
             p(v-else class="lg:w-3/4 text-4xl mt-12 leading-normal") Get ready to <i>'MOVE'</i> on August 31st and play for your chance to win a great prize!
         footer
             button.primary(@click='handleView' v-if='gameLive') {{data.button}}
@@ -39,13 +40,13 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'introData' }), ...mapState(['view', 'howto', 'showForm', 'gameLive']) },
+    computed: { ...mapGetters({ data: 'introData' }), ...mapState(['view', 'howto', 'showForm', 'gameLive', 'isYammer']) },
     methods: {
         handleView() {
             this.$store.commit('handleView')
       },
       handlePreview(event) {
-          event.shiftKey ? this.$store.commit('handleGameLive') : null
+          event.shiftKey ? this.$store.commit('handleGameLive', true) : null
         }
     },
 }
