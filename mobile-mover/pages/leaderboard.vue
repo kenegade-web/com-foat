@@ -36,7 +36,7 @@
             .ltm-time
                 .title.xs-d-none time
                 span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.time }}
-        p(v-else class="md:w-2/4 text-2xl lg:text-4xl mt-12 leading-normal text-white text-center mx-auto") Check back on August 31st to see where you rank on the leaderboard!
+        p(v-else class="md:w-2/4 text-2xl lg:text-4xl mt-12 leading-normal text-white text-center mx-auto") Check back on September 14th to see where you rank on the leaderboard!
 </template>
 
 <script>
@@ -251,7 +251,7 @@ export default {
                     width: 20%
                     color: white
         &:after
-            content: 'Play to earn your spot on the leaderboard!'
+            content: 'Play to earn your spot on the leaderboard.'
             position: fixed
             display: flex
             justify-content: center
