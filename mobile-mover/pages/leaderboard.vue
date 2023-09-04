@@ -251,7 +251,7 @@ export default {
                     width: 20%
                     color: white
         &:after
-            content: 'Play to earn your spot on the leaderboard.'
+            // content: 'Play to earn your spot on the leaderboard.'
             position: fixed
             display: flex
             justify-content: center
