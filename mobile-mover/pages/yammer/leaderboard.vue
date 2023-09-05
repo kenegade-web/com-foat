@@ -7,7 +7,10 @@
         .accents.right
             img(src="img/hearts-dots.png")
     .modal(:class='{"items-center": !gameLive}')
-        .column(v-if='gameLive')
+        .column(class="qr-code w-1/6 max-w-xs flex-col justify-center" v-if='gameLive')
+            p(class="-mt-36 mb-12 text-3xl text-center text-white") Scan this code to play the game.
+            img.mtm(src="img/qr-code-yammer.svg")
+        .column(class="w-2/5" v-if='gameLive')
             .ltm-rank
                 .rank #
                 span(v-for='el in top15' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.rowNum }}
@@ -20,31 +23,32 @@
             .ltm-time
                 .title time
                 span(v-for='el in top15' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.time }}
-        .column(v-if='gameLive')
+        .column(class="w-2/5" v-if='gameLive')
             .ltm-rank
-                .rank #
+                .rank.xs-d-none #
                 span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.rowNum }}
             .ltm-name
-                .title name
+                .title.xs-d-none name
                 span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.display_name }}
             .ltm-score
-                .title score
+                .title.xs-d-none score
                 span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.score }}
             .ltm-time
-                .title time
+                .title.xs-d-none time
                 span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.time }}
-        p(v-else class="md:w-2/4 text-2xl lg:text-4xl mt-12 leading-normal text-white text-center mx-auto") Check back on August 31st to see where you rank on the leaderboard!
+        p(v-else class="md:w-2/4 text-2xl lg:text-4xl mt-12 leading-normal text-white text-center mx-auto") Check back on September 14th to see where you rank on the leaderboard!
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    mounted() {
+  mounted() {
       this.$store.commit('handleEventId')
-        this.$nextTick(() => {
+      this.$nextTick(() => {
         this.$store.dispatch('getLeaderboard')
         this.$store.commit('startBoardScroll')
       })
+        //this.$store.dispatch('getLeaderboard')
         setInterval(() => {
             this.$store.dispatch('getLeaderboard')
         }, 30000)
@@ -101,6 +105,7 @@ export default {
 </script>
 
 <style lang='sass' scoped>
+
 .leaderboard-page
     @include x-font-bold
     display: flex
@@ -150,7 +155,10 @@ export default {
         .column
             display: flex
             padding: 1rem 1rem
-
+            &.qr-code
+                max-width: 280px
+                padding-left: 30px
+                padding-right: 30px
             .rank
                 font-size: 2.65vh
                 // text-transform: uppercase
@@ -189,11 +197,13 @@ export default {
                     border-right: 1px
             .ltm-score
                 text-align: center
+                font-size: 2.3vh
                 span.rank-20
                     border-right: none
                     border-left: none
             .ltm-time
                 text-align: right
+                font-size: 2.3vh
                 span.rank-20
                     border-left: none
                     border-radius: 0 12px 12px 0
@@ -211,7 +221,7 @@ export default {
                     //         background: darken(desaturate($x-purple, 40%), 15%)
                     // span.rank-3:nth-of-type(3)
                     //         background: darken(desaturate($x-purple, 40%), 30%)
-            &:nth-child(2)
+            &:nth-child(3)
                 border-left: 2px solid lighten($mtm-primary, 44%)
             div
                 width: 100%
@@ -231,17 +241,17 @@ export default {
                     span
                       color: white
             .ltm-name
-                    width: 65%
+                    width: 55%
                     color: white
             .ltm-score
-                    width: 15%
+                    width: 25%
                     color: white
             .ltm-time
                     text-align: right
                     width: 20%
                     color: white
         &:after
-            content: 'Play to earn your spot on the leaderboard!'
+            // content: 'Play to earn your spot on the leaderboard.'
             position: fixed
             display: flex
             justify-content: center
@@ -282,6 +292,8 @@ export default {
           .column
             width: 100%
             padding: 0 0.5rem
+            &.qr-code
+              display: none
             .ltm-rank
                 width: 10%
             .ltm-name
@@ -292,15 +304,20 @@ export default {
                 width: 20%
             .ltm-time
                 width: 25%
-            &:nth-child(2)
+            &:nth-child(3)
               border: none
               .ltm-score
                 text-align: center
               .title, .rank
+                // display: none
+            .xs-d-none
                 display: none
+
           &:after
             display: none
           & > div
             width: 90%
+
+
 
 </style>
