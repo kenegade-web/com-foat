@@ -76,7 +76,7 @@ export const getters = {
 
 export const mutations = {
     handleEventId(state) {
-      document.location.pathname.indexOf('yammer') > -1 ? (this.commit('handleGameLive', false), state.entry.event_id = 'mobile_mover_yammer', state.isYammer = true) : state.entry.event_id = 'mobile_mover_event'
+      document.location.pathname.indexOf('yammer') > -1 ? (this.commit('handleGameLive', true), state.entry.event_id = 'mobile_mover_yammer', state.isYammer = true) : state.entry.event_id = 'mobile_mover_event'
     },
     handleGameLive(state, payload) {
       state.gameLive = payload
