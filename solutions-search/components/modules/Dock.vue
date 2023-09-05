@@ -13,7 +13,7 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters(['tasks']), ...mapState(['dock', 'room', 'current', 'complete', 'modal', 'wonPhone', 'wonPick', 'wonMatch', 'wonKiosk', 'wonMap', 'wonOffice', 'officeRight', 'clearChecks'])
+        ...mapGetters(['tasks']), ...mapState(['dock', 'room', 'current', 'complete', 'modal', 'wonPhone', 'wonPick', 'wonMatch', 'wonKiosk', 'wonMap', 'wonOffice', 'officeRight', 'clearChecks', 'videoWatched'])
     },
     watch: {
         // idk / force update
@@ -39,23 +39,20 @@ export default {
                         check.classList.add('complete')
                     }
                 }, 500)
-                if (this.current === 9 && this.wonOffice) {
+                if (this.current === 13 && this.wonOffice) {
                     this.$store.commit('handleOfficeRight')
                 }
-                if (val) {
-                    if (this.current === 8) {
-                        this.$store.commit('handleOfficeRight')
-                    }
-
+                if (this.current === 10 && this.videoWatched.includes(2)) {
+                    this.$store.commit('handleOfficeRight')
                 }
             }
         },
         officeRight() {
-            if (this.current === 8 && this.complete[5]) {
+            if (this.current === 9 && this.complete[5]) {
                 const check = document.querySelector('.task-list .item:nth-child(5) .check')
                 check.classList.add('complete')
             }
-            if (this.current === 9 && this.complete[6]) {
+            if (this.current === 10 && this.complete[6]) {
                 const check = document.querySelector('.task-list .item:nth-child(6) .check')
                 check.classList.add('complete')
             }
@@ -97,13 +94,13 @@ export default {
     border-top: 4px solid $cb-black
     box-shadow: 0 -10px 100px rgb(0 0 0 / 20%)
     z-index: 200
-    max-width: 80%
+    max-width: 94%
     &:before
         content: 'Solutions Tracker'
         @include flex-center
         position: absolute
         color: white
-        font-size:1.7vh
+        font-size:1.45vh
         // padding-top: 0.35rem
         width: 10%
         min-width: 200px
@@ -130,7 +127,7 @@ export default {
         display: flex
         flex-flow: row wrap
         width: 90%
-        font-size: 1.1rem
+        font-size: 1.05rem
         background: $cb-white
         border-left: 4px solid $cb-black
         border-right: 4px solid $cb-black
@@ -139,18 +136,24 @@ export default {
             justify-content: space-between
             align-items: center
             width: 33.333%
-            padding-left: 1rem
+            padding-left: 1vw
             padding-bottom: 0
-
-            font-size: 1.25vw
+            font-size: 1.4vw
             // line-height: .5rem
             border-bottom: 4px solid $cb-black
             span
-              height: 70%
-              //padding-top: .4rem
+                display: flex
+                align-items: center
+                line-height: 0.85
+                height: 100%
+                text-align: left
+                padding-top: 4px
             .check
                 position: relative
-                width: 11%
+                // width: 11%
+                height: 2.5vw
+                width: 2.5vw
+                min-width: 2.5vw
                 padding-left: 1rem
                 aspect-ratio: 1/1
                 outline: 4px solid $cb-black

@@ -16,14 +16,14 @@ div(:class="{'mt-0': this.isConfirm}")
             span(v-if="isLeader && isTeam") *
               | Team Leader Name
             span(v-else) *
-              | Member Name
+              | Employee Full Name
           input(type='text' v-model='formData.display_name')
         p
           label.mb-0.pb-0.leading-5(for='email')
             span *
               | Comcast Employee Email
           input(type='email' v-model='formData.email')
-          span.text-sm.float-left.pl-3 Work email only, please
+          span.text-sm.float-left.pl-3 Comcast email only, please
         p(v-if="isTeam && isLeader")
           label.mb-0.pb-0.leading-5(for='team_name')
             span *
@@ -52,16 +52,16 @@ export default {
     return {
       errors: [],
       formData: {
-        team_name: '',
-        display_name: '',
-        email: ''
+        team_name: 'test@test.com',
+        display_name: 'test@test.com',
+        email: 'test@test.com'
       },
       isConfirm: false
     }
   },
   methods: {
     checkForm(e) {
-      this.errors = [];
+      this.errors = []
       if (!this.formData.display_name) {
         this.errors.push("Name required.")
       }
@@ -79,7 +79,7 @@ export default {
       e.preventDefault()
     },
     validEmail() {
-      var re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+      var re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
       return re.test(this.formData.email)
     },
     confirmTeam() {

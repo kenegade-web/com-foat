@@ -25,7 +25,7 @@ export const animations = {
         // TRIGGER
         playIntro() {
             const tl = gsap.timeline()
-            tl.to('.dock-module', {duration: 0.5, y: '-20%', opacity: 1, ease: 'power2.out'})
+            tl.to('.dock-module', {duration: 0.5, y: '-22%', opacity: 1, ease: 'power2.out'})
             .to('.game-board', {duration: 0.5, opacity: 1, ease: 'power2.out'}, '<')
         },
         playModal() {
@@ -50,14 +50,22 @@ export const animations = {
               .to('.game-board', {duration: 0.5, opacity: 1, ease: 'power2.out'})
         },
         playCheck() {
-            gsap.set('.checked', {scale: 1.5, opacity: 0}) 
+            gsap.set('.checked img', {opacity: 0}) 
+            gsap.set('.checked', {backgroundColor: 'rgba(134, 217, 243, 0)'}) 
             const tl = gsap.timeline({delay: 0.5})
-            tl.to('.checked', {duration: 1, scale: 1, opacity: 1, ease: 'power2.out'}) 
+            tl.to('.checked img', {duration: 1, width: '10vw', opacity: 1, ease: 'power2.out'})
+              .to('.checked', {duration: 1, backgroundColor: 'rgb(134, 217, 243, 0.4)', opacity: 1, ease: 'power2.out'}, '<')
+              .to('.checked img', {duration: 1, width: '5vw', right: 'calc(0% + 25px)', top: 'calc(-50% + 50px)',ease: 'power2'}, '> + 2.5')
+              .to('.checked', {duration: 1, backgroundColor: 'rgb(134, 217, 243, 0.3)', opacity: 1, ease: 'power2'}, '<')
         },
         playCheckLight() {
-            gsap.set('.checked', {scale: 1.5, opacity: 0}) 
+            gsap.set('.checked img', {opacity: 0}) 
+            gsap.set('.checked', {backgroundColor: 'rgba(134, 217, 243, 0)'}) 
             const tl = gsap.timeline({delay: 0.5})
-            tl.to('.checked', {duration: 1, scale: 1, opacity: 1, ease: 'power2.out'}) 
+            tl.to('.checked img', {duration: 1, width: '10vw', opacity: 1, ease: 'power2.out'})
+              .to('.checked', {duration: 1, backgroundColor: 'rgb(134, 217, 243, 0.4)', opacity: 1, ease: 'power2.out'}, '<')
+              .to('.checked img', {duration: 1, width: '5vw', right: 'calc(0% + 25px)', top: 'calc(-50% + 50px)',ease: 'power2'}, '> + 2.5')
+              .to('.checked', {duration: 1, backgroundColor: 'rgb(134, 217, 243, 0.3)', opacity: 1, ease: 'power2'}, '<')
               .to('.light-on', {duration: 1, opacity: 1, ease: 'power2.out'}, '<') 
         }
 

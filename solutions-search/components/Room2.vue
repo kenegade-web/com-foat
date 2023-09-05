@@ -10,7 +10,7 @@
             p(v-html='data[current].text')
         span(v-if='current === 2')
             h1(v-html='data[current].title')
-            span(v-if='complete[3]')
+            span(v-if='complete[7]')
                 p(v-html='data[current].text')
         span(v-if='current === 3')
             h1(v-html='data[current].title')
@@ -23,15 +23,18 @@
             h1(v-html='data[current].title')
             span(v-if='complete[3]')
                 p(v-html='data[current].text')
-        span(v-if='current === 8')
+        span(v-if='current === 9')
             h1(v-html='data[current].title')
             p(v-html='data[current].text')
-        span(v-if='current === 9')
+        span(v-if='current === 10')
+            h1(v-html='data[current].title')
+            p(v-html='data[current].text')
+        span(v-if='current === 13')
             h1(v-html='data[current].title')
             p(v-html='data[current].text')
     section
         .checked
-            img(src='img/over-complete.png')
+            img(src='img/icon-complete.svg')
         span.mini(v-if='current === 1')
             img(:src='`img/${data[current].image}`')
             MinisKiosk
@@ -56,19 +59,23 @@
         span(v-if='current === 7')
             img(:src='`img/${data[current].image}`')
         span(v-if='current === 8')
+            .video
+        span(v-if='current === 9')
             img(:src='`img/${data[current].image}`')
-        span.w-full(v-if='current === 9')
+        span(v-if='current === 10')
+            .video
+        span.w-full(v-if='current === 13')
             span.mini
                 MinisLaptop
             img(:src='`img/${data[current].image}`')
-        span(v-if='current === 10')
+        span(v-if='current === 11')
             span(v-if='note === 2')
                 img(:src='`img/${data[current].image}`')
             span(v-if='note === 4')
                 img(:src='`img/${data[current].image2}`')
             span(v-if='note === 6')
                 img(:src='`img/${data[current].image3}`')
-        span(v-if='current === 11')
+        span(v-if='current === 12')
             img(:src='`img/${data[current].image}`')
     footer
         span(v-if='current === 1')
@@ -77,7 +84,7 @@
             span(v-else)
                 p.info(v-html='data[current].game.copy')
         span(v-if='current === 2')
-            span(v-if='!complete[3]')
+            span(v-if='!complete[7]')
                 p(v-html='data[current].alt')
         span(v-if='current === 4')
             span(v-if='complete[3] && !mapIntro')
@@ -95,7 +102,9 @@
             p(v-html='data[current].text')
         span(v-if='current === 7')
             p(v-html='data[current].text')
-        span(v-if='current === 11')
+        span(v-if='current === 10')
+            p(v-show='videoWatched.includes(2)' @click='closeAfterVideo(2)') Skip Video
+        span(v-if='current === 12')
             p(v-html='data[current].text')
     .overlay(@click='closeModal')
 </template>
@@ -103,12 +112,67 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'taskData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'outro', 'carl', 'officeRight', 'wonKiosk', 'wonOffice', 'metaGameOpen', 'mapIntro', 'wonMap', 'note', 'dismissRound']) },
+    computed: { ...mapGetters({ data: 'taskData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'outro', 'carl', 'officeRight', 'wonKiosk', 'wonOffice', 'metaGameOpen', 'mapIntro', 'wonMap', 'note', 'dismissRound', 'videoWatched']) },
     mounted() {
         this.getSize()
+        if (this.modal && this.current === 8) {
+            const options = {
+                id: 859874139,
+                responsive: true,
+                autoplay: true,
+                width: 'auto'
+            }
+            const bg = document.querySelector('.video')
+            const player = new Vimeo.Player(bg, options)
+            player.setVolume('0.4')
+            player.getVideoId().then((id) => console.log(`player: ${id}`))
+            player.getVolume().then((vol) => console.log(`volume: ${vol}`))
+
+            player.on('ended', () => {
+                this.closeAfterVideo()
+                this.$store.commit('handleWatched', 1)
+            })
+
+        }
+        if (this.modal && this.current === 10) {
+            const options = {
+                id: 859874172,
+                responsive: true,
+                autoplay: true,
+                width: 'auto'
+            }
+            const bg = document.querySelector('.video')
+            const player = new Vimeo.Player(bg, options)
+            player.setVolume('0.4')
+            player.getVideoId().then((id) => console.log(`player: ${id}`))
+            player.getVolume().then((vol) => console.log(`volume: ${vol}`))
+            player.on('timeupdate', (time) => {
+                time.seconds >= 32 && !this.videoWatched.includes(2) && this.$store.commit('handleWatched', 2)
+            })
+            player.on('ended', () => {
+                this.closeAfterVideo()
+                this.$store.commit('handleWatched', 2)
+            })
+
+        }
     },
     methods: {
+        closeAfterVideo(val) {
+            this.dismissRound ? (this.$store.dispatch('endRound'),
+                setTimeout(() => {
+                    this.$store.commit('handleDismissRound', false)
+                    this.$store.dispatch('postScore')
+                }, 1000)) : (
+                // this.$store.commit('handleAnimate', 'check'),
+                val === 2 ? this.modal && this.$store.commit('handleModal') :
+                    setTimeout(() => {
+                        this.modal && this.$store.commit('handleModal')
+                    }, 2000)
+
+            )
+        },
         closeModal(e) {
+            console.log(e)
             if (e.srcElement.className === 'overlay' || e.srcElement.className === 'close') {
                 this.dismissRound ? (this.$store.dispatch('endRound'),
                     setTimeout(() => {
@@ -183,10 +247,19 @@ export default {
         img
             margin-top: 75px
         .checked
+            @include flex-center
             position: absolute
-            opacity: 0
+            width: 100%
+            height: 100%
             pointer-events: none
+            background-color: rgba(255,255,255,0)
             z-index: 2
+            img
+                width: 100%
+                height: 100%
+                margin-top: auto !important
+                position: absolute
+                opacity: 0
         .mini
             display: flex
             position: relative
@@ -204,6 +277,13 @@ export default {
             font-weight: 500
             color: $cb-primary
             background: white
+        .video
+            position: absolute
+            top: 0
+            left: 4%
+            width: 92%
+            border-radius: 2rem
+            overflow: hidden
     footer
         padding: 0.75rem 0.25rem 0.75rem 0.25rem
         flex-flow: column
@@ -252,15 +332,38 @@ export default {
                 margin-top: 0px
     &.current-8
         section
+            height: 70%
+            margin-bottom: -3%
+    &.current-9
+        section
             height: 55%
             img
                 margin-top: 0px
-    &.current-9
+    &.current-10
+        header 
+            h1
+                margin-bottom: 0.5rem
         section
-            height: 56%
-            img
-                margin-top: 60px
-    &.current-10, &.current-11
+            height: 72%
+            margin-top: 0.5rem
+            margin-bottom: -4%
+            .video
+                left: 7%
+                width: 86%
+        footer
+            span
+                display: flex
+                width: 86%
+                justify-content: flex-end
+                align-items: center
+                min-height: 22px
+            p
+                cursor: pointer
+                font-size: 0.9rem
+                font-weight: 400
+                text-decoration: underline
+                text-underline-offset: 0.15rem
+    &.current-11, &.current-12
         header
             margin-top: 10px
         section

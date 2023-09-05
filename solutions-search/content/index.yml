@@ -11,29 +11,30 @@ tasks:
     - Managed WiFi w/ Analytics
     - Cybersecurity
     - Data Networking
-    - Unified Communications
+    - Global Secure Networking Solutions
     - SD-WAN
 intro:
   room1:
     title:
     select1:
-      copy: Comcast Business is more than just fast internet — it’s all the innovative ways we power possibilities for businesses.<span style="display:block;height:10px"></span><strong>Solutions Search</strong> is easy to play. Just visit each location and find all the various Comcast Business Solutions. You can play as an individual or as a team.
+      copy: '<strong>Comcast Business</strong> is more than just fast internet — it’s all the innovative ways we power possibilities for businesses.<span style="display:block;height:12px"></span><strong>CB Knowledge Network</strong> is designed to help employees learn about CB solutions and to inspire expertise.<span style="display:block;height:12px"></span><strong>Escape Room: Solutions Explorer</strong> is easy to play. Just visit each location and find all the various Comcast Business Solutions. You can play as an individual or as a team.'
       copy2: Choose Your Experience
+      copy3: <strong style="color:white">The TOP 10 INDIVIDUALS AND TOP 10 TEAMS WILL WIN A PRIZE</strong>.<br>Play as many times as you like, but only 1 entry per team or individual will be counted.
       button: Individual player
       button2: Team Session
     select2:
       copy: Comcast Business solutions come in all sizes — mom and pop shops and cafes, medium-size offices, enterprise locations like hotels and campuses, and more.
-      copy2: Choose Your Location
+      copy2: Choose Your Experience
       button: Small to Midsize<br>Business
       button2: Upper Market/Enterprise<br>Business
     intro:
-      copy: <strong>THE SITUATION</strong><span style="display:block;height:10px"></span><br>The team at Sketch-Model-Build Graphic Design is out having lunch. While they’re away, double-check to make sure they have all the Comcast Business solutions they need to stay running.
+      copy: <strong>THE SITUATION</strong><span style="display:block;height:10px"></span><br>The team at Next-Day Designs is out having lunch. While they’re away, double-check to make sure they have all the Comcast Business solutions they need to stay running.
       copy2: Explore the room to find clues and solve the puzzles.<br>But remember, the clock is ticking.
       button: Enter the Office
   room2:
     title: Upper Market
     intro:
-      copy: <strong>THE SITUATION</strong><span style="display:block;height:10px"></span><br>Upmaren Resorts Worldwide is a luxury hotel chain with dozens of destinations around the world. They need secure, reliable solutions, especially during a busy event like they have this weekend.<span style="display:block;height:10px"></span>Explore the hotel to find clues and solve the puzzles in time.
+      copy: <strong>THE SITUATION</strong><span style="display:block;height:10px"></span><br>Universal Resorts International is a luxury hotel chain with dozens of destinations around the world. They need secure, reliable solutions, especially during a busy event like they have this weekend.<span style="display:block;height:10px"></span>Explore the hotel to find clues and solve the puzzles in time.
       copy2: "HINT: Some puzzles are in the back-of-house office.<br>Now, how might an employee get there?"
       button: Enter the Hotel
 
@@ -42,13 +43,13 @@ questions:
     - null
     - title: WiFi Pro
       image: task-1-1-image.jpg
-      text: The folks at Sketch-Model-Build have <strong>WiFi Pro</strong>, which gives them the option to have up to 4 separate WiFi networks, a great benefit for clients or visitors who need WiFi.<span style="display:block;height:10px"></span>
+      text: The folks at Next-Day Designs have <strong>WiFi Pro</strong>, which gives them the option to have up to 4 separate WiFi networks, a great benefit for clients or visitors who need WiFi.<span style="display:block;height:10px"></span>
       alt: Now that you have the WiFi password, you can access more items.
     - title: Unmatched Speed & Reliability
       alt: Looks like you need the WiFi password. Hm, where would someone write down the WiFi password, so it would be easy to find?
       image: task-1-2-image.jpg
       image2: task-1-2b-image.jpg
-      text: "The Sketch-Model-Build team is going to come back to a huge client request: Upload a full resolution CAD rendering ASAP. Lucky for them, they have Comcast Business Internet with speeds up to 2 Gigs."
+      text: "The Next-Day Designs team is going to come back to a huge client request: Upload a full resolution CAD rendering ASAP. Lucky for them, they have Comcast Business Internet with speeds up to 2 Gigs."
       game:
         copy: <strong>Click to match each speed tier to the correct number of devices that speed can support.</strong>
         options:
@@ -142,7 +143,7 @@ questions:
       response: Comcast Business Cybersecurity protects businesses from Botnet infections, DDoS, attacks, ransomware, malware, and more. <span style="display:block;height:10px"></span>
       response2: Incorrect<span style="display:block;height:10px"></span>Take your time and answer again … but not too much time. The clock is ticking.
     - title: X1 for Hospitality
-      alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring the Upmaren Resort. Find the kiosk.
+      alt: Find the the X1 Voice Remote.
       image: task-2-2-image.jpg
       text: X1 for Hospitality delivers the innovative X1 video platform — a just-like-home viewing experience for guests that streamlines management of video devices for staff and features the award-winning Voice Remote.
     - title: Managed WiFi with Analytics
@@ -165,7 +166,7 @@ questions:
       response2: You’re doing great. Don’t stop now.
     - title: Hotel Office
       image: task-2-5-game.jpg
-      alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring the Upmaren Resorts. Find the kiosk.
+      alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring the Universal Resorts. Find the kiosk.
       text: Enter the office to search for more Comcast Business Solutions.
       button: Enter The Office
       response: ALL THAT DATA & MORE<span style="display:block;height:10px"></span>Comcast Business reliably handles all that data, plus a lot more, including network traffic from thousands of guests.
@@ -176,9 +177,21 @@ questions:
     - title: Pillow
       image: task-2-7-image.jpg
       text: Sure, pillows are soft, but that's not the kind of Software-Defined Wide Area Network that's protected by Comcast Business.
+    - title: X1 for Hospitality
+      image: task-2-8-image.jpg
+      text: Video 1 Copy
     - title: Unified Communications
       image: task-2-8-image.jpg
       text: Today’s hotels require coordination between teams communicating via email, text, instant message, or voice. Comcast Business UCaaS solutions enhance collaboration and productivity at all touchpoints.
+    - title: Global Secure Newtork
+      text: Comcast Business is preparing companies for what's next with solutions that provide security, application performance, and control across a wide variety of businesses.
+    - title: Postit Notes
+      image: task-2-10a-image.jpg
+      image2: task-2-10b-image.jpg
+      image3: task-2-10d-image.jpg
+    - title: Table Tent
+      image: task-2-11-image.jpg
+      text: Comcast Business provides reliable WiFi for guests and staff — plus advanced cybersecurity solutions and customer support 24/7.
     - title: "SD-WAN"
       title2: 'SD-WAN<br><span style="font-size: 75%">(Software Defined — Wide Area Networking)</span>'
       image: task-2-9-image.jpg
@@ -191,37 +204,30 @@ questions:
           - C. 50 Gbps
           - D. 100 Gbps
       response: 100% RIGHT<span style="display:block;height:10px"></span>You got it. Now keep it up.
-    - title: Postit Notes
-      image: task-2-10a-image.jpg
-      image2: task-2-10b-image.jpg
-      image3: task-2-10d-image.jpg
-    - title: Table Tent
-      image: task-2-11-image.jpg
-      text: Comcast Business provides reliable WiFi for guests and staff — plus advanced cybersecurity solutions and customer support 24/7.
 results:
   room1:
     win:
-      title: Stellar Sleuthing!
-      copy: You found all the solutions at Sketch-Model-Build graphic design. But that’s not everything. You can explore even more small business solutions at <a href='https://business.comcast.com' target="_blank">business.comcast.com</a>.<span style="display:block;height:10px"></span>Now visit our other location — Upmaren Resorts Worldwide Hotel or see how your time compares to other players on the Solutions Search leaderboard.
+      title: Stellar Stellar Work!
+      copy: You found all the solutions at Next-Day Designs. But that’s not everything. You can explore even more small business solutions at <a href='https://business.comcast.com' target="_blank">business.comcast.com</a>.<span style="display:block;height:10px"></span>Now visit our other location — Universal Resorts International Hotel or see how your time compares to other players on the Solutions Search leaderboard.
       button: GO TO Upper Market/Enterprise<br>Business
       button2: VISIT THE SOLUTIONS<br>SEARCH LEADERBOARD
     lose:
       title: You Ran Out of Time!
-      copy: Good try, but you didn’t find ALL the solutions in time. Visit <a href='https://business.comcast.com' target="_blank">business.comcast.com</a> to brush up on your CB knowledge. Then play again to see if you can discover all 6 solutions at Sketch-Model-Build.<span style="display:block;height:10px"></span>You can also visit our other location –  Upmaren Resorts Worldwide Hotel to explore Mid-Market and Enterprise level business solutions.
+      copy: Good try, but you didn’t find ALL the solutions in time. Visit <a href='https://business.comcast.com' target="_blank">business.comcast.com</a> to brush up on your CB knowledge. Then play again to see if you can discover all 6 solutions at Next-Day Designs.<span style="display:block;height:10px"></span>You can also visit our other location –  Universal Resorts International Hotel to explore Mid-Market and Enterprise level business solutions.
       button: PLAY AGAIN
       button2: GO TO Upper Market/Enterprise<br>Business
   room2:
     win:
       title: ENTERPRISING ACHIEVEMENT!
-      copy: You found all the solutions at the Upmaren Resort. But there’s a lot more to Comcast business. Find out even more at <a href='https://business.comcast.com/enterprise' target="_blank">business.comcast.com/enterprise</a>.<span style="display:block;height:10px"></span>If you haven’t yet, be sure to visit our other location — Sketch-Model-Build Graphic Design — or see how your time compares to other players on the Solutions Search leaderboard.
+      copy: You found all the solutions at the Upmaren Resort. But there’s a lot more to Comcast business. Find out even more at <a href='https://business.comcast.com/enterprise' target="_blank">business.comcast.com/enterprise</a>.<span style="display:block;height:10px"></span>If you haven’t yet, be sure to visit our other location — Next-Day Designs — or see how your time compares to other players on the Solutions Search leaderboard.
       button: GO TO Small to Midsize<br>Business
       button2: VISIT THE SOLUTIONS<br>SEARCH LEADERBOARD
     lose:
       title: You Ran Out of Time!
-      copy: Comcast Business provides a lot of solutions, and it looks like you didn’t find them all in time. Visit <a href='https://business.comcast.com/enterprise' target="_blank">business.comcast.com/enterprise</a> to brush up on your CB knowledge. Then play again to see if you can discover all 6 solutions at the Upmaren Resort.<span style="display:block;height:10px"></span>You can also visit our other location – Sketch-Model-Build Graphic Design to explore Small to Medium size business solutions.
+      copy: Comcast Business provides a lot of solutions, and it looks like you didn’t find them all in time. Visit <a href='https://business.comcast.com/enterprise' target="_blank">business.comcast.com/enterprise</a> to brush up on your CB knowledge. Then play again to see if you can discover all 6 solutions at the Upmaren Resort.<span style="display:block;height:10px"></span>You can also visit our other location – Next-Day Designs to explore Small to Medium size business solutions.
       button: PLAY AGAIN
       button2: GO TO Small to Midsize<br>Business
   finish:
     title: You're a Business Expert
-    copy: But there’s a lot more to Comcast business. Find out even more at <a href='https://business.comcast.com/enterprise' target="_blank">business.comcast.com/enterprise</a>.
+    copy: "But there’s a lot more to Comcast business. Find out even more at ComcastNow or mySource. SEARCH: <a href='https://comcastcorp.sharepoint.com/sites/cn-comcastbusiness/SitePages/Comcast-Business-Knowledge-Network.aspx?web=1' target='_blank'>business.comcast.com/enterprise</a>."
     button: VISIT THE SOLUTIONS<br>SEARCH LEADERBOARD

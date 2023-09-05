@@ -87,7 +87,7 @@ export default {
             bottom: 0
             width: 100%
             height: 100px
-            z-index: 1
+            z-index: 3
             img
                 max-height: 68px
 </style>

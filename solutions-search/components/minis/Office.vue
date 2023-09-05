@@ -19,6 +19,22 @@ export default {
         this.handleItemClick()
         this.$store.commit('preloadImages',
             ['bg-room-3-backdrop.jpg'])
+        if (this.modal && this.current === 8) {
+            const options = {
+                id: 859874172,
+                responsive: true,
+                autoplay: true,
+                width: 'auto'
+            }
+            const bg = document.querySelector('.video')
+            const player = new Vimeo.Player(bg, options)
+            player.setVolume('0.4')
+            player.getVideoId().then((id) => console.log(`player: ${id}`))
+            player.getVolume().then((vol) => console.log(`volume: ${vol}`))
+
+            player.on('ended', () => this.closeAfterVideo())
+
+        }
     },
     watch: {
         wonOffice(val) {
@@ -28,16 +44,12 @@ export default {
 
     methods: {
         handleItemClick() {
-            const all = ['cell', 'laptop', 'note', 'tent']
+            const all = ['cell', 'laptop', 'note', 'tent', 'monitor']
 
             all.forEach((item, id) => {
                 this.$el.querySelector(`#${item}`).addEventListener('click', () => {
-                    item === 'laptop' && (
+                    item === 'monitor' && (
                         this.$store.commit('handleMetaGame')
-                    )
-                    item === 'cell' && (
-                        this.$store.commit('handleOffice', 1),
-                        this.$store.commit('handleComplete', 1)
                     )
                 })
 

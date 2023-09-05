@@ -89,7 +89,7 @@ export default {
                     console.log(id + 1)
                     console.log(item)
                     this.room === 2 && this.isOffice
-                        ? this.$store.commit('handleCurrent', id + 8)
+                        ? this.$store.commit('handleCurrent', id + 9)
                         : this.$store.commit('handleCurrent', id + 1)
 
 
@@ -172,7 +172,7 @@ export default {
 <style lang='sass' scoped>
 .game-module
     @include flex-center-fill
-    z-index: 1
+    z-index: 3
     .game-board
         @include flex-center
         position: relative

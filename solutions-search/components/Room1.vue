@@ -25,7 +25,7 @@
             p(v-html='data[current].text')
     section
         .checked
-            img(src='img/over-complete.png')
+            img(src='img/icon-complete.svg')
         span(v-if='current === 2')
             span.mini(v-if='complete[1]')
                 img(:src='`img/${data[current].image}`')
@@ -184,12 +184,19 @@ export default {
                 position: absolute
                 opacity: 0
         .checked
+            @include flex-center
             position: absolute
-            opacity: 0
+            width: 100%
+            height: 100%
             pointer-events: none
+            background-color: rgba(255,255,255,0)
             z-index: 2
             img
-                margin-top: -5% !important
+                width: 100%
+                height: 100%
+                margin-top: auto !important
+                position: absolute
+                opacity: 0
         .mini
             display: flex
             position: relative
