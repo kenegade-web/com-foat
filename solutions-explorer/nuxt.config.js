@@ -3,7 +3,7 @@ export default {
     target: "static",
 
     head: {
-        title: "Solutions Search",
+        title: "Solutions Explorer",
         htmlAttrs: {
             lang: "en",
         },
@@ -83,7 +83,7 @@ export default {
         },
     },
     router: {
-        base: process.env.NODE_ENV === "production" ? "/solutions-search/game" : "/",
+        base: process.env.NODE_ENV === "production" ? "/solutions-explorer/game" : "/",
     },
     generate: {
         dir: "game",
