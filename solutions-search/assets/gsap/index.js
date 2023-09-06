@@ -67,6 +67,11 @@ export const animations = {
               .to('.checked img', {duration: 1, width: '5vw', right: 'calc(0% + 25px)', top: 'calc(-50% + 50px)',ease: 'power2'}, '> + 2.5')
               .to('.checked', {duration: 1, backgroundColor: 'rgb(134, 217, 243, 0.3)', opacity: 1, ease: 'power2'}, '<')
               .to('.light-on', {duration: 1, opacity: 1, ease: 'power2.out'}, '<') 
+        },
+        playWall() {
+            console.log('gsap')
+            const tl = gsap.timeline({delay: 0.25})
+            tl.to('#image.bg-office .bg-on', {duration: 1, opacity: 1, ease: 'power2'})
         }
 
         // playIntro() {

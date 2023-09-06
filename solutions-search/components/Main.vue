@@ -60,6 +60,12 @@ export default {
                     this.playOffice()
                 })
             }
+            if (val === 'wall') {
+                console.log('main')
+                this.$nextTick(() => {
+                    this.playWall()
+                })
+            }
             setTimeout(() => this.$store.commit('handleAnimate', ''), 1000)
         }
     }

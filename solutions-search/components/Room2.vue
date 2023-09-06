@@ -158,6 +158,8 @@ export default {
     },
     methods: {
         closeAfterVideo(val) {
+            this.$store.commit('handleAnimate', 'wall')
+            console.log('animate')
             this.dismissRound ? (this.$store.dispatch('endRound'),
                 setTimeout(() => {
                     this.$store.commit('handleDismissRound', false)
