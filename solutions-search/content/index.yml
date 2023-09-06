@@ -17,14 +17,14 @@ intro:
   room1:
     title:
     select1:
-      copy: '<strong>Comcast Business</strong> is more than just fast internet — it’s all the innovative ways we power possibilities for businesses.<span style="display:block;height:12px"></span><strong>CB Knowledge Network</strong> is designed to help employees learn about CB solutions and to inspire expertise.<span style="display:block;height:12px"></span><strong>Escape Room: Solutions Explorer</strong> is easy to play. Just visit each location and find all the various Comcast Business Solutions. You can play as an individual or as a team.'
+      copy: '<strong>Comcast Business</strong> is more than just fast internet — it’s all the innovative ways we power possibilities for businesses. <span style="display:block;height:12px"></span><strong>Escape Room: Solutions Explorer</strong> is easy to play. Just visit each location and find all the various Comcast Business Solutions. You can play as an individual or as a team. <span style="display:block;height:12px"></span><strong>CB Knowledge Network</strong> is designed to help employees learn about CB solutions and to inspire expertise.'
       copy2: Choose Your Experience
       copy3: <strong style="color:white">The TOP 10 INDIVIDUALS AND TOP 10 TEAMS WILL WIN A PRIZE</strong>.<br>Play as many times as you like, but only 1 entry per team or individual will be counted.
       button: Individual player
       button2: Team Session
     select2:
       copy: Comcast Business solutions come in all sizes — mom and pop shops and cafes, medium-size offices, enterprise locations like hotels and campuses, and more.
-      copy2: Choose Your Gameplay Mode
+      copy2: Choose Your Experience
       button: Small to Midsize<br>Business
       button2: Upper Market/Enterprise<br>Business
     intro:
@@ -208,7 +208,7 @@ results:
   room1:
     win:
       title: Stellar Work!
-      copy: You found all the solutions at Next-Day Designs. But that’s not everything. You can explore even more small business solutions at <a href='https://business.comcast.com' target="_blank">business.comcast.com</a>.<span style="display:block;height:10px"></span>Now visit our other location — Universal Resorts International Hotel or see how your time compares to other players on the Solutions Search leaderboard.
+      copy: You found all the solutions at Next-Day Designs. But that’s not everything. You can explore even more small business solutions at <a href='https://business.comcast.com' target="_blank">business.comcast.com</a>.<span style="display:block;height:10px"></span>Now visit our other location — Universal Resorts International - or see how your time compares to other players on the leaderboard.
       button: GO TO Upper Market/Enterprise<br>Business
       button2: VISIT THE SOLUTIONS<br>EXPLORER LEADERBOARD
     lose:
@@ -218,10 +218,10 @@ results:
       button2: GO TO Upper Market/Enterprise<br>Business
   room2:
     win:
-      title: ENTERPRISING ACHIEVEMENT!
-      copy: You found all the solutions at Universal Resorts International. But there’s a lot more to Comcast business. Find out even more at <a href='https://business.comcast.com/enterprise' target="_blank">business.comcast.com/enterprise</a>.<span style="display:block;height:10px"></span>If you haven’t yet, be sure to visit our other location — Next-Day Designs — or see how your time compares to other players on the Solutions Search leaderboard.
+      title: Enterprising Achievement!
+      copy: You found all the solutions at Universal Resorts International. But there’s a lot more to Comcast business. Find out even more at <a href='https://business.comcast.com/enterprise' target="_blank">business.comcast.com/enterprise</a>.<span style="display:block;height:10px"></span>If you haven’t yet, be sure to visit our other location — Next-Day Designs — or see how your time compares to other players on the leaderboard.
       button: GO TO Small to Midsize<br>Business
-      button2: VISIT THE SOLUTIONS<br>SEARCH LEADERBOARD
+      button2: VISIT THE SOLUTIONS<br>EXPLORER LEADERBOARD
     lose:
       title: You Ran Out of Time!
       copy: Comcast Business provides a lot of solutions, and it looks like you didn’t find them all in time. Visit <a href='https://business.comcast.com/enterprise' target="_blank">business.comcast.com/enterprise</a> to brush up on your CB knowledge. Then play again to see if you can discover all 6 solutions at Universal Resorts International.<span style="display:block;height:10px"></span>You can also visit our other location – Next-Day Designs to explore Small to Medium size business solutions.
@@ -229,5 +229,5 @@ results:
       button2: GO TO Small to Midsize<br>Business
   finish:
     title: You're a Business Expert
-    copy: "But there’s a lot more to Comcast business. Find out even more at ComcastNow or mySource. SEARCH: <a href='https://comcastcorp.sharepoint.com/sites/cn-comcastbusiness/SitePages/Comcast-Business-Knowledge-Network.aspx?web=1' target='_blank'>business.comcast.com/enterprise</a>."
-    button: VISIT THE SOLUTIONS<br>SEARCH LEADERBOARD
+    copy: "But there’s a lot more to Comcast business. Find out even more at ComcastNow or mySource. SEARCH: <a href='https://comcastcorp.sharepoint.com/sites/cn-comcastbusiness/SitePages/Comcast-Business-Knowledge-Network.aspx?web=1' target='_blank'>CB Knowledge Network</a>."
+    button: VISIT THE SOLUTIONS<br>EXPLORER LEADERBOARD

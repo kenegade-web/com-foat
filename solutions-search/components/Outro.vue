@@ -3,7 +3,7 @@
     header
         span(@click='handleExit')
             h3 Comcast Business
-            h2 Escape Room: Solutions Explorer
+            h2 <strong>Escape Room:</strong> <br class="br">Solutions Explorer
     section
         span(v-if='result === "win" && combo == false')
             h3(v-html='data.win.title')
@@ -71,14 +71,20 @@ export default {
         padding: 0 2.5%
         h3
             font-family: XReg, sans-serif
-            font-size: 2.2rem
+            font-size: 2.15rem
+            line-height: 1.05
+            margin-bottom: -0.15rem
             color: $cb-secondary
         h2, h1
             font-size: 2.2rem
             line-height: 1.05
             font-weight: 600
+        h2
+            strong
+                font-weight: 500
         span
             text-align: left
+            margin-top: -1%
             cursor: pointer
             opacity: 1
             transition: opacity 0.35s ease
@@ -125,4 +131,6 @@ export default {
         width: 90% !important
         height: 80% !important
         padding-bottom: 1rem
+        .br
+            display: none
 </style>

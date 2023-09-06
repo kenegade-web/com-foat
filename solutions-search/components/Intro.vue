@@ -3,7 +3,7 @@
     header(:class='{form}')
         span(@click='handleExit')
             h3 Comcast Business
-            h2 Escape Room: Solutions Explorer
+            h2 <strong>Escape Room:</strong> <br class="br">Solutions Explorer
         .lb-link(v-if='intro' @click='goLeader' v-html='"View Leaderboard"')
     section
         ModulesFormWrap(v-if='form')
@@ -128,18 +128,24 @@ export default {
         height: 15%
         h3
             font-family: XReg, sans-serif
-            font-size: 2.2rem
+            font-size: 2.15rem
+            line-height: 1.05
+            margin-bottom: -0.15rem
             color: $cb-secondary
         h2, h1
-            font-size: 2.2rem
+            font-size: 2.15rem
             line-height: 1.05
-            font-weight: 600
+            font-weight: 700
+        h2
+            strong
+                font-weight: 500
         &.form
           justify-content: flex-start
           margin-top: -3.2rem
           margin-bottom: 2rem
         span
             text-align: left
+            margin-top: -1%
             cursor: pointer
             opacity: 1
             transition: opacity 0.35s ease
@@ -213,4 +219,6 @@ export default {
         width: 90% !important
         height: 80% !important
         padding-bottom: 1rem
+        .br
+            display: none
 </style>

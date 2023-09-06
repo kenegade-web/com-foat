@@ -4,7 +4,7 @@
         header
             span(@click='handleExit')
                 h3 Comcast Business
-                h2 Escape Room: Solutions Explorer
+                h2 <strong>Escape Room:</strong> Solutions Explorer
         .buttons.flex.mb-4(class="w-3/4")
             button.secondary(@click="setLeaderVersion('singleResults')" :class="{'active': leaderVersion == 'singleResults'}") Individuals
             button.secondary(@click="setLeaderVersion('groupResults')" :class="{'active': leaderVersion == 'groupResults'}") Teams
@@ -24,7 +24,7 @@
                         .title Team Name
                         span(v-for='el in this.filterData') {{ el.team_name }}
                     .cb-time
-                        .title(@click="sortLeaderboard('time_1_raw')" :class="{'active': sortMetric == 'time_1_raw'}") Next Day Designs
+                        .title(@click="sortLeaderboard('time_1_raw')" :class="{'active': sortMetric == 'time_1_raw'}") Next-Day Designs
                         span(v-for='el in this.filterData') {{ el.time_1 != null ? el.time_1 : '--' }}
                     .cb-time
                         .title(@click="sortLeaderboard('time_2_raw')" :class="{'active': sortMetric == 'time_2_raw'}") Universal Resorts International
@@ -164,12 +164,16 @@ export default {
             padding: 1rem 2.5%
             h3
                 font-family: XReg, sans-serif
+                line-height: 1
                 font-size: 2.2rem
                 color: $cb-secondary
             h2, h1
                 font-size: 2.2rem
                 line-height: 1.05
                 font-weight: 600
+            h2
+                strong
+                    font-weight: 500
             span
                 text-align: left
                 cursor: pointer
