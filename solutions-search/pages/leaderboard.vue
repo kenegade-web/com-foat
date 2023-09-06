@@ -2,10 +2,9 @@
 .leaderboard-page
     .modal
         header
-            .logo(@click='handleExit')
+            span(@click='handleExit')
                 h3 Comcast Business
-                h1 Solutions Search
-
+                h2 Escape Room: Solutions Explorer
         .buttons.flex.mb-4(class="w-3/4")
             button.secondary(@click="setLeaderVersion('singleResults')" :class="{'active': leaderVersion == 'singleResults'}") Individuals
             button.secondary(@click="setLeaderVersion('groupResults')" :class="{'active': leaderVersion == 'groupResults'}") Teams
@@ -163,26 +162,21 @@ export default {
         header
             justify-content: space-between
             padding: 1rem 2.5%
-            .logo
-                display: flex
-                flex-flow: column
-                align-items: flex-start
-                justify-content: flex-end
-                width: 45%
-                height: 100%
+            h3
+                font-family: XReg, sans-serif
+                font-size: 2.2rem
+                color: $cb-secondary
+            h2, h1
+                font-size: 2.2rem
+                line-height: 1.05
+                font-weight: 600
+            span
+                text-align: left
                 cursor: pointer
                 opacity: 1
                 transition: opacity 0.35s ease
                 &:hover
                     opacity: 0.78
-                h3
-                    font-family: XReg, sans-serif
-                    font-size: 2.25rem
-                    color: $cb-secondary
-                    margin-bottom: -0.15rem
-                h1
-                    font-size: 2.25rem
-                    font-weight: 700
             .title
                 display: flex
                 flex-flow: column

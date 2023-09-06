@@ -24,7 +24,7 @@ intro:
       button2: Team Session
     select2:
       copy: Comcast Business solutions come in all sizes — mom and pop shops and cafes, medium-size offices, enterprise locations like hotels and campuses, and more.
-      copy2: Choose Your Experience
+      copy2: Choose Your Gameplay Mode
       button: Small to Midsize<br>Business
       button2: Upper Market/Enterprise<br>Business
     intro:
@@ -147,11 +147,11 @@ questions:
       image: task-2-2-image.jpg
       text: X1 for Hospitality delivers the innovative X1 video platform — a just-like-home viewing experience for guests that streamlines management of video devices for staff and features the award-winning Voice Remote.
     - title: Managed WiFi with Analytics
-      alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring the Upmaren Resort. Find the kiosk.
+      alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring Universal Resorts International. Find the kiosk.
       image: task-2-3-image.jpg
-      text: Hotel guests expect seamless connectivity, and this weekend the Upmaren Resort will welcome hundreds of high schoolers. With Comcast Business, they know their WiFi will be up to the challenge.
+      text: Hotel guests expect seamless connectivity, and this weekend Universal Resorts International will welcome hundreds of high schoolers. With Comcast Business, they know their WiFi will be up to the challenge.
     - title: Data Networking
-      alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring the Upmaren Resort. Find the kiosk.
+      alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring Universal Resorts International. Find the kiosk.
       copy: Networking means more than just connecting to the internet.
       image: task-2-4a-image.jpg
       text: Everything from scheduling housekeeping to automatically turning on lights to adjusting digital displays is done electronically. Hotels need a fast, reliable, secure network to handle that level of data.
@@ -166,7 +166,7 @@ questions:
       response2: You’re doing great. Don’t stop now.
     - title: Hotel Office
       image: task-2-5-game.jpg
-      alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring the Universal Resorts. Find the kiosk.
+      alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring Universal Resorts International. Find the kiosk.
       text: Enter the office to search for more Comcast Business Solutions.
       button: Enter The Office
       response: ALL THAT DATA & MORE<span style="display:block;height:10px"></span>Comcast Business reliably handles all that data, plus a lot more, including network traffic from thousands of guests.
@@ -183,7 +183,7 @@ questions:
     - title: Unified Communications
       image: task-2-8-image.jpg
       text: Today’s hotels require coordination between teams communicating via email, text, instant message, or voice. Comcast Business UCaaS solutions enhance collaboration and productivity at all touchpoints.
-    - title: Global Secure Newtork
+    - title: Global Secure Networking Solutions
       text: Comcast Business is preparing companies for what's next with solutions that provide security, application performance, and control across a wide variety of businesses.
     - title: Postit Notes
       image: task-2-10a-image.jpg
@@ -219,12 +219,12 @@ results:
   room2:
     win:
       title: ENTERPRISING ACHIEVEMENT!
-      copy: You found all the solutions at the Upmaren Resort. But there’s a lot more to Comcast business. Find out even more at <a href='https://business.comcast.com/enterprise' target="_blank">business.comcast.com/enterprise</a>.<span style="display:block;height:10px"></span>If you haven’t yet, be sure to visit our other location — Next-Day Designs — or see how your time compares to other players on the Solutions Search leaderboard.
+      copy: You found all the solutions at Universal Resorts International. But there’s a lot more to Comcast business. Find out even more at <a href='https://business.comcast.com/enterprise' target="_blank">business.comcast.com/enterprise</a>.<span style="display:block;height:10px"></span>If you haven’t yet, be sure to visit our other location — Next-Day Designs — or see how your time compares to other players on the Solutions Search leaderboard.
       button: GO TO Small to Midsize<br>Business
       button2: VISIT THE SOLUTIONS<br>SEARCH LEADERBOARD
     lose:
       title: You Ran Out of Time!
-      copy: Comcast Business provides a lot of solutions, and it looks like you didn’t find them all in time. Visit <a href='https://business.comcast.com/enterprise' target="_blank">business.comcast.com/enterprise</a> to brush up on your CB knowledge. Then play again to see if you can discover all 6 solutions at the Upmaren Resort.<span style="display:block;height:10px"></span>You can also visit our other location – Next-Day Designs to explore Small to Medium size business solutions.
+      copy: Comcast Business provides a lot of solutions, and it looks like you didn’t find them all in time. Visit <a href='https://business.comcast.com/enterprise' target="_blank">business.comcast.com/enterprise</a> to brush up on your CB knowledge. Then play again to see if you can discover all 6 solutions at Universal Resorts International.<span style="display:block;height:10px"></span>You can also visit our other location – Next-Day Designs to explore Small to Medium size business solutions.
       button: PLAY AGAIN
       button2: GO TO Small to Midsize<br>Business
   finish:

@@ -52,9 +52,9 @@ export default {
     return {
       errors: [],
       formData: {
-        team_name: 'test@test.com',
-        display_name: 'test@test.com',
-        email: 'test@test.com'
+        team_name: '',
+        display_name: '',
+        email: ''
       },
       isConfirm: false
     }
