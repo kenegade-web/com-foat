@@ -16,7 +16,7 @@ export default {
         ],
         link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
         script: [
-            { src: '/player.js'}
+            { type: "text/javascript", src: process.env.NODE_ENV === 'production' ? './player.js' : '/player.js' }
         ]
     },
 
