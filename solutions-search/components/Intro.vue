@@ -180,6 +180,8 @@ export default {
             text-align: center
             border: 2px solid
             border-radius: 16px
+            box-shadow: 0 0 10px rgb(134 217 243 / 100%)
+            text-shadow: 0 0 5px rgb(134 217 243 / 50%)
             strong
                 color: white
         p
