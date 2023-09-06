@@ -304,7 +304,7 @@ export const mutations = {
             state.current === 4 && val === 'correct' && (state.complete[4] = 1)
             state.current === 5 && state.complete[1] && (state.complete[5] = 1, state.animate = 'check')
             state.current === 6 && (state.complete[6] = 1, state.animate = 'checkLight')
-            state.current === 7 && (state.complete[7] = 1, state.animate = 'check')
+            state.current === 7 && (state.complete[7] = 1)
             state.current === 9 && state.carl < 6 && state.modal && state.carl++
             state.complete.length === 8 && state.complete.reduceRight((a, b) => a + b) === 7 && setTimeout(() => {
                 this.commit('handleDismissRound', true)
