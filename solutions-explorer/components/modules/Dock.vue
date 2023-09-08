@@ -93,7 +93,7 @@ export default {
     font-size: 1.65rem
     border-top: 4px solid $cb-black
     box-shadow: 0 -10px 100px rgb(0 0 0 / 20%)
-    z-index: 200
+    z-index: 190
     max-width: 94%
     &:before
         content: 'Solutions Tracker'
@@ -111,6 +111,7 @@ export default {
         top: 1vh
         left: 2px
         height: 10px
+        z-index: 180
     .timer
         @include flex-center
         @include x-font-bold

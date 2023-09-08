@@ -172,7 +172,7 @@ export default {
 <style lang='sass' scoped>
 .game-module
     @include flex-center-fill
-    z-index: 3
+    z-index: 20
     .game-board
         @include flex-center
         position: relative
@@ -230,7 +230,6 @@ export default {
         width: 90%
         max-width: 1080px
         max-height: 750px
-        z-index: 1
         #border
             stroke: $cb-black
             stroke-width: 12px

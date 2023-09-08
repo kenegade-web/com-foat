@@ -22,13 +22,10 @@ export default {
 <style lang='sass' scoped>
 .background-module
     @include flex-center-absolute
-    background-color: #e9e6f3
-    z-index: 1
     img
         position: absolute
         object-fit: cover
         width: 100%
         height: 100%
         top: 0
-        z-index: 2
 </style>

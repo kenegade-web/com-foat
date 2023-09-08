@@ -1,9 +1,9 @@
 <template lang='pug'>
 .main-screen(:class='view')
     section
-        Game(v-if='view === "game"')
         Intro(v-if='intro')
         Outro(v-if='outro')
+        Game(v-if='view === "game"')
     footer
         ModulesDock
         .logo
@@ -78,6 +78,7 @@ export default {
     @include x-font
     flex-flow: column
     color: $cb-black
+    background-color: $cb-primary
     overflow: hidden
     user-select: none
     header, section, footer
@@ -87,6 +88,7 @@ export default {
     footer
         bottom: 0
         height: auto
+        z-index: 200
         .logo
             @include flex-center-absolute
             @include gradient
