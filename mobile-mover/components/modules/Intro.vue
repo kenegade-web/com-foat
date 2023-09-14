@@ -6,8 +6,8 @@
         section.flex-col
             img#mtm.mtm.pb-5(src="img/mm-logo.svg" @click='handlePreview')
             p(v-if='gameLive').text-3xl.my-3 Comcast employees can now save big with Xfinity Mobile.<br/>Plus, play this latest Xfinity Mobile game for a chance to win a great prize!
-            p(v-else-if='isYammer && !gameLive' class="lg:w-3/4 text-4xl mt-12 leading-normal") Get ready to <i>'MOVE'</i> on September 4th and play for your chance to win a great prize!
-            p(v-else class="lg:w-3/4 text-4xl mt-12 leading-normal") Come back on September 14th and play for your next chance to win a great prize!
+            p(v-else-if='isYammer && !gameLive' class="lg:w-3/4 text-4xl mt-12 leading-normal") Get ready to <i>'MOVE'</i> soon and play for your chance to win a great prize!
+            p(v-else class="lg:w-3/4 text-4xl mt-12 leading-normal") Come back soon and play for your next chance to win a great prize!
         footer
             button.primary(@click='handleView' v-if='gameLive') {{data.button}}
         .accents.absolute.left
