@@ -10,7 +10,7 @@
         p(v-if='intro === 1 && !form' v-html='data.select1.copy')
         p(v-if='intro === 2' v-html='data.select2.copy')
         p(v-if='intro === 3' v-html='data.intro.copy')
-    footer(v-if='!form') 
+    footer(v-if='!form')
         h3(v-if='intro === 1' v-html='data.select1.copy3')
         p(v-if='intro === 2' v-html='data.select2.copy2')
         p(v-if='intro === 3' v-html='data.intro.copy2')
@@ -217,8 +217,8 @@ export default {
 @media (max-height: 650px)
     .intro-module
         width: 90% !important
-        height: 80% !important
-        padding-bottom: 1rem
+        height: 85% !important
+        padding-bottom: .5rem
         .br
             display: none
 </style>

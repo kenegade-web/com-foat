@@ -98,4 +98,9 @@ export default {
             z-index: 3
             img
                 max-height: 68px
+@media (max-height: 650px)
+    .main-screen
+      footer
+        .logo
+          height: 75px
 </style>
