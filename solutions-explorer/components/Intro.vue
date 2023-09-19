@@ -126,6 +126,7 @@ export default {
         justify-content: flex-start
         padding: 0 2.5%
         height: 15%
+        z-index: 115
         h3
             font-family: XReg, sans-serif
             font-size: 2.15rem
