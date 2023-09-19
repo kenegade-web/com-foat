@@ -1,7 +1,7 @@
 <template lang='pug'>
 div(:class="{'mt-0': this.isConfirm}")
   .confirmation.flex.flex-col(v-if="(this.isConfirm)")
-    h2.text-3xl.text-center.font-bold.mb-4 Team {{this.formData.team_name}} is All Set?
+    h2.text-3xl.text-center.font-bold.mb-4 Is team {{this.formData.team_name}}  all set?
     ul.text-center.mb-12.flex.flex-wrap
       li.font-normal.text-xl.border(v-for="member in teamMembers" class="w-1/3") {{ member.display_name }}
     .flex.flex-col
