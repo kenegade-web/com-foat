@@ -103,7 +103,7 @@
         span(v-if='current === 7')
             p(v-html='data[current].text')
         span(v-if='current === 10')
-            p(v-show='videoWatched.includes(2)' @click='closeAfterVideo(2)') Skip Video
+            p(v-show='videoWatched.includes(2)' @click='closeAfterVideo()') Skip Video
         span(v-if='current === 12')
             p(v-html='data[current].text')
     .overlay(@click='closeModal')
@@ -129,8 +129,8 @@ export default {
             player.getVolume().then((vol) => console.log(`volume: ${vol}`))
 
             player.on('ended', () => {
-                this.closeAfterVideo()
                 this.$store.commit('handleWatched', 1)
+                this.closeAfterVideo()
             })
 
         }
@@ -157,24 +157,15 @@ export default {
         }
     },
     methods: {
-        closeAfterVideo(val) {
+        closeAfterVideo() {
             this.$store.commit('handleAnimate', 'wall')
-            console.log('animate')
             this.dismissRound ? (this.$store.dispatch('endRound'),
                 setTimeout(() => {
                     this.$store.commit('handleDismissRound', false)
                     this.$store.dispatch('postScore')
-                }, 1000)) : (
-                // this.$store.commit('handleAnimate', 'check'),
-                val === 2 ? this.modal && this.$store.commit('handleModal') :
-                    setTimeout(() => {
-                        this.modal && this.$store.commit('handleModal')
-                    }, 2000)
-
-            )
+                }, 1000)) : this.modal && this.$store.commit('handleModal')
         },
         closeModal(e) {
-            console.log(e)
             if (e.srcElement.className === 'overlay' || e.srcElement.className === 'close') {
                 this.dismissRound ? (this.$store.dispatch('endRound'),
                     setTimeout(() => {
