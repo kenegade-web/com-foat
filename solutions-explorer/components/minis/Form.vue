@@ -258,12 +258,7 @@ footer
       height: 35px
       padding: .35rem .25rem .3rem
       width: 150px
-
-
-
-
 footer
   margin-top: -1rem
-  button
 </style>
 

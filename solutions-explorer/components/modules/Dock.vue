@@ -55,6 +55,13 @@ export default {
             if (this.current === 10 && this.complete[6]) {
                 const check = document.querySelector('.task-list .item:nth-child(6) .check')
                 check.classList.add('complete')
+                setTimeout(() => {
+                    this.complete.length === 8 && this.complete.reduceRight((a, b) => a + b) === 7 && (this.$store.dispatch('endRound'),
+                        setTimeout(() => {
+                            this.$store.commit('handleDismissRound', false)
+                            this.$store.dispatch('postScore')
+                        }, 1000))
+                }, 1500)
             }
         },
         wonPhone() {
