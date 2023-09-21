@@ -13,6 +13,7 @@ export default {
             { hid: "description", name: "description", content: "" },
             { name: "format-detection", content: "telephone=no" },
             { name: 'csrf-token', content: '{{ csrf_token() }}' },
+            { name: 'robots', content: 'noindex, nofollow' },
         ],
         link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
         script: [
