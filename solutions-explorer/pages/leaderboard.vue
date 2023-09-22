@@ -224,7 +224,7 @@ export default {
                     text-align: left
                     padding: 1rem 1rem
                     .rank, .title
-                        font-size: max(1vw, 16px)
+                        font-size: max(.9vw, 16px)
                         text-transform: uppercase
                         font-weight: bold
                         color: $mtm-dark
