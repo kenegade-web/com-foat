@@ -36,3 +36,4 @@ class OwnCors
         return $response;
     }
 }
+//

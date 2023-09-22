@@ -24,13 +24,13 @@
                         .title Team Name
                         span(v-for='el in this.filterData') {{ el.team_name }}
                     .cb-time
-                        .title(@click="sortLeaderboard('time_1_raw')" :class="{'active': sortMetric == 'time_1_raw'}") Next-Day Designs
+                        .title(@click="sortLeaderboard('time_1_raw')" :class="{'active': sortMetric == 'time_1_raw'}") Next-Day Designs<br><small>(MM:SS:MS)</small><br>
                         span(v-for='el in this.filterData') {{ el.time_1 != null ? el.time_1 : '--' }}
                     .cb-time
-                        .title(@click="sortLeaderboard('time_2_raw')" :class="{'active': sortMetric == 'time_2_raw'}") Universal Resorts International
+                        .title(@click="sortLeaderboard('time_2_raw')" :class="{'active': sortMetric == 'time_2_raw'}") Universal Resorts International<br><small>(MM:SS:MS)</small>
                         span(v-for='el in this.filterData') {{ el.time_2 != null ? el.time_2 : '--' }}
                     .cb-time
-                        .title(@click="sortLeaderboard('time_3_raw')" :class="{'active': sortMetric == 'time_3_raw'}") Single Session Combined Time
+                        .title(@click="sortLeaderboard('time_3_raw')" :class="{'active': sortMetric == 'time_3_raw'}") Single Session Combined Time<br><small>(MM:SS:MS)</small>
                         span(v-for='el in this.filterData') {{ el.time_3 != null ? el.time_3 : '--'}}
         footer
 
@@ -224,12 +224,12 @@ export default {
                     text-align: left
                     padding: 1rem 1rem
                     .rank, .title
-                        font-size: 1.8vh
+                        font-size: max(1vw, 16px)
                         text-transform: uppercase
                         font-weight: bold
                         color: $mtm-dark
                         background: none
-                        min-height: 52px
+                        min-height: 62px
                     .cb-time
                       .title
                         cursor: pointer
