@@ -637,7 +637,6 @@ export const actions = {
       })
   },
     postScore({ commit, state }) {
-      console.log('monkey:' + state.entry.time_1_raw)
     this.$axios.post(state.axiosLink + '/solutions-leaderboard/' + state.entry.event_id, state.entry)
       .then(res => {
         this.dispatch('formResponse')

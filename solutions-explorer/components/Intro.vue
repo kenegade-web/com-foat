@@ -29,12 +29,12 @@ export default {
         ...mapGetters({ data: "introData" }),
         ...mapState(["intro", "modalSize", "form", "room", "roomWin"]),
     },
-    mounted() {
-        this.$store.commit("preloadImages", [
-            "bg-room-1-backdrop-2.jpg",
-            "bg-room-2-backdrop-a.jpg",
-        ])
-    },
+    // mounted() {
+    //     this.$store.commit("preloadImages", [
+    //         "bg-room-1-backdrop-2.jpg",
+    //         "bg-room-2-backdrop-a.jpg",
+    //     ])
+    // },
     watch: {
         intro(val) {
             if (val === 3 && this.room === 1) {
