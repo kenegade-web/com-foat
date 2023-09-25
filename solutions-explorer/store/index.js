@@ -73,16 +73,16 @@ export const state = () => ({
     },
     gaStart: {
         event: "GameStart",
-        gameId: "Solutions Search"
+        gameId: "Solutions Explorer"
     },
     gaResult: {
         event: "GameEnd",
-        gameId: "Solutions Search",
+        gameId: "Solutions Explorer",
         numCorrect: "",
         winLose: 0
     },
     entry: {
-        event_id: 'solutions-search',
+        event_id: 'solutions-explorer',
         team_name: '',
         display_name: '',
         email: '',
@@ -436,7 +436,7 @@ export const mutations = {
     },
 
     preloadImages(state, val) {
-        let dir = process.env.NODE_ENV === "production" ? '/solutions-search/game/img/' : '/img/'
+        let dir = process.env.NODE_ENV === "production" ? '/solutions-explorer/game/img/' : '/img/'
         let imgs = []
         val.forEach(img => (imgs = [...imgs, `${dir}${img}`]))
         imgs.forEach(path => (new Image().src = path))
