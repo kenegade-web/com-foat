@@ -19,6 +19,7 @@ class OwnCors
         // header("Access-Control-Allow-Origin: http://localhost:3000");
         // header("Access-Control-Allow-Origin: http://monkeys.test");
         header("Access-Control-Allow-Origin: https://games.xcentercentral.com");
+        //Please work
 
         $headers = [
             'Access-Control-Allow-Methods' => 'POST, GET, OPTIONS, PUT, DELETE',
