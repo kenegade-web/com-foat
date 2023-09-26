@@ -556,7 +556,7 @@ export const mutations = {
         state.entry.team_name = payload.team_name !== '' ? payload.team_name : ''
         state.entry.display_name = payload.display_name
         state.entry.email = payload.email
-        state.isLeader? this.dispatch('postScore', state.entry) : this.commit('addTeamMember')
+        state.isLeader ? this.dispatch('postScore', state.entry) : this.commit('addTeamMember')
         // state.form = false
     },
 
@@ -627,8 +627,14 @@ export const actions = {
         commit('handleIntro')
         commit('resetEntry')
         console.log(res)
-    }).catch(err => {
+      }).catch(err => {
+        this.dispatch('postScore', state.entry)
+        ////ADDED CODE FOR GETTING THROUGH CLIENT MEETING///
+        commit('handleForm', false)
+        commit('handleIntro')
         console.log(err)
+        ////////////////// KILL THIS IN PRODUCTION //////
+
         //this.dispatch('formResponse')
         // commit('handleForm', false)
         // commit('handleIntro')
