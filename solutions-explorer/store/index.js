@@ -630,9 +630,9 @@ export const actions = {
       }).catch(err => {
         this.dispatch('postScore', state.entry)
         ////ADDED CODE FOR GETTING THROUGH CLIENT MEETING///
-        commit('handleForm', false)
-        commit('handleIntro')
-        console.log(err)
+        // commit('handleForm', false)
+        // commit('handleIntro')
+        // console.log(err)
         ////////////////// KILL THIS IN PRODUCTION //////
 
         //this.dispatch('formResponse')
@@ -649,7 +649,7 @@ export const actions = {
         console.log(res)
 
       }).catch(err => {
-        this.dispatch('formResponse')
+        // this.dispatch('formResponse')
         console.log(err)
             // commit('handleForm', false)`
             // commit('handleIntro')

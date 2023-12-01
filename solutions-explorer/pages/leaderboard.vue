@@ -224,12 +224,12 @@ export default {
                     text-align: left
                     padding: 1rem 1rem
                     .rank, .title
-                        font-size: max(.9vw, 16px)
+                        font-size: max(.5vw, 15px)
                         text-transform: uppercase
                         font-weight: bold
                         color: $mtm-dark
                         background: none
-                        min-height: 62px
+                        min-height: 52px
                     .cb-time
                       .title
                         cursor: pointer
@@ -249,19 +249,19 @@ export default {
                             display: block
                             position: relative
                             width: 100%
-                            font-size: 1.9vh
+                            font-size: 1.1vh
                             font-weight: 500
                             padding: 0.35rem 0.5rem 0.25rem 0
                             border-bottom: 1px solid $mtm-gray
                             z-index: 2
                             color: $mtm-dark
                     .cb-rank
-                            width: 2%
+                            width: 5%
                             text-align: center
                             span
                                 color: #4e4e4e
                     .cb-name
-                          width: 23%
+                          width: 33%
                           span
                               padding-left: 10px
                           .title
