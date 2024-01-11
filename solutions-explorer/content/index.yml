@@ -19,7 +19,6 @@ intro:
     select1:
       copy: '<strong>Comcast Business</strong> is more than just fast internet — it’s all the innovative ways we power possibilities for businesses. <span style="display:block;height:12px"></span><strong>Escape Room: Solutions Explorer</strong> is easy to play. Just visit each location and find all the various Comcast Business Solutions. You can play as an individual or as a team. <span style="display:block;height:12px"></span><strong>CB Knowledge Network</strong> is designed to help employees learn about CB solutions and to inspire expertise.'
       copy2: Choose Your Experience
-      copy3: <strong style="color:white">&nbsp;
       button: Individual player
       button2: Team Session
     select2:

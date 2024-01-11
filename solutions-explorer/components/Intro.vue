@@ -11,7 +11,6 @@
         p(v-if='intro === 2' v-html='data.select2.copy')
         p(v-if='intro === 3' v-html='data.intro.copy')
     footer(v-if='!form')
-        h3(v-if='intro === 1' v-html='data.select1.copy3')
         p(v-if='intro === 2' v-html='data.select2.copy2')
         p(v-if='intro === 3' v-html='data.intro.copy2')
         .buttons
