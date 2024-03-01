@@ -8,6 +8,7 @@
         ModulesGame(v-if='view === "game"')
         ModulesOutro(v-if='view === "outro"')
     footer
+        img(src='img/cb9-cb-logo.png')
         //- ModulesTimer(v-if='view === "game"')
     ModulesBackground
     //- ModulesAudio
@@ -135,9 +136,12 @@ export default {
         padding: 1rem 0
         z-index: 12
     footer
-        background: $cb9-dark
-        min-height: 50px
+        background: transparent
         z-index: 10
+        justify-content: flex-start
+        img
+            max-height: 60px
+            margin-bottom: 5px
 //
 
 // @media only screen and (max-height: 650px) and (min-width: 1000px)
@@ -160,7 +164,9 @@ export default {
             .logos
                 height: 76%
         footer
-            min-height: 0px
+            justify-content: center
+            img
+                max-height: 70px
 
 
 </style>

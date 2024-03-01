@@ -58,7 +58,8 @@ export const animations = {
             tl
                 .to('.background-module .over', {opacity: 0, duration: 1, ease: 'power2.out'})
                 .to('.background-module .video', {opacity: 1, duration: 1, ease: 'power2.out'}, '<')
-            // tl
+                .to('.main-screen footer img', {opacity: 0, duration: 1, ease: 'power2.out'}, '<')
+                // tl
             //     .from('g[id^="D"]', { scale: 0, opacity: 0, transformOrigin: '50%', stagger: 0.25, duration: 2, ease: "elastic.inOut" })
             //     .from('#device', { x: -100, scale: 0.3, opacity: 0, transformOrigin: '50%', duration: 1.5, ease: "elastic.out" }, '>-0.65')
             //     .to('#device', { scale: .85, duration: .15, ease: "back.in" })
@@ -78,6 +79,7 @@ export const animations = {
             tl
                 .to('.background-module .over', {opacity: 1, duration: 1, ease: 'power2.out'}, '<')
                 .to('.background-module .video', {opacity: 0, duration: 1, ease: 'power2.out'}, '<')
+                .to('.main-screen footer img', {opacity: 1, duration: 1, ease: 'power2.out'}, '<')
                 .to('.game-board', {opacity: 1, duration: 1, ease: 'power2.out'}, '+0.5')
         },
         endAnimate() {
