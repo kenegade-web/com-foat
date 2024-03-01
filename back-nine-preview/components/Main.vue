@@ -131,7 +131,7 @@ export default {
             max-width: 450px
             height: 80%
             img
-                height: 100%
+                max-height: 100%
     section
         padding: 1rem 0
         z-index: 12
@@ -162,7 +162,7 @@ export default {
         header
             min-height: 140px
             .logos
-                height: 76%
+                max-height: 76%
         footer
             justify-content: center
             img
