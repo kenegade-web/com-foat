@@ -1,0 +1,201 @@
+#board
+    path
+        fill: $mtm-gray
+    path[id^='Q'], path[id^='C']
+        stroke: $mtm-gray
+        stroke-width: 1px
+    path[id$='BG']
+        fill: $mtm-white
+    #start, #finish
+        fill: $mtm-purple
+    // #finish
+    //     fill: $x-red
+    //     stroke: $mtm-red
+    //     stroke-width: 1px
+    //     box-shadow: 0 0 20px #fff
+    path[id^='MQ']
+        opacity: 0.35
+    path[id^='MF'], path[id^='MT']
+        opacity: 0
+
+    // #C6
+    //     fill: $mtm-purple
+    //     stroke: $mtm-purple
+    // #C6BG
+    //     fill: $x-red
+    //     stroke: $x-red
+    // #C1
+    //     fill: $mtm-purple
+    //     stroke: $mtm-purple
+    // #C1BG
+    //     fill: $x-purple
+    //     stroke: $x-purple
+//
+    // #C2
+    //     fill: $mtm-purple
+    //     stroke: $mtm-purple
+    // #C2BG
+    //     fill: $x-purple
+    //     stroke: $x-purple
+
+#path
+    path[id^='CT']
+        display: none
+    // #D6 #score
+    //     path
+    //         fill: lighten($mtm-gray, 10%)
+    //         stroke: lighten($mtm-gray, 10%)
+    // #D6 path:not(.bg)
+    //     fill: $mtm-red
+    //     stroke: $mtm-red
+
+    // active
+    // dev
+    // #MQ1, #MF1
+    //     opacity: 0
+    // #MT1
+    //     opacity: 1 !important
+    // #MQ4, #MT4
+    //     opacity: 0
+    // #MF4
+    //     opacity: 1 !important
+    // #MQ7, #MT7
+    //     opacity: 0
+    // #MF7
+    //     opacity: 1 !important
+    // #MQ9, #MF9
+    //     opacity: 0
+    // #MT9
+    //     opacity: 1 !important
+//     #C1.active
+//         fill: $mtm-purple
+//         stroke: $mtm-purple
+//     #C1BG.active
+//         fill: $x-purple
+//         stroke: $x-purple
+//     #Q1.active, #Q2.active, #Q3.active, #MQ1.active, #MT1.active, #MF1.active, #MQ2.active, #MT2.active, #MF2.active, #MQ3.active, #MT3.active, #MF3.active
+//         fill: $mtm-purple
+//         stroke: $mtm-purple
+//     #Q1BG, #Q2BG, #Q3BG
+//         fill: $mtm-white
+//     //
+//     #C2
+//         fill: $mtm-blue
+//         stroke: $mtm-blue
+//     #C2BG
+//         fill: $x-blue
+//         stroke: $x-blue
+//     #Q4, #Q5, #Q6, #MQ4, #MT4, #MF4, #MQ5, #MT5, #MF5, #MQ6, #MT6, #MF6
+//         fill: $mtm-blue
+//         stroke: $mtm-blue
+//     #Q4BG, #Q5BG, #Q6BG
+//         fill: $mtm-white
+//     //
+//     #C3
+//         fill: $mtm-green
+//         stroke: $mtm-green
+//     #C3BG
+//         fill: $x-green
+//         stroke: $x-green
+//     #Q7, #Q8, #Q9, #MQ7, #MT7, #MF7, #MQ8, #MT8, #MF8, #MQ9, #MT9, #MF9
+//         fill: $mtm-green
+//         stroke: $mtm-green
+//     #Q7BG, #Q8BG, #Q9BG
+//         fill: $mtm-white
+//     //
+//     #C4
+//         fill: $mtm-yellow
+//         stroke: $mtm-yellow
+//     #C4BG
+//         fill: $x-yellow
+//         stroke: $x-yellow
+//     #Q10, #Q11, #Q12, #MQ10, #MT10, #MF10, #MQ11, #MT11, #MF11, #MQ12, #MT12, #MF12
+//         fill: $mtm-yellow
+//         stroke: $mtm-yellow
+//     #Q10BG, #Q11BG,#Q12BG
+//         fill: $mtm-white
+//     //
+//     #C5
+//         fill: $mtm-orange
+//         stroke: $mtm-orange
+//     #C5BG
+//         fill: $x-orange
+//         stroke: $x-orange
+//     #Q13, #Q14, #Q15, #MQ13, #MT13, #MF13, #MQ14, #MT14, #MF14, #MQ15, #MT15, #MF15
+//         fill: $mtm-orange
+//         stroke: $mtm-orange
+//     #Q13BG, #Q14BG,#Q15BG
+//         fill: $mtm-white
+//     //
+//     #C6
+//         fill: $mtm-red
+//         stroke: $mtm-red
+//     #C6BG
+//         fill: $x-red
+//         stroke: $x-red
+
+// #path
+//     *[id^='D'] path:not(.bg)
+//         fill: $mtm-primary
+//         stroke-width: 1px
+//         stroke: $mtm-primary
+//     #device path:not(.bg)
+//         fill: $mtm-primary
+
+//     #D1 path:not(.bg)
+//         fill: $mtm-purple
+//         stroke: $mtm-purple
+//     #D2 path:not(.bg)
+//         fill: $mtm-blue
+//         stroke: $mtm-blue
+//     #D3 path:not(.bg)
+//         fill: $mtm-green
+//         stroke: $mtm-green
+//     #D4 path:not(.bg)
+//         fill: $mtm-yellow
+//         stroke: $mtm-yellow
+//     #D5 path:not(.bg)
+//         fill: $mtm-orange
+//         stroke: $mtm-orange
+//     #D6 path:not(.bg)
+//         fill: $mtm-red
+//         stroke: $mtm-red
+//     #CT1
+//         fill: $mtm-purple
+//     #CT2
+//         fill: $mtm-blue
+//     #CT3
+//         fill: $mtm-green
+//     #CT4
+//         fill: $mtm-yellow
+//     #CT5
+//         fill: $mtm-orange
+//     #D6 #score
+//         path
+//             fill: lighten($mtm-gray, 10%)
+//             stroke: lighten($mtm-gray, 10%)
+//         #S1, #S1BG
+//             fill: $x-purple
+//             stroke: $x-purple
+//         #S2, #S2BG
+//             fill: $x-blue
+//             stroke: $x-blue
+//         #S3, #S3BG
+//             fill: $x-green
+//             stroke: $x-green
+//         #S4, #S4BG
+//             fill: $x-yellow
+//             stroke: $x-yellow
+//         #S5, #S5BG
+//             fill: $x-orange
+//             stroke: $x-orange
+
+#path
+    *[id^='D'] path:not(.bg)
+        fill: $mtm-primary
+        stroke-width: 1px
+        stroke: $mtm-primary
+    #device path
+        fill: $mtm-primary
+        &.outline
+            fill: white

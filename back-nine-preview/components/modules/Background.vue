@@ -1,0 +1,100 @@
+<template lang='pug'>
+.background-module
+    .over
+    .video
+    .bg(:class='"q" + question')
+</template>
+
+<script>
+import { mapState, mapGetters } from 'vuex'
+import Player from '@vimeo/player'
+export default {
+    computed: { ...mapGetters({}), ...mapState(['view', 'playVideo', 'question']) },
+    mounted() {
+        this.setVideo()
+    },
+    watch: {
+        playVideo(val) {
+            if (val === true) {
+                this.$nextTick(() => {
+                    this.setVideo(true)
+                })
+            }
+        }
+    },
+    methods: {
+        setVideo(val) {
+            const options = {
+                id: 918168678,
+                autoplay: true,
+                loop: false,
+                width: 'auto',
+                background: 1,
+                muted: 0
+            }
+            const bg = document.querySelector('.video')
+            const player = new Player(bg, options)
+            player.setPlaybackRate('2')
+            player.on('timeupdate', (vid) => {
+                if (vid.percent >= 0.98) {
+                    player.pause()
+                    setTimeout(() => {
+                        this.$store.commit('handleWatched')
+                    }, 500)
+                }
+            })
+
+            if (val) {
+                player.getPlaybackRate().then((val) => console.log(`speed: ${val}`))
+                player.play()
+
+            } else {
+                player.pause()
+            }
+
+        }
+    },
+}
+
+</script>
+
+<style lang='sass' scoped>
+.background-module
+    @include flex-center-absolute
+    background-color: $cb9-light
+    .over
+        position: absolute
+        background: linear-gradient(to bottom,  rgba(0,0,0,0) 25%,rgba(7,13,63,0.75) 100%)
+        width: 100%
+        height: 100%
+        z-index: 4
+    .video
+        position: absolute
+        width: 100%
+        top: 110px
+        bottom: 50px
+        z-index: 2
+        container-type: inline-size
+    .bg
+        @include flex-center-absolute
+        background-color: $cb9-light
+        background-size: cover
+        z-index: 1
+        &.q0
+            background-image: url(/img/cb9-bg.jpg)
+        &.q1
+            background-image: url(/img/cb9-bg-grass.jpg)
+</style>
+<style lang="sass">
+.background-module
+    .video
+        iframe
+            width: 100cqw !important
+            height: 56.25cqw !important
+            min-height: 100cqh
+            min-width: 177.77cqh
+            position: absolute !important
+            top: 50% !important
+            left: 50% !important
+            transform: translate(-50%, -50%)
+</style>

@@ -1,0 +1,251 @@
+<template lang='pug'>
+.question-module.max-w-7xl(:class='{ freeze }')
+    header
+        //- h4.text-4xl.uppercase {{ category }}
+        h1.text-4xl.uppercase {{ data.category }}
+    section
+        p(v-if='!response') {{ data.text }}
+        p.result(v-if='response') {{ correct.includes(question) ? 'Correct!' : 'Not Quite' }}
+        p.response-text(v-if='response') {{ data.response }}
+    footer
+        .next(v-if='response')
+            button(@click='handleView').primary next
+        .option(v-else v-for='option, i in options')
+            button(@click='handleAnswer' :data-choice="option" :data-option='i + 1').primary {{ option }}
+        //- .dev {{data.options[data.correct]}}
+
+</template>
+
+<script>
+import { mapState, mapGetters } from 'vuex'
+export default {
+    computed: {
+        ...mapGetters({ data: 'questionData', category: 'category' }), ...mapState(['response', 'question', 'correct', 'freeze']),
+        questionCategory() { return this.data.category },
+        options() { return this.data.options.slice(1) },
+        categoryBG() {
+            let bgColor
+            switch (this.category) {
+                case 'Xfinity Mobile Plan':
+                    bgColor = '#683eff'
+                    break
+                case 'Hotspots & Data':
+                    bgColor = '#1f69ff'
+                    break
+                case 'Competition':
+                    bgColor = '#00bb5d'
+                    break
+                case 'True or False':
+                    bgColor = '#f60054'
+                    break
+                case 'XM Add-Ons':
+                    bgColor = '#ffc21c'
+                    break
+            }
+            return bgColor
+        }
+    },
+    methods: {
+        handleAnswer(event) {
+
+          +event.target.dataset.option === this.data.correct
+          ? (this.$store.commit('handleAnswer', true),
+          event.currentTarget.classList.add('correct'))
+          : (this.$store.commit('handleAnswer', false),
+          event.currentTarget.classList.add('incorrect'))
+          this.$store.commit('handleFreeze', { val: true, time: 2500 })
+          this.$store.commit('handleTimer')
+          setTimeout(() => this.$store.commit('handleResponse', true), 2000)
+          ///SET UP ANALYTICS
+          this.$store.commit('GA_DATAHANDLE', {
+              // question: this.data.text,
+              choice: event.target.dataset.choice,
+              // category: 'Love That Mobile | ' + 'Category: ' + this.category,
+            }
+          )
+        },
+        handleView() {
+            this.$store.commit('handleAnimate', 'space')
+            setTimeout(() => {
+                this.$store.commit('handleView')
+                this.$store.commit('handleProgress')
+            }, 1000)
+            this.$store.commit('handleFreeze', { val: true, time: 2500 })
+
+        },
+    },
+}
+</script>
+
+<style lang='sass' scoped>
+.question-module
+    display: grid
+    grid-template-rows: 0.5fr 2fr 1.25fr
+    background: transparentize($mtm-white, 0.035)
+    width: 96%
+    height: 100%
+    max-height: 98%
+    // max-width: 84%
+    // border: 16px solid $mtm-primary
+    // border-left: 32px solid $mtm-primary
+    // border-right: 32px solid $mtm-primary
+    border-radius: 80px
+    position: absolute
+    z-index: 99
+    header, section, footer
+        @include flex-center
+    header
+        flex-flow: column
+        padding-top: 1rem
+        p
+            font-weight: 400
+            font-size: 2.35rem
+            text-transform: uppercase
+            letter-spacing: 1px
+            padding-top: 1rem
+            color: $mtm-primary
+        h1
+            padding-top: 0.75rem
+            font-size: 2.35rem
+            color: $mtm-primary
+            opacity: 0.75
+        h4
+            @mixin x-font-bold
+            color: white
+            font-size: 1.35rem
+            text-transform: uppercase
+            opacity: 0.35
+            padding: 0.3rem 1.5rem 0rem 1.5rem
+            background: $mtm-primary
+            border-radius: 20px
+    section
+        flex-flow: column
+        justify-content: space-around
+        padding: 0.25rem 0.5rem
+        max-width: 80%
+        margin: 0 10%
+        p
+            flex-flow: column
+            padding: 0.25rem 0.5rem
+            max-width: 80%
+            margin: 3% 10% 0
+            font-weight: 400
+            font-size: 2.5rem
+            line-height: 1.15
+            &.response-text
+              font-size: 2rem
+            &.result
+                margin: 10px 10%
+                text-transform: uppercase
+                color: $mtm-primary
+                line-height: 1
+                font-size: 2.75rem
+                padding-bottom: 1rem
+                font-weight: 600
+                border-bottom: 3px solid $mtm-primary
+                // border-radius: 20px
+                width: 60%
+    footer
+        flex-flow: row wrap
+        align-items: flex-start
+        margin-bottom: 1rem
+        .option
+            width: 50%
+            height: 40%
+            &:nth-child(odd)
+                text-align: right
+                padding-right: 15px
+            &:nth-child(even)
+                text-align: left
+                padding-left: 15px
+            button
+                max-width: 80%
+                height: 100%
+                min-height: 50px
+        .next
+            width: 80%
+            align-self: flex-end
+            padding-bottom: 20px
+            button
+                height: 80px
+                max-width: 50%
+        .dev
+            position: absolute
+            font-size: 1rem
+            color: $x-green
+            text-transform: uppercase
+            bottom: 2px
+            width: 90%
+            text-align: right
+
+//
+
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+    .question-module
+        grid-template-rows: 0.5fr 3fr 1.5fr
+        header
+            padding-top: 10px
+        section
+            max-width: 95%
+            margin: 0 auto
+            p
+                max-width: 100%
+                margin: 0
+        footer
+            padding-bottom: 20px
+            .option
+                width: 50%
+                height: 40%
+                padding-bottom: 5px
+                &:nth-child(odd)
+                    text-align: right
+                    padding-right: 15px
+                &:nth-child(even)
+                    text-align: left
+                    padding-left: 15px
+                button
+                    max-width: 88%
+                    height: 65px
+                    font-size: 1.5rem
+
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+    .question-module
+        grid-template-rows: 0.5fr 3fr 2fr
+        max-height: 97%
+        section
+            max-width: 95%
+            margin: 0 auto
+            p
+                flex-flow: column
+                padding: 0.5rem
+                max-width: 100%
+                margin: 0
+        footer
+            margin-bottom: 2rem
+            .option
+                width: 90%
+                height: 90px
+                margin-bottom: 0.75rem
+                margin-left: -0.25rem
+                &:nth-child(odd)
+                    text-align: center
+                    padding-right: 0
+                &:nth-child(even)
+                    text-align: center
+                    padding-left: 0
+                button
+                    max-width:100%
+                    font-size: 1.5rem
+                    padding: 0.25rem
+                    padding-top: 0.45rem
+            .next
+                width: 100%
+                height: 90px
+                align-self: flex-end
+                padding-bottom: 20px
+                button
+                    max-width: 80%
+                    line-height: 1
+                    padding-bottom: 0.45rem
+                    font-size: 2rem
+</style>
