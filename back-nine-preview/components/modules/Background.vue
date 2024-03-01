@@ -81,9 +81,9 @@ export default {
         background-size: cover
         z-index: 1
         &.q0
-            background-image: url(/img/cb9-bg.jpg)
+            background-image: url(~static/img/cb9-bg.jpg)
         &.q1
-            background-image: url(/img/cb9-bg-grass.jpg)
+            background-image: url(~static/img/cb9-bg-grass.jpg)
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .background-module

@@ -159,7 +159,6 @@ export default {
             min-height: 140px
             .logos
                 height: 76%
-        section
         footer
             min-height: 0px
 
