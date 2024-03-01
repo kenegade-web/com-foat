@@ -31,19 +31,15 @@ export default {
         background: $cb9-white
 //
 
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
-    .game-module
-            margin-bottom: -5%
-
+// @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+//     .game-module
+        
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .game-module
-        margin: 2%
         .game-board
-            padding-bottom: 0
-    #board, #path
-        width: 102%
-        height: 102%
-    #grad
-        width: 100%
-        height: 100%
+            @include flex-center-fill
+            width: 92%
+            height: 80%
+            background: $cb9-white
+
 </style>

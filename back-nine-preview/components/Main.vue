@@ -118,7 +118,7 @@ export default {
         width: 100vw
     header
         background: $cb9-dark
-        height: 110px
+        min-height: 110px
         z-index: 10
         h1
             color: white
@@ -136,54 +136,32 @@ export default {
         z-index: 12
     footer
         background: $cb9-dark
-        height: 50px
+        min-height: 50px
         z-index: 10
 //
 
-@media only screen and (max-height: 650px) and (min-width: 1000px)
-    .main-screen
-        header, footer
-            min-height: 0px
+// @media only screen and (max-height: 650px) and (min-width: 1000px)
+//     .main-screen
+//         header
+//         section
+//         footer
 
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
-    .main-screen
-        grid-template-rows: 0.5fr 6fr 0.5fr
-        &.game
-            grid-template-rows: 0.5fr 8fr 0.5fr
-            header
-                min-height: auto
-                .logo
-                    height: 80px
-                    padding: 0
-                    margin-top: 10px
-                    z-index: 1
-            header
-                order: 3
-            section
-                order: 2
-            footer
-                padding-top: 1.5rem
-                order: 1
+// @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+//     .main-screen
+//         header
+//         section
+//         footer
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .main-screen
-        grid-template-rows: 1fr 5fr 1fr
-        overflow-y: visible
+        grid-template-rows: 0.5fr 5fr 0fr
         header
-            min-height: auto
-            .logo
-                max-width: 92%
-                padding-bottom: 10px
-                z-index: 1
-        &.game
-            grid-template-rows: 0.5fr 5fr 0.5fr
-            header
-                order: 3
-            section
-                order: 2
-            footer
-                padding-top: 1.5rem
-                order: 1
+            min-height: 140px
+            .logos
+                height: 76%
+        section
+        footer
+            min-height: 0px
 
 
 </style>

@@ -128,36 +128,19 @@ footer
               border: 3px solid #230954
               &:hover
                   background: #7C2A8D
-@media only screen and (max-device-width: 550px) and (orientation: portrait)
-    .option
-        flex-direction: column
-        button
-            margin: 4% auto
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
-  .form-module
-        .form
-          max-width: 97%
-          margin: 0 3%
-          label
-            margin: 0
-          input
-            padding: 1rem 0.5rem 1rem 1rem
-        footer
-          width: 100%
-          text-align: right
-          button
-            max-width: 350px
+                  
+//
+  
+// @media only screen and (max-device-width: 550px) and (orientation: portrait)
+//   .form-module
+// @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+//   .form-module
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
-    .form-module
-      .form
-        max-width: 100%
-        label
-          margin: 0
-        input
-          padding: 1rem 0.5rem 1rem 1rem
-      footer
-        width: 100%
-        button
-          margin: 10% 0
-          max-width: 350px
+  .form-module
+    footer
+      button
+        max-width: 80%
+        height: 90px
+        font-size: 1.65rem
+        margin: 1.25rem auto 0 auto
 </style>

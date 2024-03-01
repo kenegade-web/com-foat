@@ -84,6 +84,14 @@ export default {
             background-image: url(/img/cb9-bg.jpg)
         &.q1
             background-image: url(/img/cb9-bg-grass.jpg)
+
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+    .background-module
+        .over
+            background: linear-gradient(to bottom,  rgba(0,0,0,0) 25%,rgba(7,13,63,0.5) 100%)
+        .bg
+            background-position: bottom
+            background-size: 450%
 </style>
 <style lang="sass">
 .background-module

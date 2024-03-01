@@ -136,106 +136,81 @@ export default {
 
 //
 
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
-    .intro-module
-        .intro
-            header, section, footer
-                z-index: 2
-            header
-                max-height: 50px
-            section
-                padding: 0.5rem
-                max-width: 70%
-                margin: 0 auto
-                img.logo
-                    max-width: 78%
-            footer
-                button
-                    height: 80px
-                    margin-bottom: 5%
-                    line-height: 1
-                    font-size: 2rem
-        .howto
-            header
-                img.logo
-                    max-width: 36%
-            section
-                padding: 0
-                max-width: 94%
-                min-height: auto
-                margin: 2.5% auto
-                div
-                    margin: 0
-                    padding-left: 1rem
-                img.logo
-                    max-width: 78%
-            footer
-                height: auto
-                button
-                    height: 80px
-                    margin-bottom: 2.5%
-                    line-height: 1
-                    font-size: 2rem
+// @media only screen and (max-height: 650px) and (min-width: 1000px)
+//     .intro-module
+//         .intro
+//             header
+//             section
+//             footer
+//         .howto
+//             header
+//             section
+//             footer
+
+// @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+//     .intro-module
+//         .intro
+//             header
+//             section
+//             footer
+//         .howto
+//             header
+//             section
+//             footer
+
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .intro-module
+        width: 92%
+        height: 92%
+        .intro, .howto
+            max-height: 80%
+            min-height: 80%
         .intro
-            header, section, footer
-                z-index: 2
+            p
+                font-size: 1.85rem
             header
-                align-items: flex-start
-                margin-top: 1rem
-            section
-                padding: 0
+                height: 10%
+                padding-bottom: 2.5%
                 max-width: 100%
-                margin: 0
+                .logo
+                    max-width: 88%
+            section
+                height: 42.5%
+                max-width: 90%
+                margin: 0 auto
+            footer
+                height: 45%
                 p
-                    padding: 1rem 0.5rem 0 0.5rem
-                img.logo
-                    max-width: 88%
-                    margin: 0 5% 0 7%
-            footer
+                    font-size: 1.5rem
+                    width: 90%
                 button
-                    align-self: center
-                    margin-bottom: 0
                     max-width: 80%
-                    height: 100px
-                    line-height: 1
-                    font-size: 2rem
+                    height: 90px
+                    font-size: 1.65rem
         .howto
-            width: 100%
-            height: 100%
-            max-width: 95%
-            max-height: 95%
+            p, span
+                font-size: 1.65rem
             header
-                height: 50%
-                img.logo
-                    max-width: 88%
-                    margin: 0 4% 0 8%
-                    z-index: 2
-            section
-                flex-flow: row wrap
-                padding: 0
+                height: 10%
+                padding-bottom: 2.5%
                 max-width: 100%
-                margin: 0
-                min-height: 420px
-                div
-                    margin: 1.5rem 1.5rem 0 1.5rem
-                    padding: 0.5rem 0.25rem 1.5rem 0.25rem
-                    &.last-step
-                        margin-left: 1.5rem
-                    p
-                        font-size: 1.7rem
-                        font-weight: 400
-                        line-height: 1.1
-                        &:last-child
-                            max-width: 95%
-                            margin: 0 auto
-                            padding: 0
+                .logo
+                    max-width: 88%
+            section
+                height: 85%
+                max-width: 88%
+                margin: 0 auto
+                flex-flow: column
+                &.form-wrap
+                    margin-top: 1.5rem
             footer
-                button
-                    max-width: 80%
-                    height: 100px
-                    margin-bottom: 7.5%
-                    line-height: 1
-                    font-size: 2rem
+                height: 2.5%
+            .confirm
+                p
+                    font-size: 1.85rem
+            button
+                max-width: 100%
+                height: 90px
+                font-size: 1.65rem
+
 </style>
