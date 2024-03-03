@@ -1,20 +1,21 @@
 <template lang='pug'>
 .game-module
     include ../../assets/pug/index
-    ModulesQuestion(v-if='modal')
     .game-board
         header
             span(v-html='`Hole ${data.id}`')
         section
             Transition(name='fade')
-                .modal(v-if='wrong' @click='handleWrong')
-                    .copy
-                        span(v-html='data.wrong[swings]')
-                    .wrong
-                        img.wrong-x(src='img/cb9-wrong.svg')
+                .modal(v-if='modal' @click='handleModal' :class='{correct}')
+                    .title
+                        span(v-if='!correct' v-html='data.wrong[swings]')
+                    .result
+                        img.wrong-x(v-if='!correct' src='img/cb9-wrong.svg')
+                        span(v-if='correct' v-html='data.right[swings]')
+                        p(v-if='correct' v-html='data.response')
                     .next
-                        button.primary(@click='handleWrong' v-if='swings < data.par') Try Again
-                        button.primary(v-else) Next Hole
+                        button.primary(v-if='!correct' @click='handleModal') Try Again
+                        button.primary(v-if='correct' @click='handleNext' ) Next Hole
             .question
                 .copy
                     span(v-html='data.text')
@@ -29,15 +30,18 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'questionData' }), ...mapState(['view', 'modal', 'correct', 'question', 'swings', 'wrong']) },
+    computed: { ...mapGetters({ data: 'questionData' }), ...mapState(['view', 'modal', 'correct', 'question', 'swings', 'modal', 'correct']) },
     methods: {
         handleAnswer(event) {
             +event.target.dataset.option === this.data.correct
-                ? (this.$store.commit('handleAnswer', true), event.target.classList.add('correct'))
+                ? (this.$store.commit('handleAnswer', true), event.target.classList.add('correct'),
+                    setTimeout(() => {
+                        this.$store.commit('handleModal', true)
+                    }, 1950))
                 : (this.$store.commit('handleAnswer', false), event.target.classList.add('incorrect'),
                     setTimeout(() => {
                         event.target.classList.add('disabled')
-                        this.$store.commit('handleWrong', true)
+                        this.$store.commit('handleModal', true)
                     }, 1950))
 
             this.$store.commit('handleFreeze', { val: true, time: 2500 })
@@ -52,8 +56,17 @@ export default {
             //   }
 
         },
-        handleWrong() {
-            this.$store.commit('handleWrong', false)
+        handleModal() {
+            this.$store.commit('handleModal', false)
+        },
+        handleNext() {
+            this.$store.commit('handlePlayVideo', true)
+            setTimeout(() => {
+                this.$store.commit('handleQuestion')
+                const all = this.$el.querySelectorAll('.options button')
+                all.forEach((el) => el.classList.remove('disabled', 'correct', 'incorrect'))
+                this.$store.commit('handleWatched', false)
+            }, 500)
         },
         handleAudio(mode, id) {
             this.$store.dispatch('audio/handleAudio', {
@@ -97,21 +110,40 @@ export default {
                 height: 90%
                 background: rgb(255 255 255 / 96%)
                 z-index: 100
-                .copy
+                .title
                     @include flex-center
                     height: 10%
                     width: 100%
-                .wrong
+                .result
                     @include flex-center
+                    flex-flow: column
                     height: 70%
                     width: 100%
                     img
                         max-height: 75%
                         width: 100%
+                    p
+                        font-size: 1.5rem
+                        font-weight: 300
+                        line-height: 1.25
+                        max-width: 80%
+                    span
+                        font-size: 1.65
+                        font-weight: 600
+                        background: $cb9-secondary
+                        margin-bottom: 5%
+                        width: 80%
+                        padding: 1rem
                 .next
                     @include flex-center
                     height: 20%
                     width: 100%
+                &.correct
+                    .title
+                        height: 1%
+                    .result
+                        height: 79%
+                        justify-content: flex-start
             .question
                 display: flex
                 flex-flow: column

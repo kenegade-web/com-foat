@@ -1,52 +1,59 @@
 <template lang='pug'>
 .background-module
     .over
-    .video
-    .bg(:class='"q" + question')
+    .video(:class='`v${videoId}`' :key='videoId')
+    .bg(:class='`q${question}`')
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 import Player from '@vimeo/player'
 export default {
-    computed: { ...mapGetters({}), ...mapState(['view', 'playVideo', 'question']) },
+    computed: { ...mapGetters({ videoId: 'videoId' }), ...mapState(['view', 'playVideo', 'question', 'video', 'watched']) },
     mounted() {
-        this.setVideo()
+        this.setVideo(this.videoId)
     },
     watch: {
         playVideo(val) {
+            if (val) {
+                this.$nextTick(() => {
+                    this.setVideo(this.videoId)
+                })
+            }
+        },
+        watched(val) {
             if (val === true) {
                 this.$nextTick(() => {
-                    this.setVideo(true)
+                    this.$store.commit('handleVideo')
                 })
             }
         }
     },
     methods: {
         setVideo(val) {
-            const videoIds = [918708628, 918708628, 918708773, 918708924, 918709046, 918709125, 918709296, 918709450, 918709599, 918709685]
             const options = {
-                id: videoIds[this.question],
+                id: val,
                 autoplay: true,
                 loop: false,
                 width: 'auto',
                 background: 1,
                 muted: 0
             }
-            const bg = document.querySelector('.video')
+            const bg = document.querySelector(`.video.v${this.videoId}`)
             const player = new Player(bg, options)
+            player.setCurrentTime(0)
             player.setPlaybackRate('2')
             player.on('timeupdate', (vid) => {
                 if (vid.percent >= 0.98) {
                     player.pause()
                     setTimeout(() => {
-                        this.$store.commit('handleWatched')
+                        this.$store.commit('handleWatched', true)
                     }, 500)
                 }
             })
 
             if (val) {
-                player.getPlaybackRate().then((val) => console.log(`speed: ${val}`))
+                player.getVideoId().then((id) => console.log(`player: ${id}`))
                 player.play()
 
             } else {
@@ -78,13 +85,14 @@ export default {
         container-type: inline-size
     .bg
         @include flex-center-absolute
-        background-color: $cb9-light
+        background-color: $cb9-dark
         background-size: cover
         z-index: 1
         &.q0
             background-image: url(~static/img/cb9-bg.jpg)
-        &.q1
+        &:not(.q0)
             background-image: url(~static/img/cb9-bg-grass.jpg)
+            
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .background-module

@@ -1,10 +1,14 @@
-categories:
-  -
-  - 20% OFF XM
-  - $200 OFF EACH LINE
-  - AS LOW AS $15/MO
-  - NATIONWIDE 5G
-  - "#1 IN QUALITY"
+videos:
+  - 918708628
+  - 918708628
+  - 918708773
+  - 918708924
+  - 918709046
+  - 918709125
+  - 918709296
+  - 918709450
+  - 918709599
+  - 918709685
 intro:
   button: Hit The Links
   copy: The PLAYERS Championship hosts the world’s premier professional golfers. Comcast Business’ premier solutions empower businesses worldwide with a human touch.
@@ -58,7 +62,7 @@ questions:
       - Birdie!
     wrong:
       - Ooh, in the rough. That’ll cost you a stroke.
-      - Shake it off. Everyone hits that tree. Try again.
+      - Shake it off. Everyone hits that tree.
       - Ooh, just shy of the green. Hope you’ve got a good short game.
       - That was a tough one. Let’s head to the next hole.
     response: SD-WAN provides a robust, managed solution that can meet the needs of single- and multi-site locations needing secure access to applications in the cloud.
@@ -131,7 +135,7 @@ questions:
       - Eagle!
       - Birdie!
     wrong:
-      - We’re you aiming for the sand? Try again.
+      - We’re you aiming for the sand?
       - You’re on the green! Send that ball home.
       - That was a tough one. Let’s head to the next hole.
     response: Comcast Business Cybersecurity can protect against threats to a business’ network, devices, traffic, cloud services, applications, and more.
@@ -152,7 +156,7 @@ questions:
       - Eagle!
       - Birdie!
     wrong:
-      - We’re you aiming for the water? Try again.
+      - We’re you aiming for the water?
       - Whoa! You sky’d the green on that one. Dial it back, Hercules.
       - Ooh, just shy of the green. Hope you’ve got a good short game.
       - That was a tough one. Let’s head to the next hole.

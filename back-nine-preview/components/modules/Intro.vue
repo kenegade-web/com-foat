@@ -41,7 +41,6 @@ export default {
             this.$store.commit('handlePlayVideo', true)
             setTimeout(() => {
                 this.$store.commit('handleQuestion')
-
             }, 500)
         }
     },

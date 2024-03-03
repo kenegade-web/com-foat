@@ -8,9 +8,12 @@ export const state = () => ({
     playVideo: false,
     watched: false,
     wrong: false,
+    modal: false,
     question: 0,
+    video: 1,
     swings: 0,
     score: 0,
+    correct: false,
     //
     gameLive: false,
     isYammer: false,
@@ -20,8 +23,6 @@ export const state = () => ({
     animate: '',
     category: 1,
     questionBank: [],
-    correct: [],
-    incorrect: [],
     categoryCorrect: [],
     end: false,
     win: false,
@@ -76,7 +77,7 @@ export const state = () => ({
 
 export const getters = {
     questionData: state => state.data.questions[state.question],
-    category: state => state.data.categories[state.category],
+    videoId: state => state.data.videos[state.video],
     introData: state => state.data.intro,
     outroData: state => state.data.results
 }
@@ -111,8 +112,8 @@ export const mutations = {
         state.playVideo = val
     },
 
-    handleWatched(state) {
-        state.watched = true
+    handleWatched(state, val) {
+        state.watched = val
     },
 
     handleRestart(state) {
@@ -146,16 +147,14 @@ export const mutations = {
             this.commit('handleEventId')
     },
     handleAnswer(state, val) {
-        
+        const currentPar = +state.data.questions[state.question].par
         if (val) {
             // correct
-            state.correct = [...state.correct, state.data.questions[state.question].id]
-            // state.gaData.value = 1
             state.score = (+state.data.questions[state.question].par * -1) + state.swings + state.score
-            console.log(+state.data.questions[state.question].par, state.swings)
+            state.correct = true
+            // state.gaData.value = 1
         } else {
             // incorrect
-            state.incorrect = [...state.incorrect, state.question]
             state.swings++
 
             // state.gaData.value = 0
@@ -170,11 +169,16 @@ export const mutations = {
         // state.correct.length === 15 && (state.win = true)
 
     },
-    handleWrong(state, val) {
-        state.wrong = val
+    handleModal(state, val) {
+        state.modal = val
+    },
+    handleVideo(state) {
+        state.video = state.video + 1
     },
     handleQuestion(state) {
         state.question++
+        state.correct = false
+        state.playVideo = false
     },
     setFreeze(state, val) {
         state.freeze = val

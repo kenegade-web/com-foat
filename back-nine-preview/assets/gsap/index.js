@@ -7,7 +7,7 @@ export const animations = {
         this.setBoard()
     },
     computed: {
-        ...mapState([]),
+        ...mapState(['view']),
     },
     methods: {
         // SETUP
@@ -27,9 +27,11 @@ export const animations = {
             const tl = gsap.timeline()
             gsap.set('.howto section', {opacity: 0})
             tl.to('.howto section', {opacity: 1, duration: 1})
+
         },
         playBoard() {
             const tl = gsap.timeline()
+            gsap.set('.game-board', {opacity: 0})
             tl
                 .to('.background-module .over', {opacity: 0, duration: 1, ease: 'power2.out'})
                 .to('.background-module .video', {opacity: 1, duration: 1, ease: 'power2.out'}, '<')
