@@ -4,7 +4,6 @@
         header
             img.logo(src='img/cb9-logo.svg')
         section.flex-col
-            //- img.logo(src='img/mm-logo.svg')
             p(v-html='data.copy')
         footer
             button.primary(@click='handleView' v-html='data.button')
@@ -21,7 +20,8 @@
                 ModulesForm
         section.flex.last-step(v-else)
             .confirm
-                p(v-html='data.confirm.title')
+                h1(v-html='data.confirm.title')
+                p(v-html='data.confirm.copy2')
                 p.hint(v-html='data.confirm.copy')
             button.primary(@click='handleNext' v-html='data.confirm.button')
         footer
@@ -51,8 +51,7 @@ export default {
 <style lang='sass' scoped>
 .intro-module
     @include flex-center-fill
-    width: 78%
-    height: 78%
+    max-width: 1000px
     header, section, footer
         @include flex-center-fill
     .intro, .howto
@@ -60,18 +59,21 @@ export default {
         flex-direction: column
         width: 100%
         height: 100%
-        min-height: 380px
-        max-height: 580px
+        min-height: 440px
+        max-height: 540px
         z-index: 99
-        p
-            font-size: 1.5rem
+        p, h1
+            font-size: 1.4rem
             padding: 1rem 0.5rem
-            line-height: 1.2
+            line-height: 1.15
             font-weight: 300
+        h1
+            font-size: 1.6rem
         strong
             font-size: 1.5rem !important
         header
             height: 22.5%
+            min-height: 88px
             align-items: flex-end
             padding-bottom: 2.5%
             max-width: 100%
@@ -86,10 +88,12 @@ export default {
         footer
             height: 40%
             flex-flow: column
+            button
+                margin-top: 1.5rem
             p
                 width: 70%
                 font-size: 1.15rem
-                margin-top: 1.5rem
+                margin-top: 0.5rem
     .intro
         background: $cb9-white
     .howto

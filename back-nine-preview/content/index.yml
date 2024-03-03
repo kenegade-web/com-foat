@@ -8,174 +8,207 @@ categories:
 intro:
   button: Hit The Links
   copy: The PLAYERS Championship hosts the world’s premier professional golfers. Comcast Business’ premier solutions empower businesses worldwide with a human touch.
-  copy2: Comcast Business is a proud partner of <strong>The PLAYERS</strong> Championship and official sponsor of the <strong>PGA TOUR</strong>.
+  copy2: Comcast Business is a proud partner of <strong>The PLAYERS Championship</strong> and official sponsor of the <strong>PGA TOUR</strong>.
   howto:
     copy:
       - AIM FOR THE PIN TO WIN!
       - Monthly prizing awarded from March thru July
       - Qualified leaderboard winners will receive an email notification with prize redemption details at the end of each month
   confirm:
-    title: YOU’RE ALL TEED UP!
+    title: <strong>YOU’RE ALL TEED UP!</strong>
     copy: "HINT: Remember, this is golf. The lowest score wins."
+    copy2: Now let's head to the <strong>Back 9</strong> – starting on <strong>Hole 10</strong>!
     button: Let's Play
 questions:
-  - category: XPE Xfinity Mobile
-    text: As of September 1, 2023, the new XPE Xfinity Mobile service discount is ____ off per month.
+  - id: 0
+  - id: 10
+    par: 4
+    text: "Comcast Business SD-WAN is a Secure Networking solution designed to keep businesses secure and connected, letting them:"
     options:
       -
-      - 20%
-      - $10
-      - $20
-      - 10%
-    correct: 1
-    response: Employees who have Xfinity Internet as part of the Xfinity Promoter Experience can enjoy 20% off their monthly Xfinity Mobile service plans per month.
-  - category: XPE Xfinity Mobile
-    text: As of September 1, 2023, employees can get $200 for each new line ported over from another carrier.
+      - Monitor & view their entire network
+      - Manage network traffic across locations
+      - Connect applications to the cloud
+      - All of the Above
+    correct: 4
+    right:
+      - Hole-in-one!
+      - Eagle!
+      - Birdie!
+    wrong:
+      - Were you aiming for the sand? Take another swing.
+      - You’re on the green! Send that ball home.
+      - That was a tough one. Let’s head to the next hole.
+    response: Comcast Business SD-WAN lets customers monitor their network, manage network traffic, and allows applications to connect to the cloud.
+  - id: 11
+    par: 5
+    text: Comcast Business’ SD-WAN Secure Network solutions can connect sites, remote teams and even _____ environments.
     options:
       -
-      - True
-      - False
-    correct: 1
-    response: In addition to the monthly XPE Xfinity Mobile service discount, employees on XPE can also receive $200 per line, for up to 10 lines, for each new line they port over.
-  - category: XPE Xfinity Mobile
-    text: What does XPE stand for?
+      - Cirrus
+      - Cloud
+      - Ether
+      - Mist
+      - Sky
+    correct: 2
+    right:
+      - Hole-in-one!
+      - Ooh, a rare albatross!
+      - Eagle!
+      - Birdie!
+    wrong:
+      - Ooh, in the rough. That’ll cost you a stroke.
+      - Shake it off. Everyone hits that tree. Try again.
+      - Ooh, just shy of the green. Hope you’ve got a good short game.
+      - That was a tough one. Let’s head to the next hole.
+    response: SD-WAN provides a robust, managed solution that can meet the needs of single- and multi-site locations needing secure access to applications in the cloud.
+  - id: 12
+    par: 4
+    text: What does SD-WAN stand for?
     options:
       -
-      - Xfinity Product Experts
-      - Xtra Proud Experts
-      - Xfinity Promoter Experience
-      - Xfinity Promo Engine
+      - Split Division — Wired Area Network
+      - Security Domain — Wide Area Network
+      - Software Defined — Wide Area Network
+      - Self Directing — Wireless Area Network
     correct: 3
-    response: The Xfinity Promoter Experience (formerly Courtesy Services) offers eligible employees discounts on the family of Xfinity offerings – including free digital TV and Internet service, along with special rates on a variety of other Xfinity services.
-  - category: XPE Xfinity Mobile
-    text: How do Comcast Employees sign up for Xfinity Mobile?
+    right:
+      - Hole-in-one!
+      - Eagle!
+      - Birdie!
+    wrong:
+      - Ooh, in the rough. That’ll cost you a stroke.
+      - You’re on the green! Send that ball home.
+      - That was a tough one. Let’s head to the next hole.
+    response: Comcast Business’ Software Defined — Wide Area Network delivers resilience and continuity so business can stay connected to thousands of employees.
+  - id: 13
+    par: 3
+    text: What does SD-WAN stand for?
     options:
       -
-      - Xfinity Retail Stores
-      - By calling 1-800-Xfinity
-      - Xfinitymobile.com
-      - All of these are correct
-    correct: 4
-    response: Employees can easily sign up for Xfinity Mobile through BAU channels such as Xfinitymobile.com, by calling 1-800-Xfinity, or visiting an Xfinity Store. Once signed up, the discount is automatically applied at your bill cycle date.
-  - category: XPE Xfinity Mobile
-    text: When will employees see the XPE Xfinity Mobile service discount on their bill?
-    options:
-      -
-      - At the close of their billing cycle
-      - At anytime during the month
-      - At the beginning of their billing cycle
-      - On the monthly paper bill
-    correct: 1
-    response: The discount will be applied at the close of the bill cycle. Because of this, the discount will not appear on the account until the time the bill is generated. Auto pay runs approximately 20 days after the bill is generated.
-  - category: XPE Xfinity Mobile
-    text: If an employee is an existing Xfinity Mobile customer, the discount is automatically applied.
-    options:
-      -
-      - True
-      - False
-    correct: 1
-    response: The discount is automatically applied at the end of the bill cycle beginning September 1, 2023.
-  - category: XPE Xfinity Mobile
-    text: The XPE Xfinity Mobile service discount includes monthly service plans and ______.
-    options:
-      -
-      - Data overages & Global Travel Pass
-      - Line fees for tablets & smart watches
-      - Xfinity Mobile Protection Plan (XMPP)
-      - All of these
-    # options:
-    #   -
-    #   - Monthly service plans and line fees for tablets and smart watches
-    #   - Data overages, monthly service plans, and line fees for tablets and smart watches
-    #   - Monthly service plans, line fees for tablets and smart watches, data overages, Xfinity Mobile Protection Plan (XMPP), and Global Travel Pass
-    #   - Xfinity Mobile Protection Plan (XMPP), Global Travel Pass, and monthly service plans
-    correct: 4
-    response: The new 20% XPE Xfinity Mobile service discount is on your monthly service plans, line fees for tablets and smart watches, data overages, Xfinity Mobile Protection Plan (XMPP), and Global Travel Pass.
-  - category: XPE Xfinity Mobile
-    text: With the new XPE Xfinity Mobile service discount, employees can stack on other XM promotions marketed to our customers.
-    options:
-      -
-      - True
-      - False
-    correct: 1
-    response: The savings keep coming. On top of the XPE Xfinity Mobile service discount, eligible employees can take advantage of additional Xfinity Mobile promotions for which they qualify.
-  - category: Xfinity Mobile Plan
-    text: What are Xfinity Mobile’s two primary data options?
-    options:
-      -
-      - Unlimited and By the Gig
-      - Unlimited & 10 Gig
-      - By the Gig & 10 Gig
-      - By the Gig & 100 Gig
-    correct: 1
-    response: Xfinity Mobile gives customers the ability to create the best mobile plan to fit their needs with By the Gig options of shared mobile data or Unlimited, which include Intro, Plus, and Premium options.
-  - category: Xfinity Mobile Plan
-    text: One line of Unlimited data is available for as low as ____ when you have two or more lines.
-    options:
-      -
-      - $45/mo
-      - $50/mo
-      - $30/mo
-      - $35/mo
+      - Comcast Business Cyber Driver™
+      - Comcast Business IoTDefender™
+      - Comcast Business SecurityEdge™
     correct: 3
-    response: The data you need at a price you'll love. One line of Unlimited data is available for as low as $30/mo when you have two or more lines, including By the Gig.
-  - category: Xfinity Mobile Plan
-    text: Xfinity Mobile's advertised cost for two lines of Unlimited Intro is lower than ____.
+    right:
+      - Hole-in-one!
+      - Birdie!
+    wrong:
+      - Were you aiming for the water? You can still get a birdie.
+      - That was a tough one. Let’s head to the next hole.
+    response: Comcast Business SecurityEdge™ with Business Internet is an easy-to-use cloud-based solution that safeguards connected devices against costly cyberthreats.
+  - id: 14
+    par: 4
+    text: Comcast Business’ SD-WAN with Advanced Security solutions protects a customers’ network by blocking against.
     options:
       -
-      - Only Verizon
-      - Only AT&T
-      - AT&T, Verizon & T-Mobile
-      - AT&T, T-Mobile & Comcast
+      - Ransomware, malware
+      - Botnets, Phishing
+      - Network intrusion
+      - All of the Above
+    correct: 4
+    right:
+      - Hole-in-one!
+      - Eagle!
+      - Birdie!
+    wrong:
+      - Were you aiming for the water? You can still get a birdie.
+      - That was a tough one. Let’s head to the next hole.
+      - Just missed it. Maybe listen to those caddie tips.
+    response: Comcast Business Cybersecurity protects against ransomware, malware, botnets, phishing, and more.
+  - id: 15
+    par: 4
+    text: Cybersecurity is more than blocking phishing scams and malware. A breakdown in ______ can stop a business in its tracks.
+    options:
+      -
+      - Glide path
+      - Network traffic
+      - Stable diffusion
+      - Stack exchange
+    correct: 2
+    right:
+      - Hole-in-one!
+      - Eagle!
+      - Birdie!
+    wrong:
+      - We’re you aiming for the sand? Try again.
+      - You’re on the green! Send that ball home.
+      - That was a tough one. Let’s head to the next hole.
+    response: Comcast Business Cybersecurity can protect against threats to a business’ network, devices, traffic, cloud services, applications, and more.
+  - id: 16
+    par: 5
+    text: Comcast Business powers businesses with Connectivity thru ethernet services with a dedicated fiber network backed by service level agreements and symmetrical upload and download speed up to ______.
+    options:
+      -
+      - 10 Gbps
+      - 20 Gbps
+      - 50 Gbps
+      - 100 Gbps
+      - 500 Gbps
+    correct: 4
+    right:
+      - Hole-in-one!
+      - Ooh, a rare albatross!
+      - Eagle!
+      - Birdie!
+    wrong:
+      - We’re you aiming for the water? Try again.
+      - Whoa! You sky’d the green on that one. Dial it back, Hercules.
+      - Ooh, just shy of the green. Hope you’ve got a good short game.
+      - That was a tough one. Let’s head to the next hole.
+    response: Companies depend on fast, reliable, and secure networks. So it’s a good thing Comcast Business can deliver 100 Gbps speed.
+  - id: 17
+    par: 3
+    text: Comcast Business UcaaS solutions allow businesses to coordinate via email, text, instant message, and voice. What does UcaaS stand for?
+    options:
+      -
+      - Universal Calling-arc Set
+      - United Channel-applications System
+      - Unified Communications as a Service
     correct: 3
-    response: Save hundreds a year over T-Mobile, AT&T, and Verizon with the best price for two lines of Unlimited.
-  - category: Xfinity Mobile
-    text: Comcast employees can receive up to 60% off "Like New" Xfinity Mobile devices.
+    right:
+      - Hole-in-one!
+      - Birdie!
+    wrong:
+      - Everyone goes in the drink here. But you can still get that birdie.
+      - That was a tough one. Let’s head to the next hole.
+    response: Letting businesses easily coordinate communications, Unified Communications as a Service (UCaaS) solutions enhance collaboration and productivity.
+  - id: 18
+    par: 4
+    text: Comcast Business networking solutions can link locations, data centers, cloud services, and connect to the public Internet and ______.
     options:
       -
-      - True
-      - False
-    correct: 1
-    response: In partnership with third-party retailer Rexi, eligible Comcast employees can receive up to 60% off "Like New" Xfinity Mobile devices through the Xfinity Promoter Experience (XPE).
-  - category: Xfinity Mobile
-    text: Xfinity Mobile's network includes ____ secure WiFi hotspots.
-    options:
-      -
-      - 50
-      - 200
-      - 20,000
-      - 22 million
-    correct: 4
-    response: Xfinity Mobile customers can automatically connect to 22 million secure Xfinity WiFi hotspots nationwide to save money on data.
-  - category: Xfinity Mobile
-    text: Global Travel pass costs as little as $___ per line per day.
-    options:
-      -
-      - $5
-      - $12
-      - $15
-      - $20
-    correct: 1
-    response: Global Travel Pass is just $5 per line per day in Mexico and Canada, and only $10 per line per day in over 170 other countries.
-  - category: Xfinity Mobile
-    text: Customers who enroll in the Xfinity Mobile Protection Plan can protect their mobile device or tablet for as low as $___ per day.
-    options:
-      -
-      - $1.00
-      - $5.00
-      - $0.50
-      - $0.23
-    correct: 4
-    response: Protect the device you love with XMPP. Customers can save hundreds on device repairs and enjoy peace of mind at a low monthly cost.
+      - Local government
+      - Mobile networks
+      - Public utilities
+      - Secure hackers
+    correct: 2
+    right:
+      - Hole-in-one!
+      - Eagle!
+      - Birdie!
+    wrong:
+      - Oh, maybe you were aiming for the trees? Try again.
+      - Last shot. Drop it in the cup and head for the clubhouse.
+      - That was a tough one. Let’s head to the clubhouse.
+    response: Scalable and seamless data networking solutions can link locations, data centers, cloud services, and mobile networks and connect with the public Internet.
+
 results:
   win:
-    title: 15 OUT OF 15!
-    copy: Perfect score – Xfinity customers are in good hands with you on their side.
-    copy2: Now don’t forget about the amazing savings Comcast employees now get with Xfinity Mobile.
-    button: MOVE AGAIN
+    title: You're Aces!
+    copy: You’re clearly an Enterprise-level Comcast Business expert.
+    copy2: With a score like that, you could give the greatest golfers of all time a run for their money. You’re sure to be at the top of our leaderboard.<br>Did this game help you learn more or reinforce your Comcast Business solutions knowledge?
+    button: View Leaderboard
+  pass:
+    title: A Premier Showing!
+    copy: Not a perfect score, but you got close.
+    copy2: You’re obviously a premium talent, just like a pro golfer or Comcast Business’ premium services.<br>Did this game help you learn more or reinforce your Comcast Business solutions knowledge?
+    button: View Leaderboard
   lose:
-    title: YOU SCORED
-    title2: OUT OF 15!
-    copy: Congratulations! You will be entered to win Xchange points.
-    copy2: And don’t forget, every Comcast employee wins with big discounts on Xfinity Mobile.
-    button: MOVE AGAIN
+    title: You Tried, But Seriously, Golf is Hard.
+    copy: The best players never rest and are always improving. That’s the same reason Comcast Business is always innovating.
+    copy2: The future is always coming, and we’re future-ready.<br>Did this game help you learn more or reinforce your Comcast Business solutions knowledge?
+    button: View Leaderboard
+  confirmation:
+    title: Thank you for playing the Comcast Business Back 9
+    copy: Now see where you stand on our leaderboard.

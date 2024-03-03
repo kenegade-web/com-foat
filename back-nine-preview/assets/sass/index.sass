@@ -90,29 +90,29 @@ $x-purple: #5A23B9
 
 @keyframes correct
     0%
-        background: $mtm-primary
-        border-color: $mtm-dark
+        border-color: $cb9-black
+        color: $cb9-black
 
     50%
-        background: $x-green
-        border-color: $mtm-green
+        border-color: $x-green
+        color: $x-green
 
     100%
-        background: $mtm-primary
-        border-color: $mtm-dark
+        border-color: $cb9-black
+        color: $cb9-black
 
 @keyframes incorrect
     0%
-        background: $mtm-primary
-        border-color: $mtm-dark
+        border-color: $cb9-black
+        color: $cb9-black
 
     50%
-        background: $x-red
-        border-color: $mtm-red
+        border-color: $x-red
+        color: $x-red
 
     100%
-        background: $mtm-primary
-        border-color: $mtm-dark
+        border-color: $cb9-black
+        color: $cb9-black
 
 // button
 button
@@ -156,6 +156,11 @@ button
 
     &.incorrect
         animation: incorrect ease-in-out 0.65s 3
+    &.disabled
+        opacity: 0.75
+        border-color: $cb9-tertiary !important
+        color: $cb9-tertiary !important
+        pointer-events: none !important
 
 // helpers
 .freeze

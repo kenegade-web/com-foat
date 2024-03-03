@@ -9,9 +9,7 @@
         ModulesOutro(v-if='view === "outro"')
     footer
         img(src='img/cb9-cb-logo.png')
-        //- ModulesTimer(v-if='view === "game"')
     ModulesBackground
-    //- ModulesAudio
 </template>
 
 <script>
@@ -21,7 +19,7 @@ import { animations } from '../assets/gsap'
 export default {
     middleware: ['password-protect'],
     mixins: [animations],
-    computed: { ...mapGetters({}), ...mapState(['view', 'animate', 'howto', 'showForm', 'playVideo', 'watched']) },
+    computed: { ...mapGetters({}), ...mapState(['view', 'howto', 'showForm', 'playVideo', 'watched']) },
     mounted() {
         this.$store.commit('setQuestions')
         // this.$store.commit('handleEventId')
@@ -36,10 +34,6 @@ export default {
             if (val === 'game') {
                 this.$nextTick(() => {
                     this.setBoard()
-                    // this.playBoard()
-                    // setTimeout(() => {
-                    //     this.$store.commit('handleTimer')
-                    // }, 4000)
                 })
             }
         },
@@ -47,10 +41,6 @@ export default {
             if (val === true) {
                 this.$nextTick(() => {
                     this.playBoard()
-                    // this.playBoard()
-                    // setTimeout(() => {
-                    //     this.$store.commit('handleTimer')
-                    // }, 4000)
                 })
             }
         },
@@ -58,10 +48,6 @@ export default {
             if (val === true) {
                 this.$nextTick(() => {
                     this.playQuestion()
-                    // this.playBoard()
-                    // setTimeout(() => {
-                    //     this.$store.commit('handleTimer')
-                    // }, 4000)
                 })
             }
         },
@@ -78,29 +64,6 @@ export default {
                     this.playNext()
                 })
             }
-        },
-        animate(val) {
-            if (val === 'move') {
-                this.$nextTick(() => {
-                    this.moveSpace()
-                })
-            }
-            if (val === 'space') {
-                this.$nextTick(() => {
-                    this.updateSpace()
-                })
-            }
-            if (val === 'intro') {
-                this.$nextTick(() => {
-                    this.playIntro()
-                })
-            }
-            if (val === 'ender') {
-                this.$nextTick(() => {
-                    this.endAnimate()
-                })
-            }
-            setTimeout(() => this.$store.commit('handleAnimate', ''), 1000)
         }
     }
 }
@@ -116,7 +79,7 @@ export default {
     color: $cb9-black
     header, section, footer
         @include flex-center-fill
-        width: 100vw
+        width: 100dvw
     header
         background: $cb9-dark
         min-height: 110px
@@ -133,7 +96,8 @@ export default {
             img
                 max-height: 100%
     section
-        padding: 1rem 0
+        container-type: inline-size
+        padding-top: 1rem
         z-index: 12
     footer
         background: transparent
@@ -144,11 +108,10 @@ export default {
             margin-bottom: 5px
 //
 
-// @media only screen and (max-height: 650px) and (min-width: 1000px)
-//     .main-screen
-//         header
-//         section
-//         footer
+@media only screen and (max-height: 650px) and (min-width: 1000px)
+    .main-screen
+        section
+            align-items: flex-start
 
 // @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
 //     .main-screen

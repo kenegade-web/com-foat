@@ -4,18 +4,15 @@
     ModulesQuestion(v-if='modal')
     .game-board
         header
-            span HOLE 10
+            span(v-html='`Hole ${data.id}`')
         section
             .question
                 .copy
-                    span Comcast Business SD-WAN is a Secure Networking solution designed to keep businesses secure and connected, letting them:
+                    span(v-html='data.text')
                 .hole
                     img(src='img/hole-10-up.png')
             .options
-                button Monitor & View their entire network
-                button Manage network traffic across locations
-                button Connect applications to the cloud
-                button All of the Above
+                button(v-for='(option, i) in data.options' @click='handleAnswer' :data-choice="option" :data-option='i' v-html='option')
 
         footer
 </template>
@@ -23,8 +20,26 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({}), ...mapState(['view', 'modal', 'correct']) },
+    computed: { ...mapGetters({ data: 'questionData' }), ...mapState(['view', 'modal', 'correct', 'question']) },
     methods: {
+        handleAnswer(event) {
+            +event.target.dataset.option === this.data.correct
+                ? (this.$store.commit('handleAnswer', true), event.target.classList.add('correct'))
+                : (this.$store.commit('handleAnswer', false), event.target.classList.add('incorrect'),
+                    setTimeout(() => event.target.classList.add('disabled'), 1950))
+
+            this.$store.commit('handleFreeze', { val: true, time: 2500 })
+
+            // setTimeout(() => this.$store.commit('handleResponse', true), 2000)
+
+            ///SET UP ANALYTICS
+            // this.$store.commit('GA_DATAHANDLE', {
+            //     question: this.data.text,
+            //     choice: event.target.dataset.choice,
+            //     category: 'Love That Mobile | ' + 'Category: ' + this.category,
+            //   }
+
+        },
         handleAudio(mode, id) {
             this.$store.dispatch('audio/handleAudio', {
                 mode: mode,
@@ -38,20 +53,17 @@ export default {
 <style lang='sass' scoped>
 .game-module
     @include flex-center-fill
-    position: relative
+    max-width: 1000px
     .game-board
-        display: flex
-        flex-direction: column
-        align-items: center
-        width: 78%
-        height: 78%
-        min-height: 380px
-        max-height: 620px
+        @include flex-center-fill
+        flex-flow: column
+        max-height: 500px
         background: $cb9-white
         header, section, footer
             @include flex-center-fill
         header
             height: 12.5%
+            min-height: 68px
             width: 100%
             padding: 1% 0 0.5% 0
             background: $cb9-tertiary
@@ -101,6 +113,8 @@ export default {
                     font-size: 1rem
                     padding-left: 0.4rem
                     padding-right: 0.4rem
+                    &:first-child
+                        display: none
                     &:hover
                         color: $cb9-primary
                         border-color: $cb9-primary
@@ -110,6 +124,13 @@ export default {
 
 // @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
 //     .game-module
+@media only screen and (max-height: 650px) and (min-width: 1000px)
+.game-module
+        .game-board
+            section
+                .options
+                    height: 100%
+
 @media (max-width: 980px) 
     .game-module
         .game-board

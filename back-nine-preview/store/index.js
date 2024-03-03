@@ -7,6 +7,8 @@ export const state = () => ({
     howto: false,
     playVideo: false,
     watched: false,
+    swings: 0,
+    score: 0,
     //
     gameLive: false,
     isYammer: false,
@@ -72,7 +74,7 @@ export const state = () => ({
 })
 
 export const getters = {
-    questionData: state => state.questionBank[state.question - 1],
+    questionData: state => state.data.questions[state.question],
     category: state => state.data.categories[state.category],
     introData: state => state.data.intro,
     outroData: state => state.data.results
@@ -160,11 +162,12 @@ export const mutations = {
         state.timerGo = !state.timerGo, state.started = true
     },
     setQuestions(state) {
-        state.questionBank = state.data.questions.sort(() => 0.5 - Math.random())
+        const order = [4, 5, 4, 3, 4, 4, 5, 3, 4]
+        // state.questionBank = state.data.questions.sort(() => 0.5 - Math.random())
         // let getRandom = () => [...Array(2).keys()].map(i => i).sort(() => Math.random() - 0.5)
-        // let arr1 = []
-        // let arr2 = []
-        // let arr3 = []
+        let arr1 = data.questions.filter((el) => el.par === 3)
+        let arr2 = data.questions.filter((el) => el.par === 4)
+        let arr3 = data.questions.filter((el) => el.par === 5)
         // let arr4 = []
         // let arr5 = []
         // let random = getRandom()
@@ -176,30 +179,27 @@ export const mutations = {
         // state.questionBank = [...arr1, ...arr2, ...arr3, ...arr4, ...arr5]
     },
     handleAnswer(state, val) {
-        const check = (a, b) => b.every(n => a.includes(n))
+        
         if (val) {
             // correct
-            state.correct = [...state.correct, state.question]
-            state.category === 1 && check(state.correct, [1, 2, 3]) && (state.categoryCorrect = [...state.categoryCorrect, 1])
-            state.category === 2 && check(state.correct, [4, 5, 6]) && (state.categoryCorrect = [...state.categoryCorrect, 2])
-            state.category === 3 && check(state.correct, [7, 8, 9]) && (state.categoryCorrect = [...state.categoryCorrect, 3])
-            state.category === 4 && check(state.correct, [10, 11, 12]) && (state.categoryCorrect = [...state.categoryCorrect, 4])
-            state.category === 5 && check(state.correct, [13, 14, 15]) && (state.categoryCorrect = [...state.categoryCorrect, 5])
-
-            state.gaData.value = 1
-            state.entry.score++
+            state.correct = [...state.correct, state.data.questions[state.question].id]
+            // state.gaData.value = 1
+            state.score = (+state.data.questions[state.question].par * -1) + state.swings + state.score
+            console.log(+state.data.questions[state.question].par, state.swings)
         } else {
             // incorrect
             state.incorrect = [...state.incorrect, state.question]
-            state.gaData.value = 0
+            state.swings++
+            // state.gaData.value = 0
         }
-        state.gaData.category = state.data.categories[state.category]
-        state.gaData.question = state.questionBank[state.question - 1].text
-        this.commit('GA_DATAPUSH')
-            // end / win / lose
-        let allQuestions = [...state.correct, ...state.incorrect]
-        allQuestions.length === 15 && (state.end = true, this.commit('GA_RESULTSET'))
-        state.correct.length === 15 && (state.win = true)
+        // state.gaData.category = state.data.categories[state.category]
+        // state.gaData.question = state.questionBank[state.question - 1].text
+        // this.commit('GA_DATAPUSH')
+
+        // end / win / lose
+        // let allQuestions = [...state.correct, ...state.incorrect]
+        // allQuestions.length === 15 && (state.end = true, this.commit('GA_RESULTSET'))
+        // state.correct.length === 15 && (state.win = true)
 
     },
     handleProgress(state) {

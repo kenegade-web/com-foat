@@ -24,8 +24,9 @@ export default {
     },
     methods: {
         setVideo(val) {
+            const videoIds = [918708628, 918708628, 918708773, 918708924, 918709046, 918709125, 918709296, 918709450, 918709599, 918709685]
             const options = {
-                id: 918168678,
+                id: videoIds[this.question],
                 autoplay: true,
                 loop: false,
                 width: 'auto',
