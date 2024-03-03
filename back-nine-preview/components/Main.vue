@@ -21,7 +21,6 @@ export default {
     mixins: [animations],
     computed: { ...mapGetters({}), ...mapState(['view', 'howto', 'showForm', 'playVideo', 'watched']) },
     mounted() {
-        this.$store.commit('setQuestions')
         // this.$store.commit('handleEventId')
         this.$nextTick(() => {
             // this.$store.dispatch('getLeaderboard')

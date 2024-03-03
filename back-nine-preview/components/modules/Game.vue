@@ -6,11 +6,20 @@
         header
             span(v-html='`Hole ${data.id}`')
         section
+            Transition(name='fade')
+                .modal(v-if='wrong' @click='handleWrong')
+                    .copy
+                        span(v-html='data.wrong[swings]')
+                    .wrong
+                        img.wrong-x(src='img/cb9-wrong.svg')
+                    .next
+                        button.primary(@click='handleWrong' v-if='swings < data.par') Try Again
+                        button.primary(v-else) Next Hole
             .question
                 .copy
                     span(v-html='data.text')
                 .hole
-                    img(src='img/hole-10-up.png')
+                    img(:src='`img/cb9-hole-${data.id}.png`')
             .options
                 button(v-for='(option, i) in data.options' @click='handleAnswer' :data-choice="option" :data-option='i' v-html='option')
 
@@ -20,13 +29,16 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'questionData' }), ...mapState(['view', 'modal', 'correct', 'question']) },
+    computed: { ...mapGetters({ data: 'questionData' }), ...mapState(['view', 'modal', 'correct', 'question', 'swings', 'wrong']) },
     methods: {
         handleAnswer(event) {
             +event.target.dataset.option === this.data.correct
                 ? (this.$store.commit('handleAnswer', true), event.target.classList.add('correct'))
                 : (this.$store.commit('handleAnswer', false), event.target.classList.add('incorrect'),
-                    setTimeout(() => event.target.classList.add('disabled'), 1950))
+                    setTimeout(() => {
+                        event.target.classList.add('disabled')
+                        this.$store.commit('handleWrong', true)
+                    }, 1950))
 
             this.$store.commit('handleFreeze', { val: true, time: 2500 })
 
@@ -39,6 +51,9 @@ export default {
             //     category: 'Love That Mobile | ' + 'Category: ' + this.category,
             //   }
 
+        },
+        handleWrong() {
+            this.$store.commit('handleWrong', false)
         },
         handleAudio(mode, id) {
             this.$store.dispatch('audio/handleAudio', {
@@ -74,6 +89,29 @@ export default {
             height: 85%
             width: 94%
             padding-top: 2.5%
+            position: relative
+            .modal
+                @include flex-center-absolute
+                flex-flow: column
+                width: 100%
+                height: 90%
+                background: rgb(255 255 255 / 96%)
+                z-index: 100
+                .copy
+                    @include flex-center
+                    height: 10%
+                    width: 100%
+                .wrong
+                    @include flex-center
+                    height: 70%
+                    width: 100%
+                    img
+                        max-height: 75%
+                        width: 100%
+                .next
+                    @include flex-center
+                    height: 20%
+                    width: 100%
             .question
                 display: flex
                 flex-flow: column

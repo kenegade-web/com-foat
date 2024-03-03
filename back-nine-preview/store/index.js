@@ -7,6 +7,8 @@ export const state = () => ({
     howto: false,
     playVideo: false,
     watched: false,
+    wrong: false,
+    question: 0,
     swings: 0,
     score: 0,
     //
@@ -17,7 +19,6 @@ export const state = () => ({
     response: false,
     animate: '',
     category: 1,
-    question: 0,
     questionBank: [],
     correct: [],
     incorrect: [],
@@ -144,40 +145,6 @@ export const mutations = {
             this.commit('setQuestions')
             this.commit('handleEventId')
     },
-    handleResponse(state, val) {
-        window.scrollTo(0, 1)
-        state.response = val
-    },
-    handleAnimate(state, val) {
-        state.animate = val
-    },
-
-    handleTimer(state) {
-        state.started ? (state.timerGo = !state.timerGo, state.timeRestart = true) : setTimeout(() => {
-            this.commit('timerFirstGo')
-        }, 3000);
-        // state.entry.timeraw = payload
-    },
-    timerFirstGo(state) {
-        state.timerGo = !state.timerGo, state.started = true
-    },
-    setQuestions(state) {
-        const order = [4, 5, 4, 3, 4, 4, 5, 3, 4]
-        // state.questionBank = state.data.questions.sort(() => 0.5 - Math.random())
-        // let getRandom = () => [...Array(2).keys()].map(i => i).sort(() => Math.random() - 0.5)
-        let arr1 = data.questions.filter((el) => el.par === 3)
-        let arr2 = data.questions.filter((el) => el.par === 4)
-        let arr3 = data.questions.filter((el) => el.par === 5)
-        // let arr4 = []
-        // let arr5 = []
-        // let random = getRandom()
-        // random.forEach(i => arr1 = [...arr1, state.data.questions['category-1'][i]])
-        // random.forEach(i => arr2 = [...arr2, state.data.questions['category-2'][i]])
-        // random.forEach(i => arr3 = [...arr3, state.data.questions['category-4'][i]]) // flipped 3 / 4
-        // random.forEach(i => arr4 = [...arr4, state.data.questions['category-3'][i]])
-        // random.forEach(i => arr5 = [...arr5, state.data.questions['category-5'][i]])
-        // state.questionBank = [...arr1, ...arr2, ...arr3, ...arr4, ...arr5]
-    },
     handleAnswer(state, val) {
         
         if (val) {
@@ -190,6 +157,7 @@ export const mutations = {
             // incorrect
             state.incorrect = [...state.incorrect, state.question]
             state.swings++
+
             // state.gaData.value = 0
         }
         // state.gaData.category = state.data.categories[state.category]
@@ -202,14 +170,8 @@ export const mutations = {
         // state.correct.length === 15 && (state.win = true)
 
     },
-    handleProgress(state) {
-        if (state.question === 3 || state.question === 6 || state.question === 9 || state.question === 12) { state.category++ }
-        state.question++
-            state.response = false
-        state.animate = 'move'
-        setTimeout(() => {
-            this.commit('handleTimer')
-        }, 2750)
+    handleWrong(state, val) {
+        state.wrong = val
     },
     handleQuestion(state) {
         state.question++
@@ -220,10 +182,6 @@ export const mutations = {
     handleFreeze(state, { val, time }) {
         state.freeze = val
         setTimeout(() => this.commit('setFreeze', !val), time)
-    },
-    setEntryTime(state, payload) {
-        state.entry.time = payload.time
-        state.entry.timeraw = payload.timeraw
     },
     GA_DATAHANDLE(state, payload) {
         // state.gaData.category = payload.category
