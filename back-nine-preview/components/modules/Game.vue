@@ -1,7 +1,7 @@
 <template lang='pug'>
 .game-module
     include ../../assets/pug/index
-    .game-board
+    .game-board(:class='{long: data.options?.length > 5}')
         header
             span(v-html='`Hole ${data.id}`')
         section
@@ -116,8 +116,9 @@ export default {
             .modal
                 @include flex-center-absolute
                 flex-flow: column
-                width: 100%
-                height: 90%
+                width: 101%
+                height: 101%
+                top: 0
                 background: rgb(255 255 255 / 96%)
                 z-index: 100
                 .title
@@ -148,11 +149,12 @@ export default {
                     @include flex-center
                     height: 20%
                     width: 100%
+                    padding-bottom: 5%
                 &.correct
                     .title
-                        height: 1%
+                        height: 5%
                     .result
-                        height: 79%
+                        height: 75%
                         justify-content: flex-start
             .question
                 display: flex
@@ -232,19 +234,89 @@ export default {
                     flex-flow: row wrap
                     button
                         max-width: 48%
+            &.long
+                max-height: 535px
+                section
+                    .question
+                        height: 45%
+                        .copy
+                            height: auto
+                        .hole
+                            width: 40%
+                    .options
+                        height: 55%
+@media (max-width: 650px)
+    .game-module
+        .game-board
+            max-height: 100%
+            section
+                flex-flow: column
+                .question
+                    width: 100%
+                    height: 60%
+                    flex-flow: row
+                    .copy
+                        width: 60%
+                        height: auto
+                    .hole
+                        width: 40%
+                        height: auto
+                .options
+                    width: 100%
+                    height: 40%
+                    flex-flow: row wrap
+                    button
+                        max-width: 98%
+            footer
+                height: 100%
+            &.long
+                max-height: 100%
+                section
+                    .question
+                        height: 45%
+                        .copy
+                            height: auto
+                        .hole
+                            width: 40%
+                    .options
+                        height: 55%
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .game-module
         .game-board
             @include flex-center-fill
             width: 92%
-            max-height: 92%
+            max-height: 100%
             background: $cb9-white
-            .question
-                .copy
-                    padding-left: 1rem !important
-            .options
-                max-height: 28% !important
-                button
-                    height: 80px
+            header
+                height: 100%
+                max-height: 88px
+                span
+                    font-size: 2.5rem
+            section
+                .modal
+                    height: 120%
+                    &.correct
+                        .result
+                            span
+                                margin: 1rem 0 15% 0
+                            p
+                                font-size: 2rem
+                        .next
+                            button
+                                height: 90px
+                                max-width: 88%
+                                font-size: 1.4rem !important
+                                margin-bottom: 0.5rem
+                .question
+                    .copy
+                        font-size: 1.75rem
+                        padding-left: 1rem !important
+                .options
+                    button
+                        height: 90px
+                        font-size: 1.4rem !important
+                        margin-bottom: 0.5rem
+            footer
+                height: 100%
 
 </style>
