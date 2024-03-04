@@ -54,7 +54,7 @@ export default {
                 player.getVideoId().then((id) => console.log(`player: ${id}`))
                 player.on('bufferend', () => {
                     this.$store.commit('handleBuffered', true)
-                    player.play()
+                    // this.view !== 'intro' && player.play()
                 })
             } else {
                 player.pause()
@@ -83,7 +83,6 @@ export default {
         bottom: 50px
         z-index: 2
         container-type: inline-size
-        // opacity: 0 // gsap
     .bg
         @include flex-center-absolute
         background-color: $cb9-dark
