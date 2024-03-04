@@ -6,9 +6,11 @@ export const state = () => ({
     view: 'intro',
     howto: false,
     playVideo: false,
+    buffered: false,
     watched: false,
-    wrong: false,
+    preNext: false,
     modal: false,
+    wrong: false,
     question: 0,
     video: 1,
     swings: 0,
@@ -112,8 +114,15 @@ export const mutations = {
         state.playVideo = val
     },
 
+    handleBuffered(state, val) {
+        state.buffered = val
+    },
+    handlePreNext(state, val) {
+        state.preNext = val
+    },
     handleWatched(state, val) {
         state.watched = val
+        state.howto = false
     },
 
     handleRestart(state) {

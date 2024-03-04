@@ -112,12 +112,21 @@ $x-purple: #5A23B9
     0%
         border-color: $cb9-black
         color: $cb9-black
-    50%
+    20%
         border-color: $x-red
         color: $x-red
-    100%
+    40%
         border-color: $cb9-black
         color: $cb9-black
+    60%
+        border-color: $x-red
+        color: $x-red
+    80%
+        border-color: $cb9-black
+        color: $cb9-black
+    100%
+        border-color: $x-red
+        color: $x-red
 
 // button
 button
@@ -157,10 +166,10 @@ button
             color: $mtm-primary
             background: $mtm-white
     &.correct
-        animation: correct ease-in-out 1.95s 1 forwards
+        animation: correct ease-in-out 1s 1 forwards
 
     &.incorrect
-        animation: incorrect ease-in-out 0.65s 3
+        animation: incorrect ease-in-out 1s 1 forwards
     &.disabled
         opacity: 0.75
         border-color: $cb9-tertiary !important

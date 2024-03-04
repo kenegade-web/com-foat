@@ -7,7 +7,7 @@ export const animations = {
         this.setBoard()
     },
     computed: {
-        ...mapState(['view']),
+        ...mapState(['view', 'howto']),
     },
     methods: {
         // SETUP
@@ -23,7 +23,7 @@ export const animations = {
                 .from('.background-module .bg', { scale: 1.25, opacity: 0.75, duration: 1.5, ease: 'circ.out' })
                 .from('#intro', { opacity: 0, duration: 1, ease: "power1.inOut" }, '< +1')
         },
-        playNext() {
+        playHowto() {
             const tl = gsap.timeline()
             gsap.set('.howto section', {opacity: 0})
             tl.to('.howto section', {opacity: 1, duration: 1})
@@ -31,11 +31,26 @@ export const animations = {
         },
         playBoard() {
             const tl = gsap.timeline()
-            gsap.set('.game-board', {opacity: 0})
+            if(this.howto === true) {
+                tl
+                    .to('.background-module .over', {opacity: 0, duration: 1, ease: 'power2.out'}, '<')
+                    .to('.background-module .video', {opacity: 1, duration: 1, ease: 'power2.out'}, '<')
+                    .to('.main-screen footer img', {opacity: 0, duration: 1, ease: 'power2.out'}, '<')
+            }
+
+        },
+        playNext() {
+            const tl = gsap.timeline()
             tl
                 .to('.background-module .over', {opacity: 0, duration: 1, ease: 'power2.out'})
                 .to('.background-module .video', {opacity: 1, duration: 1, ease: 'power2.out'}, '<')
                 .to('.main-screen footer img', {opacity: 0, duration: 1, ease: 'power2.out'}, '<')
+        },
+        playPreNext() {
+            const tl = gsap.timeline()
+            gsap.set('.background-module .video', {opacity: 0})
+            tl
+                .to('.game-board', {opacity: 0, duration: 0.5, ease: 'power2.out'})
         },
         playQuestion() {
             const tl = gsap.timeline()

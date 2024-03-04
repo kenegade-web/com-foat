@@ -30,19 +30,34 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'questionData' }), ...mapState(['view', 'modal', 'correct', 'question', 'swings', 'modal', 'correct']) },
+    computed: { ...mapGetters({ data: 'questionData' }), ...mapState(['view', 'modal', 'correct', 'question', 'swings', 'modal', 'correct', 'buffered']) },
+    watch: {
+        buffered(val) {
+            if (val === true) {
+                this.$nextTick(() => {
+                    if (this.view !== 'intro') {
+                        setTimeout(() => {
+                            this.$store.commit('handleQuestion')
+                            const all = this.$el.querySelectorAll('.options button')
+                            all.forEach((el) => el.classList.remove('disabled', 'correct', 'incorrect'))
+                        }, 500)
+                    }
+                })
+            }
+        }
+    },
     methods: {
         handleAnswer(event) {
             +event.target.dataset.option === this.data.correct
                 ? (this.$store.commit('handleAnswer', true), event.target.classList.add('correct'),
                     setTimeout(() => {
                         this.$store.commit('handleModal', true)
-                    }, 1950))
+                    }, 1050))
                 : (this.$store.commit('handleAnswer', false), event.target.classList.add('incorrect'),
                     setTimeout(() => {
                         event.target.classList.add('disabled')
                         this.$store.commit('handleModal', true)
-                    }, 1950))
+                    }, 1050))
 
             this.$store.commit('handleFreeze', { val: true, time: 2500 })
 
@@ -61,12 +76,7 @@ export default {
         },
         handleNext() {
             this.$store.commit('handlePlayVideo', true)
-            setTimeout(() => {
-                this.$store.commit('handleQuestion')
-                const all = this.$el.querySelectorAll('.options button')
-                all.forEach((el) => el.classList.remove('disabled', 'correct', 'incorrect'))
-                this.$store.commit('handleWatched', false)
-            }, 500)
+            this.$store.commit('handlePreNext', true)
         },
         handleAudio(mode, id) {
             this.$store.dispatch('audio/handleAudio', {

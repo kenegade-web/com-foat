@@ -22,7 +22,7 @@ export default {
             }
         },
         watched(val) {
-            if (val === true) {
+            if (val === false) {
                 this.$nextTick(() => {
                     this.$store.commit('handleVideo')
                 })
@@ -44,18 +44,18 @@ export default {
             player.setCurrentTime(0)
             player.setPlaybackRate('2')
             player.on('timeupdate', (vid) => {
-                if (vid.percent >= 0.98) {
+                if (vid.percent >= 0.97) {
                     player.pause()
-                    setTimeout(() => {
-                        this.$store.commit('handleWatched', true)
-                    }, 500)
+                    this.$store.commit('handleWatched', true)
                 }
             })
 
             if (val) {
                 player.getVideoId().then((id) => console.log(`player: ${id}`))
-                player.play()
-
+                player.on('bufferend', () => {
+                    this.$store.commit('handleBuffered', true)
+                    player.play()
+                })
             } else {
                 player.pause()
             }
@@ -83,6 +83,7 @@ export default {
         bottom: 50px
         z-index: 2
         container-type: inline-size
+        // opacity: 0 // gsap
     .bg
         @include flex-center-absolute
         background-color: $cb9-dark

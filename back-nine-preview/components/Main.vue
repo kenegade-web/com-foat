@@ -19,7 +19,7 @@ import { animations } from '../assets/gsap'
 export default {
     middleware: ['password-protect'],
     mixins: [animations],
-    computed: { ...mapGetters({}), ...mapState(['view', 'howto', 'showForm', 'playVideo', 'watched']) },
+    computed: { ...mapGetters({}), ...mapState(['view', 'howto', 'showForm', 'playVideo', 'preNext', 'watched', 'buffered']) },
     mounted() {
         // this.$store.commit('handleEventId')
         this.$nextTick(() => {
@@ -47,20 +47,35 @@ export default {
             if (val === true) {
                 this.$nextTick(() => {
                     this.playQuestion()
+                    setTimeout(() => {
+                        this.$store.commit('handleWatched', false)
+                        this.$store.commit('handleBuffered', false)
+                        this.$store.commit('handlePreNext', false)
+                    }, 2500)
                 })
+            }
+        },
+        buffered(val) {
+            if (val === true) {
+                this.view !== 'intro' && this.playNext()
+            }
+        },
+        preNext(val) {
+            if (val === true) {
+                this.playPreNext()
             }
         },
         howto(val) {
             if (val === true) {
                 this.$nextTick(() => {
-                    this.playNext()
+                    this.playHowto()
                 })
             }
         },
         showForm(val) {
             if (val === false) {
                 this.$nextTick(() => {
-                    this.playNext()
+                    this.playHowto()
                 })
             }
         }
