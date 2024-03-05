@@ -1,0 +1,273 @@
+<template lang='pug'>
+section
+    .modal
+        .column(class="qr-code w-1/6 max-w-xs flex-col justify-center items-center")
+            h1.my-24 COMCAST<br>BUSINESS<br>
+              span BACK 9
+            img.mt-8.mb-4(src="img/qr-code.svg")
+            p(class="text-center font-medium") Scan this code to play the game.
+        .column(class="board-grid")
+            .ltm-rank
+                .title #
+                span(v-for='el in top15' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.rowNum }}
+            .ltm-name
+                .title &nbsp;
+                span(v-for='el in top15' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.display_name }}
+            .ltm-score
+                .title total
+                span(v-for='el in top15' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.score }}
+            .ltm-hole
+                .title thru
+                span(v-for='el in top15' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.hole }}
+        .column(class="board-grid grid2")
+            .ltm-rank
+                .title.xs-d-none #
+                span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.rowNum }}
+            .ltm-name
+                .title.xs-d-none &nbsp;
+                span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.display_name }}
+            .ltm-score
+                .title.xs-d-none total
+                span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.score }}
+            .ltm-hole
+                .title.xs-d-none thru
+                span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.hole }}
+</template>
+
+<script>
+import { mapState, mapGetters } from 'vuex'
+export default {
+  mounted() {
+      this.$store.commit('handleEventId')
+      this.$nextTick(() => {
+        //this.$store.dispatch('getLeaderboard')
+        this.$store.commit('startBoardScroll')
+      })
+        //this.$store.dispatch('getLeaderboard')
+        setInterval(() => {
+            // this.$store.dispatch('getLeaderboard')
+        }, 30000)
+    },
+    computed: {
+        ...mapGetters({}),
+        // ...mapState(['leaderboard']),
+        ...mapState({ leaderboard: 'dummy', boardScroll: 'boardScroll' }),
+        // ...mapState(['leaderboard', 'boardScroll', 'gameLive']),
+        top15() { return this.leaderboard.slice(this.boardsLeft[0], this.boardsLeft[1]) },
+        top30() { return this.leaderboard.slice(this.boardsRight[0], this.boardsRight[1]) },
+        boardStart() {
+            return this.boardIndex * 15
+        },
+        boardsLeft() {
+            return [this.boardIndex * 15, parseInt(this.boardIndex * 15 + 15)]
+        },
+        boardsRight() {
+            return [(this.boardIndex + 1) * 15, parseInt((this.boardIndex + 1) * 15 + 15)]
+        },
+        boardLength() {
+            return this.leaderboard.length / 15
+        }
+    },
+
+    data() {
+        return {
+            showLeader: false,
+            boardIndex: 0,
+        }
+  },
+    methods: {
+       handlePreview(event) {
+          event.shiftKey ? this.$store.commit('handleGameLive', true) : null
+        }
+    },
+    watch: {
+        boardIndex() {
+            if (this.boardIndex >= this.boardLength) {
+                this.boardIndex = 0
+            }
+        },
+        boardLength() {
+            this.boardLength > 2 && this.$store.commit('startBoardScroll')
+        },
+        // boardScroll(val) {
+        //     console.log('boardScroll' + val)
+        //     val ? setInterval(() => {
+        //         this.boardIndex++
+        //     }, 7000) : null
+        // }
+    }
+}
+</script>
+
+<style lang="sass" scoped>
+section
+  @include flex-center-absolute
+  @include x-font
+  position: relative
+  margin-top: 4dvh
+  .modal
+    position: relative
+    aspect-ratio: 16 / 9
+    display: flex
+    width: 95dvw
+    //min-width: 1100px
+    height: 80dvh
+    background: transparentize(white, 0.15)
+    // border: 8px solid $mtm-primary
+    // border-left: 16px solid $mtm-primary
+    // border-right: 16px solid $mtm-primary
+    padding: 0.5rem 1rem
+    z-index: 10
+    .column.qr-code
+      height: 75vh
+      margin-top: 1.5vh
+      background: white
+      margin-right: 12px
+      border: 1px solid #173061
+      h1
+        font-size: 3.6vh
+        line-height: 1.1
+        font-family: "montserrat"
+        span
+          background: #EEC242
+          padding: 10px 30px 9px
+          display: inline-block
+      p
+        font-size: 2.5vh
+        color: black
+        width: 80%
+        line-height: 1.3
+      img
+        width: 21vw
+        max-width: 70%
+    .board-grid
+        display: inline-grid
+        grid-template-columns: 1fr 4fr 1fr 1fr
+        // padding: 1rem 1rem
+        &.qr-code
+            max-width: 280px
+            padding-left: 30px
+            padding-right: 30px
+            align-items: center
+        .rank
+            font-size: 1.75vh
+            // text-transform: uppercase
+            padding: 0.1rem 0.5rem 0.87rem
+            font-weight: bold
+            color: #414141
+            background: none
+            border-bottom: 1px solid #ffffff69
+        .title
+            font-size: 2vh
+            text-transform: uppercase
+            padding: 0.71rem 0.5rem .05rem
+            font-weight: bold
+            color:  #414141
+            background: none
+            border-bottom: 1px solid #ffffff69
+        div
+            span
+                display: block
+                line-height: 3.15vh
+                width: 100%
+                padding: 0.55rem 0.5rem .1rem
+                font-weight: 300
+                z-index: 2
+                background: #173061
+                color: white
+                border: 1px solid white
+                margin-bottom: .5dvh
+            // span.rank-20
+
+        .ltm-rank
+            text-align: center
+            span
+                font-size: 1.65vh
+                border-right: 2px
+                // border-radius: 12px 0 0 12px
+                margin-right: -1px
+        .ltm-name
+            span
+                font-size: 2vh
+                // border-right: 1px solid white
+        .ltm-score
+            text-align: center
+            font-size: 2.3vh
+            span
+                border-right: none
+                border-left: none
+        .ltm-hole
+            text-align: center
+            span
+                text-align: center
+                font-size: 1.8vh
+                // border-left: 1px solid white
+                // border-radius: 0 12px 12px 0
+                // margin-left: -1rem
+                // width: calc(100% + 1rem)
+                // padding-left: 0
+        &:nth-child(3)
+            margin-left: 12px
+        .ltm-rank
+          // width: 3vw
+          span
+          color: white
+        .ltm-name
+            // width: 55%
+            color: white
+        .ltm-score
+            // width: 25%
+            color: white
+        .ltm-hole
+            border-right: 1px
+            text-align: center
+            // width: 20%
+            color: white
+    &:after
+        // content: 'Play to earn your spot on the leaderboard.'
+        position: fixed
+        display: flex
+        justify-content: center
+        align-items: center
+        bottom: 0
+        left: 0
+        width: 100%
+        height: 10%
+        font-size: 3.2vh
+        color: white
+        letter-spacing: 3px
+        text-transform: uppercase
+        background: #230954
+        z-index: 2
+    & > div
+        width: 100%
+        height: 100%
+        display: flex
+@media (max-width: 980px)
+  .modal
+      aspect-ratio: auto
+      flex-flow: column
+      width: 100%
+      min-width: 100%
+      height: 100%
+      min-height: 88vh
+      margin-bottom: 10%
+      overflow-y: scroll
+      .column.qr-code
+          display: none
+      .board-grid
+          width: 100%
+          padding: 0 0.5rem
+          .xs-d-none
+            display: none
+      .board-grid.grid2:nth-child(3)
+          margin-left: 0px
+      // &:after
+      //   display: none
+      // & > div
+      //   // width: 90%
+
+
+
+</style>
+
