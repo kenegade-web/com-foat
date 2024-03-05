@@ -265,6 +265,7 @@ export default {
                     flex-flow: row wrap
                     button
                         max-width: 48%
+                        margin-top: 0
             &.long
                 max-height: 535px
                 section

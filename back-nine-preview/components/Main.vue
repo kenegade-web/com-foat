@@ -29,6 +29,7 @@ export default {
         // this.$store.commit('handleEventId')
         this.$nextTick(() => {
             // this.$store.dispatch('getLeaderboard')
+            window.scrollTo(0, 1)
         })
         this.playIntro()
         this.$store.commit('handleFreeze', { val: true, time: 2500 })
@@ -108,6 +109,7 @@ export default {
     color: $cb9-black
     overflow: hidden
     user-select: none
+    -webkit-text-size-adjust: 100%
     header, section, footer
         @include flex-center-fill
         width: 100dvw

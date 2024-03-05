@@ -23,6 +23,15 @@
                 h1(v-html='data.confirm.title')
                 p(v-html='data.confirm.copy2')
                 p.hint(v-html='data.confirm.copy')
+                .rate
+                    p Rate how comfortable you are talking about Comcast Business solutions.
+                    StarRating(
+                        :increment='0.5'
+                        :max-rating='5'
+                        inactive-color='#616161'
+                        active-color='#EEC140'
+                        :star-size='26'
+                        :show-rating='false')
             button.primary(@click='handleNext' v-html='data.confirm.button')
         footer
 
@@ -30,7 +39,11 @@
 
 <script>
 import { mapState, mapGetters } from 'vuex'
+import StarRating from 'vue-star-rating'
 export default {
+    components: {
+        StarRating
+    },
     computed: { ...mapGetters({ data: 'introData' }), ...mapState(['view', 'howto', 'showForm']) },
     methods: {
         handleView() {
@@ -125,12 +138,22 @@ export default {
             padding: 1rem
             p
                 font-size: 1.65rem
+                padding-bottom: 0.5rem
             h1
                 font-size: 1.65rem
                 text-transform: uppercase
+                padding-bottom: 0.5rem
+            .rate
+                @include flex-center
+                flex-flow: column
+                padding-top: 0.75rem
+                p
+                    font-size: 1.55rem
+                    padding-bottom: 0
             .hint
                 font-size: 1.45rem
                 color: $cb9-secondary
+                padding: 0.25rem
         header
             background: $cb9-white
         section
