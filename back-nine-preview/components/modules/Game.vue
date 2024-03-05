@@ -121,6 +121,8 @@ export default {
             span
                 @include x-font-bold
                 color: $cb9-dark
+            &:nth-child(2)
+              float: right
         section
             height: 85%
             width: 94%
@@ -237,7 +239,7 @@ export default {
                 .options
                     height: 100%
 
-@media (max-width: 980px) 
+@media (max-width: 980px)
     .game-module
         .game-board
             section
@@ -343,7 +345,7 @@ export default {
                         padding-left: 1rem !important
                         align-items: center
                     .hole
-                        align-items: center 
+                        align-items: center
                 .options
                     button
                         height: 90px

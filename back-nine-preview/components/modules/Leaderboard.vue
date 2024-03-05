@@ -89,12 +89,12 @@ export default {
         boardLength() {
             this.boardLength > 2 && this.$store.commit('startBoardScroll')
         },
-        // boardScroll(val) {
-        //     console.log('boardScroll' + val)
-        //     val ? setInterval(() => {
-        //         this.boardIndex++
-        //     }, 7000) : null
-        // }
+        boardScroll(val) {
+            console.log('boardScroll' + val)
+            val ? setInterval(() => {
+                this.boardIndex++
+            }, 7000) : null
+        }
     }
 }
 </script>
@@ -106,16 +106,23 @@ section
   position: relative
   margin-top: 4dvh
   .modal
+    overflow: hidden
+    &::before
+      content: ''
+      position: absolute
+      background: radial-gradient(transparent 39%, #fffef50f 70%, transparent 41%)
+      height: 170%
+      width: 90%
+      lefT: 70%
+      top: -60%
+      overflow: hidden
     position: relative
     aspect-ratio: 16 / 9
     display: flex
     width: 95dvw
-    //min-width: 1100px
-    height: 80dvh
+    height: 82dvh
     background: transparentize(white, 0.15)
-    // border: 8px solid $mtm-primary
-    // border-left: 16px solid $mtm-primary
-    // border-right: 16px solid $mtm-primary
+    border: 5px double #173061
     padding: 0.5rem 1rem
     z-index: 10
     .column.qr-code
