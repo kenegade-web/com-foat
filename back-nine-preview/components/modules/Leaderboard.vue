@@ -3,7 +3,7 @@ section
     .modal
         .column(class="qr-code w-1/6 max-w-xs flex-col justify-center items-center")
             h1.my-24 COMCAST<br>BUSINESS<br>
-              span BACK 9
+                span BACK 9
             img.mt-8.mb-4(src="img/qr-code.svg")
             p(class="text-center font-medium") Scan this code to play the game.
         .column(class="board-grid")
@@ -37,12 +37,12 @@ section
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-  mounted() {
-      this.$store.commit('handleEventId')
-      this.$nextTick(() => {
-        //this.$store.dispatch('getLeaderboard')
-        this.$store.commit('startBoardScroll')
-      })
+    mounted() {
+        this.$store.commit('handleEventId')
+        this.$nextTick(() => {
+            //this.$store.dispatch('getLeaderboard')
+            this.$store.commit('startBoardScroll')
+        })
         //this.$store.dispatch('getLeaderboard')
         setInterval(() => {
             // this.$store.dispatch('getLeaderboard')
@@ -74,10 +74,10 @@ export default {
             showLeader: false,
             boardIndex: 0,
         }
-  },
+    },
     methods: {
-       handlePreview(event) {
-          event.shiftKey ? this.$store.commit('handleGameLive', true) : null
+        handlePreview(event) {
+            event.shiftKey ? this.$store.commit('handleGameLive', true) : null
         }
     },
     watch: {
@@ -211,7 +211,7 @@ section
         .ltm-rank
           // width: 3vw
           span
-          color: white
+            color: white
         .ltm-name
             // width: 55%
             color: white
