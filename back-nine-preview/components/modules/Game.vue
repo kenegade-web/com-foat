@@ -9,7 +9,7 @@
                 .modal(v-if='modal' @click='handleModal' :class='{correct}')
                     .title
                         span(v-if='!correct' v-html='data.wrong[swings]')
-                    .result
+                    .result(:class='{miss: correct && swings >= data.par - 1}')
                         img.wrong-x(v-if='!correct' src='img/cb9-wrong.svg')
                         span(v-if='correct' v-html='data.right[swings]')
                         p(v-if='correct' v-html='data.response')
@@ -57,6 +57,7 @@ export default {
                     setTimeout(() => {
                         event.target.classList.add('disabled')
                         this.$store.commit('handleModal', true)
+                        this.$store.commit('handleAnimate', 'wrong')
                     }, 1050))
 
             this.$store.commit('handleFreeze', { val: true, time: 2500 })
@@ -75,8 +76,20 @@ export default {
             this.$store.commit('handleModal', false)
         },
         handleNext() {
-            this.$store.commit('handlePlayVideo', true)
-            this.$store.commit('handlePreNext', true)
+            if (this.question === 9) {
+                this.$store.commit('handlePreNext', true)
+                setTimeout(() => {
+                    this.$store.commit('handleView')
+                }, 1250)
+
+            } else {
+                this.$store.commit('handlePlayVideo', true)
+                this.$store.commit('handlePreNext', true)
+                setTimeout(() => {
+                    this.$store.commit('handleSwings', 0)
+                }, 1250)
+            }
+
         },
         handleAudio(mode, id) {
             this.$store.dispatch('audio/handleAudio', {
@@ -119,19 +132,21 @@ export default {
                 width: 101%
                 height: 101%
                 top: 0
+                // background: rgb(255 255 255)
                 background: rgb(255 255 255 / 96%)
                 z-index: 100
                 .title
                     @include flex-center
                     height: 10%
                     width: 100%
+                    padding-top: 5%
                 .result
                     @include flex-center
                     flex-flow: column
                     height: 70%
                     width: 100%
                     img
-                        max-height: 75%
+                        max-height: 70%
                         width: 100%
                     p
                         font-size: 1.5rem
@@ -139,12 +154,14 @@ export default {
                         line-height: 1.25
                         max-width: 80%
                     span
-                        font-size: 1.65
                         font-weight: 600
                         background: $cb9-secondary
                         margin-bottom: 5%
                         width: 80%
                         padding: 1rem
+                    &.miss
+                        span
+                            background: transparent
                 .next
                     @include flex-center
                     height: 20%

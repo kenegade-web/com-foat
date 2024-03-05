@@ -1,6 +1,5 @@
 videos:
   - 918708628
-  - 918708628
   - 918708773
   - 918708924
   - 918709046
@@ -25,6 +24,7 @@ intro:
     button: Let's Play
 questions:
   - id: 0
+    par: 0
   - id: 10
     par: 4
     text: "Comcast Business SD-WAN is a Secure Networking solution designed to keep businesses secure and connected, letting them:"
@@ -211,7 +211,7 @@ results:
   lose:
     title: You Tried, But Seriously, Golf is Hard.
     copy: The best players never rest and are always improving. That’s the same reason Comcast Business is always innovating.
-    copy2: The future is always coming, and we’re future-ready.<br>Did this game help you learn more or reinforce your Comcast Business solutions knowledge?
+    copy2: The future is always coming, and we’re future-ready.<br><br>Did this game help you learn more or reinforce your Comcast Business solutions knowledge?
     button: View Leaderboard
   confirmation:
     title: Thank you for playing the Comcast Business Back 9

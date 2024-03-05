@@ -1,36 +1,45 @@
 <template lang='pug'>
+.outro-module
+    //- #outro.outro(v-if='!howto')
+    //-     header
+    //-         img.logo(src='img/cb9-logo.svg')
+    //-     section.flex-col
+    //-         p(v-html='data.copy')
+    //-     footer
+    //-         button.primary(@click='handleView' v-html='data.button')
+    //-         p(v-html='data.copy2')
+    #outro.howto
+        header
+            img.logo(src='img/cb9-logo.svg')
+        section.flex.last-step
+            .confirm
+                h1(v-html='data[result].title')
+                p(v-html='data[result].copy')
+                p.hint(v-html='data[result].copy2')
+            button.primary(@click='openLeaderboard' v-html='data[result].button')
+        footer
 
-.outro-module.flex.flex-col.max-w-7xl.relative
-    .accents.absolute.left
-        img(src="img/swirl-dots-heart.png")
-    .accents.absolute.right
-        img(src="img/hearts-dots.png")
-    header.flex.flex-col.mb-6
-        img.pt-4.mtm(src="img/mm-logo.svg")
-    section
-        //- .video
-        //-     iframe(width='100%' height='100%' src='https://www.youtube-nocookie.com/embed/kBar9b_0B0g?rel=0&modestbranding=0&showinfo=0&controls=0' frameborder='0' allowfullscreen='')
-        .copy.bg-white.rounded-2xl.shadow.py-6
-            p.title.text-4xl.mt-12(v-if='win' v-html='data.win.title')
-            p.title.text-4xl.mt-12(v-else) You Scored {{ entry.score }} out of 15
-            p(v-if='win' v-html='data.win.copy')
-            p(v-if='win' v-html='data.win.copy2')
-            p(v-if='!win' v-html='data.lose.copy')
-            p(v-if='!win' v-html='data.lose.copy2')
-    footer
-        button.primary(v-if='win' @click='handleView') {{data.win.button}}
-        button.primary(v-else @click='handleView') {{data.lose.button}}
-        button.primary(@click='openLeaderboard') view the leaderboard
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'outroData' }), ...mapState(['view', 'win', 'entry']) },
+    computed: {
+        ...mapGetters({ data: 'outroData' }), ...mapState(['view', 'howto', 'showForm', 'score']),
+        result() {
+            if (this.score >= -12) {
+                return 'lose'
+            } else
+                if (this.score >= -26) {
+                    return 'pass'
+                }
+                else {
+                    return 'win'
+                }
+        }
+    },
     methods: {
-        handleView() {
-            this.$store.commit('handleRestart')
-        },
+
         openLeaderboard() {
             window.open(window.location.href + 'leaderboard', '_self')
         }
@@ -41,152 +50,176 @@ export default {
 <style lang='sass' scoped>
 .outro-module
     @include flex-center-fill
+    max-width: 1000px
     header, section, footer
         @include flex-center-fill
-    flex-direction: column
-    background: transparentize($mtm-white, 0.025)
-    width: 100%
-    height: 100%
-    max-width: 95%
-    max-height: 95%
-    // border: 8px solid $mtm-primary
-    // border-left: 16px solid $mtm-primary
-    // border-right: 16px solid $mtm-primary
-    border-radius: 80px
-    padding-bottom: 1rem
-    z-index: 99
-    .accents
-        display: none
-        &.left
-            top: 10%
-            left: 8%
-        &.right
-            top: 50%
-            right: 5%
-        img
-            max-width: 200px
-    header
+    .outro, .howto
+        display: flex
+        flex-direction: column
         width: 100%
-        img.mtm
-            max-width: 26%
-            margin-top: 1rem
-        p
-            font-weight: 400
-            text-transform: uppercase
-            letter-spacing: -2px
+        height: 100%
+        min-height: 440px
+        max-height: 540px
+        z-index: 99
+        p, h1
+            font-size: 1.4rem
+            padding: 1rem 0.5rem
             line-height: 1.15
-            padding-top: 1rem
-            color: $mtm-primary
-    section
-        z-index: 10
-        .video
-            width: 90%
-            height: 100%
-            margin-left: 5%
-        .copy
-            width: 90%
-            max-width: 900px
-            height: 100%
-        p
-            padding: 0.25rem 0.5rem
+            font-weight: 300
+        h1
+            font-size: 1.6rem
+        strong
+            font-size: 1.5rem !important
+        header
+            height: 22.5%
+            min-height: 88px
+            align-items: flex-end
+            padding-bottom: 2.5%
+            max-width: 100%
+            margin: 0 auto
+            .logo
+                max-width: 70%
+        section
+            height: 30%
+            padding: 0.5rem
+            max-width: 70%
+            margin: 0 15%
+        footer
+            height: 40%
+            flex-flow: column
+            button
+                margin-top: 1.5rem
+            p
+                width: 70%
+                font-size: 1.15rem
+                margin-top: 0.5rem
+    .outro
+        background: $cb9-white
+    .howto
+        background: $cb9-gray
+        .form-wrap
+            align-items: center
+            max-width: 90%
+            margin: 0 auto
+            .info
+                flex: 3
+                height: 90%
+                display: flex
+                flex-flow: column
+                color: $cb9-white
+                padding: 1rem
+                font-size: 1.5rem
+                line-height: 1
+                text-align: left
+                p
+                    color: $cb9-secondary
+                    padding-bottom: 0
+                    padding-left: 0
+            .form
+                flex: 4
+                height: 90%
+                padding-left: 2.5%
+        .confirm
+            color: $cb9-white
+            padding: 1rem
+            font-size: 1.5rem
+            .hint
+                color: $cb9-secondary
+        header
+            background: $cb9-white
+        section
+            height: 72%
             max-width: 80%
-            margin: 0 10% 0.5rem 10%
-            font-weight: 400
-            font-size: 1.85rem
-            line-height: 1.15
-            &.title
-                text-transform: uppercase
-                font-size: 2.25rem
-                font-weight: bold
-                margin: 10px 20%
-                width: 60%
-                text-transform: uppercase
-                color: $mtm-primary
-                padding-bottom: 0.5rem
-                margin-bottom: 1rem
-                font-weight: 600
-                border-bottom: 3px solid $mtm-primary
-    footer
-        button
-            align-self: flex-end
-            margin: 1rem 0.5rem
-            max-width: 325px
+            margin: 0 auto
+            &.last-step
+                flex-flow: column
+                justify-content: space-around
+        footer
+            height: 5%
+            button
+                align-self: flex-end
 
 //
 
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
-    .outro-module
-        min-height: 110%
-        header
-            margin: 0.5% 0
-            max-height: 125px
-            img.mtm
-                max-width: 38%
-        section
-            .video
-                height: 76%
-                margin: 1% 2.5% 0 5%
-                align-self: flex-start
-            .copy
-                width: 92%
-                height: auto
-                margin: 0
-                padding: 3.5rem 1.5rem 3.5rem 1.5rem
-                p
-                    max-width: 100%
-                    margin: 0
-                    line-height: 1.05
-                    &.title
-                        font-size: 2rem
-                        margin: 1rem 0 0.5rem 0
-        footer
-            height: 100px
-            button
-                max-width: 80%
-                height: 80px
-                line-height: 1
-                font-size: 2rem
-                align-self: center
-                margin-bottom: 2.5%
-                z-index: 2
-        .accents
-            &.left
-                top: 3%
-                left: 3%
+// @media only screen and (max-height: 650px) and (min-width: 1000px)
+//     .intro-module
+//         .intro
+//             header
+//             section
+//             footer
+//         .howto
+//             header
+//             section
+//             footer
+
+// @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+//     .intro-module
+//         .intro
+//             header
+//             section
+//             footer
+//         .howto
+//             header
+//             section
+//             footer
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
-    .outro-module
-        max-width: 95%
-        header
-            height: 55%
-            margin-bottom: 2.5%
-            img.mtm
-                max-width: 90%
-        section
-            flex-flow: row wrap
-            align-items: center
-            justify-content: center
-            .video
-                width: 86%
-                height: 60%
+    .intro-module
+        width: 92%
+        height: 92%
+        .intro, .howto
+            max-height: 100%
+            min-height: 100%
+            header
+                height: 10%
+                padding-bottom: 2.5%
+                max-width: 100%
+                .logo
+                    max-width: 88%
+            section
+                max-width: 88%
                 margin: 0 auto
-            .copy
-                width: 100%
-                height: auto
-                margin: 1.5rem 1.5rem 0 1.5rem
-                padding: 3.5rem 0.25rem 2.5rem 0.25rem
+            footer
+                button
+                    height: 90px
+                    font-size: 1.65rem
+                    margin-bottom: 5%
+        .intro
             p
-                line-height: 1.1
-                &.title
+                font-size: 1.85rem
+            section
+                height: 52.5%
+            footer
+                height: 30%
+                p
+                    font-size: 1.5rem
+                    width: 90%
+                button
+                    max-width: 80%
+                    margin-bottom: 5%
+        .howto
+            p
+                font-size: 1.65rem
+                line-height: 1.25
+            span
+                font-size: 1.85rem
+                padding-bottom: 1rem
+            section
+                height: 85%
+                flex-flow: column
+                &.form-wrap
+                    margin-top: 1.5rem
+            footer
+                height: 2.5%
+            .confirm
+                padding: 0.15rem
+                h1
+                    font-size: 2.35rem
+                p
                     font-size: 2rem
-                    margin-bottom: 0.5rem
-        footer
             button
-                max-width: 80%
-                height: 100px
-                line-height: 1
-                font-size: 2rem
-                align-self: flex-end
-                margin-bottom: 5%
+                max-width: 90%
+                height: 90px
+                font-size: 1.65rem
 
 </style>

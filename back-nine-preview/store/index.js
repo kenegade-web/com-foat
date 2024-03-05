@@ -4,6 +4,7 @@ export const state = () => ({
     data,
     dummy,
     view: 'intro',
+    animate: '',
     howto: false,
     playVideo: false,
     buffered: false,
@@ -12,7 +13,7 @@ export const state = () => ({
     modal: false,
     wrong: false,
     question: 0,
-    video: 1,
+    video: 0,
     swings: 0,
     score: 0,
     correct: false,
@@ -22,7 +23,6 @@ export const state = () => ({
     update:'',
     modal: false,
     response: false,
-    animate: '',
     category: 1,
     questionBank: [],
     categoryCorrect: [],
@@ -100,8 +100,9 @@ export const mutations = {
                     state.howto = true
                 break
             case 'game':
-                state.modal = !state.modal
-                state.end && (this.commit('handleAnimate', 'ender'), setTimeout(() => this.commit('handleEnd'), 2000))
+                // state.modal = !state.modal
+                // state.end && (this.commit('handleAnimate', 'ender'), setTimeout(() => this.commit('handleEnd'), 2000))
+                state.view = 'outro'
                 break
         }
     },
@@ -120,9 +121,17 @@ export const mutations = {
     handlePreNext(state, val) {
         state.preNext = val
     },
+    handleSwings(state, val) {
+        state.swings = val
+
+    },
     handleWatched(state, val) {
         state.watched = val
         state.howto = false
+    },
+
+    handleAnimate(state, val) {
+        state.animate = val
     },
 
     handleRestart(state) {

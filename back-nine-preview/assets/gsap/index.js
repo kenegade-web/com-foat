@@ -59,6 +59,11 @@ export const animations = {
                 .to('.background-module .video', {opacity: 0, duration: 1, ease: 'power2.out'}, '<')
                 .to('.main-screen footer img', {opacity: 1, duration: 1, ease: 'power2.out'}, '<')
                 .to('.game-board', {opacity: 1, duration: 1, ease: 'power2.out'}, '+0.5')
+        },
+        playWrong() {
+            const tl = gsap.timeline()
+            tl
+                .from('.result .wrong-x', {opacity: 0, scale: 0.25, duration: 1.25, ease: 'bounce.out', delay: 0.5})
         }
     }
 

@@ -9,6 +9,11 @@
     footer
         img(src='img/cb9-cb-logo.png')
     ModulesBackground
+    .dev
+        p(v-html='`score: ${score}`')
+        p(v-html='`swings: ${swings} `')
+        p(v-html='`answer: ${String.fromCharCode((questionData.correct ?? 0) - 1 + "A".charCodeAt(0))} `')
+        p(v-html='`Q:${question} hole:${questionData.id} par: ${questionData.par} `')
 </template>
 
 <script>
@@ -18,7 +23,7 @@ import { animations } from '../assets/gsap'
 export default {
     middleware: ['password-protect'],
     mixins: [animations],
-    computed: { ...mapGetters({}), ...mapState(['view', 'howto', 'showForm', 'playVideo', 'preNext', 'watched', 'buffered']) },
+    computed: { ...mapGetters(['questionData']), ...mapState(['view', 'animate', 'howto', 'showForm', 'playVideo', 'preNext', 'watched', 'buffered', 'score', 'swings', 'question']) },
     mounted() {
         // this.$store.commit('handleEventId')
         this.$nextTick(() => {
@@ -28,6 +33,14 @@ export default {
     },
     watch: {
         // gsap watcher
+        animate(val) {
+            if (val === 'wrong') {
+                this.$nextTick(() => {
+                    this.playWrong()
+                })
+            }
+            setTimeout(() => this.$store.commit('handleAnimate', ''), 1000)
+        },
         view(val) {
             if (val === 'game') {
                 this.$nextTick(() => {
@@ -120,6 +133,21 @@ export default {
         img
             max-height: 60px
             margin-bottom: 5px
+    .dev
+        position: fixed
+        height: 100px
+        padding: 0.5rem 1rem
+        color: #00ff00
+        font-family: 'Courier New', Courier, monospace
+        font-size: 18px
+        font-weight: 100
+        line-height: 1.1
+        text-align: right
+        border: 2px dotted #00ff00
+        background: rgb(0 0 0 / 20%)
+        top: 5px
+        right: 5px
+        z-index: 1000
 //
 
 @media (max-width: 980px)

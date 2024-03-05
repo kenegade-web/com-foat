@@ -11,7 +11,7 @@ import Player from '@vimeo/player'
 export default {
     computed: { ...mapGetters({ videoId: 'videoId' }), ...mapState(['view', 'playVideo', 'question', 'video', 'watched']) },
     mounted() {
-        this.setVideo(this.videoId)
+        this.setVideo()
     },
     watch: {
         playVideo(val) {
@@ -32,8 +32,8 @@ export default {
     methods: {
         setVideo(val) {
             const options = {
-                id: val,
-                autoplay: true,
+                id: val ?? 918708628,
+                autoplay: false,
                 loop: false,
                 width: 'auto',
                 background: 1,
@@ -43,22 +43,23 @@ export default {
             const player = new Player(bg, options)
             player.setCurrentTime(0)
             player.setPlaybackRate('2')
-            player.on('timeupdate', (vid) => {
-                if (vid.percent >= 0.97) {
-                    player.pause()
-                    this.$store.commit('handleWatched', true)
-                }
-            })
+            player.getVideoId().then((id) => console.log(`player: ${id}`))
+            player.play()
 
             if (val) {
-                player.getVideoId().then((id) => console.log(`player: ${id}`))
+                console.log('in', val)
                 player.on('bufferend', () => {
                     this.$store.commit('handleBuffered', true)
-                    // this.view !== 'intro' && player.play()
                 })
-            } else {
-                player.pause()
+                player.on('timeupdate', (vid) => {
+                    if (vid.percent >= 0.97) {
+                        player.pause()
+                        this.$store.commit('handleWatched', true)
+                    }
+                })
             }
+
+
 
         }
     },
@@ -98,7 +99,7 @@ export default {
     .background-module
         .over
             background: linear-gradient(to bottom,  rgba(0,0,0,0) 25%,rgba(7,13,63,0.5) 100%)
-        .bg
+        .bg.q0
             background-position: bottom
             background-size: 450%
 </style>
