@@ -88,6 +88,7 @@ export default {
     @include x-font
     display: grid
     grid-template-rows: 0.5fr 5fr 0.25fr
+    height: 100dvh
     overflow: hidden
     color: $cb9-black
     header, section, footer
@@ -121,6 +122,11 @@ export default {
             margin-bottom: 5px
 //
 
+@media (max-width: 980px)
+.main-screen
+        section
+            width: 96dvw
+            margin: auto
 @media only screen and (max-height: 650px) and (min-width: 1000px)
     .main-screen
         section

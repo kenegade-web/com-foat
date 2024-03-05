@@ -166,11 +166,8 @@ export default {
         width: 92%
         height: 92%
         .intro, .howto
-            max-height: 80%
-            min-height: 80%
-        .intro
-            p
-                font-size: 1.85rem
+            max-height: 100%
+            min-height: 100%
             header
                 height: 10%
                 padding-bottom: 2.5%
@@ -178,41 +175,48 @@ export default {
                 .logo
                     max-width: 88%
             section
-                height: 42.5%
-                max-width: 90%
+                max-width: 88%
                 margin: 0 auto
             footer
-                height: 45%
+                button
+                    height: 90px
+                    font-size: 1.65rem
+                    margin-bottom: 5%
+        .intro
+            p
+                font-size: 1.85rem
+            section
+                height: 52.5%
+            footer
+                height: 30%
                 p
                     font-size: 1.5rem
                     width: 90%
                 button
                     max-width: 80%
-                    height: 90px
-                    font-size: 1.65rem
+                    margin-bottom: 5%
         .howto
-            p, span
+            p
                 font-size: 1.65rem
-            header
-                height: 10%
-                padding-bottom: 2.5%
-                max-width: 100%
-                .logo
-                    max-width: 88%
+                line-height: 1.25
+            span
+                font-size: 1.85rem
+                padding-bottom: 1rem
             section
                 height: 85%
-                max-width: 88%
-                margin: 0 auto
                 flex-flow: column
                 &.form-wrap
                     margin-top: 1.5rem
             footer
                 height: 2.5%
             .confirm
+                padding: 0.15rem
+                h1
+                    font-size: 2.35rem
                 p
-                    font-size: 1.85rem
+                    font-size: 2rem
             button
-                max-width: 100%
+                max-width: 90%
                 height: 90px
                 font-size: 1.65rem
 

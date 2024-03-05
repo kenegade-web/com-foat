@@ -137,10 +137,16 @@ footer
 //   .form-module
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
   .form-module
+    .form
+      input
+        padding: 1.5rem 0.5rem 1.15rem 1rem
+        margin-bottom: 1rem
+      label
+        font-size: 1.2rem
     footer
       button
         max-width: 80%
         height: 90px
         font-size: 1.65rem
-        margin: 1.25rem auto 0 auto
+        margin: 2rem auto 0 auto
 </style>
