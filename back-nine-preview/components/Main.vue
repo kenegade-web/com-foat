@@ -3,6 +3,7 @@
     header
         .logos
             img(src='img/cb9-top-logos.png')
+    section
         ModulesIntro(v-if='view === "intro"')
         ModulesGame(v-if='view === "game"')
         ModulesOutro(v-if='view === "outro"')
