@@ -3,8 +3,7 @@
   display_name: PX team
   email: jacky_yang@comcast.com
   score: 10
-  time: 00:41:81
-  timeRaw: 41816
+  hole: 16
   created_at: "2023-02-10T15:52:21.000000Z"
   updated_at: "2023-02-10T16:30:39.000000Z"
   rowNum: 1
@@ -13,8 +12,7 @@
   display_name: Teresa
   email: teresa_blescia@comcast.com
   score: 10
-  time: "00:53:03"
-  timeRaw: 53032
+  hole: 16
   created_at: "2023-02-10T15:06:52.000000Z"
   updated_at: "2023-02-13T19:01:14.000000Z"
   rowNum: 2
@@ -23,8 +21,7 @@
   display_name: Mike F
   email: michael_janove@comcast.com
   score: 10
-  time: "01:04:41"
-  timeRaw: 62455
+  hole: 16
   created_at: "2023-02-13T20:33:02.000000Z"
   updated_at: "2023-02-13T20:33:02.000000Z"
   rowNum: 3
@@ -33,8 +30,7 @@
   display_name: Winner
   email: W@w.com
   score: 10
-  time: 02:07:72
-  timeRaw: 127724
+  hole: 16
   created_at: "2023-02-13T18:48:19.000000Z"
   updated_at: "2023-02-13T18:48:19.000000Z"
   rowNum: 4
@@ -43,8 +39,7 @@
   display_name: Testo
   email: testo@comcast.com
   score: 10
-  time: "02:28:35"
-  timeRaw: 239011
+  hole: 16
   created_at: "2023-02-13T17:13:59.000000Z"
   updated_at: "2023-02-13T17:13:59.000000Z"
   rowNum: 5
@@ -53,8 +48,7 @@
   display_name: test
   email: test@comcast.com
   score: 10
-  time: 05:35:67
-  timeRaw: 535067
+  hole: 16
   created_at: "2023-02-10T19:36:13.000000Z"
   updated_at: "2023-02-10T19:36:13.000000Z"
   rowNum: 6
@@ -63,8 +57,7 @@
   display_name: Ken
   email: ken@tere.com
   score: 9
-  time: 00:40:84
-  timeRaw: 40841
+  hole: 16
   created_at: "2023-02-09T16:07:17.000000Z"
   updated_at: "2023-02-09T16:09:03.000000Z"
   rowNum: 7
@@ -73,8 +66,7 @@
   display_name: CToal
   email: Chris_toal@cable.comcast.com
   score: 9
-  time: "00:57:17"
-  timeRaw: 57173
+  hole: 16
   created_at: "2023-02-10T15:07:41.000000Z"
   updated_at: "2023-02-13T22:04:34.000000Z"
   rowNum: 8
@@ -83,8 +75,7 @@
   display_name: Jeff
   email: jeffrey_Chin@comcast.com
   score: 9
-  time: "01:18:00"
-  timeRaw: 78001
+  hole: 16
   created_at: "2023-02-13T18:34:02.000000Z"
   updated_at: "2023-02-13T18:34:02.000000Z"
   rowNum: 9
@@ -93,8 +84,7 @@
   display_name: JAG
   email: jg@comcast.com
   score: 9
-  time: "01:22:31"
-  timeRaw: 122031
+  hole: 16
   created_at: "2023-02-10T15:36:33.000000Z"
   updated_at: "2023-02-10T15:36:33.000000Z"
   rowNum: 10
@@ -103,8 +93,7 @@
   display_name: Jae
   email: jae_sim@cable.comcast.com
   score: 8
-  time: "01:02:05"
-  timeRaw: 62050
+  hole: 16
   created_at: "2023-02-13T18:20:20.000000Z"
   updated_at: "2023-02-13T18:20:20.000000Z"
   rowNum: 11
@@ -113,8 +102,7 @@
   display_name: Shell
   email: S@d.com
   score: 8
-  time: 05:07:84
-  timeRaw: 507804
+  hole: 16
   created_at: "2023-02-10T18:38:03.000000Z"
   updated_at: "2023-02-10T18:38:03.000000Z"
   rowNum: 12
@@ -123,8 +111,7 @@
   display_name: Jimbo
   email: jimmy@comcast.com
   score: 4
-  time: "05:02:41"
-  timeRaw: 788888
+  hole: 16
   created_at: "2023-02-13T20:33:02.000000Z"
   updated_at: "2023-02-13T20:33:02.000000Z"
   rowNum: 13
@@ -133,8 +120,7 @@
   display_name: tesg 2
   email: teshjohn1@comcast.com
   score: 3
-  time: "00:41:04"
-  timeRaw: 41004
+  hole: 16
   created_at: "2023-02-13T17:29:04.000000Z"
   updated_at: "2023-02-13T17:29:04.000000Z"
   rowNum: 14
@@ -143,8 +129,7 @@
   display_name: Pete Y
   email: pete@comcast.com
   score: 3
-  time: 01:02:61
-  timeRaw: 62417
+  hole: 16
   created_at: "2023-02-13T20:33:02.000000Z"
   updated_at: "2023-02-13T20:33:02.000000Z"
   rowNum: 15
@@ -153,8 +138,7 @@
   display_name: tesg
   email: teshjohn@comcast.com
   score: 0
-  time: "00:39:04"
-  timeRaw: 39004
+  hole: 16
   created_at: "2023-02-13T17:29:04.000000Z"
   updated_at: "2023-02-13T17:29:04.000000Z"
   rowNum: 16
@@ -163,8 +147,7 @@
   display_name: PX team
   email: jacky_yang@comcast.com
   score: 10
-  time: 00:41:81
-  timeRaw: 41816
+  hole: 16
   created_at: "2023-02-10T15:52:21.000000Z"
   updated_at: "2023-02-10T16:30:39.000000Z"
   rowNum: 17
@@ -173,8 +156,7 @@
   display_name: Teresa
   email: teresa_blescia@comcast.com
   score: 10
-  time: "00:53:03"
-  timeRaw: 53032
+  hole: 16
   created_at: "2023-02-10T15:06:52.000000Z"
   updated_at: "2023-02-13T19:01:14.000000Z"
   rowNum: 18
@@ -183,8 +165,7 @@
   display_name: Mike F
   email: michael_janove@comcast.com
   score: 10
-  time: "01:04:41"
-  timeRaw: 62455
+  hole: 16
   created_at: "2023-02-13T20:33:02.000000Z"
   updated_at: "2023-02-13T20:33:02.000000Z"
   rowNum: 19
@@ -193,8 +174,7 @@
   display_name: Winner
   email: W@w.com
   score: 10
-  time: 02:07:72
-  timeRaw: 127724
+  hole: 16
   created_at: "2023-02-13T18:48:19.000000Z"
   updated_at: "2023-02-13T18:48:19.000000Z"
   rowNum: 20
@@ -203,8 +183,7 @@
   display_name: Testo
   email: testo@comcast.com
   score: 10
-  time: "02:28:35"
-  timeRaw: 239011
+  hole: 16
   created_at: "2023-02-13T17:13:59.000000Z"
   updated_at: "2023-02-13T17:13:59.000000Z"
   rowNum: 21
@@ -213,8 +192,7 @@
   display_name: test
   email: test@comcast.com
   score: 10
-  time: 05:35:67
-  timeRaw: 535067
+  hole: 16
   created_at: "2023-02-10T19:36:13.000000Z"
   updated_at: "2023-02-10T19:36:13.000000Z"
   rowNum: 22
@@ -223,8 +201,7 @@
   display_name: Ken
   email: ken@tere.com
   score: 9
-  time: 00:40:84
-  timeRaw: 40841
+  hole: 16
   created_at: "2023-02-09T16:07:17.000000Z"
   updated_at: "2023-02-09T16:09:03.000000Z"
   rowNum: 23
@@ -233,8 +210,7 @@
   display_name: CToal
   email: Chris_toal@cable.comcast.com
   score: 9
-  time: "00:57:17"
-  timeRaw: 57173
+  hole: 16
   created_at: "2023-02-10T15:07:41.000000Z"
   updated_at: "2023-02-13T22:04:34.000000Z"
   rowNum: 24
@@ -243,8 +219,7 @@
   display_name: Jeff
   email: jeffrey_Chin@comcast.com
   score: 9
-  time: "01:18:00"
-  timeRaw: 78001
+  hole: 16
   created_at: "2023-02-13T18:34:02.000000Z"
   updated_at: "2023-02-13T18:34:02.000000Z"
   rowNum: 25
@@ -253,8 +228,7 @@
   display_name: JAG
   email: jg@comcast.com
   score: 9
-  time: "01:22:31"
-  timeRaw: 122031
+  hole: 16
   created_at: "2023-02-10T15:36:33.000000Z"
   updated_at: "2023-02-10T15:36:33.000000Z"
   rowNum: 26
@@ -263,8 +237,7 @@
   display_name: Jae
   email: jae_sim@cable.comcast.com
   score: 8
-  time: "01:02:05"
-  timeRaw: 62050
+  hole: 16
   created_at: "2023-02-13T18:20:20.000000Z"
   updated_at: "2023-02-13T18:20:20.000000Z"
   rowNum: 27
@@ -273,8 +246,7 @@
   display_name: Shell
   email: S@d.com
   score: 8
-  time: 05:07:84
-  timeRaw: 507804
+  hole: 16
   created_at: "2023-02-10T18:38:03.000000Z"
   updated_at: "2023-02-10T18:38:03.000000Z"
   rowNum: 28
@@ -283,8 +255,7 @@
   display_name: Jimbo
   email: jimmy@comcast.com
   score: 4
-  time: "05:02:41"
-  timeRaw: 788888
+  hole: 16
   created_at: "2023-02-13T20:33:02.000000Z"
   updated_at: "2023-02-13T20:33:02.000000Z"
   rowNum: 29
@@ -293,8 +264,7 @@
   display_name: tesg 2
   email: teshjohn1@comcast.com
   score: 3
-  time: "00:41:04"
-  timeRaw: 41004
+  hole: 16
   created_at: "2023-02-13T17:29:04.000000Z"
   updated_at: "2023-02-13T17:29:04.000000Z"
   rowNum: 30
@@ -303,8 +273,7 @@
   display_name: Pete Y
   email: pete@comcast.com
   score: 3
-  time: 01:02:61
-  timeRaw: 62417
+  hole: 16
   created_at: "2023-02-13T20:33:02.000000Z"
   updated_at: "2023-02-13T20:33:02.000000Z"
   rowNum: 31
@@ -313,8 +282,7 @@
   display_name: tesg
   email: teshjohn@comcast.com
   score: 0
-  time: "00:39:04"
-  timeRaw: 39004
+  hole: 16
   created_at: "2023-02-13T17:29:04.000000Z"
   updated_at: "2023-02-13T17:29:04.000000Z"
   rowNum: 32
@@ -323,8 +291,7 @@
   display_name: Pete Y
   email: pete@comcast.com
   score: 3
-  time: 01:02:61
-  timeRaw: 62417
+  hole: 16
   created_at: "2023-02-13T20:33:02.000000Z"
   updated_at: "2023-02-13T20:33:02.000000Z"
   rowNum: 33
@@ -333,8 +300,7 @@
   display_name: tesg
   email: teshjohn@comcast.com
   score: 0
-  time: "00:39:04"
-  timeRaw: 39004
+  hole: 16
   created_at: "2023-02-13T17:29:04.000000Z"
   updated_at: "2023-02-13T17:29:04.000000Z"
   rowNum: 34
@@ -343,8 +309,7 @@
   display_name: Pete Y
   email: pete@comcast.com
   score: 3
-  time: 01:02:61
-  timeRaw: 62417
+  hole: 16
   created_at: "2023-02-13T20:33:02.000000Z"
   updated_at: "2023-02-13T20:33:02.000000Z"
   rowNum: 35
@@ -353,8 +318,7 @@
   display_name: tesg
   email: teshjohn@comcast.com
   score: 0
-  time: "00:39:04"
-  timeRaw: 39004
+  hole: 16
   created_at: "2023-02-13T17:29:04.000000Z"
   updated_at: "2023-02-13T17:29:04.000000Z"
   rowNum: 36
@@ -363,8 +327,7 @@
   display_name: Pete Y
   email: pete@comcast.com
   score: 3
-  time: 01:02:61
-  timeRaw: 62417
+  hole: 16
   created_at: "2023-02-13T20:33:02.000000Z"
   updated_at: "2023-02-13T20:33:02.000000Z"
   rowNum: 37
@@ -373,8 +336,7 @@
   display_name: tesg
   email: teshjohn@comcast.com
   score: 0
-  time: "00:39:04"
-  timeRaw: 39004
+  hole: 16
   created_at: "2023-02-13T17:29:04.000000Z"
   updated_at: "2023-02-13T17:29:04.000000Z"
   rowNum: 38
@@ -383,8 +345,7 @@
   display_name: Pete Y
   email: pete@comcast.com
   score: 3
-  time: 01:02:61
-  timeRaw: 62417
+  hole: 16
   created_at: "2023-02-13T20:33:02.000000Z"
   updated_at: "2023-02-13T20:33:02.000000Z"
   rowNum: 39
@@ -393,8 +354,7 @@
   display_name: tesg
   email: teshjohn@comcast.com
   score: 0
-  time: "00:39:04"
-  timeRaw: 39004
+  hole: 16
   created_at: "2023-02-13T17:29:04.000000Z"
   updated_at: "2023-02-13T17:29:04.000000Z"
   rowNum: 40
