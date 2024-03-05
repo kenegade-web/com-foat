@@ -328,6 +328,9 @@ export default {
                     .copy
                         font-size: 1.75rem
                         padding-left: 1rem !important
+                        align-items: center
+                    .hole
+                        align-items: center 
                 .options
                     button
                         height: 90px
