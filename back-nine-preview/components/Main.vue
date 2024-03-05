@@ -103,8 +103,9 @@ export default {
     display: grid
     grid-template-rows: 0.5fr 5fr 0.25fr
     height: 100dvh
-    overflow: hidden
     color: $cb9-black
+    overflow: hidden
+    user-select: none
     header, section, footer
         @include flex-center-fill
         width: 100dvw

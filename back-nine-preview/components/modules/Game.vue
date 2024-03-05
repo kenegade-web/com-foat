@@ -137,9 +137,12 @@ export default {
                 z-index: 100
                 .title
                     @include flex-center
+                    @include x-font-bold
+                    text-transform: uppercase
                     height: 10%
                     width: 100%
                     padding-top: 5%
+                    line-height: 1
                 .result
                     @include flex-center
                     flex-flow: column
@@ -173,6 +176,10 @@ export default {
                     .result
                         height: 75%
                         justify-content: flex-start
+                        span
+                            @include x-font-bold
+                            letter-spacing: 1.5px
+                            text-transform: uppercase
             .question
                 display: flex
                 flex-flow: column
@@ -312,18 +319,24 @@ export default {
             section
                 .modal
                     height: 120%
+                    .title
+                        margin-top: 10%
+                        line-height: 1.2
+                    .result
+                        img
+                            max-width: 60%
                     &.correct
                         .result
                             span
                                 margin: 1rem 0 15% 0
                             p
                                 font-size: 2rem
-                        .next
-                            button
-                                height: 90px
-                                max-width: 88%
-                                font-size: 1.4rem !important
-                                margin-bottom: 0.5rem
+                    .next
+                        button
+                            height: 90px
+                            max-width: 88%
+                            font-size: 1.4rem !important
+                            margin-bottom: 0.5rem
                 .question
                     .copy
                         font-size: 1.75rem

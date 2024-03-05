@@ -11,21 +11,36 @@
     #outro.howto
         header
             img.logo(src='img/cb9-logo.svg')
-        section.flex.last-step
+        section.flex(v-if='!rating')
             .confirm
                 h1(v-html='data[result].title')
                 p(v-html='data[result].copy')
                 p.hint(v-html='data[result].copy2')
-            button.primary(@click='openLeaderboard' v-html='data[result].button')
+            StarRating( @rating-selected='setRating'
+                :increment='0.5'
+                :max-rating='5'
+                inactive-color='#616161'
+                active-color='#EEC140'
+                :star-size='44'
+                :show-rating='false')
+        section.flex.last(v-else)
+            .confirm
+                h1(v-html='data.confirmation.title')
+                p.hint(v-html='data.confirmation.copy')
+                button.primary(@click='openLeaderboard' v-html='data[result].button')
         footer
 
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
+import StarRating from 'vue-star-rating'
 export default {
+    components: {
+        StarRating
+    },
     computed: {
-        ...mapGetters({ data: 'outroData' }), ...mapState(['view', 'howto', 'showForm', 'score']),
+        ...mapGetters({ data: 'outroData' }), ...mapState(['view', 'howto', 'showForm', 'score', 'rating']),
         result() {
             if (this.score >= -12) {
                 return 'lose'
@@ -42,6 +57,10 @@ export default {
 
         openLeaderboard() {
             window.open(window.location.href + 'leaderboard', '_self')
+        },
+
+        setRating(val) {
+            this.$store.commit('setRating', val)
         }
     },
 }
@@ -122,23 +141,33 @@ export default {
         .confirm
             color: $cb9-white
             padding: 1rem
-            font-size: 1.5rem
+            p
+                font-size: 1.55rem
+            h1
+                font-size: 1.65rem
+                text-transform: uppercase
+                // border-bottom: 2px solid $cb9-secondary
             .hint
                 color: $cb9-secondary
+            button
+                max-width: 340px
         header
             background: $cb9-white
         section
             height: 72%
-            max-width: 80%
+            max-width: 88%
             margin: 0 auto
-            &.last-step
-                flex-flow: column
-                justify-content: space-around
+            flex-flow: column
+            justify-content: space-around
+            &.last
+                .confirm
+                    @include flex-center-fill
+                    flex-flow: column
+                    justify-content: space-around
         footer
             height: 5%
             button
                 align-self: flex-end
-
 //
 
 // @media only screen and (max-height: 650px) and (min-width: 1000px)
