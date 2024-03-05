@@ -37,6 +37,7 @@ export default {
             this.$store.commit('handleView')
         },
         handleNext() {
+            this.$store.commit('setFreeze', true)
             this.$store.commit('handleView')
             this.$store.commit('handlePlayVideo', true)
             setTimeout(() => {
@@ -122,8 +123,13 @@ export default {
         .confirm
             color: $cb9-white
             padding: 1rem
-            font-size: 1.5rem
+            p
+                font-size: 1.65rem
+            h1
+                font-size: 1.65rem
+                text-transform: uppercase
             .hint
+                font-size: 1.45rem
                 color: $cb9-secondary
         header
             background: $cb9-white
@@ -132,6 +138,7 @@ export default {
             &.last-step
                 flex-flow: column
                 justify-content: space-around
+                height: 100%
         footer
             height: 5%
             button

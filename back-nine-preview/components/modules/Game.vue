@@ -8,10 +8,10 @@
             Transition(name='fade')
                 .modal(v-if='modal' @click='handleModal' :class='{correct}')
                     .title
-                        span(v-if='!correct' v-html='data.wrong[swings]')
-                    .result(:class='{miss: correct && swings >= data.par - 1}')
+                        span(v-if='!correct' v-html='data.wrong[swings - 1]')
+                    .result
                         img.wrong-x(v-if='!correct' src='img/cb9-wrong.svg')
-                        span(v-if='correct' v-html='data.right[swings]')
+                        span(v-if='correct' v-html='data.right[swings - 1]')
                         p(v-if='correct' v-html='data.response')
                     .next
                         button.primary(v-if='!correct' @click='handleModal') Try Again
@@ -60,7 +60,7 @@ export default {
                         this.$store.commit('handleAnimate', 'wrong')
                     }, 1050))
 
-            this.$store.commit('handleFreeze', { val: true, time: 2500 })
+            this.$store.commit('handleFreeze', { val: true, time: 2000 })
 
             // setTimeout(() => this.$store.commit('handleResponse', true), 2000)
 
@@ -89,6 +89,7 @@ export default {
                     this.$store.commit('handleSwings', 0)
                 }, 1250)
             }
+            this.$store.commit('setFreeze', true)
 
         },
         handleAudio(mode, id) {
@@ -180,6 +181,7 @@ export default {
                             @include x-font-bold
                             letter-spacing: 1.5px
                             text-transform: uppercase
+                            line-height: 1.2
             .question
                 display: flex
                 flex-flow: column
@@ -205,7 +207,7 @@ export default {
             .options
                 @include flex-center
                 flex-flow: column
-                justify-content: space-between
+                justify-content: flex-start
                 align-self: flex-start
                 padding-top: 1rem
                 width: 40%
@@ -219,8 +221,11 @@ export default {
                     font-size: 1rem
                     padding-left: 0.4rem
                     padding-right: 0.4rem
+                    margin-top: 0.5rem
                     &:first-child
                         display: none
+                    &:nth-child(2)
+                        margin-top: 0
                     &:hover
                         color: $cb9-primary
                         border-color: $cb9-primary
@@ -311,31 +316,35 @@ export default {
             width: 92%
             max-height: 100%
             background: $cb9-white
+            overflow: hidden
             header
                 height: 100%
                 max-height: 88px
                 span
                     font-size: 2.5rem
             section
+                height: 100%
                 .modal
-                    height: 120%
+                    height: 125%
                     .title
                         margin-top: 10%
                         line-height: 1.2
                     .result
+                        height: 100%
                         img
                             max-width: 60%
                     &.correct
                         .result
                             span
                                 margin: 1rem 0 15% 0
+                                width: 92%
                             p
                                 font-size: 2rem
                     .next
                         button
                             height: 90px
                             max-width: 88%
-                            font-size: 1.4rem !important
+                            font-size: 1.65rem !important
                             margin-bottom: 0.5rem
                 .question
                     .copy
@@ -350,6 +359,14 @@ export default {
                         font-size: 1.4rem !important
                         margin-bottom: 0.5rem
             footer
-                height: 100%
+                height: 25%
+            &.long
+                max-height: 100%
+                section
+                    .modal
+                        height: 100%
+                    .options
+                        height: 100%
+                        max-height: 100%
 
 </style>

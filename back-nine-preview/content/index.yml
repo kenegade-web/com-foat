@@ -39,6 +39,7 @@ questions:
       - Hole-in-one!
       - Eagle!
       - Birdie!
+      - Ouch, that's a par.
     wrong:
       - Were you aiming for the sand? Take another swing.
       - You’re on the green! Send that ball home.
@@ -60,6 +61,7 @@ questions:
       - Ooh, a rare albatross!
       - Eagle!
       - Birdie!
+      - Ouch, that's a par.
     wrong:
       - Ooh, in the rough. That’ll cost you a stroke.
       - Shake it off. Everyone hits that tree.
@@ -80,6 +82,7 @@ questions:
       - Hole-in-one!
       - Eagle!
       - Birdie!
+      - Ouch, that's a par.
     wrong:
       - Ooh, in the rough. That’ll cost you a stroke.
       - You’re on the green! Send that ball home.
@@ -97,6 +100,7 @@ questions:
     right:
       - Hole-in-one!
       - Birdie!
+      - Ouch, that's a par.
     wrong:
       - Were you aiming for the water? You can still get a birdie.
       - That was a tough one. Let’s head to the next hole.
@@ -115,6 +119,7 @@ questions:
       - Hole-in-one!
       - Eagle!
       - Birdie!
+      - Ouch, that's a par.
     wrong:
       - Were you aiming for the water? You can still get a birdie.
       - That was a tough one. Let’s head to the next hole.
@@ -134,6 +139,7 @@ questions:
       - Hole-in-one!
       - Eagle!
       - Birdie!
+      - Ouch, that's a par.
     wrong:
       - We’re you aiming for the sand?
       - You’re on the green! Send that ball home.
@@ -155,6 +161,7 @@ questions:
       - Ooh, a rare albatross!
       - Eagle!
       - Birdie!
+      - Ouch, that's a par.
     wrong:
       - We’re you aiming for the water?
       - Whoa! You sky’d the green on that one. Dial it back, Hercules.
@@ -173,6 +180,7 @@ questions:
     right:
       - Hole-in-one!
       - Birdie!
+      - Ouch, that's a par.
     wrong:
       - Everyone goes in the drink here. But you can still get that birdie.
       - That was a tough one. Let’s head to the next hole.
@@ -191,6 +199,7 @@ questions:
       - Hole-in-one!
       - Eagle!
       - Birdie!
+      - Ouch, that's a par.
     wrong:
       - Oh, maybe you were aiming for the trees? Try again.
       - Last shot. Drop it in the cup and head for the clubhouse.

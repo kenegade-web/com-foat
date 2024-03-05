@@ -14,6 +14,7 @@
         section.flex(v-if='!rating')
             .confirm
                 h1(v-html='data[result].title')
+                .score(v-html='score')
                 p(v-html='data[result].copy')
                 p.hint(v-html='data[result].copy2')
             StarRating( @rating-selected='setRating'
@@ -38,6 +39,9 @@ import StarRating from 'vue-star-rating'
 export default {
     components: {
         StarRating
+    },
+    mounted() {
+        this.$store.commit('setFreeze', false)
     },
     computed: {
         ...mapGetters({ data: 'outroData' }), ...mapState(['view', 'howto', 'showForm', 'score', 'rating']),
@@ -140,15 +144,23 @@ export default {
                 padding-left: 2.5%
         .confirm
             color: $cb9-white
-            padding: 1rem
+            padding: 0.5rem
             p
                 font-size: 1.55rem
+                padding: 0.5rem
             h1
                 font-size: 1.65rem
                 text-transform: uppercase
-                // border-bottom: 2px solid $cb9-secondary
-            .hint
+            .score
                 color: $cb9-secondary
+                text-shadow: 0 0 4px #000
+                font-size: 3rem
+                line-height: 1
+                padding-right: 1rem
+            .hint
+                font-size: 1.35rem
+                color: $cb9-secondary
+                padding: 0
             button
                 max-width: 340px
         header

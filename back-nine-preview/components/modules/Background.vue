@@ -55,6 +55,9 @@ export default {
                     if (vid.percent >= 0.97) {
                         player.pause()
                         this.$store.commit('handleWatched', true)
+                        setTimeout(() => {
+                            this.$store.commit('setFreeze', false)
+                        }, 1500)
                     }
                 })
             }

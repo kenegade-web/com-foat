@@ -63,7 +63,7 @@ export const animations = {
         playWrong() {
             const tl = gsap.timeline()
             tl
-                .from('.result .wrong-x', {opacity: 0, scale: 0.25, duration: 1.25, ease: 'bounce.out', delay: 0.5})
+                .from('.result .wrong-x', {opacity: 0, scale: 0.65, duration: 1, ease: 'bounce.out', delay: 0.5})
         }
     }
 
