@@ -172,11 +172,11 @@ export const mutations = {
         const currentPar = +state.data.questions[state.question].par
         if (val) {
             // correct
+            state.swings++
             if(state.swings === (+state.data.questions[state.question].par - 1)) {
                 state.score = state.score
                 state.correct = true
             } else {
-                state.swings++
                 state.score = (+state.data.questions[state.question].par * -1) + state.swings + state.score
                 state.correct = true
             }

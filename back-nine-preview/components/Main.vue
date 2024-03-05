@@ -1,5 +1,5 @@
 <template lang='pug'>
-.main-screen(:class='view')
+.main-screen(:class='[{view}, {freeze}]')
     header
         .logos
             img(src='img/cb9-top-logos.png')
@@ -24,13 +24,15 @@ import { animations } from '../assets/gsap'
 export default {
     middleware: ['password-protect'],
     mixins: [animations],
-    computed: { ...mapGetters(['questionData']), ...mapState(['view', 'animate', 'howto', 'showForm', 'playVideo', 'preNext', 'watched', 'buffered', 'score', 'swings', 'question']) },
+    computed: { ...mapGetters(['questionData']), ...mapState(['view', 'freeze', 'animate', 'howto', 'showForm', 'playVideo', 'preNext', 'watched', 'buffered', 'score', 'swings', 'question']) },
     mounted() {
         // this.$store.commit('handleEventId')
         this.$nextTick(() => {
             // this.$store.dispatch('getLeaderboard')
         })
         this.playIntro()
+        this.$store.commit('handleFreeze', { val: true, time: 2500 })
+
     },
     watch: {
         // gsap watcher
