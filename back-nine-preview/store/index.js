@@ -62,7 +62,7 @@ export const state = () => ({
         display_name: '',
         email: '',
         score: 0,
-        hole: '',
+        hole: 9,
         rating_before: '',
         rating_after: ''
     },

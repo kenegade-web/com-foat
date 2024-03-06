@@ -49,6 +49,7 @@ export default {
     },
     computed: {
         ...mapGetters({}),
+        // ...mapState(['leaderboard']),
         // ...mapState({ leaderboard: 'dummy', boardScroll: 'boardScroll' }),
         ...mapState(['leaderboard', 'boardScroll', 'gameLive']),
         top15() { return this.leaderboard.slice(this.boardsLeft[0], this.boardsLeft[1]) },

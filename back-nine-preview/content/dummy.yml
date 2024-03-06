@@ -18,10 +18,10 @@
   rowNum: 2
 - id: 3
   event_id: mobile_event
-  display_name: Mike F
-  email: michael_janove@comcast.com
+  display_name: Miasdfke F
+  email: michael_jadsfanove@comcast.com
   score: 10
-  hole: 16
+  hole: ""
   created_at: "2023-02-13T20:33:02.000000Z"
   updated_at: "2023-02-13T20:33:02.000000Z"
   rowNum: 3
@@ -30,7 +30,7 @@
   display_name: Winner
   email: W@w.com
   score: 10
-  hole: 16
+  hole: ''
   created_at: "2023-02-13T18:48:19.000000Z"
   updated_at: "2023-02-13T18:48:19.000000Z"
   rowNum: 4
@@ -39,7 +39,7 @@
   display_name: Testo
   email: testo@comcast.com
   score: 10
-  hole: 16
+  hole: ''
   created_at: "2023-02-13T17:13:59.000000Z"
   updated_at: "2023-02-13T17:13:59.000000Z"
   rowNum: 5
