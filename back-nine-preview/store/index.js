@@ -113,7 +113,7 @@ export const mutations = {
         this.dispatch('postScore', state.entry)
     },
     setRating(state, payload) {
-      payload.version == 'before' ? state.entry.rating_before = payload.val : state.entry.rating_after = payload.val
+      payload.version == 'before' ? state.entry.rating_before = payload.rating : state.entry.rating_after = payload.rating
       this.dispatch('postUserData', state.entry)
   },
       handleRating(state, payload) {

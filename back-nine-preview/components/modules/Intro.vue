@@ -65,7 +65,7 @@ export default {
             }, 500)
         },
         setRating(val) {
-          this.$store.commit('setRating', { 'version': 'before', 'rating': val })
+          this.$store.commit('setRating', { version: 'before', rating: val })
         }
     },
 }
