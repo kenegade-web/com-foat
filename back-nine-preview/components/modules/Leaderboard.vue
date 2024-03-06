@@ -1,5 +1,6 @@
 <template lang='pug'>
 section
+    button.hideOnLeader(@click='handleLeader') Hide Leaderboard
     .modal
         .column(class="qr-code w-1/6 max-w-xs flex-col justify-center items-center")
             h1 COMCAST<br>BUSINESS<br>
@@ -50,8 +51,8 @@ export default {
     computed: {
         ...mapGetters({}),
         // ...mapState(['leaderboard']),
-        // ...mapState({ leaderboard: 'dummy', boardScroll: 'boardScroll' }),
-        ...mapState(['leaderboard', 'boardScroll', 'gameLive']),
+        ...mapState({ leaderboard: 'dummy', boardScroll: 'boardScroll' }),
+        // ...mapState(['leaderboard', 'boardScroll', 'gameLive']),
         top15() { return this.leaderboard.slice(this.boardsLeft[0], this.boardsLeft[1]) },
         top30() { return this.leaderboard.slice(this.boardsRight[0], this.boardsRight[1]) },
         boardStart() {
@@ -77,7 +78,10 @@ export default {
     methods: {
         handlePreview(event) {
             event.shiftKey ? this.$store.commit('handleGameLive', true) : null
-        }
+      },
+      handleLeader() {
+          this.$store.commit('handleLeader')
+      },
     },
     watch: {
         boardIndex() {
@@ -104,6 +108,20 @@ section
   @include x-font
   position: relative
   margin-top: 2dvh
+  flex-wrap: wrap
+  button
+    flex-basis: 100%
+    z-index: 10
+    background: #0d62ff
+    padding: 12px 24px 8px
+    min-width: 100px
+    font-size: 1.2rem
+    height: initial
+    border-radius: 5px
+    color: white
+    max-width: 80%
+    &:hover
+      background: #173061
   .modal
     overflow: hidden
     &::before
