@@ -4,7 +4,7 @@
     .game-board(:class='{long: data.options?.length > 5}')
         header
             span(v-html='`Hole ${data.id}`')
-        section(v-bind:style="{'background':`url(img/cb9-hole-${data.id}.png) no-repeat`}")
+        section.bg-white(v-bind:style="{'background':`url(img/cb9-hole-${data.id}.png) no-repeat`}")
             Transition(name='fade')
                 .modal(v-if='modal' @click='handleModal' :class='{correct}')
                     .title
@@ -20,7 +20,7 @@
                 .copy
                     span(v-html='data.text')
                 .hole
-                    //- img(:src='`img/cb9-hole-${data.id}.png`')
+                    img.lg-d-none(:src='`img/cb9-hole-${data.id}.png`')
             .options
                 button(v-for='(option, i) in data.options' @click='handleAnswer' :data-choice="option" :data-option='i' v-html='option')
 
@@ -209,6 +209,7 @@ export default {
                     height: 70%
                     img
                         max-height: 100%
+                        display: none
             .options
                 @include flex-center
                 flex-flow: column
@@ -251,6 +252,7 @@ export default {
     .game-module
         .game-board
             section
+                background: white !important
                 flex-flow: column
                 .question
                     width: 100%
@@ -262,6 +264,8 @@ export default {
                     .hole
                         width: 40%
                         height: auto
+                        img
+                          display: block
                 .options
                     width: 100%
                     height: 40%
