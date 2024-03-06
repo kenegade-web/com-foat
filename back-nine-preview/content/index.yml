@@ -10,8 +10,8 @@ videos:
   - 918709685
 intro:
   button: Hit The Links
-  copy: The PLAYERS Championship hosts the world’s premier professional golfers. Comcast Business’ premier solutions empower businesses worldwide with a human touch.
-  copy2: Comcast Business is a proud partner of <strong>The PLAYERS Championship</strong> and official sponsor of the <strong>PGA TOUR</strong>.
+  copy: The PLAYERS<sup>®</sup> Championship hosts the world’s premier professional golfers. Comcast Business’ premier solutions empower businesses worldwide with a human touch.
+  copy2: Comcast Business is a proud partner of <strong>The PLAYERS<sup>®</sup> Championship</strong> and official sponsor of the <strong>PGA TOUR</strong>.
   howto:
     copy:
       - AIM FOR THE PIN TO WIN!
@@ -43,7 +43,7 @@ questions:
     wrong:
       - Were you aiming for the sand? Take another swing.
       - You’re on the green! Send that ball home.
-      - That was a tough one. Let’s head to the next hole.
+      - That was a tough one.
     response: Comcast Business SD-WAN lets customers monitor their network, manage network traffic, and allows applications to connect to the cloud.
   - id: 11
     par: 5
@@ -66,7 +66,7 @@ questions:
       - Ooh, in the rough. That’ll cost you a stroke.
       - Shake it off. Everyone hits that tree.
       - Ooh, just shy of the green. Hope you’ve got a good short game.
-      - That was a tough one. Let’s head to the next hole.
+      - That was a tough one.
     response: SD-WAN provides a robust, managed solution that can meet the needs of single- and multi-site locations needing secure access to applications in the cloud.
   - id: 12
     par: 4
@@ -86,7 +86,7 @@ questions:
     wrong:
       - Ooh, in the rough. That’ll cost you a stroke.
       - You’re on the green! Send that ball home.
-      - That was a tough one. Let’s head to the next hole.
+      - That was a tough one.
     response: Comcast Business’ Software Defined — Wide Area Network delivers resilience and continuity so business can stay connected to thousands of employees.
   - id: 13
     par: 3
@@ -103,11 +103,11 @@ questions:
       - That's a par.
     wrong:
       - Were you aiming for the water? You can still get a birdie.
-      - That was a tough one. Let’s head to the next hole.
+      - That was a tough one.
     response: Comcast Business SecurityEdge™ with Business Internet is an easy-to-use cloud-based solution that safeguards connected devices against costly cyberthreats.
   - id: 14
     par: 4
-    text: Comcast Business’ SD-WAN with Advanced Security solutions protects a customers’ network by blocking against.
+    text: "Comcast Business’ SD-WAN with Advanced Security solutions protects a customers’ network by blocking against:"
     options:
       -
       - Ransomware, malware
@@ -121,8 +121,8 @@ questions:
       - Birdie!
       - That's a par.
     wrong:
-      - Were you aiming for the water? You can still get a birdie.
-      - That was a tough one. Let’s head to the next hole.
+      - Ooh, in the rough. That’ll cost you a stroke.
+      - This one time, sand might be the way to go.
       - Just missed it. Maybe listen to those caddie tips.
     response: Comcast Business Cybersecurity protects against ransomware, malware, botnets, phishing, and more.
   - id: 15
@@ -143,11 +143,11 @@ questions:
     wrong:
       - We’re you aiming for the sand?
       - You’re on the green! Send that ball home.
-      - That was a tough one. Let’s head to the next hole.
+      - That was a tough one.
     response: Comcast Business Cybersecurity can protect against threats to a business’ network, devices, traffic, cloud services, applications, and more.
   - id: 16
     par: 5
-    text: Comcast Business powers businesses with Connectivity thru ethernet services with a dedicated fiber network backed by service level agreements and symmetrical upload and download speed up to ______.
+    text: Comcast Business powers businesses with Connectivity thru ethernet services with a dedicated fiber network and symmetrical upload and download speed up to ______.
     options:
       -
       - 10 Gbps
@@ -166,11 +166,11 @@ questions:
       - We’re you aiming for the water?
       - Whoa! You sky’d the green on that one. Dial it back, Hercules.
       - Ooh, just shy of the green. Hope you’ve got a good short game.
-      - That was a tough one. Let’s head to the next hole.
+      - That was a tough one.
     response: Companies depend on fast, reliable, and secure networks. So it’s a good thing Comcast Business can deliver 100 Gbps speed.
   - id: 17
     par: 3
-    text: Comcast Business UcaaS solutions allow businesses to coordinate via email, text, instant message, and voice. What does UcaaS stand for?
+    text: Comcast Business UCaaS solutions allow businesses to coordinate via email, text, instant message, and voice. What does UcaaS stand for?
     options:
       -
       - Universal Calling-arc Set
@@ -183,7 +183,7 @@ questions:
       - That's a par.
     wrong:
       - Everyone goes in the drink here. But you can still get that birdie.
-      - That was a tough one. Let’s head to the next hole.
+      - That was a tough one.
     response: Letting businesses easily coordinate communications, Unified Communications as a Service (UCaaS) solutions enhance collaboration and productivity.
   - id: 18
     par: 4
