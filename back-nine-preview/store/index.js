@@ -40,6 +40,7 @@ export const state = () => ({
     time: '',
     timeraw: '',
     timeRestart: false,
+    viewLeader: false,
     gaData: {
         event: 'QuestionAnswered',
         category: '',
@@ -108,6 +109,9 @@ export const mutations = {
                 break
         }
     },
+    handleLeader(state) {
+      state.viewLeader = state.viewLeader ? state.viewLeader = false : true
+    },
     handleEnd(state) {
         state.view = 'outro'
         this.dispatch('postScore', state.entry)
@@ -115,7 +119,7 @@ export const mutations = {
     setRating(state, payload) {
       payload.version == 'before' ? state.entry.rating_before = payload.rating : state.entry.rating_after = payload.rating
       this.dispatch('postUserData', state.entry)
-  },
+    },
       handleRating(state, payload) {
     this.commit('setRating')
     },

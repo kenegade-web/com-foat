@@ -3,11 +3,12 @@
     header
         .logos
             img(src='img/cb9-top-logos.png')
-    section
+    ModulesLeaderboard(v-if='viewLeader')
+    section(v-else)
         ModulesIntro(v-if='view === "intro"')
         ModulesGame(v-if='view === "game"')
         ModulesOutro(v-if='view === "outro"')
-    footer
+    footer(@click="handleLeader")
         img(src='img/cb9-cb-logo.png')
     ModulesBackground
     .dev
@@ -24,7 +25,7 @@ import { animations } from '../assets/gsap'
 export default {
     middleware: ['password-protect'],
     mixins: [animations],
-    computed: { ...mapGetters(['questionData']), ...mapState(['view', 'freeze', 'animate', 'howto', 'showForm', 'playVideo', 'preNext', 'watched', 'buffered', 'score', 'swings', 'question']) },
+    computed: { ...mapGetters(['questionData']), ...mapState(['view', 'freeze', 'animate', 'howto', 'showForm', 'playVideo', 'preNext', 'watched', 'buffered', 'score', 'swings', 'question', 'viewLeader']) },
     mounted() {
         // this.$store.commit('handleEventId')
         this.$nextTick(() => {
@@ -34,6 +35,11 @@ export default {
         this.playIntro()
         this.$store.commit('handleFreeze', { val: true, time: 2500 })
 
+  },
+  methods: {
+      handleLeader() {
+          this.$store.commit('handleLeader')
+      },
     },
     watch: {
         // gsap watcher
