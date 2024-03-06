@@ -64,7 +64,7 @@ export default {
             window.open(window.location.href + 'leaderboard', '_self')
         },
         setRating(val) {
-          this.$store.commit('setRating', { 'version': 'after', 'rating': val })
+          this.$store.commit('setRating', { version: 'after', rating: val })
         }
     },
 }
