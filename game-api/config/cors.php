@@ -19,8 +19,8 @@ return [
 
     'allowed_methods' => ['*'],
 
-    // 'allowed_origins' => ['http://monkeys.test'],
-    'allowed_origins' => ['https://games.xcentercentral.com'],
+    'allowed_origins' => ['http://monkeys.test'],
+    // 'allowed_origins' => ['https://games.xcentercentral.com'],
 
     'allowed_origins_patterns' => [],
 

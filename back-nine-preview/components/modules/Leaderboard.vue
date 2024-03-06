@@ -2,9 +2,9 @@
 section
     .modal
         .column(class="qr-code w-1/6 max-w-xs flex-col justify-center items-center")
-            h1.my-24 COMCAST<br>BUSINESS<br>
+            h1 COMCAST<br>BUSINESS<br>
                 span BACK 9
-            img.mt-8.mb-4(src="img/qr-code.svg")
+            img.mt-8.mb-4(src="img/back9_leaderboard_qr.svg")
             p(class="text-center font-medium") Scan this code to play the game.
         .column(class="board-grid")
             .ltm-rank
@@ -40,7 +40,7 @@ export default {
     mounted() {
         this.$store.commit('handleEventId')
         this.$nextTick(() => {
-            //this.$store.dispatch('getLeaderboard')
+            this.$store.dispatch('getLeaderboard')
             this.$store.commit('startBoardScroll')
         })
         //this.$store.dispatch('getLeaderboard')
@@ -51,8 +51,8 @@ export default {
     computed: {
         ...mapGetters({}),
         // ...mapState(['leaderboard']),
-        ...mapState({ leaderboard: 'dummy', boardScroll: 'boardScroll' }),
-        // ...mapState(['leaderboard', 'boardScroll', 'gameLive']),
+        // ...mapState({ leaderboard: 'dummy', boardScroll: 'boardScroll' }),
+        ...mapState(['leaderboard', 'boardScroll', 'gameLive']),
         top15() { return this.leaderboard.slice(this.boardsLeft[0], this.boardsLeft[1]) },
         top30() { return this.leaderboard.slice(this.boardsRight[0], this.boardsRight[1]) },
         boardStart() {
@@ -104,7 +104,7 @@ section
   @include flex-center-absolute
   @include x-font
   position: relative
-  margin-top: 4dvh
+  margin-top: 2dvh
   .modal
     overflow: hidden
     &::before
@@ -120,21 +120,22 @@ section
     aspect-ratio: 16 / 9
     display: flex
     width: 95dvw
-    height: 82dvh
+    height: 84dvh
     background: transparentize(white, 0.15)
     border: 5px double #173061
     padding: 0.5rem 1rem
     z-index: 10
     .column.qr-code
       height: 75vh
-      margin-top: 1.5vh
+      margin-top: 3vh
       background: white
       margin-right: 12px
       border: 1px solid #173061
       h1
         font-size: 3.6vh
         line-height: 1.1
-        font-family: "montserrat"
+        margin-top: 6vh
+        margin-bottom: 6vh
         span
           background: #EEC242
           padding: 10px 30px 9px
@@ -146,6 +147,7 @@ section
         line-height: 1.3
       img
         width: 21vw
+        max-height: 25vh
         max-width: 70%
     .board-grid
         display: inline-grid
@@ -177,7 +179,7 @@ section
                 display: block
                 line-height: 3.15vh
                 width: 100%
-                padding: 0.55rem 0.5rem .1rem
+                padding: 0.85vh 0.5vw 0.4vh
                 font-weight: 300
                 z-index: 2
                 background: #173061

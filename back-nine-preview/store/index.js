@@ -49,11 +49,11 @@ export const state = () => ({
     },
     gaStart: {
         event: "GameStart",
-        gameId: "Mobile Mover"
+        gameId: "TPC Event"
     },
     gaResult: {
         event: "GameEnd",
-        gameId: "Mobile Mover",
+        gameId: "TPC Event",
         numCorrect: "",
         winLose: 0
     },
@@ -66,15 +66,15 @@ export const state = () => ({
         timeraw: ''
     },
     formTest: {
-        event_id: 'mobile_mover_event',
+        event_id: 'back_nine_tpc',
         display_name: '',
         email: '',
         score: '',
         time: '',
         timeraw: ''
     },
-    // axiosLink: 'http://api.monkeys.test',
-    axiosLink: 'https://game-api.xcentercentral.com'
+    axiosLink: 'http://api.monkeys.test',
+    // axiosLink: 'https://game-api.xcentercentral.com'
     // axiosLink: 'https://games.renegadecommunications.com/game-api/public',
 })
 
@@ -87,7 +87,7 @@ export const getters = {
 
 export const mutations = {
     handleEventId(state) {
-      document.location.pathname.indexOf('yammer') > -1 ? (this.commit('handleGameLive', false), state.entry.event_id = 'mobile_mover_yammer', state.isYammer = true) : state.entry.event_id = 'mobile_mover_event'
+      document.location.pathname.indexOf('yammer') > -1 ? (this.commit('handleGameLive', false), state.entry.event_id = 'mobile_mover_yammer', state.isYammer = true) : state.entry.event_id = 'back_nine_tpc'
     },
     handleGameLive(state, payload) {
       state.gameLive = payload
