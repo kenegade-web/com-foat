@@ -18,7 +18,8 @@
     //-     img.max-h-64.mx-auto.pb-2(:src='data.image')
     //-     p.form-response(v-html='formResponse')
   footer
-    button.primary(@click='falseForm') Submit
+    //- button.primary(@click='falseForm') Submit
+    button.primary(@click='checkForm') Submit
       //- button.secondary(@click='handleView("leaderboard")') LEADERBOARD
 </template>
 
@@ -128,9 +129,9 @@ footer
               border: 3px solid #230954
               &:hover
                   background: #7C2A8D
-                  
+
 //
-  
+
 // @media only screen and (max-device-width: 550px) and (orientation: portrait)
 //   .form-module
 // @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)

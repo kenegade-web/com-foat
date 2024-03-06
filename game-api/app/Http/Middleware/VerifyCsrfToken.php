@@ -16,6 +16,7 @@ class VerifyCsrfToken extends Middleware
         // '/event-leaderboard',
         // '/solutions-leaderboard/solutions/single',
         'solutions-leaderboard/*',
+        'golf-event/*',
         'http://localhost:3000',
         'https://games.renegadecommunications.com',
         'https://games.xcentercentral.com',

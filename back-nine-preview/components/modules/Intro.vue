@@ -26,12 +26,14 @@
                 .rate
                     p Rate how comfortable you are talking about Comcast Business solutions.
                     StarRating(
-                        :increment='0.5'
+                        @rating-selected='setRating'
+                        :increment='1'
                         :max-rating='5'
                         inactive-color='#616161'
                         active-color='#EEC140'
                         :star-size='26'
-                        :show-rating='false')
+                        :show-rating='false'
+                       )
             button.primary(@click='handleNext' v-html='data.confirm.button')
         footer
 
@@ -44,7 +46,12 @@ export default {
     components: {
         StarRating
     },
-    computed: { ...mapGetters({ data: 'introData' }), ...mapState(['view', 'howto', 'showForm']) },
+  computed: { ...mapGetters({ data: 'introData' }), ...mapState(['view', 'howto', 'showForm']) },
+  data() {
+    return {
+      rating: 0
+    }
+  },
     methods: {
         handleView() {
             this.$store.commit('handleView')
@@ -56,6 +63,9 @@ export default {
             setTimeout(() => {
                 this.$store.commit('handleQuestion')
             }, 500)
+        },
+        setRating(val) {
+          this.$store.commit('setRating', { 'version': 'before', 'rating': val })
         }
     },
 }

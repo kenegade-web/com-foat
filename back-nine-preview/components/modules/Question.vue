@@ -81,7 +81,7 @@ export default {
 .question-module
     display: grid
     grid-template-rows: 0.5fr 2fr 1.25fr
-    background: transparentize($mtm-white, 0.035)
+    background: transparentize(white, 0.035)
     width: 96%
     height: 100%
     max-height: 98%

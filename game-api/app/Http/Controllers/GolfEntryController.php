@@ -17,7 +17,7 @@ class GolfEntryController extends Controller
     {
         //
 
-        $results = GolfEntry::where('event_id', $eventId)->orderBy('score', 'asc')->orderBy('timeraw', 'asc')->get(['score', 'display_name', 'hole']);
+        $results = GolfEntry::where('event_id', $eventId)->orderBy('score', 'asc')->get(['score', 'display_name', 'hole']);
         $k = 1;
         $results->map(function($item, $k){
             $item->rowNum = $k+1;
@@ -50,11 +50,12 @@ class GolfEntryController extends Controller
         $entry = GolfEntry::where([['email', '=', $request->input('email')], ['event_id', '=', $eventId]])->first();
         // dd($entry->display_name);
         if(isset($entry)){
-            $entry->display_name = $request->input('display_name');
-			$entry->score = $request->input('score');
-			$entry->time = $request->input('hole');
-			$entry->rating_before = $request->input('rating_before');
-            $entry->save();
+            $this->update($request, $entry);
+            // $entry->display_name = $request->input('display_name');
+			// $entry->score = $request->input('score');
+			// $entry->time = $request->input('hole');
+			// $entry->rating_before = $request->input('rating_before');
+            // $entry->save();
         } else {
             $entry = GolfEntry::create(
                 $request->input()
@@ -100,7 +101,10 @@ class GolfEntryController extends Controller
 		$entry = GolfEntry::where('email', $request->input('email'))->first();
         if(isset($entry)){
 			$entry->score = $request->input('score');
-			$entry->time = $request->input('hole');
+			$entry->hole = $request->input('hole');
+            if(isset($request->rating_before)){
+                $entry->rating_before = $request->input('rating_before');
+            }
             if(isset($request->rating_after)){
                 $entry->rating_after = $request->input('rating_after');
             }

@@ -58,12 +58,13 @@ export const state = () => ({
         winLose: 0
     },
     entry: {
-        event_id: '',
+        event_id: 'back_nine_tpc',
         display_name: '',
         email: '',
         score: 0,
-        time: '',
-        timeraw: ''
+        hole: '',
+        rating_before: '',
+        rating_after: ''
     },
     formTest: {
         event_id: 'back_nine_tpc',
@@ -111,8 +112,12 @@ export const mutations = {
         state.view = 'outro'
         this.dispatch('postScore', state.entry)
     },
-    setRating(state, val) {
-        state.rating = val
+    setRating(state, payload) {
+      payload.version == 'before' ? state.entry.rating_before = payload.val : state.entry.rating_after = payload.val
+      this.dispatch('postUserData', state.entry)
+  },
+      handleRating(state, payload) {
+    this.commit('setRating')
     },
 
     handlePlayVideo(state, val) {
@@ -180,7 +185,10 @@ export const mutations = {
                 state.score = (+state.data.questions[state.question].par * -1) + state.swings + state.score
                 state.correct = true
             }
-            // state.gaData.value = 1
+          // state.gaData.value = 1
+          state.entry.score = state.score
+          state.entry.hole = state.data.questions[state.question].id
+          this.dispatch('postScore')
         } else {
             // incorrect
             state.swings++
@@ -244,8 +252,10 @@ export const mutations = {
     setUser(state, payload) {
         state.entry.display_name = payload.display_name
         state.entry.email = payload.email
-        state.showForm = false
+      state.showForm = false
+      this.dispatch('postUserData', state.entry)
     },
+
     handleForm(state, payload) {
         state.entry.display_name = payload.display_name
         state.entry.email = payload.email
@@ -262,16 +272,29 @@ export const mutations = {
 }
 export const actions = {
     getLeaderboard({ commit, state }) {
-        this.$axios.get(state.axiosLink + '/event-leaderboard/' + state.entry.event_id)
+        this.$axios.get(state.axiosLink + '/golf-event/' + state.entry.event_id)
             .then(res => {
                 console.log(res.data)
                 commit('setLeaderboard', res.data)
             }).catch(err => console.log(err))
     },
-    postScore({ commit, state }, payload) {
+    postScore({ commit, state }) {
         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
             .then((response) => {
-                this.$axios.post(state.axiosLink + '/event-leaderboard/' + state.entry.event_id, payload)
+                this.$axios.post(state.axiosLink + '/golf-event/' + state.entry.event_id, state.entry)
+                    .then(res => {
+                        commit('handleFormResponse', 'success')
+                        commit('setLeaderboard', res.data)
+                    }).catch(err => {
+                        console.log(err)
+                        commit('handleFormResponse', 'fail')
+                    })
+            })
+    },
+    postUserData({ commit, state }, payload) {
+        this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
+            .then((response) => {
+                this.$axios.post(state.axiosLink + '/golf-event/' + state.entry.event_id, payload)
                     .then(res => {
                         commit('handleFormResponse', 'success')
                         commit('setLeaderboard', res.data)

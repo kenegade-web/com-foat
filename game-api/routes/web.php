@@ -4,6 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SolutionsEntryController;
 use App\Http\Controllers\EventEntryController;
+use App\Http\Controllers\GolfEntryController;
 
 /*
 |--------------------------------------------------------------------------
@@ -29,6 +30,8 @@ Route::get('/solutions-leaderboard', [SolutionsEntryController::class, 'index'])
 Route::post('/solutions-leaderboard/{version?}', [SolutionsEntryController::class, 'store']);
 Route::get('/event-leaderboard/{version?}', [EventEntryController::class, 'index']);
 Route::post('/event-leaderboard/{version?}', [EventEntryController::class, 'store']);
+Route::get('/golf-event/{version?}', [GolfEntryController::class, 'index']);
+Route::post('/golf-event/{version?}', [GolfEntryController::class, 'store']);
 // Route::post('/event-leaderboard', [EventEntryController::class, 'store']);
 Route::get('/', function (){
     return view('welcome');

@@ -23,7 +23,9 @@
                 inactive-color='#616161'
                 active-color='#EEC140'
                 :star-size='44'
-                :show-rating='false')
+                :show-rating='false'
+                v-model='rating'
+                )
         section.flex.last(v-else)
             .confirm
                 h1(v-html='data.confirmation.title')
@@ -58,13 +60,11 @@ export default {
         }
     },
     methods: {
-
         openLeaderboard() {
             window.open(window.location.href + 'leaderboard', '_self')
         },
-
         setRating(val) {
-            this.$store.commit('setRating', val)
+          this.$store.commit('setRating', { 'version': 'after', 'rating': val })
         }
     },
 }

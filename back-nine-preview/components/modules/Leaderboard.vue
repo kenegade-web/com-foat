@@ -43,14 +43,12 @@ export default {
             this.$store.dispatch('getLeaderboard')
             this.$store.commit('startBoardScroll')
         })
-        //this.$store.dispatch('getLeaderboard')
         setInterval(() => {
-            // this.$store.dispatch('getLeaderboard')
+            this.$store.dispatch('getLeaderboard')
         }, 30000)
     },
     computed: {
         ...mapGetters({}),
-        // ...mapState(['leaderboard']),
         // ...mapState({ leaderboard: 'dummy', boardScroll: 'boardScroll' }),
         ...mapState(['leaderboard', 'boardScroll', 'gameLive']),
         top15() { return this.leaderboard.slice(this.boardsLeft[0], this.boardsLeft[1]) },
