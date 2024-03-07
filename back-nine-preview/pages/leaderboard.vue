@@ -14,8 +14,8 @@
 export default {
   methods: {
     goHome() {
-      window.location = '/back-nine-preview/game'
-    }
+        window.location = '/back-nine/game'
+    },
   }
 }
 </script>
