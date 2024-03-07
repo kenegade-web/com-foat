@@ -9,7 +9,7 @@ export default {
         },
         meta: [
             { charset: "utf-8" },
-            { name: "viewport", content: "width=device-width, initial-scale=0.6" },
+            { name: "viewport", content: "width=device-width, initial-scale=0.6, maximum-scale=0.6" },
             { hid: "description", name: "description", content: "" },
             { name: "format-detection", content: "telephone=no" },
             { name: 'csrf-token', content: '{{ csrf_token() }}' },
