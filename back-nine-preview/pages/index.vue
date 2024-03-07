@@ -11,4 +11,5 @@ export default {
 <style lang="sass">
   main
     height: 100vh
+    background: $cb9-dark
 </style>
