@@ -2,13 +2,23 @@
 .leaderboard-screen
   include ../assets/pug/index
   header
-      .logos
+      .logos(@click='goHome')
           img(src='img/cb9-top-logos.png')
   ModulesLeaderboard
   footer
     img(src='img/cb9-cb-logo.png')
   .bg
 </template>
+<script>
+
+export default {
+  methods: {
+    goHome() {
+      window.location = '/back-nine-preview/game'
+    }
+  }
+}
+</script>
 <style lang="sass" scoped>
   .leaderboard-screen
     @include flex-center-absolute

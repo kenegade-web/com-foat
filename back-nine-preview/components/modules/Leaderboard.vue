@@ -86,7 +86,7 @@ export default {
           this.$store.commit('handleLeader')
       },
       goHome() {
-        window.location = '/back-nine-preview/game'
+        window.location = '/back-nine/game'
       }
     },
     watch: {
