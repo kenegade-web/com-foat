@@ -151,7 +151,7 @@ export default {
         .tally
             @include flex-center-absolute
             flex-flow: column
-            right: 1rem
+            right: 2dvw
             width: auto
             height: 72%
             aspect-ratio: 1 / 1
@@ -219,8 +219,12 @@ export default {
         grid-template-rows: 0.5fr 5fr 0fr
         header
             min-height: 140px
+            justify-content: flex-start
+            padding-left: 6dvw
             .logos
                 max-height: 76%
+            .tally
+                margin-right: 4dvw
         footer
             justify-content: center
             img

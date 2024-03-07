@@ -8,3 +8,7 @@ export default {
   middleware: ['password-protect']
 }
 </script>
+<style lang="sass">
+  main
+    height: 100vh
+</style>
