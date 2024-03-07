@@ -1,6 +1,6 @@
 <template lang='pug'>
 section
-    button.hideOnLeader(@click='handleLeader') Hide Leaderboard
+    button.hideOnLeader(@click='handleLeader' v-if="!leaderPage") Hide Leaderboard
     .modal
         .column(class="qr-code w-1/6 max-w-xs flex-col justify-center items-center")
             h1 COMCAST<br>BUSINESS<br>
@@ -51,8 +51,8 @@ export default {
     computed: {
         ...mapGetters({}),
         // ...mapState(['leaderboard']),
-        ...mapState({ leaderboard: 'dummy', boardScroll: 'boardScroll' }),
-        // ...mapState(['leaderboard', 'boardScroll', 'gameLive']),
+        // ...mapState({ leaderboard: 'dummy', boardScroll: 'boardScroll' }),
+        ...mapState(['leaderboard', 'boardScroll', 'gameLive']),
         top15() { return this.leaderboard.slice(this.boardsLeft[0], this.boardsLeft[1]) },
         top30() { return this.leaderboard.slice(this.boardsRight[0], this.boardsRight[1]) },
         boardStart() {
@@ -66,6 +66,9 @@ export default {
         },
         boardLength() {
             return this.leaderboard.length / 15
+        },
+        leaderPage() {
+          return location.pathname.indexOf('leaderboard') > 0 ?  true : false
         }
     },
 
