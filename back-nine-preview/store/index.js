@@ -19,6 +19,7 @@ export const state = () => ({
     correct: false,
     rating: false,
     showTally: false,
+    mobile: false,
     dev: false,
     //
     gameLive: false,
@@ -124,6 +125,11 @@ export const mutations = {
     },
       handleRating(state, payload) {
     this.commit('setRating')
+    },
+
+    handleMobile(state, val) {
+        console.log('hii')
+        state.mobile = val
     },
 
     handlePlayVideo(state, val) {
