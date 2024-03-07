@@ -5,7 +5,7 @@ section
         .column(class="qr-code w-1/6 max-w-xs flex-col justify-center items-center")
             h1 COMCAST<br>BUSINESS<br>
                 span BACK 9
-            img.mt-8.mb-4(src="img/back9_leaderboard_qr.svg")
+            img.mt-8.mb-4(src="img/back9_leaderboard_qr.svg" @click='goHome')
             p(class="text-center font-medium") Scan this code to play the game.
         .column(class="board-grid")
             .ltm-rank
@@ -79,12 +79,15 @@ export default {
         }
     },
     methods: {
-        handlePreview(event) {
-            event.shiftKey ? this.$store.commit('handleGameLive', true) : null
+      handlePreview(event) {
+          event.shiftKey ? this.$store.commit('handleGameLive', true) : null
       },
       handleLeader() {
           this.$store.commit('handleLeader')
       },
+      goHome() {
+        window.location = '/back-nine-preview/game'
+      }
     },
     watch: {
         boardIndex() {

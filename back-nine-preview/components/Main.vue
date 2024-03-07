@@ -40,6 +40,7 @@ export default {
       handleLeader() {
           this.$store.commit('handleLeader')
       },
+
     },
     watch: {
         // gsap watcher
