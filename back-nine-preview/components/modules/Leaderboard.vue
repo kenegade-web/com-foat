@@ -101,10 +101,9 @@ export default {
             this.$store.commit('handleLeader')
         },
         goHome() {
-            window.location = '/back-nine-preview/game'
+            window.location = '/back-nine/game'
         },
         handleMobile(val) {
-            console.log('hi')
             // watch media query
             const mq = window.matchMedia(`(max-width: ${val}px)`)
             const mqMatch = (e) => this.$store.commit('handleMobile', e.matches)

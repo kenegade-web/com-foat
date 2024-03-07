@@ -3,7 +3,7 @@ import dummy from '@/content/dummy.yml'
 export const state = () => ({
     data,
     dummy,
-    view: 'intro',
+    view: 'outro',
     animate: '',
     howto: false,
     playVideo: false,
@@ -122,13 +122,13 @@ export const mutations = {
     setRating(state, payload) {
       payload.version == 'before' ? state.entry.rating_before = payload.rating : state.entry.rating_after = payload.rating
       this.dispatch('postUserData', state.entry)
+      state.rating = payload.rating
     },
       handleRating(state, payload) {
-    this.commit('setRating')
+        this.commit('setRating')
     },
 
     handleMobile(state, val) {
-        console.log('hii')
         state.mobile = val
     },
 
