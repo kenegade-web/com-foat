@@ -1,17 +1,21 @@
 <template lang='pug'>
 .main-screen(:class='[{view}, {freeze}]')
     header
-        .logos
+        .logos(@click='reload')
             img(src='img/cb9-top-logos.png')
+        Transition(name='fade')
+            .tally(v-if='showTally')
+                .title score
+                .number {{ score }}
     ModulesLeaderboard(v-if='viewLeader')
     section(v-else)
         ModulesIntro(v-if='view === "intro"')
         ModulesGame(v-if='view === "game"')
         ModulesOutro(v-if='view === "outro"')
     footer(@click="handleLeader")
-        img(src='img/cb9-cb-logo.png')
+        img(src='img/cb9-cb-logo.png' @click='handleDev')
     ModulesBackground
-    .dev
+    .dev(v-if='dev')
         p(v-html='`score: ${score}`')
         p(v-html='`swings: ${swings} `')
         p(v-html='`answer: ${String.fromCharCode((questionData.correct ?? 0) - 1 + "A".charCodeAt(0))} `')
@@ -25,7 +29,7 @@ import { animations } from '../assets/gsap'
 export default {
     middleware: ['password-protect'],
     mixins: [animations],
-    computed: { ...mapGetters(['questionData']), ...mapState(['view', 'freeze', 'animate', 'howto', 'showForm', 'playVideo', 'preNext', 'watched', 'buffered', 'score', 'swings', 'question', 'viewLeader']) },
+    computed: { ...mapGetters(['questionData']), ...mapState(['view', 'freeze', 'animate', 'howto', 'showForm', 'playVideo', 'preNext', 'watched', 'buffered', 'score', 'swings', 'question', 'showTally', 'dev', 'viewLeader']) },
     mounted() {
         // this.$store.commit('handleEventId')
         this.$nextTick(() => {
@@ -34,12 +38,6 @@ export default {
         })
         this.playIntro()
         this.$store.commit('handleFreeze', { val: true, time: 2500 })
-
-  },
-  methods: {
-      handleLeader() {
-          this.$store.commit('handleLeader')
-      },
 
     },
     watch: {
@@ -63,6 +61,7 @@ export default {
             if (val === true) {
                 this.$nextTick(() => {
                     this.playBoard()
+                    this.$store.commit('handleShowTally', false)
                 })
             }
         },
@@ -70,6 +69,7 @@ export default {
             if (val === true) {
                 this.$nextTick(() => {
                     this.playQuestion()
+                    this.$store.commit('handleShowTally', true)
                     setTimeout(() => {
                         this.$store.commit('handleWatched', false)
                         this.$store.commit('handleBuffered', false)
@@ -102,7 +102,18 @@ export default {
                 })
             }
         }
-    }
+    },
+    methods: {
+        reload() {
+            location.reload()
+        },
+        handleDev(event) {
+            event.shiftKey && this.$store.commit('handleDev')
+        },
+        handleLeader(event) {
+            !event.shiftKey && this.$store.commit('handleLeader')
+        },
+    },
 }
 </script>
 
@@ -122,6 +133,7 @@ export default {
         width: 100dvw
     header
         background: $cb9-dark
+        position: relative
         min-height: 110px
         z-index: 10
         h1
@@ -133,8 +145,31 @@ export default {
         .logos
             max-width: 450px
             height: 80%
+            cursor: pointer
             img
                 max-height: 100%
+        .tally
+            @include flex-center-absolute
+            flex-flow: column
+            right: 1rem
+            width: auto
+            height: 72%
+            aspect-ratio: 1 / 1
+            padding: 0.5rem
+            color: $cb9-white
+            line-height: 1
+            outline: 2px solid transparentize($cb9-white, 0.25)
+            background: transparentize($cb9-primary, 0.65)
+            .title
+                font-size: 1.15rem
+                text-transform: uppercase
+                letter-spacing: 1px
+                width: 100%
+                padding-bottom: 0.15rem
+                border-bottom: 1px solid
+            .number
+                @include flex-center-fill
+                padding-top: 0.65rem
     section
         container-type: inline-size
         padding-top: 1rem
@@ -159,7 +194,7 @@ export default {
         border: 2px dotted #00ff00
         background: rgb(0 0 0 / 20%)
         top: 5px
-        right: 5px
+        left: 5px
         z-index: 1000
 //
 

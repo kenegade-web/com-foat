@@ -25,16 +25,14 @@
                 p.hint(v-html='data.confirm.copy')
                 .rate
                     p Rate how comfortable you are talking about Comcast Business solutions.
-                    StarRating(
-                        @rating-selected='setRating'
-                        :increment='1'
+                    StarRating( @rating-selected='setRating'
+                        :increment='0.5'
                         :max-rating='5'
-                        inactive-color='#616161'
+                        inactive-color='#818181'
                         active-color='#EEC140'
-                        :star-size='26'
-                        :show-rating='false'
-                       )
-            button.primary(@click='handleNext' v-html='data.confirm.button')
+                        :star-size='44'
+                        :show-rating='false')
+            //- button.primary(@click='handleNext' v-html='data.confirm.button')
         footer
 
 </template>
@@ -46,12 +44,7 @@ export default {
     components: {
         StarRating
     },
-  computed: { ...mapGetters({ data: 'introData' }), ...mapState(['view', 'howto', 'showForm']) },
-  data() {
-    return {
-      rating: 0
-    }
-  },
+    computed: { ...mapGetters({ data: 'introData' }), ...mapState(['view', 'howto', 'showForm']) },
     methods: {
         handleView() {
             this.$store.commit('handleView')
@@ -65,7 +58,10 @@ export default {
             }, 500)
         },
         setRating(val) {
-          this.$store.commit('setRating', { version: 'before', rating: val })
+            this.$store.commit('setRating', { version: 'before', rating: val })
+            setTimeout(() => {
+                this.handleNext()
+            }, 500)
         }
     },
 }
@@ -148,22 +144,18 @@ export default {
             padding: 1rem
             p
                 font-size: 1.65rem
-                padding-bottom: 0.5rem
             h1
                 font-size: 1.65rem
                 text-transform: uppercase
-                padding-bottom: 0.5rem
             .rate
                 @include flex-center
                 flex-flow: column
                 padding-top: 0.75rem
                 p
-                    font-size: 1.55rem
-                    padding-bottom: 0
+                    font-size: 1.65rem
             .hint
                 font-size: 1.45rem
                 color: $cb9-secondary
-                padding: 0.25rem
         header
             background: $cb9-white
         section

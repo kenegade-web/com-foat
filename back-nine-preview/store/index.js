@@ -18,6 +18,8 @@ export const state = () => ({
     score: 0,
     correct: false,
     rating: false,
+    showTally: false,
+    dev: false,
     //
     gameLive: false,
     isYammer: false,
@@ -147,6 +149,14 @@ export const mutations = {
         state.animate = val
     },
 
+    handleShowTally(state, val) {
+        state.showTally = val
+    },
+
+    handleDev(state) {
+        state.dev = !state.dev
+    },
+
     handleRestart(state) {
         state.view = 'intro',
             state.howto = false,
@@ -178,16 +188,19 @@ export const mutations = {
             this.commit('handleEventId')
     },
     handleAnswer(state, val) {
-        const currentPar = +state.data.questions[state.question].par
         if (val) {
             // correct
             state.swings++
-            if(state.swings === (+state.data.questions[state.question].par - 1)) {
+            if(state.swings === (+state.data.questions[state.question].par)) {
                 state.score = state.score
                 state.correct = true
+                // dev
+                console.table({swingsEqualsPar: state.swings === (+state.data.questions[state.question].par), par: +state.data.questions[state.question].par, swings: state.swings})
             } else {
                 state.score = (+state.data.questions[state.question].par * -1) + state.swings + state.score
                 state.correct = true
+                // dev
+                console.table({par: +state.data.questions[state.question].par * -1, swing: state.swings, score: (+state.data.questions[state.question].par * -1) + state.swings, final: state.score})
             }
           // state.gaData.value = 1
           state.entry.score = state.score

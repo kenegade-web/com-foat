@@ -6,12 +6,12 @@
             span(v-html='`Hole ${data.id}`')
         section.bg-white(v-bind:style="{'background':`url(img/cb9-hole-${data.id}.png) no-repeat`}")
             Transition(name='fade')
-                .modal(v-if='modal' @click='handleModal' :class='{correct}')
+                .modal(v-if='modal' :class='{correct}')
                     .title
-                        span(v-if='!correct' v-html='data.wrong[swings - 1]')
+                        span(v-if='!correct' v-html='data.wrong[swings === 0 ? 0 : swings - 1]')
                     .result
                         img.wrong-x(v-if='!correct' src='img/cb9-wrong.svg')
-                        span(v-if='correct' v-html='data.right[swings - 1]')
+                        span(v-if='correct' v-html='data.right[swings === 0 ? 0 : swings - 1]')
                         p(v-if='correct' v-html='data.response')
                     .next
                         button.primary(v-if='!correct' @click='handleModal') Try Again
@@ -89,6 +89,7 @@ export default {
                     this.$store.commit('handleSwings', 0)
                 }, 1250)
             }
+            this.handleModal()
             this.$store.commit('setFreeze', true)
 
         },
