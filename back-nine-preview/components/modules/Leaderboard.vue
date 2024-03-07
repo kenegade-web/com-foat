@@ -96,15 +96,6 @@ export default {
     methods: {
         handlePreview(event) {
             event.shiftKey ? this.$store.commit('handleGameLive', true) : null
-<<<<<<< HEAD
-      },
-      handleLeader() {
-          this.$store.commit('handleLeader')
-      },
-      goHome() {
-        window.location = '/back-nine/game'
-      }
-=======
         },
         handleLeader() {
             this.$store.commit('handleLeader')
@@ -119,7 +110,6 @@ export default {
             mqMatch(mq)
             mq.addEventListener('change', mqMatch)
         }
->>>>>>> d24d07121d5f2a4d43d579eefcfdb552bd1b99de
     },
     watch: {
         boardIndex() {
