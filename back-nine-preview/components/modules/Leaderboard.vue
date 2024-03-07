@@ -276,6 +276,7 @@ section
         height: 100%
         display: flex
 @media (max-width: 980px)
+section
   .modal
       aspect-ratio: auto
       flex-flow: column
