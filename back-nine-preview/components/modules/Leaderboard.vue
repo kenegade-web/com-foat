@@ -282,7 +282,7 @@ section
       width: 100%
       min-width: 100%
       height: 100%
-      min-height: 88vh
+      min-height: 80vh
       margin-bottom: 10%
       overflow-y: scroll
       .column.qr-code
