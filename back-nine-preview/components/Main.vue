@@ -123,7 +123,7 @@ export default {
     @include x-font
     display: grid
     grid-template-rows: 0.5fr 5fr 0.25fr
-    height: 100dvh
+    height: 100vh
     color: $cb9-black
     overflow: hidden
     user-select: none
@@ -159,7 +159,7 @@ export default {
             color: $cb9-white
             line-height: 1
             outline: 2px solid transparentize($cb9-white, 0.25)
-            background: transparentize($cb9-primary, 0.65)
+            background: transparentize(black, 0.86)
             .title
                 font-size: 1.15rem
                 text-transform: uppercase

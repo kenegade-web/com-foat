@@ -100,6 +100,9 @@ export default {
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .background-module
+        .video
+            top: 140px
+            bottom: 0px
         .over
             background: linear-gradient(to bottom,  rgba(0,0,0,0) 25%,rgba(7,13,63,0.5) 100%)
         .bg.q0

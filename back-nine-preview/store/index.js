@@ -19,6 +19,7 @@ export const state = () => ({
     correct: false,
     rating: false,
     showTally: false,
+    mobile: false,
     dev: false,
     //
     gameLive: false,
@@ -121,9 +122,14 @@ export const mutations = {
     setRating(state, payload) {
       payload.version == 'before' ? state.entry.rating_before = payload.rating : state.entry.rating_after = payload.rating
       this.dispatch('postUserData', state.entry)
+      state.rating = payload.rating
     },
       handleRating(state, payload) {
-    this.commit('setRating')
+        this.commit('setRating')
+    },
+
+    handleMobile(state, val) {
+        state.mobile = val
     },
 
     handlePlayVideo(state, val) {

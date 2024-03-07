@@ -7,7 +7,7 @@ section
                 span BACK 9
             img.mt-8.mb-4(src="img/back9_leaderboard_qr.svg" @click='goHome')
             p(class="text-center font-medium") Scan this code to play the game.
-        .column(class="board-grid")
+        .column.board-grid.grid1(v-if='!mobile')
             .ltm-rank
                 .title #
                 span(v-for='el in top15' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.rowNum }}
@@ -20,7 +20,7 @@ section
             .ltm-hole
                 .title thru
                 span(v-for='el in top15' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.hole }}
-        .column(class="board-grid grid2")
+        .column.board-grid.grid2(v-if='!mobile')
             .ltm-rank
                 .title.xs-d-none #
                 span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.rowNum }}
@@ -33,6 +33,19 @@ section
             .ltm-hole
                 .title.xs-d-none thru
                 span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.hole }}
+        .column.board-grid.mob-grid(v-if='mobile')
+            .ltm-rank
+                .title.xs-d-none #
+                span(v-for='el in all' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.rowNum }}
+            .ltm-name
+                .title.xs-d-none &nbsp;
+                span(v-for='el in all' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.display_name }}
+            .ltm-score
+                .title.xs-d-none total
+                span(v-for='el in all' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.score }}
+            .ltm-hole
+                .title.xs-d-none thru
+                span(v-for='el in all' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.hole }}
 </template>
 
 <script>
@@ -40,6 +53,7 @@ import { mapState, mapGetters } from 'vuex'
 export default {
     mounted() {
         this.$store.commit('handleEventId')
+        this.handleMobile(980)
         this.$nextTick(() => {
             this.$store.dispatch('getLeaderboard')
             this.$store.commit('startBoardScroll')
@@ -51,10 +65,11 @@ export default {
     computed: {
         ...mapGetters({}),
         // ...mapState(['leaderboard']),
-        // ...mapState({ leaderboard: 'dummy', boardScroll: 'boardScroll' }),
-        ...mapState(['leaderboard', 'boardScroll', 'gameLive']),
+        // ...mapState({ leaderboard: 'dummy', boardScroll: 'boardScroll', gameLive: 'gameLive', mobile: 'mobile' }),
+        ...mapState(['leaderboard', 'boardScroll', 'gameLive', 'mobile']),
         top15() { return this.leaderboard.slice(this.boardsLeft[0], this.boardsLeft[1]) },
         top30() { return this.leaderboard.slice(this.boardsRight[0], this.boardsRight[1]) },
+        all() { return this.leaderboard },
         boardStart() {
             return this.boardIndex * 15
         },
@@ -68,7 +83,7 @@ export default {
             return this.leaderboard.length / 15
         },
         leaderPage() {
-          return location.pathname.indexOf('leaderboard') > 0 ?  true : false
+            return location.pathname.indexOf('leaderboard') > 0 ? true : false
         }
     },
 
@@ -81,6 +96,7 @@ export default {
     methods: {
         handlePreview(event) {
             event.shiftKey ? this.$store.commit('handleGameLive', true) : null
+<<<<<<< HEAD
       },
       handleLeader() {
           this.$store.commit('handleLeader')
@@ -88,6 +104,22 @@ export default {
       goHome() {
         window.location = '/back-nine/game'
       }
+=======
+        },
+        handleLeader() {
+            this.$store.commit('handleLeader')
+        },
+        goHome() {
+            window.location = '/back-nine/game'
+        },
+        handleMobile(val) {
+            // watch media query
+            const mq = window.matchMedia(`(max-width: ${val}px)`)
+            const mqMatch = (e) => this.$store.commit('handleMobile', e.matches)
+            mqMatch(mq)
+            mq.addEventListener('change', mqMatch)
+        }
+>>>>>>> d24d07121d5f2a4d43d579eefcfdb552bd1b99de
     },
     watch: {
         boardIndex() {
@@ -103,6 +135,13 @@ export default {
             val ? setInterval(() => {
                 this.boardIndex++
             }, 7000) : null
+        },
+        mobile(val) {
+            if (val === false) {
+                setInterval(() => {
+                    this.$store.dispatch('getLeaderboard')
+                }, 30000)
+            }
         }
     }
 }
@@ -176,6 +215,11 @@ section
         display: inline-grid
         grid-template-columns: 1fr 4fr 1fr 1fr
         // padding: 1rem 1rem
+        &.mob-grid
+            overflow-y: scroll
+            .ltm-name
+                span
+                    white-space: nowrap
         &.qr-code
             max-width: 280px
             padding-left: 30px

@@ -1,360 +1,292 @@
-- id: 1
-  event_id: mobile_event
-  display_name: PX team
-  email: jacky_yang@comcast.com
-  score: 10
-  hole: 16
-  created_at: "2023-02-10T15:52:21.000000Z"
-  updated_at: "2023-02-10T16:30:39.000000Z"
+- score: -27
+  display_name: Jackie West
+  hole: 10
   rowNum: 1
-- id: 2
-  event_id: mobile_event
-  display_name: Teresa
-  email: teresa_blescia@comcast.com
-  score: 10
-  hole: 16
-  created_at: "2023-02-10T15:06:52.000000Z"
-  updated_at: "2023-02-13T19:01:14.000000Z"
+- score: -27
+  display_name: Skye Tillman
+  hole: 10
   rowNum: 2
-- id: 3
-  event_id: mobile_event
-  display_name: Mike F
-  email: michael_janove@comcast.com
-  score: 10
-  hole: 16
-  created_at: "2023-02-13T20:33:02.000000Z"
-  updated_at: "2023-02-13T20:33:02.000000Z"
+- score: -27
+  display_name: Name
+  hole: 18
   rowNum: 3
-- id: 4
-  event_id: mobile_event
-  display_name: Winner
-  email: W@w.com
-  score: 10
-  hole: 16
-  created_at: "2023-02-13T18:48:19.000000Z"
-  updated_at: "2023-02-13T18:48:19.000000Z"
+- score: -26
+  display_name: Ken HAll
+  hole: 18
   rowNum: 4
-- id: 5
-  event_id: mobile_event
-  display_name: Testo
-  email: testo@comcast.com
-  score: 10
-  hole: 16
-  created_at: "2023-02-13T17:13:59.000000Z"
-  updated_at: "2023-02-13T17:13:59.000000Z"
+- score: -26
+  display_name: Ms. Amelie White Sr.
+  hole: 13
   rowNum: 5
-- id: 6
-  event_id: mobile_event
-  display_name: test
-  email: test@comcast.com
-  score: 10
-  hole: 16
-  created_at: "2023-02-10T19:36:13.000000Z"
-  updated_at: "2023-02-10T19:36:13.000000Z"
+- score: -26
+  display_name: Ricky Orn V
+  hole: 14
   rowNum: 6
-- id: 7
-  event_id: mobile_event
-  display_name: Ken
-  email: ken@tere.com
-  score: 9
-  hole: 16
-  created_at: "2023-02-09T16:07:17.000000Z"
-  updated_at: "2023-02-09T16:09:03.000000Z"
+- score: -26
+  display_name: Sally Moen
+  hole: 15
   rowNum: 7
-- id: 8
-  event_id: mobile_event
-  display_name: CToal
-  email: Chris_toal@cable.comcast.com
-  score: 9
+- score: -26
+  display_name: Trent Heathcote DVM
   hole: 16
-  created_at: "2023-02-10T15:07:41.000000Z"
-  updated_at: "2023-02-13T22:04:34.000000Z"
   rowNum: 8
-- id: 9
-  event_id: mobile_event
-  display_name: Jeff
-  email: jeffrey_Chin@comcast.com
-  score: 9
-  hole: 16
-  created_at: "2023-02-13T18:34:02.000000Z"
-  updated_at: "2023-02-13T18:34:02.000000Z"
+- score: -25
+  display_name: Maia Bailey
+  hole: 15
   rowNum: 9
-- id: 10
-  event_id: mobile_event
-  display_name: JAG
-  email: jg@comcast.com
-  score: 9
-  hole: 16
-  created_at: "2023-02-10T15:36:33.000000Z"
-  updated_at: "2023-02-10T15:36:33.000000Z"
+- score: -25
+  display_name: as
+  hole: 18
   rowNum: 10
-- id: 11
-  event_id: mobile_event
-  display_name: Jae
-  email: jae_sim@cable.comcast.com
-  score: 8
-  hole: 16
-  created_at: "2023-02-13T18:20:20.000000Z"
-  updated_at: "2023-02-13T18:20:20.000000Z"
+- score: -24
+  display_name: Karen Brekke DVM
+  hole: 17
   rowNum: 11
-- id: 12
-  event_id: mobile_event
-  display_name: Shell
-  email: S@d.com
-  score: 8
-  hole: 16
-  created_at: "2023-02-10T18:38:03.000000Z"
-  updated_at: "2023-02-10T18:38:03.000000Z"
+- score: -24
+  display_name: Aric Frami
+  hole: 15
   rowNum: 12
-- id: 13
-  event_id: mobile_event
-  display_name: Jimbo
-  email: jimmy@comcast.com
-  score: 4
-  hole: 16
-  created_at: "2023-02-13T20:33:02.000000Z"
-  updated_at: "2023-02-13T20:33:02.000000Z"
+- score: -24
+  display_name: Ms. Litzy Waters DDS
+  hole: 18
   rowNum: 13
-- id: 14
-  event_id: mobile_event
-  display_name: tesg 2
-  email: teshjohn1@comcast.com
-  score: 3
-  hole: 16
-  created_at: "2023-02-13T17:29:04.000000Z"
-  updated_at: "2023-02-13T17:29:04.000000Z"
+- score: -22
+  display_name: Shawn
+  hole: 18
   rowNum: 14
-- id: 15
-  event_id: mobile_event
-  display_name: Pete Y
-  email: pete@comcast.com
-  score: 3
-  hole: 16
-  created_at: "2023-02-13T20:33:02.000000Z"
-  updated_at: "2023-02-13T20:33:02.000000Z"
+- score: -22
+  display_name: Chaim Bednar MD
+  hole: 10
   rowNum: 15
-- id: 16
-  event_id: mobile_event
-  display_name: tesg
-  email: teshjohn@comcast.com
-  score: 0
-  hole: 16
-  created_at: "2023-02-13T17:29:04.000000Z"
-  updated_at: "2023-02-13T17:29:04.000000Z"
+- score: -22
+  display_name: Prof. Dorian Nader
+  hole: 11
   rowNum: 16
-- id: 17
-  event_id: mobile_event
-  display_name: PX team
-  email: jacky_yang@comcast.com
-  score: 10
-  hole: 16
-  created_at: "2023-02-10T15:52:21.000000Z"
-  updated_at: "2023-02-10T16:30:39.000000Z"
+- score: -21
+  display_name: Samara Murazik V
+  hole: 15
   rowNum: 17
-- id: 18
-  event_id: mobile_event
-  display_name: Teresa
-  email: teresa_blescia@comcast.com
-  score: 10
-  hole: 16
-  created_at: "2023-02-10T15:06:52.000000Z"
-  updated_at: "2023-02-13T19:01:14.000000Z"
+- score: -20
+  display_name: Ms. Trudie Reichel I
+  hole: 12
   rowNum: 18
-- id: 19
-  event_id: mobile_event
-  display_name: Mike F
-  email: michael_janove@comcast.com
-  score: 10
-  hole: 16
-  created_at: "2023-02-13T20:33:02.000000Z"
-  updated_at: "2023-02-13T20:33:02.000000Z"
+- score: -19
+  display_name: Ora Huels Sr.
+  hole: 10
   rowNum: 19
-- id: 20
-  event_id: mobile_event
-  display_name: Winner
-  email: W@w.com
-  score: 10
-  hole: 16
-  created_at: "2023-02-13T18:48:19.000000Z"
-  updated_at: "2023-02-13T18:48:19.000000Z"
+- score: -18
+  display_name: Rosie
+  hole: 18
   rowNum: 20
-- id: 21
-  event_id: mobile_event
-  display_name: Testo
-  email: testo@comcast.com
-  score: 10
-  hole: 16
-  created_at: "2023-02-13T17:13:59.000000Z"
-  updated_at: "2023-02-13T17:13:59.000000Z"
+- score: -18
+  display_name: Mr. Agustin Parisian
+  hole: 12
   rowNum: 21
-- id: 22
-  event_id: mobile_event
-  display_name: test
-  email: test@comcast.com
-  score: 10
-  hole: 16
-  created_at: "2023-02-10T19:36:13.000000Z"
-  updated_at: "2023-02-10T19:36:13.000000Z"
+- score: -18
+  display_name: Darryl Grimes
+  hole: 14
   rowNum: 22
-- id: 23
-  event_id: mobile_event
-  display_name: Ken
-  email: ken@tere.com
-  score: 9
+- score: -17
+  display_name: Testigan04
   hole: 16
-  created_at: "2023-02-09T16:07:17.000000Z"
-  updated_at: "2023-02-09T16:09:03.000000Z"
   rowNum: 23
-- id: 24
-  event_id: mobile_event
-  display_name: CToal
-  email: Chris_toal@cable.comcast.com
-  score: 9
+- score: -17
+  display_name: Alphonso McGlynn
   hole: 16
-  created_at: "2023-02-10T15:07:41.000000Z"
-  updated_at: "2023-02-13T22:04:34.000000Z"
   rowNum: 24
-- id: 25
-  event_id: mobile_event
-  display_name: Jeff
-  email: jeffrey_Chin@comcast.com
-  score: 9
-  hole: 16
-  created_at: "2023-02-13T18:34:02.000000Z"
-  updated_at: "2023-02-13T18:34:02.000000Z"
+- score: -17
+  display_name: Dr. Mary Mayert II
+  hole: 13
   rowNum: 25
-- id: 26
-  event_id: mobile_event
-  display_name: JAG
-  email: jg@comcast.com
-  score: 9
-  hole: 16
-  created_at: "2023-02-10T15:36:33.000000Z"
-  updated_at: "2023-02-10T15:36:33.000000Z"
+- score: -16
+  display_name: Sara s
+  hole: 15
   rowNum: 26
-- id: 27
-  event_id: mobile_event
-  display_name: Jae
-  email: jae_sim@cable.comcast.com
-  score: 8
-  hole: 16
-  created_at: "2023-02-13T18:20:20.000000Z"
-  updated_at: "2023-02-13T18:20:20.000000Z"
+- score: -15
+  display_name: Lane Koepp
+  hole: 13
   rowNum: 27
-- id: 28
-  event_id: mobile_event
-  display_name: Shell
-  email: S@d.com
-  score: 8
-  hole: 16
-  created_at: "2023-02-10T18:38:03.000000Z"
-  updated_at: "2023-02-10T18:38:03.000000Z"
+- score: -15
+  display_name: Prof. Torey Hill
+  hole: 14
   rowNum: 28
-- id: 29
-  event_id: mobile_event
-  display_name: Jimbo
-  email: jimmy@comcast.com
-  score: 4
-  hole: 16
-  created_at: "2023-02-13T20:33:02.000000Z"
-  updated_at: "2023-02-13T20:33:02.000000Z"
+- score: -15
+  display_name: Lonnie O'Keefe
+  hole: 17
   rowNum: 29
-- id: 30
-  event_id: mobile_event
-  display_name: tesg 2
-  email: teshjohn1@comcast.com
-  score: 3
-  hole: 16
-  created_at: "2023-02-13T17:29:04.000000Z"
-  updated_at: "2023-02-13T17:29:04.000000Z"
+- score: -13
+  display_name: Evert Okuneva
+  hole: 12
   rowNum: 30
-- id: 31
-  event_id: mobile_event
-  display_name: Pete Y
-  email: pete@comcast.com
-  score: 3
-  hole: 16
-  created_at: "2023-02-13T20:33:02.000000Z"
-  updated_at: "2023-02-13T20:33:02.000000Z"
+- score: -13
+  display_name: Tod Lindgren
+  hole: 15
   rowNum: 31
-- id: 32
-  event_id: mobile_event
-  display_name: tesg
-  email: teshjohn@comcast.com
-  score: 0
-  hole: 16
-  created_at: "2023-02-13T17:29:04.000000Z"
-  updated_at: "2023-02-13T17:29:04.000000Z"
+- score: -13
+  display_name: Mr. Tillman Stehr I
+  hole: 12
   rowNum: 32
-- id: 33
-  event_id: mobile_event
-  display_name: Pete Y
-  email: pete@comcast.com
-  score: 3
-  hole: 16
-  created_at: "2023-02-13T20:33:02.000000Z"
-  updated_at: "2023-02-13T20:33:02.000000Z"
+- score: -12
+  display_name: Elbert Rogahn
+  hole: 18
   rowNum: 33
-- id: 34
-  event_id: mobile_event
-  display_name: tesg
-  email: teshjohn@comcast.com
-  score: 0
-  hole: 16
-  created_at: "2023-02-13T17:29:04.000000Z"
-  updated_at: "2023-02-13T17:29:04.000000Z"
+- score: -12
+  display_name: Magnolia Hahn
+  hole: 14
   rowNum: 34
-- id: 35
-  event_id: mobile_event
-  display_name: Pete Y
-  email: pete@comcast.com
-  score: 3
-  hole: 16
-  created_at: "2023-02-13T20:33:02.000000Z"
-  updated_at: "2023-02-13T20:33:02.000000Z"
+- score: -12
+  display_name: Thad Maggio
+  hole: 15
   rowNum: 35
-- id: 36
-  event_id: mobile_event
-  display_name: tesg
-  email: teshjohn@comcast.com
-  score: 0
-  hole: 16
-  created_at: "2023-02-13T17:29:04.000000Z"
-  updated_at: "2023-02-13T17:29:04.000000Z"
+- score: -12
+  display_name: Mr. Kraig Bernhard
+  hole: 17
   rowNum: 36
-- id: 37
-  event_id: mobile_event
-  display_name: Pete Y
-  email: pete@comcast.com
-  score: 3
-  hole: 16
-  created_at: "2023-02-13T20:33:02.000000Z"
-  updated_at: "2023-02-13T20:33:02.000000Z"
+- score: -11
+  display_name: Jaquelin Weber
+  hole: 15
   rowNum: 37
-- id: 38
-  event_id: mobile_event
-  display_name: tesg
-  email: teshjohn@comcast.com
-  score: 0
-  hole: 16
-  created_at: "2023-02-13T17:29:04.000000Z"
-  updated_at: "2023-02-13T17:29:04.000000Z"
+- score: -10
+  display_name: Eduardo Frami
+  hole: 10
   rowNum: 38
-- id: 39
-  event_id: mobile_event
-  display_name: Pete Y
-  email: pete@comcast.com
-  score: 3
-  hole: 16
-  created_at: "2023-02-13T20:33:02.000000Z"
-  updated_at: "2023-02-13T20:33:02.000000Z"
+- score: -10
+  display_name: Bell Reichert
+  hole: 11
   rowNum: 39
-- id: 40
-  event_id: mobile_event
-  display_name: tesg
-  email: teshjohn@comcast.com
-  score: 0
+- score: -10
+  display_name: Dr. Lon Carter MD
   hole: 16
-  created_at: "2023-02-13T17:29:04.000000Z"
-  updated_at: "2023-02-13T17:29:04.000000Z"
   rowNum: 40
+- score: -10
+  display_name: ggg
+  hole: 15
+  rowNum: 41
+- score: -9
+  display_name: Frederick Conn
+  hole: 13
+  rowNum: 42
+- score: -9
+  display_name: Santino Cronin Jr.
+  hole: 18
+  rowNum: 43
+- score: -9
+  display_name: gggg
+  hole: 12
+  rowNum: 44
+- score: -8
+  display_name: Ken
+  hole: 12
+  rowNum: 45
+- score: -8
+  display_name: Dr. Halie Grant Jr.
+  hole: 18
+  rowNum: 46
+- score: -8
+  display_name: Geovanni Morar
+  hole: 11
+  rowNum: 47
+- score: -7
+  display_name: ken
+  hole: 11
+  rowNum: 48
+- score: -6
+  display_name: Abigale Kohler
+  hole: 12
+  rowNum: 49
+- score: -6
+  display_name: Dr. Alfonso Cronin DDS
+  hole: 14
+  rowNum: 50
+- score: -5
+  display_name: sdsd
+  hole: 11
+  rowNum: 51
+- score: -5
+  display_name: Clovis Altenwerth
+  hole: 13
+  rowNum: 52
+- score: -5
+  display_name: Prof. Imogene Heidenreich MD
+  hole: 18
+  rowNum: 53
+- score: -5
+  display_name: Kayli Gutmann
+  hole: 18
+  rowNum: 54
+- score: -5
+  display_name: Tamia Pouros
+  hole: 12
+  rowNum: 55
+- score: -4
+  display_name: Prof. Angelica Kub
+  hole: 11
+  rowNum: 56
+- score: -4
+  display_name: Idell Littel
+  hole: 18
+  rowNum: 57
+- score: -4
+  display_name: Cecelia Kulas
+  hole: 18
+  rowNum: 58
+- score: -3
+  display_name: Batman
+  hole: 10
+  rowNum: 59
+- score: -3
+  display_name: Cassandre Cole
+  hole: 13
+  rowNum: 60
+- score: -3
+  display_name: Sara
+  hole: 10
+  rowNum: 61
+- score: -2
+  display_name: Batman
+  hole: 10
+  rowNum: 62
+- score: -2
+  display_name: asdfasd
+  hole: 10
+  rowNum: 63
+- score: -1
+  display_name: Mrs. Kathryne Moen
+  hole: 12
+  rowNum: 64
+- score: -1
+  display_name: Lexie Cremin
+  hole: 13
+  rowNum: 65
+- score: 0
+  display_name: hh
+  hole: 9
+  rowNum: 66
+- score: 0
+  display_name: Jimmyjam
+  hole: 9
+  rowNum: 67
+- score: 0
+  display_name: Dr. Citlalli Stehr Sr.
+  hole: 18
+  rowNum: 68
+- score: 0
+  display_name: as
+  hole: 9
+  rowNum: 69
+- score: 0
+  display_name: asdf
+  hole: 9
+  rowNum: 70
+- score: 0
+  display_name: Ddd
+  hole: 9
+  rowNum: 71
+- score: 0
+  display_name: dfg
+  hole: 9
+  rowNum: 72
+- score: 0
+  display_name: ads
+  hole: 9
+  rowNum: 73
