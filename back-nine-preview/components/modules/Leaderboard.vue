@@ -79,8 +79,8 @@ export default {
         }
     },
     methods: {
-      handlePreview(event) {
-          event.shiftKey ? this.$store.commit('handleGameLive', true) : null
+        handlePreview(event) {
+            event.shiftKey ? this.$store.commit('handleGameLive', true) : null
       },
       handleLeader() {
           this.$store.commit('handleLeader')
@@ -276,14 +276,13 @@ section
         height: 100%
         display: flex
 @media (max-width: 980px)
-section
   .modal
       aspect-ratio: auto
       flex-flow: column
       width: 100%
       min-width: 100%
       height: 100%
-      min-height: 80vh
+      min-height: 88vh
       margin-bottom: 10%
       overflow-y: scroll
       .column.qr-code

@@ -18,7 +18,7 @@ class GolfEntryFactory extends Factory
     {
         return [
             'display_name' => $this->faker->name(),
-            'event_id' => 'back_nine-tpc',
+            'event_id' => 'back_nine_tpc',
             'email' => $this->faker->unique()->safeEmail(),
             'score' => $this->faker->numberBetween($min = -27, $max = 0),
             'hole' => $this->faker->numberBetween($min = 10, $max = 18)
