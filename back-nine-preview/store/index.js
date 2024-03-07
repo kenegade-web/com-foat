@@ -17,7 +17,7 @@ export const state = () => ({
     swings: 0,
     score: 0,
     correct: false,
-    rating: false,
+    end_rating: false,
     showTally: false,
     mobile: false,
     dev: false,
@@ -120,9 +120,9 @@ export const mutations = {
         this.dispatch('postScore', state.entry)
     },
     setRating(state, payload) {
-      payload.version == 'before' ? state.entry.rating_before = payload.rating : state.entry.rating_after = payload.rating
+      payload.version == 'before' ? state.entry.rating_before = payload.rating : (state.entry.rating_after = payload.rating, state.end_rating = true)
       this.dispatch('postUserData', state.entry)
-      state.rating = payload.rating
+      // state.rating = payload.rating
     },
       handleRating(state, payload) {
         this.commit('setRating')
@@ -273,8 +273,8 @@ export const mutations = {
         console.log('start')
     },
     setUser(state, payload) {
-        state.entry.display_name = payload.display_name
-        state.entry.email = payload.email
+      state.entry.display_name = payload.display_name
+      state.entry.email = payload.email
       state.showForm = false
       this.dispatch('postUserData', state.entry)
     },

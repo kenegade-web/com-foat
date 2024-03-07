@@ -11,7 +11,7 @@
     #outro.howto
         header
             img.logo(src='img/cb9-logo.svg')
-        section.flex(v-if='!rating')
+        section.flex(v-if='!end_rating')
             .confirm
                 h1(v-html='data[result].title')
                 .score(v-html='score')
@@ -46,7 +46,7 @@ export default {
         this.$store.commit('setFreeze', false)
     },
     computed: {
-        ...mapGetters({ data: 'outroData' }), ...mapState(['view', 'howto', 'showForm', 'score', 'rating']),
+        ...mapGetters({ data: 'outroData' }), ...mapState(['view', 'howto', 'showForm', 'score', 'end_rating']),
         result() {
             if (this.score >= -12) {
                 return 'lose'
