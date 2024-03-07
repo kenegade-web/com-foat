@@ -18,7 +18,7 @@
                 p(v-html='data[result].copy')
                 p.hint(v-html='data[result].copy2')
             StarRating( @rating-selected='setRating'
-                :increment='0.5'
+                :increment='1'
                 :max-rating='5'
                 inactive-color='#616161'
                 active-color='#EEC140'

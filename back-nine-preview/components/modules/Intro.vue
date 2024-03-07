@@ -26,7 +26,7 @@
                 .rate
                     p Rate how comfortable you are talking about Comcast Business solutions.
                     StarRating( @rating-selected='setRating'
-                        :increment='0.5'
+                        :increment='1'
                         :max-rating='5'
                         inactive-color='#818181'
                         active-color='#EEC140'

@@ -170,7 +170,7 @@ questions:
     response: Companies depend on fast, reliable, and secure networks. So it’s a good thing Comcast Business can deliver 100 Gbps speed.
   - id: 17
     par: 3
-    text: Comcast Business UCaaS solutions allow businesses to coordinate via email, text, instant message, and voice. What does UcaaS stand for?
+    text: Comcast Business UCaaS solutions allow businesses to coordinate via email, text, instant message, and voice. What does UCaaS stand for?
     options:
       -
       - Universal Calling-arc Set
