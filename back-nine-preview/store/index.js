@@ -11,6 +11,7 @@ export const state = () => ({
     watched: false,
     preNext: false,
     modal: false,
+    caddy: false,
     wrong: false,
     question: 0,
     video: 0,
@@ -159,6 +160,9 @@ export const mutations = {
         state.showTally = val
     },
 
+    handleCaddy(state, val) {
+        state.caddy = val
+    },
     handleDev(state) {
         state.dev = !state.dev
     },

@@ -1,6 +1,14 @@
 <template lang='pug'>
 .game-module
     include ../../assets/pug/index
+    Transition(name='fade')
+        .caddy(v-if='caddy')
+            .title
+                span Caddy Hack
+            .copy
+                span(v-html='data.tip')
+            .next
+                button.primary(v-if='correct' @click='handleCaddyNext' ) Next Hole
     .game-board(:class='{long: data.options?.length > 5}')
         header
             span(v-html='`Hole ${data.id}`')
@@ -30,7 +38,7 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'questionData' }), ...mapState(['view', 'modal', 'correct', 'question', 'swings', 'modal', 'correct', 'buffered']) },
+    computed: { ...mapGetters({ data: 'questionData' }), ...mapState(['view', 'modal', 'correct', 'question', 'swings', 'modal', 'correct', 'buffered', 'caddy']) },
     watch: {
         buffered(val) {
             if (val === true) {
@@ -76,7 +84,13 @@ export default {
             this.$store.commit('handleModal', false)
         },
         handleNext() {
-            if (this.question === 9) {
+            if (this.question === 2 || this.question === 4 || this.question === 6) {
+                this.$store.commit('handlePreNext', true)
+                setTimeout(() => {
+                    this.$store.commit('handleCaddy', true)
+
+                }, 1250)
+            } else if (this.question === 9) {
                 this.$store.commit('handlePreNext', true)
                 setTimeout(() => {
                     this.$store.commit('handleView')
@@ -92,6 +106,17 @@ export default {
             this.handleModal()
             this.$store.commit('setFreeze', true)
 
+        },
+        handleCaddyNext() {
+            this.$store.commit('handleCaddy', false)
+            this.$store.commit('handlePlayVideo', true)
+            this.$store.commit('handlePreNext', true)
+
+            setTimeout(() => {
+                this.$store.commit('handleSwings', 0)
+            }, 1250)
+            this.handleModal()
+            this.$store.commit('setFreeze', true)
         },
         handleAudio(mode, id) {
             this.$store.dispatch('audio/handleAudio', {
@@ -238,6 +263,45 @@ export default {
                         border-color: $cb9-primary
         footer
             height: 2.5%
+    .caddy
+        @include flex-center-fill
+        position: absolute
+        flex-flow: column
+        height: 100%
+        width: 90%
+        max-height: 350px
+        max-width: 800px
+        background: rgb(0 0 0 / 50%)
+        border: 4px solid lightgreen
+        color: lightgreen
+        font-weight: 200
+        &:before
+            content: ''
+            width: 180px
+            height: 180px
+            background-image: url(/img/cb9-caddycap.png)
+            background-size: contain
+            background-repeat: no-repeat
+            position: absolute
+            top: -75px
+            left: -50px
+        .title, .next, .copy
+            width: 100%
+        .title
+            padding: 2% 0 3% 0
+            height: 5%
+            // text-transform: uppercase
+            // color: white
+        .copy
+            @include flex-center
+            height: 60%
+            width: 88%
+            font-size: 1.45rem
+            line-height: 1.35
+        .next
+            height: 30%
+            button
+                pointer-events: all !important
 //
 
 // @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
@@ -320,6 +384,13 @@ export default {
                             width: 40%
                     .options
                         height: 55%
+        .caddy
+            max-height: 80%
+            .copy
+                font-size: 1.65rem
+            .next
+                button
+                    max-width: 350px
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .game-module
         .game-board
@@ -379,5 +450,12 @@ export default {
                     .options
                         height: 100%
                         max-height: 100%
-
+        .caddy
+            max-height: 80%
+            .title
+                font-size: 1.85rem
+                line-height: 1.5
+            .next
+                button
+                    max-width: 80%
 </style>

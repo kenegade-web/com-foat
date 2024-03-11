@@ -15,11 +15,11 @@
     footer(@click="handleLeader")
         img(src='img/cb9-cb-logo.png' @click='handleDev')
     ModulesBackground
-    .dev(v-if='dev')
-        p(v-html='`score: ${score}`')
-        p(v-html='`swings: ${swings} `')
-        p(v-html='`answer: ${String.fromCharCode((questionData.correct ?? 0) - 1 + "A".charCodeAt(0))} `')
-        p(v-html='`Q:${question} hole:${questionData.id} par: ${questionData.par} `')
+    //- .dev(v-if='dev')
+    //-     p(v-html='`score: ${score}`')
+    //-     p(v-html='`swings: ${swings} `')
+    //-     p(v-html='`answer: ${String.fromCharCode((questionData.correct ?? 0) - 1 + "A".charCodeAt(0))} `')
+    //-     p(v-html='`Q:${question} hole:${questionData.id} par: ${questionData.par} `')
 </template>
 
 <script>

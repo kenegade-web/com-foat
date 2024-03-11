@@ -68,6 +68,7 @@ questions:
       - Ooh, just shy of the green. Hope you’ve got a good short game.
       - That was a tough one.
     response: SD-WAN provides a robust, managed solution that can meet the needs of single- and multi-site locations needing secure access to applications in the cloud.
+    tip: "“Golfers can take risks and recover. But businesses shouldn’t have to. That’s why Comcast Business Cybersecurity protects against botnet infections, network intrusions, ransomware, malware, phishing, and more.”"
   - id: 12
     par: 4
     text: What does SD-WAN stand for?
@@ -105,6 +106,7 @@ questions:
       - Were you aiming for the water? You can still get a birdie.
       - That was a tough one.
     response: Comcast Business SecurityEdge™ with Business Internet is an easy-to-use cloud-based solution that safeguards connected devices against costly cyberthreats.
+    tip: "“Yelling ‘Fore!’” is how golfers communicate that a ball is about to hit you. Businesses communicate via email, text, instant message, voice, and more.  Our CB services make it easier for them to unify their communications."
   - id: 14
     par: 4
     text: "Comcast Business’ SD-WAN with Advanced Security solutions protects a customers’ network by blocking against:"
@@ -145,6 +147,7 @@ questions:
       - You’re on the green! Send that ball home.
       - That was a tough one.
     response: Comcast Business Cybersecurity can protect against threats to a business’ network, devices, traffic, cloud services, applications, and more.
+    tip: "“What a gorgeous day to be out on the links! Don’t forget that Comcast Business networking solutions can link locations, data centers, cloud services, and mobile networks and connect with the public Internet.”"
   - id: 16
     par: 5
     text: Comcast Business powers businesses with Connectivity thru ethernet services with a dedicated fiber network and symmetrical upload and download speed up to ______.
