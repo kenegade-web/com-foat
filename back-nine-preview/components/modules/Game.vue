@@ -279,7 +279,7 @@ export default {
             content: ''
             width: 180px
             height: 180px
-            background-image: url(/img/cb9-caddycap.png)
+            background-image: url(~static/img/cb9-caddycap.png)
             background-size: contain
             background-repeat: no-repeat
             position: absolute
