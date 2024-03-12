@@ -88,7 +88,7 @@ questions:
       - Ooh, in the rough. That’ll cost you a stroke.
       - You’re on the green! Send that ball home.
       - That was a tough one.
-    response: Comcast Business’ Software Defined — Wide Area Network delivers resilience and continuity so business can stay connected to thousands of employees.
+    response: Comcast Business’ Software Defined — Wide Area Network delivers resilience and continuity so businesses can stay connected to thousands of employees.
   - id: 13
     par: 3
     text: This Small Business Advanced Security solution service helps safeguard connected devices like mobile phones and printers against costly cyberthreats.
@@ -124,8 +124,8 @@ questions:
       - That's a par.
     wrong:
       - Ooh, in the rough. That’ll cost you a stroke.
-      - This one time, sand might be the way to go.
-      - Just missed it. Maybe listen to those caddie tips.
+      - Maybe don't aim for the trees either.
+      - Just missed it. Maybe listen to those Caddy Hacks.
     response: Comcast Business Cybersecurity protects against ransomware, malware, botnets, phishing, and more.
   - id: 15
     par: 4
@@ -143,7 +143,7 @@ questions:
       - Birdie!
       - That's a par.
     wrong:
-      - We’re you aiming for the sand?
+      - Were you aiming for the sand?
       - You’re on the green! Send that ball home.
       - That was a tough one.
     response: Comcast Business Cybersecurity can protect against threats to a business’ network, devices, traffic, cloud services, applications, and more.
@@ -166,7 +166,7 @@ questions:
       - Birdie!
       - That's a par.
     wrong:
-      - We’re you aiming for the water?
+      - Were you aiming for the water?
       - Whoa! You sky’d the green on that one. Dial it back, Hercules.
       - Ooh, just shy of the green. Hope you’ve got a good short game.
       - That was a tough one.

@@ -29,7 +29,7 @@ import { animations } from '../assets/gsap'
 export default {
     middleware: ['password-protect'],
     mixins: [animations],
-    computed: { ...mapGetters(['questionData']), ...mapState(['view', 'freeze', 'animate', 'howto', 'showForm', 'playVideo', 'preNext', 'watched', 'buffered', 'score', 'swings', 'question', 'showTally', 'dev', 'viewLeader']) },
+    computed: { ...mapGetters(['questionData']), ...mapState(['view', 'freeze', 'animate', 'howto', 'showForm', 'playVideo', 'preNext', 'watched', 'buffered', 'score', 'swings', 'question', 'showTally', 'caddy', 'dev', 'viewLeader']) },
     mounted() {
         // this.$store.commit('handleEventId')
         this.$nextTick(() => {
@@ -99,6 +99,13 @@ export default {
             if (val === false) {
                 this.$nextTick(() => {
                     this.playHowto()
+                })
+            }
+        },
+        caddy(val) {
+            if (val === true) {
+                this.$nextTick(() => {
+                    this.playCaddy()
                 })
             }
         }

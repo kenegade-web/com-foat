@@ -1,14 +1,14 @@
 <template lang='pug'>
 .game-module
     include ../../assets/pug/index
-    Transition(name='fade')
-        .caddy(v-if='caddy')
-            .title
-                span
-            .copy
-                span(v-html='data.tip')
-            .next
-                button.primary(v-if='correct' @click='handleCaddyNext' ) Next Hole
+    //- Transition(name='fade')
+    .caddy(v-if='caddy')
+        .title
+            span
+        .copy
+            span(v-html='data.tip')
+        .next
+            button.primary(v-if='correct' @click='handleCaddyNext' ) Next Hole
     .game-board(:class='{long: data.options?.length > 5}')
         header
             span(v-html='`Hole ${data.id}`')
@@ -23,7 +23,7 @@
                         p(v-if='correct' v-html='data.response')
                     .next
                         button.primary(v-if='!correct' @click='handleModal') Try Again
-                        button.primary(v-if='correct' @click='handleNext' ) Next Hole
+                        button.primary(v-if='correct' @click='handleNext' ) {{ question === 9 ? "Go To The Clubhouse" : "Next Hole" }}
             .question
                 .copy
                     span(v-html='data.text')
@@ -88,7 +88,6 @@ export default {
                 this.$store.commit('handlePreNext', true)
                 setTimeout(() => {
                     this.$store.commit('handleCaddy', true)
-
                 }, 1250)
             } else if (this.question === 9) {
                 this.$store.commit('handlePreNext', true)
@@ -273,9 +272,9 @@ export default {
         max-height: 400px
         max-width: 700px
         background: rgb(0 0 0 / 60%)
-        border-radius: 50px
+        // border-radius: 38px
         border: 4px solid lightgreen
-        color: lightgreen
+        color: white
         font-weight: 200
         &:before
             content: ''
@@ -285,7 +284,7 @@ export default {
             background-size: contain
             background-repeat: no-repeat
             position: absolute
-            top: -125px
+            top: -137px
         .title, .next, .copy
             width: 100%
         .title
@@ -303,9 +302,9 @@ export default {
             height: 30%
             button
                 pointer-events: all !important
-                background: transparentize(lightgreen, 0.5)
+                background: transparentize(lightgreen, 0.3)
                 border-color: lightgreen
-                border-radius: 12px
+                // border-radius: 12px
 //
 
 // @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)

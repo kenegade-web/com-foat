@@ -64,6 +64,11 @@ export const animations = {
             const tl = gsap.timeline()
             tl
                 .from('.result .wrong-x', {opacity: 0, scale: 0.65, duration: 1, ease: 'bounce.out', delay: 0.25})
+        },
+        playCaddy() {
+            const tl = gsap.timeline()
+            tl
+                .from('.caddy', {opacity: 0, scale: 0.65, duration: 1, ease: 'power4.out'})
         }
     }
 
