@@ -4,7 +4,7 @@
     Transition(name='fade')
         .caddy(v-if='caddy')
             .title
-                span Caddy Hack
+                span
             .copy
                 span(v-html='data.tip')
             .next
@@ -267,29 +267,30 @@ export default {
         @include flex-center-fill
         position: absolute
         flex-flow: column
-        height: 100%
+        margin-top: 5%
+        height: 95%
         width: 90%
-        max-height: 350px
-        max-width: 800px
-        background: rgb(0 0 0 / 50%)
+        max-height: 400px
+        max-width: 700px
+        background: rgb(0 0 0 / 60%)
+        border-radius: 50px
         border: 4px solid lightgreen
         color: lightgreen
         font-weight: 200
         &:before
             content: ''
-            width: 180px
-            height: 180px
-            background-image: url(~static/img/cb9-caddycap.png)
+            width: 230px
+            height: 230px
+            background-image: url(~static/img/cb9-caddyhack.svg)
             background-size: contain
             background-repeat: no-repeat
             position: absolute
-            top: -75px
-            left: -50px
+            top: -125px
         .title, .next, .copy
             width: 100%
         .title
             padding: 2% 0 3% 0
-            height: 5%
+            height: 15%
             // text-transform: uppercase
             // color: white
         .copy
@@ -302,6 +303,9 @@ export default {
             height: 30%
             button
                 pointer-events: all !important
+                background: transparentize(lightgreen, 0.5)
+                border-color: lightgreen
+                border-radius: 12px
 //
 
 // @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
@@ -386,6 +390,7 @@ export default {
                         height: 55%
         .caddy
             max-height: 80%
+            margin-top: 15%
             .copy
                 font-size: 1.65rem
             .next

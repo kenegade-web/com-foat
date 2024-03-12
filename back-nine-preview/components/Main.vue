@@ -135,7 +135,7 @@ export default {
         background: $cb9-dark
         position: relative
         min-height: 110px
-        z-index: 10
+        z-index: 101
         h1
             color: white
             font-size: 86%
