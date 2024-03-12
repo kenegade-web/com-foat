@@ -204,8 +204,8 @@ export default {
 //             section
 //             footer
 
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
-    .intro-module
+@media only screen and (min-device-width: 320px) and (max-device-width: 767px) and (orientation: portrait)
+    .outro-module
         width: 92%
         height: 92%
         .intro, .howto
@@ -258,6 +258,10 @@ export default {
                     font-size: 2.35rem
                 p
                     font-size: 2rem
+                .hint
+                    font-size: 1.85rem
+                button
+                    max-width: 90%
             button
                 max-width: 90%
                 height: 90px

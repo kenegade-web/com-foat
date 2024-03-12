@@ -12,8 +12,8 @@
         ModulesIntro(v-if='view === "intro"')
         ModulesGame(v-if='view === "game"')
         ModulesOutro(v-if='view === "outro"')
-    footer(@click="handleLeader")
-        img(src='img/cb9-cb-logo.png' @click='handleDev')
+    footer
+        img(src='img/cb9-cb-logo.png' @click='handleLeader')
     ModulesBackground
     //- .dev(v-if='dev')
     //-     p(v-html='`score: ${score}`')
@@ -117,8 +117,8 @@ export default {
         handleDev(event) {
             event.shiftKey && this.$store.commit('handleDev')
         },
-        handleLeader(event) {
-            !event.shiftKey && this.$store.commit('handleLeader')
+        handleLeader() {
+            this.$store.commit('handleLeader')
         },
     },
 }
@@ -150,6 +150,7 @@ export default {
             text-transform: uppercase
             font-style: italic
         .logos
+            @include flex-center
             max-width: 450px
             height: 80%
             cursor: pointer
@@ -207,6 +208,8 @@ export default {
 
 @media (max-width: 980px)
 .main-screen
+        header
+            align-items: center
         section
             width: 96dvw
             margin: auto
@@ -215,13 +218,13 @@ export default {
         section
             align-items: flex-start
 
-// @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+// @media only screen and (min-device-width: 768px) and (max-device-width: 1024px) and (orientation: portrait)
 //     .main-screen
 //         header
-//         section
-//         footer
+//             align-items: center
+//             justify-content: center
 
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+@media only screen and (min-device-width: 320px) and (max-device-width: 767px) and (orientation: portrait)
     .main-screen
         grid-template-rows: 0.5fr 5fr 0fr
         header

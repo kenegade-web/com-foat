@@ -193,7 +193,7 @@ export default {
 //             section
 //             footer
 
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+@media only screen and (min-device-width: 320px) and (max-device-width: 767px) and (orientation: portrait)
     .intro-module
         width: 92%
         height: 92%

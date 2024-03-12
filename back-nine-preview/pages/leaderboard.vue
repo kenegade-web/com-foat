@@ -2,8 +2,8 @@
 .leaderboard-screen
   include ../assets/pug/index
   header
-      .logos(@click='goHome')
-          img(src='img/cb9-top-logos.png')
+    .logos(@click='goHome')
+      img(src='img/cb9-top-logos.png')
   ModulesLeaderboard
   footer
     img(src='img/cb9-cb-logo.png')
@@ -14,7 +14,7 @@
 export default {
   methods: {
     goHome() {
-        window.location = '/back-nine/game'
+      window.location = window.location.origin
     },
   }
 }
@@ -53,5 +53,3 @@ export default {
       background-image: url(~static/img/cb9-bg.jpg)
 
 </style>
-
-

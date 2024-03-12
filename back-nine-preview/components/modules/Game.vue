@@ -12,18 +12,18 @@
     .game-board(:class='{long: data.options?.length > 5}')
         header
             span(v-html='`Hole ${data.id}`')
+        Transition(name='fade')
+            .modal(v-if='modal' :class='{correct}')
+                .title
+                    span(v-if='!correct' v-html='data.wrong[swings === 0 ? 0 : swings - 1]')
+                .result
+                    img.wrong-x(v-if='!correct' src='img/cb9-wrong.svg')
+                    span(v-if='correct' v-html='data.right[swings === 0 ? 0 : swings - 1]')
+                    p(v-if='correct' v-html='data.response')
+                .next
+                    button.primary(v-if='!correct' @click='handleModal') Try Again
+                    button.primary(v-if='correct' @click='handleNext' ) {{ question === 9 ? "Go To The Clubhouse" : "Next Hole" }}
         section.bg-white(v-bind:style="{'background':`url(img/cb9-hole-${data.id}.png) no-repeat`}")
-            Transition(name='fade')
-                .modal(v-if='modal' :class='{correct}')
-                    .title
-                        span(v-if='!correct' v-html='data.wrong[swings === 0 ? 0 : swings - 1]')
-                    .result
-                        img.wrong-x(v-if='!correct' src='img/cb9-wrong.svg')
-                        span(v-if='correct' v-html='data.right[swings === 0 ? 0 : swings - 1]')
-                        p(v-if='correct' v-html='data.response')
-                    .next
-                        button.primary(v-if='!correct' @click='handleModal') Try Again
-                        button.primary(v-if='correct' @click='handleNext' ) {{ question === 9 ? "Go To The Clubhouse" : "Next Hole" }}
             .question
                 .copy
                     span(v-html='data.text')
@@ -130,6 +130,7 @@ export default {
 <style lang='sass' scoped>
 .game-module
     @include flex-center-fill
+    position: relative
     max-width: 1000px
     .game-board
         @include flex-center-fill
@@ -155,61 +156,6 @@ export default {
             padding-top: 2.5%
             position: relative
             background-repeat: no-repeat
-            .modal
-                @include flex-center-absolute
-                flex-flow: column
-                width: 101%
-                height: 101%
-                top: 0
-                // background: rgb(255 255 255)
-                background: rgb(255 255 255 / 96%)
-                z-index: 100
-                .title
-                    @include flex-center
-                    @include x-font-bold
-                    text-transform: uppercase
-                    height: 10%
-                    width: 100%
-                    padding-top: 5%
-                    line-height: 1
-                .result
-                    @include flex-center
-                    flex-flow: column
-                    height: 70%
-                    width: 100%
-                    img
-                        max-height: 70%
-                        width: 100%
-                    p
-                        font-size: 1.5rem
-                        font-weight: 300
-                        line-height: 1.25
-                        max-width: 80%
-                    span
-                        font-weight: 600
-                        background: $cb9-secondary
-                        margin-bottom: 5%
-                        width: 80%
-                        padding: 1rem
-                    &.miss
-                        span
-                            background: transparent
-                .next
-                    @include flex-center
-                    height: 20%
-                    width: 100%
-                    padding-bottom: 5%
-                &.correct
-                    .title
-                        height: 5%
-                    .result
-                        height: 75%
-                        justify-content: flex-start
-                        span
-                            @include x-font-bold
-                            letter-spacing: 1.5px
-                            text-transform: uppercase
-                            line-height: 1.2
             .question
                 display: flex
                 flex-flow: column
@@ -262,6 +208,61 @@ export default {
                         border-color: $cb9-primary
         footer
             height: 2.5%
+        .modal
+            @include flex-center-absolute
+            flex-flow: column
+            width: 100%
+            height: calc(100% - 68px)
+            max-width: 1000px
+            max-height: calc(500px - 68px)
+            margin-top: calc(68px + 0.75%)
+            background: rgb(255 255 255 / 96%)
+            z-index: 100
+            .title
+                @include flex-center
+                @include x-font-bold
+                text-transform: uppercase
+                height: 10%
+                width: 100%
+                padding-top: 5%
+                line-height: 1
+            .result
+                @include flex-center
+                flex-flow: column
+                height: 70%
+                width: 100%
+                img
+                    max-height: 70%
+                    width: 70%
+                p
+                    font-size: 1.5rem
+                    font-weight: 300
+                    line-height: 1.25
+                    max-width: 80%
+                span
+                    background: $cb9-secondary
+                    margin-bottom: 5%
+                    width: 80%
+                    padding: 1rem
+                &.miss
+                    span
+                        background: transparent
+            .next
+                @include flex-center
+                height: 20%
+                width: 100%
+                padding-bottom: 5%
+            &.correct
+                .title
+                    height: 5%
+                .result
+                    height: 75%
+                    justify-content: flex-start
+                    span
+                        @include x-font-bold
+                        letter-spacing: 1.5px
+                        text-transform: uppercase
+                        line-height: 1.2
     .caddy
         @include flex-center-fill
         position: absolute
@@ -352,6 +353,7 @@ export default {
                             width: 40%
                     .options
                         height: 55%
+
 @media (max-width: 650px)
     .game-module
         .game-board
@@ -387,6 +389,18 @@ export default {
                             width: 40%
                     .options
                         height: 55%
+
+            .modal
+                max-height: calc(100% - 68px)
+                .result
+                    height: 100%
+                &.correct
+                    .result
+                        span
+                            width: 92%
+                .next
+                    button
+                        max-width: 65%
         .caddy
             max-height: 80%
             margin-top: 15%
@@ -395,7 +409,7 @@ export default {
             .next
                 button
                     max-width: 350px
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+@media only screen and (min-device-width: 320px) and (max-device-width: 767px) and (orientation: portrait)
     .game-module
         .game-board
             @include flex-center-fill
@@ -410,28 +424,6 @@ export default {
                     font-size: 2.5rem
             section
                 height: 100%
-                .modal
-                    height: 125%
-                    .title
-                        margin-top: 10%
-                        line-height: 1.2
-                    .result
-                        height: 100%
-                        img
-                            max-width: 60%
-                    &.correct
-                        .result
-                            span
-                                margin: 1rem 0 15% 0
-                                width: 92%
-                            p
-                                font-size: 2rem
-                    .next
-                        button
-                            height: 90px
-                            max-width: 88%
-                            font-size: 1.65rem !important
-                            margin-bottom: 0.5rem
                 .question
                     .copy
                         font-size: 1.75rem
@@ -454,12 +446,38 @@ export default {
                     .options
                         height: 100%
                         max-height: 100%
+            .modal
+                width: 92%
+                max-height: calc(100% - 88px)
+                margin-top: calc(88px + 0.75%)
+                .title
+                    line-height: 1.2
+                .result
+                    height: 100%
+                    img
+                        max-width: 60%
+                &.correct
+                    .result
+                        span
+                            margin: 1rem 0 15% 0
+                            width: 92%
+                        p
+                            font-size: 2rem
+                .next
+                    button
+                        height: 90px
+                        max-width: 88%
+                        font-size: 1.65rem !important
+                        margin-bottom: 0.5rem
         .caddy
             max-height: 80%
-            .title
+            .copy
                 font-size: 1.85rem
                 line-height: 1.5
             .next
                 button
+                    height: 90px
                     max-width: 80%
+                    font-size: 1.65rem !important
+                    margin-bottom: 0.5rem
 </style>

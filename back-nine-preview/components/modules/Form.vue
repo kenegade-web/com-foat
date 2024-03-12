@@ -116,6 +116,7 @@ footer
     button
       padding: 0.75rem 0.25rem 0.45rem 0.25rem
       height: 60px
+      min-width: 200px
     .option
         width: 100%
         display: flex
@@ -136,7 +137,7 @@ footer
 //   .form-module
 // @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
 //   .form-module
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+@media only screen and (min-device-width: 320px) and (max-device-width: 767px) and (orientation: portrait)
   .form-module
     .form
       input
