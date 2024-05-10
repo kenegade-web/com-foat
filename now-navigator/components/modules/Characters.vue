@@ -1,0 +1,118 @@
+<template lang="pug">
+.character-module
+  include ../../assets/pug/characters
+  //- include ../../assets/pug/joe_iso
+  div.character-wrap#firstCharacters
+    +svg-jill_iso.notSelected
+    +svg-anne_iso.notSelected
+    +svg-becky_iso.notSelected
+    +svg-rachel_iso.notSelected
+    +svg-joe_iso.notSelected
+    +svg-shareen_iso.notSelected
+    +svg-jeff_iso.notSelected
+    +svg-stan_iso.notSelected
+    +svg-max_iso.notSelected
+    +svg-rhonda_iso.notSelected
+    +svg-kirk_iso.notSelected
+    +svg-lisa_iso.notSelected
+    +svg-john_iso.notSelected
+  div.character-wrap
+    +svg-jill_iso.notSelected
+    +svg-anne_iso.notSelected
+    +svg-becky_iso.notSelected
+    +svg-rachel_iso.notSelected
+    +svg-joe_iso.notSelected
+    +svg-shareen_iso.notSelected
+    +svg-jeff_iso.notSelected
+    +svg-stan_iso.notSelected
+    +svg-max_iso.notSelected
+    +svg-rhonda_iso.notSelected
+    +svg-kirk_iso.notSelected
+    +svg-lisa_iso.notSelected
+    +svg-john_iso.notSelected
+    //- +svg-joe_iso#joe
+    //- +svg-joe_iso#joe
+
+</template>
+<script>
+import { mapState } from 'vuex'
+export default {
+  computed: {
+    ...mapState(['view', 'selectedCharacterName'])
+  },
+  mounted() {
+    // this.showCharacters()
+  },
+  watch: {
+    selectedCharacterName(val) {
+      if (val == 'reset') {
+         this.$nextTick(() => {
+             this.showCharacters()
+         })
+        } else {
+         this.$nextTick(() => {
+             this.hideCharacters(val.toLowerCase())
+         })
+       }
+    }
+  },
+  methods: {
+    hideCharacters(val) {
+      let svgs = document.getElementsByTagName('svg')
+      for (let i = 0; i < svgs.length; i++) {
+        svgs[i].id !==  val ? 
+          svgs[i].classList.add('notSelected'): null
+      }
+    },
+    showCharacters() {
+      let svgs = document.getElementsByTagName('svg')
+      for (let i = 0; i < svgs.length; i++) {
+          svgs[i].classList.remove('notSelected')
+      }
+    }
+  },
+}
+</script>
+<style lang="sass" scoped>
+.character-module
+  display: flex
+  position: relative
+  // width: 100vw
+  height: 100vh
+  z-index: 11
+  .character-wrap
+    position: relative
+    display: inline-flex
+    justify-items: center
+    align-items: center
+    svg
+      height: 80vh
+      margin-top: 10vh
+      margin-right: -60px
+      margin-left: -60px
+      opacity: 1
+      transition: all 1s
+      &.notSelected
+        transform: matrix(0.5, 0, 0, 0.5, 2, 120)
+        filter: blur(2px)
+      &#joe
+        height: 83vh
+        margin-top: 13vh
+      &#becky
+        margin-top: 10vh
+      &#jill
+        height: 80vh
+        margin-top: 12vh
+      &#anne
+        height: 80vh
+        margin-top: 12vh
+      &#jeff
+        height: 86vh
+        margin-top: 10vh
+      &#rachel
+        height: 84vh
+        margin-top: 25vh
+    
+
+
+</style>
