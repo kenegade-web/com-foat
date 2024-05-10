@@ -369,7 +369,7 @@ export default {
     .question-bg
         @include flex-center-absolute
         z-index: -1
-        background: url('/img/now-bg-land.jpg')
+        background: url('~/static/img/now_park_bg.jpg')
         background-size: cover
 
 @media (max-height: 700px) and (orientation: landscape)
