@@ -99,7 +99,6 @@ export default {
 <style lang='sass' scoped>
 .main-screen
     @include flex-center-absolute
-
     @include x-font
     background: url('~/static/img/now_park_bg.jpg')
     background-size: cover
