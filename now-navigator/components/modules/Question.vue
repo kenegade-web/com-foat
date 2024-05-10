@@ -212,6 +212,7 @@ export default {
                 color: $now-lightgreen
                 position: relative
                 width: 35vw
+                max-with: 450px
                 min-width: 300px
                 padding: 1rem 2.5rem
                 border-radius: 30px
