@@ -168,7 +168,7 @@ export default {
                 width: 37%
                 padding: 1.5rem 1rem
         &.question
-            margin-top: 10vh
+            margin-top: 2vh
         .head
             width: 25vh
             background: white
@@ -184,7 +184,7 @@ export default {
               margin-top: 1rem
             &.result
                 position: relative
-                margin: 3%
+                margin: 1%
                 text-transform: uppercase
                 color: white
                 line-height: 1
@@ -428,55 +428,55 @@ export default {
                     width: 50vw
                     font-size: 1.6rem
         
-@media (max-height: 700px) and (orientation: landscape)
-    .question-module
-        height: 85%
-        scale: 0.9
-        header
-            margin-top: 0
-        section
-            p
-                line-height: 1.35
-                &.result
-                    margin: 2rem
-                &.response-text
-                    margin-bottom: 1rem
-        footer
-            flex-flow: row wrap
-            align-self: center
-            justify-self: center
-            width: 90%
-            .option
-                width: 48%
-                margin: 1% auto
-                button
-                    min-height: 88px
-                    line-height: 1.2
+// @media (max-height: 700px) and (orientation: landscape)
+//     .question-module
+//         height: 85%
+//         scale: 0.9
+//         header
+//             margin-top: 0
+//         section
+//             p
+//                 line-height: 1.35
+//                 &.result
+//                     margin: 2rem
+//                 &.response-text
+//                     margin-bottom: 1rem
+//         footer
+//             flex-flow: row wrap
+//             align-self: center
+//             justify-self: center
+//             width: 90%
+//             .option
+//                 width: 48%
+//                 margin: 1% auto
+//                 button
+//                     min-height: 88px
+//                     line-height: 1.2
 
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
-    .question-module
-        scale: 1
-        height: 85%
-        header
-            margin-top: 0
-        section
-            p
-                line-height: 1.35
-                &.result
-                    margin: 2rem
-                &.response-text
-                    margin-bottom: 1rem
-        footer
-            flex-flow: row wrap
-            align-self: center
-            justify-self: center
-            width: 80%
-            .option
-                width: 48%
-                margin: 1% auto
-                button
-                    min-height: 88px
-                    line-height: 1.2
+// @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+//     .question-module
+//         scale: 1
+//         height: 100%
+//         header
+//             margin-top: 0
+//         section
+//             p
+//                 line-height: 1.35
+//                 &.result
+//                     margin: 2rem
+//                 &.response-text
+//                     margin-bottom: 1rem
+//         footer
+//             flex-flow: row wrap
+//             align-self: center
+//             justify-self: center
+//             width: 80%
+//             .option
+//                 width: 48%
+//                 margin: 1% auto
+//                 button
+//                     min-height: 88px
+//                     line-height: 1.2
 
 
 
