@@ -6,7 +6,7 @@ categories:
   - Entertainement & Gaming
 intro:
   header: The NOW Navigator
-  copy: Use the NOW Navigator to help customers discover the perfect product! Click the discovery bubbles for each person to practice mix-and-match, upgrade, and downgrade scenarios.
+  copy: Use the NOW Navigator to help customers discover the perfect product. Click the discovery bubbles for each person to practice mix-and-match, upgrade, and downgrade scenarios.
   button: Let's Go
 characters:
   - character-1:
@@ -19,7 +19,7 @@ characters:
       - We have kids in elementary school through high school and someone’s constantly online.
       - We do family movie nights, but we all have our own favorite video games and Netflix shows.
       - We've got 3 iPhones, 2 iPads, 3 TVs, 4 computers, and a PlayStation 5. 
-      - I'm not really concerned about budget when it comes to home Internet.
+      - I'm not really concerned about budget when it comes to home internet.
     question: What would you recommend for Joe?
     options:
       - 
@@ -40,9 +40,9 @@ characters:
     discovery:
       -
       - I currently have Connect More Internet. 
-      - I’m watching my budget and need simple, affordable Internet.
+      - I’m watching my budget and need simple, affordable internet.
       - I own my home and live alone.
-      - I use the Internet to stream on my phone, check email and surf the net. 
+      - I use the internet to stream on my phone, check email, and scroll social media. 
       - I hate feeling trapped in contracts that don’t give me flexibility to change when I want to. 
     question: Now that you know what makes Rachel tick, what’s your recommendation?
     options:
@@ -60,7 +60,7 @@ characters:
   - character-3:
     name: Jill
     position: 1
-    setup: Jill is an existing Xfinity customer  interested in cutting costs. 
+    setup: Jill is an existing Xfinity customer interested in cutting costs. 
     discovery:
       -
       - My son and I love hanging out at home. I’d say we’re average internet users.
@@ -76,21 +76,21 @@ characters:
     correct: 2
     right: 
       header: Excellent work! 
-      response: Jill must keep Xfinity Internet because video products can’t be mixed with NOW Internet. However, you can save her money by downgrading her to the Connect tier, which is less expensive but speedy enough for her and her son.<br><br>Because she’s happy with NOW TV there’s no need to change this product, but switching to NOW Mobile will save her $10 on her Mobile bill.
+      response: Jill must keep Xfinity Internet because video products can’t be mixed with NOW Internet. However, you can save her money by downgrading her to the Connect tier, which is less expensive but speedy enough for her and her son.<br><br>Because she’s happy with NOW TV there’s no need to change this product, but switching to NOW Mobile will save her $10 on her mobile bill.
     wrong:
       header: So Close.
-      response: You’re correct that Jill will save money switching to NOW Mobile. However, Xfinity X1 is more expensive than NOW TV and a switch isn’t needed since she’s happy with her current NOW TV service. <br><br>Additionally, Jill needs to keep Xfinity Internet because NOW Internet can’t be mixed with video products. But you can still save her money on Internet by switching her from Connect More to the Connect tier.
+      response: You’re correct that Jill will save money switching to NOW Mobile. However, Xfinity X1 is more expensive than NOW TV and a switch isn’t needed since she’s happy with her current NOW TV service. <br><br>Additionally, Jill needs to keep Xfinity Internet because NOW Internet can’t be mixed with video products. But you can still save her money on internet by switching her from Connect More to the Connect tier.
     button: Roll Again
   - character-4:
     name: Max
     position: 17
-    setup: Existing Xfinity customer  Max is worried about losing ACP benefit and wants to save money.
+    setup: Existing Xfinity customer Max is worried about losing his ACP benefit and wants to save money.
     discovery:
       -
       - There are 2 adults and 2 infants in my family.
-      - We get $30 relief from ACP with the Connect tier and have 2 lines of By-the Gig mobile service.
+      - We get $30 relief from ACP with the Connect tier and have 2 lines of By-the-Gig mobile service.
       - My partner and I have 2 iPhones and share a computer.
-      - The Internet is like a utility to me. Speed isn’t that important.
+      - The internet is like a utility to me. Speed isn’t that important.
       - We’ve never exceeded our shared 3 GB threshold.
     question: What would you say are the best products for Max’s family?
     options:
@@ -108,7 +108,7 @@ characters:
   - character-5:
     name: Anne
     position: 3
-    setup: Prospective customer Anne wants Internet for her own use.
+    setup: Prospective customer Anne wants internet for her own use.
     discovery:
       -
       - I’m currently with AT&T. I hate being in a contract. 
@@ -124,7 +124,7 @@ characters:
     correct: 2
     right: 
       header: Right! 
-      response: Anne’s internet needs are fairly low, and she’s not interested in Xfinity TV services, so NOW 100 is the perfect fit.<br>You could also meet her interest in mobile services with NOW Mobile, which allows her to bring her existing phone. <br>Both NOW Mobile and Internet meet her desire for a low price, no contract, and flexible terms.
+      response: Anne’s internet needs are fairly low, and she’s not interested in Xfinity TV services, so NOW 100 is the perfect fit.<br>You could also meet her interest in mobile services with NOW Mobile, which allows her to bring her existing phone. <br>Both NOW Mobile and NOW Internet meet her desire for a low price, no annual contract, and flexible terms.
     wrong:
       header: Not Quite.
       response: While you might explore Xfinity Connect mixed with NOW Mobile or Xfinity Mobile later, that’s not where you should start. <br><br>NOW 100 Internet offers enough speed for Anne’s limited usage and NOW Mobile provides unlimited data at a price point that better meets Anne’s needs. <br>She also likes the fact that NOW products have no contract or month-to-month commitments.

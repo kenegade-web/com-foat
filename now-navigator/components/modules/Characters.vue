@@ -17,7 +17,7 @@
     +svg-lisa_iso.notSelected
     +svg-john_iso.notSelected
   div.character-wrap
-    +svg-jill_iso.notSelected
+    +svg-jill_iso(class="right5vw").notSelected
     +svg-anne_iso.notSelected
     +svg-becky_iso.notSelected
     +svg-rachel_iso.notSelected
@@ -25,7 +25,7 @@
     +svg-shareen_iso.notSelected
     +svg-jeff_iso.notSelected
     +svg-stan_iso.notSelected
-    +svg-max_iso.notSelected
+    +svg-max_iso(class="left4vw").notSelected
     +svg-rhonda_iso.notSelected
     +svg-kirk_iso.notSelected
     +svg-lisa_iso.notSelected
@@ -112,6 +112,12 @@ export default {
       &#rachel
         height: 84vh
         margin-top: 25vh
+
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+  .character-module
+    .character-wrap
+      svg
+        width: 100vw
     
 
 

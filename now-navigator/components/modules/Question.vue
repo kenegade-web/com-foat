@@ -4,6 +4,7 @@ include ../../assets/pug/rachel_head
 include ../../assets/pug/anne_head
 include ../../assets/pug/max_head
 include ../../assets/pug/jill_head
+
 #question-mod.question-module.text-white(:class='data.name.toLowerCase()' )
     include ../../assets/pug/index
     header(v-if="!questionStage")
@@ -11,14 +12,14 @@ include ../../assets/pug/jill_head
     section.setup(v-if='setupStage' :class="{'offscreenY':freeze}")
         p.text-3xl.uppercase(v-if="!questionStage") {{ data.name }}
         p.text-2xl.leading-normal {{ data.setup }}
-        button.mt-4(@click="handleQuestionStage('discovery')").sm Got it.
+        button.mt-4(@click="handleQuestionStage('discovery')").sm Got It
     section.discovery.flex.flex-col(v-if='discoveryStage')
-        div(v-if="discoveryClicked" class="pop-over" :class="{'bottom-arrow-right first' : currentDiscoveryIndex == 1, 'bottom-arrow-left second' : currentDiscoveryIndex == 2, 'top-arrow-right third' : currentDiscoveryIndex == 3, 'top-arrow-left fourth' : currentDiscoveryIndex == 4, 'top-arrow-right fifth' : currentDiscoveryIndex == 5 }")
+        div(v-if="discoveryClicked" class="pop-over" :class="{'bottom-arrow-right first' : currentDiscoveryIndex == 1, 'bottom-arrow-left second' : currentDiscoveryIndex == 2 && !this.isPortrait, 'top-arrow-left second' : currentDiscoveryIndex == 2 && isPortrait, 'top-arrow-right third' : currentDiscoveryIndex == 3, 'top-arrow-left fourth' : currentDiscoveryIndex == 4, 'top-arrow-right fifth' : currentDiscoveryIndex == 5 }")
             button.discovery.closer(@click="toggleDiscovery") X
             p.text-2xl(v-html="this.currentDiscovery")
         .option.text-2xl(:class="{'invisible': discoveryClicked}" v-for='discovery, i in discoveryQuestions')
             button.discovery(@click='handleDiscovery' :data-info="discovery" :data-option='i + 1') ? 
-        button(@click="handleQuestionStage('question')").next Got it.
+        button(v-if="!discoveryClicked" @click="handleQuestionStage('question')").next Ready to Suggest a Package?
     section.question(v-if='questionStage')
         +svg-joe_head.head(v-if="data.name == 'Joe'")
         +svg-rachel_head.head(v-if="data.name == 'Rachel'")
@@ -39,6 +40,10 @@ include ../../assets/pug/jill_head
 </template>
 <script>
 import { mapState, mapGetters } from 'vuex'
+const landscape = window.matchMedia('only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)')
+const shortLandscape = window.matchMedia('(max-height: 700px) and (orientation: landscape)')
+const isLandscape = landscape.matches
+const isShortLandscape = shortLandscape.matches
 export default {
     data() {
         return {
@@ -52,6 +57,10 @@ export default {
     computed: {
         ...mapGetters({ data: 'characterData' }),
         ...mapState(['response', 'character', 'correct', 'freeze', 'end']),
+        isPortrait() {
+            let portrait = window.matchMedia('only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)')
+            return portrait.matches
+        },
         discoveryQuestions() { return this.data.discovery.slice(1) },
         packageOptions() { return this.data.options.slice(1) },
         setupStage() {
@@ -142,8 +151,8 @@ export default {
             width: 25%
             margin: auto
             background: $now-lightgreen
-            border-radius: 20px
-            border: solid 5px white
+            border-radius: 10px
+            border: solid 1.5px white
             margin-top: 22vh
             p
                 padding: .25rem 0
@@ -207,6 +216,7 @@ export default {
                 &:nth-child(5)
                     right: 140px
             .pop-over
+                @include box-shadow
                 position: relative
                 background: white 
                 color: $now-lightgreen
@@ -215,8 +225,8 @@ export default {
                 max-width: 451px
                 min-width: 300px
                 padding: 1rem 2.5rem
-                border-radius: 30px
-                border: 4px solid $now-lightgreen
+                border-radius: 10px
+                border: 1.5px solid $now-lightgreen
                 button.closer
                     position: absolute
                     font-size: 1rem
@@ -237,7 +247,7 @@ export default {
                     position: absolute
                 &.first
                     top: -5vh
-                    right: 20vw
+                    right: 18vw
                     @at-root .rachel#{&}
                         top: -2vh
                         right: 23vw
@@ -249,7 +259,7 @@ export default {
                         right: -23vw
                 &.third
                     top: 10vh
-                    right: 20vw
+                    right: 18vw
                     @at-root .rachel#{&}
                         top: 30vh
                         right: 20vw
@@ -259,14 +269,13 @@ export default {
                     @at-root .rachel#{&}
                         top: 27vh
                 &.fifth
-                    right: 20vw
+                    right: 18vw
                     top: 15vh
                     @at-root .rachel#{&}
                         top: 30vh
                         right: 23vw
                 &.bottom-arrow-right
                     &:before
-                       
                         border-left: 25px solid transparent
                         border-right: 44px solid $now-lightgreen
                         border-top: 12px solid $now-lightgreen
@@ -299,7 +308,7 @@ export default {
                         border-right: 44px solid $now-lightgreen
                         border-top: 20px solid transparent
                         border-bottom: 12px solid $now-lightgreen
-                        left: 344px
+                        left: 274px
                         top: -33px
                         transform: skewX(-40deg)
                 &.top-arrow-left
@@ -318,15 +327,16 @@ export default {
 
         // .buttons
         button
+            @include box-shadow
             width: 50%
             font-size: 1.4rem
             padding: 1rem 0.8rem .64rem 0.8rem
-            border-width: 4px
+            border-width: 1.5px
             &:hover
                 background: white
                 color: $now-lightgreen
             &.next
-                width: 15vw
+                width: 25vw
             &.discovery
                 width: 70px
                 height: 70px
@@ -350,7 +360,7 @@ export default {
                 width: 40%
                 font-size: 1.4rem
                 padding: 1rem 0.8rem .64rem 0.8rem
-                border-width: 4px
+                border-width: 1.5px
                 &:nth-last-child(1)
                     margin-left: 5vw
                 &:hover
@@ -360,10 +370,12 @@ export default {
             width: 80%
             align-self: center
             padding-bottom: 20px
+            // border-width: 1.5px
             button
                 width: 60%
                 font-size: 1.4rem
                 padding: 0.8rem 0.8rem 0.34rem 0.8rem
+                border-width: 1.5px
                 &:hover
                     color: $now-lightgreen
                     background: white
@@ -373,6 +385,49 @@ export default {
         background: url('~/static/img/now-bg-land.jpg')
         background-size: cover
 
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+    .question-module
+        section
+            &.setup
+                margin-top: 32vh
+                width: 50%
+            &.discovery
+                height: 75vh
+                margin-top: 5vh
+                .pop-over
+                    padding: 1rem 0
+                    &.bottom-arrow-right
+                        padding: 1rem 0
+                        &:before
+                            left: 155px
+                            bottom: -43px
+                            border-left: 26px solid transparent
+                            border-right: 27px solid $now-lightgreen
+                            border-top: 22px solid $now-lightgreen
+                            border-bottom: 20px solid transparent
+                    &.top-arrow-right
+                        padding: 1rem 0
+                        &.third
+                            top: 20vh
+                        &.third
+                            top: 20vh
+                        &:before
+                            left: 215px
+                    &.top-arrow-left
+                        &.second
+                            top: 20vh
+                            padding: 1rem 0
+                    &.top-arrow-left
+                        &.second
+                            top: 20vh
+                            padding: 1rem 0
+                        // &:before
+                        //     left: 215px
+            button
+                &.next
+                    width: 50vw
+                    font-size: 1.6rem
+        
 @media (max-height: 700px) and (orientation: landscape)
     .question-module
         height: 85%

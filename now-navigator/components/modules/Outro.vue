@@ -139,6 +139,8 @@ export default {
         margin-right: -5%
         justify-content: flex-start
         padding: 2rem 0.5rem 0 1rem
+        .character-art
+            margin-left:-30%
         header
             h1
                 font-size: 6rem

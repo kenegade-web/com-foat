@@ -17,9 +17,6 @@ export const animations = {
     computed: {
         ...mapGetters({ data: 'questionData' }),
         ...mapState(['question', 'correct', 'incorrect', 'end','selectedCharacter']),
-        questionDegrees() {
-            return parseInt(this.data.wheel + 1440)
-        },
         selectedIndex() {
             // return 2
             return this.selectedCharacter.position
@@ -51,9 +48,7 @@ export const animations = {
         backgroundOffsetRight() {
             return this.backgroundBaselineRight + this.backgroundWidth 
         }
-        // heightAdjust() {
-        //     return (window.innerWidth/2)/(window.innerWidth/window.innerHeight)
-        // }
+
     },
     methods: {
         spinWheel() {
@@ -64,35 +59,22 @@ export const animations = {
         },
         introTrans() {
             const tl = gsap.timeline()
-            if(isPortrait) {
-                tl
-                    // .to('#left-side', { top: "100%", duration: 1.33, ease: "back.inOut" })
-                    // .to('#wedge', { bottom: "-120%", duration: 1.33, ease: "back.inOut" }, "<")
-                    // .to('#wedge', { opacity: 0 })
-                    // this.wheelTrans()
-                    // setTimeout(() => {
-                    //     this.$store.commit('handleView')
-                    // }, 700);
-            }
-            else {
-                tl
-                    .to('#intro header', { scale: 0, duration: 1.1, ease: "back.in" },"<")
-                    .to('#intro section', { scale: 0, duration: 1.1, ease: "back.in" },"<")
-                    .to('#intro footer', { scale: 0, duration: 1.1, ease: "back.in" },"<")
-                    .to('#introCharacters', { scale: 0, y: "+50vh", duration: 1, ease: "back.in" }, "<")
-                    .then(() => {
-                    this.$store.commit('handleView')
-                })
-                    // .to('#wedge', { marginLeft: "-120%", duration: 1.33, ease: "back.inOut" }, "<")
-                    // .to('#wedge', { opacity: 0 })
-                    // // this.wheelTrans()
-                }
-                
+            tl
+                .to('#intro header', { scale: 0, duration: 1.1, ease: "back.in" },"<")
+                .to('#intro section', { scale: 0, duration: 1.1, ease: "back.in" },"<")
+                .to('#intro footer', { scale: 0, duration: 1.1, ease: "back.in" },"<")
+                .to('#introCharacters', { scale: 0, y: "+50vh", duration: 1, ease: "back.in" }, "<")
+                .then(() => {
+                this.$store.commit('handleView')
+            })               
         },
         charactersLeft() {
             const tl = gsap.timeline()
             if(isPortrait) {
                 tl
+                .fromTo('.character-wrap#firstCharacters', { marginLeft: this.characterBaselineLeft+'px' }, { marginLeft: this.characterOffsetLeft+'px', duration: .75, ease: "none"})
+                .fromTo('.character-wrap#firstCharacters', { marginLeft: this.characterBaselineLeft+'px',}, { marginLeft: this.characterOffsetLeft+'px',  duration: 1,  ease:"none",})
+                    .fromTo('.character-wrap#firstCharacters', { marginLeft: this.characterBaselineLeft + 'px' }, { marginLeft: -this.selectedCharacterOffset + 'px', duration: 2.25, ease: "back.out" })
                     // .to('#background', { marginmarginLeft: "100vw", duration: 1.33, ease: "back.inOut" })
             //         .to('#left-side', { top: "100%", duration: 1.33, ease: "back.inOut" })
             //         .to('#wedge', { bottom: "-120%", duration: 1.33, ease: "back.inOut" }, "<")
@@ -119,6 +101,9 @@ export const animations = {
             const tl = gsap.timeline()
             if(isPortrait) {
                 tl
+                    .fromTo('#background', { marginRight: 0 }, { marginRight: this.backgroundBaselineRight +'px', duration: 1, ease: "none"})
+                    .fromTo('#background',  { marginRight: 0 }, {marginRight: this.backgroundBaselineRight +'px', duration: 1,  ease:"none",})
+                    .fromTo('#background', { marginRight: this.backgroundBaselineRight +'px' }, { marginRight: this.selectedBackgroundOffset+'px', duration: 1.75, ease:"back.out"})
                 // .to('#background', { marginmarginLeft: "100vw", duration: 1.33, ease: "back.inOut" })
                 //         .to('#left-side', { top: "100%", duration: 1.33, ease: "back.inOut" })
             //         .to('#wedge', { bottom: "-120%", duration: 1.33, ease: "back.inOut" }, "<")
