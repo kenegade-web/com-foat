@@ -9,18 +9,21 @@ include ../../assets/pug/jill_head
     include ../../assets/pug/index
     header(v-if="!questionStage")
         p.text-4xl(v-if="!setupStage") {{ data.name }}
+    
     section.setup(v-if='setupStage' :class="{'offscreenY':freeze}")
         p.text-3xl.uppercase(v-if="!questionStage") {{ data.name }}
         p.text-2xl.leading-normal {{ data.setup }}
-        button.mt-4(@click="handleQuestionStage('discovery')").sm Got It
+        button.mt-4(@click="handleQuestionStage('discovery')").sm Got it
+    
     section.discovery.flex.flex-col(v-if='discoveryStage')
         div(v-if="discoveryClicked" class="pop-over" :class="{'bottom-arrow-right first' : currentDiscoveryIndex == 1, 'bottom-arrow-left second' : currentDiscoveryIndex == 2 && !this.isPortrait, 'top-arrow-left second' : currentDiscoveryIndex == 2 && isPortrait, 'top-arrow-right third' : currentDiscoveryIndex == 3, 'top-arrow-left fourth' : currentDiscoveryIndex == 4, 'top-arrow-right fifth' : currentDiscoveryIndex == 5 }")
             button.discovery.closer(@click="toggleDiscovery") X
             p.text-2xl(v-html="this.currentDiscovery")
         .option.text-2xl(:class="{'invisible': discoveryClicked}" v-for='discovery, i in discoveryQuestions')
             button.discovery(@click='handleDiscovery' :data-info="discovery" :data-option='i + 1') ? 
-        button(v-if="!discoveryClicked" @click="handleQuestionStage('question')").next Ready to Suggest a Package?
-    section.question(v-if='questionStage')
+        button(v-if="!discoveryClicked" @click="handleQuestionStage('question')").next Ready to suggest a package?
+    
+    section.question.question-wrap(v-if='questionStage')
         +svg-joe_head.head(v-if="data.name == 'Joe'")
         +svg-rachel_head.head(v-if="data.name == 'Rachel'")
         +svg-max_head.head(v-if="data.name == 'Max'")
@@ -28,11 +31,12 @@ include ../../assets/pug/jill_head
         +svg-anne_head.head(v-if="data.name == 'Anne'")
         p.text-3xl.leading-normal(v-if='!response') {{ data.question }}
         p.result.relative(v-if='response') {{ correct.includes(character) ? data.right.header : data.wrong.header }}
-    footer.flex.flex-col(v-if="questionStage")
+    
+    footer.flex.flex-col.question-wrap(v-if="questionStage")
         p.response-text.mb-6.text-2xl.leading-normal(v-if='response' v-html="this.isCorrect ? data.right.response : data.wrong.response")
         .next(@click='handleNext' v-if='response')
                 button(v-if='this.end').next Next
-                button(v-else).next Spin Again
+                button(v-else).next Spin again
         .buttons.flex.w-full(v-else)
             button.mb-6.mt-3(v-for='option, i in packageOptions' @click='handleAnswer' :data-choice="option" :data-option='i + 1' v-html="option")
         button(v-if="!response").text-link(@click="handleQuestionStage('discovery')") Let me check again.
@@ -78,17 +82,17 @@ export default {
     },
 
     methods: {
-        handleQuestionStage(val) {
-            this.stage = val
-            this.discoveryClicked = false
+        toggleDiscovery() {
+            this.discoveryClicked = !this.discoveryClicked
         },
         handleDiscovery(event) {
             this.toggleDiscovery()
             this.currentDiscovery = event.target.dataset.info
             this.currentDiscoveryIndex = event.target.dataset.option
         },
-        toggleDiscovery() {
-             this.discoveryClicked = !this.discoveryClicked
+        handleQuestionStage(val) {
+            this.stage = val
+            this.discoveryClicked = false
         },
         handleAnswer(event) {
             +event.target.dataset.option === this.data.correct
@@ -98,7 +102,6 @@ export default {
                 : (this.$store.commit('handleAnswer', false),
                     event.currentTarget.classList.add('incorrect'),
                     this.isCorrect = false)
-                    // this.$store.commit('handleTimer')
                     setTimeout(() => this.$store.commit('handleResponse', true), 200)
             //SET UP ANALYTICS
             // this.$store.commit('GA_DATAHANDLE', {
@@ -115,7 +118,6 @@ export default {
         },
         handleView() {
             this.$store.commit('handleView')
-            // this.$store.commit('handleAnimate', 'questionTrans'),
         },
     },
 }
@@ -168,7 +170,7 @@ export default {
                 width: 37%
                 padding: 1.5rem 1rem
         &.question
-            margin-top: 2vh
+            margin-top: 5vh
         .head
             width: 25vh
             background: white
@@ -176,7 +178,7 @@ export default {
         p
             flex-flow: column
             padding: 0.25rem 0.5rem
-            margin: 0 10%
+            // margin: 0 10%
             font-weight: 400
 
             &.response-text
@@ -247,33 +249,33 @@ export default {
                     position: absolute
                 &.first
                     top: -5vh
-                    right: 18vw
+                    right: 16vw
                     @at-root .rachel#{&}
                         top: -2vh
-                        right: 23vw
+                        right: 19vw
                 &.second
                     top: -10vh
-                    right: -23vw
+                    right: -18vw
                     @at-root .rachel#{&}
                         top: 0vh
-                        right: -23vw
+                        right: -17vw
                 &.third
                     top: 10vh
-                    right: 18vw
+                    right: 15vw
                     @at-root .rachel#{&}
                         top: 30vh
-                        right: 20vw
+                        right: 17vw
                 &.fourth
                     top: 15vh
-                    right: -20vw
+                    right: -16vw
                     @at-root .rachel#{&}
                         top: 27vh
                 &.fifth
-                    right: 18vw
+                    right: 15vw
                     top: 15vh
                     @at-root .rachel#{&}
                         top: 30vh
-                        right: 23vw
+                        right: 15vw
                 &.bottom-arrow-right
                     &:before
                         border-left: 25px solid transparent

@@ -8,11 +8,15 @@ include ../../assets/pug/characters
         p(v-html="data.copy")
     #outroCharacters.character-art.relative(:class="{'shrink' : view !== 'outro'}")
         +svg-kirk_iso
+        +svg-jeff_iso
+        +svg-lisa_iso
+        +svg-joe_iso
         +svg-stan_iso
         +svg-john_iso
         +svg-jill_iso
         +svg-rachel_iso
         +svg-shareen_iso
+        +svg-rhonda_iso
     footer
         button.primary.sm(@click='handleRestart') {{data.button}}
 </template>
@@ -20,7 +24,10 @@ include ../../assets/pug/characters
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'outroData' }), ...mapState(['view'])},
+    computed: { ...mapGetters({ data: 'outroData' }), ...mapState(['view']) },
+    mounted() {
+        this.$store.commit('handleAnimate', 'charactersIn')
+    },
     methods: {
         handleRestart() {
             this.$store.commit('handleRestart')
@@ -61,7 +68,7 @@ export default {
     section
         h2
             font-size: 1.75rem
-            font-weight: 600
+            // font-weight: 600
             // margin-bottom: -1rem
             transition: all 1s
         h3
@@ -83,7 +90,7 @@ export default {
         button
             margin: 0 auto 2.5rem
             color: white
-            border: 3px solid
+            border: 1.5px solid
             width: 40%
             border-radius: 17px
             font-size: 1.5rem
@@ -117,9 +124,16 @@ export default {
                 left: 35cqw
                 transform: scale(1.02)
             &#shareen
-                transform: scaleX(-1)
                 top: 1vh   
                 left: 56cqw  
+            &#jeff
+                left: 66cqw  
+            &#rhonda
+                top: 2vh   
+                left: 73cqw  
+            &#joe
+                top: 2vh
+                left: -6cqw  
 
 @media (max-height: 700px) and (orientation: landscape)
     .outro-module

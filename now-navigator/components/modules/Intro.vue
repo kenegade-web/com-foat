@@ -10,18 +10,25 @@ include ../../assets/pug/characters
     #introCharacters.character-art.relative(:class="{'shrink' : view !== 'intro'}")
         +svg-joe_iso
         +svg-max_iso
-        +svg-jill_iso
         +svg-rachel_iso
+        +svg-jill_iso
         +svg-anne_iso
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'introData' }), ...mapState(['view'])},
+    computed: { ...mapGetters({ data: 'introData' }), ...mapState(['view']) },
+    mounted() {
+        this.$store.commit('handleAnimate', 'charactersIn')
+    },
     methods: {
         handleStart() {
-            this.$store.commit('handleStart')
+            this.$store.commit('handleAnimate', 'charactersOut')
+            setTimeout(() => {
+                this.$store.commit('handleStart')
+                
+            }, 100);
         },
     },
 }
@@ -80,9 +87,9 @@ export default {
         button
             margin: 0 auto 2.5rem
             color: white
-            border: 3px solid
+            border: 1.5px solid
             width: 40%
-            border-radius: 17px
+            border-radius: 10px
             font-size: 1.5rem
             font-weight: 400
             margin-top: 2%
@@ -107,14 +114,15 @@ export default {
             &#rachel
                 top: 6vh
                 left: 35cqw
+                z-index: 15
             &#max
                 left: 16cqw
             &#jill
                 left: 45cqw
             &#anne
-                transform: scaleX(-1)
+                transform: scaleX(.9)
                 top: 1vh   
-                left: 56cqw
+                left: 62cqw
 
 
 @media (max-height: 700px) and (orientation: landscape)

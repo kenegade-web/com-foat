@@ -75,10 +75,10 @@ export const mutations = {
                 state.view = 'game'
                 state.response = false
                 this.commit('handleAnimate', 'spinLeft')
-                this.commit('handleFreeze', { val: true, time: 4500 })
+                this.commit('handleFreeze', { val: true, time: 3500 })
             ///THESE 2 Timeouts are just to hack the watcher in the character module to show the characters, then hide the unselected ones.
                 setTimeout(() => { this.commit('setCharacterName','reset') }, 1)
-                setTimeout(() => { this.commit('setCharacterName', 'selected') }, 4500)
+                setTimeout(() => { this.commit('setCharacterName', 'selected') }, 2700)
             ////////    
                 break
             case 'game':
@@ -128,13 +128,9 @@ export const mutations = {
         this.commit('setCharacters')
         state.restart = !state.restart
     },
-    handleTimer(state) {
-        state.started ? (state.timerGo = !state.timerGo, state.timeRestart = true) : this.commit('timerFirstGo')
-        // state.entry.timeRaw = payload
-    },
     setNextCharacter(state, val) {
         state.characterIndex++
-        state.characterIndex == state.characterBank.length ? state.end = true : null
+        // state.characterIndex == state.characterBank.length ? state.end = true : null
         this.commit('selectCharacter')
     },
     selectCharacter(state, val) {
@@ -148,7 +144,7 @@ export const mutations = {
         let random = getRandom()
         random.forEach(i => state.characterBank = [...state.characterBank, state.data.characters[i]])
         this.commit('selectCharacter')
-        // state.characterBank = state.data.characters
+      
     },
     setEntryTime(state, payload) {
         state.entry.time = payload.time
@@ -164,19 +160,17 @@ export const mutations = {
     handleAnswer(state, val) {
         if (val) {
             // correct
-            state.correct = [...state.correct, state.character]
+            state.correct = [...state.correct, state.selectedCharacterName]
             state.gaData.value = 1
             state.entry.score++
         } else {
             // incorrect
-            state.incorrect = [...state.incorrect, state.character]
+            state.incorrect = [...state.incorrect, state.selectedCharacterName]
             state.gaData.value = 0
         }
-        state.gaData.character = state.characterBank[state.character - 1]
+        state.gaData.character = state.selectedCharacterName
             // end / win / lose
-        state.character === 10 && (state.end = true, this.commit('GA_RESULTSET'))
-        state.entry.score > 9 ? state.win = true :
-            state.entry.score > 7 ? state.mid = true : null
+        state.characterIndex === state.characterBank.length && (state.end = true, this.commit('GA_RESULTSET'))
     },
     handleResponse(state, val) {
         state.response = val

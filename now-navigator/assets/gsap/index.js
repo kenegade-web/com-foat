@@ -18,7 +18,7 @@ export const animations = {
         ...mapGetters({ data: 'questionData' }),
         ...mapState(['question', 'correct', 'incorrect', 'end','selectedCharacter']),
         selectedIndex() {
-            // return 2
+            // return 3
             return this.selectedCharacter.position
         },
         characterWrapWidth() {
@@ -28,19 +28,19 @@ export const animations = {
             return document.getElementById('firstCharacters').offsetWidth/13
         },
         selectedCharacterOffset() {
-            return  (this.characterWidth*this.selectedIndex) - (this.characterWidth/10)
+            return  ((this.characterWidth*this.selectedIndex) - (this.characterWidth/10)) + this.selectedCharacter.offset
         },
         characterBaselineLeft() {
             return this.characterWrapWidth - window.innerWidth
         },
         characterOffsetLeft() {
-            return this.characterBaselineLeft - this.characterWrapWidth 
+            return this.characterBaselineLeft - this.characterWrapWidth
         },
         backgroundWidth() {
             return (document.getElementById('park-bg').offsetWidth)*1.25
         },
         selectedBackgroundOffset() {
-            return (this.characterWidth*this.selectedIndex)
+            return (this.characterWidth*(this.selectedIndex))
         },
         backgroundBaselineRight() {
             return this.backgroundWidth - window.innerWidth
@@ -63,147 +63,61 @@ export const animations = {
                 .to('#intro header', { scale: 0, duration: 1.1, ease: "back.in" },"<")
                 .to('#intro section', { scale: 0, duration: 1.1, ease: "back.in" },"<")
                 .to('#intro footer', { scale: 0, duration: 1.1, ease: "back.in" },"<")
-                .to('#introCharacters', { scale: 0, y: "+50vh", duration: 1, ease: "back.in" }, "<")
                 .then(() => {
                 this.$store.commit('handleView')
             })               
         },
         charactersLeft() {
             const tl = gsap.timeline()
-            if(isPortrait) {
                 tl
-                .fromTo('.character-wrap#firstCharacters', { marginLeft: this.characterBaselineLeft+'px' }, { marginLeft: this.characterOffsetLeft+'px', duration: .75, ease: "none"})
-                .fromTo('.character-wrap#firstCharacters', { marginLeft: this.characterBaselineLeft+'px',}, { marginLeft: this.characterOffsetLeft+'px',  duration: 1,  ease:"none",})
-                    .fromTo('.character-wrap#firstCharacters', { marginLeft: this.characterBaselineLeft + 'px' }, { marginLeft: -this.selectedCharacterOffset + 'px', duration: 2.25, ease: "back.out" })
-                    // .to('#background', { marginmarginLeft: "100vw", duration: 1.33, ease: "back.inOut" })
-            //         .to('#left-side', { top: "100%", duration: 1.33, ease: "back.inOut" })
-            //         .to('#wedge', { bottom: "-120%", duration: 1.33, ease: "back.inOut" }, "<")
-            //         .to('#wedge', { opacity: 0 })
-            //         this.wheelTrans()
-            //         setTimeout(() => {
-            //             this.$store.commit('handleView')
-            //         }, 700);
-            }
-            else {
-                tl
-                .fromTo('.character-wrap#firstCharacters', { marginLeft: this.characterBaselineLeft+'px' }, { marginLeft: this.characterOffsetLeft+'px', duration: .75, ease: "none"})
-                .fromTo('.character-wrap#firstCharacters', { marginLeft: this.characterBaselineLeft+'px',}, { marginLeft: this.characterOffsetLeft+'px',  duration: 1,  ease:"none",})
-                    .fromTo('.character-wrap#firstCharacters', { marginLeft: this.characterBaselineLeft + 'px' }, { marginLeft: -this.selectedCharacterOffset + 'px', duration: 2.25, ease: "back.out" })
+                .fromTo('.character-wrap#firstCharacters', { marginLeft: '4867px' }, { marginLeft: '-3307px', duration: 1, ease:'back.in'})
+                // .fromTo('.character-wrap#firstCharacters', { marginLeft: this.characterBaselineLeft+'px' }, { marginLeft: this.characterOffsetLeft+'px', duration: 1.25, repeat: 1})
+                // .fromTo('.character-wrap#firstCharacters', { marginLeft: this.characterBaselineLeft+'px',}, { marginLeft: this.characterOffsetLeft+'px',  duration: 1,  ease:"none",})
+                .fromTo('.character-wrap#firstCharacters',  { marginLeft: '4867px' }, { marginLeft: -this.selectedCharacterOffset + 'px', duration: 1.5, ease: "back.out" })
                 
-                // .to('#background', { marginmarginLeft: "-14650px", duration: .5, ease:"power2.out"})
-                    //this.wheelTrans()
-                    // setTimeout(() => {
-                    //     this.$store.commit('handleView')
-                    // }, 700);
-                }
         },
         backgroundRight() {
-            const tl = gsap.timeline()
-            if(isPortrait) {
-                tl
-                    .fromTo('#background', { marginRight: 0 }, { marginRight: this.backgroundBaselineRight +'px', duration: 1, ease: "none"})
-                    .fromTo('#background',  { marginRight: 0 }, {marginRight: this.backgroundBaselineRight +'px', duration: 1,  ease:"none",})
-                    .fromTo('#background', { marginRight: this.backgroundBaselineRight +'px' }, { marginRight: this.selectedBackgroundOffset+'px', duration: 1.75, ease:"back.out"})
-                // .to('#background', { marginmarginLeft: "100vw", duration: 1.33, ease: "back.inOut" })
-                //         .to('#left-side', { top: "100%", duration: 1.33, ease: "back.inOut" })
-            //         .to('#wedge', { bottom: "-120%", duration: 1.33, ease: "back.inOut" }, "<")
-            //         .to('#wedge', { opacity: 0 })
-            //         this.wheelTrans()
-            //         setTimeout(() => {
-                //             this.$store.commit('handleView')
-                //         }, 700);
-            }
-            else {
-                tl
-                    .fromTo('#background', { marginRight: 0 }, { marginRight: this.backgroundBaselineRight +'px', duration: 1, ease: "none"})
-                    .fromTo('#background',  { marginRight: 0 }, {marginRight: this.backgroundBaselineRight +'px', duration: 1,  ease:"none",})
-                    .fromTo('#background', { marginRight: this.backgroundBaselineRight +'px' }, { marginRight: this.selectedBackgroundOffset+'px', duration: 1.75, ease:"back.out"})
-                    // .to('#background', { marginLeft: "-14650px", duration: .5, ease:"power2.out"})
-                    //this.wheelTrans()
-                    // setTimeout(() => {
-                    //     this.$store.commit('handleView')
-                    // }, 700);
-            }
-        },
-        questionTransOut() {
-            const tl = gsap.timeline()
-            if(isPortrait) {
-                tl.to('#left-side', { top: "100%", duration: .8, ease: "back.in" })
-
-                this.end ? (this.transEnd(), setTimeout(() => {
-                    this.$store.commit('handleView')
-                }, 700)) : (
-                    setTimeout(() => {
-                        this.wheelTrans()
-                    }, 710),
-                    setTimeout(() => {
-                        this.$store.commit('handleProgress')
-                    }, 700)
-                )
-            }
-            else {
-                tl
-                .to(['#left-side'], { marginLeft: "-100%", duration: .8, ease: "back.in" })
-
-            this.end ? (this.transEnd(), setTimeout(() => {
-                this.$store.commit('handleView')
-            }, 700)) : (
-                setTimeout(() => {
-                    this.wheelTrans()
-                }, 710),
-                setTimeout(() => {
-                    this.$store.commit('handleProgress')
-                }, 700)
-            )
-            }
+            gsap.fromTo('#background', { marginRight: this.backgroundBaselineRight +'px' }, { marginRight: this.selectedBackgroundOffset+'px', duration: 2, ease:"back.inOut"})
             
         },
-        wheelTrans() {
-            const tl = gsap.timeline()
-            if( isLandscape || isShortLandscape) {
-                tl
-                .to(['#wheel-wrap', '#wheel-center'], { marginLeft: "-45%", duration: 1.5, ease: "back.inOut" })
-                .to('#wheel-arrow', { x: 55, y: 45, opacity: 1, duration: .75, ease: "power.Out" }, "<")
-                .to('#wheel', { rotation: this.questionDegrees, duration: 3.5, ease: "back.inOut" })
-                .to('#wheel', { rotation: this.data.wheel, duration: 0, ease: "back.inOut" })
-                .to(['#wheel-wrap', '#wheel-center'], { marginLeft: "5%", delay: .25, duration: 1.5, ease: "back.inOut" })
-            }
-            else if(isPortrait) {
-                tl
-                .to(['#wheel-wrap', '#wheel-center'], { bottom: "-50%", duration: 1.5, ease: "back.inOut" })
-                .to('#wheel-arrow', { x: 90, y: 45, opacity: 1, duration: .75, ease: "power.Out" }, "<")
-                .to('#wheel', { rotation: this.questionDegrees, duration: 3.5, ease: "back.inOut" })
-                .to('#wheel', { rotation: this.data.wheel, duration: 0, ease: "back.inOut" })
-                .to(['#wheel-wrap', '#wheel-center'], { bottom: "5%", delay: .25, duration: 1.5, ease: "back.inOut" })
-            }
-            else {
-                tl
-                .to(['#wheel-wrap', '#wheel-center'], { marginLeft: "-30%", duration: 1.5, ease: "back.inOut" })
-                .to('#wheel-arrow', { x: 90, y: 45, opacity: 1, duration: .75, ease: "power.Out" }, "<")
-                .to('#wheel', { rotation: this.questionDegrees, duration: 3.5, ease: "back.inOut" })
-                .to('#wheel', { rotation: this.data.wheel, duration: 0, ease: "back.inOut" })
-                .to(['#wheel-wrap', '#wheel-center'], { marginLeft: "5%", delay: .25, duration: 1.5, ease: "back.inOut" })
-            }
-            setTimeout(() => {
-                this.questionTransIn()
-            }, 5200);
+        charactersIn() {
+            gsap.from('svg', {duration: 1, scale: 0, y: -100, stagger:.15, ease: "back.out"})
+        },
+        charactersOut() {
+            gsap.to('svg', {duration: .5, scale: 0, y: +100, stagger:.15, ease: "back.in"})
         },
         questionTransIn() {
-            const tl = gsap.timeline()
-            if(isPortrait) {
-                tl
-                    .to('#left-side', { top: '38vh', duration: 1.5, ease: 'power1.inOut' })
-                    setTimeout(() => {
-                        this.$store.commit('handleTimer')
-                    }, 1000)
-            }
-            else {
-                tl
-                    .to(['#left-side'], { marginLeft: "0%", duration: 1.5, ease: "power1.inOut" })
-                    setTimeout(() => {
-                        this.$store.commit('handleTimer')
-                    }, 1000)
-            }
+            gsap.from(['.question-wrap','.question-bg'], {duration: .25, opacity: 0})
+            // if(isPortrait) {
+            //     tl.to('#left-side', { top: "100%", duration: .8, ease: "back.in" })
+
+            //     this.end ? (this.transEnd(), setTimeout(() => {
+            //         this.$store.commit('handleView')
+            //     }, 700)) : (
+            //         setTimeout(() => {
+            //             this.wheelTrans()
+            //         }, 710),
+            //         setTimeout(() => {
+            //             this.$store.commit('handleProgress')
+            //         }, 700)
+            //     )
+            // }
+            // else {
+            //     tl
+            //     .to(['#left-side'], { marginLeft: "-100%", duration: .8, ease: "back.in" })
+
+            // this.end ? (this.transEnd(), setTimeout(() => {
+            //     this.$store.commit('handleView')
+            // }, 700)) : (
+            //     setTimeout(() => {
+            //         this.wheelTrans()
+            //     }, 710),
+            //     setTimeout(() => {
+            //         this.$store.commit('handleProgress')
+            //     }, 700)
+            // )
+            // }
+            
         },
         transEnd() {
             this.$store.commit('handleView')

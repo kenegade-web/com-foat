@@ -3,32 +3,32 @@
   include ../../assets/pug/characters
   //- include ../../assets/pug/joe_iso
   div.character-wrap#firstCharacters
-    +svg-jill_iso.notSelected
     +svg-anne_iso.notSelected
     +svg-becky_iso.notSelected
     +svg-rachel_iso.notSelected
-    +svg-joe_iso.notSelected
     +svg-shareen_iso.notSelected
     +svg-jeff_iso.notSelected
+    +svg-joe_iso.notSelected
     +svg-stan_iso.notSelected
-    +svg-max_iso.notSelected
     +svg-rhonda_iso.notSelected
+    +svg-max_iso.notSelected
     +svg-kirk_iso.notSelected
     +svg-lisa_iso.notSelected
+    +svg-jill_iso.notSelected
     +svg-john_iso.notSelected
   div.character-wrap
-    +svg-jill_iso(class="right5vw").notSelected
     +svg-anne_iso.notSelected
     +svg-becky_iso.notSelected
     +svg-rachel_iso.notSelected
-    +svg-joe_iso.notSelected
     +svg-shareen_iso.notSelected
     +svg-jeff_iso.notSelected
+    +svg-joe_iso.notSelected
     +svg-stan_iso.notSelected
-    +svg-max_iso(class="left4vw").notSelected
     +svg-rhonda_iso.notSelected
+    +svg-max_iso.notSelected
     +svg-kirk_iso.notSelected
     +svg-lisa_iso.notSelected
+    +svg-jill_iso.notSelected
     +svg-john_iso.notSelected
     //- +svg-joe_iso#joe
     //- +svg-joe_iso#joe
@@ -104,14 +104,23 @@ export default {
         height: 80vh
         margin-top: 12vh
       &#anne
+        scale: .9
         height: 80vh
         margin-top: 12vh
+        margin-left: 3vw
+      &#shareen
+        margin-left: 3vw
+      &#becky
+        margin-left: 3vw
       &#jeff
+        margin-left: 3vw
         height: 86vh
         margin-top: 10vh
       &#rachel
         height: 84vh
         margin-top: 25vh
+        margin-right: .75vw
+        margin-left: .5vw
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
   .character-module

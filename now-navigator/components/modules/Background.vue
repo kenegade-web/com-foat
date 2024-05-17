@@ -1,6 +1,6 @@
 <template lang='pug'>
 #background.background-module(:class="{'intro' : view !== 'intro', 'outro' : view === 'outro'}")
-    img#park-bg(src="img/now_park_bg.jpg")
+    img#park-bg(src="img/now_park_bg_2.jpg")
 </template>
 
 <script>
@@ -15,7 +15,9 @@ export default {
     position: relative
     width: 114vw
     height: 100vh
+    
     z-index: 10
+
     // transition: all 1s
     transition-property: transform
     transition-duration: 1s 
@@ -28,4 +30,5 @@ export default {
     img
         max-width: none
         height: 100%
+        margin-left:-40vw
 </style>

@@ -21,15 +21,6 @@ export default {
         this.spinWheel()
     },
     watch: {
-        // view(val) {
-        //     if (val === 'game') {
-        //         this.$nextTick(() => {
-        //             setTimeout(() => {
-        //                 this.$store.commit('handleTimer')
-        //             }, 500);
-        //         })
-        //     }
-        // },
         animate(val) {
             console.log(val)
             if (val === 'questionTrans') {

@@ -9,6 +9,11 @@
     src: url('@/assets/fonts/XfinityBrownWeb-Regular.eot')
     src: url('@/assets/fonts/XfinityBrownWeb-Regular.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Regular.woff2') format('woff2')
 
+@font-face
+    font-family: 'XfinityBrownWeb Light Web'
+    src: url('@/assets/fonts/XfinityBrownWeb-Light.eot')
+    src: url('@/assets/fonts/XfinityBrownWeb-Light.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Light.woff2') format('woff2')
+
 // colors
 $spin-primary: #5A23B9
 $spin-secondary: #1f69ff
@@ -77,6 +82,9 @@ $x-purple: #683eff
     font-family: 'XfinityBrownWeb Regular Web', sans-serif
     font-weight: medium
 
+@mixin x-font-light
+    font-family: 'XfinityBrownWeb Light Web', sans-serif
+
 @mixin x-font-bold
     font-family: 'XfinityBrownWeb Bold Web', sans-serif
     font-weight: bold
@@ -118,6 +126,7 @@ $x-purple: #683eff
 
 // button
 button
+    @include x-font-light
     border: 3px solid
     // width: 100%
     padding: .8rem 1rem 0.4rem 1rem
@@ -148,6 +157,9 @@ button
 
 .x
     display: none
+
+p
+    @include x-font-light
 
 h1, h2,h3,h4,h5
     // @include x-font-bold

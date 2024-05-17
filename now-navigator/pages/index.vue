@@ -4,8 +4,8 @@
         ModulesIntro(v-if='view === "intro"')
         ModulesOutro(v-if='view === "outro"')
         span.flex.flex-col(v-if='view !== "outro"' :class="{'shrink': this.trans === false}")
-            h2.text-4xl.mb-6 Let's Pick a Customer 
-            button.primary(@click="handleView") Spin It
+            p.text-4xl.mb-6 Let's pick a customer.
+            button.primary(@click="handleView") Spin it
     section(v-if='view === "game"')
         ModulesQuestion(v-if='charactersSet')
         ModulesCharacters
@@ -48,9 +48,19 @@ export default {
             }
         },
         animate(val) {
-            if (val === 'questionTrans') {
+            if (val === 'questionTransIn') {
                 this.$nextTick(() => {
-                    this.questionTransOut()
+                    this.questionTransIn()
+                })
+            }
+            if (val === 'charactersIn') {
+                this.$nextTick(() => {
+                    this.charactersIn()
+                })
+            }
+            if (val === 'charactersOut') {
+                this.$nextTick(() => {
+                    this.charactersOut()
                 })
             }
             if (val === 'introTrans') {
@@ -99,8 +109,8 @@ export default {
 <style lang='sass' scoped>
 .main-screen
     @include flex-center-absolute
-    @include x-font
-    background: url('~/static/img/now_park_bg.jpg')
+    // @include x-font
+    background: url('~/static/img/now_park_bg_2.jpg')
     background-size: cover
     overflow: hidden
     color: $spin-black
@@ -114,10 +124,11 @@ export default {
             transition: all 1s
             &.shrink
                 transform: scale(0)
-            h2
+            p
                 color: $now-lightgreen
         button
             color: white
+            border-width: 1.5px
             &:hover
                 background: white
                 color: $now-lightgreen
