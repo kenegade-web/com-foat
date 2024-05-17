@@ -177,6 +177,22 @@ export default {
         svg
           &#jill
             margin-right: 0
+    @at-root .joe#{&}
+      .character-wrap
+        svg
+          &#joe
+            margin-left: -80px
+  
+    @at-root .rachel#{&}
+      .character-wrap
+        svg
+          &#rachel
+            margin-left: 150px
+    @at-root .max#{&}
+      .character-wrap
+        svg
+          &#max
+            margin-left: 0px
   
  
 @media only screen and (min-aspect-ratio: 1 / 1) and (max-aspect-ratio: 5 / 3)

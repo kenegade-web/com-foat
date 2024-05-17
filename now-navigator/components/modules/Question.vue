@@ -210,15 +210,15 @@ export default {
             .option
                 position: relative
                 &:nth-child(1)
-                    right: 140px
+                    right: 160px
                 &:nth-child(2)
-                    left: 140px
+                    left: 150px
                 &:nth-child(3)
-                    right: 140px
+                    right: 170px
                 &:nth-child(4)
-                    left: 140px
+                    left: 130px
                 &:nth-child(5)
-                    right: 140px
+                    right: 120px
             .pop-over
                 @include box-shadow
                 position: relative
