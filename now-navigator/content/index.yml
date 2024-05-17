@@ -28,15 +28,15 @@ characters:
     question: What would you recommend for Joe?
     options:
       - 
-      - NOW 200 Internet<br>NOW TV
+      - NOW Internet 200<br>NOW TV
       - Xfinity Internet<br>Xfinity TV
     correct: 2
     right: 
-      header: Absolutely!
-      response: Joe’s family needs Xfinity Internet’s higher speeds to keep up with all their devices. And because video options can’t be mixed with NOW Internet, Xfinity Internet is the choice here. <br><br>For video, pitch Xfinity X1 first, followed by NOW TV and then Xumo Stream Box. 
+      header: You got it.
+      response: <strong>Joe’s family needs Xfinity Internet’s higher speeds to keep up with all their devices</strong>. And because video options can’t be mixed with NOW Internet, Xfinity Internet is the choice here. <br><br><strong>For video, pitch Xfinity X1 first, followed by NOW TV and then Xumo Stream Box</strong>. 
     wrong:
       header: Not quite.
-      response: Because video products can’t be mixed with NOW Internet, that’s not an option. Additionally, neither NOW 100 nor 200 offers the bandwidth Joe’s family needs to support numerous devices and heavy Internet use. <br><br>A better choice would be Xfinity Internet paired with a video product. Pitch Xfinity X1 first, follow by NOW TV and then Xumo Stream Box. 
+      response: Because <strong>video products can’t be mixed with NOW Internet</strong>, that’s not an option. Additionally, neither NOW Internet 100 nor 200 offers the bandwidth Joe’s family needs to support numerous devices and heavy Internet use. <br><br>A better choice would be Xfinity Internet paired with a video product. <strong>Pitch Xfinity X1 first, follow by NOW TV and then Xumo Stream Box</strong>. 
     button: Let's roll
 
   #/////   RACHEL *//////
@@ -47,7 +47,7 @@ characters:
     name: Rachel
     position: 6
     offset: -175
-    setup: Existing customer Rachel is looking to disconnect her Xfinity service and get T-Mobile Fixed Wireless. 
+    setup: Existing customer Rachel is looking to disconnect her Xfinity service and get T-Mobile 5G Home Internet. 
     discovery:
       -
       - I currently have Connect More Internet. 
@@ -59,14 +59,14 @@ characters:
     options:
       - 
       - Xfinity Internet
-      - NOW 200 Internet
+      - NOW Internet 200
     correct: 2
     right: 
-      header: Fantastic job!
-      response: NOW 200 is an excellent save option. NOW Internet is prepaid and flexible with all-in monthly pricing. There’s  no commitment and  she can control her services and billing with the Xfinity app. 
+      header: Great job.
+      response: NOW Internet 200 is an excellent save option. <strong>NOW Internet is prepaid and flexible with all-in monthly pricing</strong>. There’s <strong>no commitment</strong> and she can <strong>control her services</strong> and billing <strong>with the Xfinity app</strong>. 
     wrong:
       header: Look again.
-      response: Rachel already has Xfinity Internet (Connect More) and she was calling to disconnect. Attempt to save her with NOW 200. It better fits her budget needs and just the speed and bandwidth she needs for her limited Internet usage.
+      response: Rachel already has Xfinity Internet (Connect More) and she was calling to disconnect. Attempt to save her with <strong>NOW Internet 200</strong>. It <strong>better fits her budget</strong> needs and just the speed and bandwidth she needs for her <strong>limited internet usage</strong>.
     button: Let it roll
 
   #/////   JILL *//////
@@ -84,19 +84,19 @@ characters:
       - We have 2 iPhones, a TV, and a Nintendo Switch. We have Connect More and NOW TV.
       - I’m comfortable with what I pay for NOW TV, and I like the content that’s included.
       - We have 2 unlimited lines of Xfinity Mobile and our phones are paid off. 
-      - I’d be willing to manage my Internet and Mobile services.  
+      - I’d be willing to manage my internet and mobile services.  
     question: What would you recommend for Jill now that you better understand her situation?
     options:
       - 
-      - NOW 200 Internet<br>Xfinity X1<br>NOW Mobile
+      - NOW Internet 200<br>Xfinity X1<br>NOW Mobile
       - Xfinity Internet<br>NOW TV<br>NOW Mobile
     correct: 2
     right: 
-      header: Excellent work. 
-      response: Jill must keep Xfinity Internet because video products can’t be mixed with NOW Internet. However, you can save her money by downgrading her to the Connect tier, which is less expensive but speedy enough for her and her son.<br><br>Because she’s happy with NOW TV there’s no need to change this product, but switching to NOW Mobile will save her $10 on her mobile bill.
+      header: You're right. 
+      response: Jill must <strong>keep Xfinity Internet because video products can’t be mixed with NOW Internet</strong>. However, you can save her money <strong>by downgrading her to the Connect tier</strong>, which is less expensive but speedy enough for her and her son.<br><br>Because she’s <strong>happy with NOW TV there’s no need to change</strong> this product, but <strong>switching to NOW Mobile will save her $10</strong> on her mobile bill.
     wrong:
       header: So close.
-      response: You’re correct that Jill will save money switching to NOW Mobile. However, Xfinity X1 is more expensive than NOW TV and a switch isn’t needed since she’s happy with her current NOW TV service. <br><br>Additionally, Jill needs to keep Xfinity Internet because NOW Internet can’t be mixed with video products. But you can still save her money on internet by switching her from Connect More to the Connect tier.
+      response: You’re correct that Jill will save money switching to NOW Mobile. However, Xfinity X1 is more expensive than NOW TV and <strong>a switch isn’t needed</strong> since she’s <strong>happy with her current NOW TV service</strong>. <br><br>Additionally, Jill needs to <strong>keep Xfinity Internet because NOW Internet can’t be mixed with video</strong> products. But you can still <strong>save her money on internet by switching her from Connect More to the Connect tier</strong>.
     button: Roll again
 
   #/////   MAX  *//////
@@ -111,7 +111,7 @@ characters:
     discovery:
       -
       - There are 2 adults and 2 infants in my family.
-      - We get $30 relief from ACP with the Connect tier and have 2 lines of By-the-Gig mobile service.
+      - We get $30 relief from ACP with the Connect tier and have 2 lines of By the Gig mobile service.
       - My partner and I have 2 iPhones and share a computer.
       - The internet is like a utility to me. Speed isn’t that important.
       - We’ve never exceeded our shared 3 GB threshold.
@@ -119,14 +119,14 @@ characters:
     options:
       - 
       - Internet Essentials<br>Xfinity Mobile
-      - NOW 100 Internet<br>NOW Mobile
+      - NOW Internet 100<br>NOW Mobile
     correct: 1
     right: 
-      header: Fantastic. 
-      response: Downgrading to Internet Essentials would allow Max to keep his ACP benefit while saving money. And the lower tier would put him in a better financial position if ACP goes away. <br><br>Because NOW Mobile is strictly unlimited, and Max doesn’t need that, he’d actually save money by keeping his current Xfinity Mobile BTG plan.
+      header: Great choice. 
+      response: <strong>Downgrading to Internet Essentials</strong> would allow Max to <strong>keep his ACP benefit while saving</strong> money. And the lower tier would <strong>put him in a better financial position if ACP goes away</strong>. <br><br>Because NOW Mobile is strictly unlimited, and Max doesn’t need that, <strong>he’d actually save money by keeping his current Xfinity Mobile BTG plan</strong>.
     wrong:
       header: Good try.
-      response: While it’s tempting to try and save Max money by moving him to NOW Mobile, he’ll actually save more sticking with Xfinity Mobile BTG. That’s because Max doesn’t need NOW Mobile’s unlimited data.<br><br>Additionally, the lower Internet Essentials tier provides enough bandwidth for Max and his partner’s usage while reducing their bill and allowing them to retain their ACP benefit that’s currently available to them. 
+      response: While it’s tempting to try and save Max money by moving him to NOW Mobile, he’ll actually save more sticking with Xfinity Mobile BTG. That’s because <strong>Max doesn’t need NOW Mobile’s unlimited data</strong>.<br><br>Additionally, the <strong>lower Internet Essentials tier provides enough bandwidth</strong> for Max and his partner’s usage <strong>while reducing their bill</strong> and allowing them to <strong>retain the ACP benefit</strong> that’s currently available to them. 
     button: Roll again
 
   #/////   ANNE *//////
@@ -145,18 +145,18 @@ characters:
       - I work in an office and use my iPhone for basic internet activities.
       - I have a Mac and use my Roku TV to stream Max, Netflix, and YouTube.
       - I’m not interested in Xfinity TV and would be fine installing something myself to save.
-    question: Now that you understand where Anne’s coming from what’s your recommendation?
+    question: Now that you understand where Anne’s coming from, what’s your recommendation?
     options:
       - 
       - Xfinity Internet<br>Xfinity Mobile
-      - NOW 100 Internet<br>NOW Mobile
+      - NOW Internet 100<br>NOW Mobile
     correct: 2
     right: 
-      header: Right. 
-      response: Anne’s internet needs are fairly low, and she’s not interested in Xfinity TV services, so NOW 100 is the perfect fit.<br>You could also meet her interest in mobile services with NOW Mobile, which allows her to bring her existing phone. <br>Both NOW Mobile and NOW Internet meet her desire for a low price, no annual contract, and flexible terms.
+      header: Good answer. 
+      response: Anne’s <strong>internet needs are fairly low</strong>, and <strong>she’s not interested in Xfinity TV</strong> services, <strong>so NOW Internet 100 is the perfect fit</strong>.<br>You could also meet her interest in mobile services with <strong>NOW Mobile</strong>, which <strong>allows her to bring her existing phone. <br>Both NOW Mobile and NOW Internet meet her desire for a low price, no annual contract, and flexible terms</strong>.
     wrong:
       header: Not quite.
-      response: While you might explore Xfinity Connect mixed with NOW Mobile or Xfinity Mobile later, that’s not where you should start. <br><br>NOW 100 Internet offers enough speed for Anne’s limited usage and NOW Mobile provides unlimited data at a price point that better meets Anne’s needs. <br>She also likes the fact that NOW products have no contract or month-to-month commitments.
+      response: While you might explore Xfinity Connect mixed with NOW Mobile or Xfinity Mobile later, that’s not where you should start. <br><br><strong>NOW Internet 100 offers enough speed for Anne’s limited usage and NOW Mobile provides unlimited data at a price point that better meets Anne’s needs.</strong> <br>She also likes the fact that <strong>NOW products have no contract or month-to-month commitments</strong>.
     button: Roll again
 results:
   header: The NOW Navigator

@@ -30,7 +30,7 @@ include ../../assets/pug/jill_head
         +svg-jill_head.head(v-if="data.name == 'Jill'")
         +svg-anne_head.head(v-if="data.name == 'Anne'")
         p.text-3xl.leading-normal(v-if='!response') {{ data.question }}
-        p.result.relative(v-if='response') {{ correct.includes(character) ? data.right.header : data.wrong.header }}
+        p.result.relative(v-if='response') {{ this.isCorrect ? data.right.header : data.wrong.header }}
     
     footer.flex.flex-col.question-wrap(v-if="questionStage")
         p.response-text.mb-6.text-2xl.leading-normal(v-if='response' v-html="this.isCorrect ? data.right.response : data.wrong.response")

@@ -121,6 +121,14 @@ export default {
         margin-top: 25vh
         margin-right: .75vw
         margin-left: .5vw
+    @at-root .joe#{&}
+        svg
+          &#joe
+            margin-left: -7vw 
+    @at-root .max#{&}
+        svg
+          &#max
+            margin-left: -1vw
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
   .character-module
