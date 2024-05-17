@@ -131,36 +131,36 @@ export default {
         svg
           &#max
             margin-left: -1vw
-@media only screen and (min-device-width: 1279px) and (min-device-height: 700px) and (orientation: portrait)
+@media only screen and (min-width: 1279px) and (min-height: 700px) and (orientation: landscape)
 .character-module
     .character-wrap
         svg
             &#joe
                 @at-root .joe#{&}
-                    margin-left: -170px
+                    margin-left: -150px
             &#rachel
                 @at-root .rachel#{&}
                     margin-left: -70px
             &#max
                 @at-root .max#{&}
-                    margin-left: -60px
+                    margin-left: -50px
 
-@media only screen and (min-device-width: 1919px) and (min-device-height: 1079px) and (orientation: portrait)
-.character-module
-    .character-wrap
-        svg
-            &#joe
-                @at-root .joe#{&}
-                    margin-left: -70px
-            &#rachel
-                @at-root .rachel#{&}
-                    margin-left: 0px
-            &#max
-                @at-root .max#{&}
-                    margin-left: 10px
+// @media only screen and (width >= 1919px) and (height >= 1079px) and (orientation: landscape)
+// .character-module
+//     .character-wrap
+//         svg
+//             &#joe
+//                 @at-root .joe#{&}
+//                     margin-left: -70px
+//             &#rachel
+//                 @at-root .rachel#{&}
+//                     margin-left: 0px
+//             &#max
+//                 @at-root .max#{&}
+//                     margin-left: 10px
 
 
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+@media only screen and (min-width: 320px) and (max-width: 920px) and (orientation: portrait)
   .character-module
     .character-wrap
       svg
