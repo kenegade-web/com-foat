@@ -148,9 +148,6 @@ export default {
     footer
         min-height: 50px
 
-@media only screen and (min-aspect-ratio: 1/1) and (max-aspect-ratio: 5/3)
-    .main-screen
-        background: red
 
 // @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
 //     .main-screen
