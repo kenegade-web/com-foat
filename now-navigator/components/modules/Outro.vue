@@ -150,7 +150,6 @@ export default {
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .outro-module
         scale: 1
-        margin-right: -5%
         justify-content: flex-start
         padding: 2rem 0.5rem 0 1rem
         .character-art
