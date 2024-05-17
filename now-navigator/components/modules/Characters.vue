@@ -1,5 +1,5 @@
 <template lang="pug">
-.character-module
+.character-module(:class='selectedCharacterName.toLowerCase()' )
   include ../../assets/pug/characters
   //- include ../../assets/pug/joe_iso
   div.character-wrap#firstCharacters
@@ -127,6 +127,20 @@ export default {
     .character-wrap
       svg
         width: 100vw
+        &#anne
+          margin-left: -3vw
+        &#max
+          margin-left: 3vw
+        &#joe
+          // margin-left: 10px
+        &#rachel
+          margin-left: 150px
+          margin-top: 35vh
+    @at-root .jill#{&}
+      .character-wrap
+        svg
+          &#jill
+            margin-right: 0
     
 
 

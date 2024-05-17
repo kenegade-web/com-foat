@@ -86,6 +86,11 @@ export const animations = {
         charactersOut() {
             gsap.to('svg', {duration: .5, scale: 0, y: +100, stagger:.15, ease: "back.in"})
         },
+        resetBG() {
+            if (isPortrait) {
+                gsap.to('.background-module', { left: "-500", ease: "power.inOut" })
+            }
+        },
         questionTransIn() {
             gsap.from(['.question-wrap','.question-bg'], {duration: .25, opacity: 0})
             // if(isPortrait) {

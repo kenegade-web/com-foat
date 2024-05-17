@@ -156,6 +156,8 @@ export default {
         .character-art
             margin-left:-30%
         header
+            margin-top: 1vh
+            margin-bottom: 4vh
             h1
                 font-size: 6rem
                 text-align: center
@@ -167,6 +169,37 @@ export default {
             justify-content: center
             display: flex
             flex-flow: row
+        .character-art
+            margin-left: -15%
+            svg
+                width: auto
+                height: 45vh
+                position: absolute
+                top: 0
+                &#stan
+                    left: 8cqw
+                &#rachel
+                    top: 8vh
+                    left: 17cqw
+                &#john
+                    left: 18cqw
+                &#jill
+                    left: 55cqw
+                &#kirk
+                    left: 35cqw
+                    transform: scale(1.02)
+                &#shareen
+                    top: 1vh   
+                    left: 64cqw  
+                &#jeff
+                    left: 66cqw  
+                &#rhonda
+                    display: none
+                &#lisa
+                    left: -7cqw  
+                &#joe
+                    top: 2vh
+                    left: -14cqw  
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
     .outro-module
         scale: 1

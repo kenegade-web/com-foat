@@ -127,6 +127,7 @@ export const mutations = {
         state.timeRestart = false
         this.commit('setCharacters')
         state.restart = !state.restart
+        this.commit('handleAnimate', 'resetBG' )
     },
     setNextCharacter(state, val) {
         state.characterIndex++

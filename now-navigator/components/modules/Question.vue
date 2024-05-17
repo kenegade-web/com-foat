@@ -393,11 +393,25 @@ export default {
             &.setup
                 margin-top: 32vh
                 width: 50%
+                @at-root .rachel#{&}
+                    margin-top: 0
+                    width: 65%
             &.discovery
                 height: 75vh
                 margin-top: 5vh
+                .option
+                    @at-root .rachel#{&}
+                        top: 4vh
+                        right: 25vw
+                        &:nth-child(2)
+                            left: 30vw
+                        &:nth-child(4)
+                            left: 30vw
                 .pop-over
                     padding: 1rem 0
+                    p
+                        margin-right: 5%
+                        margin-left: 5%
                     &.bottom-arrow-right
                         padding: 1rem 0
                         &:before
@@ -407,12 +421,21 @@ export default {
                             border-right: 27px solid $now-lightgreen
                             border-top: 22px solid $now-lightgreen
                             border-bottom: 20px solid transparent
+                        @at-root .rachel#{&}
+                            top: 10vh
                     &.top-arrow-right
                         padding: 1rem 0
                         &.third
                             top: 20vh
                         &.third
                             top: 20vh
+                            @at-root .rachel#{&}
+                                top: 40vh
+                        &.fifth
+                            top: 23vh
+                            right: 23vw
+                            @at-root .rachel#{&}
+                                top: 40vh
                         &:before
                             left: 215px
                     &.top-arrow-left
@@ -423,12 +446,39 @@ export default {
                         &.second
                             top: 20vh
                             padding: 1rem 0
-                        // &:before
-                        //     left: 215px
+                            @at-root .rachel#{&}
+                                top: 40vh
+                        &.fourth
+                            top: 20vh
+                            right: -22vw
+                            padding: 1rem 0
+                            @at-root .rachel#{&}
+                                top: 43vh
+                            
+            &.question
+                .result
+                    margin-top: 4vh
             button
                 &.next
+                    margin-top: 4vh
                     width: 50vw
                     font-size: 1.6rem
+        footer
+            .buttons
+                @mixin flex-center
+                flex-direction: column
+                align-items: center
+                button
+                    width: 75%
+                    margin-top: 2vh
+                    &:last-child
+                        margin-left: 0
+                        margin-bottom: 5vh
+            button
+                &.next
+                    margin-top: 5vh
+
+
         
 @media (max-height: 700px) and (orientation: landscape)
     .question-module

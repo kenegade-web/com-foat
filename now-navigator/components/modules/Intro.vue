@@ -140,19 +140,27 @@ export default {
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .intro-module
         scale: 1
-        margin-right: -5%
         justify-content: flex-start
         padding: 2rem 0.5rem 0 1rem
         .character-art
             margin-left:-30%
         header
+            margin-top: 1vh
+            margin-bottom: 4vh
             h1
                 font-size: 6rem
                 text-align: center
                 line-height: 5rem
+                margin-bottom: 2rem
         section
             p
-                max-width: 96%  
+                max-width: 96% 
+        .character-art
+            svg
+                &#anne
+                    transform: scaleX(.9)
+                    top: 1vh   
+                    left: 72cqw
         footer
             justify-content: center
             display: flex
