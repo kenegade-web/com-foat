@@ -125,7 +125,7 @@ export default {
                 transform: scale(1.02)
             &#shareen
                 top: 1vh   
-                left: 56cqw  
+                left: 64cqw  
             &#jeff
                 left: 66cqw  
             &#rhonda
