@@ -1,4 +1,4 @@
-<template lang='pug'>
+<template lang="pug">
 .main-screen
     section
         ModulesIntro(v-if='view === "intro"')
@@ -13,100 +13,102 @@
 </template>
 
 <script>
-import { mapState, mapGetters } from 'vuex'
-import { animations } from '../assets/gsap'
+import { mapState, mapGetters } from "vuex";
+import { animations } from "../assets/gsap";
 
 export default {
-    mixins: [animations],
-    computed: { ...mapGetters({}), ...mapState(['view', 'character', 'animate']) },
-    mounted() {
-        this.$store.commit('setCharacters')
-        this.$nextTick(() =>{this.charactersSet = true})
+  mixins: [animations],
+  computed: { ...mapGetters({}), ...mapState(["view", "character", "animate"]) },
+  mounted() {
+    this.$store.commit("setCharacters");
+    this.$nextTick(() => {
+      this.charactersSet = true;
+    });
+  },
+  data() {
+    return {
+      charactersSet: false,
+      trans: false,
+    };
+  },
+  methods: {
+    handleView() {
+      this.$store.commit("handleView");
     },
-    data(){
-        return {
-            charactersSet: false,
-            trans: false
-        }
+  },
+  watch: {
+    view(val) {
+      if (val === "trans") {
+        this.trans = true;
+        // this.$nextTick(() => {
+        //     setTimeout(() => {
+        //         this.$store.commit('handleTimer')
+        //     }, 500);
+        // })
+      } else {
+        this.trans = false;
+      }
     },
-    methods: {
-        handleView() {
-            this.$store.commit('handleView')
-        },
+    animate(val) {
+      if (val === "questionTransIn") {
+        this.$nextTick(() => {
+          this.questionTransIn();
+        });
+      }
+      if (val === "charactersIn") {
+        this.$nextTick(() => {
+          this.charactersIn();
+        });
+      }
+      if (val === "charactersOut") {
+        this.$nextTick(() => {
+          this.charactersOut();
+        });
+      }
+      if (val === "introTrans") {
+        this.$nextTick(() => {
+          this.introTrans();
+        });
+      }
+      if (val === "backgroundLeft") {
+        this.$nextTick(() => {
+          this.backgroundLeft();
+        });
+      }
+      if (val === "spinLeft") {
+        this.$nextTick(() => {
+          this.charactersLeft();
+          this.backgroundRight();
+        });
+      }
+      if (val === "spinRight") {
+        this.$nextTick(() => {
+          this.charactersRight();
+          this.backgroundLeft();
+        });
+      }
+      if (val === "backgroundRight") {
+        this.$nextTick(() => {
+          this.backgroundRight();
+        });
+      }
+      if (val === "endButton") {
+        this.$nextTick(() => {
+          this.endButtonFade();
+        });
+      }
+      if (val === "restart") {
+        this.$nextTick(() => {
+          this.newGame();
+        });
+      }
+      setTimeout(() => this.$store.commit("handleAnimate", ""), 1000);
     },
-    watch: {
-        view(val) {
-            if (val === 'trans') {
-                this.trans = true
-                // this.$nextTick(() => {
-                //     setTimeout(() => {
-                //         this.$store.commit('handleTimer')
-                //     }, 500);
-                // })
-            } else {
-                this.trans = false
-            }
-        },
-        animate(val) {
-            if (val === 'questionTransIn') {
-                this.$nextTick(() => {
-                    this.questionTransIn()
-                })
-            }
-            if (val === 'charactersIn') {
-                this.$nextTick(() => {
-                    this.charactersIn()
-                })
-            }
-            if (val === 'charactersOut') {
-                this.$nextTick(() => {
-                    this.charactersOut()
-                })
-            }
-            if (val === 'introTrans') {
-                this.$nextTick(() => {
-                    this.introTrans()
-                })
-            }
-            if (val === 'backgroundLeft') {
-                this.$nextTick(() => {
-                    this.backgroundLeft()
-                })
-            }
-            if (val === 'spinLeft') {
-                this.$nextTick(() => {
-                    this.charactersLeft()
-                    this.backgroundRight()
-                })
-            }
-            if (val === 'spinRight') {
-                this.$nextTick(() => {
-                    this.charactersRight()
-                    this.backgroundLeft()
-                })
-            }
-            if (val === 'backgroundRight') {
-                this.$nextTick(() => {
-                    this.backgroundRight()
-                })
-            }
-            if (val === 'endButton') {
-                this.$nextTick(() => {
-                    this.endButtonFade()
-                })
-            }
-            if (val === 'restart') {
-                this.$nextTick(() => {
-                    this.newGame()
-                })
-            }
-            setTimeout(() => this.$store.commit('handleAnimate', ''), 1000)
-        }
-    }
-}
+  },
+};
 </script>
 
-<style lang='sass' scoped>
+<style lang="sass" scoped>
 .main-screen
     @include flex-center-absolute
     // @include x-font
@@ -146,6 +148,10 @@ export default {
     footer
         min-height: 50px
 
+@media only screen and (min-aspect-ratio: 1/1) and (max-aspect-ratio: 5/3)
+    .main-screen
+        background: red
+
 // @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
 //     .main-screen
 //         height: 100.25%
@@ -184,5 +190,4 @@ export default {
 //             &.left
 //                 width: 60%
 //                 left: 0
-
 </style>

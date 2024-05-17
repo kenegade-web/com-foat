@@ -138,7 +138,6 @@ export default {
 @media (max-height: 700px) and (orientation: landscape)
     .outro-module
         scale: 0.9
-        margin-left: -15%
         header
             width: 115%
         section
@@ -203,6 +202,18 @@ export default {
     .outro-module
         scale: 1
         margin-left: -5%
+        header
+            width: 100%
+        section
+            width: 100%
+            p
+                max-width: 90%
+            ul
+                max-width: 100%    
+@media only screen and (min-device-width: 1919px) and (min-device-height: 1079px) and (orientation: portrait)
+    .outro-module
+        scale: 1.1
+        margin-top: 1vh
         header
             width: 100%
         section

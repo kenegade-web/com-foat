@@ -98,6 +98,8 @@ export default {
       &#joe
         height: 83vh
         margin-top: 13vh
+        @at-root .joe#{&}
+            margin-left: -7vw 
       &#becky
         margin-top: 10vh
       &#jill
@@ -121,14 +123,42 @@ export default {
         margin-top: 25vh
         margin-right: .75vw
         margin-left: .5vw
-    @at-root .joe#{&}
-        svg
-          &#joe
-            margin-left: -7vw 
+    // @at-root .joe#{&}
+    //     svg
+    //       &#joe
+    //         margin-left: -5vw 
     @at-root .max#{&}
         svg
           &#max
             margin-left: -1vw
+@media only screen and (min-device-width: 1279px) and (min-device-height: 700px) and (orientation: portrait)
+.character-module
+    .character-wrap
+        svg
+            &#joe
+                @at-root .joe#{&}
+                    margin-left: -170px
+            &#rachel
+                @at-root .rachel#{&}
+                    margin-left: -70px
+            &#max
+                @at-root .max#{&}
+                    margin-left: -60px
+
+@media only screen and (min-device-width: 1919px) and (min-device-height: 1079px) and (orientation: portrait)
+.character-module
+    .character-wrap
+        svg
+            &#joe
+                @at-root .joe#{&}
+                    margin-left: -70px
+            &#rachel
+                @at-root .rachel#{&}
+                    margin-left: 0px
+            &#max
+                @at-root .max#{&}
+                    margin-left: 10px
+
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
   .character-module
@@ -139,8 +169,6 @@ export default {
           margin-left: -3vw
         &#max
           margin-left: 3vw
-        &#joe
-          // margin-left: 10px
         &#rachel
           margin-left: 150px
           margin-top: 35vh
@@ -149,7 +177,49 @@ export default {
         svg
           &#jill
             margin-right: 0
+  
+ 
+@media only screen and (min-aspect-ratio: 1 / 1) and (max-aspect-ratio: 5 / 3)
+    .character-module
+        .character-wrap
+            svg
+                &#joe
+                    @at-root .joe#{&}
+                        margin-left: -70px
+                &#rachel
+                    @at-root .rachel#{&}
+                        margin-left: 0px
+                &#max
+                    @at-root .max#{&}
+                        margin-left: 20px
+            // margin-right: 0
+
+@media (max-height: 700px) and (orientation: landscape)
+    .character-module
+        scale: 0.9
+        margin-left: -10%
+        .character-wrap
+            svg
+                &#anne
+                    @at-root .anne#{&}
+                        margin-left: 140px
+                &#max
+                    @at-root .max#{&}
+                        margin-left: -10px
+                &#joe
+                    @at-root .joe#{&}
+                        margin-left: -110px
+                // margin-left: 10px
+                &#rachel
+                    @at-root .rachel#{&}
+                        margin-left: 10px
+                &#jill
+                    @at-root .jill#{&}
+                        margin-right: -150px
+        .pop-over
+            scale: 0.9
+            margin-left: -10%
     
 
-
+    
 </style>

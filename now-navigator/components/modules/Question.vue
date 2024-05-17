@@ -171,6 +171,8 @@ export default {
                 padding: 1.5rem 1rem
         &.question
             margin-top: 5vh
+            p
+                max-width: 70%
         .head
             width: 25vh
             background: white
@@ -184,10 +186,10 @@ export default {
             &.response-text
               margin-bottom: 5%
               margin-top: 1rem
+
             &.result
                 position: relative
                 margin: 1%
-                text-transform: uppercase
                 color: white
                 line-height: 1
                 font-size: 2.75rem
@@ -248,10 +250,13 @@ export default {
                     height: 0px
                     position: absolute
                 &.first
-                    top: -5vh
-                    right: 16vw
+                    top: -11vh
+                    right: 21vw
                     @at-root .rachel#{&}
                         top: -2vh
+                        right: 19vw
+                    @at-root .jill#{&}
+                        top: -13vh
                         right: 19vw
                 &.second
                     top: -10vh
@@ -356,6 +361,14 @@ export default {
         width: 80vw
         margin: auto
         max-width: 700px
+        @at-root .anne#{&}
+            max-width: 1000px
+            p
+                font-size: 1.4rem
+        @at-root .max#{&}
+            max-width: 1000px
+            p
+                font-size: 1.4rem
         .buttons
             justify-content: center
             button
@@ -386,6 +399,19 @@ export default {
         z-index: -1
         background: url('~/static/img/now-bg-land.jpg')
         background-size: cover
+
+@media (max-height: 700px) and (orientation: landscape)
+  .intro-module
+      scale: 0.9
+      margin-lefT: -10%
+      header
+          width: 115%
+      section
+          width: 115%
+          p
+              max-width: 90%
+          ul
+              max-width: 100%        
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .question-module
@@ -425,8 +451,7 @@ export default {
                             top: 10vh
                     &.top-arrow-right
                         padding: 1rem 0
-                        &.third
-                            top: 20vh
+                        
                         &.third
                             top: 20vh
                             @at-root .rachel#{&}
@@ -482,6 +507,8 @@ export default {
         
 @media (max-height: 700px) and (orientation: landscape)
     .question-module
+        scale: .9
+        margin-left: 0%
         header
             margin-bottom: 3%
             margin-top: 3%
@@ -489,6 +516,10 @@ export default {
             button
                 &.next
                     margin-top: 7vh
+    .question-bg
+        scale: 1.2
+
+
 
         // section
         //     p

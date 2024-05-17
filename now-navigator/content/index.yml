@@ -36,7 +36,7 @@ characters:
       response: <strong>Joe’s family needs Xfinity Internet’s higher speeds to keep up with all their devices</strong>. And because video options can’t be mixed with NOW Internet, Xfinity Internet is the choice here. <br><br><strong>For video, pitch Xfinity X1 first, followed by NOW TV and then Xumo Stream Box</strong>. 
     wrong:
       header: Not quite.
-      response: Because <strong>video products can’t be mixed with NOW Internet</strong>, that’s not an option. Additionally, neither NOW Internet 100 nor 200 offers the bandwidth Joe’s family needs to support numerous devices and heavy Internet use. <br><br>A better choice would be Xfinity Internet paired with a video product. <strong>Pitch Xfinity X1 first, follow by NOW TV and then Xumo Stream Box</strong>. 
+      response: Because <strong>video products can’t be mixed with NOW Internet</strong>, that’s not an option. Additionally, neither NOW Internet 100 nor 200 offers the bandwidth Joe’s family needs to support numerous devices and heavy Internet use. <br><br>A better choice would be Xfinity Internet paired with a video product. <strong>Pitch Xfinity X1 first, followed by NOW TV and then Xumo Stream Box</strong>. 
     button: Let's roll
 
   #/////   RACHEL *//////
@@ -153,10 +153,10 @@ characters:
     correct: 2
     right: 
       header: Good answer. 
-      response: Anne’s <strong>internet needs are fairly low</strong>, and <strong>she’s not interested in Xfinity TV</strong> services, <strong>so NOW Internet 100 is the perfect fit</strong>.<br>You could also meet her interest in mobile services with <strong>NOW Mobile</strong>, which <strong>allows her to bring her existing phone. <br>Both NOW Mobile and NOW Internet meet her desire for a low price, no annual contract, and flexible terms</strong>.
+      response: Anne’s <strong>internet needs are fairly low</strong>, and <strong>she’s not interested in Xfinity TV</strong> services, <strong>so NOW Internet 100 is the perfect fit</strong>.<br>You could also meet her interest in mobile services with <strong>NOW Mobile</strong>, which <strong>allows her to bring her existing phone. <br><br>Both NOW Mobile and NOW Internet meet her desire for a low price, no annual contract, and flexible terms</strong>.
     wrong:
       header: Not quite.
-      response: While you might explore Xfinity Connect mixed with NOW Mobile or Xfinity Mobile later, that’s not where you should start. <br><br><strong>NOW Internet 100 offers enough speed for Anne’s limited usage and NOW Mobile provides unlimited data at a price point that better meets Anne’s needs.</strong> <br>She also likes the fact that <strong>NOW products have no contract or month-to-month commitments</strong>.
+      response: While you might explore Xfinity Connect mixed with NOW Mobile or Xfinity Mobile later, that’s not where you should start. <br><br><strong>NOW Internet 100 offers enough speed for Anne’s limited usage and NOW Mobile provides unlimited data at a price point that better meets Anne’s needs.</strong> <br><br>She also likes the fact that <strong>NOW products have no contract or month-to-month commitments</strong>.
     button: Roll again
 results:
   header: The NOW Navigator

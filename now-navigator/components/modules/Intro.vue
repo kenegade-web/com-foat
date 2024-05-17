@@ -128,7 +128,6 @@ export default {
 @media (max-height: 700px) and (orientation: landscape)
     .intro-module
         scale: 0.9
-        margin-left: -15%
         header
             width: 115%
         section
