@@ -4,15 +4,18 @@ import { mapState, mapGetters } from 'vuex'
 const landscape = window.matchMedia('only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)')
 const portrait = window.matchMedia('only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)')
 const shortLandscape = window.matchMedia('(max-height: 700px) and (orientation: landscape)')
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 const isLandscape = landscape.matches
 const isPortrait = portrait.matches
 const isShortLandscape = shortLandscape.matches
+const isReducedMotion = reducedMotion.matches
 export const animations = {
     
     mounted() {
         isLandscape && console.log('isLandscape')
         isPortrait && console.log('isPortrait')
         isShortLandscape && console.log('isShortLandscape')
+        isReducedMotion && console.log('isReducedMotion')
     },
     computed: {
         ...mapGetters({ data: 'questionData' }),
