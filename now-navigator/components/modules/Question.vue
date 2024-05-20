@@ -104,12 +104,12 @@ export default {
                     this.isCorrect = false)
                     setTimeout(() => this.$store.commit('handleResponse', true), 200)
             //SET UP ANALYTICS
-            // this.$store.commit('GA_DATAHANDLE', {
-                //     question: this.data.text,
-                //     choice: event.target.dataset.choice,
-                //     category: '10G Spin | ' + 'Category: ' + this.data.category,
-                // }
-                //)
+            this.$store.commit('GA_DATAHANDLE', {
+                    question: this.data.setup,
+                    choice: event.target.dataset.choice,
+                    category: 'Now Navigator | ' + this.data.name,
+                }
+                )
         },
         handleNext() {
             this.handleQuestionStage('setup')

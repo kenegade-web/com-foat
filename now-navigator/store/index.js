@@ -28,7 +28,7 @@ export const state = () => ({
     boardScroll: false,
     gaData: {
         event: 'QuestionAnswered',
-        category: '',
+        category: 'Version 1',
         question: '',
         choice: '',
         value: 0,
@@ -96,14 +96,13 @@ export const mutations = {
     },
     handleStart(state) {
         state.animate = 'introTrans'
-        // state.view = 'trans'
+        this.commit('GA_STARTENDDATAPUSH', 'start')
     },
     handleAnimate(state, val) {
         state.animate = val
     },
     handleEnd(state) {
         state.view = 'outro'
-        // this.dispatch('postScore', state.entry)
     },
     handleRestart(state) {
         state.view = 'intro',
@@ -170,7 +169,6 @@ export const mutations = {
             state.gaData.value = 0
         }
         state.gaData.character = state.selectedCharacterName
-            // end / win / lose
         state.characterIndex === state.characterBank.length && (state.end = true, this.commit('GA_RESULTSET'))
     },
     handleResponse(state, val) {
@@ -185,12 +183,13 @@ export const mutations = {
         state.gaData.category = payload.category
         state.gaData.question = payload.question
         state.gaData.choice = payload.choice
+        state.gaData.choice = payload.choice
         window.dataLayer.push(state.gaData)
             // console.log(state.gaData.event)
     },
     GA_RESULTSET(state) {
         state.gaResult.numCorrect = state.correct.length
-        state.correct > 7 ? state.gaResult.winLose = 1 : state.gaResult.winLose = 0
+        state.correct.length > 2 ? state.gaResult.winLose = 1 : state.gaResult.winLose = 0
         this.commit('GA_STARTENDDATAPUSH', 'end')
     },
     GA_STARTENDDATAPUSH(state, val) {
