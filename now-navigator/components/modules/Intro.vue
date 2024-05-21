@@ -8,27 +8,31 @@ include ../../assets/pug/characters
     footer
         button.primary.sm(@click='handleStart') {{data.button}}
     #introCharacters.character-art.relative(:class="{'shrink' : view !== 'intro'}")
-        +svg-joe_iso
-        +svg-max_iso
-        +svg-rachel_iso
-        +svg-jill_iso
-        +svg-anne_iso
+        +svg-joe_iso.character
+        +svg-max_iso.character
+        +svg-rachel_iso.character
+        +svg-jill_iso.character
+        +svg-anne_iso.character
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'introData' }), ...mapState(['view']) },
+    computed: { ...mapGetters({ data: 'introData' }), ...mapState(['view', 'freeze']) },
     mounted() {
         this.$store.commit('handleAnimate', 'charactersIn')
     },
     methods: {
         handleStart() {
-            this.$store.commit('handleAnimate', 'charactersOut')
-            setTimeout(() => {
-                this.$store.commit('handleStart')
+            if (this.freeze !== true) {
                 
-            }, 100);
+                this.$store.commit('handleAnimate', 'charactersOut')
+                setTimeout(() => {
+                    this.$store.commit('handleStart')
+                    
+                }, 100);
+            }
+            this.$store.commit('handleFreeze', { val: true, time: 1000 })
         },
     },
 }

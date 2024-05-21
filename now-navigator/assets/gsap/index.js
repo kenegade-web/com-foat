@@ -19,7 +19,7 @@ export const animations = {
     },
     computed: {
         ...mapGetters({ data: 'questionData' }),
-        ...mapState(['question', 'correct', 'incorrect', 'end','selectedCharacter']),
+        ...mapState(['question', 'correct', 'incorrect', 'end','selectedCharacter', 'reduceAnimations']),
         selectedIndex() {
             // return 3
             return this.selectedCharacter.position
@@ -71,23 +71,32 @@ export const animations = {
             })               
         },
         charactersLeft() {
-            const tl = gsap.timeline()
+            if (this.reduceAnimations) {
+                const tl = gsap.timeline()
+                tl.fromTo('.character-wrap#firstCharacters',  { opacity: 0, scale: 0, marginLeft: -this.selectedCharacterOffset + 'px' }, { opacity: 1, scale: 1, marginLeft: -this.selectedCharacterOffset + 'px', duration: 1.5, ease: "back.out" })
+            } else {
+                const tl = gsap.timeline()
                 tl
                 .fromTo('.character-wrap#firstCharacters', { marginLeft: '4867px' }, { marginLeft: '-3307px', duration: 1, ease:'back.in'})
                 // .fromTo('.character-wrap#firstCharacters', { marginLeft: this.characterBaselineLeft+'px' }, { marginLeft: this.characterOffsetLeft+'px', duration: 1.25, repeat: 1})
                 // .fromTo('.character-wrap#firstCharacters', { marginLeft: this.characterBaselineLeft+'px',}, { marginLeft: this.characterOffsetLeft+'px',  duration: 1,  ease:"none",})
                 .fromTo('.character-wrap#firstCharacters',  { marginLeft: '4867px' }, { marginLeft: -this.selectedCharacterOffset + 'px', duration: 1.5, ease: "back.out" })
+            }
                 
         },
         backgroundRight() {
-            gsap.fromTo('#background', { marginRight: this.backgroundBaselineRight +'px' }, { marginRight: this.selectedBackgroundOffset+'px', duration: 2, ease:"back.inOut"})
+            if (this.reduceAnimations) {
+                gsap.fromTo('#background', { marginRight: this.backgroundBaselineRight/2 + 'px' }, { marginRight: this.selectedBackgroundOffset + 'px', duration: 2, ease: "back.inOut" })
+            } else {
+                gsap.fromTo('#background', { marginRight: this.backgroundBaselineRight + 'px' }, { marginRight: this.selectedBackgroundOffset + 'px', duration: 2, ease: "back.inOut" })
+            }
             
         },
         charactersIn() {
-            gsap.from('svg', {duration: 1, scale: 0, y: -100, stagger:.15, ease: "back.out"})
+            gsap.from('svg.character', {duration: 1, scale: 0, y: -100, stagger:.15, ease: "back.out"})
         },
         charactersOut() {
-            gsap.to('svg', {duration: .5, scale: 0, y: +100, stagger:.15, ease: "back.in"})
+            gsap.to('svg.character', {duration: .5, scale: 0, y: +100, stagger:.15, ease: "back.in"})
         },
         resetBG() {
             if (isPortrait) {

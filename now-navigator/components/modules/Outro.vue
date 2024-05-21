@@ -221,5 +221,18 @@ export default {
             p
                 max-width: 90%
             ul
+                max-width: 100%
+                
+@media only screen and (min-device-width: 1919px) and (min-device-height: 1079px) and (orientation: portrait)
+    .outro-module
+        scale: 1.1
+        margin-top: 1vh
+        header
+            width: 100%
+        section
+            width: 100%
+            p
+                max-width: 90%
+            ul
                 max-width: 100%    
 </style>

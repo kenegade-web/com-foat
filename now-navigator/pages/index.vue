@@ -1,11 +1,13 @@
 <template lang="pug">
 .main-screen
+    ModulesAccessibility
     section
         ModulesIntro(v-if='view === "intro"')
         ModulesOutro(v-if='view === "outro"')
         span.flex.flex-col(v-if='view !== "outro"' :class="{'shrink': this.trans === false}")
             p.text-4xl.mb-6 Let's pick a customer.
-            button.primary(@click="handleView") Spin it
+            button.primary(@click="handleView" v-if="reduceAnimations") Pick it
+            button.primary(@click="handleView" v-else) Spin it
     section(v-if='view === "game"')
         ModulesQuestion(v-if='charactersSet')
         ModulesCharacters
@@ -18,7 +20,7 @@ import { animations } from "../assets/gsap";
 
 export default {
   mixins: [animations],
-  computed: { ...mapGetters({}), ...mapState(["view", "character", "animate"]) },
+  computed: { ...mapGetters({}), ...mapState(["view", "character", "animate", "freeze", "reduceAnimations"]) },
   mounted() {
     this.$store.commit("setCharacters");
     this.$nextTick(() => {
@@ -33,7 +35,7 @@ export default {
   },
   methods: {
     handleView() {
-      this.$store.commit("handleView");
+      this.$store.commit("handleView") 
     },
   },
   watch: {

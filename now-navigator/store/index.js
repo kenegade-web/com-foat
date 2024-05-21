@@ -3,8 +3,6 @@ export const state = () => ({
     data,
     animate: '',
     view: 'intro',
-    howto: false,
-    modal: false,
     response: false,
     characterIndex: 1,
     characterBank: [],
@@ -13,19 +11,11 @@ export const state = () => ({
     correct: [],
     incorrect: [],
     win: false,
-    mid: false,
     end: false,
     freeze: false,
     started: false,
-    timerGo: false,
-    formResponse: '',
     restart: false,
-    showForm: true,
-    time: '',
-    timeRaw: '',
-    timeRestart: false,
-    leaderboard: [],
-    boardScroll: false,
+    reduceAnimations: false, 
     gaData: {
         event: 'QuestionAnswered',
         category: 'Version 1',
@@ -100,6 +90,9 @@ export const mutations = {
     },
     handleAnimate(state, val) {
         state.animate = val
+    },
+    handleAccessibility(state, val) {
+         state.reduceAnimations = val
     },
     handleEnd(state) {
         state.view = 'outro'
@@ -182,7 +175,6 @@ export const mutations = {
     GA_DATAHANDLE(state, payload) {
         state.gaData.category = payload.category
         state.gaData.question = payload.question
-        state.gaData.choice = payload.choice
         state.gaData.choice = payload.choice
         window.dataLayer.push(state.gaData)
             // console.log(state.gaData.event)
