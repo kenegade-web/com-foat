@@ -119,7 +119,7 @@
           }
         },
         startGame(){
-            xurealEX.gameEventStart();
+            // xurealEX.gameEventStart();
             this.$refs.board.generate();
             this.gameTimer = setInterval(this.updateGame, 1000);
         },
@@ -182,7 +182,7 @@
                     this.calculateResults();
                     this.pushGa();
                     this.$refs.results.isHidden = false;
-                    xurealEX.gameEventOver(this.achievement, this.numCorrect, 21);
+                    // xurealEX.gameEventOver(this.achievement, this.numCorrect, 21);
 
                     break;
 

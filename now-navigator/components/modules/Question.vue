@@ -16,6 +16,7 @@ include ../../assets/pug/jill_head
         button.mt-4(@click="handleQuestionStage('discovery')").sm Got it
     
     section.discovery.flex.flex-col(v-if='discoveryStage')
+        //- ModulesPopover(:currentDiscoveryIndex="currentDiscoveryIndex" :currentDiscovery="this.currentDiscovery" v-if="discoveryClicked")
         div(v-if="discoveryClicked" class="pop-over" :class="{'bottom-arrow-right first' : currentDiscoveryIndex == 1, 'bottom-arrow-left second' : currentDiscoveryIndex == 2 && !this.isPortrait, 'top-arrow-left second' : currentDiscoveryIndex == 2 && isPortrait, 'top-arrow-right third' : currentDiscoveryIndex == 3, 'top-arrow-left fourth' : currentDiscoveryIndex == 4, 'top-arrow-right fifth' : currentDiscoveryIndex == 5 }")
             button.discovery.closer(@click="toggleDiscovery") X
             p.text-2xl(v-html="this.currentDiscovery")
@@ -95,6 +96,10 @@ export default {
             this.discoveryClicked = false
         },
         handleAnswer(event) {
+            const isCorrect = +event.target.dataset.option === this.data.correct
+            this.$store.commit('handleAnswer', isCorrect)
+            event.currentTarget.classList.add(isCorrect ? 'correct' : 'incorrect')
+            this.isCorrect = isCorrect
             +event.target.dataset.option === this.data.correct
                 ? (this.$store.commit('handleAnswer', true),
                     event.currentTarget.classList.add('correct'),
@@ -109,7 +114,7 @@ export default {
                     choice: event.target.dataset.choice,
                     category: 'Now Navigator | ' + this.data.name,
                 }
-                )
+            )
         },
         handleNext() {
             this.handleQuestionStage('setup')

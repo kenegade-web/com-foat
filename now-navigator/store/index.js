@@ -8,6 +8,7 @@ export const state = () => ({
     characterBank: [],
     selectedCharacter: 'none',
     selectedCharacterName: '',
+    discoveryClicked: false,
     correct: [],
     incorrect: [],
     win: false,
@@ -72,12 +73,7 @@ export const mutations = {
             ////////    
                 break
             case 'game':
-                state.end ?  (
-                    // this.commit('handleAnimate', 'ender'),
-                    // setTimeout(() => {
-                        this.commit('handleEnd')
-                    // }, 2000)
-                ) : (this.commit('setNextCharacter'), state.view ='trans') 
+                state.end ?  ( this.commit('handleEnd') ) : (this.commit('setNextCharacter'), state.view ='trans') 
                 break
             case 'outro':
                 this.commit('handleAnimate', 'restart')
@@ -93,6 +89,56 @@ export const mutations = {
     },
     handleAccessibility(state, val) {
          state.reduceAnimations = val
+    },
+    setNextCharacter(state, val) {
+        state.characterIndex++
+        // state.characterIndex == state.characterBank.length ? state.end = true : null
+        this.commit('selectCharacter')
+    },
+    selectCharacter(state, val) {
+        state.selectedCharacter = state.characterBank[state.characterIndex - 1]
+    },
+    setCharacterName(state, val) {
+        val === 'reset' ? state.selectedCharacterName = val : state.selectedCharacterName = state.selectedCharacter.name
+    },
+    setCharacters(state) {
+        let getRandom = () => [...Array(5).keys()].map(i => i).sort(() => Math.random() - 0.5)
+        let random = getRandom()
+        random.forEach(i => state.characterBank.push(state.data.characters[i]))
+        //random.forEach(i => state.characterBank = [...state.characterBank, state.data.characters[i]])
+        this.commit('selectCharacter')
+      
+    },
+    handleDiscoveryClick() {
+        this.discoveryClicked = !this.discoveryClicked
+    },
+    setFreeze(state, val) {
+        state.freeze = val
+    },
+    handleFreeze(state, { val, time }) {
+        state.freeze = val
+        setTimeout(() => this.commit('setFreeze', !val), time)
+    },
+    handleAnswer(state, val) {
+        if (val) {
+            // correct
+            state.correct.push(state.selectedCharacterName)
+            state.gaData.value = 1
+            state.entry.score++
+        } else {
+            // incorrect
+            state.incorrect.push(state.selectedCharacterName)
+            state.gaData.value = 0
+        }
+        state.gaData.character = state.selectedCharacterName
+        state.characterIndex === state.characterBank.length && (state.end = true, this.commit('GA_RESULTSET'))
+    },
+    handleResponse(state, val) {
+        state.response = val
+    },
+    handleProgress(state) {
+        state.character++
+        state.response = false
     },
     handleEnd(state) {
         state.view = 'outro'
@@ -121,56 +167,6 @@ export const mutations = {
         state.restart = !state.restart
         this.commit('handleAnimate', 'resetBG' )
     },
-    setNextCharacter(state, val) {
-        state.characterIndex++
-        // state.characterIndex == state.characterBank.length ? state.end = true : null
-        this.commit('selectCharacter')
-    },
-    selectCharacter(state, val) {
-        state.selectedCharacter = state.characterBank[state.characterIndex - 1]
-    },
-    setCharacterName(state, val) {
-        val === 'reset' ? state.selectedCharacterName = val : state.selectedCharacterName = state.selectedCharacter.name
-    },
-    setCharacters(state) {
-        let getRandom = () => [...Array(5).keys()].map(i => i).sort(() => Math.random() - 0.5)
-        let random = getRandom()
-        random.forEach(i => state.characterBank = [...state.characterBank, state.data.characters[i]])
-        this.commit('selectCharacter')
-      
-    },
-    setEntryTime(state, payload) {
-        state.entry.time = payload.time
-        state.entry.timeRaw = payload.timeRaw
-    },
-    setFreeze(state, val) {
-        state.freeze = val
-    },
-    handleFreeze(state, { val, time }) {
-        state.freeze = val
-        setTimeout(() => this.commit('setFreeze', !val), time)
-    },
-    handleAnswer(state, val) {
-        if (val) {
-            // correct
-            state.correct = [...state.correct, state.selectedCharacterName]
-            state.gaData.value = 1
-            state.entry.score++
-        } else {
-            // incorrect
-            state.incorrect = [...state.incorrect, state.selectedCharacterName]
-            state.gaData.value = 0
-        }
-        state.gaData.character = state.selectedCharacterName
-        state.characterIndex === state.characterBank.length && (state.end = true, this.commit('GA_RESULTSET'))
-    },
-    handleResponse(state, val) {
-        state.response = val
-    },
-    handleProgress(state) {
-        state.character++
-        state.response = false
-    },
     //GOOGLE ANALYTICS STUFF
     GA_DATAHANDLE(state, payload) {
         state.gaData.category = payload.category
@@ -181,54 +177,10 @@ export const mutations = {
     },
     GA_RESULTSET(state) {
         state.gaResult.numCorrect = state.correct.length
-        state.correct.length > 2 ? state.gaResult.winLose = 1 : state.gaResult.winLose = 0
+        state.gaResult.winLose = state.correct.length > 2 ? 1 : 0
         this.commit('GA_STARTENDDATAPUSH', 'end')
     },
     GA_STARTENDDATAPUSH(state, val) {
         val == 'start' ? window.dataLayer.push(state.gaStart) : window.dataLayer.push(state.gaResult)
-        console.log(val === 'end' && state.gaResult)
-    },
-    ///API CALLS & FORM STUFF
-    setLeaderboard(state, payload) {
-        state.leaderboard = payload
-    },
-    startBoardScroll(state) {
-        state.boardScroll = true
-    },
-    setUser(state, payload) {
-        state.entry.display_name = payload.display_name
-        state.entry.email = payload.email
-        state.entry.ntid = payload.ntid
-        state.showForm = false
-    },
-    handleForm(state, payload) {
-        state.entry.display_name = payload.display_name
-        state.entry.email = payload.email
-    },
-    handleFormResponse(state, val) {
-        val === 'success' ?
-            state.formResponse = state.data.form.formResponse :
-            state.formResponse = 'Something went wrong.<br>Please try again.'
-    }
-
-
-}
-export const actions = {
-    getLeaderboard({ commit, state }) {
-        this.$axios.get(state.axiosLink + '/event-leaderboard/' + state.entry.event_id)
-            .then(res => {
-                commit('setLeaderboard', res.data)
-            }).catch(err => console.log(err))
-    },
-    postScore({ commit, state }, payload) {
-        this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
-            .then((response) => {
-                this.$axios.post(state.axiosLink + '/event-leaderboard/' + state.entry.event_id, payload)
-                    .then(res => {
-                        commit('setLeaderboard', res.data)
-                    }).catch(err => {
-                        console.log(err)
-                    })
-            })
     },
 }

@@ -21,7 +21,8 @@ export default {
     }
   },
   mounted(){
-    this.dataBank = this.questionData
+    // this.dataBank = this.questionData
+    this.intersection(this.array1, this.array2)
 
     if(this.questionData[0].questionBank){
       this.payload.questionData = this.questionData[0].questionBank
@@ -31,13 +32,14 @@ export default {
       this.payload.questionData = this.questionData[1].questionBank
     }
     this.$store.dispatch('game/getQuestions', this.payload)
-   
   },
   data(){
     return{
         miles:0,
         payload:{},
-        dataBank:Object
+      dataBank: Object,
+      array1: [1, 3, 2],
+      array2: [3, 4, 2]
     }
   },
     computed:{
@@ -47,7 +49,22 @@ export default {
 
     },
     methods:{
-      
+      intersection(arrayA, arrayB) {
+        let intersect = Object.keys(arrayA).filter(x => arrayB.includes(x))
+        console.log('monkeys')
+        console.table(intersect)
+      },
+      isArrayEqual(arrayA, arrayB) {
+
+      },
+      assertEqual(actual, expected) {
+        if (isArrayEqual(actual, expected)) {
+          console.log("Success!");
+        } else {
+          console.error("Oh no!", actual, "!==", expected);
+        }
+      }
+
     }
 }
 </script>
