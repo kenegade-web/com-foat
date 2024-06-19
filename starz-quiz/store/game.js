@@ -97,7 +97,7 @@ export const mutations = {
     GAME_START(state, commit) {
         state.playing = true
         this.dispatch('game/changeGameState', 'game')
-        xurealEX.gameEventStart()
+        // xurealEX.gameEventStart()
     },
 
     GAME_END(state) {
@@ -113,7 +113,7 @@ export const mutations = {
             value: 1
         }
         this.dispatch('game/googlePush')
-        xurealEX.gameEventOver(100, 7, 7)
+        // xurealEX.gameEventOver(100, 7, 7)
     },
     GAME_RESET(state) {
         state.currentQuestion = 0
