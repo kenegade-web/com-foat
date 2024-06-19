@@ -21,10 +21,10 @@ export default {
             { name: 'format-detection', content: 'telephone=no' },
         ],
         link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
-        script: [{
-            src: "https://elevuxdev.com/xureal-scripts/xureal-ext.js",
-            defer: true
-        }]
+        // script: [{
+        //     src: "https://elevuxdev.com/xureal-scripts/xureal-ext.js",
+        //     defer: true
+        // }]
     },
 
     // Global CSS: https://go.nuxtjs.dev/config-css
