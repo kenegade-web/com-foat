@@ -3,8 +3,8 @@
           <div class="pb-12 h-full flex my-auto mx-auto  bg-cover bg-bottom" style="">
             <div class="my-auto mx-10 h-screen lg:mx-auto w-11/12 max-w-6xl action-area" style="max-height: 620px; max-width: 1100px;">
               <ScreensIntroScreen ref="intro"></ScreensIntroScreen>
-              <ScreensBoardScreen ref="board"></ScreensBoardScreen> 
-              <ScreensResultsScreen ref="results"></ScreensResultsScreen> 
+              <ScreensBoardScreen ref="board"></ScreensBoardScreen>
+              <ScreensResultsScreen ref="results"></ScreensResultsScreen>
             </div>
           </div>
             <UiAudioModule/>
@@ -116,19 +116,19 @@
           }
         },
         startGame(){
-            xurealEX.gameEventStart();
+            // xurealEX.gameEventStart();
             this.$refs.board.generate();
             this.gameTimer = setInterval(this.updateGame, 1000);
         },
         updateGame(){
             //HANDLE LOOPING AND CONSTANT GAME ACTIVITY HERE
             switch(this.gameState){
-                
+
                 case 'board':
                 case 'reset':
                     if(!this.timerPaused && this.globalTimer > 0 && this.questionsAnswered < 20){
-                        this.globalTimer--; 
-                        this.$refs.board.$refs.hud.currentTime = this.globalTimer;                        
+                        this.globalTimer--;
+                        this.$refs.board.$refs.hud.currentTime = this.globalTimer;
                         console.log('Current Time: ' + this.globalTimer);
                     } else if(this.globalTimer<1 ) {
                         this.changeState('timesUp');
@@ -179,7 +179,7 @@
                     this.calculateResults();
                     this.pushGa();
                     this.$refs.results.isHidden = false;
-                    xurealEX.gameEventOver(this.achievement, this.numCorrect, 21);
+                    // xurealEX.gameEventOver(this.achievement, this.numCorrect, 21);
                     // this.$refs.reportingComponent.total.score = this.finalPoints;
                     // this.$refs.reportingComponent.total.result = this.result;
                     // this.$refs.reportingComponent.total.achievement = this.achievement;
@@ -214,9 +214,9 @@
                     //}
 
                     break;
-              
+
             }
-            
+
         },
         scoreUpdate(value){
           if(Math.round(this.totalPoints+value)<0){
@@ -266,7 +266,7 @@
               this.calculateAchievement(this.totalPoints);
         },
         calculateAchievement(y){
-        
+
           let x = parseInt(y);
           console.log("X:"+x);
 
@@ -295,36 +295,36 @@
               this.anchor=336;
           }
            else if(x<=504){
-              
+
               this.factor =0.292207792
               this.catchup = 196.3636364
               this.anchor=420;
           }
            else if(x<=588){
-              
+
               this.factor =0.233766234
               this.catchup = 220.9090909
               this.anchor=504;
-          }           
+          }
           else if(x<=672){
-              
+
               this.factor =0.175324675
               this.catchup = 240.5454545
               this.anchor=588;
           }
           else if(x<= 756){
-             
+
               this.factor =0.116883117
               this.catchup = 255.2727273
               this.anchor=672;
-          }          
+          }
           else if(x<= 840){
-             
+
               this.factor =0.058441558
               this.catchup = 265.0909091
               this.anchor=756;
           }  else{
-             
+
               this.factor =0.025441558
               this.catchup = 280.0909091
               this.anchor=841;
