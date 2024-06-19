@@ -127,7 +127,7 @@ export const mutations = {
                 state.view = 'howto'
                 break
             case 'next-select':
-                xurealEX.gameEventStart()
+                // xurealEX.gameEventStart()
                 state.view = 'select'
                 state.showResponse = false
                 state.currentLevel = 0
@@ -143,7 +143,7 @@ export const mutations = {
                 state.view = 'select'
                 state.showResponse = false
                 state.showResult = true
-                xurealEX.gameEventOver(state.currentScore, state.correctQuestions, 15);
+                // xurealEX.gameEventOver(state.currentScore, state.correctQuestions, 15);
                 break
             case 'category-1':
                 state.view = 'question'
@@ -214,7 +214,7 @@ export const mutations = {
     },
     DATAPUSH(state) {
         window.dataLayer.push(state.gaData)
-        xurealEX.gameEventQuestion(state.gaData.question, state.gaData.choice, state.gaData.textvalue);
+        // xurealEX.gameEventQuestion(state.gaData.question, state.gaData.choice, state.gaData.textvalue);
     }
 }
 
