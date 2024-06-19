@@ -110,7 +110,7 @@ export default {
         },
     },
     router: {
-        base: process.env.NODE_ENV === 'production' ? '/history-game/apr/game' : '/',
+        base: process.env.NODE_ENV === 'production' ? '/history-game/game' : '/',
     },
     generate: {
         dir: 'game',
