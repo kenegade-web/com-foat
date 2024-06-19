@@ -93,7 +93,7 @@ export default {
       this.isGame = false
       this.$nextTick(() => {
         this.$refs.introOutro.stage = 3
-        xurealEX.gameEventOver(this.score);
+        // xurealEX.gameEventOver(this.score);
       })
     },
     showSlides(n) {

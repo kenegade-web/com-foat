@@ -26,7 +26,7 @@ export default {
 
     this.$nextTick(() => {
       this.gameInstance = game.launch(this.containerId);
-        xurealEX.gameEventStart();
+        //xurealEX.gameEventStart();
         console.log('round:' + roundParam)
         this.round = roundParam !== null ? parseInt(roundParam) : 1
     });

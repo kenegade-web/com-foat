@@ -23,10 +23,12 @@ export default {
         script: [{
             src: 'js/eventpolyfill.js',
             defer: true,
-        }, {
-            src: 'https://elevuxdev.com/xureal-scripts/xureal-ext.js',
-            defer: true,
-        }]
+        },
+          // {
+          //   src: 'https://elevuxdev.com/xureal-scripts/xureal-ext.js',
+          //   defer: true,
+          // }
+        ]
     },
 
     // Global CSS: https://go.nuxtjs.dev/config-css
