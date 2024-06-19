@@ -41,7 +41,7 @@ export default {
                 : this.view === 'how-to'
                 ? this.handleView('next-categories')
                 : this.view === 'categories'
-                ? (this.handleView('next-questions'), xurealEX.gameEventStart())
+                ? (this.handleView('next-questions'))
                 : this.view === 'questions' && !this.showOptions && !this.showResponse
                 ? this.$store.commit('toggleOptions')
                 : this.view === 'questions' && this.showResponse && !this.gameOver
