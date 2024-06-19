@@ -200,8 +200,8 @@ export default {
 
           this.$refs.gameScreen.scramble()
           this.$refs.gameScreen.goTime()
-          xurealEX.gameEventStart();
-           
+          // xurealEX.gameEventStart();
+
           break
 
         case 'results':
@@ -209,7 +209,7 @@ export default {
           this.$refs.audio.playAudio('game-over')
           setTimeout(() => {
             thisObj.$refs.audio.playAudio('end')
-          }, .400); 
+          }, .400);
           this.pushGoogle()
           if (this.timeRemaining >= 30000) {
             this.timeRemaining = 30000
@@ -224,8 +224,8 @@ export default {
 
           console.log('bonus points: ' + this.bonusPoints)
           console.log('Times Up! Final Score: ' + this.points)
-          
-          xurealEX.gameEventOver(this.achievement, this.numCorrect, 20);
+
+          // xurealEX.gameEventOver(this.achievement, this.numCorrect, 20);
           this.$refs.resultsScreen.isActive = true // show game screen
           // this.$refs.reportingComponent.total.score = this.totalPoints
           // this.$refs.reportingComponent.total.result = this.result
