@@ -29,10 +29,10 @@ export default {
             },
         ],
         link: [{ rel: 'icon', type: 'image/x-icon', href: 'favicon.ico' }],
-        script: [{
-            src: 'https://elevuxdev.com/xureal-scripts/xureal-ext.js',
-            defer: true,
-        }, ],
+        // script: [{
+        //     src: 'https://elevuxdev.com/xureal-scripts/xureal-ext.js',
+        //     defer: true,
+        // }, ],
     },
     /*
      ** Global CSS
@@ -66,7 +66,7 @@ export default {
     /*
      ** Nuxt.js dev-modules
      */
-    buildModules: ['@sutura/nuxt-pixel-loader', '@nuxtjs/tailwindcss'],
+    buildModules: ['@nuxtjs/tailwindcss'],
     /*
      ** Nuxt.js modules
      */

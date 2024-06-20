@@ -2,7 +2,7 @@ importScripts('/your-wireless/game/_nuxt/workbox.4c4f5ca6.js')
 
 workbox.precaching.precacheAndRoute([
   {
-    "url": "/your-wireless/game/_nuxt/app.32ad043.js",
+    "url": "/your-wireless/game/_nuxt/app.2063b30.js",
     "revision": "84c8aa9f459d8673e0314f47397bbb47"
   },
   {
@@ -18,20 +18,20 @@ workbox.precaching.precacheAndRoute([
     "revision": "ad6d1be6c93598fd6a55b53449e0e130"
   },
   {
-    "url": "/your-wireless/game/_nuxt/index.c056d3b.js",
-    "revision": "b5166df05ce0d525e14a5f0ce7d112a9"
+    "url": "/your-wireless/game/_nuxt/index.7344330.js",
+    "revision": "6e39c576952e4840a30ceb531a4850d7"
   },
   {
-    "url": "/your-wireless/game/_nuxt/runtime.e9db643.js",
-    "revision": "e042bc343725ff3fa818eb9496cf2c5f"
-  },
-  {
-    "url": "/your-wireless/game/_nuxt/vendors~app.587fe1d.js",
-    "revision": "db75c4927bc68183457c47be02bb3fbd"
+    "url": "/your-wireless/game/_nuxt/runtime.47be228.js",
+    "revision": "6247e4da547d429b37a1334b1e9875ea"
   },
   {
     "url": "/your-wireless/game/_nuxt/vendors~app.c854c4e.css",
     "revision": "fab778e8e073446c09a55cd83c321167"
+  },
+  {
+    "url": "/your-wireless/game/_nuxt/vendors~app.d381306.js",
+    "revision": "d73509ec78472c20c003c72b566d9aae"
   }
 ], {
   "cacheId": "your-wireless",

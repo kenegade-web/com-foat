@@ -1,5 +1,5 @@
 {
-    "name": "trolls-trivia",
+    "name": "office-expert",
     "version": "1.0.0",
     "private": true,
     "scripts": {
@@ -23,7 +23,8 @@
         "express": "^4.17.1",
         "gsap": "^3.3.0",
         "nuxt": "^2.14.0",
-        "nuxt-password-protect": "^1.0.5"
+        "nuxt-password-protect": "^1.0.5",
+        "vue-server-renderer": "^2.6.11"
     },
     "devDependencies": {
         "@fullhuman/postcss-purgecss": "^1.3.0",

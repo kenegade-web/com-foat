@@ -5,11 +5,11 @@
             <div class="my-auto h-screen lg:mx-auto w-full" style="max-height: 600px; max-width: 1090px;">
               <ScreensIntroScreen class="lg:py-20" ref="intro"></ScreensIntroScreen>
               <ScreensInstructionsScreen class="lg:py-20" ref="instructions"></ScreensInstructionsScreen>
-              <ScreensGameScreen ref="game" @response="setGA"></ScreensGameScreen> 
-              <ScreensResultsScreen ref="results"></ScreensResultsScreen> 
+              <ScreensGameScreen ref="game" @response="setGA"></ScreensGameScreen>
+              <ScreensResultsScreen ref="results"></ScreensResultsScreen>
             </div>
           </div>
-          <UiAudioModule ref="audioModule"/>  
+          <UiAudioModule ref="audioModule"/>
           <!-- <img class="absolute top-0 z-20" style="max-width: 90px;" src="/imgs/utility/corner-cut.png"> -->
   </section>
 
@@ -128,11 +128,11 @@
                     break;
 
                 case "game":
-                    xurealEX.gameEventStart();
+                    // xurealEX.gameEventStart();
                     this.$refs.game.isHidden = false;
                     this.$refs.game.gameHidden = false;
                     this.$refs.game.initialize();
-   
+
                     this.$refs.results.isHidden = true;
                     this.$refs.intro.isHidden = true;
                     this.$refs.instructions.isHidden = true;
@@ -141,7 +141,7 @@
 
                 case 'results':
                     this.pushGa();
-                    xurealEX.gameEventOver(this.points, this.numCorrect, this.questionsAnswered);
+                    // xurealEX.gameEventOver(this.points, this.numCorrect, this.questionsAnswered);
                     this.$refs.game.isHidden = true;
                     this.$refs.intro.isHidden = true;
                     this.$refs.instructions.isHidden = true;
@@ -153,9 +153,9 @@
                     this.resetAll();
                     this.changeState("game")
                     break;
-              
+
             }
-            
+
         },
         scoreUpdate(value){
           if(Math.round(this.totalPoints+value)<0){
@@ -183,7 +183,7 @@
           //this.$refs.game.resetTiles();
         },
 
-        
+
     }
 
   }

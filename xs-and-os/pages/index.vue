@@ -9,7 +9,7 @@
             $store.commit('game/setState', 'board'), $refs.board.shuffleCards(), $store.dispatch('audio/handleAudio',{mode:'play', audioId:'music'})
           "
         >
-          Launch X's and O's 
+          Launch X's and O's
         </UiButton>
       </div>
     </div>
@@ -35,10 +35,10 @@
       <UiBoard
         ref="board"
         :class="[
-          currentState !== 'board' 
-          && currentState !== 'computer' 
-          && currentState !== 'bonus' 
-          && currentState !== 'bonusQuestion' 
+          currentState !== 'board'
+          && currentState !== 'computer'
+          && currentState !== 'bonus'
+          && currentState !== 'bonusQuestion'
           && 'hidden',
           'w-2/3 max-w-xl',
         ]"
@@ -120,7 +120,7 @@ export default {
             self.$store.commit('game/setGameState', 'choose')
             self.checkBoard('incorrect')
           }, 5000)
-        } 
+        }
       }
       if(newState === 'bonus'){
         const bonusCopy = '<strong class="font-bold text-1xl">Now, get ready for the bonus round! <br/> <br/> </strong>In the bonus round you can wager up to ' + this.score+' miles. But remember, if you get the question wrong, you lose all the miles you wagered. Good luck!'
@@ -139,7 +139,7 @@ export default {
       }
       if(newState === 'gameover'){
         this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'endGame'})
-        xurealEX.gameEventOver(this.score, this.moveCount);
+        // xurealEX.gameEventOver(this.score, this.moveCount);
         this.pushGA()
       }
       if(newState === 'reset'){
@@ -153,7 +153,7 @@ export default {
           self.$store.commit('board/resetCards')
           self.$store.commit('board/resetBoardState')
         }, 100);
-        xurealEX.gameEventStart()
+        // xurealEX.gameEventStart()
           //this.$store.commit('board/setGameState', 'choose')
       }
     },
@@ -163,7 +163,7 @@ export default {
       this.winCount = 0
     },
     startGame(){
-            xurealEX.gameEventStart();
+            // xurealEX.gameEventStart();
     },
     pushGA(){
           let results ={
@@ -237,7 +237,7 @@ export default {
                       }
                       if(this.winCount == 3){
                         this.$store.commit('game/setWinner', turnVariable)
-                        
+
                         console.log('winner')
                           break;
                       }
