@@ -51,7 +51,7 @@ export const state = () => ({
 export const mutations = {
     FRAME_NEXT(state, commit) {
         state.introOutroStage++
-            state.introOutroStage == 4 ? (this.dispatch('game/changeGameState', 'game'), setTimeout(() => { commit('FRAME_NEXT'), xurealEX.gameEventStart() })) : null
+            state.introOutroStage == 4 ? (this.dispatch('game/changeGameState', 'game'), setTimeout(() => { commit('FRAME_NEXT') })) : null
         state.introOutroStage == 6 ? this.dispatch('game/resetGame') : null
     },
     GAME_START(state, commit) {
@@ -73,7 +73,7 @@ export const mutations = {
     },
     GAME_END(state) {
         this.dispatch('game/changeGameState', 'outro')
-        xurealEX.gameEventOver(state.score.total, state.round, 3);
+        // xurealEX.gameEventOver(state.score.total, state.round, 3);
         state.timeLeftRound = state.timeLeft
         state.roundSuccess = state.timeLeftRound > 0 ? true : false
     },

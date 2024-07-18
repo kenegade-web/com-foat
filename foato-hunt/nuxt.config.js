@@ -3,7 +3,6 @@ require('dotenv').config()
 
 const pkg = require('./package')
 const path = require('path')
-const PurgecssPlugin = require('purgecss-webpack-plugin')
 const glob = require('glob-all')
     // const { static } = require('express')
 
