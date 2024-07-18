@@ -17,6 +17,9 @@ export const state = () => ({
     //rows: [[1,5,9], [3,5,7]],
     throws: 3,
     bonus: 0,
+    timeBonus: 10,
+    timerInterval: null,
+    gameStop: true,
     win: false,
     video: 1,
     vidProgress: 0,
@@ -225,7 +228,21 @@ export const mutations = {
         state.freeze = val
         setTimeout(() => this.commit('setFreeze', !val), time)
     },
-
+    handleGameStop(state, val) {
+        state.gameStop = val       
+    },
+    setTimer(state) {
+        state.timeBonus--
+        if(state.timeBonus > 0 || !state.gameStop) {
+            this.commit('handleTimerInterval')
+        }
+        // console.log(state.timeBonus)
+    },
+    handleTimerInterval(state) {
+        if(state.timeBonus > 0 || !state.gameStop) {
+            clearInterval(state.timerInterval)
+        }
+    },
     setScore(state, val) {
         state.score += val
     },
@@ -263,6 +280,9 @@ export const mutations = {
     setBonus(state, val) {
         state.currentBoard = val
     },
+    setTimeBonus(state, val) {
+        state.timeBonus = val
+    },
 
     setAnimate(state, val) {
         state.animate = val
@@ -282,6 +302,17 @@ export const mutations = {
 
 }
 export const actions = {
+    goTimer({ commit }) {
+        const handleTimer = ()=>{
+            commit('setTimer')
+        }
+        const interval = setInterval(() => {
+            // console.log(st.timeBonus)
+            handleTimer()
+            // (state.timeBonus && !state.gameStop) > 0 ? state.timeBonus-- : clearInterval(state.timerInterval)
+        }, 1000);
+        commit('handleTimerInterval', interval)
+    },
     getLeaderboard({ commit, state }, payload) {
         this.$axios.get(state.axiosLink + '/biggame-leaderboard', payload)
             .then(res => {

@@ -1,11 +1,11 @@
 <template lang='pug'>
 .top-module
     .timer(v-if='view === "parttwo" && !summary')
-        .bonus-wrap(style="position: relative")
-            .score-wrap(style="height: 100px; width: 100px; background: red; border: 4px white solid; border-radius: 100px; display: flex; align-items: center; justify-content: center;")
-                span#bonusScore(style="font-size: 2em; color: white; margin-top: -6px;") 10
-            .timer-wrap(style="width: 350px; height: 35px; background: yellow; position: absolute; top: 45%; left: 20%; border-radius: 10px; border: white 4px solid; z-index: -1; display: flex; overflow: hidden;")
-                span#timer-bar(style="height: 99%; width: 100%; background:  blue; margin-top: 0%;")
+        .bonus-wrap
+            //- .score-wrap
+            //-     span#bonusScore 10
+            .timer-wrap
+                span#timer-bar
     .score.top(v-if='score > 0 && !halftime || view === "parttwo" && !halftime')
         p {{ score }} 
         .throws(v-if='view === "parttwo" && !summary')
@@ -59,6 +59,39 @@ export default {
             width: 100%
             max-width: 560px
             margin-top: -10px
+    .bonus-wrap
+        position: relative
+        .score-wrap
+            height: 100px
+            width: 100px
+            background: red
+            border: 4px white solid
+            border-radius: 100px
+            display: flex
+            align-items: center
+            justify-content: center
+            span#bonusScore
+                font-size: 2em
+                color: white
+                margin-top: -6px
+        .timer-wrap
+            width: 250px
+            height: 35px
+            background: yellow
+            position: absolute
+            top: 45%
+            left: 80%
+            border-radius: 10px
+            border: white 4px solid
+            z-index: -1
+            display: flex
+            overflow: hidden
+            span#timer-bar
+                display: inline-block
+                height: 99%
+                width: 100%
+                background: blue
+                margin-top: 0%
     .score
         position: absolute
         display: flex

@@ -14,12 +14,13 @@
     justify-content: center
     align-items: flex-start
     width: 100%
-    height: 150%
-    top: -60%
+    height: 100%
+    top: -30%
     z-index: 999
     .aim, .meters
-        scale: 0.9 !important
-    .meters
-        display: none
+        scale: 1 !important
+      
+    // .meters
+    //     display: none
 
 </style>
