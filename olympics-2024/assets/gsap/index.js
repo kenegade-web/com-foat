@@ -141,7 +141,7 @@ export const animations = {
             gsap.set('#keeper', { y: "+=10" })
             gsap.set(all, { y: '-100vh', opacity: 0 })
             gsap.set('#ball, .meters, .aim-module', { opacity: 0 }),
-            gsap.set('.aim, .meters', { scale: 0.9 })
+            // gsap.set('.aim, .meters', { scale: 0.9 })
             gsap.set('.meter:nth-child(3)', { drawSVG: '0% 0%' })
             gsap.set('.meter:nth-child(4)', { drawSVG: '0% 0%' })
 
@@ -218,14 +218,12 @@ export const animations = {
                 edgeResistance: 0.65,
                 bounds: bounds,
                 onDrag() {
-                    aim = { x: (this.x *= -1) * 2, y: (this.y *= -1) * 5.5 }
-                    console.table(aim)
-                    // rotate 
+                    aim = { x: (this.x *= -1), y: (this.y *= -1)}
+                        // rotate 
                     gsap.to('.meters', { rotation: aim.x / 9.333, ease: 'expo' })
-                    gsap.to('#ball', { rotateZ: aim.x / 9.333, rotation: this.x *= -1, ease: 'expo' })
-                    // draw path 
-                    let a = (this.y / 2 * -1) < 100 ? (this.y / 2 * -1) : 100
-                    gsap.to('.meter:nth-child(3)', { drawSVG: `${a}%` })
+                        // draw path 
+                    let a = this.y / 2 * -1
+                    gsap.to('.meter:nth-child(3)', { drawSVG: `${a * -1}%` })
                     gsap.to('.meter:nth-child(4)', { drawSVG: `${a}%` })
                 },
 
@@ -237,16 +235,15 @@ export const animations = {
                     gsap.to('.meter:nth-child(4)', { drawSVG: '0% 0%', duration: 0.5, ease: 'power4' })
                     const tl2 = gsap.timeline({
                             onUpdate: () => {
-                                gsap.to(ball, { delay: 1.75, x: 0, y: 0, rotateZ: 0, scale: .25, duration: 0 })
-                                gsap.to(ball, { delay: 2.25, x: 0, y: 0, scale: .5, opacity: 1, duration: 0.25 })
+                                gsap.to(ball, { delay: 1.75, x: 0, y: 0, rotateZ: 0, scale: 1, duration: 0 })
+                                gsap.to(ball, { delay: 2.25, x: 0, y: 0, scale: 1, opacity: 1, duration: 0.25 })
                                 checkHit()
                                 update()
                             }
                         })
                     // throw ball
-                    tl2.to(ball, {x: (aim.x+(aim.x/4)), y:-(goalBox.y-goalBox.height), scale: .15, duration: 0.5, ease: 'circ.out'})
-                       .to(ball, { scale: 0.465, duration: 1 }, '-=1')
-
+                    tl2.to(ball, {x: aim.x, y: -(goalBox.y+goalBox.height+200), scale:.5, duration: 0.5, ease: 'circ.out'})
+                       .to(ball, { scale: 0.65, duration: 1 }, '-=1')
 
                     function checkHit() {
                         // filter targets - set in rows

@@ -109,7 +109,6 @@ export default {
         justify-content: center
         width: 100%
         height: 100%
-        .targets
         #keeper
             // scale: 1
             height: 150px
@@ -119,7 +118,7 @@ export default {
             z-index: 2
             // position: fixed
             // left: 50%
-            
+
             // width: 355px
             // top: 50%
             // transform: translate(-50%, -10%)
@@ -127,7 +126,7 @@ export default {
         .goal-wrap
             position: fixed
             left: 50%
-            
+
             width: 355px
             top: 50%
             transform: translate(-50%, -10%)

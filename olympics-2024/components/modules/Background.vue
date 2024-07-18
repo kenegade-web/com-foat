@@ -1,4 +1,4 @@
-<template lang='pug'>
+<template lang="pug">
 .background-module
     .bg-game(v-if='view === "partone"  || view === "parttwo"|| view === "howto"' :class='`fade-enter football-${gamePart}`')
     .bg-main
@@ -10,10 +10,10 @@
 import { mapState, mapGetters } from 'vuex'
 import Player from '@vimeo/player'
 export default {
-    computed: { ...mapGetters({ videoId: 'videoId', data: 'introData' }), ...mapState(['view','gamePart', 'playVideo', 'question', 'video', 'watched']) },
+    computed: { ...mapGetters({ videoId: 'videoId', data: 'introData' }), ...mapState(['view', 'gamePart', 'playVideo', 'question', 'video', 'watched']) },
     data() {
         return {
-            player: Object
+            player: Object,
         }
     },
     mounted() {
@@ -34,7 +34,7 @@ export default {
                     this.$store.commit('handleVideo')
                 })
             }
-        }
+        },
     },
     methods: {
         setVideo(val) {
@@ -44,11 +44,11 @@ export default {
                 loop: false,
                 width: 'auto',
                 background: 1,
-                muted: 0
+                muted: 0,
             }
             const bg = document.querySelector(`.video.v${this.videoId}`)
             this.player = new Player(bg, options)
-            this.player.setCurrentTime(.5)
+            this.player.setCurrentTime(0.5)
             // this.player.setPlaybackRate('.5')
             this.player.getVideoId().then((id) => console.log(`player: ${id}`))
             this.player.pause()
@@ -69,15 +69,12 @@ export default {
                     }
                 })
             }
-
-
-
-        }
+        },
     },
 }
 </script>
 
-<style lang='sass' scoped>
+<style lang="sass" scoped>
 .background-module
     position: absolute
     width: 101%
@@ -114,8 +111,6 @@ export default {
         &.football-action
             opacity: 1
             background-image: url(~static/football-field.svg)
-        &.hidden
-            
     .video
         opacity: 0
         position: absolute
@@ -136,7 +131,6 @@ export default {
             background-repeat: no-repeat
             background-position: 50% 0
             background-color: #00070d
-
 </style>
 <style lang="sass">
 .background-module
