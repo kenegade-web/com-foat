@@ -1,22 +1,24 @@
 <template lang='pug'>
 .top-module
-    .timer(v-if='view === "parttwo" && !summary')
+    .timer(v-if='view === "soccer" && !summary')
         .bonus-wrap
-            //- .score-wrap
-            //-     span#bonusScore 10
+            .score-wrap
+                span#bonusScore {{ timeBonus }}
             .timer-wrap
-                span#timer-bar
-    .score.top(v-if='score > 0 && !halftime || view === "parttwo" && !halftime')
+                span Time Bonus
+                .timer-bar-wrap
+                    span#timer-bar
+    .score.top(v-if='score > 0 && view === "soccer"')
         p {{ score }} 
-        .throws(v-if='view === "parttwo" && !summary')
-            img.throw(v-for='icon in throws' src='fb-icon.svg')
+        .throws(v-if='view === "soccer" && !summary')
+            img.throw(v-for='icon in throws' src='soccer-icon.svg')
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters({}), ...mapState(['view', 'targets', 'score', 'throws', 'currentScore', 'currentBoard', 'summary', 'halftime']),
+        ...mapGetters({}), ...mapState(['view', 'targets', 'score', 'throws', 'currentScore', 'currentBoard', 'summary', 'timeBonus']),
         link() { return 'https://renegadecommunications.com?utm_source=snowball-fight&utm_medium=game&utm_campaign=biggame' }
     },
     watch: {
@@ -43,8 +45,9 @@ export default {
 .top-module
     position: absolute
     display: flex
-    justify-content: center
+    justify-content: space-between
     width: 100%
+    padding: 2rem
     top: 4px
     text-align: left
     z-index: 1
@@ -75,25 +78,36 @@ export default {
                 color: white
                 margin-top: -6px
         .timer-wrap
-            width: 250px
-            height: 35px
-            background: yellow
             position: absolute
-            top: 45%
-            left: 80%
-            border-radius: 10px
-            border: white 4px solid
-            z-index: -1
+            top: 1rem
+            left: 5rem
             display: flex
-            overflow: hidden
-            span#timer-bar
+            flex-direction: column
+            &>span
+                margin-left: 1.5rem
                 display: inline-block
-                height: 99%
-                width: 100%
-                background: blue
-                margin-top: 0%
+
+                color: white
+            .timer-label
+                font-size: 1.2em
+                color: white
+            .timer-bar-wrap
+                width: 250px
+                height: 35px
+                background: yellow
+                border-radius: 10px
+                border: white 4px solid
+                z-index: -1
+                display: flex
+                overflow: hidden
+                span#timer-bar
+                    display: inline-block
+                    height: 99%
+                    width: 100%
+                    background: blue
+                    margin-top: 0%
     .score
-        position: absolute
+        // position: absolute
         display: flex
         flex-flow: column
         justify-content: center
@@ -129,7 +143,7 @@ export default {
             .throw
                 width: 32px
                 position: relative
-                margin: 0.35rem
+                // margin: 0.35rem
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .top-module
         img.top

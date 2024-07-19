@@ -2,7 +2,6 @@
 .aim-module
     include ../../assets/pug/index
     +aim
-    //- +soccerball
 
 </template>
 
@@ -21,5 +20,5 @@
     //     scale: 1 !important
 
     .meters
-        display: none
+        // display: none
 </style>

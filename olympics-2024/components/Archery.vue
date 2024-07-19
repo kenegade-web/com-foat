@@ -12,10 +12,8 @@ include ../assets/pug/index
             h1(v-html='title') {{  title }}
         section
             p(v-html='scoreUpdate')
-        footer.halftime(v-if='question === 3')
-            button(@click='handleView("halftime")').primary Watch Halftime Show
-            button(@click='handleView').secondary Skip Halftime Show
-        footer(v-else-if='question === 5')
+        
+        footer(v-if='question === 5')
             button(@click='handleView').primary Postgame Wrap-Up
         footer(v-else)
             button(@click='handleView').primary Start The {{ quarters }} Quarter
@@ -30,9 +28,12 @@ include ../assets/pug/index
 
 <script>
 import { mapState } from 'vuex'
+import { soccerGame } from '../assets/gsap/soccer'
 export default {
+    mixins: [soccerGame],
     mounted() {
-        this.$store.commit('setAnimate', 'bgIn')
+    this.$store.commit('setAnimate', 'bgIn')
+       this.setBoard()// temp
     },
     updated() {
         if (this.halftime) {
@@ -56,7 +57,7 @@ export default {
             return this.question === 1 ? '<span class="salt">1</span>st' : this.question === 2 ? '2nd' : this.question === 3 ? '3rd' : '4th'
         },
         title() {
-            return this.roundScore >= 45 ? 'Touchdown!' : this.roundScore >= 8 ? '<span class="salt">1</span>st Down!' : 'Fumble!'
+            return this.roundScore >= 45 ? 'Nice work!' : this.roundScore >= 8 ? '<span class="salt">1</span>st Down!' : 'Fumble!'
         },
         scoreUpdate() {
             if (this.summary) {

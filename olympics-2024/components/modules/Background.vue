@@ -1,6 +1,6 @@
 <template lang="pug">
 .background-module
-    .bg-game(v-if='view === "partone"  || view === "parttwo"|| view === "howto"' :class='`fade-enter football-${gamePart}`')
+    .bg-game(v-if='view === "partone"  || view === "soccer"|| view === "howto"' :class='`fade-enter ${view}-${gamePart}`')
     .bg-main
     .video(:class='`v${videoId}`' :key='videoId')
 
@@ -105,10 +105,10 @@ export default {
     .bg-game
         opacity: 0
         z-index: 3
-        &.football-trivia
+        &.soccer-trivia
             opacity: 1
             background-image: url(~static/football-stadium.jpg)
-        &.football-action
+        &.soccer-action
             opacity: 1
             background-image: url(~static/football-field.svg)
     .video

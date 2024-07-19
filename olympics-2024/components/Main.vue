@@ -9,11 +9,12 @@
         Form(v-if='view === "form" && !showLeaderboard')
         Intro(v-if='view === "intro" && !showLeaderboard')
         PartOne(v-if='view === "partone"')
-        PartTwo(v-if='view === "parttwo"')
+        Soccer(v-if='view === "soccer"')
+        Archery(v-if='view === "archery"')
         HowTo(v-if='view === "howto"')
         Outro(v-if='view === "outro"')
     footer
-        ModulesAim(v-if='view === "parttwo"')
+        ModulesAim(v-if='view === "soccer"')
     ModulesBackground
 </template>
 
@@ -25,7 +26,7 @@ export default {
     mixins: [animations],
     computed: { ...mapGetters({}), ...mapState(['view', 'current', 'animate', 'response', 'freeze', 'showLeaderboard']) },
     mounted() {
-        this.setBoard() // temp
+        // this.setBoard() // temp
         this.$store.commit('setQuestions')
     },
     watch: {

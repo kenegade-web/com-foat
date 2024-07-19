@@ -2,7 +2,7 @@ import data from '@/content/index.yml'
 
 export const state = () => ({
     data,
-    view: 'parttwo',
+    view: 'soccer',
     intro: false,
     response: false,
     howto: false,
@@ -15,7 +15,7 @@ export const state = () => ({
     correct: 0,
     rows: [[3,5,7],[1,5,9]],
     //rows: [[1,5,9], [3,5,7]],
-    throws: 3,
+    throws: 5,
     bonus: 0,
     timeBonus: 10,
     timerInterval: null,
@@ -75,7 +75,7 @@ export const mutations = {
                 }
                 break;
             case 'howto':
-                state.view = state.howto ? 'parttwo' : 'partone';
+                state.view = state.howto ? 'soccer' : 'archery';
                 state.gamePart = state.howto ? 'action' : 'trivia';
                 if (state.howto) {
                     state.howto = false;
@@ -86,12 +86,12 @@ export const mutations = {
                 if (state.howto) {
                     state.view = 'howto'
                 } else {
-                    state.view = 'parttwo',
+                    state.view = 'soccer',
                     state.response = false
                 }
                 state.summary = false
                 break
-            case 'parttwo':
+            case 'soccer':
                 state.animate = state.question === 5 ? 'outro' : 'halftime'
                 break
             case 'outro':
@@ -249,7 +249,7 @@ export const mutations = {
         console.log('cleared')
     },
     setScore(state, val) {
-        state.score += val
+        state.score += val += state.timeBonus
     },
 
     setCurrent(state, val) {
