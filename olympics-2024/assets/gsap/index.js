@@ -11,8 +11,8 @@ export const animations = {
     mounted() {
         this.setIntro()
         window.gsap = gsap
-        //window.goalBox = document.querySelector('.goal-wrap').getBoundingClientRect()
-        //window.ball =document.querySelector('#ball')
+        window.goalBox = document.querySelector('.goal-wrap').getBoundingClientRect()
+        window.ball =document.querySelector('#ball')
         // this.setBoard()
     },
 
@@ -175,10 +175,13 @@ export const animations = {
                     .to('.aim #ball #border', { stroke: this.firstTime ? '#FFD743' : 'rgba(0,0,0,.1)', duration: 0.25, repeat: 5, yoyo: true, ease: 'circ.inOut' }, '< +0.5')
             }
             //
-            setTimeout(() => (this.setAim(), this.startTimer()), 1000)
+            setTimeout(() => (this.setAim()), 1000)
 
+  
         },
         startTimer() {
+            console.log('start timer')
+            this.$store.commit('resetTimeBonus')
             this.$store.commit('handleGameStop', false)
             const timerBar = document.querySelector("#timer-bar")
             gsap.fromTo(timerBar, {width:'100%'}, { width: 0, duration: 10, ease: "none" })
@@ -186,6 +189,7 @@ export const animations = {
         },
 
         setAim() {
+            this.startTimer()
             const ball = document.querySelector("#ball")
             const hit = document.querySelector("#ball #hit")
             const bounds = document.querySelector("#bounds")
@@ -232,16 +236,17 @@ export const animations = {
                 onRelease() {
                     throws()
                     gameStop()
+                            
                     // reset draw path
                     gsap.to('.meter:nth-child(3)', { drawSVG: '0% 0%', duration: 0.5, ease: 'power4' })
                     gsap.to('.meter:nth-child(4)', { drawSVG: '0% 0%', duration: 0.5, ease: 'power4' })
                     const tl2 = gsap.timeline({
                             onUpdate: () => {
                                 gsap.to(ball, { delay: 1.75, x: 0, y: 0, rotateZ: 0, scale: .25, duration: 0 })
-                                gsap.to(ball, { delay: 2.25, x: 0, y: 0, scale: .5, opacity: 1, duration: 0.25 })
+                            gsap.to(ball, { delay: 2.25, x: 0, y: 0, scale: .5, opacity: 1, duration: 0.25, onComplete: () => { restartTimer(), console.log('complete') }  })
                                 checkHit()
                                 update()
-                            }
+                        }
                         })
                     // throw ball
                     tl2.to(ball, {x: (aim.x+(aim.x/4)), y:-(goalBox.y-goalBox.height), scale: .15, duration: 0.5, ease: 'circ.out'})
@@ -256,15 +261,15 @@ export const animations = {
                             // Keeper Got it
                             console.log('Keeper Got it')
                             // pause
-                                tl2.pause()
-                                gsap.killTweensOf('#keeper'),
-                                gsap.to('#keeper .outline', {fill: '#E13758', duration: 0.25, repeat: 5, yoyo: true, ease: 'sine.inOut' }),
-                                // play
-                                setTimeout(() => {
-                                    restartKeeper()
-                                    gsap.to(ball, { opacity: 0, duration: 0.25, ease: 'sine.out' })
-                                    restartTimer()
-                                }, 1500)
+                            tl2.pause()
+                            gsap.killTweensOf('#keeper'),
+                            gsap.to('#keeper .outline', {fill: '#E13758', duration: 0.25, repeat: 5, yoyo: true, ease: 'sine.inOut' }),
+                            // play
+                            
+                            setTimeout(() => {
+                                restartKeeper()
+                                gsap.to(ball, { opacity: 0, duration: 0.25, ease: 'sine.out' })
+                            }, 1500)
                             }
                             else if (Draggable.hitTest(hit, '#goalTarget', '10%')) {
                                 
@@ -276,7 +281,6 @@ export const animations = {
                                 gsap.to('#keeper .outline', {fill: '#E13758', duration: 0.25, repeat: 5, yoyo: true, ease: 'sine.inOut' }),
                                 // play
                                     setTimeout(() => {
-                                    restartTimer()
                                     restartKeeper()
                                     gsap.to(ball, {opacity: 0, duration: 0.25, ease: 'sine.out' })
                                 }, 1500)
@@ -285,7 +289,6 @@ export const animations = {
                             else {
                                 // miss
                             setTimeout(() => {
-                                    restartTimer()
                                     gsap.to(ball, {opacity: 0, duration: 0.25, ease: 'sine.out' })
                                 }, 1500)
                             }

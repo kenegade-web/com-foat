@@ -229,19 +229,24 @@ export const mutations = {
         setTimeout(() => this.commit('setFreeze', !val), time)
     },
     handleGameStop(state, val) {
+        console.log('handleGameStop!')
         state.gameStop = val       
+    },
+    resetTimeBonus(state) {
+        state.timeBonus = 10
     },
     setTimer(state) {
         state.timeBonus--
-        if(state.timeBonus > 0 || !state.gameStop) {
-            this.commit('handleTimerInterval')
-        }
-        // console.log(state.timeBonus)
+        console.log(state.timeBonus)
     },
-    handleTimerInterval(state) {
-        if(state.timeBonus > 0 || !state.gameStop) {
-            clearInterval(state.timerInterval)
-        }
+    handleTimerInterval(state, interval) {
+        state.timerInterval = interval
+        // state.timerInterval()
+    },
+    clearTimerInterval(state) {
+        clearInterval(state.timerInterval)
+        state.timerInterval = null
+        console.log('cleared')
     },
     setScore(state, val) {
         state.score += val
@@ -280,9 +285,6 @@ export const mutations = {
     setBonus(state, val) {
         state.currentBoard = val
     },
-    setTimeBonus(state, val) {
-        state.timeBonus = val
-    },
 
     setAnimate(state, val) {
         state.animate = val
@@ -302,14 +304,12 @@ export const mutations = {
 
 }
 export const actions = {
-    goTimer({ commit }) {
-        const handleTimer = ()=>{
-            commit('setTimer')
-        }
+    goTimer({ state, commit }) {
         const interval = setInterval(() => {
-            // console.log(st.timeBonus)
-            handleTimer()
-            // (state.timeBonus && !state.gameStop) > 0 ? state.timeBonus-- : clearInterval(state.timerInterval)
+            commit('setTimer')
+            if(state.timeBonus <= 0 || state.gameStop) {
+                this.commit('clearTimerInterval')
+            }
         }, 1000);
         commit('handleTimerInterval', interval)
     },
