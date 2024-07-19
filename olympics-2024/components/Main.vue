@@ -1,4 +1,4 @@
-<template lang='pug'>
+<template lang="pug">
 .main-screen(:class='[view, {freeze}]')
     include ../assets/pug/index
     header
@@ -106,13 +106,12 @@ export default {
         },
         response(val) {
             val === true && this.playResponse()
-        }
-    }
+        },
+    },
 }
-
 </script>
 
-<style lang='sass' scoped>
+<style lang="sass" scoped>
 .main-screen
     @include flex-center-absolute
     display: grid
@@ -121,6 +120,7 @@ export default {
     font-size: 150%
     font-weight: 600
     height: 100vh
+    background: $cb9-dark
     header, section, footer
         @include flex-center
         position: relative

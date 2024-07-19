@@ -1,4 +1,4 @@
-<template lang='pug'>
+<template lang="pug">
 .aim-module
     include ../../assets/pug/index
     +aim
@@ -6,7 +6,7 @@
 
 </template>
 
-<style lang='sass' scoped>
+<style lang="sass" scoped>
 .aim-module
     margin-top: 1rem
     position: absolute
@@ -17,10 +17,9 @@
     height: 100%
     top: -30%
     z-index: 999
-    .aim, .meters
-        scale: 1 !important
-      
-    // .meters
-    //     display: none
+    // .aim, .meters
+    //     scale: 1 !important
 
+    .meters
+        display: none
 </style>
