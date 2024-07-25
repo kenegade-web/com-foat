@@ -13,23 +13,22 @@
 $fb-primary: #1d552e
 $fb-secondary: #64BF13
 $fb-blue: #30588f
-$fb-blue: #30588f
-$fb-green: #88E143
+$fb-green: #12854b
 $fb-lightblue: #9DBFE2
 $fb-white: #f8fff8
 $fb-dark: #125135
-$fb-red: #E13758
 
 
 // colors
-$cb9-primary: #1a4ebc
-$cb9-secondary: #EEC140
-$cb9-tertiary: #D2E0FC
-$cb9-gray: #414141
-$cb9-black: #111326
-$cb9-white: #ffffff
-$cb9-dark: #173061
-$cb9-light: #1c54cb
+$cb-primary: #1a4ebc
+$cb-secondary: #EEC140
+$cb-tertiary: #D2E0FC
+$cb-gray: #414141
+$cb-black: #111326
+$cb-white: #ffffff
+$cb-dark: #173061
+$cb-light: #1c54cb
+$cb-red: #c51337
 // css variables
 :root
     --opacity: 0
@@ -85,68 +84,79 @@ body, html
 
 @keyframes correct
     0%
-        background: $cb9-white
-        border-color: darken($cb9-white, 5%)
+        background: $cb-white
+        border-color: darken($cb-white, 5%)
 
     50%
         background: $fb-green
         border-color: darken($fb-green, 5%)
+        color: $cb-white
 
     100%
-        background: $cb9-white
-        border-color: darken($cb9-white, 5%)
+        background: $cb-white
+        border-color: darken($fb-green, 5%)
+        color: $fb-green
 
 @keyframes incorrect
     0%
-        background: $cb9-white
-        border-color: darken($cb9-white, 5%)
+        background: $cb-white
+        border-color: darken($cb-primary, 5%)
 
     50%
-        background: $fb-red
-        border-color: darken($fb-red, 5%)
-        color: $cb9-white
+        background: $cb-red
+        border-color: darken($cb-red, 5%)
+        color: $cb-white
 
     100%
-        background: $cb9-white
-        border-color: darken($cb9-white, 5%)
+        background: $cb-white
+        border-color: darken($cb-red, 5%)
+        color: $cb-red
 // button
 button
     width: 100%
     max-width: 40%
     height: 70px
-    background: $cb9-white
+    background: $cb-white
     margin: 0.15rem
     padding: 0.85rem 0.25rem 0.65rem 0.25rem
-    border: 3px solid lighten($cb9-primary, 2.5%)
+    border: 3px solid lighten($cb-primary, 2.5%)
     // border-radius: 8px
     @include x-font
     font-size: 1.3rem
     letter-spacing: 1px
     line-height: 1.1
     text-transform: uppercase
-    color: $cb9-light
+    color: $cb-light
     transition: border 0.25s ease, background 0.25s ease
     appearance: none
     -webkit-tap-highlight-color: transparent
     cursor: pointer
     &:hover
-        border: 3px solid $cb9-light
+        border: 3px solid $cb-light
         background: white
     &.primary
-        background: $cb9-primary
-        border: 3px solid $cb9-primary
+        background: $cb-primary
+        border: 3px solid $cb-primary
         color: white
         &:hover
-            border: 3px solid $cb9-primary
-            background: $cb9-light
-    &.secondary
-        background: $cb9-light
-        border: 3px solid $cb9-primary
-        color: $cb9-white
+            border: 3px solid $cb-primary
+            background: $cb-light
+    &.red
+        background: $cb-red
+        border: 3px solid $cb-red
+        color: white
         &:hover
-            border: 3px solid $cb9-primary
-            color: $cb9-primary
-            background: $cb9-white
+            border: 3px solid $cb-red
+            background: $cb-white
+            color: $cb-red
+    &.secondary
+        background: $cb-light
+        border: 3px solid $cb-primary
+        color: $cb-white
+        &:hover
+            border: 3px solid $cb-primary
+            color: $cb-primary
+            background: $cb-white
     &.correct
         animation: correct ease-in-out 1s 1 forwards
 
@@ -154,8 +164,8 @@ button
         animation: incorrect ease-in-out 1s 1 forwards
     &.disabled
         opacity: 0.9
-        border-color: $cb9-tertiary !important
-        color: $cb9-tertiary !important
+        border-color: $cb-tertiary !important
+        color: $cb-tertiary !important
         pointer-events: none !important
 // helpers
 .freeze
@@ -245,6 +255,6 @@ svg
     height: 100%
 
 .mute-button
-    color: $cb9-dark
+    color: $cb-dark
 strong
     font-family: 'XfinityBrownWeb Bold Web', sans-serif

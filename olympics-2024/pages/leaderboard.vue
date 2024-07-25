@@ -26,12 +26,12 @@ export default {
     display: grid
     grid-template-rows: 0.5fr 5fr 0.25fr
     overflow: hidden
-    color: $cb9-black
+    color: $cb-black
     header, section, footer
         @include flex-center-fill
         width: 100dvw
     header
-        background: $cb9-dark
+        background: $cb-dark
         min-height: 110px
         z-index: 10
         h1
@@ -47,7 +47,7 @@ export default {
                 max-height: 100%
     .bg
       @include flex-center-absolute
-      background-color: $cb9-dark
+      background-color: $cb-dark
       background-size: cover
       z-index: 1
 

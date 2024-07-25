@@ -72,7 +72,7 @@ export default {
                 font-size: 2.85rem
                 letter-spacing: 3px
                 font-weight: 500
-                color: $fb-white
+                color: $cb-white
                 text-shadow: 4px -4px 0 rgb(0 0 0 / 0.15), 4px 4px 0 rgb(0 0 0 / 0.15), -4px 4px 0 rgb(0 0 0 / 0.15), -4px -4px 0 rgb(0 0 0 / 0.15)
                 line-height: 1.15
                 max-width: 800px
@@ -84,7 +84,7 @@ export default {
                 height: auto
                 border-radius: 2px
                 border: 4px solid
-                color: $fb-white
+                color: $cb-white
                 opacity: 0 //
                 // translate: 0 50% //
                 background: rgb(16 58 36 / 65%)
@@ -98,7 +98,7 @@ export default {
                 header
                     @include x-font
                     font-size: 2rem
-                    color: $fb-red
+                    color: $cb-dark
                     span
                         color: white
                 section

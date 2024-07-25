@@ -11,8 +11,8 @@ export const animations = {
     mounted() {
         this.setIntro()
         window.gsap = gsap
-        window.goalBox = document.querySelector('.goal-wrap').getBoundingClientRect()
-        window.ball =document.querySelector('#ball')
+        // window.goalBox = document.querySelector('.goal-wrap').getBoundingClientRect()
+        // window.ball =document.querySelector('#ball')
         // this.setBoard()
     },
 
@@ -32,6 +32,7 @@ export const animations = {
         },
         playVideo() {
             gsap.set('.video', { opacity: 0 })
+            gsap.to('#formModal', { opacity: 0, duration: 1.5, ease: 'sine' })
             gsap.to('.video', { opacity: 1, duration: 1.5, ease: 'sine' })
             setTimeout(() => {
                 this.$store.commit('handlePlayVideo')
@@ -107,7 +108,7 @@ export const animations = {
         playSummary() {
             const tl = gsap.timeline()
             tl.to('.arena-area, .target-area, .aim-module', { opacity: 0, duration: 0.25, ease: 'sine', pointerEvents: 'none' })
-                .to('.summary', { opacity: 1, y: '40%', duration: 0.5, ease: 'sine' })
+                .to('.summary', { opacity: 1, y: '40%', scale: 1, duration: 0.5, ease: 'sine' })
         },
 
         playHalftime() {

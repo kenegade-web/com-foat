@@ -1,6 +1,6 @@
 <template lang='pug'>
-.top-module
-    .timer(v-if='view === "soccer" && !summary')
+.top-module(:class='view')
+    .timer(v-if='view === "soccer"  && !summary')
         .bonus-wrap
             .score-wrap
                 span#bonusScore {{ timeBonus }}
@@ -8,49 +8,34 @@
                 span Time Bonus
                 .timer-bar-wrap
                     span#timer-bar
-    .score.top(v-if='score > 0 && view === "soccer"')
-        p {{ score }} 
-        .throws(v-if='view === "soccer" && !summary')
-            img.throw(v-for='icon in throws' src='soccer-icon.svg')
+    .score.top(v-if='(view === "soccer" || view === "archery") && !summary')
+        p(:class='view') {{ roundScore }} 
+        .throws(v-if='view === "soccer" && !summary || view === "archery"')
+            img.throw(v-for='icon in throws' src='soccer-icon.svg' v-if='view === "soccer"')
+            img.arrow(v-for='icon in throws' src='arrow-icon.svg' v-if='view === "archery"')
 </template>
-
 <script>
-import { mapState, mapGetters } from 'vuex'
-export default {
-    computed: {
-        ...mapGetters({}), ...mapState(['view', 'targets', 'score', 'throws', 'currentScore', 'currentBoard', 'summary', 'timeBonus']),
-        link() { return 'https://renegadecommunications.com?utm_source=snowball-fight&utm_medium=game&utm_campaign=biggame' }
-    },
-    watch: {
-        currentScore(val) {
-            val.length && val.forEach((el) => {
-                let num = this.currentBoard.includes(el) && new Array(this.targets[el.slice(1)][2]).fill(1)
-                this.$store.commit('setRoundScore', this.currentBoard.includes(el) && this.targets[el.slice(1)][2])
-                // console.log(this.currentBoard.includes(el) && this.targets[el.slice(1)][2])
-                this.currentBoard.includes(el) && (
-                    num.forEach((n, i) => {
-                        setTimeout(() => {
-                            this.$store.commit('setScore', n)
-                        }, 50 * i + 1)
-                    })
-                )
-            })
-
-        }
+    import { mapState, mapGetters } from 'vuex'
+    export default {
+        computed: {
+            ...mapGetters({}), ...mapState(['view', 'targets', 'score', 'roundScore', 'throws', 'currentScore',  'summary', 'timeBonus']),
+            link() { return 'https://renegadecommunications.com?utm_source=snowball-fight&utm_medium=game&utm_campaign=biggame' }
+        },
     }
-}
 </script>
 
 <style lang='sass' scoped>
 .top-module
     position: absolute
     display: flex
-    justify-content: space-between
+    justify-content: end
     width: 100%
     padding: 2rem
     top: 4px
     text-align: left
     z-index: 1
+    &.soccer
+        justify-content: space-between
     img.top
         &:nth-child(1)
             width: 96px
@@ -65,38 +50,42 @@ export default {
     .bonus-wrap
         position: relative
         .score-wrap
-            height: 100px
-            width: 100px
-            background: red
-            border: 4px white solid
-            border-radius: 100px
+            height: 75px
+            width: 75px
+            background: radial-gradient(#173061, transparent 110%)
+            border: 3px transparentize($cb-white, .2) solid
             display: flex
             align-items: center
             justify-content: center
+            border-top-left-radius: 40px
             span#bonusScore
                 font-size: 2em
                 color: white
                 margin-top: -6px
+                margin-left: 10px
         .timer-wrap
             position: absolute
-            top: 1rem
-            left: 5rem
+            top: .9rem
+            left: 4.5rem
             display: flex
             flex-direction: column
+            height: 75px
             &>span
+                position: absolute
                 margin-left: 1.5rem
                 display: inline-block
-
-                color: white
+                color: transparentize($cb-dark, .2)
+                top: 6px
+                text-transform: uppercase
             .timer-label
                 font-size: 1.2em
                 color: white
             .timer-bar-wrap
                 width: 250px
-                height: 35px
-                background: yellow
-                border-radius: 10px
-                border: white 4px solid
+                height: 50px
+                background: transparentize($cb-dark, .2)
+                border-bottom-right-radius: 20px
+                border: white 3px solid
                 z-index: -1
                 display: flex
                 overflow: hidden
@@ -104,10 +93,10 @@ export default {
                     display: inline-block
                     height: 99%
                     width: 100%
-                    background: blue
-                    margin-top: 0%
+                    background: $cb-white
+                    top: 8px
     .score
-        // position: absolute
+        position: relative
         display: flex
         flex-flow: column
         justify-content: center
@@ -118,16 +107,32 @@ export default {
         border: 4px solid white
         background: rgb(0 0 0 / 35%)
         border-radius: 2px
+        border-top-right-radius: 20px
         line-height: 1
         right: 2rem
-        top: 1rem
         font-family: 'College Alt', sans-serif
         color: white
         font-size: 4.35rem
         font-weight: 400
-        text-shadow: 4px -4px 0 rgb(0 0 0 / 0.15), 4px 4px 0 rgb(0 0 0 / 0.15), -4px 4px 0 rgb(0 0 0 / 0.15), -4px -4px 0 rgb(0 0 0 / 0.15)
+        // text-shadow: 4px -4px 0 rgb(0 0 0 / 0.15), 4px 4px 0 rgb(0 0 0 / 0.15), -4px 4px 0 rgb(0 0 0 / 0.15), -4px -4px 0 rgb(0 0 0 / 0.15)
         p
+            margin-top: 33px
             position: absolute
+            width: 100%
+            text-align: center
+            &:before
+                width: 100%
+                text-align: center
+                position: absolute
+                top: -18px
+                font-size: 1rem
+                left: 0
+            &.archery
+                &:before
+                    content: 'ARCHERY SCORE: '
+            &.soccer
+                &:before
+                    content: 'SOCCER SCORE: '
         .throws
             display: flex
             justify-content: center
@@ -139,10 +144,15 @@ export default {
             border: 4px solid white
             background: rgb(0 0 0 / 35%)
             border-radius: 2px
+            border-bottom-right-radius: 20px
             position: absolute
             .throw
                 width: 32px
                 position: relative
+            .arrow
+                width: 40px
+                position: relative
+                margin: -6px
                 // margin: 0.35rem
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .top-module

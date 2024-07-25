@@ -79,7 +79,7 @@ export default {
                 line-height: 0
                 padding: 8px 0 0 4px
                 font-weight: 500
-                color: $cb9-white
+                color: $cb-white
                 border: none
                 &:hover
                     opacity: 0.8
@@ -92,7 +92,7 @@ export default {
                 height: auto
                 border-radius: 2px
                 border: 4px solid 
-                color: $cb9-white
+                color: $cb-white
                 // opacity: 0 //
                 // translate: 0% //
                 background: rgb(16 58 36 / 65%)
@@ -108,14 +108,14 @@ export default {
                     @include x-font
                     flex-flow: column
                     font-size: 2rem
-                    color: $cb9-white
+                    color: $cb-white
                     padding-bottom: 0
                     h1
                         font-family: 'sporty-pro', sans-serif
                         font-size: 2.25rem
                         letter-spacing: 3px
                         font-weight: 500
-                        color: $cb9-white
+                        color: $cb-white
                         text-shadow: 4px -4px 0 rgb(0 0 0 / 0.15), 4px 4px 0 rgb(0 0 0 / 0.15), -4px 4px 0 rgb(0 0 0 / 0.15), -4px -4px 0 rgb(0 0 0 / 0.15)
                         line-height: 1.15
                         margin: 3rem 0 1rem 0
@@ -134,7 +134,7 @@ export default {
                 section
                     @include x-font
                     display: flex
-                    color: $cb9-white
+                    color: $cb-white
                     .board
                         display: flex
                         flex-flow: column
@@ -151,7 +151,7 @@ export default {
                             padding: .5rem 0.3rem 0.3rem 2rem
                             font-size: 18px
                             &:nth-child(odd)
-                                background: transparentize($cb9-white, 0.92)
+                                background: transparentize($cb-white, 0.92)
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .leader-module
         .enter

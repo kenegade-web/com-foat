@@ -2,19 +2,19 @@
 .main-screen(:class='[view, {freeze}]')
     include ../assets/pug/index
     header
-        ModulesTop
+        ModulesTop(v-if='gamePart === "action" && (view === "soccer" || view === "archery")')
     section
         Leaderboard(v-if='view === ("intro") && showLeaderboard')
         Leaderboard(v-if='view === ("form") && showLeaderboard')
         Form(v-if='view === "form" && !showLeaderboard')
         Intro(v-if='view === "intro" && !showLeaderboard')
-        PartOne(v-if='view === "partone"')
+        ModulesVideo(v-if='view === "feature-video"')
         Soccer(v-if='view === "soccer"')
         Archery(v-if='view === "archery"')
         HowTo(v-if='view === "howto"')
         Outro(v-if='view === "outro"')
     footer
-        ModulesAim(v-if='view === "soccer"')
+        ModulesAim(v-if='gamePart === "action" && (view === "soccer" || view === "archery")')
     ModulesBackground
 </template>
 
@@ -24,7 +24,7 @@ import { animations } from '../assets/gsap'
 
 export default {
     mixins: [animations],
-    computed: { ...mapGetters({}), ...mapState(['view', 'current', 'animate', 'response', 'freeze', 'showLeaderboard']) },
+    computed: { ...mapGetters({}), ...mapState(['view', 'current', 'animate', 'response', 'gamePart', 'freeze', 'showLeaderboard']) },
     mounted() {
         // this.setBoard() // temp
         this.$store.commit('setQuestions')
@@ -76,15 +76,6 @@ export default {
                     this.$store.commit('handleFreeze', { val: true, time: 1400 })
                 }, 2100)
             }
-            if (val === 'halftime') {
-                setTimeout(() => {
-                    this.playHalftime()
-                }, 1000)
-                setTimeout(() => {
-                    this.$store.commit('handleHalftime') // <-- smells
-                    this.$store.commit('setRoundScore', 'reset')
-                }, 2000)
-            }
             if (val === 'fixLeader') {
                 this.$nextTick(() => {
                     this.fixLeaderboard()
@@ -121,7 +112,7 @@ export default {
     font-size: 150%
     font-weight: 600
     height: 100vh
-    background: $cb9-dark
+    background: $cb-dark
     header, section, footer
         @include flex-center
         position: relative

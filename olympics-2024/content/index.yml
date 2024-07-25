@@ -2,11 +2,10 @@ videos:
     - 983327332
     - 983350773
 intro:
-    title: Comcast Business On Target!
-    subhead: 'Comcast Business Is Bringing the Paris Olympics to Millions!'
-    copy: 'Comcast Business is proud to be partnering with NBCUniversal to help bring thousands of hours of broadcast and online content to millions of homes and businesses.'
-    copy2: 'Test your CB Knowledge to earn chances to score in Olympic themed games like Football, Archery and more!'
-    start: Let's Go To Paris!
+    title: Comcast Business On Target
+    subhead: 'Comcast Business Is Bringing the Paris Olympics to Millions'
+    copy: 'Comcast Business is proud to be partnering with NBCUniversal to help bring thousands of hours of broadcast and online content to millions. From small neighborhood bars to major corporations, Comcast Business provides connectivity and WiFi services to businesses of all sizes.'
+    copy2: 'Watch the video and then test your CB Knowledge to earn chances to score in Olympic themed games like football, archery and more.'
     leaderboard: The Leaderboard
     button: Bring It On
 
@@ -19,256 +18,214 @@ howto:
     copy3: "<strong style='margin-bottom: 1rem; display: block;'>To throw</strong><p>Click on the football and hold to pull it back</p><span style='display: block;height: 30px;'></span><p>Release to throw the ball down the field</p>&nbsp;"
     image1: howto1.svg
     image2: howto2.svg
-    button1: Throw for it!
-    button2: I'm Ready!
+    button1: Throw for it
+    button2: I'm Ready
 form:
-    title: CLAIM YOUR SPOT
-    endTitle: THANKS FOR PLAYING!
-    copy: Enter your score in the Big Game Hall of Fame!
+    title: Be The Best
+    endTitle: You're all set
+    copy: Play to win! Qualified leaderboard winners will receive an email notification with prize redemption details.  
     emailCopy: (Don't worry. We won't email you unless you ask us to.  This is just for verification.)
-    formResponse: 'Your score has been entered on the Big Game: Ad-Demonium leaderboard. See how you stack up against the competition, or just play again!'
-    image: 'entry.gif'
+    formResponse: "Now, let's head to Paris, France and see if you can score big in our Olympic-themed games!"
 questions:
-    - text: 'An unheard of power outage in Super Bowl XLVII (2013) led to this brand nearly breaking the internet with a timely tweet noting, “Power out? No problem. You can still dunk in the dark.”'
-      options:
-          -
-          - Chips Ahoy
-          - Oreo
-          - Spalding
-          - Wilson
-      correct: 2
-      right: Score!
-      wrong: flag on the play!
-      image: '01.gif'
-      response: 'Oreo had a commercial during the game, but their social media savvy led to a timely tweet that was retweeted 15,000+ times and made Super Bowl advertising history.'
-    - text: 'Looking to disrupt the traditional approach to Super Bowl commercials, this snack brand launched their annual fan-sourced “Crash the Super Bowl” contest in 2006.'
-      options:
-          -
-          - Avocados from Mexico
-          - Carl’s Jr.
-          - Doritos
-          - Oreo
-      correct: 3
-      right: Score!
-      wrong: flag on the play!
-      image: '02.gif'
-      response: Running from 2006 – 2016, the winning Doritos spots were often voted among the best Super Bowl commercials of the year, showing you can make great creative without celebrities or million-dollar budgets.
-    - text: The Super Bowl halftime show sponsor won the Twitter “Brand-Bowl MVP” from 2020 – 2022.
-      options:
-          -
-          - Budweiser
-          - Coca Cola
-          - Coors
-          - Pepsi
-      correct: 4
-      right: Score!
-      wrong: flag on the play!
-      image: '03.gif'
-      response: Pepsi drove the largest amount of Twitter conversations during the game, and in 2022 included NFT giveaways and exclusive behind-the-scenes access to the halftime show.
-    - text: What action-packed commercial was the most viewed Super Bowl ad of 2022?
-      options:
-          -
-          - Amazon “Mind Reader”
-          - BMW “Zeus & Hera”
-          - Nissan “Thrill Driver”
-          - Lay’s “Golden Memories”
-      correct: 3
-      right: Score!
-      wrong: flag on the play!
-      image: '04.gif'
-      response: “Thrill Driver” garnered 46.6 M views across top video platforms and sites that week. Although Amazon’s “Mind Reader” had the most views on YouTube’s AdBlitz channel on gameday.
-    - text: According to Neilsen, how many total viewers did Super Bowl LVI (2022) draw?
-      options:
-          -
-          - 95 million
-          - 99 million
-          - 101 million
-          - 105 million
-      correct: 3
-      right: Score!
-      wrong: flag on the play!
-      image: '05.gif'
-      response: Including data from out-of-home viewing and DTVR – the game drew an avg. of 99 M viewers, with an avg. of 1.9 M Telemundo viewers, for a total 101 M. That’s up 7 M from 2021.
-    - text: Frequently featuring spokesperson and NASCAR driver Danica Patrick, this brand’s controversial Super Bowl ads often generated significant upticks in site traffic.
-      options:
-          -
-          - Amazon
-          - GoDaddy
-          - Google
-          - E*Trade
-      correct: 2
-      right: Score!
-      wrong: flag on the play!
-      image: '06.gif'
-      response: Known for racy commercials, GoDaddy often drove people to their website to watch extended or “banned” versions of their spots, a TV-to-web approach many advertisers have emulated since.
-    - text: Which relatively small brand produced the shortest Super Bowl commercial ever?
-      options:
-          -
-          - Geico
-          - Ivar’s Seafood Restaurants
-          - Reddit
-          - Miller
-      correct: 2
-      right: Score!
-      wrong: flag on the play!
-      image: '07b.gif'
-      response: In 2021 Reddit produced a 5-second spot. In 2009 Miller ran a series of 1-second ads. But in 2009, Seattle-based Ivar’s Seafood Restaurants purchased a $50,000 regional commercial that was just half a second long.
-    - text: How much will Super Bowl ads cost this year?
-      options:
-          -
-          - $2 million
-          - $5 million
-          - $7 million
-          - $10 million
-      correct: 3
-      right: Score!
-      wrong: flag on the play!
-      image: '08.gif'
-      response: According to Mark Evans, Fox Sports EVP of Sales, they’ve already charged $7 M per 30-second Super Bowl spot, and all spots were sold before the first game of the season even kicked off!
-    - text: How much does Fox Sports expect to make off Super Bowl commercial sales?
-      options:
-          -
-          - $250 million
-          - $450 million
-          - $750 million
-          - $1 billion
-      correct: 2
-      right: Score!
-      wrong: flag on the play!
-      image: '09.gif'
-      response: Experts predict companies will spend a record-breaking $450 million on Super Bowl ads in 2023. According to one breakdown, for $5 M you could show 6 banner ads to every American with an internet connection age 18 and 49.
-    - text: Approximately, how much did a 30-second commercial cost in the first Super Bowl in 1967?
-      options:
-          -
-          - $10,000
-          - $25,000
-          - $40,000
-          - $100,000
-      correct: 3
-      right: Score!
-      wrong: flag on the play!
-      image: '10.gif'
-      response: Super Bowl I aired on both CBS and NBC, which charged different rates ($42,500 and $37,500), meaning a Super Bowl spot cost roughly $40,000 in 1966. By 1996, the cost was more than $1 M.
-    - text: Airing for 8 of 9 Super Bowls between 1989 and 1997, Budweiser and Bud Light faced off in what commercial parody of the Super Bowl.
-      options:
-          -
-          - Beer Fest
-          - Bud Bowl
-          - Super Bowel
-          - Weiser Championship
-      correct: 2
-      right: Score!
-      wrong: flag on the play!
-      image: '11.gif'
-      response: Over the years, the Bud Bowl featured iconic players and announcers like Joe Namath, Mike Ditka and Terry Bradshaw. And in some years, people noted the Bud Bowl was actually more exciting than the Super Bowl.
-    - text: A 2000 spot from this Super Bowl newcomer featured a monkey standing on a bucket and famously noted, “Well, we just wasted 2 million bucks.”
-      options:
-          -
-          - E*Trade
-          - Pets.com
-          - S-Dax
-          - TurboTax
-      correct: 1
-      right: Score!
-      wrong: flag on the play!
-      image: '12.gif'
-      response: E*Trade has made numerous memorable Super Bowl commercials over the years, including 2001’s “Ghost Town” that highlighted the dot-com bubble, and 2008’s “E*Trade Baby.”
-    - text: These hard-working animals have become synonymous with Budweiser ads.
-      options:
-          -
-          - Clydesdales
-          - Geckos
-          - Polar bears
-          - Owls
-      correct: 1
-      right: Score!
-      wrong: flag on the play!
-      image: '13.gif'
-      response: The first Clydesdales commercial aired during Super Bowl XX in 1986. Budweiser considered not running a Clydesdales spot during the 2010 Super Bowl but reversed course after the results of a Facebook poll.
-    - text: Apple’s groundbreaking “1984” commercial that aired during Super Bowl XVIII was helmed by what director of Alien, Blade Runner and Gladiator?
-      options:
-          -
-          - Michael Bay
-          - James Cameron
-          - Ridley Scott
-          - Stephen Spielberg
-      correct: 3
-      right: Score!
-      wrong: flag on the play!
-      image: '14.gif'
-      response: Widely considered one of the greatest commercials of all time, filmmaker Ridley Scott directed the spot that only ever aired twice as a paid commercial on American television.
-    - text: The first commercial of this long-running candy bar campaign aired during Super Bowl XLIV (2010) and featured celebrities and the slogan, “YOU’RE NOT YOU WHEN YOU’RE HUNGRY.”
-      options:
-          -
-          - Butterfinger
-          - Hershey Bar
-          - Nestle Crunch
-          - Snickers
-      correct: 4
-      right: Score!
-      wrong: flag on the play!
-      image: '15.gif'
-      response: Having featured numerous celebrities, such as Elton John, over the years, the first Snickers spot featured actors Betty White and Abe Vigoda getting tackled during a game of pickup football.
-    - text: A highly memorable 2011 Super Bowl commercial for Volkswagen featured a small, costumed boy trying to use the “force” powers of what iconic villain?
-      options:
-          -
-          - Darth Vader
-          - The Joker
-          - Pennywise the Clown
-          - Voldemort
-      correct: 1
-      right: Score!
-      wrong: flag on the play!
-      image: '16.gif'
-      response: Little Darth Vader trying to use “The Force” was considered by many to be the best Super Bowl ad of the year, and marked an advertising shift where brands saw Super Bowl commercials as part of an integrated campaign, rather than an annual one-off.
-    - text: This classic 1984 Wendy’s Super Bowl commercial featured three elderly women examining a seemingly large hamburger, as one repeated, “Where’s the ______?”
-      options:
-          -
-          - Beef
-          - Cheese
-          - Pickle
-          - Sesame seed bun
-      correct: 1
-      right: Score!
-      wrong: flag on the play!
-      image: '17.gif'
-      response: The memorable spot helped Wendy’s sales increase by 31% through 1985, and Ad Age named “Where’s the Beef?” as one of the top 10 ad slogans of the 20th century.
-    - text: A 1993 spot titled “The Showdown” featured NBA legends Michael Jordan and Larry Bird playing a game of h-o-r-s-e for what?
-      options:
-          -
-          - Arch Deluxe & fries
-          - Big Mac & fries
-          - Wendy’s Single & fries
-          - Whopper & fries
-      correct: 2
-      right: Score!
-      wrong: flag on the play!
-      image: '18.gif'
-      response: The ad featured the two superstars making increasingly difficult shots to win Jordan’s Big Mac and popularized the phrase “nothing but net,” but it was never shown who actually won their game.
-    - text: An official sponsor of the Super Bowl since 1989, this 1999 Budweiser ad featured a group of friends repeating what viral catchphrase?
-      options:
-          -
-          - Rubber Baby Buggy Bumpers!
-          - Uh-oh! Somersault Jump!
-          - Whassup!
-          - Wubalubadubdub!
-      correct: 3
-      right: Score!
-      wrong: flag on the play!
-      image: '19.gif'
-      response: WHASSUP! The spot that spawned multiple commercials was based off a short film by director Charles Stone III, known for music videos and movies, such as Drumline and Uncle Drew.
-    - text: The sock puppet mascot for this now defunct brand starred in his own Super Bowl commercial in 2000, and an E*Trade commercial featuring his demise in 2001.
-      options:
-          -
-          - Boo.com
-          - Pets.com
-          - Webvan
-          - eToys.com
-      correct: 2
-      right: Score!
-      wrong: flag on the play!
-      image: '20.gif'
-      response: Pets.com ran one of the 21 dot-com ads during the 2000 Super Bowl that many dubbed the “Dot-com Bowl.” Due to a large number of crypto currency spots, many have called the 2022 Super Bowl the “Crypto Bowl.”
+  - id: 0
+  - id: 1
+    text: "True or False: SecurityEdge™ can be built into a Comcast Business router, so customers get an all-in-one connectivity and security solution."
+    options:
+      -
+      - True
+      - False
+    correct: 1
+    right: Correct
+    wrong: Sorry
+    response: SecurityEdge™ can be built into a Comcast Business router, making all-in-one connectivity and security easier for our customers.
+  - id: 2
+    text: What is the name of the product that helps extend the protection of SecurityEdge™ to mobile devices when not connected to a home office network?
+    options:
+      -
+      - Mobile Shield
+      - Extended Coverage
+      - Travel On
+      - Safe Room
+    correct: 2
+    right: Well done
+    wrong: Nice try.
+    response: Comcast Business SecurityEdge Extended Coverage™ enables you to extend SecurityEdge™ to remote devices that are away from the business location and customize security policies for multiple user profile groups.   
+  - id: 3
+    text: For this year’s Olympic Games, Comcast Business is partnering with NBCUniversal to …
+    options:
+      -
+      - Sell branded merchandise
+      - Provide digital linear distribution transport
+      - Design new events
+      - Develop a website for the Olympic Games
+    correct: 2
+    right: Excellent
+    wrong: Oh! So close
+    response: For this year’s Olympic Games, Comcast Business is partnering with NBCUniversal to provide digital linear distribution transport.   
+  - id: 4
+    text: "True or False: With Comcast Business’s solutions, NBCUniversal is bringing thousands of hours of broadcast and online content to millions of homes and businesses across the country, so viewers never miss a minute."
+    options:
+      -
+      - True
+      - False
+    correct: 1
+    right: Yes
+    wrong: Not Quite
+    response: With Comcast Business’s solutions, customers can watch full linear coverage on the NBC broadcast and cable network and stream every minute on Peacock Premium, NBCOlympics.com, and the NBC Sports app.
+  - id: 5
+    text: "Which of the following is NOT an Advanced Global Connectivity solution Comcast Business is providing to NBCUniversal?"
+    options:
+      -
+      - 10 Gig Wavelength Services
+      - IoT enablement software
+      - Ethernet Virtual Private Line (EvPL)
+      - Over 200 circuits with speeds ranging from 1 Gbps to 100 Gbps
+    correct: 2
+    right: Well played
+    wrong: Too bad
+    response: IoT enablement software is not an Advanced Global Connectivity solution Comcast Business is providing to NBCUniversal. 
+  - id: 6
+    text: Which is the fastest speed on Comcast Business’s network?
+    options:
+      -
+      - 10 Gbps
+      - 30 Gbps
+      - 50 Gbps
+      - 100 Gbps
+    correct: 4
+    right: Absolutely
+    wrong: Nope
+    response: Comcast Business is capable of a scorching 100 Gbps. 
+  - id: 1
+    text: Comcast Business customers can watch every minute of the Olympic Games if they have …
+    options:
+      -
+      - X1 Business
+      - Comcast Business SecurityEdge™
+      - Connection Pro
+      - SD-WAN
+    correct: 1
+    right: Perfect
+    wrong: No, Sorry
+    response: X1 Business allows customers to watch every minute of the Olympics. 
+  - id: 7
+    text: Which of the following is NOT a service showing the Olympics?
+    options:
+      -
+      - Peacock Premium
+      - NBCOlympics.com
+      - Max
+      - NBC Sports app
+    correct: 3
+    right: Splendid
+    wrong: Not quite right. 
+    response: Max is not a destination for the Olympics. Instead, customers can stream every minute of the Olympic Games on Peacock Premium, NBCOlympics.com, and the NBC Sports app.
+  - id: 8
+    text: What can X1 Business customers say into their Voice Remote to access Olympics coverage?
+    options:
+      -
+      - '"Olympics"'
+      - '"Paris"'
+      - '"Champs"'
+      - '"NFL"'
+    correct: 1
+    right: Incredible
+    wrong: Close, but no medal
+    response: Customers can quickly leap to the action by saying “Olympics” into their Voice Remote.
+  - id: 9
+    text: What can X1 Business customers say into their Voice Remote to access Olympics coverage?
+    options:
+      -
+      - '"Olympics"'
+      - '"Paris"'
+      - '"Champs"'
+      - '"NFL"'
+    correct: 1
+    right: Incredible
+    wrong: Close, but no medal
+    response: Customers can quickly leap to the action by saying “Olympics” into their Voice Remote.
+  - id: 10
+    text: "True or False: Comcast Business’s Enterprise solution is on the largest converged IP network in the country, with a global point of presence in 50+ locations that cover 5 continents."
+    options:
+      -
+      - True
+      - False
+    correct: 1
+    right: Nice job
+    wrong: Sorry
+    response: Comcast Business’s Enterprise solution is indeed on the largest converged IP network in the country.
+  - id: 11
+    text: What is the most common cyberattack, with over 6.6 billion recorded in 2023?
+    options:
+      -
+      - Botnet
+      - Phishing
+      - Malware
+      - Denial-of-Service (DoS) attacks
+    correct: 3
+    right: You're right
+    wrong: Better luck next time
+    response: Malware is the most common cyberattack across the globe.
+  - id: 12
+    text: Which of these is NOT a Comcast Business Ethernet Solution?
+    options:
+      -
+      - Ethernet Virtual Private Line (EvPL)
+      - Ethernet Private Line (EPL)
+      - Ethernet Network Language (ENL)
+      - Ethernet Dedicate Internet (EDI)
+    correct: 3
+    right: Correct
+    wrong: Not Quite
+    response: Comcast Business Ethernet Solutions include EvPL, EPL, and EDI. ENL is not included.
+  - id: 13
+    text: Which Ethernet solution creates a "hub and spoke" network model?
+    options:
+      -
+      - EPL
+      - EvPL
+      - ENS
+      - EDI
+    correct: 3
+    right: Bingo
+    wrong: Not exactly
+    response: It’s Ethernet Virtual Private Lines (EvPL) that create a “hub and spoke” network model.
+  - id: 14
+    text: Which of the following customers are in the market for Enterprise solutions?
+    options:
+      -
+      - Bank with multiple locations
+      - Coffee Shop
+      - Home-based single location business
+      - Independent bookstore
+    correct: 3
+    right: Indeed
+    wrong: Good try
+    response: Of this group, only banks with multiple locations are large enough to warrant Enterprise solutions.
+  - id: 15
+    text: What does Wavelength Services do?
+    options:
+      -
+      - Increases a customer's speed using public internet
+      - Creates a high-speed private network connection with dedicated capacity
+      - Establishes a seamless physical connection between multiple locations
+      - Lets customers quickly access websites about surfing
+    correct: 2
+    right: Kudos
+    wrong: Not quite
+    response: Wavelength Services creates a high-speed private network connection with dedicated capacity.
+  - id: 16
+    text: What are the benefits of Comcast Business X1?
+    options:
+      -
+      - Ultimate customer viewing experience to with Live TV and Voice Remote functionality
+      - Creates a high-speed private network connection with dedicated capacity
+      - Makes it easy for staff to find content and control TVs
+      - All of these are benefits
+    correct: 2
+    right: Amazing
+    wrong: Almost
+    response: All of these, and many, MANY more are benefits of X1.
 results:
     title: YOU SCORED
     button1: Enter My Score

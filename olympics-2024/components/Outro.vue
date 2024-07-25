@@ -66,7 +66,7 @@ export default {
                 height: auto
                 border-radius: 2px
                 border: 4px solid
-                color: $fb-white
+                color: $cb-white
                 opacity: 0 //
                 // translate: 0 50% //
                 background: rgb(16 58 36 / 65%)
@@ -97,7 +97,7 @@ export default {
                             max-height: 220px
                             border-radius: 2px
                             margin: 2rem auto
-                            border: 5px solid $fb-secondary
+                            border: 5px solid $cb-secondary
                         p
                             font-size: 1.5rem
                             padding-bottom: 0.85rem

@@ -2,37 +2,35 @@
 .form-module
     .enter
         header
+            img.cb-logo(src="cb-flag-lockup.svg")
         section
-            .modal
+            .modal#formModal
                 header(v-if='!formResponse')
                     h1(v-html='data.title')
-                    h2(v-html='data.copy')
                 header(v-else)
                     h1(v-html='data.endTitle')
                 section
+                    h2(v-html='data.copy' v-if='!formResponse')
                     .form
                         p(v-if='!formResponse')
                             label(for='first_name')
                                 span *
-                                | First Name
-                            input(type='text' v-model='entry.first_name')
-                            label(for='last_name')
-                                span *
-                                | Last Name
-                            input(type='text' v-model='entry.last_name')
+                                | Name to Display on Leaderboard
+                            input(type='text' v-model='entry.display_name')
                             label.mb-0.pb-0.leading-5(for='email')
                                 span *
                                 | Email 
-                            span.text-sm.float-left.pl-3.pb-3(v-html="data.emailCopy")
+                            span.text-sm.float-left.pl-3.pb-2(v-html="data.emailCopy")
                             input(type='email' v-model='entry.email')
+                        p.errors.text-sm.float-left.pl-3.w-full(v-if="this.errors.length") Please correct the following error(s):
+                            ul
+                                li(v-for="error in errors") {{ error }}
                         .response(v-else)
                             img.max-h-64.mx-auto.pb-2(:src='data.image')
                             p.form-response(v-html='formResponse')
-                    footer
-                        button.primary(@click='handleForm' v-if='!formResponse') Submit
-                        .option(v-else)
-                            button.primary(@click='handleView("restart")') PLAY AGAIN
-                            button.secondary(@click='handleView("leaderboard")') LEADERBOARD
+                footer
+                    button.primary(v-if='!formResponse' @click='checkForm') Submit
+                    button.primary(v-else @click='handleView()' ) LET'S GO TO PARIS
         footer
 </template>
 
@@ -43,28 +41,42 @@ export default {
         ...mapGetters({ data: 'formData' }), ...mapState(['view', 'formResponse']),
     },
     data() {
-        return {
-            entry: {
-                first_name: '',
-                last_name: '',
-                email: '',
-                score: '',
-            }
+    return {
+        errors: [],
+        entry: {
+            display_name: 'Ken',
+            email: 'ken@ken.com',
+        }
         }
     },
     methods: {
-        handleForm() {
-            this.entry.score = this.$store.state.score
-            const payload = this.entry
-            this.$store.dispatch('postScore', { payload })
+        handleView() {
+            this.$store.commit('handleView')
+            this.$store.commit('handleFreeze', { val: true, time: 1500 })
         },
-        handleView(val) {
-            val === 'restart'
-                ? (this.$store.commit('handleRestart'),
-                    this.$store.commit('handleView'))
-                : this.$store.commit('showLeaderboard')
+        checkForm(e) {
+            this.errors = []
+
+            if (!this.entry.display_name) {
+                this.errors.push("Name required.")
+            }
+            if (!this.entry.email) {
+                this.errors.push('Valid Comcast email required.')
+            } else if (!this.validEmail(this.entry.email)) {
+                this.errors.push('Valid Comcast email required.')
+            }
+
+            if (!this.errors.length) {
+                this.$store.commit('setUser', this.entry)
+            }
+
+            e.preventDefault()
         },
-    }
+        validEmail() {
+            var re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+            return re.test(this.entry.email)
+        },
+  }
 }
 </script>
 
@@ -75,7 +87,6 @@ export default {
     position: relative
     width: 100%
     z-index: 1
-    @include max
     .enter
         display: grid
         grid-template-rows: 0.5fr 4fr 0.5fr
@@ -83,42 +94,50 @@ export default {
         height: 100vh
         header, section, footer
             @include flex-center
+        header
+            position: relative
+            min-height: 110px
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.5411764706), transparent)
+            .cb-logo
+                top: 3.6rem
+                width: 30%
+                min-width: 300px
+                max-width: 350px
+                position: absolute
         section
             .modal
                 display: grid
-                grid-template-rows: 1fr auto
-                width: 80%
+                grid-template-rows: 0.5fr auto 1.5fr
+                width: 100%
                 height: auto
-                border-radius: 2px
-                border: 4px solid 
-                color: $fb-white
-                opacity: 0 //
-                translate: 0 50% //
-                background: rgb(16 58 36 / 65%)
-                // background-image: url(~static/bg-modal-top.svg), url(~static/bg-modal-btm.svg)
-                background-size: 100%
-                background-position: top, bottom
-                background-repeat: no-repeat
+                color: $cb-white
+                opacity: 1 //
+                // translate: 0 50% //
+                background: $cb-dark
                 header, section, footer
                     @include flex-center
                     flex-direction: column
-                    padding: 1em 5% 1rem
                 header
+                    padding: 2% 0 0 0 
+                    background: linear-gradient(180deg, #0000008a, transparent)
                     h1
                         font-family: 'sporty-pro', sans-serif
                         font-size: 2.25rem
                         font-weight: 500
                         text-transform: uppercase
-                        text-shadow: 4px -4px 0 rgb(0 0 0 / 0.15), 4px 4px 0 rgb(0 0 0 / 0.15), -4px 4px 0 rgb(0 0 0 / 0.15), -4px -4px 0 rgb(0 0 0 / 0.15)
+                section
+                    @include max
+                    @include x-font
+                    font-size: 1.4rem
+                    font-weight: 300
+                    margin: auto
                     h2
                         @include x-font
-                        color: $fb-white
-                        font-size: 1.5rem
-                section
-                    @include x-font
-                    display: flex
-                    color: $fb-white
-                    padding-top: 0
+                        max-width: 800px
+                        color: $cb-white
+                        font-size: 1.3rem
+                        line-height: 1.25
+                        margin-bottom: 2rem
                     .form
                         display: flex
                         flex-flow: column
@@ -128,18 +147,17 @@ export default {
                         input, label
                             display: flex
                             font-size: 80%
-                            font-weight: 500
+                            font-weight: 300
                             text-align: left
-                            padding: 0.5rem
-                            font-weight: 600
+                            padding: 0.5rem .5rem 0
                             span
                                 font-size: 90%
                                 text-align: left
                         input
                             border-radius: 2px
-                            padding: 0.75rem 0.75rem 0.75rem 0.75rem
+                            padding: .45rem .45rem .3rem 
                             margin-bottom: 1em
-                            border: 3px solid $fb-white
+                            border: 2px solid $cb-white
                             background: rgb(0 0 0 / 25%)
                             width: 100%
                             margin: auto auto 2% 
@@ -153,17 +171,12 @@ export default {
                         .response
                             p
                                 line-height: 1.1
+                        p.errors
+                            color: $cb-secondary
                 footer
                     width: 100%
-                    .option
-                        width: 100%
-                        display: flex
-                        justify-content: space-evenly
-                        button
-                            height: 60px
-                            font-size: 1.35rem
-                            margin: 0 0.5rem
-                            max-width: 100%
+                    button
+                        max-width: 350px
 @media only screen and (max-device-width: 550px) and (orientation: portrait)
     .option
         flex-direction: column

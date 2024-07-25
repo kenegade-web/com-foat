@@ -1,6 +1,6 @@
 <template lang="pug">
 .background-module
-    .bg-game(v-if='view === "partone"  || view === "soccer"|| view === "howto"' :class='`fade-enter ${view}-${gamePart}`')
+    .bg-game(v-if='view === "soccer"  || view === "soccer" || view === "archery"|| view === "howto"' :class='`fade-enter ${view}-${gamePart}`')
     .bg-main
     .video(:class='`v${videoId}`' :key='videoId')
 
@@ -14,6 +14,7 @@ export default {
     data() {
         return {
             player: Object,
+            bgVideoPlayed: false,
         }
     },
     mounted() {
@@ -24,14 +25,13 @@ export default {
             if (val) {
                 this.$nextTick(() => {
                     this.player.play()
-                    // this.setVideo(this.videoId)
                 })
             }
         },
         watched(val) {
             if (val === false) {
                 this.$nextTick(() => {
-                    this.$store.commit('handleVideo')
+                    this.$store.commit('handleView')
                 })
             }
         },
@@ -59,8 +59,8 @@ export default {
                     this.$store.commit('handleBuffered', true)
                 })
                 this.player.on('timeupdate', (vid) => {
-                    // console.log(vid.percent)
-                    if (vid.percent >= 0.97) {
+                    if (vid.percent >= 0.97 && !this.bgVideoPlayed) {
+                        this.bgVideoPlayed = true
                         this.player.pause()
                         this.$store.commit('handleView')
                         setTimeout(() => {
@@ -111,6 +111,12 @@ export default {
         &.soccer-action
             opacity: 1
             background-image: url(~static/football-field.svg)
+        &.archery-trivia
+            opacity: 1
+            background-image: url(~static/archery-field.jpg)
+        &.archery-action
+            opacity: 1
+            background-image: url(~static/archery-bg.svg)
     .video
         opacity: 0
         position: absolute

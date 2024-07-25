@@ -1,9 +1,19 @@
 <template lang="pug">
-.aim-module
+.aim-module(v-if ="!summary")
     include ../../assets/pug/index
     +aim
 
 </template>
+<script>
+import { mapState } from 'vuex'
+export default {
+    computed: {
+        ...mapState(['summary']),
+    },
+
+}
+
+</script>
 
 <style lang="sass" scoped>
 .aim-module
@@ -16,9 +26,5 @@
     height: 100%
     top: -30%
     z-index: 999
-    // .aim, .meters
-    //     scale: 1 !important
 
-    .meters
-        // display: none
 </style>
