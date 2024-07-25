@@ -35,7 +35,7 @@ export const state = () => ({
     timerInterval: null,
     vidProgress: 0,
     video: 1,
-    view: 'soccer',
+    view: 'intro',
     win: false,
     watched: false,
     gaData: {
