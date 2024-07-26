@@ -43,7 +43,7 @@ export default {
         },
         scoreUpdate() {
             if (this.summary) {
-                    return `You Scored <span style="font-family: 'sporty-pro' !important; font-size: 3.5rem !important; font-weight: 500;">${this.roundScore}</span> points in archery!<br>That brings your total score to ${this.score}!`
+                    return `You scored <span style="font-family: 'sporty-pro' !important; font-size: 3.5rem !important; font-weight: 500;">${this.roundScore}</span> points in archery.<br>That brings your total score to ${this.score}!`
             } else {
                 return ''
             }
@@ -128,7 +128,7 @@ export default {
             margin: auto
             flex-flow: column
             h1
-                font-family: 'sporty-pro', sans-serif
+                @include paris-font
                 font-size: 2rem
                 text-transform: uppercase
                 font-weight: 400

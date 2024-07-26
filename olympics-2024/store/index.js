@@ -37,7 +37,7 @@ export const state = () => ({
     vidProgress: 0,
     video: 1,
     videoId: 983327332,
-    view: 'archery',
+    view: 'intro',
     win: false,
     watched: false,
     gaData: {
@@ -98,6 +98,7 @@ export const mutations = {
                 break
             case 'feature-video':
                 state.view = 'soccer'
+                state.videoId = 983327332
                 break
             case 'soccer':
             case 'archery':
@@ -136,11 +137,12 @@ export const mutations = {
                     state.howto = false,
                     state.intro = false,
                     state.leaderboard = [],
-                    state.pastQuestions = [],
+                    // state.pastQuestions = [],
                     state.playVideo = false,
                     state.question = 1,
                     state.questionBank = [],
                     state.response = false,
+                    state.round = 1,
                     state.roundScore = 0,
                     state.score = 0,
                     state.showLeaderboard = false,
@@ -186,13 +188,14 @@ export const mutations = {
 
     setQuestions(state) {
         console.log('setQuestions')
+        state.pastQuestions.length >= 15 ? state.pastQuestions = [] : state.pastQuestions = state.pastQuestions
         let old = state.pastQuestions
         const getRandom = () => [...Array(state.data.questions.length).keys()].filter((n) => !old.includes(n) && n !== 0 ).map(i => i).sort(() => Math.random() - 0.5)
         let arr = []
         let random = getRandom()
         console.table(random)
         random.forEach(i => arr = [...arr, state.data.questions[i]])
-        state.questionBank = [...arr.slice(0, 10)]
+        state.questionBank = [...arr.slice(0, 8)]
         state.pastQuestions.length >= 16 ? state.pastQuestions = [] : state.pastQuestions = [...state.pastQuestions, ...random.slice(0, 10)]
     },
 

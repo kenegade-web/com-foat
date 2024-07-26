@@ -177,10 +177,20 @@ export default {
                     width: 100%
                     button
                         max-width: 350px
-@media only screen and (max-device-width: 550px) and (orientation: portrait)
-    .option
-        flex-direction: column
-        button
-            margin: 4% auto
+@media only screen and (max-device-height: 768px) and (orientation: landscap)
+
+.form-module
+    .enter
+        header
+            .cb-logo
+                top: 1.6rem
+                width: 20%
+    header
+    #formModal
+        grid-template-rows: .5fr auto 1fr
+        header
+            padding: 1% 0 0 0
+            h1
+                font-size: 2.5rem
 
 </style>

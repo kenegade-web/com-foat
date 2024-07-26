@@ -1,7 +1,7 @@
 <template lang="pug">
 .video-modal
     header
-        span &nbsp;
+        p Watch this video to learn more.
     section
         .video-frame
             <iframe src="https://player.vimeo.com/video/990185922?h=8272103f6e" frameborder="0" allowfullscreen allow="autoplay; encrypted-media"></iframe>
@@ -12,6 +12,7 @@
 <script>
 import { mapState } from 'vuex'
 import Player from '@vimeo/player'
+import gsap from 'gsap'
 export default {
     data() {
         return {
@@ -23,6 +24,8 @@ export default {
     mounted() {
         this.setVideo()
         window.player = this.player
+        gsap.set('.video-modal', { y: "-100%", opacity: 0 })
+        gsap.to('.video-modal', { duration: 1, y: 0,  opacity: 1, ease: 'power4.out' })
     },
     computed:{
         ...mapState(['vidProgress', 'animate', 'view']),
@@ -40,7 +43,7 @@ export default {
                 this.player.play()
             })
             this.player.on('timeupdate', (vid) => {
-                if (vid.percent >= 0.1 && !this.featureVideoPlayed) {
+                if (vid.percent >= 0.05 && !this.featureVideoPlayed) {
                     this.hideSkip = false
                 }
                 if (vid.percent >= 0.98 && !this.featureVideoPlayed) {
@@ -76,18 +79,25 @@ export default {
     // translate: 0 50% //
     background: $cb-dark
     z-index: 100
+    border: 1px solid
+    box-shadow: 0 0 150px black
     header, section, footer
         @include flex-center
         flex-direction: column
+        p
+            padding: 5px
+            font-weight: 100
+            color: #84a7f2
     section
         position: relative
         max-width: 100%
         width: 100%
         height: 100%
         .video-frame
-            width: 70vw
+            width: 100vh
             max-width: 1000px
             padding-bottom: 56.25%
+
             iframe
                 width: 100%
                 height: 100%

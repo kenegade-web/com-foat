@@ -24,7 +24,7 @@ import gsap from 'gsap'
 export default {
     mounted() {
         gsap.set('.modal#intro', { x: "100%" })
-        gsap.to('.modal#intro', { duration: 1, x: 0, delay: 1, opacity: 1, ease: 'power4.out' })
+        gsap.to('.modal#intro', { duration: 1, x: 0, delay: 1.5, opacity: 1, ease: 'power4.out' })
     },
     computed: {
         ...mapGetters({ soccerData: 'introSoccerData', archeryData: 'introArcheryData' }),

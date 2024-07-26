@@ -210,7 +210,7 @@ questions:
       - Coffee Shop
       - Home-based single location business
       - Independent bookstore
-    correct: 3
+    correct: 1
     right: Indeed
     wrong: Good try
     response: Of this group, only banks with multiple locations are large enough to warrant Enterprise solutions.
@@ -234,7 +234,7 @@ questions:
       - Creates a high-speed private network connection with dedicated capacity
       - Makes it easy for staff to find content and control TVs
       - All of these are benefits
-    correct: 2
+    correct: 4
     right: Amazing
     wrong: Almost
     response: All of these, and many, MANY more are benefits of X1.

@@ -6,7 +6,33 @@ gsap.registerPlugin(Draggable, InertiaPlugin, drawSVG)
 import { mapState } from 'vuex'
 
 export const archeryGame = {
-    computed: { ...mapState(['throws', 'gameStop']) },
+    computed: {
+        ...mapState(['throws', 'gameStop']),
+        widthRange() {
+            return window.innerWidth > 768 ? 250 : window.innerWidth/3
+        },
+        heightMod() {
+            let heightModVar
+            switch(true) {
+                case window.innerHeight > 1400:
+                    heightModVar = 18
+                    break
+                case window.innerHeight > 1200:
+                    heightModVar = 16
+                    break
+                case window.innerHeight > 1000:
+                    heightModVar = 14
+                    break
+                case window.innerHeight > 800:
+                    heightModVar = 12
+                    break
+                default:
+                    heightModVar = 10
+                    break 
+            }
+            return heightModVar
+        }
+     },
     data() {
         return {
           shotStatus: 'Bullseye!',
@@ -14,13 +40,14 @@ export const archeryGame = {
     },
     methods: {
         playTarget() {
-                gsap.to('#archeryTarget', { x: -250, duration: 0.25 })
+            
+                gsap.to('#archeryTarget', { x: -this.widthRange , duration: 0.25 })
                 const tl = gsap.timeline({ delay: 1, repeat: -1, yoyo: true })
-                tl.to('#archeryTarget', { x: 250, duration: 2, ease: 'sine.inOut' })
+                tl.to('#archeryTarget', { x: this.widthRange , duration: 2, ease: 'sine.inOut' })
         },
 
         setBoard() {
-            gsap.set('#archeryTarget', { x: -250 })
+            gsap.set('#archeryTarget', { x: -this.widthRange })
             gsap.set('#arrow, .meters, .aim-module', { opacity: 0 }),
             gsap.set(' #ball', { scale: 0})
             gsap.set('.aim, .meters', { scale: 0.9 })
@@ -55,8 +82,9 @@ export const archeryGame = {
             const hit = document.querySelector("#arrow #hit")
             const bounds = document.querySelector("#bounds")
             const target = document.querySelector('#archeryTarget').getBoundingClientRect()
+
             
-            const targetHeight = -(window.innerHeight / 11.5)
+            const targetY = -(window.innerHeight/this.heightMod)
             
             let aim
             
@@ -105,9 +133,9 @@ export const archeryGame = {
                         checkHit()
                         update()
                     }
-                    // throw arrow
+                    // shoot
                     console.log(-(target.y/4.23))
-                    gsap.to(arrow, {x: (aim.x), y: targetHeight, scale: .15, duration: 0.15, ease: 'circ.out', onComplete: () => checkHitSpot()})
+                    gsap.to(arrow, {x: (aim.x), y: targetY , scale: .15, duration: 0.15, ease: 'circ.out', onComplete: () => checkHitSpot()})
                     gsap.set(arrowPoint, {opacity:0})
 
 

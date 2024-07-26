@@ -41,8 +41,10 @@ export default {
         },
         videoId(val) {
             this.$nextTick(() => {
-                this.setVideo(val)
-                gsap.to(`.video.v${this.videoId}`, { opacity: 1, onComplete: () => this.player.play() });
+                val === 990303891 && (
+                    this.setVideo(val),
+                    gsap.to(`.video.v${this.videoId}`, { opacity: 1, onComplete: () => this.player.play() })
+                )
             })
             // this.setVideo(val)
         },
@@ -141,11 +143,8 @@ export default {
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .background-module
-        .disclaim
-            width: 96%
-            margin: 1rem 2%
         .bg-game
-            background-size: 250%
+            // background-size: 250%
             background-repeat: no-repeat
             background-position: 50% 0
             background-color: #00070d
