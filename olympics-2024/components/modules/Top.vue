@@ -59,6 +59,7 @@
             justify-content: center
             border-top-left-radius: 40px
             span#bonusScore
+                @include paris-font
                 font-size: 2em
                 color: white
                 margin-top: -6px
@@ -78,6 +79,7 @@
                 top: 6px
                 text-transform: uppercase
             .timer-label
+                @include paris-font
                 font-size: 1.2em
                 color: white
             .timer-bar-wrap
@@ -96,6 +98,7 @@
                     background: $cb-white
                     top: 8px
     .score
+        @include paris-font
         position: relative
         display: flex
         flex-flow: column
@@ -110,13 +113,12 @@
         border-top-right-radius: 20px
         line-height: 1
         right: 2rem
-        font-family: 'College Alt', sans-serif
         color: white
         font-size: 4.35rem
         font-weight: 400
         // text-shadow: 4px -4px 0 rgb(0 0 0 / 0.15), 4px 4px 0 rgb(0 0 0 / 0.15), -4px 4px 0 rgb(0 0 0 / 0.15), -4px -4px 0 rgb(0 0 0 / 0.15)
         p
-            margin-top: 33px
+            margin-top: 14px
             position: absolute
             width: 100%
             text-align: center
@@ -124,7 +126,7 @@
                 width: 100%
                 text-align: center
                 position: absolute
-                top: -18px
+                top: -8px
                 font-size: 1rem
                 left: 0
             &.archery

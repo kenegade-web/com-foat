@@ -12,7 +12,7 @@ include ../../assets/pug/index
         section
             p(v-html='scoreUpdate')
         footer
-            button(@click='handleView').primary Postgame Wrap-Up
+            button(@click='handleView').primary Event Wrap-Up
 </template>
 
 <script>
@@ -51,7 +51,7 @@ export default {
     },
     methods: {
         handleView(val) {
-            val === 'halftime' ? this.$store.commit('handleNext') : this.$store.commit('handleView')
+            this.$store.commit('handleView')
         },
     },
 }
@@ -67,19 +67,20 @@ export default {
     justify-content: center
     opacity: 0 //
     .feedback
-            opacity: 0
-            scale: 0.5
-            position: fixed
-            display: flex
-            flex-direction: column
-            background: radial-gradient(rgb(0 0 0 / 66%), transparent 40%)
-            width: 100%
-            height: 100vh
-            font-size: 3rem
-            color: white
-            align-content: center
-            justify-content: center
-            z-index: 1000
+        @include paris-font
+        opacity: 0
+        scale: 0.5
+        position: fixed
+        display: flex
+        flex-direction: column
+        background: radial-gradient(rgb(0 0 0 / 66%), transparent 40%)
+        width: 100%
+        height: 100vh
+        font-size: 4rem
+        color: white
+        align-content: center
+        justify-content: center
+        z-index: 1000
     .target-area
         position: absolute
         display: flex
@@ -100,7 +101,8 @@ export default {
         max-width: 900px
         height: auto
         border-radius: 2px
-        border: 4px solid
+        border: 1px solid
+        box-shadow: 0 0 10px black
         color: $cb-white
         opacity: 0 //
         background: transparentize(#00070d, 0.2)

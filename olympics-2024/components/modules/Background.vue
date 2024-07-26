@@ -1,16 +1,20 @@
 <template lang="pug">
 .background-module
-    .bg-game(v-if='view === "soccer"  || view === "soccer" || view === "archery"|| view === "howto"' :class='`fade-enter ${view}-${gamePart}`')
-    .bg-main
-    .video(:class='`v${videoId}`' :key='videoId')
+    .bg-transition
+        img(src='~static/CB_USOPC_FullColor_r3.svg')
+    .bg-game(v-if='view === "soccer" || view === "archery"' :class='`${view}-${gamePart}`')
+    .bg-main(v-if='view === "intro" || view === "video" || view === "form"')
+    .video(:class='`v${videoId}`' :key='videoId' v-if="view==='outro'")
+    .video(:class='`v${videoId}`' :key='videoId' v-else)
 
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 import Player from '@vimeo/player'
+import gsap from 'gsap'
 export default {
-    computed: { ...mapGetters({ videoId: 'videoId', data: 'introData' }), ...mapState(['view', 'gamePart', 'playVideo', 'question', 'video', 'watched']) },
+    computed: { ...mapGetters({ videoId: 'videoId', data: 'introData' }), ...mapState(['view', 'gamePart', 'playVideo', 'question', 'videoId', 'watched']) },
     data() {
         return {
             player: Object,
@@ -18,7 +22,7 @@ export default {
         }
     },
     mounted() {
-        this.setVideo(983327332)
+        this.setVideo(this.videoId)
     },
     watch: {
         playVideo(val) {
@@ -35,11 +39,18 @@ export default {
                 })
             }
         },
+        videoId(val) {
+            this.$nextTick(() => {
+                this.setVideo(val)
+                gsap.to(`.video.v${this.videoId}`, { opacity: 1, onComplete: () => this.player.play() });
+            })
+            // this.setVideo(val)
+        },
     },
     methods: {
         setVideo(val) {
             const options = {
-                id: val ?? 983350773,
+                id: val ?? 983327332,
                 autoplay: false,
                 loop: false,
                 width: 'auto',
@@ -62,8 +73,9 @@ export default {
                     if (vid.percent >= 0.97 && !this.bgVideoPlayed) {
                         this.bgVideoPlayed = true
                         this.player.pause()
-                        this.$store.commit('handleView')
+                        this.videoId === 983327332 ? this.$store.commit('handleView') : this.$store.commit('setAnimate', 'playOutro')
                         setTimeout(() => {
+                            this.bgVideoPlayed = false
                             this.$store.commit('setFreeze', false)
                         }, 1500)
                     }
@@ -88,33 +100,33 @@ export default {
         height: 100%
         background-size: cover
         background-position: 50% 80%
-    .disclaim
-        height: auto
-        width: 66%
-        margin: 0 17%
-        bottom: 20px
-        z-index: 1000
-        color: #a4cd75
-        text-shadow: 0 0 20px rgb(34 34 34 / 40%)
-        font-weight: 200
-        font-size: 0.9rem
-        padding: 0 3vw
-        text-align: center
+    .bg-transition
+        @include flex-center-absolute
+        z-index: 1000000
+        opacity: 0
+        // position: absolute
+        // width: 101%
+        // height: 101%
+        background-image: url(~static/transition-bg.jpg)
+        img
+            width: 50%
+            height: auto
+            object-fit: contain
     .bg-main
         background-image: url(~static/planet-bg.jpg)
     .bg-game
         opacity: 0
         z-index: 3
-        &.soccer-trivia
+        &.soccer-intro, &.soccer-trivia
             opacity: 1
             background-image: url(~static/football-stadium.jpg)
-        &.soccer-action
+        &.soccer-howto, &.soccer-action
             opacity: 1
             background-image: url(~static/football-field.svg)
-        &.archery-trivia
+        &.archery-intro, &.archery-trivia
             opacity: 1
             background-image: url(~static/archery-field.jpg)
-        &.archery-action
+        &.archery-howto, &.archery-action
             opacity: 1
             background-image: url(~static/archery-bg.svg)
     .video

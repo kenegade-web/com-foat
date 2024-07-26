@@ -8,6 +8,10 @@
     font-family: 'XfinityBrownWeb Regular Web'
     src: url('@/assets/fonts/XfinityBrownWeb-Regular.eot')
     src: url('@/assets/fonts/XfinityBrownWeb-Regular.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Regular.woff2') format('woff2')
+// fonts
+@font-face
+    font-family: 'Paris 2024'
+    src: url('@/assets/fonts/Paris2024-Bold.woff2') format('woff2')
 
 // colors legacy
 $fb-primary: #1d552e
@@ -65,6 +69,9 @@ body, html
     max-width: 1100px
 @mixin x-font
     font-family: 'XfinityBrownWeb Regular Web', sans-serif
+    font-size: 2rem
+@mixin paris-font
+    font-family: 'Paris 2024', sans-serif
     font-size: 2rem
 @mixin x-font-bold
     font-family: 'XfinityBrownWeb Bold Web', sans-serif

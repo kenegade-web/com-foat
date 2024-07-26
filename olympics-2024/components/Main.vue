@@ -26,27 +26,23 @@ export default {
     mixins: [animations],
     computed: { ...mapGetters({}), ...mapState(['view', 'current', 'animate', 'response', 'gamePart', 'freeze', 'showLeaderboard']) },
     mounted() {
-        // this.setBoard() // temp
         this.$store.commit('setQuestions')
     },
     watch: {
         animate(val) {
-            if (val === 'reset') {
-                this.$nextTick(() => {
-                    setTimeout(() => {
-                        this.$store.commit('setBoard')
-                        this.setBoard()
-                    }, 1000)
-                })
-            }
+            // if (val === 'reset') {
+            //     this.$nextTick(() => {
+            //         setTimeout(() => {
+            //             this.$store.commit('setBoard')
+            //             this.setBoard()
+            //         }, 1000)
+            //     })
+            // }
             if (val === 'logo') {
                 this.playLogo()
             }
             if (val === 'video') {
                 this.playVideo()
-            }
-            if (val === 'title') {
-                this.playTitle()
             }
             if (val === 'form') {
                 this.playForm()
@@ -59,6 +55,21 @@ export default {
                     this.playBgOut()
                     this.$store.commit('handleNext') // <-- smells
                 }, 500)
+            }
+            if (val === 'transitionCoverIn') {
+                this.transitionCoverIn()
+            }
+            if (val === 'transitionCoverOut') {
+                this.transitionCoverOut()
+            }
+            if (val === 'fadeVideo') {
+                this.fadeVideo()
+            }
+            if (val === 'question') {
+                this.transitionQuestion()
+            }
+            if (val === 'fadeQuestion') {
+                this.fadeQuestion()
             }
             if (val === 'outro') {
                 setTimeout(() => {
@@ -83,18 +94,6 @@ export default {
             }
             // reset animate state
             setTimeout(() => this.$store.commit('setAnimate', ''), 1000)
-        },
-        view(val) {
-            this.$nextTick(() => {
-                if (val === 'parttwo') {
-                    this.$store.commit('resetThrows')
-                    this.setBoard()
-                }
-                if (val === 'howto') {
-                    this.playTitle()
-                }
-                this.playView()
-            })
         },
         response(val) {
             val === true && this.playResponse()

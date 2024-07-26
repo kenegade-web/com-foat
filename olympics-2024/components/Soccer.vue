@@ -1,19 +1,16 @@
 <template lang="pug">
 .soccer-wrap
+    ModulesGameIntro(v-if='gamePart === "intro"')
     ModulesQuestion(v-if='gamePart === "trivia"')
-    ModulesSoccerGame(v-else)
+    ModulesHowTo(v-if='gamePart === "howto"')
+    ModulesSoccerGame(v-if='gamePart === "action"')
 </template>
 
 <script>
     import { mapState } from 'vuex'
     export default {
         computed: {
-            ...mapState(['animate', 'score', 'view', 'gamePart']),
-        },
-        methods: {
-            handleView(val) {
-                this.$store.commit('handleView')
-            },
+            ...mapState(['gamePart']),
         },
     }
 </script>
@@ -21,5 +18,5 @@
 <style lang="sass" scoped>
 .soccer-wrap
     @include flex-center-absolute
-    z-index: 10
+    z-index: 1
 </style>

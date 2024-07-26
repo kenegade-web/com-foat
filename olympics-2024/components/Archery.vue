@@ -1,20 +1,18 @@
 <template lang="pug">
 .archery-wrap
+    ModulesGameIntro(v-if='gamePart === "intro"')
     ModulesQuestion(v-if='gamePart === "trivia"')
-    ModulesArcheryGame(v-else)
+    ModulesHowTo(v-if='gamePart === "howto"')
+    ModulesArcheryGame(v-if='gamePart === "action"')
 </template>
 
 <script>
     import { mapState } from 'vuex'
     export default {
         computed: {
-            ...mapState(['animate', 'score', 'view', 'gamePart']),
+            ...mapState(['gamePart']),
         },
-        methods: {
-            handleView(val) {
-                this.$store.commit('handleView')
-            },
-        },
+       
     }
 </script>
 

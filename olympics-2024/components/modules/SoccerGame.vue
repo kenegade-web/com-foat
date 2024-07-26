@@ -38,9 +38,9 @@ export default {
         shotStatus(val) {
             console.log(val)
             val === 'Blocked!' || val === 'GOOOOAAAALLLLL!!!!' ||  val === 'Missed!' ?
-                gsap.to('.feedback', { opacity: 1, scale: 1, duration: .25, ease: "back.easeOut" }) :
+                gsap.to('.feedback', { opacity: 1, scale: 1, duration: .20, ease: "back.easeOut" }) :
                  gsap.to('.feedback', {
-                    opacity: 0, scale: 0.5, duration: .25, ease: "back.easeIn", onComplete: () => {
+                    opacity: 0, scale: 0.5, duration: .20, ease: "back.easeIn", onComplete: () => {
                         this.$store.commit('handleSummary')
                     }
                 })
@@ -53,7 +53,7 @@ export default {
         },
         scoreUpdate() {
             if (this.summary) {
-                    return `You Scored <span style="font-family: 'sporty-pro' !important; font-size: 3.5rem !important; font-weight: 500;">${this.roundScore}</span> points in soccer!`
+                    return `You scored <span style="font-family: 'sporty-pro' !important; font-size: 3.5rem !important; font-weight: 500;">${this.roundScore}</span> points in soccer!`
             } else {
                 return ''
             }
@@ -78,6 +78,7 @@ export default {
     opacity: 0 //
     // translate: 0 50% //
     .feedback
+        @include paris-font
         opacity: 0
         scale: 0.5
         position: fixed
@@ -91,7 +92,7 @@ export default {
         align-content: center
         justify-content: center
         z-index: 1000
-    .target-area, .arena-area
+    .target-area
         position: absolute
         display: flex
         justify-content: center
@@ -116,10 +117,6 @@ export default {
             top: 50%
             transform: translate(-50%, -10%)
             box-sizing: border-box
-        .arena
-            position: absolute
-            filter: drop-shadow(0 0 60px rgb(0 0 0 / 40%))
-            background-size: cover
     .summary
         display: grid
         grid-template-rows: 0.5fr auto 1.5fr
@@ -127,7 +124,8 @@ export default {
         max-width: 900px
         height: auto
         border-radius: 2px
-        border: 4px solid
+        border: 1px solid
+        box-shadow: 0 0 10px black
         color: $cb-white
         opacity: 0 //
         // translate: 0 35% //
@@ -142,7 +140,7 @@ export default {
         header
             padding-top: 5%
             h1
-                font-family: 'sporty-pro', sans-serif
+                @include paris-font
                 font-weight: 500
                 font-size: 3rem
                 letter-spacing: 1px
@@ -154,7 +152,7 @@ export default {
             margin: auto
             flex-flow: column
             h1
-                font-family: 'sporty-pro', sans-serif
+                @include paris-font
                 font-size: 2rem
                 text-transform: uppercase
                 font-weight: 400
@@ -184,50 +182,8 @@ export default {
             button
                 color: $cb-white
                 // max-width: 550px
-            &.halftime
-                button
-                    max-width: 435px
-                    font-size: 1.35rem
-                    margin: 1rem
-                    &.primary
-                        max-width: 60%
-                    &.secondary
-                        max-width: 38%
-                        font-size: 1.15rem
-                        color: $cb-white
-                        border: none
-                        text-decoration: underline
-                        text-underline-offset: 0.25rem
-                        &:hover
-                            opacity: 0.8
-        &.halftime
-            position: relative
-            grid-template-rows: auto
-            top: -15%
-            section
-                position: absolute
-                max-width: 100%
-                width: 100%
-                height: 100%
-                iframe
-                    width: 100%
-                    height: 100%
-                    position: absolute
-            footer
-                height: 100%
-                align-items: flex-end
-                justify-content: flex-start
-                padding: 0
-                .vidProgress
-                    display: none //
-                    height: 10px
-                    width: 0%
-                    margin: 14px 8px
-                    background: #3E3D89
-                    z-index: 10
-                button
-                    z-index: 99
-                    max-width: 98%
+            
+        
 @media only screen and (min-device-width: 320px) and (max-device-width: 600px) and (orientation: portrait)
     .game-module
         margin-top: 2.5rem

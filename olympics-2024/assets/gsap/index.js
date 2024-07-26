@@ -7,7 +7,7 @@ gsap.registerPlugin(Draggable, InertiaPlugin, drawSVG, Flip)
 import { mapState } from 'vuex'
 
 export const animations = {
-    computed: { ...mapState(['targets', 'throws', 'firstTime', 'rows', 'gameStop']) },
+    computed: { ...mapState(['targets', 'throws', 'firstTime', 'rows', 'gameStop', 'transitionPoint']) },
     mounted() {
         this.setIntro()
         window.gsap = gsap
@@ -60,6 +60,31 @@ export const animations = {
         playView() {
             let exists = document.querySelector('.modal')
             exists && gsap.to('.modal', { opacity: 1, y: 0, duration: 0.5, ease: 'sine' })
+        },
+        fadeVideo() {
+            let videoFrame = document.querySelector('.video-modal')
+            videoFrame && gsap.to(videoFrame, { opacity: 0, duration: 0.5, ease: 'sine', onComplete: () => this.$store.commit('transitionSceneIn') })
+        },
+        fadeQuestion() {
+            const question = document.querySelector('.question')
+            question && gsap.to(question, { opacity: 0, scale: 0, duration: 0.5, ease: 'sine', onComplete: () => this.$store.commit('transitionSceneIn') })
+        },
+        fadeQuestion() {
+            const question = document.querySelector('.question')
+            question && gsap.to(question, { opacity: 0, scale: 0, duration: 0.5, ease: 'sine', onComplete: () => this.$store.commit('transitionSceneIn') })
+        },
+        transitionCoverIn() {
+            const transitionCover = document.querySelector('.bg-transition')
+            transitionCover && gsap.to(transitionCover, { opacity: 1, duration: 0.5, ease: 'sine',  onComplete: () => this.$store.commit('transitionSceneOut') })
+        },
+        transitionQuestion() {
+            const question = document.querySelector('.question')
+            gsap.fromTo(question, {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.5, ease: 'Back.Out'})
+        },
+        
+        transitionCoverOut() {
+            const transitionCover = document.querySelector('.bg-transition')
+            transitionCover && gsap.to(transitionCover, { opacity: 0, duration: 0.5, ease: 'sine' })
         },
 
         playResponse() {

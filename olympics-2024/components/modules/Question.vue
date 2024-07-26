@@ -1,7 +1,6 @@
 <template lang="pug">
 .question-module
     .question
-        header
         section
             .modal(:class='{alt: response}' v-if="data")
                 header
@@ -29,6 +28,9 @@ export default {
             return this.data.options.slice(1)
         },
     },
+    mounted() {
+        this.$store.commit('setAnimate', 'question')
+    },
     methods: {
         handleAnswer(event) {
             const isCorrect = +event.target.dataset.option === this.data.correct
@@ -41,10 +43,10 @@ export default {
             this.$store.commit('handleFreeze', { val: true, time: 1500 })
             this.round == 1 ? 
                 setTimeout(() => {
-                    this.question === 4 ? this.$store.commit('handleView') : this.$store.commit('nextQuestion')
+                    this.question === 4 ? this.$store.commit('setAnimate', 'fadeQuestion') : this.$store.commit('nextQuestion')
                 }, 500) :
                 setTimeout(() => {
-                    this.question === 8 ? this.$store.commit('handleView') : this.$store.commit('nextQuestion')
+                    this.question === 8 ? this.$store.commit('setAnimate', 'fadeQuestion') : this.$store.commit('nextQuestion')
                 }, 500)
         },
     },
@@ -58,12 +60,12 @@ export default {
     position: relative
     width: 100%
     z-index: 1
-    @include max
+    // @include max
     .question
+        opacity: 0
         display: grid
         grid-template-rows: auto 4fr 0.5fr
         width: 100%
-        height: 100vh
         header, section, footer
             @include flex-center
         header
@@ -71,12 +73,10 @@ export default {
         section
             flex-flow: column
             h1
-                font-family: 'sporty-pro', sans-serif
+                @include x-font-bold
                 font-size: 2.85rem
-                letter-spacing: 3px
                 font-weight: 500
                 color: $cb-white
-                text-shadow: 4px -4px 0 rgb(0 0 0 / 0.15), 4px 4px 0 rgb(0 0 0 / 0.15), -4px 4px 0 rgb(0 0 0 / 0.15), -4px -4px 0 rgb(0 0 0 / 0.15)
                 line-height: 1.15
                 margin: 0
             .modal
@@ -86,7 +86,8 @@ export default {
                 height: auto
                 margin-top: 25px
                 border-radius: 2px
-                border: 4px solid
+                border: 1px solid
+                box-shadow: 0 0 10px black
                 color: $cb-white
                 opacity: 1 //
                 // translate: 0 50% //
@@ -102,24 +103,25 @@ export default {
                 header
                     padding-top: 5%
                     h1
-                        font-family: 'sporty-pro', sans-serif
+                        @include x-font-bold
                         font-weight: 500
-                        font-size: 2.5rem
+                        font-size: 3rem
                         letter-spacing: 1px
                         text-transform: uppercase
                         text-shadow: 4px -4px 0 rgb(0 0 0 / 0.15), 4px 4px 0 rgb(0 0 0 / 0.15), -4px 4px 0 rgb(0 0 0 / 0.15), -4px -4px 0 rgb(0 0 0 / 0.15)
                 section
                     @include x-font
-                    max-width: 850px
+                    max-width: 900px
                     margin: auto
                     p
-                        font-size: 1.65rem
-                        font-weight: 700
+                        font-size: 2rem
+                        font-weight: 300
                         letter-spacing: 1px
                         line-height: 1.35
                         text-shadow: 0 0 30px rgb(0 34 17 / 80%)
                         &.result
-                            font-size: 2rem
+                            font-weight: 700
+                            font-size: 3rem
                             text-transform: uppercase
                         &.response
                             font-size: 1.55rem

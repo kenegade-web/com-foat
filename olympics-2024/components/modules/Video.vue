@@ -3,24 +3,26 @@
     header
         span &nbsp;
     section
-        .videoFrame
-        //- iframe(src='https://player.vimeo.com/video/795386585?loop=false&byline=false&portrait=false&title=false&speed=true&transparent=0&gesture=media&autoplay=1' allowfullscreen allowtransparency autoplay allow='autoplay')
+        .video-frame
+            <iframe src="https://player.vimeo.com/video/990185922?h=8272103f6e" frameborder="0" allowfullscreen allow="autoplay; encrypted-media"></iframe>
     footer
-        button.primary(@click='handleView') Skip
+        button.primary.fade-enter-active(:class="{'fade-enter' : hideSkip}" @click='handleNext') Next
 </template>
 
 <script>
 import { mapState } from 'vuex'
 import Player from '@vimeo/player'
 export default {
-    mounted() {
-        this.setVideo(983350773)
-    },
     data() {
         return {
             player: Object,
             featureVideoPlayed: false,
+            hideSkip : true
         }
+    },
+    mounted() {
+        this.setVideo()
+        window.player = this.player
     },
     computed:{
         ...mapState(['vidProgress', 'animate', 'view']),
@@ -30,38 +32,30 @@ export default {
     },
     methods: {
         setVideo(val) {
-            const options = {
-                id: val ?? 795386585,
-                controls: true,
-                // autoplay: true,
-                loop: false,
-                width: '800',
-                background: 1,
-                muted: 0,
-            }
-            const bg = document.querySelector(`.videoFrame`)
-            this.player = new Player(bg, options)
-            this.player.getVideoId().then((id) => console.log(`player: ${id}`))
+            const vidFrame = document.querySelector('iframe')
+            this.player = new Player(vidFrame);
 
-            if (val) {
-                // console.log('in', val)
-                this.player.on('bufferend', () => {
-                    this.$store.commit('handleBuffered', true)
-                })
-                this.player.on('timeupdate', (vid) => {
-                    if (vid.percent >= 0.97 && !this.featureVideoPlayed) {
-                        this.featureVideoPlayed = true
-                        this.player.pause()
-                        // this.$store.commit('handleView')
-                        setTimeout(() => {
-                            this.$store.commit('setFreeze', false)
-                        }, 1500)
-                    }
-                })
-            }
+            console.log(this.player)
+            this.$nextTick(() => {
+                this.player.play()
+            })
+            this.player.on('timeupdate', (vid) => {
+                if (vid.percent >= 0.1 && !this.featureVideoPlayed) {
+                    this.hideSkip = false
+                }
+                if (vid.percent >= 0.98 && !this.featureVideoPlayed) {
+                    this.featureVideoPlayed = true
+                    this.player.pause()
+                    // this.$store.commit('handleView')
+                    setTimeout(() => {
+                        this.$store.commit('setFreeze', false)
+                    }, 1500)
+                }
+            })
         },
-        handleView(val) {
-            this.$store.commit('handleView')
+        handleNext() {
+            this.player.pause()
+            this.$store.commit('setAnimate', 'fadeVideo')
         },
     }
 }
@@ -90,6 +84,17 @@ export default {
         max-width: 100%
         width: 100%
         height: 100%
+        .video-frame
+            width: 70vw
+            max-width: 1000px
+            padding-bottom: 56.25%
+            iframe
+                width: 100%
+                height: 100%
+                position: absolute
+                top: 0
+                left: 0
+                // padding-bottom: 54%
         // padding-bottom: 54%
 
     footer

@@ -12,7 +12,6 @@
                     span(v-html='data.copy')
                     span.mt-3(v-html='data.copy2')
                 footer
-                    //- button.red(@click='handleView') {{data.button}}
                     button.leaderboard.secondary(@click='showLeader') {{data.leaderboard}}
                     button.start.red(@click='handleView') {{data.button}}
             .option(v-if='!intro')
@@ -40,7 +39,7 @@ export default {
         },
         showLeader() {
             this.$store.commit('handleFreeze', { val: true, time: 1500 })
-            this.$store.commit('showLeaderboard')
+            this.$store.dispatch('goToLeaderboard')
         },
     },
 }
@@ -77,7 +76,7 @@ export default {
         section
             position: relative
             h1
-                font-family: 'sporty-pro', sans-serif
+                @include x-font-bold
                 font-size: 2.85rem
                 letter-spacing: 3px
                 font-weight: 500

@@ -121,8 +121,8 @@ export default {
                     padding: 2% 0 0 0 
                     background: linear-gradient(180deg, #0000008a, transparent)
                     h1
-                        font-family: 'sporty-pro', sans-serif
-                        font-size: 2.25rem
+                        @include x-font-bold
+                        font-size: 3rem
                         font-weight: 500
                         text-transform: uppercase
                 section

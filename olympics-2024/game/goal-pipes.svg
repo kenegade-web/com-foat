@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="goalsvg" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 683.4 255.8">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#radial-gradient);
+        fill-rule: evenodd;
+        stroke-width: 0px;
+      }
+    </style>
+    <radialGradient id="radial-gradient" cx="-349.9" cy="1419.9" fx="-401.4" fy="1883.4" r="2308.9" gradientTransform="translate(310.4 363.4) scale(.5 -.5)" gradientUnits="userSpaceOnUse">
+      <stop offset=".5" stop-color="#fff"/>
+      <stop offset=".9" stop-color="#00a8ff"/>
+      <stop offset=".9" stop-color="#0099ed"/>
+      <stop offset=".9" stop-color="#0083d1"/>
+      <stop offset=".9" stop-color="#0071bc"/>
+      <stop offset=".9" stop-color="#0065ac"/>
+      <stop offset="1" stop-color="#005ea3"/>
+      <stop offset="1" stop-color="#005ca1"/>
+    </radialGradient>
+  </defs>
+  <path class="cls-1" d="M682.7,255.4V7.7c0-4.4-3.7-8.1-8.1-8.1H7.4C3-.4-.7,3.2-.7,7.7v247.7H7.5V7.7h0,667.1,0s0,247.7,0,247.7h8.1,0Z"/>
+</svg>

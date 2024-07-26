@@ -8,17 +8,29 @@ intro:
     copy2: 'Watch the video and then test your CB Knowledge to earn chances to score in Olympic themed games like football, archery and more.'
     leaderboard: The Leaderboard
     button: Bring It On
-
-howto:
-    title: How To Play
-    title2: Now Let's Throw Some Footballs
-    copy: See if you can be the champ on our leaderboard!
-    copy1: "<strong style='margin-bottom: 1rem; display: block;'>After each question</strong><p>throw a pass to earn points</p>"
-    copy2: "<strong style='margin-bottom: 1rem; display: block;'>Answer correctly</strong><p>and you can score double the points</p>"
-    copy3: "<strong style='margin-bottom: 1rem; display: block;'>To throw</strong><p>Click on the football and hold to pull it back</p><span style='display: block;height: 30px;'></span><p>Release to throw the ball down the field</p>&nbsp;"
-    image1: howto1.svg
-    image2: howto2.svg
-    button1: Throw for it
+soccerIntro:
+    title: Advanced Global Connectivity Solutions
+    copy1: Comcast Business is helping provide seamless connectivity and unparalleled coverage of the Paris Olympics through our Superior Connectivity Ethernet solutions, broadcast station partnerships, and over 200 circuits with speeds up to 100 Gbps.
+    copy2: And now you can help! Answer questions about Comcast Business to win chances to play your favorite Olympic sports. Each right answer earns you a shot. Get all four right and you’ll gain an extra chance! The faster your time, the higher you will land on the leaderboard, Are you ready?
+    button1: Next
+    button2: i'm Ready
+howToSoccer:
+    title: Welcome to The Parc des Princes
+    copy: To shoot, click and pull back on the ball. Time your release to sneak it past the goalie and score.
+    copy1: The faster your time, the higher you will land on the leaderboard.
+    image1: howto-soccer.svg
+    button2: I'm Ready
+archeryIntro:
+    title: Powering Businesses with Connectivity, Security, and Entertainment at Every Level
+    copy1: Comcast Business’s speed, connectivity, and reliability ensure businesses like bars and restaurants can host amazing Olympics watch parties and retail businesses have the bandwidth required to handle increased online orders.
+    copy2: Just like before, you need to answer questions about Comcast Busines. This time, though, each right answer earns you an arrow. Get all four right and gain an extra shot on The Esplanade des Invalides archery field! 
+    button1: Next
+    button2: Bring It On
+howToArchery:
+    title: Welcome to The Esplanade des Invalides
+    copy: To shoot, click and pull back on arrow to ready your shot. Time your release to hit the moving target.
+    copy1: Hitting different parts of the target will earn you different points. Bullseyes are worth the most.
+    image1: howto-archery.svg
     button2: I'm Ready
 form:
     title: Be The Best
@@ -227,12 +239,16 @@ questions:
     wrong: Almost
     response: All of these, and many, MANY more are benefits of X1.
 results:
-    title: YOU SCORED
-    button1: Enter My Score
+    title: Medal-Worthy Performance
+    copy: You’ve shown you know Comcast Business and how it’s powering the Paris Olympics. Check out the leaderboard to see how you stack up against the competition, and then, like any good champion, try again to improve your score and shine!
+    button1: Leaderboard
     button2: Play Again
-    win:
-        copy: 'Touchdown! You’ve got some serious Big Game knowledge, and the football skills to match!<br> Now enter your name to see if you’re the overall champ on our leaderboard.'
-        image: 'win.gif'
-    lose:
-        copy: 'Everyone who plays is a winner in our book! Now enter your score or play again and rack up more points.<br>Enter your score in the Big Game: Ad-Demonium Hall of Fame!'
-        image: 'lose.gif'
+    gold:
+        copy: 'Gold Medal<br>Fantastic!'
+        image: 'gold-medal.svg'
+    silver:
+        copy: 'Silver Medal<br>Outstanding!'
+        image: 'silver-medal.svg'
+    bronze:
+        copy: 'Bronze Medal<br>Great Effort!'
+        image: 'bronze-medal.svg'

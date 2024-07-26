@@ -13,7 +13,7 @@ export const state = () => ({
     firstTime: true,
     formResponse: '',
     freeze: false,
-    gamePart: 'action',
+    gamePart: 'intro',
     gameStop: true,
     halftime: false,
     howto: true,
@@ -33,9 +33,11 @@ export const state = () => ({
     throws: 0,
     timeBonus: 10,
     timerInterval: null,
+    transitionPoint: 'out',
     vidProgress: 0,
     video: 1,
-    view: 'intro',
+    videoId: 983327332,
+    view: 'archery',
     win: false,
     watched: false,
     gaData: {
@@ -67,7 +69,10 @@ export const state = () => ({
 
 export const getters = {
     introData: state => state.data.intro,
-    howtoData: state => state.data.howto,
+    introSoccerData: state => state.data.soccerIntro,
+    howtoSoccerData: state => state.data.howToSoccer,
+    introArcheryData: state => state.data.archeryIntro,
+    howtoArcheryData: state => state.data.howToArchery,
     formData: state => state.data.form,
     leaderboardData: state => state.leaderboard,
     resultData: state => state.data.results,
@@ -93,62 +98,70 @@ export const mutations = {
                 break
             case 'feature-video':
                 state.view = 'soccer'
-                state.gamePart = 'trivia'
                 break
             case 'soccer':
-                state.gamePart === 'action' ? this.commit('setNextGame') : (state.gamePart = 'action')
-                break
             case 'archery':
-                state.gamePart === 'action' ? (state.gamePart = 'trivia', state.view = 'outro', state.response = false) : (state.gamePart = 'action')
-                break
-            case 'partone':
-                if (state.howto) {
-                    state.view = 'howto'
-                } else {
-                    state.view = 'soccer',
-                    state.response = false
+                switch (state.gamePart) {
+                    case 'intro':
+                        state.gamePart = 'trivia'
+                    break
+                    case 'trivia':
+                        state.gamePart = 'howto'
+                        break
+                    case 'howto':
+                        state.gamePart = 'action'
+                        break
+                    case 'action':
+                        this.commit('transitionSceneIn')
+                        state.gamePart = 'done'
+                        break
+                    case 'done':
+                        state.view === 'soccer' ? this.commit('setNextGame') : (state.view = 'outro', state.videoId = 990303891)
+                        break
+                        break
                 }
-                state.summary = false
                 break
+                // state.gamePart === 'action' ? (state.gamePart = 'trivia', state.view = 'outro', state.response = false) : (state.gamePart = 'action')
+                // break
             case 'outro':
             case 'restart':
-                !state.restart
-                ? ( state.view = 'form',
-                    state.animate = 'form' )
-                : (
-                    state.intro = false,
-                    state.response = false,
-                    state.howto = false,
                     state.animate = '',
-                    state.score = 0,
-                    state.roundScore = 0,
-                    state.correct = 0,
-                    state.halftime = false,
-                    state.throws = 3,
+                    state.answer = false,
                     state.bonus = 0,
-                    state.win = false,
+                    state.correct = 0,
+                    state.currentScore = '',
+                    state.formResponse = '',
+                    state.freeze = false,
+                    state.gamePart = 'intro',
+                    state.howto = false,
+                    state.intro = false,
+                    state.leaderboard = [],
+                    state.pastQuestions = [],
+                    state.playVideo = false,
                     state.question = 1,
                     state.questionBank = [],
-                    state.answer = false,
-                    state.colors = [0, 1],
-                    state.icons = [1, 2],
-                    state.currentScore = '',
-                    state.currentBonus = '',
-                    state.currentBoard = '',
-                    state.firstTime = true,
-                    state.freeze = false,
-                    state.formResponse = '',
-                    state.leaderboard = [],
+                    state.response = false,
+                    state.roundScore = 0,
+                    state.score = 0,
                     state.showLeaderboard = false,
-                    state.token = '',
-                    this.commit('setQuestions'),
-                    state.view = 'partone',
-                    state.restart = false
-                )
+                    state.summary = false,
+                    state.throws = 0,
+                    state.view = 'feature-video'
+                    state.win = false,
+                    this.commit('setQuestions')
                 break
         }
     },
+    transitionSceneIn(state) {
+        state.animate = 'transitionCoverIn'
+    },
 
+    transitionSceneOut(state) {
+        this.commit('handleView')
+        setTimeout(() => {
+            this.commit('setAnimate', 'transitionCoverOut')
+        }, 1000);
+    },
     showLeaderboard(state) {
         state.showLeaderboard = true
     },
@@ -170,6 +183,7 @@ export const mutations = {
     handleBuffered(state, val) {
         state.buffered = val
     },
+
     setQuestions(state) {
         console.log('setQuestions')
         let old = state.pastQuestions
@@ -212,7 +226,7 @@ export const mutations = {
         state.throws = 0
         state.roundScore = 0
         state.question = 5
-        state.gamePart = 'trivia'
+        state.gamePart = 'intro'
         state.view = 'archery'
         state.response = false
         state.summary = false
@@ -354,19 +368,9 @@ export const actions = {
     postUserData({ commit }) {
         commit('handleFormResponse', 'success')
     },
-    // postUserData({ commit, state }, payload) {
-    //     this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
-    //         .then((response) => {
-    //             this.$axios.post(state.axiosLink + '/cb-olympics/' + state.entry.event_id, payload)
-    //                 .then(res => {
-    //                     commit('handleFormResponse', 'success')
-    //                     commit('setLeaderboard', res.data)
-    //                 }).catch(err => {
-    //                     console.log(err)
-    //                     commit('handleFormResponse', 'fail')
-    //                 })
-    //         })
-    // },
+    goToLeaderboard({ commit }) {
+        window.location.href = './leaderboard'
+    },
     postScore({ commit, state }, payload) {
         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
             .then(() => {
