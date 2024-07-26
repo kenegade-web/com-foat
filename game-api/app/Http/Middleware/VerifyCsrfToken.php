@@ -17,6 +17,7 @@ class VerifyCsrfToken extends Middleware
         // '/solutions-leaderboard/solutions/single',
         'solutions-leaderboard/*',
         'golf-event/*',
+        'olympics-2024/*',
         'http://localhost:3000',
         'https://games.renegadecommunications.com',
         'https://games.xcentercentral.com',
