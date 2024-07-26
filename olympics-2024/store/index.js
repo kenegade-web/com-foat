@@ -15,6 +15,7 @@ export const state = () => ({
     freeze: false,
     gamePart: 'intro',
     gameStop: true,
+    gameLive: true,
     halftime: false,
     howto: true,
     intro: true,
@@ -348,7 +349,10 @@ export const mutations = {
         val === 'success' ?
             state.formResponse = state.data.form.formResponse :
             state.formResponse = 'Something went wrong.<br>Please try again.'
-    }
+    },
+    handleGameLive(state, payload) {
+      state.gameLive = payload
+    },
 
 }
 export const actions = {
@@ -361,25 +365,31 @@ export const actions = {
         }, 1000);
         commit('handleTimerInterval', interval)
     },
-    getLeaderboard({ commit, state }, payload) {
-        this.$axios.get(state.axiosLink + '/biggame-leaderboard', payload)
+    getLeaderboard({ commit, state }) {
+        this.$axios.get(state.axiosLink + '/olympics-2024/' + state.entry.event_id)
             .then(res => {
                 console.log(res.data)
                 commit('setLeaderboard', res.data)
             }).catch(err => console.log(err))
     },
+    // getLeaderboard({ commit, state }, payload) {
+    //     this.$axios.get(state.axiosLink + '/biggame-leaderboard', payload)
+    //         .then(res => {
+    //             console.log(res.data)
+    //             commit('setLeaderboard', res.data)
+    //         }).catch(err => console.log(err))
+    // },
     postUserData({ commit }) {
         commit('handleFormResponse', 'success')
     },
     goToLeaderboard({ commit }) {
         window.location.href = './leaderboard'
     },
-    postScore({ commit, state }, payload) {
+    postScore({ commit, state }) {
         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
-            .then(() => {
-                this.$axios.post(state.axiosLink + '/biggame-leaderboard', payload)
+            .then((response) => {
+                this.$axios.post(state.axiosLink + '/olympics-2024/', state.entry)
                     .then(res => {
-                        console.log(res.data)
                         commit('handleFormResponse', 'success')
                         commit('setLeaderboard', res.data)
                     }).catch(err => {
@@ -387,5 +397,5 @@ export const actions = {
                         commit('handleFormResponse', 'fail')
                     })
             })
-    }
+    },
 }

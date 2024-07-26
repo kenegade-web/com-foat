@@ -80,9 +80,11 @@ export default {
                 line-height: 1.15
                 margin: 0
             .modal
+                position: relative
                 display: grid
                 grid-template-rows: auto auto 1fr
                 width: 80%
+                max-width: 1200px
                 height: auto
                 margin-top: 25px
                 border-radius: 2px
@@ -90,13 +92,7 @@ export default {
                 box-shadow: 0 0 10px black
                 color: $cb-white
                 opacity: 1 //
-                // translate: 0 50% //
                 background: transparentize($cb-dark, .1)
-                // background-image: url(~static/bg-modal-top.svg), url(~static/bg-modal-btm.svg)
-                background-size: 100%
-                background-position: top, bottom
-                background-repeat: no-repeat
-                position: relative
                 header, section, footer
                     @include flex-center
                     padding: 0 5%

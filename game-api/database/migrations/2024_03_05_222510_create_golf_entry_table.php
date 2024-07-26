@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateGolfEntryTable extends Migration
+class CreateOlympicEntryTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,16 +13,14 @@ class CreateGolfEntryTable extends Migration
      */
     public function up()
     {
-        Schema::create('golf_entries', function (Blueprint $table) {
+        Schema::create('olympics_entries', function (Blueprint $table) {
             $table->id();
-            $table->string('event_id');
+            $table->string('event_id')->nullable();
+            $table->string('medal')->nullable();
             $table->string('display_name');
-            $table->string('channel')->nullable();
             $table->string('email');
+            $table->integer('correct')->nullable()->default(0);
             $table->integer('score')->nullable()->default(0);
-            $table->integer('hole')->nullable()->default(10);
-            $table->integer('rating_before')->nullable();
-            $table->integer('rating_after')->nullable();
             $table->timestamps();
         });
     }
@@ -34,6 +32,6 @@ class CreateGolfEntryTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('golf_entry');
+        Schema::dropIfExists('olympics_entries');
     }
 }
