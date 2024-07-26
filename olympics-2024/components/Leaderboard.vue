@@ -42,7 +42,7 @@ section
             .ltm-medal
                 .title Medal
                 span(v-for='el in all' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") 
-                    img(:src="'/'+el.medal+'-medal.svg'")
+                    img(:src="'~static/'+el.medal+'-medal.svg'")
             .ltm-name
                 .title Name
                 span(v-for='el in all' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.display_name }}
