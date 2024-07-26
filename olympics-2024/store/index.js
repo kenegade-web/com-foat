@@ -1,10 +1,13 @@
 import data from '@/content/index.yml'
+import dummy from '@/content/dummy.yml'
 
 export const state = () => ({
     data,
+    dummy,
     animate: '',
     answer: false,
     bonus: 0,
+    boardScroll: false,
     buffered: false,
     correct: 0,
     currentBoard: '',
@@ -20,6 +23,7 @@ export const state = () => ({
     howto: true,
     intro: true,
     leaderboard: [],
+    mobile: false,
     pastQuestions: [],
     playVideo: false,
     question: 1,
@@ -59,7 +63,7 @@ export const state = () => ({
         winLose: 0
     },
     entry: {
-        event_id: 'cb_olmypics',
+        event_id: 'cb_olympics',
         display_name: 'Ken Test',
         email: 'ken@ken.com',
         score: 10,
@@ -119,7 +123,7 @@ export const mutations = {
                         state.gamePart = 'done'
                         break
                     case 'done':
-                        state.view === 'soccer' ? this.commit('setNextGame') : (state.view = 'outro', state.videoId = 990303891)
+                        state.view === 'soccer' ? this.commit('setNextGame') : (state.view = 'outro', state.videoId = 990303891, this.commit('postFinalScore'))
                         break
                         break
                 }
@@ -354,6 +358,19 @@ export const mutations = {
     handleGameLive(state, payload) {
       state.gameLive = payload
     },
+    startBoardScroll(state) {
+        state.boardScroll = true
+        console.log('start')
+    },
+    setFinalScore(state) {
+        state.entry.score = state.score
+        state.entry.correct = state.correct
+        state.medal = state.score >= 120 ? 'gold' : state.score >= 80 ? 'silver' : state.score >= 40 ? 'bronze' : 'none'
+        this.dispatch('postScore')
+    },
+    handleMobile(state, val) {
+        state.mobile = val
+    },
 
 }
 export const actions = {
@@ -367,11 +384,11 @@ export const actions = {
         commit('handleTimerInterval', interval)
     },
     getLeaderboard({ commit, state }) {
-        this.$axios.get(state.axiosLink + '/olympics-2024/' + state.entry.event_id)
-            .then(res => {
-                console.log(res.data)
-                commit('setLeaderboard', res.data)
-            }).catch(err => console.log(err))
+        commit('setLeaderboard', state.dummy)
+        // this.$axios.get(state.axiosLink + '/olympics-2024/' + state.entry.event_id)
+        //     .then(res => {
+        //         commit('setLeaderboard', res.data)
+        //     }).catch(err => console.log(err))
     },
     // getLeaderboard({ commit, state }, payload) {
     //     this.$axios.get(state.axiosLink + '/biggame-leaderboard', payload)

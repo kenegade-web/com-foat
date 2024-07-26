@@ -2,16 +2,19 @@
 .leaderboard-screen
   include ../assets/pug/index
   header
-    .logos(@click='goHome')
-      img(src='img/cb9-top-logos.png')
-  ModulesLeaderboard
+    .logos
+      img.cb-logo.cursor(src="QfG-Logo.svg" @click="goHome")
+      h1 Leaderboard
+      img.cb-logo(src="cb-flag-lockup.svg")
+  Leaderboard
   footer
-    img(src='img/cb9-cb-logo.png')
+    img(src='cb-kn-logo.png')
   .bg
 </template>
 <script>
-
+import gsap from 'gsap'
 export default {
+
   methods: {
     goHome() {
       window.location = window.location.origin
@@ -24,29 +27,40 @@ export default {
     @include flex-center-absolute
     @include x-font
     display: grid
-    grid-template-rows: 0.5fr 5fr 0.25fr
+    grid-template-rows: 0.5fr 4fr 0.25fr
     overflow: hidden
     color: $cb-black
-    header, section, footer
+    section, footer
         @include flex-center-fill
         width: 100dvw
     header
         background: $cb-dark
         min-height: 110px
         z-index: 10
+        align-items: center
         h1
-            color: white
-            font-size: 86%
-            padding-top: 5px
-            text-transform: uppercase
-            font-style: italic
+          @include x-font-bold
+          color: white
+          font-size: 86%
+          padding-top: 5px
+          text-transform: uppercase
         .logos
-            max-width: 450px
+            display: flex
+            justify-content: space-between
+            align-items: center
+            width: 90%
+            margin: auto
             height: 80%
             img
                 max-height: 100%
+                max-width: 300px
+                &:last-child
+                  margin-top: 10px
+                &.cursor
+                  cursor: pointer 
     .bg
       @include flex-center-absolute
+      background-image: url(~static/athlete-parade.jpg)
       background-color: $cb-dark
       background-size: cover
       z-index: 1

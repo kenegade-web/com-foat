@@ -1,58 +1,68 @@
 <template lang='pug'>
 section
-    button.hideOnLeader(@click='handleLeader' v-if="!leaderPage") Hide Leaderboard
-    .modal
-        .column(class="qr-code w-1/6 max-w-xs flex-col justify-center items-center")
-            h1 COMCAST<br>BUSINESS<br>
-                span BACK 9
-            img.mt-8.mb-4(src="img/back9_leaderboard_qr.svg" @click='goHome')
-            p(class="text-center font-medium") Scan this code to play the game.
-        .column.board-grid.grid1(v-if='!mobile')
+    .modal#leaderboard
+        //- .column.board-grid.grid1(v-if='!mobile')
+        //-     .ltm-rank
+        //-         .title #
+        //-         span(v-for='el in top15' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.rowNum }}
+        //-     .ltm-medal
+        //-         .title Medal
+        //-         span(v-for='el in top15' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") 
+        //-             img(:src="'/'+el.medal+'-medal.svg'")
+        //-     .ltm-name
+        //-         .title Name
+        //-         span(v-for='el in top15' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.display_name }}
+        //-     .ltm-correct
+        //-         .title Correct
+        //-         span(v-for='el in top15' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.correct }}
+        //-     .ltm-score
+        //-         .title Score
+        //-         span(v-for='el in top15' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.score }}
+        //- .column.board-grid.grid2(v-if='!mobile')
+        //-     .ltm-rank
+        //-         .title #
+        //-         span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.rowNum }}
+        //-     .ltm-medal
+        //-         .title Medal
+        //-         span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") 
+        //-             img(:src="'/'+el.medal+'-medal.svg'")
+        //-     .ltm-name
+        //-         .title Name
+        //-         span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.display_name }}
+        //-     .ltm-correct
+        //-         .title Correct
+        //-         span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.correct }}
+        //-     .ltm-score
+        //-         .title Score
+        //-         span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.score }}
+        .column.board-grid.mob-grid
             .ltm-rank
                 .title #
-                span(v-for='el in top15' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.rowNum }}
-            .ltm-name
-                .title &nbsp;
-                span(v-for='el in top15' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.display_name }}
-            .ltm-score
-                .title total
-                span(v-for='el in top15' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.score }}
-            .ltm-hole
-                .title thru
-                span(v-for='el in top15' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.hole }}
-        .column.board-grid.grid2(v-if='!mobile')
-            .ltm-rank
-                .title.xs-d-none #
-                span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.rowNum }}
-            .ltm-name
-                .title.xs-d-none &nbsp;
-                span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.display_name }}
-            .ltm-score
-                .title.xs-d-none total
-                span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.score }}
-            .ltm-hole
-                .title.xs-d-none thru
-                span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.hole }}
-        .column.board-grid.mob-grid(v-if='mobile')
-            .ltm-rank
-                .title.xs-d-none #
                 span(v-for='el in all' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.rowNum }}
+            .ltm-medal
+                .title Medal
+                span(v-for='el in all' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") 
+                    img(:src="'/'+el.medal+'-medal.svg'")
             .ltm-name
-                .title.xs-d-none &nbsp;
+                .title Name
                 span(v-for='el in all' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.display_name }}
+            .ltm-correct
+                .title Correct
+                span(v-for='el in all' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.correct }}
             .ltm-score
-                .title.xs-d-none total
+                .title Score
                 span(v-for='el in all' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.score }}
-            .ltm-hole
-                .title.xs-d-none thru
-                span(v-for='el in all' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.hole }}
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
+import gsap from 'gsap'
 export default {
     mounted() {
         this.handleMobile(980)
+        gsap.set('.modal#leaderboard', { opacity: 0 })
+        gsap.to('.modal#leaderboard', { duration: 1, delay: 1.5, opacity: 1, ease: 'power4.out' })
+
         this.$nextTick(() => {
             this.$store.dispatch('getLeaderboard')
             this.$store.commit('startBoardScroll')
@@ -170,50 +180,23 @@ section
     position: relative
     aspect-ratio: 16 / 9
     display: flex
-    width: 95dvw
+    width: 85dvw
     height: 84dvh
     background: transparentize(white, 0.15)
     border: 5px double #173061
     padding: 0.5rem 1rem
     z-index: 10
-    .column.qr-code
-      height: 75vh
-      margin-top: 3vh
-      background: white
-      margin-right: 12px
-      border: 1px solid #173061
-      h1
-        font-size: 3.6vh
-        line-height: 1.1
-        margin-top: 6vh
-        margin-bottom: 6vh
-        span
-          background: #EEC242
-          padding: 10px 30px 9px
-          display: inline-block
-      p
-        font-size: 2.5vh
-        color: black
-        width: 80%
-        line-height: 1.3
-      img
-        width: 21vw
-        max-height: 25vh
-        max-width: 70%
     .board-grid
         display: inline-grid
-        grid-template-columns: 1fr 4fr 1fr 1fr
+        grid-template-columns: .5fr 1fr 4fr 1fr 1fr
+        &.grid1
+            margin-right: 12px
         // padding: 1rem 1rem
         &.mob-grid
             overflow-y: scroll
             .ltm-name
                 span
                     white-space: nowrap
-        &.qr-code
-            max-width: 280px
-            padding-left: 30px
-            padding-right: 30px
-            align-items: center
         .rank
             font-size: 1.75vh
             // text-transform: uppercase
@@ -242,7 +225,7 @@ section
                 color: white
                 border: 1px solid white
                 margin-bottom: .5dvh
-            // span.rank-20
+                
 
         .ltm-rank
             text-align: center
@@ -251,6 +234,16 @@ section
                 border-right: 2px
                 // border-radius: 12px 0 0 12px
                 margin-right: -1px
+        .ltm-medal
+            text-align: center
+            span
+                font-size: 1.65vh
+                border-right: 2px
+                // border-radius: 12px 0 0 12px
+                margin-right: -1px
+                img
+                    width: 22.7px
+                    margin: auto
         .ltm-name
             span
                 font-size: 2vh
@@ -260,6 +253,12 @@ section
             font-size: 2.3vh
             span
                 border-right: none
+                border-left: none
+        .ltm-correct
+            text-align: center
+            font-size: 2.3vh
+            span
+                // border-right: none
                 border-left: none
         .ltm-hole
             text-align: center

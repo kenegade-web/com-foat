@@ -19,7 +19,7 @@
                             input(type='text' v-model='entry.display_name')
                             label.mb-0.pb-0.leading-5(for='email')
                                 span *
-                                | Email 
+                                | Work Email 
                             span.text-sm.float-left.pl-3.pb-2(v-html="data.emailCopy")
                             input(type='email' v-model='entry.email')
                         p.errors.text-sm.float-left.pl-3.w-full(v-if="this.errors.length") Please correct the following error(s):
@@ -44,8 +44,8 @@ export default {
     return {
         errors: [],
             entry: {
-                display_name: 'Ken',
-                email: 'ken@ken.com',
+                display_name: '',
+                email: '',
             }
         }
     },
@@ -67,8 +67,7 @@ export default {
             }
 
             if (!this.errors.length) {
-                this.$store.dispatch('postScore')
-                // this.$store.commit('setUser', this.entry)
+                this.$store.commit('setUser', this.entry)
             }
 
             e.preventDefault()
