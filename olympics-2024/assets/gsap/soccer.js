@@ -129,7 +129,7 @@ export const soccerGame = {
                         }
                     })
                     // throw ball
-                    tl2.to(ball, {x: (aim.x+(aim.x/3)), y:-(goalBox.y-goalBox.height), scale: .1, duration: 0.25, ease: 'circ.out'})
+                    tl2.to(ball, {x: (aim.x+(aim.x/3)), y:-(goalBox.y-goalBox.height), scale: .12, duration: 0.25, ease: 'circ.out'})
                     gsap.to(timerBar, {width:'100%', duration: 1, delay:1, ease: "none" })
                     function checkHit() {
                         // filter targets - set in rows
