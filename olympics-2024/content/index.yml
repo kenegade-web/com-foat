@@ -10,20 +10,20 @@ intro:
     button: Bring It On
 soccerIntro:
     title: Advanced Global Connectivity Solutions
-    copy1: Comcast Business is helping provide seamless connectivity and unparalleled coverage of the Paris Olympics through our Superior Connectivity Ethernet solutions, broadcast station partnerships, and over 200 circuits with speeds up to 100 Gbps.
-    copy2: And now you can help! Answer questions about Comcast Business to win chances to play your favorite Olympic sports. Each right answer earns you a shot. Get all four right and you’ll gain an extra chance! The faster your time, the higher you will land on the leaderboard, Are you ready?
+    copy1: Comcast Business is helping provide seamless connectivity and unparalleled coverage of the Paris Olympics through our Superior Connectivity Ethernet solutions, broadcast station partnerships, and over 200 circuits with speeds up to 100 Gbps. And now you can help!
+    copy2: Answer questions about Comcast Business to earn chances to play your favorite Olympic sports. Each right answer earns you a shot. Get all four right and you’ll gain an extra chance! The faster your time, the higher you will land on the leaderboard, Are you ready?
     button1: Next
     button2: i'm Ready
 howToSoccer:
     title: Welcome to The Parc des Princes
-    copy: To shoot, click and pull back on the ball. Time your release to sneak it past the goalie and score.
+    copy: To shoot, click and pull back on the ball. Time your release to sneak it past the keeper and score.
     copy1: The faster your time, the higher you will land on the leaderboard.
     image1: howto-soccer.svg
     button2: I'm Ready
 archeryIntro:
     title: Powering Businesses with Connectivity, Security, and Entertainment at Every Level
-    copy1: Comcast Business’s speed, connectivity, and reliability ensure businesses like bars and restaurants can host amazing Olympics watch parties and retail businesses have the bandwidth required to handle increased online orders.
-    copy2: Just like before, you need to answer questions about Comcast Busines. This time, though, each right answer earns you an arrow. Get all four right and gain an extra shot on The Esplanade des Invalides archery field! 
+    copy1: Comcast Business’ speed, connectivity, and reliability ensure businesses like bars and restaurants can host amazing Olympics watch parties and retail businesses have the bandwidth required to handle increased online orders.
+    copy2: Just like before, you need to answer questions about Comcast Business. This time, though, each right answer earns you an arrow. Get all four right and gain an extra shot on The Esplanade des Invalides archery field! 
     button1: Next
     button2: Bring It On
 howToArchery:

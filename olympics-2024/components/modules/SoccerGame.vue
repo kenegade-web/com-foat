@@ -53,7 +53,7 @@ export default {
         },
         scoreUpdate() {
             if (this.summary) {
-                    return `You scored <span style="font-family: 'sporty-pro' !important; font-size: 3.5rem !important; font-weight: 500;">${this.roundScore}</span> points in soccer!`
+                    return `You scored <span style="font-family: 'sporty-pro' !important; font-size: 3.5rem !important; font-weight: 500;">${this.roundScore}</span> points in football!`
             } else {
                 return ''
             }
