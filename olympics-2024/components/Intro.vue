@@ -7,7 +7,7 @@
         section
             .modal(v-if='intro')
                 header
-                    img.cb-logo(src="QfG-logo.svg")
+                    img.cb-logo(src="QfG-Logo.svg")
                 section
                     span(v-html='data.copy')
                     span.mt-3(v-html='data.copy2')
