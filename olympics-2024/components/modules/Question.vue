@@ -165,14 +165,14 @@ export default {
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .question-module
+        height: 100vh
         .question
-            grid-template-rows: 1fr 4fr 2fr
+            display: flex
+            height: 100vh
             section
                 .modal
                     grid-template-rows: 0.5fr 1fr auto
                     width: 92%
-                    background-image: url(~static/bg-modal-left.svg), url(~static/bg-modal-right.svg)
-                    background-position: top left
                     &.alt
                         grid-template-rows: 0fr 3.5fr 1fr
                     header
@@ -214,4 +214,7 @@ export default {
                                 margin: 5% auto
                                 align-items: center
                                 font-size: 1.5rem
+                        .next
+                            align-self: center
+                            
 </style>

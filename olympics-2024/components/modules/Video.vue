@@ -1,12 +1,12 @@
 <template lang="pug">
 .video-modal
     header
-        p Watch this video to learn more.
+        p Watch video for the knowledge you need on your CB Quest for Gold
     section
         .video-frame
             <iframe src="https://player.vimeo.com/video/990185922?h=8272103f6e" frameborder="0" allowfullscreen allow="autoplay; encrypted-media"></iframe>
     footer
-        button.primary.fade-enter-active(:class="{'fade-enter' : hideSkip}" @click='handleNext') Next
+        button.primary.fade-enter-active(:class="{'fade-enter' : hideSkip}" @click='handleNext') Skip
 </template>
 
 <script>
@@ -116,4 +116,18 @@ export default {
             z-index: 99
             max-width: 350px
             margin: 1rem auto
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+    .video-modal
+        grid-template-rows: 0.5fr auto 0.5fr
+        header
+        section
+            flex-flow: column
+            .video-frame
+                width: 90vw
+    footer
+        .cb-kn-logo
+            width: 250px
+            align-self: flex-end
+            margin-bottom: 1rem
+            pointer-events: none
 </style>
