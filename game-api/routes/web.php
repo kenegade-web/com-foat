@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SolutionsEntryController;
 use App\Http\Controllers\EventEntryController;
 use App\Http\Controllers\GolfEntryController;
+use App\Http\Controllers\OlympicEntryController;
 
 /*
 |--------------------------------------------------------------------------
@@ -32,6 +33,8 @@ Route::get('/event-leaderboard/{version?}', [EventEntryController::class, 'index
 Route::post('/event-leaderboard/{version?}', [EventEntryController::class, 'store']);
 Route::get('/golf-event/{version?}', [GolfEntryController::class, 'index']);
 Route::post('/golf-event/{version?}', [GolfEntryController::class, 'store']);
+Route::get('/olympics-2024/{version?}', [OlympicEntryController::class, 'index']);
+Route::post('/olympics-2024/{version?}', [OlympicEntryController::class, 'store']);
 // Route::post('/event-leaderboard', [EventEntryController::class, 'store']);
 Route::get('/', function (){
     return view('welcome');

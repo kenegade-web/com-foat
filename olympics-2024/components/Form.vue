@@ -43,10 +43,10 @@ export default {
     data() {
     return {
         errors: [],
-        entry: {
-            display_name: 'Ken',
-            email: 'ken@ken.com',
-        }
+            entry: {
+                display_name: 'Ken',
+                email: 'ken@ken.com',
+            }
         }
     },
     methods: {
@@ -67,7 +67,8 @@ export default {
             }
 
             if (!this.errors.length) {
-                this.$store.commit('setUser', this.entry)
+                this.$store.dispatch('postScore')
+                // this.$store.commit('setUser', this.entry)
             }
 
             e.preventDefault()

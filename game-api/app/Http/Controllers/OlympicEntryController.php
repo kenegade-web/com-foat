@@ -44,7 +44,7 @@ class OlympicEntryController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request, $eventId = null)
+    public function store(Request $request)
     {
         //
         $entry = OlympicEntry::where([['email', '=', $request->input('email')]])->first();

@@ -60,9 +60,10 @@ export const state = () => ({
     },
     entry: {
         event_id: 'cb_olmypics',
-        display_name: '',
-        email: '',
-        score: 0,
+        display_name: 'Ken Test',
+        email: 'ken@ken.com',
+        score: 10,
+        correct: 10
     },
     axiosLink: 'https://game-api.xcentercentral.com'
     // axiosLink: 'http://localhost:3000/'
