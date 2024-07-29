@@ -67,8 +67,12 @@ export default {
             })
         },
     },
-    router: {
-        base: process.env.NODE_ENV === 'production' ? '/olympics-2024/game' : '/',
+    router() {
+        if (process.env.NODE_ENV === 'production') {
+            base: '/olympics-2024/game'
+        } else {
+            base: '/'
+        }
     },
     generate: {
         dir: 'game',
