@@ -67,13 +67,8 @@ export default {
             })
         },
     },
-    router() {
-        if (process.env.NODE_ENV === 'production') {
-            base: '/quest-for-gold/game'
-            // base: '/olympics-2024/game'
-        } else {
-            base: '/'
-        }
+    router: {
+        base: process.env.NODE_ENV === 'production' ? '/quest-for-gold/game' : '/',
     },
     generate: {
         dir: 'game',
