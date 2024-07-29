@@ -69,7 +69,8 @@ export default {
     },
     router() {
         if (process.env.NODE_ENV === 'production') {
-            base: '/olympics-2024/game'
+            base: '/quest-for-gold/game'
+            // base: '/olympics-2024/game'
         } else {
             base: '/'
         }
