@@ -108,6 +108,7 @@ export const mutations = {
                 break
             case 'soccer':
             case 'archery':
+            case 'basketball':
                 switch (state.gamePart) {
                     case 'intro':
                         state.gamePart = 'trivia'
@@ -371,6 +372,10 @@ export const mutations = {
     handleMobile(state, val) {
         state.mobile = val
     },
+    handleDevBasketball(state) {
+        state.view = 'basketball'
+        state.gamePart = 'trivia'
+    }
 
 }
 export const actions = {

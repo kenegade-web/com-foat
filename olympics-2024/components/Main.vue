@@ -11,6 +11,7 @@
         ModulesVideo(v-if='view === "feature-video"')
         Soccer(v-if='view === "soccer"')
         Archery(v-if='view === "archery"')
+        Basketball(v-if='view === "basketball"')
         HowTo(v-if='view === "howto"')
         Outro(v-if='view === "outro"')
     footer
@@ -26,6 +27,7 @@ export default {
     mixins: [animations],
     computed: { ...mapGetters({}), ...mapState(['view', 'current', 'animate', 'response', 'gamePart', 'freeze', 'showLeaderboard']) },
     mounted() {
+        // this.$store.commit('handleDevBasketball')
         this.$store.commit('setQuestions')
     },
     watch: {

@@ -2,7 +2,5 @@
 Main
 </template>
 <script>
-export default {
-  //middleware: ['password-protect']
-}
+export default {}
 </script>

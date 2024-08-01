@@ -22,6 +22,15 @@
                         p(v-html='archeryData.copy1')
                         p.earning(v-html="throwsEarned") 
                         button.hack.primary(@click='handleView') {{archeryData.button2}}
+                section(v-if="view==='basketball'")
+                    .details
+                        img(:src='archeryData.image1')
+                    .copy.text-left
+                        h1(v-html='archeryData.title')
+                        p(v-html='archeryData.copy')
+                        p(v-html='archeryData.copy1')
+                        p.earning(v-html="throwsEarned") 
+                        button.hack.primary(@click='handleView') {{archeryData.button2}}
 </template>
 
 <script>
@@ -32,14 +41,13 @@ export default {
         ...mapGetters({ soccerData: 'howtoSoccerData', archeryData: 'howtoArcheryData' }),
         ...mapState(['view', 'howto', 'throws']),
         throwsEarned() {
-            let throwCopy = this.throws === 5 ? 
-                `You got all the questions correct, so you earned 4 shots, plus a bonus ${this.shot}! Have fun!` :
-                `You earned ${this.throws} shots.  Have fun!`
+            let throwCopy =
+                this.throws === 5 ? `You got all the questions correct, so you earned 4 shots, plus a bonus ${this.shot}! Have fun!` : `You earned ${this.throws} shots.  Have fun!`
             return throwCopy
         },
         shot() {
             return this.view === 'soccer' ? 'ball' : 'arrow'
-        }
+        },
     },
     methods: {
         handleView() {
@@ -48,7 +56,7 @@ export default {
         },
     },
     mounted() {
-        gsap.set('.modal#howto', { x: "100%" })
+        gsap.set('.modal#howto', { x: '100%' })
         gsap.to('.modal#howto', { duration: 1, x: 0, delay: 1, opacity: 1, ease: 'power4.out' })
     },
 }
