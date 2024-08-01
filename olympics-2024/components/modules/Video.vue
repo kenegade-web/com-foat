@@ -18,25 +18,25 @@ export default {
         return {
             player: Object,
             featureVideoPlayed: false,
-            hideSkip : true
+            hideSkip: true,
         }
     },
     mounted() {
         this.setVideo()
         window.player = this.player
-        gsap.set('.video-modal', { y: "-100%", opacity: 0 })
-        gsap.to('.video-modal', { duration: 1, y: 0,  opacity: 1, ease: 'power4.out' })
+        gsap.set('.video-modal', { y: '-100%', opacity: 0 })
+        gsap.to('.video-modal', { duration: 1, y: 0, opacity: 1, ease: 'power4.out' })
     },
-    computed:{
+    computed: {
         ...mapState(['vidProgress', 'animate', 'view']),
         length() {
             return { width: `${this.vidProgress}%` }
-        }
+        },
     },
     methods: {
         setVideo(val) {
             const vidFrame = document.querySelector('iframe')
-            this.player = new Player(vidFrame);
+            this.player = new Player(vidFrame)
 
             console.log(this.player)
             this.$nextTick(() => {
@@ -60,7 +60,7 @@ export default {
             this.player.pause()
             this.$store.commit('setAnimate', 'fadeVideo')
         },
-    }
+    },
 }
 </script>
 
@@ -119,7 +119,6 @@ export default {
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .video-modal
         grid-template-rows: 0.5fr auto 0.5fr
-        header
         section
             flex-flow: column
             .video-frame

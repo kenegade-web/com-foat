@@ -1,4 +1,4 @@
-<template lang='pug'>
+<template lang="pug">
 section
     .modal#leaderboard
         //- .column.board-grid.grid1(v-if='!mobile')
@@ -84,9 +84,15 @@ export default {
         // ...mapState(['leaderboard']),
         // ...mapState({ leaderboard: 'dummy', boardScroll: 'boardScroll', gameLive: 'gameLive', mobile: 'mobile' }),
         ...mapState(['leaderboard', 'boardScroll', 'gameLive', 'mobile']),
-        top15() { return this.leaderboard.slice(this.boardsLeft[0], this.boardsLeft[1]) },
-        top30() { return this.leaderboard.slice(this.boardsRight[0], this.boardsRight[1]) },
-        all() { return this.leaderboard },
+        top15() {
+            return this.leaderboard.slice(this.boardsLeft[0], this.boardsLeft[1])
+        },
+        top30() {
+            return this.leaderboard.slice(this.boardsRight[0], this.boardsRight[1])
+        },
+        all() {
+            return this.leaderboard
+        },
         boardStart() {
             return this.boardIndex * 15
         },
@@ -101,7 +107,7 @@ export default {
         },
         leaderPage() {
             return location.pathname.indexOf('leaderboard') > 0 ? true : false
-        }
+        },
     },
 
     data() {
@@ -126,7 +132,7 @@ export default {
             const mqMatch = (e) => this.$store.commit('handleMobile', e.matches)
             mqMatch(mq)
             mq.addEventListener('change', mqMatch)
-        }
+        },
     },
     watch: {
         boardIndex() {
@@ -139,9 +145,11 @@ export default {
         },
         boardScroll(val) {
             console.log('boardScroll' + val)
-            val ? setInterval(() => {
-                this.boardIndex++
-            }, 7000) : null
+            val
+                ? setInterval(() => {
+                    this.boardIndex++
+                }, 7000)
+                : null
         },
         mobile(val) {
             if (val === false) {
@@ -149,8 +157,8 @@ export default {
                     this.$store.dispatch('getLeaderboard')
                 }, 30000)
             }
-        }
-    }
+        },
+    },
 }
 </script>
 
@@ -279,7 +287,7 @@ section
                             border-left: none
                     &:nth-child(3)
                         margin-left: 12px
-                    &.ltm-rank
+                    // &.ltm-rank
                     // width: 3vw
                     span
                         color: white
@@ -337,8 +345,4 @@ section
       //   display: none
       // & > div
       //   // width: 90%
-
-
-
 </style>
-

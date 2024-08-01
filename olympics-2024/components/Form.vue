@@ -1,4 +1,4 @@
-<template lang='pug'>
+<template lang="pug">
 .form-module
     .enter
         header
@@ -38,15 +38,16 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters({ data: 'formData' }), ...mapState(['view', 'formResponse']),
+        ...mapGetters({ data: 'formData' }),
+        ...mapState(['view', 'formResponse']),
     },
     data() {
-    return {
-        errors: [],
+        return {
+            errors: [],
             entry: {
                 display_name: '',
                 email: '',
-            }
+            },
         }
     },
     methods: {
@@ -58,7 +59,7 @@ export default {
             this.errors = []
 
             if (!this.entry.display_name) {
-                this.errors.push("Name required.")
+                this.errors.push('Name required.')
             }
             if (!this.entry.email) {
                 this.errors.push('Valid Comcast email required.')
@@ -76,11 +77,11 @@ export default {
             var re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
             return re.test(this.entry.email)
         },
-  }
+    },
 }
 </script>
 
-<style lang='sass' scoped>
+<style lang="sass" scoped>
 .form-module
     display: flex
     justify-content: center
@@ -118,7 +119,7 @@ export default {
                     @include flex-center
                     flex-direction: column
                 header
-                    padding: 2% 0 0 0 
+                    padding: 2% 0 0 0
                     background: linear-gradient(180deg, #0000008a, transparent)
                     h1
                         @include x-font-bold
@@ -155,12 +156,12 @@ export default {
                                 text-align: left
                         input
                             border-radius: 2px
-                            padding: .45rem .45rem .3rem 
+                            padding: .45rem .45rem .3rem
                             margin-bottom: 1em
                             border: 2px solid $cb-white
                             background: rgb(0 0 0 / 25%)
                             width: 100%
-                            margin: auto auto 2% 
+                            margin: auto auto 2%
                             font-size: 100%
                             font-weight: 300
                             &:focus-visible
@@ -185,12 +186,10 @@ export default {
             .cb-logo
                 top: 1.6rem
                 width: 20%
-    header
     #formModal
         grid-template-rows: .5fr auto 1fr
         header
             padding: 1% 0 0 0
             h1
                 font-size: 2.5rem
-
 </style>
