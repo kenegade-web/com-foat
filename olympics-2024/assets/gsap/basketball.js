@@ -19,12 +19,16 @@ export const basketballGame = {
     methods: {
         setBasketball() {
             gsap.set('#ball, .meters, .aim-module', { opacity: 0 })
-            
-            gsap.set('.meter:nth-child(1)', { filter: 'drop-shadow(0px 0px 6px rgba(223, 206, 142, 0.8))' })
-            gsap.set('.meter:nth-child(2)', { fill: 'rgb(223 206 142)' })
-            gsap.set('.meter:nth-child(3)', { stroke: 'rgb(223 206 142)', drawSVG: '0% 0%' })
-            gsap.set('.meter:nth-child(4)', { stroke: 'rgb(223 206 142)', drawSVG: '0% 0%' })
+            gsap.set('#ball', { y: '-130%', transformOrigin: '50% 50%'})
+            gsap.set('.hoop-over', { opacity: 0})
+            gsap.set('#ball #border', { stroke: 'rgba(0,0,0,0.1)', strokeWidth: 22})
+            gsap.set('.meter:nth-child(1)', { filter: 'drop-shadow(0px 0px 6px rgba(209, 170, 131, 0.8))' })
+            gsap.set('.meter:nth-child(2)', { fill: 'rgb(209, 170, 131)' })
+            gsap.set('.meter:nth-child(3)', { stroke: 'rgb(209, 170, 131)', drawSVG: '0% 0%' })
+            gsap.set('.meter:nth-child(4)', { stroke: 'rgb(209, 170, 131)', drawSVG: '0% 0%' })
             setTimeout(() => this.playBasketball(), 1000)
+            // temp
+            gsap.set('.temp',{stroke: 'yellow'})
         },
 
         playBasketball() {
@@ -32,14 +36,14 @@ export const basketballGame = {
 
             const tl = gsap.timeline()
             tl.to('.game-module, .aim-module', { opacity: 1, y: 0, duration: 0.5, ease: 'sine' })
-                .add(() => showBall())
+              .add(() => showBall())
             // .add(() => this.playKeeper(), '+=1')
 
             const showBall = () => {
                 const tl = gsap.timeline({ onComplete: () => this.$store.commit('setFirstTime') })
-                tl.to('#ball', { opacity: 1, duration: 1, ease: 'sine' })
-                    .to('.meters', { opacity: 1, ease: 'sine' }, '<')
-                    .to('.aim #ball #border', { stroke: this.firstTime ? '#FFD743' : 'rgba(0,0,0,.1)', duration: 0.25, repeat: 5, yoyo: true, ease: 'circ.inOut' }, '< +0.5')
+                tl.to('#ball', {opacity: 1, y: 0, duration: 2, ease: 'bounce.out'}, '>')
+                  .to('.meters', { opacity: 1, ease: 'sine' }, '>')
+                  .to('#ball #border', { stroke: this.firstTime ? 'rgba(238, 193, 64, 1)' : 'rgba(0,0,0,.1)', duration: 0.25, repeat: 3, yoyo: true, ease: 'sine.inOut' }, '>')
             }
             //
             setTimeout(() => (this.aimBasketball()), 1000)
@@ -64,10 +68,12 @@ export const basketballGame = {
             const hoop = document.querySelector('#box1')
             const pos = () => MotionPathPlugin.getRelativePosition(ball, hoop, [0.5, 0.5], [0.5, 0.5])
             const allTargets = ['#target1', '#target2A', '#target2B', '#target2C', '#target3A', '#target3B', '#target3C']
+            let isHit = false // stop iteration
             let aim
 
             const update = () => {
                 this.$store.commit('handleFreeze', { val: true, time: 2000 })
+                gsap.set('.hoop-over', { opacity: 0})
             }
             // outside draggable function / this scope
             const throws = () => this.$store.commit('setThrows')
@@ -124,61 +130,85 @@ export const basketballGame = {
 
                     function checkHit() {
 
-                        // stop iterasting after first hit
-                        let isHit = false
-
                         allTargets.forEach((target) => {
-                            if(target.includes('3') && !isHit) {
-                                if (Draggable.hitTest(hit, target, '30%')) {
-                                    isHit = 3
+                            
+                            if(target.includes('1') && !isHit) {
+                                if (Draggable.hitTest(hit, target, '40%')) {
                                     scoreIt()
-                                    
+                                    isHit = true
                                     tl2.pause()
                                     
                                     const tl = gsap.timeline() 
-                                    gsap.to('#box3', { fill: '#E13758', duration: 0.25, repeat: 5, yoyo: true, ease: 'sine.inOut' })
-                                    tl.to(ball, {x: `+=${pos().x}`, y: `+=${pos().y}`, duration: 0.5, delay: 0.25,ease: 'sine'})
+
+                                    gsap.to('.hoop-over', { opacity: 1, duration: 0.25, delay: 0.25})
+                                    
+                                    gsap.to('#box1bg', { fill: 'rgba(238, 193, 64, 0.75)', duration: 0.25, repeat: 5, yoyo: true, ease: 'sine.inOut' })
+                                    gsap.to('#box1', { opacity:0.65, duration: 0.25, repeat: 5, yoyo: true, ease: 'sine.inOut' })
+
+                                    tl.to(ball, {x: `+=${pos().x}`, y: `+=${pos().y}`, duration: 0.5, delay: 0.25, ease: 'sine'})
                                         .to(ball, { x: 0, y: 0, duration: 2.5, scale: 1, ease: 'bounce.out' })
+
                                 }
                                 
                             }
                             else if(target.includes('2') && !isHit) {
-                                if (Draggable.hitTest(hit, target, '30%')) {
-                                    isHit = 2
+                                if (Draggable.hitTest(hit, target, '45%')) {
                                     scoreIt()
-                                    
+                                    isHit = true
                                     tl2.pause()
 
                                     const tl = gsap.timeline() 
-                                    gsap.to('#box2', { fill: '#E13758', duration: 0.25, repeat: 5, yoyo: true, ease: 'sine.inOut' })
-                                    tl.to(ball, {x: `+=${pos().x}`, y: `+=${pos().y}`, duration: 0.5, delay: 0.25, ease: 'sine'})
-                                        .to(ball, { x: 0, y: 0, duration: 2.5, scale: 1, ease: 'bounce.out' })
+
+                                    gsap.to('.hoop-over', { opacity: 1, duration: 0.25, delay: 0.25})
+
+                                    gsap.to('#box2bg', { fill: 'rgba(238, 193, 64, 0.75)', duration: 0.25, repeat: 5, yoyo: true, ease: 'sine.inOut' })
+                                    gsap.to('#box2', { opacity:0.65, duration: 0.25, repeat: 5, yoyo: true, ease: 'sine.inOut' })
+                                    
+                                    tl.to(ball, {
+                                        duration: 0.5, 
+                                        delay: 0.25,
+                                        ease: 'circ.out',
+                                        motionPath: {
+                                          path: `#score2${target.slice(-1)}`,
+                                          align: `#score2${target.slice(-1)}`,
+                                          alignOrigin: [0.5, 0.5]
+                                        }})
+                                        .to(ball, { y: 0, transformOrigin: '50% 50%', duration: 2.5, scale: 1, ease: 'bounce.out' }, '>')
+                                        .to(ball, { x: 0, duration: 2.5, ease: 'bounce.out' }, '> + 4')
 
                                 }
                                 
                             }
-                            else if(target.includes('1') && !isHit) {
-                                if (Draggable.hitTest(hit, target, '30%')) {
-                                    isHit = 1
+                            else if(target.includes('3') && !isHit) {
+                                if (Draggable.hitTest(hit, target, '50%')) {
                                     scoreIt()
-                                    
-                                    // tl2.pause()
+                                    isHit = true
+                                    tl2.pause()
                                     
                                     const tl = gsap.timeline() 
 
-                                    gsap.to('#box1', { fill: '#E13758', duration: 0.25, repeat: 5, yoyo: true, ease: 'sine.inOut' })
+                                    gsap.to('.hoop-over', { opacity: 1, duration: 0.25, delay: 0.25})
+                                    
+                                    gsap.to('#box3bg', { fill: 'rgba(238, 193, 64, 0.75)', duration: 0.25, repeat: 5, yoyo: true, ease: 'sine.inOut' })
+                                    gsap.to('#box3', { opacity:0.65, duration: 0.25, repeat: 5, yoyo: true, ease: 'sine.inOut' })
 
-                                    tl.to(ball, {x: `+=${pos().x}`, y: `+=${pos().y}`, duration: 0.5, delay: 0.25, ease: 'sine'})
-                                        .to(ball, { x: 0, y: 0, duration: 2.5, scale: 1, ease: 'bounce.out' })
-
+                                    tl.to(ball, {
+                                        duration: 0.5, 
+                                        delay: 0.25,
+                                        ease: 'circ.out',
+                                        motionPath: {
+                                            path: `#score3${target.slice(-1)}`,
+                                            align: `#score3${target.slice(-1)}`,
+                                          alignOrigin: [0.5, 0.5]
+                                        }})
+                                        .to(ball, { y: 0, transformOrigin: '50% 50%', duration: 2.5, scale: 1, ease: 'bounce.out' }, '>')
+                                        .to(ball, { x: 0, duration: 2.5, ease: 'bounce.out' }, '> + 4')
                                 }
                                 
                             }
                         })
-                        // reset hit
-                        setTimeout(() => {
-                            isHit = false
-                        }, 3000)
+                        // reset iteration
+                        isHit = false
                     }
                 },
             })
