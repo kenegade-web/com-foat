@@ -1,4 +1,4 @@
-<template lang='pug'>
+<template lang="pug">
 .top-module(:class='view')
     .timer(v-if='view === "soccer"  && !summary')
         .bonus-wrap
@@ -8,23 +8,27 @@
                 span Time Bonus
                 .timer-bar-wrap
                     span#timer-bar
-    .score.top(v-if='(view === "soccer" || view === "archery") && !summary')
+    .score.top(v-if='(view === "soccer" || view === "archery" || view === "basketball") && !summary')
         p(:class='view') {{ roundScore }} 
-        .throws(v-if='view === "soccer" && !summary || view === "archery"')
+        .throws(v-if='view === "soccer" && !summary || view === "archery" || view === "basketball"')
             img.throw(v-for='icon in throws' src='soccer-icon.svg' v-if='view === "soccer"')
             img.arrow(v-for='icon in throws' src='arrow-icon.svg' v-if='view === "archery"')
+            img.bball(v-for='icon in throws' src='basketball-icon.svg' v-if='view === "basketball"')
 </template>
 <script>
-    import { mapState, mapGetters } from 'vuex'
-    export default {
-        computed: {
-            ...mapGetters({}), ...mapState(['view', 'targets', 'score', 'roundScore', 'throws', 'currentScore',  'summary', 'timeBonus']),
-            link() { return 'https://renegadecommunications.com?utm_source=snowball-fight&utm_medium=game&utm_campaign=biggame' }
+import { mapState, mapGetters } from 'vuex'
+export default {
+    computed: {
+        ...mapGetters({}),
+        ...mapState(['view', 'targets', 'score', 'roundScore', 'throws', 'currentScore', 'summary', 'timeBonus']),
+        link() {
+            return 'https://renegadecommunications.com?utm_source=snowball-fight&utm_medium=game&utm_campaign=biggame'
         },
-    }
+    },
+}
 </script>
 
-<style lang='sass' scoped>
+<style lang="sass" scoped>
 .top-module
     position: absolute
     display: flex
@@ -155,7 +159,10 @@
                 width: 40px
                 position: relative
                 margin: -6px
-                // margin: 0.35rem
+            .bball
+                width: 18%
+                padding: 0 2% 0 0
+                margin-top: 0.1rem
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .top-module
         img.top
@@ -167,5 +174,4 @@
                 width: 175px
                 margin: 0
                 left: -210px
-
 </style>

@@ -2,7 +2,7 @@
 .main-screen(:class='[view, {freeze}]')
     include ../assets/pug/index
     header
-        ModulesTop(v-if='gamePart === "action" && (view === "soccer" || view === "archery")')
+        ModulesTop(v-if='gamePart === "action" && (view === "soccer" || view === "archery" || view === "basketball")')
     section
         Leaderboard(v-if='view === ("intro") && showLeaderboard')
         Leaderboard(v-if='view === ("form") && showLeaderboard')
@@ -15,7 +15,7 @@
         HowTo(v-if='view === "howto"')
         Outro(v-if='view === "outro"')
     footer
-        ModulesAim(v-if='gamePart === "action" && (view === "soccer" || view === "archery")')
+        ModulesAim(v-if='gamePart === "action" && (view === "soccer" || view === "archery"|| view === "basketball")')
     ModulesBackground
 </template>
 
@@ -27,7 +27,7 @@ export default {
     mixins: [animations],
     computed: { ...mapGetters({}), ...mapState(['view', 'current', 'animate', 'response', 'gamePart', 'freeze', 'showLeaderboard']) },
     mounted() {
-        // this.$store.commit('handleDevBasketball')
+        // this.$store.commit('handleDevBasketball') // <!--
         this.$store.commit('setQuestions')
     },
     watch: {

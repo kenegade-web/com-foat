@@ -1,18 +1,19 @@
 <template lang="pug">
 .aim-module(v-if ="!summary")
     include ../../assets/pug/index
-    +aim
+    template(v-if='view !== "basketball"')
+        +aim
+    template(v-else)
+        +aimBasketball
 
 </template>
 <script>
 import { mapState } from 'vuex'
 export default {
     computed: {
-        ...mapState(['summary']),
+        ...mapState(['summary', 'view']),
     },
-
 }
-
 </script>
 
 <style lang="sass" scoped>
@@ -26,5 +27,4 @@ export default {
     height: 100%
     top: -30%
     z-index: 999
-
 </style>

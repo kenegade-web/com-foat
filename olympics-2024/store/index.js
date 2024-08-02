@@ -375,6 +375,8 @@ export const mutations = {
     handleDevBasketball(state) {
         state.view = 'basketball'
         state.gamePart = 'trivia'
+        state.question = 4
+        state.throws = 3
     }
 
 }

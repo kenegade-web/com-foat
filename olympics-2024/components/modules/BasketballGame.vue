@@ -1,6 +1,7 @@
 <template lang="pug">
-include ../../assets/pug/basketball
+include ../../assets/pug/index
 .game-module
+    .dev-aim
     .feedback(v-if="!summary")
         //- p {{shotStatus}}
     .target-area(v-if='animate !== "reset"')
@@ -21,8 +22,8 @@ import { basketballGame } from '../../assets/gsap/basketball'
 export default {
     mixins: [basketballGame],
     mounted() {
-        this.$store.commit('setAnimate', 'bgIn')
-        // this.setBoard()
+        // this.$store.commit('setAnimate', 'bgIn')
+        this.setBasketball()
     },
     watch: {},
     computed: {
@@ -47,6 +48,14 @@ export default {
 </script>
 
 <style lang="sass" scoped>
+.dev-aim
+    position: absolute
+    top: 50vh
+    left: 50vw
+    height: 4px
+    width: 4px
+    border-radius: 4px
+    outline: 2px solid yellow
 .game-module
     position: relative
     height: 100%
