@@ -6,6 +6,7 @@ include ../../assets/pug/index
         //- p {{shotStatus}}
     .target-area(v-if='animate !== "reset"')
         +arenaBasketball
+    +motionPath
     .summary(v-if='summary')
         header
             h1(v-html='title') {{  title }}
@@ -55,7 +56,7 @@ export default {
     height: 4px
     width: 4px
     border-radius: 4px
-    outline: 2px solid yellow
+    outline: 2px solid transparent
 .game-module
     position: relative
     height: 100%

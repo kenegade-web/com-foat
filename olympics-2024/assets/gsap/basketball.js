@@ -8,7 +8,7 @@ gsap.registerPlugin(Draggable, InertiaPlugin, drawSVG, Flip, MotionPathPlugin)
 import { mapState } from 'vuex'
 
 export const basketballGame = {
-    computed: { ...mapState(['throws', 'gameStop']) },
+    computed: { ...mapState(['throws', 'gameStop', 'missedBasket']) },
     data() {
         return {
             firstTime: true,
@@ -18,6 +18,7 @@ export const basketballGame = {
     },
     methods: {
         setBasketball() {
+            gsap.set('.hoop-over, .target-area', { pointerEvents: 'none' })
             gsap.set('#ball, .meters, .aim-module', { opacity: 0 })
             gsap.set('#ball', { y: '-130%', transformOrigin: '50% 50%'})
             gsap.set('.hoop-over', { opacity: 0})
@@ -27,8 +28,29 @@ export const basketballGame = {
             gsap.set('.meter:nth-child(3)', { stroke: 'rgb(209, 170, 131)', drawSVG: '0% 0%' })
             gsap.set('.meter:nth-child(4)', { stroke: 'rgb(209, 170, 131)', drawSVG: '0% 0%' })
             setTimeout(() => this.playBasketball(), 1000)
-            // temp
-            gsap.set('.temp',{stroke: 'yellow'})
+
+            // gsap.set('.temp',{stroke: 'yellow', strokeWidth: 3})
+            // gsap.set('.dev-aim',{outlineColor: 'yellow'})
+        },
+
+        playMotion(val) {
+            console.log(val)
+            const boardPath = document.querySelector('#motion')
+            
+            const tl = gsap.timeline({paused: true})
+            tl.to('.target-area, .hoop-over', {
+                duration: 2, 
+                delay: 1,
+                ease: 'none',
+                repeat: -1,
+                motionPath: {
+                  path: boardPath,
+                  align: boardPath,
+                  alignOrigin: [0.5, 0.5]
+            }})
+
+            val === 'pause' && gsap.killTweensOf('.target-area, .hoop-over')
+            val === 'play' && tl.play()
         },
 
         playBasketball() {
@@ -37,7 +59,6 @@ export const basketballGame = {
             const tl = gsap.timeline()
             tl.to('.game-module, .aim-module', { opacity: 1, y: 0, duration: 0.5, ease: 'sine' })
               .add(() => showBall())
-            // .add(() => this.playKeeper(), '+=1')
 
             const showBall = () => {
                 const tl = gsap.timeline({ onComplete: () => this.$store.commit('setFirstTime') })
@@ -45,45 +66,50 @@ export const basketballGame = {
                   .to('.meters', { opacity: 1, ease: 'sine' }, '>')
                   .to('#ball #border', { stroke: this.firstTime ? 'rgba(238, 193, 64, 1)' : 'rgba(0,0,0,.1)', duration: 0.25, repeat: 3, yoyo: true, ease: 'sine.inOut' }, '>')
             }
-            //
+
             setTimeout(() => (this.aimBasketball()), 1000)
-            setTimeout(() => this.startTimer(), 2000)
-        },
-        startTimer() {
-            console.log('start timer')
-            this.$store.commit('resetTimeBonus')
-            this.$store.commit('handleGameStop', false)
-            const timerBar = document.querySelector("#timer-bar")
-            gsap.fromTo(timerBar, { width: '100%' }, { width: 0, duration: 10, ease: "none" })
-            this.$store.dispatch('goTimer')
+            setTimeout(() => (this.playMotion('play')), 1000)
+            // start timer
         },
 
         aimBasketball() {
-
             const ball = document.querySelector("#ball")
             const hit = document.querySelector("#ball #hit")
             const bounds = document.querySelector("#bounds")
-            const timerBar = document.querySelector("#timer-bar")
             const aimTarget = document.querySelector('#box3').getBoundingClientRect()
-            const hoop = document.querySelector('#box1')
-            const pos = () => MotionPathPlugin.getRelativePosition(ball, hoop, [0.5, 0.5], [0.5, 0.5])
             const allTargets = ['#target1', '#target2A', '#target2B', '#target2C', '#target3A', '#target3B', '#target3C']
             let isHit = false // stop iteration
             let aim
 
+            // outside draggable function / this scope
+            const throws = () => this.$store.commit('setThrows')
+            const gameStop = () => (this.$store.commit('handleGameStop', true))
+            const scoreIt = (val) => (this.$store.commit('setRoundScore', val))
+            const startMotion = () => this.playMotion('play')
+            const stopMotion = () => this.playMotion('pause')
+            const setMissed = (val) => this.$store.commit('setMissedBasket', val)
+            let aimExit
+
+            const resetMiss = () => {
+                const tl = gsap.timeline()
+                tl.to(ball, { opacity: 0, duration: 0.25, ease: 'sine' })
+                  .to('.aim-module', {zIndex: 999, duration: 0}, '>')
+                  .to(ball, {x: '-100%', y: 0, scale: 1, duration: 0}, '>')
+                  .to(ball, { x: 0, opacity: 1, duration: 1.5, rotate: '+=360deg', ease: 'bounce.out' }, '> + 0.25')
+            }
+
+
             const update = () => {
                 this.$store.commit('handleFreeze', { val: true, time: 2000 })
                 gsap.set('.hoop-over', { opacity: 0})
+                setTimeout(() => {
+                    this.missedBasket && gsap.set('.aim-module', {zIndex: 8})
+                }, 500)
+                setTimeout(() => {
+                    this.missedBasket && resetMiss()
+                }, 1000)
             }
-            // outside draggable function / this scope
-            const throws = () => this.$store.commit('setThrows')
-            const gameStop = () => (this.$store.commit('handleGameStop', true), gsap.killTweensOf('#timer-bar'))
-            const scoreIt = () => (this.$store.commit('setRoundScore', 25))
-            const handleShot = (status) => (this.shotStatus = status)
-
-            let aimExit
-
-            //
+            
             Draggable.create(ball, {
                 type: "x,y",
                 edgeResistance: 0.65,
@@ -107,7 +133,9 @@ export const basketballGame = {
                     const scale = aimY * -1 >= 800 ? 0.6 : aimY * -1 >= 700 ? 0.7 : aimY * -1 >= 450 ? 0.8 : 0.8
                     throws()
                     gameStop()
+
                     console.log(aimExit)
+
                     // reset draw path
                     gsap.to('.meter:nth-child(3)', { drawSVG: '0% 0%', duration: 0.5, ease: 'power4' })
                     gsap.to('.meter:nth-child(4)', { drawSVG: '0% 0%', duration: 0.5, ease: 'power4' })
@@ -118,52 +146,67 @@ export const basketballGame = {
 
                     const tl2 = gsap.timeline({
                         onUpdate: () => {
-                            gsap.to(ball, { delay: 2.5, x: 0, y: 0, scale: 1, opacity: 1, duration: 0.25 })
                             checkHit()
                             update()
                         }
                     })
+
                     // throw ball
-                    tl2.to(ball, { x: aim.x, y: aimY, duration: 0.25, ease: 'circ.out' })
+                    tl2.to(ball, { x: aim.x, y: aimY, duration: 0.35, ease: 'circ.out' })
                        .to(ball, { scale: scale, duration: 0.5 }, '-=0.5')
-                    gsap.to(timerBar, { width: '100%', duration: 1, delay: 1, ease: "none" })
 
                     function checkHit() {
-
+                        // iterate all targets
                         allTargets.forEach((target) => {
-                            
+                            // target 1
                             if(target.includes('1') && !isHit) {
                                 if (Draggable.hitTest(hit, target, '40%')) {
-                                    scoreIt()
+                                    scoreIt(25)
+                                    console.log(`hit:${target} point:${25}`)
                                     isHit = true
+                                    setMissed(false)
                                     tl2.pause()
-                                    
-                                    const tl = gsap.timeline() 
+                                    stopMotion()
 
+                                    // show hoop in front of ball
                                     gsap.to('.hoop-over', { opacity: 1, duration: 0.25, delay: 0.25})
-                                    
-                                    gsap.to('#box1bg', { fill: 'rgba(238, 193, 64, 0.75)', duration: 0.25, repeat: 5, yoyo: true, ease: 'sine.inOut' })
+                                    // show hit
+                                    gsap.to('#box1bg', { fill: 'rgba(78, 163, 21, 0.75)', duration: 0.25, repeat: 5, yoyo: true, ease: 'sine.inOut' })
                                     gsap.to('#box1', { opacity:0.65, duration: 0.25, repeat: 5, yoyo: true, ease: 'sine.inOut' })
-
-                                    tl.to(ball, {x: `+=${pos().x}`, y: `+=${pos().y}`, duration: 0.5, delay: 0.25, ease: 'sine'})
-                                        .to(ball, { x: 0, y: 0, duration: 2.5, scale: 1, ease: 'bounce.out' })
-
+                                    // motiion path to hoop / down / bounce
+                                    const tl = gsap.timeline({onComplete: () => setMissed(true)}) 
+                                    tl.to(ball, {
+                                        duration: 0.5, 
+                                        delay: 0.25,
+                                        ease: 'circ.out',
+                                        motionPath: {
+                                          path: '#score1',
+                                          align: '#score1',
+                                          alignOrigin: [0.5, 0.5]
+                                        }})
+                                      .to(ball, { y: 0, transformOrigin: '50% 50%', duration: 2.5, ease: 'bounce.out' }, '>')
+                                      .to(ball, { x: 0, duration: 2, ease: 'bounce.out' }, '> -1.5')
+                                      .to(ball, { scale: 1, ease: 'sine', duration: 1 }, '< -0.5')
+                                      .add(() => startMotion(), '> -1')
                                 }
-                                
                             }
+                            // targets 2
                             else if(target.includes('2') && !isHit) {
                                 if (Draggable.hitTest(hit, target, '45%')) {
-                                    scoreIt()
+                                    scoreIt(15)
+                                    console.log(`hit:${target} point:${15}`)
                                     isHit = true
+                                    setMissed(false)
                                     tl2.pause()
+                                    stopMotion()
 
-                                    const tl = gsap.timeline() 
-
+                                    // show hoop in front of ball
                                     gsap.to('.hoop-over', { opacity: 1, duration: 0.25, delay: 0.25})
-
-                                    gsap.to('#box2bg', { fill: 'rgba(238, 193, 64, 0.75)', duration: 0.25, repeat: 5, yoyo: true, ease: 'sine.inOut' })
+                                    // show hit
+                                    gsap.to('#box2bg', { fill: 'rgba(241, 160, 8, 0.75)', duration: 0.25, repeat: 5, yoyo: true, ease: 'sine.inOut' })
                                     gsap.to('#box2', { opacity:0.65, duration: 0.25, repeat: 5, yoyo: true, ease: 'sine.inOut' })
-                                    
+                                    // motiion path to hoop / down / bounce
+                                    const tl = gsap.timeline({onComplete: () => setMissed(true)}) 
                                     tl.to(ball, {
                                         duration: 0.5, 
                                         delay: 0.25,
@@ -173,25 +216,29 @@ export const basketballGame = {
                                           align: `#score2${target.slice(-1)}`,
                                           alignOrigin: [0.5, 0.5]
                                         }})
-                                        .to(ball, { y: 0, transformOrigin: '50% 50%', duration: 2.5, scale: 1, ease: 'bounce.out' }, '>')
-                                        .to(ball, { x: 0, duration: 2.5, ease: 'bounce.out' }, '> + 4')
-
+                                      .to(ball, { y: 0, transformOrigin: '50% 50%', duration: 2.5, ease: 'bounce.out' }, '>')
+                                      .to(ball, { x: 0, duration: 2, ease: 'bounce.out' }, '> -1.5')
+                                      .to(ball, { scale: 1, ease: 'sine', duration: 1 }, '< -0.5')
+                                      .add(() => startMotion(), '> -1')
                                 }
-                                
                             }
+                            // targets 3
                             else if(target.includes('3') && !isHit) {
                                 if (Draggable.hitTest(hit, target, '50%')) {
-                                    scoreIt()
+                                    scoreIt(5)
+                                    console.log(`hit:${target} point:${5}`)
                                     isHit = true
+                                    setMissed(false)
                                     tl2.pause()
-                                    
-                                    const tl = gsap.timeline() 
+                                    stopMotion()
 
+                                    // show hoop in front of ball
                                     gsap.to('.hoop-over', { opacity: 1, duration: 0.25, delay: 0.25})
-                                    
-                                    gsap.to('#box3bg', { fill: 'rgba(238, 193, 64, 0.75)', duration: 0.25, repeat: 5, yoyo: true, ease: 'sine.inOut' })
+                                    // show hit
+                                    gsap.to('#box3bg', { fill: 'rgba(230, 48, 16, 0.75)', duration: 0.25, repeat: 5, yoyo: true, ease: 'sine.inOut' })
                                     gsap.to('#box3', { opacity:0.65, duration: 0.25, repeat: 5, yoyo: true, ease: 'sine.inOut' })
-
+                                    // motiion path to hoop / down / bounce
+                                    const tl = gsap.timeline({onComplete: () => setMissed(true)}) 
                                     tl.to(ball, {
                                         duration: 0.5, 
                                         delay: 0.25,
@@ -201,10 +248,11 @@ export const basketballGame = {
                                             align: `#score3${target.slice(-1)}`,
                                           alignOrigin: [0.5, 0.5]
                                         }})
-                                        .to(ball, { y: 0, transformOrigin: '50% 50%', duration: 2.5, scale: 1, ease: 'bounce.out' }, '>')
-                                        .to(ball, { x: 0, duration: 2.5, ease: 'bounce.out' }, '> + 4')
+                                        .to(ball, { y: 0, transformOrigin: '50% 50%', duration: 2.5, ease: 'bounce.out' }, '>')
+                                        .to(ball, { x: 0, duration: 2, ease: 'bounce.out' }, '> -1.5')
+                                        .to(ball, { scale: 1, ease: 'sine', duration: 1 }, '< -0.5')
+                                        .add(() => startMotion(), '> -1')
                                 }
-                                
                             }
                         })
                         // reset iteration

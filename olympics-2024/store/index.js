@@ -24,6 +24,7 @@ export const state = () => ({
     intro: true,
     leaderboard: [],
     mobile: false,
+    missedBasket: true,
     pastQuestions: [],
     playVideo: false,
     question: 1,
@@ -371,6 +372,9 @@ export const mutations = {
     },
     handleMobile(state, val) {
         state.mobile = val
+    },
+    setMissedBasket(state, val) {
+        state.missedBasket = val
     },
     handleDevBasketball(state) {
         state.view = 'basketball'
