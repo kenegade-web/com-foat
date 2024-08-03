@@ -16,7 +16,7 @@
                     button.start.red(@click='handleView') {{data.button}}
             .option(v-if='!intro')
         footer
-            img.cb-kn-logo(src="cb-kn-logo.png")
+            img.cb-kn-logo(src="cb-kn-logo.png" @click="handlePreview")
 </template>
 
 <script>
@@ -40,6 +40,21 @@ export default {
         showLeader() {
             this.$store.commit('handleFreeze', { val: true, time: 1500 })
             this.$store.dispatch('goToLeaderboard')
+        },
+        handleDevBasketball() {
+            this.$store.commit('handleDevBasketball')
+            setTimeout(() => {
+                this.$store.commit('setAnimate', 'fadeQuestion')
+            }, 1000)
+        },
+
+        handlePreview(event) {
+            if (event.shiftKey) {
+                this.$store.commit('handleDevBasketball')
+                setTimeout(() => {
+                    this.$store.commit('setAnimate', 'fadeQuestion')
+                }, 1000)
+            }
         },
     },
 }
@@ -138,7 +153,7 @@ export default {
                 width: 250px
                 align-self: flex-end
                 margin-bottom: 1rem
-                pointer-events: none
+                // pointer-events: none
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .intro-module

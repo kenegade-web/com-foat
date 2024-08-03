@@ -380,7 +380,7 @@ export const mutations = {
         state.view = 'basketball'
         state.gamePart = 'trivia'
         state.question = 4
-        state.throws = 3
+        state.throws = 4
     }
 
 }
