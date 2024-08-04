@@ -43,7 +43,7 @@ export default {
                 this.player.play()
             })
             this.player.on('timeupdate', (vid) => {
-                if (vid.percent >= 0.05 && !this.featureVideoPlayed) {
+                if (vid.percent >= 0.01 && !this.featureVideoPlayed) {
                     this.hideSkip = false
                 }
                 if (vid.percent >= 0.98 && !this.featureVideoPlayed) {
