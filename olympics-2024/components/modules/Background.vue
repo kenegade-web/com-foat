@@ -2,7 +2,7 @@
 .background-module
     .bg-transition
         img(src='~static/CB_USOPC_FullColor_r3.svg')
-    .bg-game(v-if='view === "soccer" || view === "archery"' :class='`${view}-${gamePart}`')
+    .bg-game(v-if='view === "soccer" || view === "archery" || view === "basketball"' :class='`${view}-${gamePart}`')
     .bg-main(v-if='view === "intro" || view === "video" || view === "form"')
     .video(:class='`v${videoId}`' :key='videoId' v-if="view==='outro'")
     .video(:class='`v${videoId}`' :key='videoId' v-else)
@@ -41,10 +41,7 @@ export default {
         },
         videoId(val) {
             this.$nextTick(() => {
-                val === 990303891 && (
-                    this.setVideo(val),
-                    gsap.to(`.video.v${this.videoId}`, { opacity: 1, onComplete: () => this.player.play() })
-                )
+                val === 990303891 && (this.setVideo(val), gsap.to(`.video.v${this.videoId}`, { opacity: 1, onComplete: () => this.player.play() }))
             })
             // this.setVideo(val)
         },
@@ -131,6 +128,12 @@ export default {
         &.archery-howto, &.archery-action
             opacity: 1
             background-image: url(~static/archery-bg.svg)
+        &.basketball-intro, &.basketball-trivia
+            opacity: 1
+            background-image: url(~static/archery-field.jpg)
+        &.basketball-howto, &.basketball-action
+            opacity: 1
+            background-image: url(~static/basketball-bg.png)
     .video
         opacity: 0
         position: absolute
