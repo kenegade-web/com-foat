@@ -3,7 +3,7 @@ include ../../assets/pug/index
 .game-module
     .dev-aim
     .feedback(v-if="!summary")
-        //- p {{shotStatus}}
+        p {{shotStatus}}
     .target-area(v-if='animate !== "reset"')
         +arenaBasketball
     +motionPath
@@ -26,7 +26,22 @@ export default {
         // this.$store.commit('setAnimate', 'bgIn')
         this.setBasketball()
     },
-    watch: {},
+    watch: {
+        shotStatus(val) {
+            console.log(val)
+            val
+                ? gsap.to('.feedback', { opacity: 1, scale: 1, duration: 0.25, ease: 'back.easeOut' })
+                : gsap.to('.feedback', {
+                    opacity: 0,
+                    scale: 0.5,
+                    duration: 0.25,
+                    ease: 'back.easeIn',
+                    // onComplete: () => {
+                    //     this.$store.commit('handleSummary')
+                    // },
+                })
+        },
+    },
     computed: {
         ...mapState(['animate', 'question', 'score', 'answer', 'summary', 'roundScore', 'gamePart']),
         title() {
@@ -73,7 +88,7 @@ export default {
         position: fixed
         display: flex
         flex-direction: column
-        background: radial-gradient(rgb(0 0 0 / 66%), transparent 40%)
+        background: radial-gradient(rgb(0 10 20 / 66%), transparent 40%)
         width: 100%
         height: 100vh
         font-size: 3rem
