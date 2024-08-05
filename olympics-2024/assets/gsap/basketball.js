@@ -143,7 +143,7 @@ export const basketballGame = {
                   .to(ball, { y: 0, transformOrigin: '50% 50%', duration: 2.5, ease: 'bounce.out' }, '>')
                   .to(ball, { x: 0, duration: 2, ease: 'bounce.out' }, '> -1.5')
                   .to(ball, { scale: 1, ease: 'sine', duration: 1 }, '< -0.5')
-                  .to('.meters', { opacity: 1, ease: 'sine', duratiion: 0.5 }, '> +1')
+                  .to('.meters', { opacity: 1, ease: 'sine', duration: 0.5 }, '> +1')
                   .add(() => startMotion(), '> -1')
             }
             
