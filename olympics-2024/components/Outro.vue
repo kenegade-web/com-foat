@@ -21,6 +21,7 @@
                         h1(v-html='data.title')
                         h2.mt-3.uppercase(v-html='this.points')
                         p(v-html='data.copy')
+                        p(v-html='data.copy2')
                 footer
                     button.red(@click='handleView("leaderboard")') {{data.button1}}
                     button.primary(@click='handleView("restart")') {{data.button2}}

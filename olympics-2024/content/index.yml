@@ -241,6 +241,7 @@ questions:
 results:
     title: Medal-Worthy Performance
     copy: You’ve shown you know Comcast Business and how it’s powering the Paris Olympics. Check out the leaderboard to see how you stack up against the competition, and then, like any good champion, try again to improve your score and shine!
+    copy2: 'Visit CB Knowledge Network to learn more about CB Solutions.'
     button1: Leaderboard
     button2: Play Again
     gold:

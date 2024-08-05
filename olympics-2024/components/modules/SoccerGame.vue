@@ -183,39 +183,108 @@ export default {
                 color: $cb-white
                 // max-width: 550px
             
-        
-@media only screen and (min-device-width: 320px) and (max-device-width: 600px) and (orientation: portrait)
+@media only screen and (max-width: 1280px) and (max-height: 720px) 
     .game-module
-        margin-top: 2.5rem
-        .arena, .targets
-            max-width: 92%
-        .arena-area *
-            -webkit-perspective: 1000
-            -webkit-backface-visibility: hidden
-            -webkit-transform: translate3d(0,0,0)
+        .target-area
+            #keeper
+                height: 115px
+                &.stand
+                    height: 115px
+                    bottom: 0
+            .goal-wrap
+                width: 285px
+@media only screen and (max-width: 1280px) and (max-height: 1024px) 
+    .game-module
+        .target-area
+            #keeper
+                height: 150px
+                transform: translate(-30%, 32vh)
+                &.stand
+                    height: 165px
+                    bottom: 14px
+            .goal-wrap
+                width: 355px
+                top: 52%
+@media only screen and (max-width: 1366px) and (max-height: 768px) 
+    .game-module
+        .target-area
+            #keeper
+                height: 135px
+                transform: translate(-30%, 30vh)
+                &.stand
+                    height: 135px
+                    bottom: 0px
+            .goal-wrap
+                width: 310px
+                top: 49%
+@media only screen and (max-width: 810px) and (max-height: 1080px) and (orientation: portrait)
+    .game-module
+        .target-area
+            #keeper
+                height: 135px
+                transform: translate(-30%, 33vh)
+                &.stand
+                    height: 135px
+                    bottom: 0px
+            .goal-wrap
+                width: 360px
+                top: 51%
+@media only screen and (min-width: 2550px) and (max-height: 1080px) and (orientation: landscape)
+    .game-module
+        .target-area
+            #keeper
+                height: 185px
+                transform: translate(-30%, 26vh)
+                &.stand
+                    height: 185px
+                    bottom: 0px
+            .goal-wrap
+                width: 430px
+                top: 42%
+@media only screen and (min-width: 2550px) and (max-height: 1440px) and (orientation: landscape)
+    .game-module
+        .target-area
+            #keeper
+                height: 210px
+                transform: translate(-30%, 33vh)
+                &.stand
+                    height: 210px
+                    bottom: 0px
+            .goal-wrap
+                width: 550px
+                top: 50%
+// @media only screen and (min-device-width: 320px) and (max-device-width: 600px) and (orientation: portrait)
+    // .game-module
+    //     margin-top: 2.5rem
+    //     .arena, .targets
+    //         max-width: 92%
+    //     .arena-area *
+    //         -webkit-perspective: 1000
+    //         -webkit-backface-visibility: hidden
+    //         -webkit-transform: translate3d(0,0,0)
 
-        .summary
-            grid-template-rows: 0.5fr 2.5fr 2fr
-            width: 92%
-            height: 100%
-            max-height: 80%
-            header
-                h1
-                    font-size: 3rem
-            section
-                height: 100%
-                p
-                    font-size: 2.5rem
-                    line-height: 1
-            footer
-                button
-                    height: 90px
-                    max-width: 98%
-                &.halftime
-                        flex-flow: column
-                        button
-                            &.primary, &.secondary
-                                max-width: 98%
-            &.halftime
-                top: auto
+    //     .summary
+    //         grid-template-rows: 0.5fr 2.5fr 2fr
+    //         width: 92%
+    //         height: 100%
+    //         max-height: 80%
+    //         header
+    //             h1
+    //                 font-size: 3rem
+    //         section
+    //             height: 100%
+    //             p
+    //                 font-size: 2.5rem
+    //                 line-height: 1
+    //         footer
+    //             button
+    //                 height: 90px
+    //                 max-width: 98%
+    //             &.halftime
+    //                     flex-flow: column
+    //                     button
+    //                         &.primary, &.secondary
+    //                             max-width: 98%
+    //         &.halftime
+    //             top: auto
 </style>
