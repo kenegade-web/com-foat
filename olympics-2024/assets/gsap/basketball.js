@@ -5,16 +5,14 @@ import MotionPathPlugin from 'gsap/MotionPathPlugin'
 import drawSVG from 'gsap/DrawSVGPlugin'
 import Flip from 'gsap/Flip'
 gsap.registerPlugin(Draggable, InertiaPlugin, drawSVG, Flip, MotionPathPlugin)
-
 import { mapState } from 'vuex'
-const tlMotion = gsap.timeline()
 
 export const basketballGame = {
     computed: { ...mapState(['throws', 'gameStop', 'missedBasket']) },
     data() {
         return {
             firstTime: true,
-            shotStatus: '',
+            shotStatus: ''
         }
     },
     methods: {
@@ -28,7 +26,6 @@ export const basketballGame = {
             gsap.set('.meter:nth-child(2)', { fill: 'rgb(209, 170, 131)' })
             gsap.set('.meter:nth-child(3)', { stroke: 'rgb(209, 170, 131)', drawSVG: '0% 0%' })
             gsap.set('.meter:nth-child(4)', { stroke: 'rgb(209, 170, 131)', drawSVG: '0% 0%' })
-            
             this.$store.commit('setTimeBonus', 0)
             setTimeout(() => this.playBasketball(), 1000)
 
@@ -39,7 +36,8 @@ export const basketballGame = {
         playMotion(val) {
             const boardPath = document.querySelector('#motion')
             
-            tlMotion.to('.target-area, .hoop-over', {
+            const tl = gsap.timeline({paused: true})
+            tl.to('.target-area, .hoop-over', {
                 duration: 12, 
                 delay: 1,
                 ease: 'none',
@@ -49,10 +47,9 @@ export const basketballGame = {
                   align: boardPath,
                   alignOrigin: [0.5, 0.5]
             }})
-            tlMotion.pause()
 
-            val === 'pause' && tlMotion.pause()
-            val === 'play' && tlMotion.resume()
+            val === 'pause' && gsap.killTweensOf('.target-area, .hoop-over')
+            val === 'play' && tl.play()
         },
 
         playBasketball() {
