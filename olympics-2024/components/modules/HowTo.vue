@@ -24,13 +24,13 @@
                         button.hack.primary(@click='handleView') {{archeryData.button2}}
                 section(v-if="view==='basketball'")
                     .details
-                        img(:src='archeryData.image1')
+                        img(:src='basketballData.image1')
                     .copy.text-left
-                        h1(v-html='archeryData.title')
-                        p(v-html='archeryData.copy')
-                        p(v-html='archeryData.copy1')
+                        h1(v-html='basketballData.title')
+                        p(v-html='basketballData.copy')
+                        p(v-html='basketballData.copy1')
                         p.earning(v-html="throwsEarned") 
-                        button.hack.primary(@click='handleView') {{archeryData.button2}}
+                        button.hack.primary(@click='handleView') {{basketballData.button2}}
 </template>
 
 <script>
@@ -38,7 +38,7 @@ import gsap from 'gsap'
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters({ soccerData: 'howtoSoccerData', archeryData: 'howtoArcheryData' }),
+        ...mapGetters({ soccerData: 'howtoSoccerData', archeryData: 'howtoArcheryData', basketballData: 'howtoBasketballData' }),
         ...mapState(['view', 'howto', 'throws']),
         throwsEarned() {
             let throwCopy =
