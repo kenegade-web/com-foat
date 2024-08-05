@@ -19,6 +19,9 @@ class CreateOlympicEntryTable extends Migration
             $table->string('medal')->nullable();
             $table->string('display_name');
             $table->string('email');
+            $table->integer('soccer')->nullable()->default(0);
+            $table->integer('archery')->nullable()->default(0);
+            $table->integer('basketball')->nullable()->default(0);
             $table->integer('correct')->nullable()->default(0);
             $table->integer('score')->nullable()->default(0);
             $table->timestamps();

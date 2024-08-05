@@ -124,7 +124,7 @@ export default {
             background-image: url(~static/football-field.svg)
         &.archery-intro, &.archery-trivia
             opacity: 1
-            background-image: url(~static/archery-field.jpg)
+            background-image: url(~static/archery-field-alt.jpg)
         &.archery-howto, &.archery-action
             opacity: 1
             background-image: url(~static/archery-bg.svg)

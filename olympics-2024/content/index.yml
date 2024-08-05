@@ -3,15 +3,15 @@ videos:
     - 983350773
 intro:
     title: Comcast Business On Target
-    subhead: 'Comcast Business Is Bringing the Paris Olympics to Millions'
-    copy: 'Comcast Business is proud to be partnering with NBCUniversal to help bring thousands of hours of broadcast and online content to millions. From small neighborhood bars to major corporations, Comcast Business provides connectivity and WiFi services to businesses of all sizes.'
-    copy2: 'Watch the video and then test your CB Knowledge to earn chances to score in Olympic themed games like football, archery and more.'
+    subhead: Comcast Business Solutions and technology is powering the Olympics and Paralympics games.
+    copy: From small neighborhood bars to enterprise businesses, CB provides Connectivity, Entertainment and Secure Networking Solutions to businesses of all sizes.
+    copy2: Watch the video and then test your CB Knowledge to earn chance to score in the Olympics themed games like football, archery and more.
     leaderboard: The Leaderboard
     button: Bring It On
 soccerIntro:
     title: Advanced Global Connectivity Solutions
-    copy1: Comcast Business is helping provide seamless connectivity and unparalleled coverage of the Paris Olympics through our Superior Connectivity Ethernet solutions, broadcast station partnerships, and over 200 circuits with speeds up to 100 Gbps. And now you can help!
-    copy2: Answer questions about Comcast Business to earn chances to play your favorite Olympic sports. Each right answer earns you a shot. Get all four right and you’ll gain an extra chance! The faster your time, the higher you will land on the leaderboard, Are you ready?
+    copy1: Comcast Business is helping provide seamless connectivity and unparalleled coverage of the Paris Olympics through our Superior Connectivity Ethernet and Wavelength Services solutions delivering a high-performance, secure connection between sites. Now you can help!
+    copy2: Answer questions about Comcast Business to earn chances to play your favorite Olympic sports. Each right answer earns you a shot. Get all four right and you’ll gain an extra chance! The faster your time, the higher you will land on the leaderboard. Are you ready?
     button1: Next
     button2: i'm Ready
 howToSoccer:
@@ -50,18 +50,18 @@ questions:
     right: Correct
     wrong: Sorry
     response: SecurityEdge™ can be built into a Comcast Business router, making all-in-one connectivity and security easier for our customers.
-  - id: 2
-    text: What is the name of the product that helps extend the protection of SecurityEdge™ to mobile devices when not connected to a home office network?
-    options:
-      -
-      - Mobile Shield
-      - Extended Coverage
-      - Travel On
-      - Safe Room
-    correct: 2
-    right: Well done
-    wrong: Nice try.
-    response: Comcast Business SecurityEdge Extended Coverage™ enables you to extend SecurityEdge™ to remote devices that are away from the business location and customize security policies for multiple user profile groups.   
+  # - id: 2
+  #   text: What is the name of the product that helps extend the protection of SecurityEdge™ to mobile devices when not connected to a home office network?
+  #   options:
+  #     -
+  #     - Mobile Shield
+  #     - Extended Coverage
+  #     - Travel On
+  #     - Safe Room
+  #   correct: 2
+  #   right: Well done
+  #   wrong: Nice try.
+  #   response: Comcast Business SecurityEdge Extended Coverage™ enables you to extend SecurityEdge™ to remote devices that are away from the business location and customize security policies for multiple user profile groups.   
   - id: 3
     text: For this year’s Olympic Games, Comcast Business is partnering with NBCUniversal to …
     options:
