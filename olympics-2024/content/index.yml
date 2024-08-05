@@ -23,7 +23,7 @@ howToSoccer:
 archeryIntro:
     title: Powering Businesses with Connectivity, Security, and Entertainment at Every Level
     copy1: Comcast Business’ speed, connectivity, and reliability ensure businesses like bars and restaurants can host amazing Olympics watch parties and retail businesses have the bandwidth required to handle increased online orders.
-    copy2: Just like before, you need to answer questions about Comcast Business. This time, though, each right answer earns you an arrow. Get all four right and gain an extra shot on The Esplanade des Invalides archery field! 
+    copy2: Just like before, you need to answer questions about Comcast Business. This time, though, each right answer earns you an arrow. Get all four right and gain an extra shot on The Esplanade des Invalides archery field!
     button1: Next
     button2: Bring It On
 howToArchery:
@@ -32,212 +32,224 @@ howToArchery:
     copy1: Hitting different parts of the target will earn you different points. Bullseyes are worth the most.
     image1: howto-archery.svg
     button2: I'm Ready
+basketballIntro:
+    title: Powering Businesses with Connectivity, Security, and Entertainment at Every Level
+    copy1: Comcast Business’ speed, connectivity, and reliability ensure businesses like bars and restaurants can host amazing Olympics watch parties and retail businesses have the bandwidth required to handle increased online orders.
+    copy2: Just like before, you need to answer questions about Comcast Business. This time, though, each right answer earns you an arrow. Get all four right and gain an extra shot on The Esplanade des Invalides archery field!
+    button1: Next
+    button2: Bring It On
+howToBasketball:
+    title: Welcome to The Esplanade des Invalides
+    copy: To shoot, click and pull back on arrow to ready your shot. Time your release to hit the moving target.
+    copy1: Hitting different parts of the target will earn you different points. Bullseyes are worth the most.
+    image1: howto-basketball.png
+    button2: I'm Ready
 form:
     title: Be The Best
     endTitle: You're all set
-    copy: Play to win! Qualified leaderboard winners will receive an email notification with prize redemption details.  
+    copy: Play to win! Qualified leaderboard winners will receive an email notification with prize redemption details.
     emailCopy: (Don't worry. We won't email you unless you ask us to.  This is just for verification.)
     formResponse: "Now, let's head to Paris, France and see if you can score big in our Olympic-themed games!"
 questions:
-  - id: 0
-  - id: 1
-    text: "True or False: SecurityEdge™ can be built into a Comcast Business router, so customers get an all-in-one connectivity and security solution."
-    options:
-      -
-      - True
-      - False
-    correct: 1
-    right: Correct
-    wrong: Sorry
-    response: SecurityEdge™ can be built into a Comcast Business router, making all-in-one connectivity and security easier for our customers.
-  # - id: 2
-  #   text: What is the name of the product that helps extend the protection of SecurityEdge™ to mobile devices when not connected to a home office network?
-  #   options:
-  #     -
-  #     - Mobile Shield
-  #     - Extended Coverage
-  #     - Travel On
-  #     - Safe Room
-  #   correct: 2
-  #   right: Well done
-  #   wrong: Nice try.
-  #   response: Comcast Business SecurityEdge Extended Coverage™ enables you to extend SecurityEdge™ to remote devices that are away from the business location and customize security policies for multiple user profile groups.   
-  - id: 3
-    text: For this year’s Olympic Games, Comcast Business is partnering with NBCUniversal to …
-    options:
-      -
-      - Sell branded merchandise
-      - Provide digital linear distribution transport
-      - Design new events
-      - Develop a website for the Olympic Games
-    correct: 2
-    right: Excellent
-    wrong: Oh! So close
-    response: For this year’s Olympic Games, Comcast Business is partnering with NBCUniversal to provide digital linear distribution transport.   
-  - id: 4
-    text: "True or False: With Comcast Business’s solutions, NBCUniversal is bringing thousands of hours of broadcast and online content to millions of homes and businesses across the country, so viewers never miss a minute."
-    options:
-      -
-      - True
-      - False
-    correct: 1
-    right: Yes
-    wrong: Not Quite
-    response: With Comcast Business’s solutions, customers can watch full linear coverage on the NBC broadcast and cable network and stream every minute on Peacock Premium, NBCOlympics.com, and the NBC Sports app.
-  - id: 5
-    text: "Which of the following is NOT an Advanced Global Connectivity solution Comcast Business is providing to NBCUniversal?"
-    options:
-      -
-      - 10 Gig Wavelength Services
-      - IoT enablement software
-      - Ethernet Virtual Private Line (EvPL)
-      - Over 200 circuits with speeds ranging from 1 Gbps to 100 Gbps
-    correct: 2
-    right: Well played
-    wrong: Too bad
-    response: IoT enablement software is not an Advanced Global Connectivity solution Comcast Business is providing to NBCUniversal. 
-  - id: 6
-    text: Which is the fastest speed on Comcast Business’s network?
-    options:
-      -
-      - 10 Gbps
-      - 30 Gbps
-      - 50 Gbps
-      - 100 Gbps
-    correct: 4
-    right: Absolutely
-    wrong: Nope
-    response: Comcast Business is capable of a scorching 100 Gbps. 
-  - id: 1
-    text: Comcast Business customers can watch every minute of the Olympic Games if they have …
-    options:
-      -
-      - X1 Business
-      - Comcast Business SecurityEdge™
-      - Connection Pro
-      - SD-WAN
-    correct: 1
-    right: Perfect
-    wrong: No, Sorry
-    response: X1 Business allows customers to watch every minute of the Olympics. 
-  - id: 7
-    text: Which of the following is NOT a service showing the Olympics?
-    options:
-      -
-      - Peacock Premium
-      - NBCOlympics.com
-      - Max
-      - NBC Sports app
-    correct: 3
-    right: Splendid
-    wrong: Not quite right. 
-    response: Max is not a destination for the Olympics. Instead, customers can stream every minute of the Olympic Games on Peacock Premium, NBCOlympics.com, and the NBC Sports app.
-  - id: 8
-    text: What can X1 Business customers say into their Voice Remote to access Olympics coverage?
-    options:
-      -
-      - '"Olympics"'
-      - '"Paris"'
-      - '"Champs"'
-      - '"NFL"'
-    correct: 1
-    right: Incredible
-    wrong: Close, but no medal
-    response: Customers can quickly leap to the action by saying “Olympics” into their Voice Remote.
-  - id: 9
-    text: What can X1 Business customers say into their Voice Remote to access Olympics coverage?
-    options:
-      -
-      - '"Olympics"'
-      - '"Paris"'
-      - '"Champs"'
-      - '"NFL"'
-    correct: 1
-    right: Incredible
-    wrong: Close, but no medal
-    response: Customers can quickly leap to the action by saying “Olympics” into their Voice Remote.
-  - id: 10
-    text: "True or False: Comcast Business’s Enterprise solution is on the largest converged IP network in the country, with a global point of presence in 50+ locations that cover 5 continents."
-    options:
-      -
-      - True
-      - False
-    correct: 1
-    right: Nice job
-    wrong: Sorry
-    response: Comcast Business’s Enterprise solution is indeed on the largest converged IP network in the country.
-  - id: 11
-    text: What is the most common cyberattack, with over 6.6 billion recorded in 2023?
-    options:
-      -
-      - Botnet
-      - Phishing
-      - Malware
-      - Denial-of-Service (DoS) attacks
-    correct: 3
-    right: You're right
-    wrong: Better luck next time
-    response: Malware is the most common cyberattack across the globe.
-  - id: 12
-    text: Which of these is NOT a Comcast Business Ethernet Solution?
-    options:
-      -
-      - Ethernet Virtual Private Line (EvPL)
-      - Ethernet Private Line (EPL)
-      - Ethernet Network Language (ENL)
-      - Ethernet Dedicate Internet (EDI)
-    correct: 3
-    right: Correct
-    wrong: Not Quite
-    response: Comcast Business Ethernet Solutions include EvPL, EPL, and EDI. ENL is not included.
-  - id: 13
-    text: Which Ethernet solution creates a "hub and spoke" network model?
-    options:
-      -
-      - EPL
-      - EvPL
-      - ENS
-      - EDI
-    correct: 3
-    right: Bingo
-    wrong: Not exactly
-    response: It’s Ethernet Virtual Private Lines (EvPL) that create a “hub and spoke” network model.
-  - id: 14
-    text: Which of the following customers are in the market for Enterprise solutions?
-    options:
-      -
-      - Bank with multiple locations
-      - Coffee Shop
-      - Home-based single location business
-      - Independent bookstore
-    correct: 1
-    right: Indeed
-    wrong: Good try
-    response: Of this group, only banks with multiple locations are large enough to warrant Enterprise solutions.
-  - id: 15
-    text: What does Wavelength Services do?
-    options:
-      -
-      - Increases a customer's speed using public internet
-      - Creates a high-speed private network connection with dedicated capacity
-      - Establishes a seamless physical connection between multiple locations
-      - Lets customers quickly access websites about surfing
-    correct: 2
-    right: Kudos
-    wrong: Not quite
-    response: Wavelength Services creates a high-speed private network connection with dedicated capacity.
-  - id: 16
-    text: What are the benefits of Comcast Business X1?
-    options:
-      -
-      - Ultimate customer viewing experience to with Live TV and Voice Remote functionality
-      - Creates a high-speed private network connection with dedicated capacity
-      - Makes it easy for staff to find content and control TVs
-      - All of these are benefits
-    correct: 4
-    right: Amazing
-    wrong: Almost
-    response: All of these, and many, MANY more are benefits of X1.
+    - id: 0
+    - id: 1
+      text: 'True or False: SecurityEdge™ can be built into a Comcast Business router, so customers get an all-in-one connectivity and security solution.'
+      options:
+          -
+          - True
+          - False
+      correct: 1
+      right: Correct
+      wrong: Sorry
+      response: SecurityEdge™ can be built into a Comcast Business router, making all-in-one connectivity and security easier for our customers.
+    # - id: 2
+    #   text: What is the name of the product that helps extend the protection of SecurityEdge™ to mobile devices when not connected to a home office network?
+    #   options:
+    #     -
+    #     - Mobile Shield
+    #     - Extended Coverage
+    #     - Travel On
+    #     - Safe Room
+    #   correct: 2
+    #   right: Well done
+    #   wrong: Nice try.
+    #   response: Comcast Business SecurityEdge Extended Coverage™ enables you to extend SecurityEdge™ to remote devices that are away from the business location and customize security policies for multiple user profile groups.
+    - id: 3
+      text: For this year’s Olympic Games, Comcast Business is partnering with NBCUniversal to …
+      options:
+          -
+          - Sell branded merchandise
+          - Provide digital linear distribution transport
+          - Design new events
+          - Develop a website for the Olympic Games
+      correct: 2
+      right: Excellent
+      wrong: Oh! So close
+      response: For this year’s Olympic Games, Comcast Business is partnering with NBCUniversal to provide digital linear distribution transport.
+    - id: 4
+      text: 'True or False: With Comcast Business’s solutions, NBCUniversal is bringing thousands of hours of broadcast and online content to millions of homes and businesses across the country, so viewers never miss a minute.'
+      options:
+          -
+          - True
+          - False
+      correct: 1
+      right: Yes
+      wrong: Not Quite
+      response: With Comcast Business’s solutions, customers can watch full linear coverage on the NBC broadcast and cable network and stream every minute on Peacock Premium, NBCOlympics.com, and the NBC Sports app.
+    - id: 5
+      text: 'Which of the following is NOT an Advanced Global Connectivity solution Comcast Business is providing to NBCUniversal?'
+      options:
+          -
+          - 10 Gig Wavelength Services
+          - IoT enablement software
+          - Ethernet Virtual Private Line (EvPL)
+          - Over 200 circuits with speeds ranging from 1 Gbps to 100 Gbps
+      correct: 2
+      right: Well played
+      wrong: Too bad
+      response: IoT enablement software is not an Advanced Global Connectivity solution Comcast Business is providing to NBCUniversal.
+    - id: 6
+      text: Which is the fastest speed on Comcast Business’s network?
+      options:
+          -
+          - 10 Gbps
+          - 30 Gbps
+          - 50 Gbps
+          - 100 Gbps
+      correct: 4
+      right: Absolutely
+      wrong: Nope
+      response: Comcast Business is capable of a scorching 100 Gbps.
+    - id: 1
+      text: Comcast Business customers can watch every minute of the Olympic Games if they have …
+      options:
+          -
+          - X1 Business
+          - Comcast Business SecurityEdge™
+          - Connection Pro
+          - SD-WAN
+      correct: 1
+      right: Perfect
+      wrong: No, Sorry
+      response: X1 Business allows customers to watch every minute of the Olympics.
+    - id: 7
+      text: Which of the following is NOT a service showing the Olympics?
+      options:
+          -
+          - Peacock Premium
+          - NBCOlympics.com
+          - Max
+          - NBC Sports app
+      correct: 3
+      right: Splendid
+      wrong: Not quite right.
+      response: Max is not a destination for the Olympics. Instead, customers can stream every minute of the Olympic Games on Peacock Premium, NBCOlympics.com, and the NBC Sports app.
+    - id: 8
+      text: What can X1 Business customers say into their Voice Remote to access Olympics coverage?
+      options:
+          -
+          - '"Olympics"'
+          - '"Paris"'
+          - '"Champs"'
+          - '"NFL"'
+      correct: 1
+      right: Incredible
+      wrong: Close, but no medal
+      response: Customers can quickly leap to the action by saying “Olympics” into their Voice Remote.
+    - id: 9
+      text: What can X1 Business customers say into their Voice Remote to access Olympics coverage?
+      options:
+          -
+          - '"Olympics"'
+          - '"Paris"'
+          - '"Champs"'
+          - '"NFL"'
+      correct: 1
+      right: Incredible
+      wrong: Close, but no medal
+      response: Customers can quickly leap to the action by saying “Olympics” into their Voice Remote.
+    - id: 10
+      text: 'True or False: Comcast Business’s Enterprise solution is on the largest converged IP network in the country, with a global point of presence in 50+ locations that cover 5 continents.'
+      options:
+          -
+          - True
+          - False
+      correct: 1
+      right: Nice job
+      wrong: Sorry
+      response: Comcast Business’s Enterprise solution is indeed on the largest converged IP network in the country.
+    - id: 11
+      text: What is the most common cyberattack, with over 6.6 billion recorded in 2023?
+      options:
+          -
+          - Botnet
+          - Phishing
+          - Malware
+          - Denial-of-Service (DoS) attacks
+      correct: 3
+      right: You're right
+      wrong: Better luck next time
+      response: Malware is the most common cyberattack across the globe.
+    - id: 12
+      text: Which of these is NOT a Comcast Business Ethernet Solution?
+      options:
+          -
+          - Ethernet Virtual Private Line (EvPL)
+          - Ethernet Private Line (EPL)
+          - Ethernet Network Language (ENL)
+          - Ethernet Dedicate Internet (EDI)
+      correct: 3
+      right: Correct
+      wrong: Not Quite
+      response: Comcast Business Ethernet Solutions include EvPL, EPL, and EDI. ENL is not included.
+    - id: 13
+      text: Which Ethernet solution creates a "hub and spoke" network model?
+      options:
+          -
+          - EPL
+          - EvPL
+          - ENS
+          - EDI
+      correct: 3
+      right: Bingo
+      wrong: Not exactly
+      response: It’s Ethernet Virtual Private Lines (EvPL) that create a “hub and spoke” network model.
+    - id: 14
+      text: Which of the following customers are in the market for Enterprise solutions?
+      options:
+          -
+          - Bank with multiple locations
+          - Coffee Shop
+          - Home-based single location business
+          - Independent bookstore
+      correct: 1
+      right: Indeed
+      wrong: Good try
+      response: Of this group, only banks with multiple locations are large enough to warrant Enterprise solutions.
+    - id: 15
+      text: What does Wavelength Services do?
+      options:
+          -
+          - Increases a customer's speed using public internet
+          - Creates a high-speed private network connection with dedicated capacity
+          - Establishes a seamless physical connection between multiple locations
+          - Lets customers quickly access websites about surfing
+      correct: 2
+      right: Kudos
+      wrong: Not quite
+      response: Wavelength Services creates a high-speed private network connection with dedicated capacity.
+    - id: 16
+      text: What are the benefits of Comcast Business X1?
+      options:
+          -
+          - Ultimate customer viewing experience to with Live TV and Voice Remote functionality
+          - Creates a high-speed private network connection with dedicated capacity
+          - Makes it easy for staff to find content and control TVs
+          - All of these are benefits
+      correct: 4
+      right: Amazing
+      wrong: Almost
+      response: All of these, and many, MANY more are benefits of X1.
 results:
     title: Medal-Worthy Performance
     copy: You’ve shown you know Comcast Business and how it’s powering the Paris Olympics. Check out the leaderboard to see how you stack up against the competition, and then, like any good champion, try again to improve your score and shine!

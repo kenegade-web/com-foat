@@ -34,7 +34,6 @@ export const basketballGame = {
         },
 
         playMotion(val) {
-            console.log(val)
             const boardPath = document.querySelector('#motion')
             
             const tl = gsap.timeline({paused: true})
