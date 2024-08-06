@@ -17,7 +17,7 @@ export default {
 
   methods: {
     goHome() {
-      window.location = '/olympics-2024/game'
+      window.location = '/quest-for-gold/game'
     },
   }
 }

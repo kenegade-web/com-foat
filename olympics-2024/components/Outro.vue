@@ -108,8 +108,9 @@ export default {
                     .details
                         width: 50%
                     .copy
-                        text-align: left
                         padding-left: 2%
+                        h2
+                            font-size: 2em
                         button
                             margin-top: 1rem
                     p

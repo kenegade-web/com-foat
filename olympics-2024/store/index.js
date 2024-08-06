@@ -403,11 +403,11 @@ export const actions = {
         commit('handleTimerInterval', interval)
     },
     getLeaderboard({ commit, state }) {
-        commit('setLeaderboard', state.dummy)
-        // this.$axios.get(state.axiosLink + '/olympics-2024/' + state.entry.event_id)
-        //     .then(res => {
-        //         commit('setLeaderboard', res.data)
-        //     }).catch(err => console.log(err))
+        // commit('setLeaderboard', state.dummy)
+        this.$axios.get(state.axiosLink + '/olympics-2024/' + state.entry.event_id)
+            .then(res => {
+                commit('setLeaderboard', res.data)
+            }).catch(err => console.log(err))
     },
     // getLeaderboard({ commit, state }, payload) {
     //     this.$axios.get(state.axiosLink + '/biggame-leaderboard', payload)

@@ -9,5 +9,5 @@ class OlympicEntry extends Model
 {
     // use EventEntryRelationship;
     use HasFactory;
-    public $fillable = ['event_id', 'display_name','email','soccer', 'archery', 'basketball', 'score', 'correct'];
+    public $fillable = ['event_id', 'medal', 'display_name','email','soccer', 'archery', 'basketball', 'score', 'correct'];
 }
