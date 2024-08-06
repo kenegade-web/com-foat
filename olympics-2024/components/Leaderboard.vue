@@ -41,7 +41,7 @@ section
                 th.ltm-medal.title Medal
                 th.ltm-name.title Name
                 th.ltm-correct.title # Correct
-                th.ltm-correct.title Soccer
+                th.ltm-correct.title Football
                 th.ltm-correct.title Archery
                 th.ltm-score.title Score
             tbody
