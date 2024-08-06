@@ -16,12 +16,12 @@
                             label(for='first_name')
                                 span *
                                 | Name to Display on Leaderboard
-                            input(type='text' v-model='entry.display_name')
+                            input(type='text' v-model='entry.display_name' placeholder="Name to Display")
                             label.mb-0.pb-0.leading-5(for='email')
                                 span *
                                 | Work Email 
                             span.text-sm.float-left.text-left.pl-3.pb-2(v-html="data.emailCopy")
-                            input(type='email' v-model='entry.email')
+                            input(type='email' v-model='entry.email' placeholder="first_last@comcast.com")
                         p.errors.text-sm.float-left.pl-3.w-full(v-if="this.errors.length") Please correct the following error(s):
                             ul
                                 li(v-for="error in errors") {{ error }}
@@ -179,18 +179,17 @@ export default {
                     width: 100%
                     button
                         max-width: 350px
-@media only screen and (max-device-height: 768px) and (orientation: landscap)
-
-.form-module
-    .enter
-        header
-            .cb-logo
-                width: 80%
-                max-width: 500px
-    #formModal
-        grid-template-rows: .5fr auto 1fr
-        header
-            padding: 1% 0 0 0
-            h1
-                font-size: 2.5rem
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+    .form-module
+        .enter
+            header
+                .cb-logo
+                    width: 80%
+                    max-width: 500px
+        #formModal
+            grid-template-rows: .5fr auto 1fr
+            header
+                padding: 1% 0 0 0
+                h1
+                    font-size: 2.5rem
 </style>

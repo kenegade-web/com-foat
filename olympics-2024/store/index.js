@@ -36,7 +36,7 @@ export const state = () => ({
     score: 0,
     showLeaderboard: false,
     summary: false,
-    throws: 10,
+    throws: 0,
     timeBonus: 10,
     timerInterval: null,
     transitionPoint: 'out',
@@ -67,8 +67,11 @@ export const state = () => ({
         event_id: 'cb_olympics',
         display_name: 'Ken Test',
         email: 'ken@ken.com',
-        score: 10,
-        correct: 10
+        soccer: 10,
+        archery: 10,
+        basketball: 0,
+        score: 0,
+        correct: 0
     },
     axiosLink: 'https://game-api.xcentercentral.com'
     // axiosLink: 'http://localhost:3000/'
@@ -127,7 +130,7 @@ export const mutations = {
                         state.gamePart = 'done'
                         break
                     case 'done':
-                        state.view === 'soccer' ? this.commit('setNextGame') : (state.view = 'outro', state.videoId = 990303891, this.commit('postFinalScore'))
+                        state.view === 'soccer' ? this.commit('setNextGame') : (state.view = 'outro', state.videoId = 990303891, this.commit('setFinalScore'))
                         break
                         break
                 }
@@ -140,7 +143,10 @@ export const mutations = {
                     state.answer = false,
                     state.bonus = 0,
                     state.correct = 0,
-                    state.currentScore = '',
+                    state.entry.soccer = 0,
+                    state.entry.archery = 0,
+                    state.entry.basketball = 0,
+                    state.entry.score = 0,
                     state.formResponse = '',
                     state.freeze = false,
                     state.gamePart = 'intro',
@@ -161,6 +167,7 @@ export const mutations = {
                     state.view = 'feature-video'
                     state.win = false,
                     this.commit('setQuestions')
+                    
                 break
         }
     },
@@ -198,7 +205,7 @@ export const mutations = {
 
     setQuestions(state) {
         console.log('setQuestions')
-        state.pastQuestions.length >= 15 ? state.pastQuestions = [] : state.pastQuestions = state.pastQuestions
+        state.pastQuestions.length >= 16 ? state.pastQuestions = [] : state.pastQuestions = state.pastQuestions
         let old = state.pastQuestions
         const getRandom = () => [...Array(state.data.questions.length).keys()].filter((n) => !old.includes(n) && n !== 0 ).map(i => i).sort(() => Math.random() - 0.5)
         let arr = []
@@ -206,7 +213,7 @@ export const mutations = {
         console.table(random)
         random.forEach(i => arr = [...arr, state.data.questions[i]])
         state.questionBank = [...arr.slice(0, 8)]
-        state.pastQuestions.length >= 16 ? state.pastQuestions = [] : state.pastQuestions = [...state.pastQuestions, ...random.slice(0, 10)]
+        state.pastQuestions.length >= 16 ? state.pastQuestions = [] : state.pastQuestions = [...state.pastQuestions, ...random.slice(0, 8)]
     },
 
     nextQuestion(state) {
@@ -228,9 +235,7 @@ export const mutations = {
     handleNext(state) {
         state.question === 5
             ? state.view = 'outro'
-            : state.question === 3
-                ? state.halftime = true
-                : state.view = 'partone'
+            : null
         state.summary = false
     },
 
@@ -326,7 +331,8 @@ export const mutations = {
     handleSummary(state) {
         state.throws === 0 && (
             state.animate = 'summary',
-            state.summary = true
+            state.summary = true,
+            state.entry[state.view] = state.roundScore
         )
     },
 

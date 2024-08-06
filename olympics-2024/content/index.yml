@@ -62,18 +62,18 @@ questions:
       right: Correct
       wrong: Sorry
       response: SecurityEdge™ can be built into a Comcast Business router, making all-in-one connectivity and security easier for our customers.
-    # - id: 2
-    #   text: What is the name of the product that helps extend the protection of SecurityEdge™ to mobile devices when not connected to a home office network?
-    #   options:
-    #     -
-    #     - Mobile Shield
-    #     - Extended Coverage
-    #     - Travel On
-    #     - Safe Room
-    #   correct: 2
-    #   right: Well done
-    #   wrong: Nice try.
-    #   response: Comcast Business SecurityEdge Extended Coverage™ enables you to extend SecurityEdge™ to remote devices that are away from the business location and customize security policies for multiple user profile groups.
+    - id: 2
+      text: 'What cyberattack did MGM Casino experience recently that disabled access to network, ATM, electronic payments?'
+      options:
+        -
+        - Malware
+        - Phishing
+        - Supply Chain Kill
+        - Ransomware
+      correct: 4
+      right: Yup
+      wrong: Nope
+      response: Ransomware attacks can devastate an organization. That’s why Comcast Business works to help companies of all sizes minimize their risks.
     - id: 3
       text: For this year’s Olympic Games, Comcast Business is partnering with NBCUniversal to …
       options:
@@ -120,7 +120,7 @@ questions:
       right: Absolutely
       wrong: Nope
       response: Comcast Business is capable of a scorching 100 Gbps.
-    - id: 1
+    - id: 7
       text: Comcast Business customers can watch every minute of the Olympic Games if they have …
       options:
           -
@@ -132,7 +132,7 @@ questions:
       right: Perfect
       wrong: No, Sorry
       response: X1 Business allows customers to watch every minute of the Olympics.
-    - id: 7
+    - id: 8
       text: Which of the following is NOT a service showing the Olympics?
       options:
           -
@@ -144,18 +144,6 @@ questions:
       right: Splendid
       wrong: Not quite right.
       response: Max is not a destination for the Olympics. Instead, customers can stream every minute of the Olympic Games on Peacock Premium, NBCOlympics.com, and the NBC Sports app.
-    - id: 8
-      text: What can X1 Business customers say into their Voice Remote to access Olympics coverage?
-      options:
-          -
-          - '"Olympics"'
-          - '"Paris"'
-          - '"Champs"'
-          - '"NFL"'
-      correct: 1
-      right: Incredible
-      wrong: Close, but no medal
-      response: Customers can quickly leap to the action by saying “Olympics” into their Voice Remote.
     - id: 9
       text: What can X1 Business customers say into their Voice Remote to access Olympics coverage?
       options:
@@ -169,6 +157,18 @@ questions:
       wrong: Close, but no medal
       response: Customers can quickly leap to the action by saying “Olympics” into their Voice Remote.
     - id: 10
+      text: What can X1 Business customers say into their Voice Remote to access Olympics coverage?
+      options:
+          -
+          - '"Olympics"'
+          - '"Paris"'
+          - '"Champs"'
+          - '"NFL"'
+      correct: 1
+      right: Incredible
+      wrong: Close, but no medal
+      response: Customers can quickly leap to the action by saying “Olympics” into their Voice Remote.
+    - id: 11
       text: 'True or False: Comcast Business’s Enterprise solution is on the largest converged IP network in the country, with a global point of presence in 50+ locations that cover 5 continents.'
       options:
           -
@@ -178,7 +178,7 @@ questions:
       right: Nice job
       wrong: Sorry
       response: Comcast Business’s Enterprise solution is indeed on the largest converged IP network in the country.
-    - id: 11
+    - id: 12
       text: What is the most common cyberattack, with over 6.6 billion recorded in 2023?
       options:
           -
@@ -190,7 +190,7 @@ questions:
       right: You're right
       wrong: Better luck next time
       response: Malware is the most common cyberattack across the globe.
-    - id: 12
+    - id: 13
       text: Which of these is NOT a Comcast Business Ethernet Solution?
       options:
           -
@@ -202,7 +202,7 @@ questions:
       right: Correct
       wrong: Not Quite
       response: Comcast Business Ethernet Solutions include EvPL, EPL, and EDI. ENL is not included.
-    - id: 13
+    - id: 14
       text: Which Ethernet solution creates a "hub and spoke" network model?
       options:
           -
@@ -214,7 +214,7 @@ questions:
       right: Bingo
       wrong: Not exactly
       response: It’s Ethernet Virtual Private Lines (EvPL) that create a “hub and spoke” network model.
-    - id: 14
+    - id: 15
       text: Which of the following customers are in the market for Enterprise solutions?
       options:
           -
@@ -226,7 +226,7 @@ questions:
       right: Indeed
       wrong: Good try
       response: Of this group, only banks with multiple locations are large enough to warrant Enterprise solutions.
-    - id: 15
+    - id: 16
       text: What does Wavelength Services do?
       options:
           -
@@ -238,7 +238,7 @@ questions:
       right: Kudos
       wrong: Not quite
       response: Wavelength Services creates a high-speed private network connection with dedicated capacity.
-    - id: 16
+    - id: 17
       text: What are the benefits of Comcast Business X1?
       options:
           -
@@ -250,6 +250,51 @@ questions:
       right: Amazing
       wrong: Almost
       response: All of these, and many, MANY more are benefits of X1.
+    - id: 18
+      text: 'If something has “symmetrical speeds”, the upload and download speeds are:'
+      options:
+        -
+        - Evenly spaced apart
+        - Equal at different times of the day
+        - Identical
+        - The same shape
+      correct: 3
+      right: Right On 
+      wrong: Not Quite
+      response: Symmetrical speeds are identical. 
+    - id: 19
+      text: Which of the following is NOT a service that SD-WAN provides?
+      options:
+          -
+          - Network management and visibility
+          - Router placement suggestions
+          - Intelligent application routing
+          - Advanced security capabilities
+      correct: 2
+      right: Excellent
+      wrong: Not Quite
+      response: Software-defined wide area network (SD-WAN) provides network management and visibility, intelligent application routing and advanced software capabilities. 
+    - id: 20
+      text: 'True or False: X1 customers CANNOT watch YouTube in 4K.'
+      options:
+          -
+          - true
+          - false
+      correct: 2
+      right: Awesome
+      wrong: Not Quite
+      response: Prime Video, Disney+, Netflix and YouTube are all available to stream in 4K via X1.
+    - id: 21
+      text: Our Managed Detection and Response (MDR) service provides customers with a human touch. 
+      options:
+          -
+          - true
+          - false
+      correct: 1
+      right: Nice
+      wrong: Hmm... No
+      response: One of the main benefits of MDR service is that customers get round the clock monitoring by cybersecurity experts.
+
 results:
     title: Medal-Worthy Performance
     copy: You’ve shown you know Comcast Business and how it’s powering the Paris Olympics. Check out the leaderboard to see how you stack up against the competition, and then, like any good champion, try again to improve your score and shine!

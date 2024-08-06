@@ -130,7 +130,7 @@ export default {
                     height: 80%
                     header
                         img
-                            max-width: 60vw
+                            max-width: 70vw
                         h1
                             font-size: 2.2rem
                             max-width: 100%
