@@ -85,7 +85,7 @@ export default {
         @include flex-center
         flex-direction: column
         p
-            padding: 5px
+            padding: 10px
             font-weight: 100
             color: #84a7f2
     section
@@ -118,7 +118,10 @@ export default {
             margin: 1rem auto
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .video-modal
-        grid-template-rows: 0.5fr auto 0.5fr
+        grid-template-rows: 2fr auto 2fr
+        header
+            p
+                padding: 15px 70px
         section
             flex-flow: column
             .video-frame

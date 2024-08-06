@@ -37,7 +37,7 @@ export default {
     watch: {
         shotStatus(val) {
             console.log(val)
-            val === 'Blocked!' || val === 'GOOOOAAAALLLLL!!!!' ||  val === 'Missed!' ?
+            val === 'Blocked!' || val === 'GOOAAALLLL!!!!' ||  val === 'Missed!' ?
                 gsap.to('.feedback', { opacity: 1, scale: 1, duration: .20, ease: "back.easeOut" }) :
                  gsap.to('.feedback', {
                     opacity: 0, scale: 0.5, duration: .20, ease: "back.easeIn", onComplete: () => {
@@ -53,7 +53,7 @@ export default {
         },
         scoreUpdate() {
             if (this.summary) {
-                    return `You scored <span style="font-family: 'sporty-pro' !important; font-size: 3.5rem !important; font-weight: 500;">${this.roundScore}</span> points in football!`
+                    return `You scored <span class="scorespan">${this.roundScore}</span> points in football!`
             } else {
                 return ''
             }
@@ -163,6 +163,10 @@ export default {
                 letter-spacing: 1px
                 line-height: 1.35
                 text-shadow: 0 0 30px rgb(0 34 17 / 80%)
+                span
+                    font-family: "Paris 2024", sans-serif
+                    font-size: 3.5rem
+                    font-weight: 500
             .response
                 display: grid
                 grid-template-rows: auto
@@ -182,8 +186,57 @@ export default {
             button
                 color: $cb-white
                 // max-width: 550px
-            
-@media only screen and (max-width: 1280px) and (max-height: 720px) 
+
+@media only screen and (min-device-width: 360px) and (min-device-height: 775px) and (orientation: portrait)
+    .game-module
+        .target-area
+            #keeper
+                height: 100px
+                transform: translate(-30%, 34vh)
+                &.stand
+                    height: 105px
+                    bottom: 0px
+            .goal-wrap
+                width: 250px
+                top: 55%
+        .feedback
+            font-size: 2.5rem
+        .summary
+            grid-template-rows: 0.5fr 1.5fr 1fr
+            width: 92%
+            height: 100%
+            max-height: 80%
+            header
+                h1
+                    font-size: 4.5rem
+            section
+                p
+                    font-size: 3rem
+                    line-height: 1.5
+                    span.scorespan
+                        font-size: 2.5rem
+            footer
+                button
+                    max-width: 70%
+                    font-size: 1.7rem
+                    height: 100px
+
+@media only screen and (min-device-width: 390px) and (min-device-height: 844px) and (orientation: portrait)
+    .game-module
+        flex-basis: monkey
+        .target-area
+            #keeper
+                height: 100px
+                transform: translate(-30%, 34vh)
+                &.stand
+                    height: 115px
+                    bottom: 0px
+            .goal-wrap
+                width: 240px
+                top: 55%
+
+
+@media only screen and (min-device-width: 1280px) and (max-height: 720px) 
     .game-module
         .target-area
             #keeper
@@ -193,7 +246,7 @@ export default {
                     bottom: 0
             .goal-wrap
                 width: 285px
-@media only screen and (max-width: 1280px) and (max-height: 1024px) 
+@media only screen and (min-device-width: 1280px) and (max-height: 1024px) 
     .game-module
         .target-area
             #keeper
@@ -205,7 +258,7 @@ export default {
             .goal-wrap
                 width: 355px
                 top: 52%
-@media only screen and (max-width: 1366px) and (max-height: 768px) 
+@media only screen and (min-device-width: 1366px) and (max-height: 768px) 
     .game-module
         .target-area
             #keeper
@@ -217,7 +270,7 @@ export default {
             .goal-wrap
                 width: 310px
                 top: 49%
-@media only screen and (max-width: 810px) and (max-height: 1080px) and (orientation: portrait)
+@media only screen and (min-device-width: 810px) and (max-height: 1080px) and (orientation: portrait)
     .game-module
         .target-area
             #keeper
@@ -253,7 +306,10 @@ export default {
             .goal-wrap
                 width: 550px
                 top: 50%
-// @media only screen and (min-device-width: 320px) and (max-device-width: 600px) and (orientation: portrait)
+
+
+
+
     // .game-module
     //     margin-top: 2.5rem
     //     .arena, .targets

@@ -43,7 +43,7 @@ export default {
         },
         scoreUpdate() {
             if (this.summary) {
-                    return `You scored <span style="font-family: 'sporty-pro' !important; font-size: 3.5rem !important; font-weight: 500;">${this.roundScore}</span> points in archery.<br>That brings your total score to ${this.score}!`
+                    return `You scored <span class="scorespan">${this.roundScore}</span> points in archery.<br>That brings your total score to ${this.score}!`
             } else {
                 return ''
             }
@@ -105,6 +105,7 @@ export default {
         box-shadow: 0 0 10px black
         color: $cb-white
         opacity: 0 //
+        // translate: 0 35% //
         background: transparentize(#00070d, 0.2)
         background-size: 100%
         background-position: top, bottom
@@ -116,7 +117,7 @@ export default {
         header
             padding-top: 5%
             h1
-                font-family: 'sporty-pro', sans-serif
+                @include paris-font
                 font-weight: 500
                 font-size: 3rem
                 letter-spacing: 1px
@@ -139,6 +140,10 @@ export default {
                 letter-spacing: 1px
                 line-height: 1.35
                 text-shadow: 0 0 30px rgb(0 34 17 / 80%)
+                span
+                    font-family: "Paris 2024", sans-serif
+                    font-size: 3.5rem
+                    font-weight: 500
             .response
                 display: grid
                 grid-template-rows: auto
@@ -158,38 +163,131 @@ export default {
             button
                 color: $cb-white
                 max-width: 550px
-@media only screen and (min-device-width: 320px) and (max-device-width: 600px) and (orientation: portrait)
+@media only screen and (min-device-width: 360px) and (min-device-height: 800px) and (orientation: portrait)
     .game-module
-        margin-top: 2.5rem
-        .arena, .targets
-            max-width: 92%
-        .arena-area *
-            -webkit-perspective: 1000
-            -webkit-backface-visibility: hidden
-            -webkit-transform: translate3d(0,0,0)
-
+        flex-basis: auto
+        .feedback
+            font-size: 2rem
+        .target-area
+            #archeryTarget
+                height: 70px
+                transform: translateY(30vh)
+        .feedback
+            font-size: 2.5rem
         .summary
-            grid-template-rows: 0.5fr 2.5fr 2fr
+            grid-template-rows: 0.5fr 1.5fr 1fr
             width: 92%
             height: 100%
             max-height: 80%
             header
                 h1
-                    font-size: 3rem
-            section
-                height: 100%
-                p
                     font-size: 2.5rem
-                    line-height: 1
-            footer
-                button
-                    height: 90px
-                    max-width: 98%
-                &.halftime
-                        flex-flow: column
-                        button
-                            &.primary, &.secondary
-                                max-width: 98%
-            &.halftime
-                top: auto
+            section
+                p
+                    font-size: 2rem
+                    line-height: 1.2
+                    span.scorespan
+                        font-size: 2.5rem
+
+
+@media only screen and (min-device-height: 844px) and (orientation: portrait)
+    .game-module
+        flex-basis: auto
+        .feedback
+            font-size: 2rem
+        .target-area
+            #archeryTarget
+                height: 70px
+                transform: translateY(33vh)
+        
+@media only screen and (min-device-width: 412px) and (min-device-height: 895px) and (orientation: portrait)
+    .game-module
+        flex-basis: auto
+        .feedback
+            font-size: 2rem
+        .target-area
+            #archeryTarget
+                height: 75px
+                transform: translateY(31vh)
+
+@media only screen and (min-device-width: 1024px) and (min-device-height: 1024px)
+    .game-module
+        flex-basis: monkey
+        .feedback
+            font-size: 2rem
+        .target-area
+            #archeryTarget
+                height: 85px
+                transform: translateY(31vh)
+
+@media only screen and (min-device-width: 1280px) and (min-device-height: 720px) and (orientation: landscape)
+    .game-module
+        flex-basis: giraffe
+        .target-area
+            #archeryTarget
+                height: 80px
+                transform: translateY(31vh)
+
+@media only screen and (min-device-width: 1280px) and (min-device-height: 960px) and (orientation: landscape)
+    .game-module
+        flex-basis: zebra
+        .target-area
+            #archeryTarget
+                height: 90px
+                transform: translateY(29vh)
+
+@media only screen and (min-device-width: 1280px) and (min-device-height: 1024px) and (orientation: landscape)
+    .game-module
+        flex-basis: kangaroo
+        .target-area
+            #archeryTarget
+                height: 100px
+                transform: translateY(31vh)
+
+@media only screen and (min-device-width: 1366px) and (min-device-height: 768px) and (orientation: landscape)
+    .game-module
+        flex-basis: squirrel
+        .target-area
+            #archeryTarget
+                height: 80px
+                transform: translateY(30vh)
+
+@media only screen and (min-device-width: 1440px) and (min-device-height: 768px) and (orientation: landscape)
+    .game-module
+        flex-basis: squirreler
+        .target-area
+            #archeryTarget
+                height: 80px
+                transform: translateY(31vh)
+
+@media only screen and (min-device-width: 1536px) and (min-device-height: 864px) and (orientation: landscape)
+    .game-module
+        flex-basis: elephant
+        .target-area
+            #archeryTarget
+                height: 90px
+                transform: translateY(31vh)
+
+@media only screen and (min-device-width: 1920px) and (min-device-height: 1080px) and (orientation: landscape)
+    .game-module
+        flex-basis: zebra   
+        .target-area
+            #archeryTarget
+                height: 100px
+                transform: translateY(30vh)
+
+@media only screen and (min-device-width: 2550px) and (min-device-height: 1080px) and (orientation: landscape)
+    .game-module
+        flex-basis: chimpanzee   
+        .target-area
+            #archeryTarget
+                height: 110px
+                transform: translateY(30vh)
+
+@media only screen and (min-device-width: 2550px) and (orientation: landscape)
+    .game-module
+        .target-area
+            #archeryTarget
+                height: 140px
+                transform: translateY(29vh)
 </style>

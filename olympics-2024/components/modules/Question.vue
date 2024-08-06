@@ -171,12 +171,13 @@ export default {
             height: 100vh
             section
                 .modal
-                    grid-template-rows: 0.5fr 1fr auto
+                    grid-template-rows: 0.5fr auto
                     width: 92%
+                    // margin-top: 10vh
                     &.alt
-                        grid-template-rows: 0fr 3.5fr 1fr
+                        grid-template-rows: 0.5fr auto
                     header
-                        padding: 1rem 0 0 0
+                        display: none
                         h1
                             font-size: 3rem
                             max-width: 80%
@@ -199,6 +200,7 @@ export default {
                     footer
                         flex-flow: column
                         align-items: center
+                        transform: translate(0px, 0px) !important
                         button
                                 height: 90px
                                 max-width: 98%
@@ -206,7 +208,8 @@ export default {
                         .option
                             width: 100%
                             text-align: center !important
-                            padding-right: 0 !important
+                            padding-right: 5px !important
+                            padding-left: 5px !important
                             margin-bottom: 1rem
                             button
                                 height: 80%

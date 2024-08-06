@@ -17,7 +17,7 @@
                         span(v-if="medal === 'bronze'")
                             img(:src='data.bronze.image' )
                             p(v-html='data.bronze.copy')
-                    .copy.text-left
+                    .copy
                         h1(v-html='data.title')
                         h2.mt-3.uppercase(v-html='this.points')
                         p(v-html='data.copy')
@@ -33,6 +33,7 @@ import gsap from 'gsap'
 export default {
     mounted() {
         gsap.set('.modal#outro', { x: "100%" })
+        // gsap.to('.modal#outro', { duration: 1, x: 0,  opacity: 1, ease: 'power4.out' })
         gsap.to('.modal#outro', { duration: 1, x: 0, delay: 6.5, opacity: 1, ease: 'power4.out' })
     },
     computed: {
@@ -71,6 +72,10 @@ export default {
         height: 100vh
         header, section, footer
             @include flex-center
+        header
+            background: linear-gradient(180deg, #0000008a, transparent)
+            max-width: none
+            padding-top: 1%
         section
             height: 100%
             h1
@@ -88,7 +93,7 @@ export default {
                 color: $cb-white
                 opacity: 0 //
                 // translate: 0 50% //
-                padding: 2%
+                padding: 0
                 background: $cb-dark
                 header
                     img
@@ -103,6 +108,7 @@ export default {
                     .details
                         width: 50%
                     .copy
+                        text-align: left
                         padding-left: 2%
                         button
                             margin-top: 1rem
@@ -114,44 +120,54 @@ export default {
                         margin: auto 1rem
                         max-width: 300px
 
-// @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
-//     .outro-module
-//         .results
-//             grid-template-rows: 1fr 4fr 1fr
-//             section
-//                 .modal
-//                     grid-template-rows: auto
-//                     width: 92%
-//                     header
-//                         h1
-//                             font-size: 2.2rem
-//                             max-width: 100%
-//                     section
-//                         min-height: auto
-//                         .response
-//                             img
-//                                 max-height: 300px
-//                             p
-//                                 font-size: 1.7rem
-//                                 line-height: 2rem
-//                                 padding: 0
-//                     footer
-//                         flex-flow: column
-//                         align-items: flex-start
-//                         button
-//                                 height: 90px
-//                                 max-width: 90%
-//                                 font-size: 2rem
-//                         .option
-//                             width: 100%
-//                             text-align: center !important
-//                             padding-right: 0 !important
-//                             margin-bottom: 2rem
-//                             button
-//                                 height: 90px
-//                                 max-width: 90%
-//                                 font-size: 2rem
-//                                 margin: 2.5% auto
-//                                 align-items: center
-//                                 font-size: 1.5rem
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+    .outro-module
+        grid-template-rows: .5fr 2fr .5fr
+        .outro
+            section
+                .modal
+                    grid-template-rows: 0.5fr auto 1fr
+                    height: 80%
+                    header
+                        img
+                            max-width: 60vw
+                        h1
+                            font-size: 2.2rem
+                            max-width: 100%
+                    section
+                        display: flex
+                        min-height: auto
+                        flex-direction: column
+                        .details
+                            width: 60%
+                            display: none
+                            span
+                                display: flex
+                                align-items: center
+                                img
+                                    max-width: 20%
+                                p
+                                    width: 80%
+                                    line-height: 1
+                                    margin: auto
+                        .copy
+                            padding: 0 3%
+                            text-align: center
+                            h1
+                                font-size: 1.85em
+                            h2
+                                font-size: 1.5em
+                            p
+                                font-size: 1.15em
+                                margin-bottom: 1em
+                        button  
+                            margin-top: 1rem
+                    footer
+                        display: flex
+                        flex-direction: column
+                        button
+                            margin: 7px 1rem
+                            font-size: 1.1rem
+                            height: 50px
+
 </style>

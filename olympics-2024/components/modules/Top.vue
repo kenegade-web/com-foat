@@ -165,13 +165,75 @@ export default {
                 margin-top: 0.1rem
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .top-module
+        position: absolute
+        display: flex
+        width: 100%
+        padding: .5rem
+        top: 4px
+        text-align: left
+        z-index: 1
+        &.soccer
+            justify-content: center
+            flex-direction: column-reverse
         img.top
             &:nth-child(1)
-                top: 0
-                left: -7px
+                width: 96px
+                height: 96px
+                left: 3px
+                top: 13px
+                position: absolute
+            &:nth-child(2)
+                width: 100%
+                max-width: 560px
+                margin-top: -10px
         .score
+            width: 100%
+            max-width: none
+            right: 0
+            flex-flow: row wrap
+            justify-content: end
+            border-top-right-radius: 15px
+            border-top-left-radius: 15px
             .throws
-                width: 175px
-                margin: 0
-                left: -210px
+                display: grid
+                grid-template-columns: 1fr 1fr
+                width: 20%
+                height: initial
+                background: none
+                border: none
+                border-bottom-right-radius: 10px
+                border-bottom-left-radius: 10px
+                margin-top: 0
+                padding: 0
+                position: relative
+                img.throw
+                    width: 25px
+                    margin: auto
+        .timer
+            .bonus-wrap
+                display: flex
+                width: 100%
+                .score-wrap
+                    width: 20%
+                    height: 50px
+                    border-bottom-left-radius: 40px
+                    border-top-left-radius: 0
+                    border-color: #fff
+                    span#bonusScore
+                        font-size: 1.5em
+                        margin-top: -5px
+                        margin-left: 5px
+                .timer-wrap
+                    width: 80%
+                    position: relative
+                    top: 0
+                    left: 0
+                    display: flex
+                    height: 50px
+                    .timer-bar-wrap
+                        width: 100%
+                        height: 50px
+                        border-bottom-right-radius: 40px
+            
+
 </style>

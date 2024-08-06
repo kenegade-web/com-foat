@@ -107,7 +107,25 @@ export default {
                         button
                             margin-top: 1rem
 
-// @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+    .gameintro-module
+        .intro
+            section
+                .modal
+                    padding: 2rem
+                    min-height: 40vh
+                    section
+                        p
+                            font-size: 1.8rem
+                            margin: 2rem auto
+                        .copy
+                            h1
+                                font-size: 2.5rem
+                            min-height: 500px
+                            padding: 0 20px
+                    button
+                        font-size: 1.5rem
+                        margin-bottom: 1rem
 //     .howto-module
 //         .welcome
 //             grid-template-rows: 0.25fr 3.5fr 0.5fr

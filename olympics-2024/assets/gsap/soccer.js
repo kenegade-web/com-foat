@@ -7,7 +7,9 @@ gsap.registerPlugin(Draggable, InertiaPlugin, drawSVG, Flip)
 import { mapState } from 'vuex'
 
 export const soccerGame = {
-    computed: { ...mapState(['throws', 'gameStop']) },
+    computed: {
+        ...mapState(['throws', 'gameStop']),
+    },
     data() {
         return {
           firstTime: true,
@@ -97,6 +99,7 @@ export const soccerGame = {
             const scoreIt =() => (this.$store.commit('setRoundScore', 25))
             const handleKeeper = (status) => (this.goalStatus = status)
             const handleShot = (status) => (this.shotStatus = status)
+            const aspectRatio = window.innerWidth/window.innerHeight
             //
             Draggable.create(ball, {
                 type: "x,y",
@@ -129,7 +132,12 @@ export const soccerGame = {
                         }
                     })
                     // throw ball
-                    tl2.to(ball, {x: (aim.x+(aim.x/3)), y:-(goalBox.y-goalBox.height), scale: .12, duration: 0.25, ease: 'circ.out'})
+                    console.log('Aspect:' + aspectRatio)
+                    if (aspectRatio <= 1) {
+                        tl2.to(ball, {x: (aim.x+(aim.x/3)), y:-(goalBox.height), scale: .10, duration: 0.18, ease: 'circ.out'})
+                    } else {
+                        tl2.to(ball, {x: (aim.x+(aim.x/3)), y:-(goalBox.y-goalBox.height), scale: .12, duration: 0.25, ease: 'circ.out'})
+                    }
                     gsap.to(timerBar, {width:'100%', duration: 1, delay:1, ease: "none" })
                     function checkHit() {
                         // filter targets - set in rows
@@ -154,7 +162,7 @@ export const soccerGame = {
                                     }, 1500)
                             }
                         else if (Draggable.hitTest(hit, '#goalTarget', '10%')) {
-                            handleShot('GOOOOAAAALLLLL!!!!')
+                            handleShot('GOOAAALLLL!!!!')
                             scoreIt()
                             handleKeeper('stand')
                                 // its a hit

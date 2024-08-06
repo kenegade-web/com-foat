@@ -18,5 +18,6 @@
 <style lang="sass" scoped>
 .soccer-wrap
     @include flex-center-absolute
+    position: relative
     z-index: 1
 </style>

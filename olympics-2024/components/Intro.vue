@@ -7,7 +7,7 @@
         section
             .modal(v-if='intro')
                 header
-                    img.cb-logo(src="QfG-Logo.svg")
+                    img(src="QfG-Logo.svg")
                 section
                     span(v-html='data.copy')
                     span.mt-3(v-html='data.copy2')
@@ -160,16 +160,22 @@ export default {
         .welcome
             header
                 .cb-logo
-                    width: 40%
+                    width: 80%
+                    max-width: 500px
             section
                 h1
                     font-size: 2.25rem
                     margin: -1rem 0 2rem 0
                 .modal
+                    min-height: 40vh
+                    padding-bottom: 30px
                     header
                         font-size: 2rem
+                        img
+                            max-width: 60vw
                     section
-                        font-size: 1.25rem
+                        font-size: 1.5rem
+                        padding: 3%
                     footer
                         flex-direction: column-reverse
                         button
