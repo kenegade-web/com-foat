@@ -9,6 +9,7 @@
                 header
                     img(src="QfG-Logo.svg")
                 section
+                    h1(v-html='data.subhead')
                     span(v-html='data.copy')
                     span.mt-3(v-html='data.copy2')
                 footer
@@ -91,14 +92,12 @@ export default {
         section
             position: relative
             h1
-                @include x-font-bold
-                font-size: 2.85rem
-                letter-spacing: 3px
+                @include x-font
+                font-size: 1.8rem
                 font-weight: 500
-                color: $fb-white
-                text-shadow: 4px -4px 0 rgb(0 0 0 / 0.15), 4px 4px 0 rgb(0 0 0 / 0.15), -4px 4px 0 rgb(0 0 0 / 0.15), -4px -4px 0 rgb(0 0 0 / 0.15)
+                color: $cb-white
                 line-height: 1.15
-                margin: -1rem 0 2rem 0
+                margin: 2rem
                 opacity: 1 //
 
             .modal
@@ -166,7 +165,7 @@ export default {
                     max-width: 500px
             section
                 h1
-                    font-size: 2.25rem
+                    font-size: 2rem
                     margin: -1rem 0 2rem 0
                 .modal
                     min-height: 40vh

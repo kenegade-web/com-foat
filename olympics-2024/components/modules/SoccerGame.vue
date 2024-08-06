@@ -21,7 +21,7 @@ include ../../assets/pug/index
         section
             p(v-html='scoreUpdate')
         footer
-            button(@click='handleView').primary Let's Head to Les Invalides
+            button(@click='handleView').primary Let's Head to Invalides 
 </template>
 
 <script>

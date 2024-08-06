@@ -38,10 +38,7 @@ export default {
     },
     computed: {
         ...mapGetters({ data: 'resultData' }),
-        ...mapState(['view', 'score', 'win']),
-        medal() {
-            return this.score >= 100 ? 'gold' : this.score >= 75 ? 'silver' : 'bronze'
-        },
+        ...mapState(['view', 'score', 'win', 'medal']),
         points() {
             return `You Scored <span style="font-weight: 700; text-shadow: 4px -4px 0 rgb(0 0 0 / 0.15), 4px 4px 0 rgb(0 0 0 / 0.15), -4px 4px 0 rgb(0 0 0 / 0.15), -4px -4px 0 rgb(0 0 0 / 0.15); line-height: 1.15; margin: -1rem 0 2rem 0;">${this.score}</span> POINTS!`
         },

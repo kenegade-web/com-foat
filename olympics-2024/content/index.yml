@@ -10,7 +10,7 @@ intro:
     button: Bring It On
 soccerIntro:
     title: Advanced Global Connectivity Solutions
-    copy1: Comcast Business is helping provide seamless connectivity and unparalleled coverage of the Paris Olympics through our Superior Connectivity Ethernet and Wavelength Services solutions delivering a high-performance, secure connection between sites. Now you can help!
+    copy1: Comcast Business is helping provide seamless connectivity and unparalleled coverage of the Paris Olympics through our Superior Connectivity Ethernet and Wavelength Services solutions delivering a high-performance, secure connection between sites. 
     copy2: Answer questions about Comcast Business to earn chances to play your favorite Olympic sports. Each right answer earns you a shot. Get all four right and you’ll gain an extra chance! The faster your time, the higher you will land on the leaderboard. Are you ready?
     button1: Next
     button2: i'm Ready
@@ -63,7 +63,7 @@ questions:
       wrong: Sorry
       response: SecurityEdge™ can be built into a Comcast Business router, making all-in-one connectivity and security easier for our customers.
     - id: 2
-      text: 'What cyberattack did MGM Casino experience recently that disabled access to network, ATM, electronic payments?'
+      text: 'What cyberattack did MGM Casino experience recently that disabled access to network, ATM, and electronic payments?'
       options:
         -
         - Malware

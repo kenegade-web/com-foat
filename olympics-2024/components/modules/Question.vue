@@ -7,7 +7,7 @@
                     //- h1 &nbsp;
                 section
                     p(v-if='!response') {{ data.text }}
-                    p.result(v-if='response') {{ correct ? 'Correct!' : 'Not Quite' }}
+                    p.result(v-if='response') {{ answer ?  data.right : data.wrong }}
                     p.response(v-if='response') {{ data.response }}
                 footer(v-if="options")
                     .next(v-if='response')
