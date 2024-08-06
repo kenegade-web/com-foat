@@ -55,9 +55,9 @@ section
                     td.ltm-correct 
                         span {{ el.correct }}
                     td.ltm-score 
-                        span {{ el.score }}
+                        span {{ el.soccer }}
                     td.ltm-score 
-                        span {{ el.score }}
+                        span {{ el.archery }}
                     td.ltm-score 
                         span {{ el.score }}
 </template>
@@ -254,6 +254,7 @@ section
         //         border: 1px solid white
         //         margin-bottom: .5dvh
         tbody
+            vertical-align: top
             tr
                 border-bottom: 1px solid $cb-white
                 td
@@ -295,13 +296,14 @@ section
                         // width: 55%
                         color: white
                     &.ltm-score
-                        // width: 25%
-                        color: white
-                    &.ltm-hole
-                        border-right: 1px
-                        text-align: center
-                        // width: 20%
-                        color: white
+                        span
+                            text-align: center
+                            font-size: 2.3vh
+                            font-weight: lighter
+                            color: white
+                    &.ltm-score::last-child
+                        span
+                            font-weight: bold
     &:after
         // content: 'Play to earn your spot on the leaderboard.'
         position: fixed

@@ -65,6 +65,7 @@ export const state = () => ({
     },
     entry: {
         event_id: 'cb_olympics',
+        medal: '',
         display_name: 'Ken Test',
         email: 'ken@ken.com',
         soccer: 10,
@@ -143,10 +144,11 @@ export const mutations = {
                     state.answer = false,
                     state.bonus = 0,
                     state.correct = 0,
-                    state.entry.soccer = 0,
                     state.entry.archery = 0,
                     state.entry.basketball = 0,
+                    state.entry.medal = '',
                     state.entry.score = 0,
+                    state.entry.soccer = 0,
                     state.formResponse = '',
                     state.freeze = false,
                     state.gamePart = 'intro',
@@ -318,7 +320,13 @@ export const mutations = {
     setRoundScore(state, val) {
         state.roundScore += val += state.timeBonus
     },
-
+    setFinalScore(state) {
+        state.medal = state.score >= 120 ? 'gold' : state.score >= 80 ? 'silver' : state.score >= 40 ? 'bronze' : 'none'
+        state.entry.score = state.score
+        state.entry.correct = state.correct
+        state.entry.medal = state.medal
+        this.dispatch('postScore')
+    },
     resetBonus(state) {
         state.throws -= 1
         state.bonus = 0
@@ -372,12 +380,7 @@ export const mutations = {
         state.boardScroll = true
         console.log('start')
     },
-    setFinalScore(state) {
-        state.entry.score = state.score
-        state.entry.correct = state.correct
-        state.medal = state.score >= 120 ? 'gold' : state.score >= 80 ? 'silver' : state.score >= 40 ? 'bronze' : 'none'
-        this.dispatch('postScore')
-    },
+
     handleMobile(state, val) {
         state.mobile = val
     },
