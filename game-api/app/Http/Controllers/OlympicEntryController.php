@@ -17,7 +17,7 @@ class OlympicEntryController extends Controller
     {
         //
 
-        $results = OlympicEntry::orderBy('score', 'asc')->get(['score', 'medal', 'display_name', 'soccer', 'archery', 'basketball', 'correct']);
+        $results = OlympicEntry::orderBy('score', 'desc')->get(['score', 'medal', 'display_name', 'soccer', 'archery', 'basketball', 'correct']);
         $k = 1;
         $results->map(function($item, $k){
             $item->rowNum = $k+1;
@@ -51,11 +51,6 @@ class OlympicEntryController extends Controller
         // dd($entry->display_name);
         if(isset($entry)){
             $this->update($request, $entry);
-            // $entry->display_name = $request->input('display_name');
-			// $entry->score = $request->input('score');
-			// $entry->time = $request->input('hole');
-			// $entry->rating_before = $request->input('rating_before');
-            // $entry->save();
         } else {
             $entry = OlympicEntry::create(
                 $request->input()
@@ -102,6 +97,10 @@ class OlympicEntryController extends Controller
         if(isset($entry)){
 			$entry->score = $request->input('score');
 			$entry->correct = $request->input('correct');
+			$entry->medal = $request->input('medal');
+			$entry->soccer = $request->input('soccer');
+			$entry->archery = $request->input('archery');
+			$entry->basketball = $request->input('basketball');
             $entry->save();
         } else {
 			// dd($request->input()['payload']);

@@ -226,7 +226,7 @@ export const mutations = {
 
     handleAnswer(state, val) {
         val
-            ? (state.correct++,
+            ? ( state.correct++,
                 this.commit('handleThrows'),
                 state.answer = true )
             : ( state.answer = false )
