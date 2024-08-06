@@ -167,7 +167,7 @@ export default {
     .top-module
         position: absolute
         display: flex
-        width: 100%
+        width: 85%
         padding: .5rem
         top: 4px
         text-align: left
@@ -207,33 +207,35 @@ export default {
                 padding: 0
                 position: relative
                 img.throw
-                    width: 25px
+                    width: 30px
                     margin: auto
-        .timer
-            .bonus-wrap
+        .bonus-wrap
+            display: flex
+            width: 100%
+            .score-wrap
+                width: 20%
+                height: 60px
+                border-bottom-left-radius: 40px
+                border-top-left-radius: 0
+                border-color: #fff
+                span#bonusScore
+                    font-size: 1.5em
+                    margin-top: -5px
+                    margin-left: 5px
+            .timer-wrap
+                width: 80%
+                position: relative
+                top: 0
+                left: 0
                 display: flex
-                width: 100%
-                .score-wrap
-                    width: 20%
-                    height: 50px
-                    border-bottom-left-radius: 40px
-                    border-top-left-radius: 0
-                    border-color: #fff
-                    span#bonusScore
-                        font-size: 1.5em
-                        margin-top: -5px
-                        margin-left: 5px
-                .timer-wrap
-                    width: 80%
-                    position: relative
-                    top: 0
-                    left: 0
-                    display: flex
-                    height: 50px
-                    .timer-bar-wrap
-                        width: 100%
-                        height: 50px
-                        border-bottom-right-radius: 40px
+                height: 60px
+                span
+                    font-size: 1.3em
+                    // color: white
+                .timer-bar-wrap
+                    width: 100%
+                    height: 60px
+                    border-bottom-right-radius: 40px
             
 
 </style>

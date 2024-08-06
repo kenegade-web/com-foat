@@ -204,7 +204,7 @@ export default {
                         button
                                 height: 90px
                                 max-width: 98%
-                                font-size: 2rem
+                                font-size: 1.5rem
                         .option
                             width: 100%
                             text-align: center !important

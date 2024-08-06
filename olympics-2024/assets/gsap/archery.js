@@ -14,14 +14,17 @@ export const archeryGame = {
         heightMod() {
             let heightModVar
             switch(true) {
+                case window.innerHeight > 1500:
+                    heightModVar = 21
+                    break
                 case window.innerHeight > 1400:
-                    heightModVar = 18
+                    heightModVar = 20
                     break
                 case window.innerHeight > 1200:
-                    heightModVar = 16
+                    heightModVar = 17
                     break
                 case window.innerHeight > 1000:
-                    heightModVar = 14
+                    heightModVar = 13.5
                     break
                 case window.innerHeight > 800:
                     heightModVar = 12

@@ -188,19 +188,20 @@ export default {
                 // max-width: 550px
 
 @media only screen and (min-device-width: 360px) and (min-device-height: 775px) and (orientation: portrait)
-    .game-module
+   .game-module
+        flex-basis: inherit
         .target-area
             #keeper
-                height: 100px
-                transform: translate(-30%, 34vh)
+                height: 135px
+                transform: translate(-30%, 36vh)
                 &.stand
-                    height: 105px
+                    height: 140px
                     bottom: 0px
             .goal-wrap
-                width: 250px
-                top: 55%
+                width: 315px
+                top: 57%
         .feedback
-            font-size: 2.5rem
+            font-size: 4rem
         .summary
             grid-template-rows: 0.5fr 1.5fr 1fr
             width: 92%
@@ -226,39 +227,67 @@ export default {
         flex-basis: monkey
         .target-area
             #keeper
-                height: 100px
-                transform: translate(-30%, 34vh)
+                height: 140px
+                transform: translate(-30%, 36vh)
                 &.stand
-                    height: 115px
+                    height: 145px
                     bottom: 0px
             .goal-wrap
-                width: 240px
-                top: 55%
+                width: 315px
+                top: 57%
+@media only screen and (min-device-width: 420px) and (min-device-height: 940px) and (orientation: portrait)
+    .game-module
+        flex-basis: monkey
+        .target-area
+            #keeper
+                height: 145px
+                transform: translate(-30%, 37vh)
+                &.stand
+                    height: 150px
+                    bottom: 3px
+            .goal-wrap
+                width: 345px
+                top: 58%
 
 
-@media only screen and (min-device-width: 1280px) and (max-height: 720px) 
+@media only screen and (min-device-width: 1280px) and (min-device-height: 720px) 
     .game-module
         .target-area
             #keeper
-                height: 115px
+                height: 110px
+                transform: translate(-30%, 30vh)
                 &.stand
                     height: 115px
                     bottom: 0
             .goal-wrap
                 width: 285px
-@media only screen and (min-device-width: 1280px) and (max-height: 1024px) 
+                top: 50%
+@media only screen and (min-device-width: 1280px) and (min-device-height: 960px)
     .game-module
         .target-area
             #keeper
-                height: 150px
+                height: 110px
+                transform: translate(-30%, 34vh)
+                &.stand
+                    height: 115px
+                    bottom: 0
+            .goal-wrap
+                width: 300px
+                top: 54%
+
+@media only screen and (min-device-width: 1280px) and (min-device-height: 1024px) 
+    .game-module
+        .target-area
+            #keeper
+                height: 145px
                 transform: translate(-30%, 32vh)
                 &.stand
-                    height: 165px
-                    bottom: 14px
+                    height: 150px
+                    bottom: 5px
             .goal-wrap
                 width: 355px
                 top: 52%
-@media only screen and (min-device-width: 1366px) and (max-height: 768px) 
+@media only screen and (min-device-width: 1366px) and (min-device-height: 768px) 
     .game-module
         .target-area
             #keeper
@@ -270,7 +299,19 @@ export default {
             .goal-wrap
                 width: 310px
                 top: 49%
-@media only screen and (min-device-width: 810px) and (max-height: 1080px) and (orientation: portrait)
+@media only screen and (min-device-width: 1600px) and (min-device-height: 900px) 
+    .game-module
+        .target-area
+            #keeper
+                height: 125px
+                transform: translate(-30%, 31vh)
+                &.stand
+                    height: 125px
+                    bottom: 0px
+            .goal-wrap
+                width: 310px
+                top: 51%
+@media only screen and (min-device-width: 810px) and (min-device-height: 1080px) and (orientation: portrait)
     .game-module
         .target-area
             #keeper
@@ -282,7 +323,7 @@ export default {
             .goal-wrap
                 width: 360px
                 top: 51%
-@media only screen and (min-width: 2550px) and (max-height: 1080px) and (orientation: landscape)
+@media only screen and (min-device-width: 2550px) and (min-device-height: 1080px) and (orientation: landscape)
     .game-module
         .target-area
             #keeper
@@ -294,7 +335,7 @@ export default {
             .goal-wrap
                 width: 430px
                 top: 42%
-@media only screen and (min-width: 2550px) and (max-height: 1440px) and (orientation: landscape)
+@media only screen and (min-device-width: 2550px) and (min-device-height: 1440px) and (orientation: landscape)
     .game-module
         .target-area
             #keeper

@@ -154,11 +154,11 @@ export default {
                             padding: 0 3%
                             text-align: center
                             h1
-                                font-size: 1.85em
+                                font-size: 3em
                             h2
-                                font-size: 1.5em
+                                font-size: 2.5em
                             p
-                                font-size: 1.15em
+                                font-size: 1.5em
                                 margin-bottom: 1em
                         button  
                             margin-top: 1rem
@@ -166,8 +166,9 @@ export default {
                         display: flex
                         flex-direction: column
                         button
-                            margin: 7px 1rem
-                            font-size: 1.1rem
-                            height: 50px
+                            margin: 1rem
+                            font-size: 2rem
+                            height: 70px
+                            max-width: 400px
 
 </style>

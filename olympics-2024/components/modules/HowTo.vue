@@ -121,9 +121,20 @@ export default {
                             font-size: 1.6rem
                             color: $cb-secondary
 
-// @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
-//     .howto-module
-//         .welcome
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+    .howto-module
+        .instructions
+            section
+                .modal
+                    section
+                        .details
+                            width: 60%
+                            margin-right: 1rem
+                        .copy
+                            font-size: 1.7rem
+                            &.earning
+                                font-size: 1.85rem
+
 //             grid-template-rows: 0.25fr 3.5fr 0.5fr
 //             section
 //                 h1

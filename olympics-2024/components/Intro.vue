@@ -118,6 +118,8 @@ export default {
                     @include x-font
                     font-size: 2.25rem
                     line-height: 1.15
+                    img
+                        max-width: 500px
                 section
                     @include max
                     @include x-font

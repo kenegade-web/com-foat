@@ -166,14 +166,13 @@ export default {
 @media only screen and (min-device-width: 360px) and (min-device-height: 800px) and (orientation: portrait)
     .game-module
         flex-basis: auto
-        .feedback
-            font-size: 2rem
         .target-area
             #archeryTarget
-                height: 70px
+                height: 110px
                 transform: translateY(30vh)
         .feedback
-            font-size: 2.5rem
+            background: radial-gradient(rgb(0 0 0 / 66%), transparent 60%)
+            font-size: 3.5rem
         .summary
             grid-template-rows: 0.5fr 1.5fr 1fr
             width: 92%
@@ -181,40 +180,43 @@ export default {
             max-height: 80%
             header
                 h1
-                    font-size: 2.5rem
+                    font-size: 4rem
             section
                 p
-                    font-size: 2rem
+                    font-size: 3rem
                     line-height: 1.2
                     span.scorespan
                         font-size: 2.5rem
+            footer
+                button
+                    font-size: 1.75rem
 
 
 @media only screen and (min-device-height: 844px) and (orientation: portrait)
     .game-module
-        flex-basis: auto
+        flex-basis: lizard
         .feedback
-            font-size: 2rem
+            font-size: 4rem
         .target-area
             #archeryTarget
-                height: 70px
-                transform: translateY(33vh)
+                height: 110px
+                transform: translateY(32vh)
         
 @media only screen and (min-device-width: 412px) and (min-device-height: 895px) and (orientation: portrait)
     .game-module
         flex-basis: auto
         .feedback
-            font-size: 2rem
+            font-size: 4rem
         .target-area
             #archeryTarget
-                height: 75px
-                transform: translateY(31vh)
+                height: 113px
+                transform: translateY(31.5vh)
 
 @media only screen and (min-device-width: 1024px) and (min-device-height: 1024px)
     .game-module
         flex-basis: monkey
         .feedback
-            font-size: 2rem
+            font-size: 4rem
         .target-area
             #archeryTarget
                 height: 85px
