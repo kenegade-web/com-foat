@@ -23,6 +23,7 @@ export default {
     },
     mounted() {
         this.setVideo(this.videoId)
+        this.preloadImages(['football-stadium.jpg', 'football-field.svg', 'archery-field-alt.jpg', 'archery-bg.svg', 'archery-field.jpg', 'basketball-bg.png'])
     },
     watch: {
         playVideo(val) {
