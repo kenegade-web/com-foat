@@ -16,7 +16,7 @@ export const state = () => ({
     firstLoad: true,
     formResponse: '',
     freeze: false,
-    gamePart: 'action',
+    gamePart: 'intro',
     gameStop: true,
     gameLive: true,
     halftime: false,
@@ -43,7 +43,7 @@ export const state = () => ({
     vidProgress: 0,
     video: 1,
     videoId: 983327332,
-    view: 'archery',
+    view: 'intro',
     win: false,
     watched: false,
     gaData: {
