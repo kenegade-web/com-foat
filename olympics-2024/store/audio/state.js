@@ -2,7 +2,7 @@ export default () => ({
     audioOn: true,
     audioTracks: [
         { "name": "music", "fileName": "olympics_theme_alt.mp3", "id": 1, "loop": false },
-        { "name": "spacetrans", "fileName": "olympics_spacefly.mp3", "id": 2, "loop": false },
+        { "name": "spacetrans", "fileName": "olympics_spacefly_alt.mp3", "id": 2, "loop": false },
         { "name": "soccer_bg", "fileName": "soccer_ambient.mp3", "id": 3, "loop": false },
         { "name": "soccer_kick", "fileName": "soccer_kick.mp3", "id": 4, "loop": false },
         { "name": "soccer_miss", "fileName": "soccer_miss.mp3", "id": 5, "loop": false },
