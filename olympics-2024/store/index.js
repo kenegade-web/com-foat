@@ -48,7 +48,6 @@ export const state = () => ({
     watched: false,
     gaData: {
         event: 'QuestionAnswered',
-        category: '',
         question: '',
         choice: '',
         value: 0,
@@ -61,7 +60,7 @@ export const state = () => ({
         event: "GameEnd",
         gameId: "CB Olympics",
         numCorrect: "",
-        winLose: 0
+        score: 0
     },
     entry: {
         event_id: 'cb_olympics',
@@ -120,6 +119,7 @@ export const mutations = {
                 state.view = 'feature-video'
                 break
             case 'feature-video':
+                this.commit('GA_STARTENDDATAPUSH', 'start')
                 state.view = 'soccer'
                 state.videoId = 983327332
                 break
@@ -144,7 +144,8 @@ export const mutations = {
                             state.view === 'soccer' ? this.commit('setNextGame') : (
                             state.videoId = 990303891,
                             this.commit('setFinalScore'),
-                            state.view = 'outro'
+                            state.view = 'outro',
+                            this.commit('GA_RESULTSET')
                             ,setTimeout(() => {
                                 this.dispatch('audio/handleAudio', {
                                     mode: 'play',
@@ -172,7 +173,6 @@ export const mutations = {
                     state.howto = false,
                     state.intro = false,
                     state.leaderboard = [],
-                    // state.pastQuestions = [],
                     state.playVideo = false,
                     state.question = 1,
                     state.questionBank = [],
@@ -186,7 +186,6 @@ export const mutations = {
                     state.view = 'feature-video'
                     state.win = false,
                     this.commit('setQuestions')
-                    
                 break
         }
     },
@@ -238,7 +237,6 @@ export const mutations = {
     nextQuestion(state) {
         state.response = false
         state.question++
-
     },
 
     handleAnswer(state, val) {
@@ -321,7 +319,6 @@ export const mutations = {
 
     handleTimerInterval(state, interval) {
         state.timerInterval = interval
-        // state.timerInterval()
     },
 
     clearTimerInterval(state) {
@@ -409,8 +406,22 @@ export const mutations = {
         state.gamePart = 'trivia'
         state.question = 4
         state.throws = 4
-    }
-
+    },
+    //GOOGLE ANALYTICS STUFF
+    GA_DATAHANDLE(state, payload) {
+        state.gaData.question = payload.question
+        state.gaData.choice = payload.choice
+        state.gaData.value = payload.correct
+        window.dataLayer.push(state.gaData)
+    },
+    GA_RESULTSET(state) {
+        state.gaResult.numCorrect = state.correct
+        state.gaResult.score = state.score
+        this.commit('GA_STARTENDDATAPUSH', 'end')
+    },
+    GA_STARTENDDATAPUSH(state, val) {
+        val == 'start' ? window.dataLayer.push(state.gaStart) : window.dataLayer.push(state.gaResult)
+    },
 }
 export const actions = {
     goTimer({ state, commit }) {
@@ -423,11 +434,11 @@ export const actions = {
         commit('handleTimerInterval', interval)
     },
     getLeaderboard({ commit, state }) {
-        commit('setLeaderboard', state.dummy)
-        // this.$axios.get(state.axiosLink + '/olympics-2024/' + state.entry.event_id)
-        //     .then(res => {
-        //         commit('setLeaderboard', res.data)
-        //     }).catch(err => console.log(err))
+        // commit('setLeaderboard', state.dummy)
+        this.$axios.get(state.axiosLink + '/olympics-2024/' + state.entry.event_id)
+            .then(res => {
+                commit('setLeaderboard', res.data)
+            }).catch(err => console.log(err))
     },
     // getLeaderboard({ commit, state }, payload) {
     //     this.$axios.get(state.axiosLink + '/biggame-leaderboard', payload)

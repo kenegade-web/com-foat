@@ -33,6 +33,7 @@ export default {
     modules: [
         '@nuxtjs/style-resources',
         '@nuxtjs/axios',
+        '~/modules/integrations.js'
     ],
 
     // Axios module configuration: https://go.nuxtjs.dev/config-axios
@@ -40,9 +41,9 @@ export default {
         proxy: false,
         withCredentials: true
     },
-    // googleAnalytics: {
-    //     id: 'UA-19874756-8'
-    // },
+    googleAnalytics: {
+        id: 'UA-19874756-8'
+    },
     build: {
         postcss: {
             preset: {

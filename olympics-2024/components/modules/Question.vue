@@ -38,6 +38,13 @@ export default {
             event.currentTarget.classList.add(isCorrect ? 'correct' : 'incorrect')
             setTimeout(() => this.$store.commit('handleResponse', true), 2000)
             this.$store.commit('handleFreeze', { val: true, time: 2500 })
+             //SET UP ANALYTICS
+            this.$store.commit('GA_DATAHANDLE', {
+                    question: this.data.text,
+                    choice: this.data.options[+event.target.dataset.option],
+                    correct: +isCorrect
+                }
+            )
         },
         handleNext() {
             this.$store.commit('handleFreeze', { val: true, time: 1500 })
