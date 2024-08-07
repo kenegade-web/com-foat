@@ -141,8 +141,8 @@ export const mutations = {
                         state.gamePart = 'done'
                         break
                         case 'done':
-                            state.videoId = 990303891
                             state.view === 'soccer' ? this.commit('setNextGame') : (
+                            state.videoId = 990303891,
                             this.commit('setFinalScore'),
                             state.view = 'outro'
                             ,setTimeout(() => {
