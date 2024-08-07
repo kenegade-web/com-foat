@@ -103,13 +103,15 @@ export const archeryGame = {
             const gameStop =() => (this.$store.commit('handleGameStop', true), gsap.killTweensOf('#timer-bar'))
             const scoreIt = (val) => ((console.log('scoring'), this.$store.commit('setRoundScore', val)))
             const handleShot = (val) => (this.shotStatus = val)
-            
+            const handleArcheryAudio = (audioId) => this.$store.dispatch('audio/handleAudio', { audioId: audioId, mode: 'play' })
+            let firstDrag = true
             //
             Draggable.create(arrow, {
                 type: "x,y",
                 edgeResistance: 0.65,
                 bounds: bounds,
                 onDrag() {
+                    firstDrag && (handleArcheryAudio('archery_bow'), firstDrag = false)
                     aim = { x: (this.x *= -1), y: (this.y *= -1)}
                     // rotate 
                     gsap.to('.meters', { rotation: aim.x / 9.333, ease: 'expo' })
@@ -123,6 +125,8 @@ export const archeryGame = {
                 onRelease() {
                     throws()
                     gameStop()
+                    handleArcheryAudio('archery_release')
+                    firstDrag = true
                             
                     // reset draw path
                     gsap.to('.meter:nth-child(3)', { drawSVG: '0% 0%', duration: 0.5, ease: 'power4' })
@@ -146,21 +150,26 @@ export const archeryGame = {
                         // Check for Target hits
                         if (Draggable.hitTest(hit, '.ring#gold', '100%')) {
                             handleShot('Bullseye - 25 Points!')
+                            handleArcheryAudio('archery_hit')
                             scoreIt(25)
                         }
                         else if (Draggable.hitTest(hit, '.ring#red', '100%')) {
                             handleShot('Red Ring - 15 Points')
+                            handleArcheryAudio('archery_hit')
                             scoreIt(15)
                         }
                         else if (Draggable.hitTest(hit, '.ring#blue', '100%')) {
                             handleShot('Blue Ring - 10 Points')
+                            handleArcheryAudio('archery_hit')
                             scoreIt(10)
                         }
                         else if (Draggable.hitTest(hit, '.ring#black', '80%')) {
                             handleShot('Black Ring - 5 Points')
+                            handleArcheryAudio('archery_hit')
                             scoreIt(5)
                         } else {
                             handleShot('Missed')
+                            handleArcheryAudio('archery_miss')
                         }
                         
                         setTimeout(() => {

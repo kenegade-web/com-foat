@@ -43,7 +43,16 @@ export default {
                     opacity: 0, scale: 0.5, duration: .20, ease: "back.easeIn", onComplete: () => {
                         this.$store.commit('handleSummary')
                     }
-                })
+                 })
+            switch (val) {
+                case 'Blocked!':
+                case 'Missed!':
+                    this.$store.dispatch('audio/handleAudio',{mode:'play', audioId:'soccer_miss'})
+                    break
+                case 'GOOAAALLLL!!!!':
+                    this.$store.dispatch('audio/handleAudio',{mode:'play', audioId:'soccer_goal'})
+                    break
+            }
         }
     },
     computed: {

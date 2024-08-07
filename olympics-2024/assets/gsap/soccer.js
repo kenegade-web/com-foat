@@ -99,7 +99,8 @@ export const soccerGame = {
             const scoreIt =() => (this.$store.commit('setRoundScore', 25))
             const handleKeeper = (status) => (this.goalStatus = status)
             const handleShot = (status) => (this.shotStatus = status)
-            const aspectRatio = window.innerWidth/window.innerHeight
+            const aspectRatio = window.innerWidth / window.innerHeight
+            const handleKickAudio = () => this.$store.dispatch('audio/handleAudio', { audioId: 'soccer_kick', mode: 'play' })
             //
             Draggable.create(ball, {
                 type: "x,y",
@@ -118,6 +119,7 @@ export const soccerGame = {
                 onRelease() {
                     throws()
                     gameStop()
+                    handleKickAudio()
                             
                     // reset draw path
                     gsap.to('.meter:nth-child(3)', { drawSVG: '0% 0%', duration: 0.5, ease: 'power4' })

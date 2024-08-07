@@ -97,14 +97,23 @@ export const mutations = {
         console.log('handleView:', state.view)
         switch (state.view) {
             case 'intro':
-                state.firstLoad ? state.firstLoad = false : (
+                state.firstLoad ? (state.firstLoad = false, this.dispatch('audio/handleAudio', {
+                mode: 'play',
+                audioId: 'music',
+            })) : (
                     state.animate = 'intro',
                     state.view = 'form'
                 )
                 break
             case 'form':
-                state.animate = 'video';
-                state.view = 'video';
+                state.animate = 'video'
+                state.view = 'video'
+                setTimeout(() => {
+                    this.dispatch('audio/handleAudio', {
+                        mode: 'play',
+                        audioId: 'spacetrans',
+                    })
+                }, 500);
                 break
             case 'video':
                 state.animate = 'feature-video'
@@ -132,13 +141,17 @@ export const mutations = {
                         state.gamePart = 'done'
                         break
                     case 'done':
-                        state.view === 'soccer' ? this.commit('setNextGame') : (state.view = 'outro', state.videoId = 990303891, this.commit('setFinalScore'))
-                        break
+                        state.view === 'soccer' ? this.commit('setNextGame') : (
+                            state.view = 'outro',
+                            state.videoId = 990303891,
+                            this.commit('setFinalScore'),
+                            this.dispatch('audio/handleAudio', {
+                                mode: 'play',
+                                audioId: 'music',
+                            }))
                         break
                 }
                 break
-                // state.gamePart === 'action' ? (state.gamePart = 'trivia', state.view = 'outro', state.response = false) : (state.gamePart = 'action')
-                // break
             case 'outro':
             case 'restart':
                     state.animate = '',

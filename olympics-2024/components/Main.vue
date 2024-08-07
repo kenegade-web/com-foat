@@ -17,6 +17,7 @@
     footer
         ModulesAim(v-if='gamePart === "action" && (view === "soccer" || view === "archery"|| view === "basketball")')
     ModulesBackground
+    ModulesAudio
 </template>
 
 <script>

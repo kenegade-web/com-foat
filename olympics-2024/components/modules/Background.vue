@@ -47,6 +47,15 @@ export default {
         },
     },
     methods: {
+        preloadImages(val) {
+            let dir =
+                process.env.NODE_ENV === 'production'
+                    ? '/quest-for-gold/game/'
+                    : '/'
+            let imgs = []
+            val.forEach((img) => (imgs = [...imgs, `${dir}${img}`]))
+            imgs.forEach((path) => (new Image().src = path))
+        },
         setVideo(val) {
             const options = {
                 id: val ?? 983327332,
