@@ -27,7 +27,7 @@ export default {
 
     buildModules: [
         '@nuxtjs/tailwindcss',
-        '@nuxtjs/google-analytics'
+        '@nuxtjs/google-analytics',
     ],
 
     modules: [
@@ -43,7 +43,6 @@ export default {
     // googleAnalytics: {
     //     id: 'UA-19874756-8'
     // },
-
     build: {
         postcss: {
             preset: {

@@ -26,6 +26,7 @@
 		"@nuxtjs/style-resources": "^1.2.1",
 		"@nuxtjs/tailwindcss": "^6.12.0",
 		"autoprefixer": "^10.4.8",
+		"nuxt-use-sound": "^1.0.8",
 		"postcss": "^8.4.4",
 		"pug": "^3.0.2",
 		"pug-plain-loader": "^1.1.0",

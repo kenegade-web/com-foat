@@ -7,14 +7,16 @@
         section
             .modal(v-if='intro')
                 header
-                    img(src="QfG-Logo.svg")
-                section
+                    img.mt-3(src="QfG-Logo.svg")
+                section(v-if='firstLoad')
                     h1(v-html='data.subhead')
-                    span(v-html='data.copy')
+                section(v-else)
+                    span.mt-3(v-html='data.copy')
                     span.mt-3(v-html='data.copy2')
                 footer
-                    button.leaderboard.secondary(@click='showLeader') {{data.leaderboard}}
-                    button.start.red(@click='handleView') {{data.button}}
+                    button.leaderboard.secondary(@click='showLeader' v-if="!firstLoad") {{data.leaderboard}}
+                    button.start.red(@click='handleView' v-if="!firstLoad") {{data.button}}
+                    button.start.red(@click='handleView' v-if="firstLoad") BEGIN
             .option(v-if='!intro')
         footer
             img.cb-kn-logo(src="cb-kn-logo.png" @click="handlePreview")
@@ -23,12 +25,9 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    mounted() {
-        // this.$store.commit('handleDev')
-    },
     computed: {
         ...mapGetters({ data: 'introData' }),
-        ...mapState(['view', 'intro']),
+        ...mapState(['view', 'intro', 'firstLoad']),
         link() {
             return 'https://renegadecommunications.com?utm_source=snowball-fight&utm_medium=game&utm_campaign=biggame'
         },

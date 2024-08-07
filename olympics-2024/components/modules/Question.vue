@@ -14,7 +14,7 @@
                         button.primary(@click='handleNext').primary next
                     .option(v-else v-for='option, i in options')
                         button.primary(@click='handleAnswer' :data-choice="option" :data-option='i + 1').primary {{ option }}
-                    .dev {{data.options[data.correct]}}
+                    //- .dev {{data.options[data.correct]}}
         footer
 </template>
 

@@ -60,6 +60,21 @@ section
                         span {{ el.archery }}
                     td.ltm-score 
                         span {{ el.score }}
+                //- tr.ltm-row(v-for='el in all' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}")
+                //-     td.ltm-rank 
+                //-         span {{ el.rowNum }}
+                //-     td.ltm-medal
+                //-         img(:src="el.medal+'-medal.svg'")
+                //-     td.ltm-name 
+                //-         span {{ el.display_name }}
+                //-     td.ltm-correct 
+                //-         span {{ el.correct }}
+                //-     td.ltm-score 
+                //-         span {{ el.soccer }}
+                //-     td.ltm-score 
+                //-         span {{ el.archery }}
+                //-     td.ltm-score 
+                //-         span {{ el.score }}
 </template>
 
 <script>
@@ -186,14 +201,14 @@ section
     overflow-y: scroll
     overflow-x: hidden
     &::before
-      content: ''
-      position: absolute
-      background: radial-gradient(transparent 39%, #fffef50f 70%, transparent 41%)
-      height: 170%
-      width: 90%
-      lefT: 70%
-      top: -60%
-      overflow: hidden
+        content: ''
+        position: absolute
+        background: radial-gradient(transparent 39%, #fffef50f 70%, transparent 41%)
+        height: 170%
+        width: 90%
+        lefT: 70%
+        top: -60%
+        overflow: hidden
     position: relative
     aspect-ratio: 16 / 9
     display: flex
@@ -214,11 +229,6 @@ section
             th
                 &.medal
                     width: 3vw
-                    // display: inline-grid
-        // grid-template-columns: .5fr 1fr 4fr 1fr 1fr
-        &.grid1
-            margin-right: 12px
-        // padding: 1rem 1rem
         &.mob-grid
             overflow-y: scroll
             .ltm-name
@@ -325,26 +335,26 @@ section
         height: 100%
         display: flex
 @media (max-width: 980px)
-  .modal
-      aspect-ratio: auto
-      flex-flow: column
-      width: 100%
-      min-width: 100%
-      height: 100%
-      min-height: 88vh
-      margin-bottom: 10%
-      overflow-y: scroll
-      .column.qr-code
-          display: none
-      .board-grid
-          width: 100%
-          padding: 0 0.5rem
-          .xs-d-none
+    .modal
+        aspect-ratio: auto
+        flex-flow: column
+        width: 100%
+        min-width: 100%
+        height: 100%
+        min-height: 88vh
+        margin-bottom: 10%
+        overflow-y: scroll
+        .column.qr-code
             display: none
-      .board-grid.grid2:nth-child(3)
-          margin-left: 0px
-      // &:after
-      //   display: none
-      // & > div
-      //   // width: 90%
+        .board-grid
+            width: 100%
+            padding: 0 0.5rem
+            .xs-d-none
+                display: none
+        .board-grid.grid2:nth-child(3)
+            margin-left: 0px
+        // &:after
+        //   display: none
+        // & > div
+        //   // width: 90%
 </style>
