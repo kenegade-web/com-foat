@@ -16,7 +16,7 @@ export const state = () => ({
     firstLoad: true,
     formResponse: '',
     freeze: false,
-    gamePart: 'intro',
+    gamePart: 'action',
     gameStop: true,
     gameLive: true,
     halftime: false,
@@ -43,7 +43,7 @@ export const state = () => ({
     vidProgress: 0,
     video: 1,
     videoId: 983327332,
-    view: 'intro',
+    view: 'archery',
     win: false,
     watched: false,
     gaData: {
@@ -140,15 +140,18 @@ export const mutations = {
                         this.commit('transitionSceneIn')
                         state.gamePart = 'done'
                         break
-                    case 'done':
-                        state.view === 'soccer' ? this.commit('setNextGame') : (
-                            state.view = 'outro',
-                            state.videoId = 990303891,
+                        case 'done':
+                            state.videoId = 990303891
+                            state.view === 'soccer' ? this.commit('setNextGame') : (
                             this.commit('setFinalScore'),
-                            this.dispatch('audio/handleAudio', {
-                                mode: 'play',
-                                audioId: 'music',
-                            }))
+                            state.view = 'outro'
+                            ,setTimeout(() => {
+                                this.dispatch('audio/handleAudio', {
+                                    mode: 'play',
+                                    audioId: 'music',
+                                })
+                            }, 2800)
+                        )
                         break
                 }
                 break

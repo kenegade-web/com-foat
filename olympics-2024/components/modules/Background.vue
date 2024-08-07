@@ -23,7 +23,7 @@ export default {
     },
     mounted() {
         this.setVideo(this.videoId)
-        this.preloadImages(['football-stadium.jpg', 'football-field.svg', 'archery-field-alt.jpg', 'archery-bg.svg', 'archery-field.jpg', 'basketball-bg.png'])
+        this.preloadImages(['football-stadium.jpg', 'football-field.svg', 'archery-field-alt.jpg', 'archery-bg.svg', 'basketball-bg.png'])
     },
     watch: {
         playVideo(val) {
@@ -140,7 +140,7 @@ export default {
             background-image: url(~static/archery-bg.svg)
         &.basketball-intro, &.basketball-trivia
             opacity: 1
-            background-image: url(~static/archery-field.jpg)
+            background-image: url(~static/archery-field-alt.jpg)
         &.basketball-howto, &.basketball-action
             opacity: 1
             background-image: url(~static/basketball-bg.png)
