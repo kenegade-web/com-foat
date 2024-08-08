@@ -60,21 +60,6 @@ section
                         span {{ el.archery }}
                     td.ltm-score 
                         span {{ el.score }}
-                //- tr.ltm-row(v-for='el in all' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}")
-                //-     td.ltm-rank 
-                //-         span {{ el.rowNum }}
-                //-     td.ltm-medal
-                //-         img(:src="el.medal+'-medal.svg'")
-                //-     td.ltm-name 
-                //-         span {{ el.display_name }}
-                //-     td.ltm-correct 
-                //-         span {{ el.correct }}
-                //-     td.ltm-score 
-                //-         span {{ el.soccer }}
-                //-     td.ltm-score 
-                //-         span {{ el.archery }}
-                //-     td.ltm-score 
-                //-         span {{ el.score }}
 </template>
 
 <script>

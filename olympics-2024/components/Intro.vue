@@ -9,7 +9,7 @@
                 header
                     img.mt-3(src="QfG-Logo.svg")
                 section(v-if='firstLoad')
-                    h1(v-html='data.subhead')
+                    h1(v-html='data.subhead' style="margin-top: 3rem")
                 section(v-else)
                     span.mt-3(v-html='data.copy')
                     span.mt-3(v-html='data.copy2')
