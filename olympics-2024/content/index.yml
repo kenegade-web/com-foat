@@ -63,7 +63,7 @@ questions:
       wrong: Sorry
       response: SecurityEdge™ can be built into a Comcast Business router, making all-in-one connectivity and security easier for our customers.
     - id: 2
-      text: Comcast Business Mobile offers up to __ lines of service? 
+      text: Comcast Business Mobile offers up to __ lines of service.
       options:
         -
         - 10
