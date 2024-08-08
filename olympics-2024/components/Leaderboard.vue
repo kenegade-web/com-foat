@@ -142,7 +142,7 @@ section
         background: radial-gradient(transparent 39%, #fffef50f 70%, transparent 41%)
         height: 170%
         width: 90%
-        lefT: 70%
+        right: 50%
         top: -60%
         overflow: hidden
     position: relative
