@@ -92,11 +92,12 @@ export default {
         },
         boardScroll(val) {
             console.log('boardScroll' + val)
-            val
-                ? setInterval(() => {
-                    this.boardIndex++
-                }, 7000)
-                : null
+            ///disable scrolling leaderboard
+            // val
+            //     ? setInterval(() => {
+            //         this.boardIndex++
+            //     }, 7000)
+            //     : null
         },
         mobile(val) {
             if (val === false) {

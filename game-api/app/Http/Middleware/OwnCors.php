@@ -16,11 +16,12 @@ class OwnCors
      */
     public function handle(Request $request, Closure $next)
     {
-        // header("Access-Control-Allow-Origin: http://monkeys.test");
-        header("Access-Control-Allow-Origin: https://games.xcentercentral.com");
-        header("Access-Control-Allow-Origin: http://localhost:3000");
-        header("Access-Control-Allow-Origin: https://games.xcentercentral.com");
-        //Please work
+       $http_origin = $_SERVER['HTTP_ORIGIN'];
+
+        if ($http_origin == "https://games.xcentercentral.com" || $http_origin == "http://localhost:3000")
+        {
+            header("Access-Control-Allow-Origin: $http_origin");
+        }
 
         $headers = [
             'Access-Control-Allow-Methods' => 'POST, GET, OPTIONS, PUT, DELETE',
