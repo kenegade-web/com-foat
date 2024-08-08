@@ -264,7 +264,6 @@ section
         //         border: 1px solid white
         //         margin-bottom: .5dvh
         tbody
-            vertical-align: top
             tr
                 border-bottom: 1px solid $cb-white
                 td

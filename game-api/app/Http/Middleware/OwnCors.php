@@ -16,8 +16,9 @@ class OwnCors
      */
     public function handle(Request $request, Closure $next)
     {
-        // header("Access-Control-Allow-Origin: http://localhost:3000");
         // header("Access-Control-Allow-Origin: http://monkeys.test");
+        header("Access-Control-Allow-Origin: https://games.xcentercentral.com");
+        header("Access-Control-Allow-Origin: http://localhost:3000");
         header("Access-Control-Allow-Origin: https://games.xcentercentral.com");
         //Please work
 
