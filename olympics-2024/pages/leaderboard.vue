@@ -4,7 +4,6 @@
   header
     .logos
       img.cb-logo.cursor(src="QfG-Logo.svg" @click="goHome")
-      h1 Leaderboard
       img.cb-logo(src="cb-flag-lockup.svg")
   Leaderboard
   footer
@@ -23,7 +22,7 @@ export default {
 }
 </script>
 <style lang="sass" scoped>
-  .leaderboard-screen
+.leaderboard-screen
     @include flex-center-absolute
     @include x-font
     display: grid
@@ -39,11 +38,11 @@ export default {
         z-index: 10
         align-items: center
         h1
-          @include x-font-bold
-          color: white
-          font-size: 86%
-          padding-top: 5px
-          text-transform: uppercase
+            @include x-font-bold
+            color: white
+            font-size: 86%
+            padding-top: 5px
+            text-transform: uppercase
         .logos
             display: flex
             justify-content: space-between
@@ -55,14 +54,22 @@ export default {
                 max-height: 100%
                 max-width: 300px
                 &:last-child
-                  margin-top: 10px
+                    margin-top: 10px
                 &.cursor
-                  cursor: pointer 
-    .bg
-      @include flex-center-absolute
-      background-image: url(~static/athlete-parade.jpg)
-      background-color: $cb-dark
-      background-size: cover
-      z-index: 1
+                    cursor: pointer 
+.bg
+    @include flex-center-absolute
+    background-image: url(~static/athlete-parade.jpg)
+    background-color: $cb-dark
+    background-size: cover
+    z-index: 1
+@media screen and (max-width: 1080px)
+    .leaderboard-screen
+        header
+            .logos
+                img
+                    max-width: 240px
+                    &:last-child
+                        margin-top: 15px
 
 </style>

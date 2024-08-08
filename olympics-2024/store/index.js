@@ -65,10 +65,10 @@ export const state = () => ({
     entry: {
         event_id: 'cb_olympics',
         medal: '',
-        display_name: 'Ken Test',
-        email: 'ken@ken.com',
-        soccer: 10,
-        archery: 10,
+        display_name: '',
+        email: '',
+        soccer: 0,
+        archery: 0,
         basketball: 0,
         score: 0,
         correct: 0

@@ -63,17 +63,17 @@ questions:
       wrong: Sorry
       response: SecurityEdge™ can be built into a Comcast Business router, making all-in-one connectivity and security easier for our customers.
     - id: 2
-      text: 'What cyberattack did MGM Casino experience recently that disabled access to network, ATM, and electronic payments?'
+      text: Comcast Business Mobile offers up to __ lines of service? 
       options:
         -
-        - Malware
-        - Phishing
-        - Supply Chain Kill
-        - Ransomware
-      correct: 4
+        - 10
+        - 15
+        - 20
+        - 50
+      correct: 3
       right: Yup
       wrong: Nope
-      response: Ransomware attacks can devastate an organization. That’s why Comcast Business works to help companies of all sizes minimize their risks.
+      response: Comcast Business Internet customers can add up to 20 lines and a variety of data options to their account.  
     - id: 3
       text: For this year’s Olympic Games, Comcast Business is partnering with NBCUniversal to …
       options:
