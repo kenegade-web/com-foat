@@ -113,9 +113,6 @@ export default {
         @include flex-center-absolute
         z-index: 1000000
         opacity: 0
-        // position: absolute
-        // width: 101%
-        // height: 101%
         background-image: url(~static/transition-bg.jpg)
         img
             width: 50%
@@ -148,7 +145,7 @@ export default {
         opacity: 0
         position: absolute
         width: 100%
-        top: 0
+        top: -10px
         // bottom: 50px
         z-index: 2
         container-type: inline-size
@@ -171,7 +168,7 @@ export default {
             min-height: 100cqh
             min-width: 177.77cqh
             position: absolute !important
-            top: 50% !important
+            top: 48% !important
             left: 50% !important
             transform: translate(-50%, -50%)
 </style>

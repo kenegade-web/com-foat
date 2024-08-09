@@ -1,9 +1,7 @@
 import data from '@/content/index.yml'
-import dummy from '@/content/dummy.yml'
 
 export const state = () => ({
     data,
-    dummy,
     animate: '',
     answer: false,
     bonus: 0,
@@ -19,7 +17,6 @@ export const state = () => ({
     gamePart: 'intro',
     gameStop: true,
     gameLive: true,
-    halftime: false,
     howto: true,
     intro: true,
     leaderboard: [],
@@ -34,7 +31,6 @@ export const state = () => ({
     round: 1,
     roundScore: 0,
     score: 0,
-    showLeaderboard: false,
     summary: false,
     throws: 0,
     timeBonus: 10,
@@ -180,7 +176,6 @@ export const mutations = {
                     state.round = 1,
                     state.roundScore = 0,
                     state.score = 0,
-                    state.showLeaderboard = false,
                     state.summary = false,
                     state.throws = 0,
                     state.view = 'feature-video'
@@ -198,9 +193,6 @@ export const mutations = {
         setTimeout(() => {
             this.commit('setAnimate', 'transitionCoverOut')
         }, 1000);
-    },
-    showLeaderboard(state) {
-        state.showLeaderboard = true
     },
 
     hideLeaderboard(state) {
@@ -222,13 +214,11 @@ export const mutations = {
     },
 
     setQuestions(state) {
-        console.log('setQuestions')
         state.pastQuestions.length >= 16 ? state.pastQuestions = [] : state.pastQuestions = state.pastQuestions
         let old = state.pastQuestions
         const getRandom = () => [...Array(state.data.questions.length).keys()].filter((n) => !old.includes(n) && n !== 0 ).map(i => i).sort(() => Math.random() - 0.5)
         let arr = []
         let random = getRandom()
-        console.table(random)
         random.forEach(i => arr = [...arr, state.data.questions[i]])
         state.questionBank = [...arr.slice(0, 8)]
         state.pastQuestions.length >= 16 ? state.pastQuestions = [] : state.pastQuestions = [...state.pastQuestions, ...random.slice(0, 8)]
@@ -300,7 +290,6 @@ export const mutations = {
     },
 
     handleGameStop(state, val) {
-        console.log('handleGameStop!')
         state.gameStop = val       
     },
 
@@ -334,6 +323,7 @@ export const mutations = {
     setRoundScore(state, val) {
         state.roundScore += val += state.timeBonus
     },
+
     setFinalScore(state) {
         state.medal = state.score >= 120 ? 'gold' : state.score >= 80 ? 'silver' : state.score >= 40 ? 'bronze' : 'bronze'
         state.entry.score = state.score
@@ -341,6 +331,7 @@ export const mutations = {
         state.entry.medal = state.medal
         this.dispatch('postScore')
     },
+    
     resetBonus(state) {
         state.throws -= 1
         state.bonus = 0
