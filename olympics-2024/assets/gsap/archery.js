@@ -85,9 +85,9 @@ export const archeryGame = {
             const hit = document.querySelector("#arrow #hit")
             const bounds = document.querySelector("#bounds")
             const target = document.querySelector('#archeryTarget').getBoundingClientRect()
-
+            const aspectRatio = window.innerWidth / window.innerHeight
             
-            const targetY = -(window.innerHeight/this.heightMod)
+            const targetY = aspectRatio <1 ? -(window.innerHeight/this.heightMod-2) : -(window.innerHeight/this.heightMod)
             
             let aim
             
