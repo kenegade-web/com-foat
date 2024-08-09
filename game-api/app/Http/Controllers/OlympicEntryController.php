@@ -17,7 +17,7 @@ class OlympicEntryController extends Controller
     {
         //
 
-        $results = OlympicEntry::orderBy('score', 'desc')->get(['score', 'medal', 'display_name', 'soccer', 'archery', 'basketball', 'correct']);
+        $results = OlympicEntry::where('event_id', $eventId)->orderBy('score', 'desc')->get(['score', 'medal', 'display_name', 'soccer', 'archery', 'basketball', 'correct']);
         $k = 1;
         $results->map(function($item, $k){
             $item->rowNum = $k+1;
