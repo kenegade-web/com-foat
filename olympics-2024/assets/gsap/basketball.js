@@ -114,7 +114,7 @@ export const basketballGame = {
                   .to('#ball', {x: '-100%', y: 0, rotation: 0, scale: 1, duration: 0}, '>')
                   .to('#ball .ball, #ball .meters', {rotation: 0, duration: 0}, '>')
                   .to('#ball', { x: 0, opacity: 1, duration: 1.5, rotate: '+=360deg', ease: 'bounce.out' }, '> + 0.25')
-                  .to('#ball .meters', { opacity: 1, ease: 'sine' }, '>')
+                  .to('#ball .meters', { opacity: 1, ease: 'sine' }, '> +0.25')
                   .add(() =>  this.$store.commit('setFreeze', false))
             }
             const update = () => {
@@ -132,11 +132,15 @@ export const basketballGame = {
                 let hitScore = hitNum === 1 ? 25 : 0
                 let hitFeedback = hitNum === 1 ? `Nice Shot!` : 'Missed!'
                 let hitColor = hitNum === 1 ? 'rgba(100, 190, 19, 0.75)' : 'rgba(230, 48, 16, 0.75)'
+                let isBasket = false
                 scoreIt(hitScore)
                 handleShot(hitFeedback)
                 setMissed(false)
+                if(hitTarget.includes('1')) {
                 // show hoop in front of ball
-                hitTarget.includes('1') && gsap.to('.hoop-over', { opacity: 1, duration: 0.25, delay: 0.25})
+                gsap.to('.hoop-over', { opacity: 1, duration: 0.25, delay: 0.25})
+                isBasket = true
+                } 
                 // show hit
                 gsap.to(`#box${hitNum}bg`, { fill: hitColor, duration: 0.25, repeat: 5, yoyo: true, ease: 'sine.inOut' })
                 gsap.to(`#box${hitNum}bg`, { opacity: 0.65, duration: 0.25, repeat: 5, yoyo: true, ease: 'sine.inOut' })
@@ -155,7 +159,7 @@ export const basketballGame = {
                         }})
                       .to('#ball', { y: 0, duration: 1.5, ease: 'bounce.out' }, '>')
                       .to('#ball', { scale: 1, ease: 'sine', duration: 1 }, '> -1')
-                      .to(aimPos, { x: this.hoopPosition % 2 !== 0 ? 0 : `+=${getPostion().x}`, duration: 0, duration: 0.25 }, '>')
+                      .to(aimPos, { x: isBasket && this.hoopPosition % 2 !== 0 ? 0 : `+=${getPostion().x}`, duration: 0, duration: 0.25 }, '>')
                       .to('#ball', { x: 0, duration: 0.25 }, '<')
                       .to('#ball', { rotation: 0, duration: 0}, '<')
                       .to("#ball .meters", {rotation: 0, duration: 0 }, '<')
@@ -165,7 +169,7 @@ export const basketballGame = {
                 } else {
                     tl.to('#ball', { y: 0, duration: 1.5, delay: 0.25, ease: 'bounce.out' }, '>')
                       .to('#ball', { scale: 1, ease: 'sine', duration: 1 }, '> -1')
-                      .to(aimPos, { x: this.hoopPosition % 2 !== 0 ? 0 : `+=${getPostion().x}`, duration: 0, duration: 0.25 }, '>')
+                      .to(aimPos, { x: isBasket && this.hoopPosition % 2 !== 0 ? 0 : `+=${getPostion().x}`, duration: 0, duration: 0.25 }, '>')
                       .to('#ball', { x: 0, duration: 0.25 }, '<')
                       .to('#ball', { rotation: 0, duration: 0}, '<')
                       .to("#ball .meters", {rotation: 0, duration: 0 }, '<')
