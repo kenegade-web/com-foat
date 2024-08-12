@@ -1,6 +1,6 @@
 <template lang="pug">
 .top-module(:class='view')
-    .timer(v-if='view === "soccer"  && !summary')
+    .timer(v-if='view === "soccer" && !summary || view === "basketball" && !summary')
         .bonus-wrap
             .score-wrap
                 span#bonusScore {{ timeBonus }}
@@ -236,6 +236,4 @@ export default {
                     width: 100%
                     height: 60px
                     border-bottom-right-radius: 40px
-            
-
 </style>
