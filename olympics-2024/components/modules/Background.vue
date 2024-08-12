@@ -168,7 +168,7 @@ export default {
             min-height: 100cqh
             min-width: 177.77cqh
             position: absolute !important
-            top: 48% !important
+            top: 47% !important
             left: 50% !important
             transform: translate(-50%, -50%)
 </style>
