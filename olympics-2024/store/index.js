@@ -21,7 +21,6 @@ export const state = () => ({
     intro: true,
     leaderboard: [],
     mobile: false,
-    missedBasket: true,
     pastQuestions: [],
     playVideo: false,
     question: 1,
@@ -42,6 +41,11 @@ export const state = () => ({
     view: 'intro',
     win: false,
     watched: false,
+    //
+    missedBasket: true,
+    hoopPositionList: [1,2,3,4,5],
+    hoopPosition: 1,
+    //
     gaData: {
         event: 'QuestionAnswered',
         question: '',
@@ -294,7 +298,7 @@ export const mutations = {
     },
 
     resetTimeBonus(state) {
-        state.timeBonus = 10
+        state.view === 'basketball' ? state.timeBonus = 30 : state.timeBonus = 10
     },
 
     setTimer(state) {
@@ -389,8 +393,18 @@ export const mutations = {
     handleMobile(state, val) {
         state.mobile = val
     },
+    //
     setMissedBasket(state, val) {
         state.missedBasket = val
+    },
+    setHoopPosition(state, val) {
+        // let pos = [1,2,3,4,5].filter((n) => n !== val).map((i) => i).sort(() => Math.random() - 0.5)
+        let pos = [...state.hoopPositionList]
+        pos.length > 1 ? state.hoopPositionList = pos.slice(1) : state.hoopPositionList = [1,2,3,4,5]
+        state.hoopPosition = state.hoopPositionList[0]
+    },
+    setBasketballScore(state, val) {
+        state.roundScore += val
     },
     handleDevBasketball(state) {
         state.view = 'basketball'
