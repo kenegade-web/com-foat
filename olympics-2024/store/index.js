@@ -32,13 +32,14 @@ export const state = () => ({
     score: 0,
     summary: false,
     throws: 0,
+    basketballTime: 0,
     timeBonus: 10,
     timerInterval: null,
     transitionPoint: 'out',
     vidProgress: 0,
     video: 1,
     videoId: 983327332,
-    view: 'intro',
+    view: 'basketball',
     win: false,
     watched: false,
     //
@@ -141,7 +142,8 @@ export const mutations = {
                         state.gamePart = 'done'
                         break
                         case 'done':
-                            state.view === 'soccer' ? this.commit('setNextGame') : (
+                            // state.view === 'soccer' ? this.commit('setNextGame') : (
+                            state.view === 'soccer' || state.view === 'archery' ? this.commit('setNextGame') : (
                             state.videoId = 990303891,
                             this.commit('setFinalScore'),
                             state.view = 'outro',
@@ -218,15 +220,25 @@ export const mutations = {
     },
 
     setQuestions(state) {
-        state.pastQuestions.length >= 16 ? state.pastQuestions = [] : state.pastQuestions = state.pastQuestions
+        state.pastQuestions.length >= 24 ? state.pastQuestions = [] : state.pastQuestions = state.pastQuestions
         let old = state.pastQuestions
         const getRandom = () => [...Array(state.data.questions.length).keys()].filter((n) => !old.includes(n) && n !== 0 ).map(i => i).sort(() => Math.random() - 0.5)
         let arr = []
         let random = getRandom()
         random.forEach(i => arr = [...arr, state.data.questions[i]])
-        state.questionBank = [...arr.slice(0, 8)]
-        state.pastQuestions.length >= 16 ? state.pastQuestions = [] : state.pastQuestions = [...state.pastQuestions, ...random.slice(0, 8)]
+        state.questionBank = [...arr.slice(0, 12)]
+        state.pastQuestions.length >= 24 ? state.pastQuestions = [] : state.pastQuestions = [...state.pastQuestions, ...random.slice(0, 12)]
     },
+    // setQuestions(state) {
+    //     state.pastQuestions.length >= 16 ? state.pastQuestions = [] : state.pastQuestions = state.pastQuestions
+    //     let old = state.pastQuestions
+    //     const getRandom = () => [...Array(state.data.questions.length).keys()].filter((n) => !old.includes(n) && n !== 0 ).map(i => i).sort(() => Math.random() - 0.5)
+    //     let arr = []
+    //     let random = getRandom()
+    //     random.forEach(i => arr = [...arr, state.data.questions[i]])
+    //     state.questionBank = [...arr.slice(0, 8)]
+    //     state.pastQuestions.length >= 16 ? state.pastQuestions = [] : state.pastQuestions = [...state.pastQuestions, ...random.slice(0, 8)]
+    // },
 
     nextQuestion(state) {
         state.response = false
@@ -237,6 +249,7 @@ export const mutations = {
         val
             ? ( state.correct++,
                 this.commit('handleThrows'),
+                
                 state.answer = true )
             : ( state.answer = false )
         state.question <= 1
@@ -244,6 +257,7 @@ export const mutations = {
     },
 
     handleNext(state) {
+        //////////////////////CHEKC THIS ONCE WE HAVE ALL GAMES SET UP
         state.question === 5
             ? state.view = 'outro'
             : null
@@ -254,9 +268,17 @@ export const mutations = {
         this.commit('setScore')
         state.throws = 0
         state.roundScore = 0
-        state.question = 5
         state.gamePart = 'intro'
-        state.view = 'archery'
+
+////// 2 GAME VERSION
+        //state.question = 5
+/////
+        state.question = state.view === state.view === 'archery'  ? 11 : 5
+
+    ////// 2 GAME VERSION
+        // state.view = 'archery'
+/////
+        state.view = state.view === 'archery'  ? 'basketball' : 'archery'
         state.response = false
         state.summary = false
         state.round++
@@ -298,7 +320,7 @@ export const mutations = {
     },
 
     resetTimeBonus(state) {
-        state.view === 'basketball' ? state.timeBonus = 30 : state.timeBonus = 10
+        state.view === 'basketball' ? state.timeBonus = (state.throws * 5) : state.timeBonus = 10
     },
 
     setTimer(state) {
@@ -307,6 +329,7 @@ export const mutations = {
     },
 
     setTimeBonus(state, val) {
+        state.view === 'basketball' ? state.timeBonus = (state.throws * 5) :
         state.timeBonus = val
     },
 

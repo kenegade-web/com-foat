@@ -16,6 +16,12 @@
                         p(v-html='archeryData.copy1' v-if="intro1")
                         p(v-html='archeryData.copy2' v-if="intro2")
                         button.hack.primary(@click='handleNext') {{this.intro1 ? archeryData.button1 :archeryData.button2}}
+                section(v-if="view=='basketball'")
+                    .copy
+                        h1(v-html='basketballData.title')
+                        p(v-html='basketballData.copy1' v-if="intro1")
+                        p(v-html='basketballData.copy2' v-if="intro2")
+                        button.hack.primary(@click='handleNext') {{this.intro1 ? basketballData.button1 :basketballData.button2}}
 </template>
 
 <script>
@@ -27,7 +33,7 @@ export default {
         gsap.to('.modal#intro', { duration: 1, x: 0, delay: 1.5, opacity: 1, ease: 'power4.out' })
     },
     computed: {
-        ...mapGetters({ soccerData: 'introSoccerData', archeryData: 'introArcheryData' }),
+        ...mapGetters({ soccerData: 'introSoccerData', archeryData: 'introArcheryData', basketballData: 'introBasketballData'  }),
         ...mapState(['view', 'howto']),
     },
     data() {

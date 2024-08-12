@@ -12,7 +12,7 @@ include ../../assets/pug/index
         section
             p(v-html='scoreUpdate')
         footer
-            button(@click='handleView').primary Event Wrap-Up
+            button(@click='handleView').primary On to Bercy Arena
 </template>
 
 <script>

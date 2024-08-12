@@ -139,6 +139,9 @@ export default {
             &.soccer
                 &:before
                     content: 'SOCCER SCORE: '
+            &.basketball
+                &:before
+                    content: 'BASKETBALL SCORE: '
         .throws
             display: flex
             justify-content: center

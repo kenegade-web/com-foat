@@ -33,17 +33,17 @@ howToArchery:
     image1: howto-archery.svg
     button2: I'm Ready
 basketballIntro:
-    title: Powering Businesses with Connectivity, Security, and Entertainment at Every Level
-    copy1: Comcast Business’ speed, connectivity, and reliability ensure businesses like bars and restaurants can host amazing Olympics watch parties and retail businesses have the bandwidth required to handle increased online orders.
-    copy2: Just like before, you need to answer questions about Comcast Business. This time, though, each right answer earns you an arrow. Get all four right and gain an extra shot on The Esplanade des Invalides archery field!
+    title: X1 Provides the Ultimate Olympics and Paralympics Experience
+    copy1: X1 Business customers get full linear coverage on the NBC broadcast and cable network coverage and fans can also stream the action on their devices using WiFi powered by Comcast Business. 
+    copy2: Again, you'll need to answer questions about Comcast Business. This time, though, each right answer earns you extra time in our basketball arena. Get all four right and gain an extra 5 seconds!
     button1: Next
-    button2: Bring It On
+    button2: Let's Go
 howToBasketball:
-    title: Welcome to The Esplanade des Invalides
-    copy: To shoot, click and pull back on arrow to ready your shot. Time your release to hit the moving target.
-    copy1: Hitting different parts of the target will earn you different points. Bullseyes are worth the most.
+    title: Welcome to Bercy Arena
+    copy: Let’s play some b-ball! You know the drill. Pull back the basketball to setup your shot. Each basket is worth 5 points. 
+    copy1: The more shots you make, the higher you will land on the leaderboard.
     image1: howto-basketball.png
-    button2: I'm Ready
+    button2: Can't Wait
 form:
     title: Be The Best
     endTitle: You're all set

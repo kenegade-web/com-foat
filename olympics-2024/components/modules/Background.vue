@@ -137,7 +137,7 @@ export default {
             background-image: url(~static/archery-bg.svg)
         &.basketball-intro, &.basketball-trivia
             opacity: 1
-            background-image: url(~static/archery-field-alt.jpg)
+            background-image: url(~static/bercy-arena.avif)
         &.basketball-howto, &.basketball-action
             opacity: 1
             background-image: url(~static/basketball-bg.png)
@@ -168,7 +168,12 @@ export default {
             min-height: 100cqh
             min-width: 177.77cqh
             position: absolute !important
-            top: 47% !important
+            top: 50% !important
             left: 50% !important
             transform: translate(-50%, -50%)
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+    .background-module
+        .video
+            iframe
+                top: 47% !important
 </style>

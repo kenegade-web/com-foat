@@ -45,6 +45,14 @@ export default {
                 this.throws === 5 ? `You got all the questions correct, so you earned 4 shots, plus a bonus ${this.shot}! Have fun!` : `You earned ${this.throws} shots.  Have fun!`
             return throwCopy
         },
+        timeEarned() {
+            let timeCopy =
+                this.throws === 5 ? `You got all the questions correct, so you earned 20 seconds on the clock, plus a 5 second bonus! Have fun!` : `You earned ${this.time} seconds on the clock.  Have fun!`
+            return timeCopy
+        },
+        time(){
+            return +(this.throws * 5)
+        },
         shot() {
             return this.view === 'soccer' ? 'ball' : 'arrow'
         },

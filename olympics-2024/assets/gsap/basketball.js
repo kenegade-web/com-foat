@@ -62,7 +62,7 @@ export const basketballGame = {
             // this.$store.commit('resetTimeBonus')
             this.$store.commit('handleGameStop', false)
             const timerBar = document.querySelector("#timer-bar")
-            gsap.to(timerBar, { width: 0, duration: this.timeBonus, ease: "none", onComplete: () => this.$store.dispatch('goTimer') })
+            gsap.to(timerBar, { width: 0, duration: this.timeBonus, ease: "none" })
             this.$store.dispatch('goTimer')
         },
         playBasketball() {
@@ -97,13 +97,14 @@ export const basketballGame = {
             // outside draggable function / this scope
             const throws = () => this.$store.commit('setThrows')
             const gameStop = () => (
-                this.$store.commit('handleGameStop', true),
+                // this.$store.commit('handleGameStop', true),
+                
                 this.$store.commit('setFreeze', true)
                 // gsap.killTweensOf('#timer-bar')
             )
             const scoreIt = (val) => (this.$store.commit('setBasketballScore', val))
             const handleShot = (val) => (this.shotStatus = val)
-            const nextShot = () => (this.nextShot(), this.startTimer())
+            const nextShot = () => (this.nextShot())
             const setMissed = (val) => this.$store.commit('setMissedBasket', val)
             let aimExit
 
@@ -138,8 +139,8 @@ export const basketballGame = {
                 setMissed(false)
                 if(hitTarget.includes('1')) {
                 // show hoop in front of ball
-                gsap.to('.hoop-over', { opacity: 1, duration: 0.25, delay: 0.25})
-                isBasket = true
+                    gsap.to('.hoop-over', { opacity: 1, duration: 0.25, delay: 0.25})
+                    isBasket = true
                 } 
                 // show hit
                 gsap.to(`#box${hitNum}bg`, { fill: hitColor, duration: 0.25, repeat: 5, yoyo: true, ease: 'sine.inOut' })
