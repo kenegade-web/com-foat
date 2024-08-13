@@ -331,7 +331,7 @@ export const mutations = {
     },
 
     setTimeBonus(state, val) {
-        state.view === 'basketball' ? state.timeBonus = (state.throws * 5) :
+        state.view === 'basketball' ? state.timeBonus = (10 + state.throws * 5) :
         state.timeBonus = val
     },
 

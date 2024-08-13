@@ -40,7 +40,7 @@ basketballIntro:
     button2: Got It
 howToBasketball:
     title: Welcome to Bercy Arena
-    copy: Let’s play some b-ball! You know the drill. Pull back the basketball to setup your shot. Each made basket is worth 15 points. 
+    copy: Let’s play some b-ball! You know the drill. Pull back the basketball to setup your shot. Each made basket is worth 20 points. 
     copy1: The more shots you make, the higher you will land on the leaderboard.
     image1: howto-basketball.png
     button2: Let's Go

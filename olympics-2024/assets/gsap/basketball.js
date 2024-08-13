@@ -77,7 +77,7 @@ export const basketballGame = {
             }
 
             setTimeout(() => (this.aimBasketball()), 1000)
-            setTimeout(() => this.startTimer(), 2000)
+            setTimeout(() => this.startTimer(), 3000)
         },
         aimBasketball() {
             const ball = document.querySelector("#ball")
@@ -128,7 +128,7 @@ export const basketballGame = {
             const hitUpdate = (hitTarget) => {
                 let hitNum = hitTarget.includes('1') ? 1 : hitTarget.includes('2') ? 2 : 3
                 let hitAlph = hitTarget.includes('A') ? 'A' : hitTarget.includes('B') ? 'B' : hitTarget.includes('C') ? 'C' : ''
-                let hitScore = hitNum === 1 ? 15 : 0
+                let hitScore = hitNum === 1 ? 20 : 0
                 let hitFeedback = hitNum === 1 ? `Nice Shot!` : 'Missed!'
                 let hitColor = hitNum === 1 ? 'rgba(100, 190, 19, 0.75)' : 'rgba(230, 48, 16, 0.75)'
                 let isBasket = false

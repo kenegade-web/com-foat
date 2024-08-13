@@ -42,12 +42,14 @@ export default {
         ...mapState(['view', 'howto', 'throws']),
         throwsEarned() {
             let throwCopy =
-                this.throws === 5 ? `You got all the questions correct, so you earned 4 shots, plus a bonus ${this.shot}! Have fun!` : `You earned ${this.throws} shots.  Have fun!`
+                this.throws === 5 ? `You got all the questions correct, so you earned 4 shots, plus a bonus ${this.shot}! Have fun!` :
+                    this.throws === 0 ? `Next time, answer more questions correctly to earn more shots. We'll give you one this time, anyway.` : `You earned ${this.throws} shots.  Have fun!` 
             return throwCopy
         },
         timeEarned() {
             let timeCopy =
-                this.throws === 5 ? `You got all the questions correct, so you earned 30 seconds on the clock, plus a 5 second bonus! Have fun!` : `You earned ${this.time} seconds on the clock.  Have fun!`
+                this.throws === 5 ? `You got all the questions correct, so you earned 30 seconds on the clock, plus a 5 second bonus! Have fun!` :
+                this.throws === 0 ? `Answer more questions correctly, and give yourself a change next time.  We'll put 10 seconds on the clock, anyway.` :  `You earned ${this.time} seconds on the clock.  Have fun!`
             return timeCopy
         },
         time(){

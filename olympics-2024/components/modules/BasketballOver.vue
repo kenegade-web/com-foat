@@ -1,8 +1,18 @@
 <template lang="pug">
 include ../../assets/pug/index
-.hoop-over
+.hoop-over (v-if='!summary')
     +hoopOver
 </template>
+<script>
+    import { mapState } from 'vuex';
+    export default {
+        computed: {
+            ...mapState([
+                'summary',
+            ])
+        },
+    };
+</script>
 <style lang="sass">
 .hoop-over
     position: absolute
