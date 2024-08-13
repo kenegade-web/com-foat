@@ -1,6 +1,6 @@
 <template lang="pug">
 .top-module(:class='view')
-    .timer(v-if='view === "soccer" && !summary || view === "basketball" && !summary')
+    .timer(v-if='(view === "soccer" || view === "basketball") && !summary')
         .bonus-wrap
             .score-wrap
                 span#bonusScore {{ timeBonus }}
@@ -10,7 +10,7 @@
                     span#timer-bar
     .score.top(v-if='(view === "soccer" || view === "archery" || view === "basketball") && !summary')
         p(:class='view') {{ roundScore }} 
-        .throws(v-if='view === "soccer" && !summary || view === "archery" || view === "basketball"')
+        .throws(v-if='view === "soccer" && !summary || view === "archery"')
             img.throw(v-for='icon in throws' src='soccer-icon.svg' v-if='view === "soccer"')
             img.arrow(v-for='icon in throws' src='arrow-icon.svg' v-if='view === "archery"')
             img.bball(v-for='icon in throws' src='basketball-icon.svg' v-if='view === "basketball"')
@@ -68,6 +68,9 @@ export default {
                 color: white
                 margin-top: -6px
                 margin-left: 10px
+                .basketball &
+                    margin-top: 0
+                    font-size: 1.8em
         .timer-wrap
             position: absolute
             top: .9rem
@@ -176,6 +179,9 @@ export default {
         text-align: left
         z-index: 1
         &.soccer
+            justify-content: center
+            flex-direction: column-reverse
+        &.basketball
             justify-content: center
             flex-direction: column-reverse
         img.top

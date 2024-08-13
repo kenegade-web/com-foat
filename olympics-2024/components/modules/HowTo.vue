@@ -29,7 +29,7 @@
                         h1(v-html='basketballData.title')
                         p(v-html='basketballData.copy')
                         p(v-html='basketballData.copy1')
-                        p.earning(v-html="throwsEarned") 
+                        p.earning(v-html="timeEarned") 
                         button.hack.primary(@click='handleView') {{basketballData.button2}}
 </template>
 
@@ -47,11 +47,11 @@ export default {
         },
         timeEarned() {
             let timeCopy =
-                this.throws === 5 ? `You got all the questions correct, so you earned 20 seconds on the clock, plus a 5 second bonus! Have fun!` : `You earned ${this.time} seconds on the clock.  Have fun!`
+                this.throws === 5 ? `You got all the questions correct, so you earned 30 seconds on the clock, plus a 5 second bonus! Have fun!` : `You earned ${this.time} seconds on the clock.  Have fun!`
             return timeCopy
         },
         time(){
-            return +(this.throws * 5)
+            return +(10 + this.throws * 5)
         },
         shot() {
             return this.view === 'soccer' ? 'ball' : 'arrow'

@@ -69,7 +69,6 @@
  * @author: Jack Doyle, jack@greensock.com
 */
 
-
 /*!
  * weakmap-polyfill v2.0.4 - ECMAScript6 WeakMap polyfill
  * https://github.com/polygonplanet/weakmap-polyfill
@@ -128,16 +127,6 @@
  * (c) 2021 Evan You
  * @license MIT
  */
-
-/*!
- * paths 3.11.3
- * https://greensock.com
- *
- * Copyright 2008-2022, GreenSock. All rights reserved.
- * Subject to the terms at https://greensock.com/standard-license or for
- * Club GreenSock members, the agreement issued with that membership.
- * @author: Jack Doyle, jack@greensock.com
-*/
 
 
 /*!

@@ -48,13 +48,9 @@ export default {
         },
         handleNext() {
             this.$store.commit('handleFreeze', { val: true, time: 1500 })
-            this.round == 1 ? 
-                setTimeout(() => {
-                    this.question === 4 ? this.$store.commit('setAnimate', 'fadeQuestion') : this.$store.commit('nextQuestion')
-                }, 500) :
-                setTimeout(() => {
-                    this.question === 8 ? this.$store.commit('setAnimate', 'fadeQuestion') : this.$store.commit('nextQuestion')
-                }, 500)
+            setTimeout(() => {
+                this.question % 4 == 0  ? this.$store.commit('setAnimate', 'fadeQuestion') : this.$store.commit('nextQuestion')
+            }, 500) 
         },
     },
 }

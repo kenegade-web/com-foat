@@ -33,8 +33,6 @@ export const basketballGame = {
             gsap.set('.meter:nth-child(4)', { stroke: 'rgb(209, 170, 131)', drawSVG: '0% 0%' })
             this.$store.commit('setTimeBonus', 30)
             gsap.set('.timer', {flex: 1})
-            gsap.set('.score-wrap', {width: '90px'})
-            gsap.set('.timer-wrap', {left: '+=15px'})
             gsap.set('.timer-wrap span', {color: 'transparent'})
             gsap.set('#timer-bar', {width:'100%'})
 
@@ -130,7 +128,7 @@ export const basketballGame = {
             const hitUpdate = (hitTarget) => {
                 let hitNum = hitTarget.includes('1') ? 1 : hitTarget.includes('2') ? 2 : 3
                 let hitAlph = hitTarget.includes('A') ? 'A' : hitTarget.includes('B') ? 'B' : hitTarget.includes('C') ? 'C' : ''
-                let hitScore = hitNum === 1 ? 25 : 0
+                let hitScore = hitNum === 1 ? 15 : 0
                 let hitFeedback = hitNum === 1 ? `Nice Shot!` : 'Missed!'
                 let hitColor = hitNum === 1 ? 'rgba(100, 190, 19, 0.75)' : 'rgba(230, 48, 16, 0.75)'
                 let isBasket = false

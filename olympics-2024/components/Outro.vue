@@ -152,17 +152,19 @@ export default {
                             padding: 0 3%
                             text-align: center
                             h1
-                                font-size: 3em
+                                font-size: 2em
                             h2
-                                font-size: 2.5em
+                                font-size: 1.7em
                             p
                                 font-size: 1.5em
+                                margin-top: 1em
                                 margin-bottom: 1em
                         button  
                             margin-top: 1rem
                     footer
                         display: flex
                         flex-direction: column
+                        padding-bottom: 1rem
                         button
                             margin: 1rem
                             font-size: 2rem

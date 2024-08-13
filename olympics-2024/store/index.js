@@ -39,7 +39,7 @@ export const state = () => ({
     vidProgress: 0,
     video: 1,
     videoId: 983327332,
-    view: 'basketball',
+    view: 'intro',
     win: false,
     watched: false,
     //
@@ -192,9 +192,11 @@ export const mutations = {
     },
     transitionSceneIn(state) {
         state.animate = 'transitionCoverIn'
+        console.log('transitionSceneIn:', state.animate)
     },
 
     transitionSceneOut(state) {
+        console.log('transitionSceneOut:', state.animate)
         this.commit('handleView')
         setTimeout(() => {
             this.commit('setAnimate', 'transitionCoverOut')
@@ -249,7 +251,6 @@ export const mutations = {
         val
             ? ( state.correct++,
                 this.commit('handleThrows'),
-                
                 state.answer = true )
             : ( state.answer = false )
         state.question <= 1
@@ -273,7 +274,7 @@ export const mutations = {
 ////// 2 GAME VERSION
         //state.question = 5
 /////
-        state.question = state.view === state.view === 'archery'  ? 11 : 5
+        state.question = state.view === 'archery'  ? 9 : 5
 
     ////// 2 GAME VERSION
         // state.view = 'archery'
@@ -320,7 +321,7 @@ export const mutations = {
     },
 
     resetTimeBonus(state) {
-        state.view === 'basketball' ? state.timeBonus = (state.throws * 5) : state.timeBonus = 10
+        state.view === 'basketball' ? state.timeBonus = (10 + state.throws * 5) : state.timeBonus = 10
     },
 
     setTimer(state) {

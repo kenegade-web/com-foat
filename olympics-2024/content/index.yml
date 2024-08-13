@@ -37,13 +37,13 @@ basketballIntro:
     copy1: X1 Business customers get full linear coverage on the NBC broadcast and cable network coverage and fans can also stream the action on their devices using WiFi powered by Comcast Business. 
     copy2: Again, you'll need to answer questions about Comcast Business. This time, though, each right answer earns you extra time in our basketball arena. Get all four right and gain an extra 5 seconds!
     button1: Next
-    button2: Let's Go
+    button2: Got It
 howToBasketball:
     title: Welcome to Bercy Arena
-    copy: Let’s play some b-ball! You know the drill. Pull back the basketball to setup your shot. Each basket is worth 5 points. 
+    copy: Let’s play some b-ball! You know the drill. Pull back the basketball to setup your shot. Each made basket is worth 15 points. 
     copy1: The more shots you make, the higher you will land on the leaderboard.
     image1: howto-basketball.png
-    button2: Can't Wait
+    button2: Let's Go
 form:
     title: Be The Best
     endTitle: You're all set
@@ -261,7 +261,7 @@ questions:
       correct: 3
       right: Right On 
       wrong: Not Quite
-      response: Symmetrical speeds are identical. 
+      response: Symmetrical speeds are identical for both uploads and downloads.
     - id: 19
       text: Which of the following is NOT a service that SD-WAN provides?
       options:
@@ -286,6 +286,66 @@ questions:
       response: Prime Video, Disney+, Netflix and YouTube are all available to stream in 4K via X1.
     - id: 21
       text: Our Managed Detection and Response (MDR) service provides customers with a human touch. 
+      options:
+          -
+          - true
+          - false
+      correct: 1
+      right: Nice
+      wrong: Hmm... No
+      response: One of the main benefits of MDR service is that customers get round the clock monitoring by cybersecurity experts.
+    - id: 21
+      text: 'asdfasdfasdfasdf'
+      options:
+          -
+          - true
+          - false
+      correct: 2
+      right: Awesome
+      wrong: Not Quite
+      response: asdfasdfasdfasdfasdfasdf asdfasdfsdffasdf fafd
+    - id: 22
+      text: Flibbertigibbet snorkel wombat kumquat zeppelin kerfuffle brouhaha.
+      options:
+          -
+          - true
+          - false
+      correct: 1
+      right: Nice
+      wrong: Hmm... No
+      response: One of the main benefits of MDR service is that customers get round the clock monitoring by cybersecurity experts.
+    - id: 22
+      text: Wombat kumquat zeppelin kerfuffle brouhaha.
+      options:
+          -
+          - true
+          - false
+      correct: 1
+      right: Nice
+      wrong: Hmm... No
+      response: One of the main benefits of MDR service is that customers get round the clock monitoring by cybersecurity experts.
+    - id: 23
+      text: Flibbertigibbet snorkel wombat kumquat zeppelin kerfuffle brouhaha gadzooks.
+      options:
+          -
+          - true
+          - false
+      correct: 1
+      right: Nice
+      wrong: Hmm... No
+      response: One of the main benefits of MDR service is that customers get round the clock monitoring by cybersecurity experts.
+    - id: 23
+      text: Wibble wobble flibbertigibbet snorkel wombat kumquat zeppelin kerfuffle brouhaha gadzooks quixotic.
+      options:
+          -
+          - true
+          - false
+      correct: 1
+      right: Nice
+      wrong: Hmm... No
+      response: One of the main benefits of MDR service is that customers get round the clock monitoring by cybersecurity experts.
+    - id: 24
+      text: Obble flibbertigibbet  Wibble wsnorkel wombat kumquat zeppelin kerfuffle brouhaha gadzooks quixotic.
       options:
           -
           - true

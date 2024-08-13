@@ -41,15 +41,18 @@ export default {
                     // },
                 })
         },
+        timeBonus(val) {
+            val <= 0 && (this.$store.commit('setScore'), this.$store.commit('handleSummary'))
+        },
     },
     computed: {
-        ...mapState(['animate', 'question', 'score', 'answer', 'summary', 'roundScore', 'gamePart']),
+        ...mapState(['animate', 'question', 'score', 'answer', 'summary', 'roundScore', 'gamePart', 'timeBonus']),
         title() {
-            return this.roundScore >= 75 ? 'Great Game!' : this.roundScore >= 20 ? 'Nice Work!' : 'Off-Target'
+            return this.roundScore >= 50 ? 'Great Game!' : this.roundScore >= 20 ? 'Nice Work!' : 'Off-Target'
         },
         scoreUpdate() {
             if (this.summary) {
-                return `You scored <span style="font-family: 'sporty-pro' !important; font-size: 3.5rem !important; font-weight: 500;">${this.roundScore}</span> points in football!`
+                return `You scored <span class="scorespan">${this.roundScore}</span> points in basketball.<br>That brings your total score to ${this.score}!`
             } else {
                 return ''
             }

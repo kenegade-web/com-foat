@@ -69,10 +69,6 @@ export const animations = {
             const question = document.querySelector('.question')
             question && gsap.to(question, { opacity: 0, scale: 0, duration: 0.5, ease: 'sine', onComplete: () => this.$store.commit('transitionSceneIn') })
         },
-        fadeQuestion() {
-            const question = document.querySelector('.question')
-            question && gsap.to(question, { opacity: 0, scale: 0, duration: 0.5, ease: 'sine', onComplete: () => this.$store.commit('transitionSceneIn') })
-        },
         transitionCoverIn() {
             const transitionCover = document.querySelector('.bg-transition')
             transitionCover && gsap.to(transitionCover, { opacity: 1, duration: 0.5, ease: 'sine',  onComplete: () => this.$store.commit('transitionSceneOut') })
