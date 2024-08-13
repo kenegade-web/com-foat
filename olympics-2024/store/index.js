@@ -64,7 +64,8 @@ export const state = () => ({
         score: 0
     },
     entry: {
-        event_id: 'cb_olympics',
+        // event_id: 'cb_olympics',
+        event_id: 'cb_olympics_test',
         medal: '',
         display_name: '',
         email: '',
