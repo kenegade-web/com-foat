@@ -285,7 +285,7 @@ questions:
       wrong: Not Quite
       response: Prime Video, Disney+, Netflix and YouTube are all available to stream in 4K via X1.
     - id: 21
-      text: Our Managed Detection and Response (MDR) service provides customers with a human touch. 
+      text: "True or False: Our Managed Detection and Response (MDR) service provides customers with a human touch. "
       options:
           -
           - true
@@ -294,66 +294,50 @@ questions:
       right: Nice
       wrong: Hmm... No
       response: One of the main benefits of MDR service is that customers get round the clock monitoring by cybersecurity experts.
-    - id: 21
-      text: 'asdfasdfasdfasdf'
+    - id: 22
+      text: During a power outage, how many hours of backup does Connection Pro provide?
+      options:
+          -
+          - 4
+          - 8
+          - 16
+          - 20
+      correct: 3
+      right: Awesome
+      wrong: Not Quite
+      response: When the unexpected happens, Connection Pro delivers 16 hours of 4G LTE backup.
+    - id: 23
+      text: 'True or False: In a single day, SecurityEdge has blocked over 70 million instances of malicious bot activity.'
+      options:
+          -
+          - true
+          - false
+      correct: 1
+      right: Nice
+      wrong: Actually, It's True
+      response: Over one day, SecurityEdge helped protect SMB customers from 70+ million bot threats and over 30,000 phishing attempts.
+    - id: 24
+      text: "True or False: SD-WAN and advanced security are only available for multi-site enterprises."
       options:
           -
           - true
           - false
       correct: 2
-      right: Awesome
-      wrong: Not Quite
-      response: asdfasdfasdfasdfasdfasdf asdfasdfsdffasdf fafd
-    - id: 22
-      text: Flibbertigibbet snorkel wombat kumquat zeppelin kerfuffle brouhaha.
+      right: You Got It
+      wrong: No, that's false
+      response: Whether it's a mid-sized business or a large enterprise with an international presence, we have a solution to fit the need.
+    - id: 25
+      text: Comcast Business delivers secure access to which top cloud service provider?
       options:
           -
-          - true
-          - false
-      correct: 1
-      right: Nice
-      wrong: Hmm... No
-      response: One of the main benefits of MDR service is that customers get round the clock monitoring by cybersecurity experts.
-    - id: 22
-      text: Wombat kumquat zeppelin kerfuffle brouhaha.
-      options:
-          -
-          - true
-          - false
-      correct: 1
-      right: Nice
-      wrong: Hmm... No
-      response: One of the main benefits of MDR service is that customers get round the clock monitoring by cybersecurity experts.
-    - id: 23
-      text: Flibbertigibbet snorkel wombat kumquat zeppelin kerfuffle brouhaha gadzooks.
-      options:
-          -
-          - true
-          - false
-      correct: 1
-      right: Nice
-      wrong: Hmm... No
-      response: One of the main benefits of MDR service is that customers get round the clock monitoring by cybersecurity experts.
-    - id: 23
-      text: Wibble wobble flibbertigibbet snorkel wombat kumquat zeppelin kerfuffle brouhaha gadzooks quixotic.
-      options:
-          -
-          - true
-          - false
-      correct: 1
-      right: Nice
-      wrong: Hmm... No
-      response: One of the main benefits of MDR service is that customers get round the clock monitoring by cybersecurity experts.
-    - id: 24
-      text: Obble flibbertigibbet  Wibble wsnorkel wombat kumquat zeppelin kerfuffle brouhaha gadzooks quixotic.
-      options:
-          -
-          - true
-          - false
-      correct: 1
-      right: Nice
-      wrong: Hmm... No
-      response: One of the main benefits of MDR service is that customers get round the clock monitoring by cybersecurity experts.
+          - Amazon Web Services
+          - Microsoft Azure
+          - Google Cloud
+          - All of these
+      correct: 4
+      right: Yup
+      wrong: Nope, Even More.
+      response: Comcast Business provides secure access to top cloud service providers like Amazon Web Services, Microsoft Azure, Google Cloud, IBM Cloud, and Oracle.
 
 results:
     title: Medal-Worthy Performance
