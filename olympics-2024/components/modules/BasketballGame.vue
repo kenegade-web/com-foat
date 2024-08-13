@@ -193,7 +193,6 @@ export default {
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 600px) and (orientation: portrait)
     .game-module
-        margin-top: 2.5rem
         .arena, .targets
             max-width: 92%
         .arena-area *
