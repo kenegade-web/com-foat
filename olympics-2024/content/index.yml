@@ -157,18 +157,6 @@ questions:
       wrong: Close, but no medal
       response: Customers can quickly leap to the action by saying “Olympics” into their Voice Remote.
     - id: 10
-      text: What can X1 Business customers say into their Voice Remote to access Olympics coverage?
-      options:
-          -
-          - '"Olympics"'
-          - '"Paris"'
-          - '"Champs"'
-          - '"NFL"'
-      correct: 1
-      right: Incredible
-      wrong: Close, but no medal
-      response: Customers can quickly leap to the action by saying “Olympics” into their Voice Remote.
-    - id: 11
       text: 'True or False: Comcast Business’s Enterprise solution is on the largest converged IP network in the country, with a global point of presence in 50+ locations that cover 5 continents.'
       options:
           -
@@ -178,7 +166,7 @@ questions:
       right: Nice job
       wrong: Sorry
       response: Comcast Business’s Enterprise solution is indeed on the largest converged IP network in the country.
-    - id: 12
+    - id: 11
       text: What is the most common cyberattack, with over 6.6 billion recorded in 2023?
       options:
           -
@@ -190,7 +178,7 @@ questions:
       right: You're right
       wrong: Better luck next time
       response: Malware is the most common cyberattack across the globe.
-    - id: 13
+    - id: 12
       text: Which of these is NOT a Comcast Business Ethernet Solution?
       options:
           -
@@ -202,7 +190,7 @@ questions:
       right: Correct
       wrong: Not Quite
       response: Comcast Business Ethernet Solutions include EvPL, EPL, and EDI. ENL is not included.
-    - id: 14
+    - id: 13
       text: Which Ethernet solution creates a "hub and spoke" network model?
       options:
           -
@@ -210,11 +198,11 @@ questions:
           - EvPL
           - ENS
           - EDI
-      correct: 3
+      correct: 2
       right: Bingo
       wrong: Not exactly
       response: It’s Ethernet Virtual Private Lines (EvPL) that create a “hub and spoke” network model.
-    - id: 15
+    - id: 14
       text: Which of the following customers are in the market for Enterprise solutions?
       options:
           -
@@ -226,7 +214,7 @@ questions:
       right: Indeed
       wrong: Good try
       response: Of this group, only banks with multiple locations are large enough to warrant Enterprise solutions.
-    - id: 16
+    - id: 15
       text: What does Wavelength Services do?
       options:
           -
@@ -238,7 +226,7 @@ questions:
       right: Kudos
       wrong: Not quite
       response: Wavelength Services creates a high-speed private network connection with dedicated capacity.
-    - id: 17
+    - id: 16
       text: What are the benefits of Comcast Business X1?
       options:
           -
@@ -250,7 +238,7 @@ questions:
       right: Amazing
       wrong: Almost
       response: All of these, and many, MANY more are benefits of X1.
-    - id: 18
+    - id: 17
       text: 'If something has “symmetrical speeds”, the upload and download speeds are:'
       options:
         -
@@ -262,7 +250,7 @@ questions:
       right: Right On 
       wrong: Not Quite
       response: Symmetrical speeds are identical for both uploads and downloads.
-    - id: 19
+    - id: 18
       text: Which of the following is NOT a service that SD-WAN provides?
       options:
           -
@@ -274,7 +262,7 @@ questions:
       right: Excellent
       wrong: Not Quite
       response: Software-defined wide area network (SD-WAN) provides network management and visibility, intelligent application routing and advanced software capabilities. 
-    - id: 20
+    - id: 19
       text: 'True or False: X1 customers CANNOT watch YouTube in 4K.'
       options:
           -
@@ -284,7 +272,7 @@ questions:
       right: Awesome
       wrong: Not Quite
       response: Prime Video, Disney+, Netflix and YouTube are all available to stream in 4K via X1.
-    - id: 21
+    - id: 20
       text: "True or False: Our Managed Detection and Response (MDR) service provides customers with a human touch. "
       options:
           -
@@ -294,7 +282,7 @@ questions:
       right: Nice
       wrong: Hmm... No
       response: One of the main benefits of MDR service is that customers get round the clock monitoring by cybersecurity experts.
-    - id: 22
+    - id: 21
       text: During a power outage, how many hours of backup does Connection Pro provide?
       options:
           -
@@ -306,7 +294,7 @@ questions:
       right: Awesome
       wrong: Not Quite
       response: When the unexpected happens, Connection Pro delivers 16 hours of 4G LTE backup.
-    - id: 23
+    - id: 22
       text: 'True or False: In a single day, SecurityEdge has blocked over 70 million instances of malicious bot activity.'
       options:
           -
@@ -316,7 +304,7 @@ questions:
       right: Nice
       wrong: Actually, It's True
       response: Over one day, SecurityEdge helped protect SMB customers from 70+ million bot threats and over 30,000 phishing attempts.
-    - id: 24
+    - id: 23
       text: "True or False: SD-WAN and advanced security are only available for multi-site enterprises."
       options:
           -
@@ -326,7 +314,7 @@ questions:
       right: You Got It
       wrong: No, that's false
       response: Whether it's a mid-sized business or a large enterprise with an international presence, we have a solution to fit the need.
-    - id: 25
+    - id: 24
       text: Comcast Business delivers secure access to which top cloud service provider?
       options:
           -
