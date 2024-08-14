@@ -62,8 +62,8 @@ export default {
 .entry
     display: grid
     //change to larger grid when b-ball goes live
-    // grid-template-columns: 40px 4fr 1fr 1fr 1fr 2fr
-    grid-template-columns: 40px 4fr 1fr 1fr 2fr
+    grid-template-columns: 40px 4fr 1fr 1fr 1fr 2fr
+    // grid-template-columns: 40px 4fr 1fr 1fr 2fr
     color: white
     gap: 5px
     border-bottom: 1px solid transparentize($cb-white, .75)
@@ -106,8 +106,8 @@ export default {
 @media screen and (min-width: 1080px)
     .entry
         // change to larger grid when b-ball goes live
-        //grid-template-columns: 1fr 40px 4fr 1fr 1fr 1fr 2fr
-        grid-template-columns: 40px 40px 4fr 1fr 1fr 2fr
+        grid-template-columns: 1fr 40px 4fr 1fr 1fr 1fr 2fr
+        // grid-template-columns: 40px 40px 4fr 1fr 1fr 2fr
         .oly-rank
             display: flex
             font-size: 1.25rem
