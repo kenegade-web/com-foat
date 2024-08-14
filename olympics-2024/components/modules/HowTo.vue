@@ -49,7 +49,7 @@ export default {
         timeEarned() {
             let timeCopy =
                 this.throws === 5 ? `You got all the questions correct, so you earned 30 seconds on the clock, plus a 5 second bonus! Have fun!` :
-                this.throws === 0 ? `Answer more questions correctly, and give yourself a change next time.  We'll put 10 seconds on the clock, anyway.` :  `You earned ${this.time} seconds on the clock.  Have fun!`
+                this.throws === 0 ? `Answer more questions correctly, and give yourself a chance next time.  We'll put 10 seconds on the clock, anyway.` :  `You earned ${this.time} seconds on the clock.  Have fun!`
             return timeCopy
         },
         time(){

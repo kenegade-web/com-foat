@@ -183,5 +183,6 @@ export default {
                             margin: 1rem auto
             footer
                 .cb-kn-logo
-                    width: 200px
+                    width: 250px
+                    align-self: center
 </style>

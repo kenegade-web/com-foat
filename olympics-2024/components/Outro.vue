@@ -17,8 +17,12 @@
                         span(v-if="medal === 'bronze'")
                             img(:src='data.bronze.image' )
                             p(v-html='data.bronze.copy')
+                        span(v-if="medal === 'none'")
+                            img(:src='data.none.image' )
+                            p(v-html='data.none.copy')
                     .copy
-                        h1(v-html='data.title')
+                        h1(v-html='data.nomedal' v-if="medal === 'none'")
+                        h1(v-html='data.title' v-else)
                         h2.mt-3.uppercase(v-html='this.points')
                         p(v-html='data.copy')
                         p(v-html='data.copy2')
@@ -77,7 +81,7 @@ export default {
             height: 100%
             h1
                 @include paris-font
-                font-size: 2.85rem
+                font-size: 2.55rem
                 font-weight: 500
                 color: $fb-white
                 line-height: 1.15
@@ -105,9 +109,10 @@ export default {
                     .details
                         width: 50%
                     .copy
+                        text-align: left
                         padding-left: 2%
                         h2
-                            font-size: 2em
+                            font-size: 1.25em
                         button
                             margin-top: 1rem
                     p

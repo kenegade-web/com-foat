@@ -354,7 +354,7 @@ export const mutations = {
     },
 
     setFinalScore(state) {
-        state.medal = state.score >= 120 ? 'gold' : state.score >= 80 ? 'silver' : state.score >= 40 ? 'bronze' : 'bronze'
+        state.medal = state.score >= 275 ? 'gold' : state.score >= 175 ? 'silver' : state.score >= 100 ? 'bronze' : 'none'
         state.entry.score = state.score
         state.entry.correct = state.correct
         state.entry.medal = state.medal

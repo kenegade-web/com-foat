@@ -5,7 +5,7 @@ intro:
     title: Comcast Business On Target
     subhead: Comcast Business Solutions and technology is powering the Olympics and Paralympics games.
     copy: From small neighborhood bars to enterprise businesses, CB provides Connectivity, Entertainment and Secure Networking Solutions to businesses of all sizes.
-    copy2: Watch the video and then test your CB Knowledge to earn chance to score in the Olympics themed games like football, archery and more.
+    copy2: Watch the video and then test your CB Knowledge to earn chance to score in the Olympics themed games like football, archery and basketball.
     leaderboard: The Leaderboard
     button: Bring It On
 soccerIntro:
@@ -341,6 +341,7 @@ questions:
 
 results:
     title: Medal-Worthy Performance
+    nomedal: Just Off the Podium
     copy: You’ve shown you know Comcast Business and how it’s powering the Paris Olympics. Check out the leaderboard to see how you stack up against the competition, and then, like any good champion, try again to improve your score and shine!
     copy2: 'Visit CB Knowledge Network to learn more about CB Solutions.'
     button1: Leaderboard
@@ -354,3 +355,6 @@ results:
     bronze:
         copy: 'Bronze Medal<br>Great Effort!'
         image: 'bronze-medal.svg'
+    none:
+        copy: 'No Medal Today<br>Try Again!'
+        image: 'none-medal.svg'

@@ -1,6 +1,6 @@
 <template lang="pug">
 include ../../assets/pug/index
-.hoop-over (v-if='!summary')
+.hoop-over(v-if='!summary')
     +hoopOver
 </template>
 <script>
