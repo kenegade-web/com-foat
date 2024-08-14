@@ -103,7 +103,7 @@ questions:
           - 10 Gig Wavelength Services
           - IoT enablement software
           - Ethernet Virtual Private Line (EvPL)
-          - Over 200 circuits with speeds ranging from 1 Gbps to 100 Gbps
+          - Over 200 circuits with speeds ranging from 1 GBPS to 100 GBPS
       correct: 2
       right: Well played
       wrong: Too bad
@@ -112,14 +112,14 @@ questions:
       text: Which is the fastest speed on Comcast Business’s network?
       options:
           -
-          - 10 Gbps
-          - 30 Gbps
-          - 50 Gbps
-          - 100 Gbps
+          - 10 GBPS
+          - 30 GBPS
+          - 50 GBPS
+          - 100 GBPS
       correct: 4
       right: Absolutely
       wrong: Nope
-      response: Comcast Business is capable of a scorching 100 Gbps.
+      response: Comcast Business is capable of a scorching 100 GBPS.
     - id: 7
       text: Comcast Business customers can watch every minute of the Olympic Games if they have …
       options:
@@ -295,7 +295,7 @@ questions:
       wrong: Not Quite
       response: When the unexpected happens, Connection Pro delivers 16 hours of 4G LTE backup.
     - id: 22
-      text: 'True or False: In a single day, SecurityEdge has blocked over 70 million instances of malicious bot activity.'
+      text: 'True or False: In a single day, SecurityEdge™ has blocked over 70 million instances of malicious bot activity.'
       options:
           -
           - true
@@ -303,7 +303,7 @@ questions:
       correct: 1
       right: Nice
       wrong: Actually, It's True
-      response: Over one day, SecurityEdge helped protect SMB customers from 70+ million bot threats and over 30,000 phishing attempts.
+      response: Over one day, SecurityEdge™ helped protect small business customers from 70+ million bot threats and over 30,000 phishing attempts.
     - id: 23
       text: "True or False: SD-WAN and advanced security are only available for multi-site enterprises."
       options:
