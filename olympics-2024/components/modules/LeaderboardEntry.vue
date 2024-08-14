@@ -14,9 +14,9 @@
         +archeryicon
         span {{ archery }}
     //- when basketball goes live, uncomment this section
-    //- .oly-basketball.sport-stat
-    //-     +basketballicon
-    //-     span {{ basketball }}
+    .oly-basketball.sport-stat
+        +basketballicon
+        span {{ basketball }}
     .oly-score
         span {{ score }}
 </template>
