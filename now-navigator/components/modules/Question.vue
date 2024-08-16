@@ -96,18 +96,11 @@ export default {
             this.discoveryClicked = false
         },
         handleAnswer(event) {
-            const isCorrect = +event.target.dataset.option === this.data.correct
-            this.$store.commit('handleAnswer', isCorrect)
-            event.currentTarget.classList.add(isCorrect ? 'correct' : 'incorrect')
-            this.isCorrect = isCorrect
-            +event.target.dataset.option === this.data.correct
-                ? (this.$store.commit('handleAnswer', true),
-                    event.currentTarget.classList.add('correct'),
-                    this.isCorrect = true)
-                : (this.$store.commit('handleAnswer', false),
-                    event.currentTarget.classList.add('incorrect'),
-                    this.isCorrect = false)
-                    setTimeout(() => this.$store.commit('handleResponse', true), 200)
+            this.isCorrect = +event.target.dataset.option === this.data.correct
+            console.log('iscorrect: ' + this.isCorrect )
+            this.$store.commit('handleAnswer', this.isCorrect )
+            event.currentTarget.classList.add(this.isCorrect  ? 'correct' : 'incorrect')
+            setTimeout(() => this.$store.commit('handleResponse', true), 200)
             //SET UP ANALYTICS
             this.$store.commit('GA_DATAHANDLE', {
                     question: this.data.setup,
