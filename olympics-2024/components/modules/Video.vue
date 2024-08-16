@@ -46,7 +46,7 @@ export default {
                 if (vid.percent >= 0.01 && !this.featureVideoPlayed) {
                     this.hideSkip = false
                 }
-                if (vid.percent >= 0.98 && !this.featureVideoPlayed) {
+                if (vid.percent >= 0.99 && !this.featureVideoPlayed) {
                     this.featureVideoPlayed = true
                     this.player.pause()
                     // this.$store.commit('handleView')

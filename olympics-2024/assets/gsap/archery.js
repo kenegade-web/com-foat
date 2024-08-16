@@ -94,7 +94,6 @@ export const archeryGame = {
             // outside draggable function / this scope
             
             const update = () => {
-                this.throws === 0 ? this.$store.commit('setScore') : null
                 this.$store.commit('handleFreeze', { val: true, time: 2000 })
                 setTimeout(() => { handleShot('') }, 1500)
             }

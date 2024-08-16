@@ -141,21 +141,20 @@ export const mutations = {
                         this.commit('transitionSceneIn')
                         state.gamePart = 'done'
                         break
-                        case 'done':
-                            // state.view === 'soccer' ? this.commit('setNextGame') : (
-                            state.view === 'soccer' || state.view === 'archery' ? this.commit('setNextGame') : (
-                            state.videoId = 990303891,
-                            this.commit('setFinalScore'),
-                            state.view = 'outro',
-                            this.commit('GA_RESULTSET')
-                            ,setTimeout(() => {
-                                this.dispatch('audio/handleAudio', {
-                                    mode: 'play',
-                                    audioId: 'music',
-                                })
-                            }, 2800)
-                        )
-                        break
+                    case 'done':
+                        state.view === 'soccer' || state.view === 'archery' ? this.commit('setNextGame') : (
+                        state.videoId = 990303891,
+                        this.commit('setFinalScore'),
+                        state.view = 'outro',
+                        this.commit('GA_RESULTSET')
+                        ,setTimeout(() => {
+                            this.dispatch('audio/handleAudio', {
+                                mode: 'play',
+                                audioId: 'music',
+                            })
+                        }, 2800)
+                    )
+                    break
                 }
                 break
             case 'outro':
@@ -266,19 +265,12 @@ export const mutations = {
     },
 
     setNextGame(state) {
+        console.log('setNextGame:', state.view)
         this.commit('setScore')
         state.throws = 0
         state.roundScore = 0
         state.gamePart = 'intro'
-
-////// 2 GAME VERSION
-        //state.question = 5
-/////
         state.question = state.view === 'archery'  ? 9 : 5
-
-    ////// 2 GAME VERSION
-        // state.view = 'archery'
-/////
         state.view = state.view === 'archery'  ? 'basketball' : 'archery'
         state.response = false
         state.summary = false
@@ -345,6 +337,7 @@ export const mutations = {
     },
 
     setScore(state) {
+        console.log('setScore:', state.roundScore)
         state.score += state.roundScore
     },
 
