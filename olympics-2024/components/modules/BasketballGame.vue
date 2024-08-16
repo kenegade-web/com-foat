@@ -45,7 +45,9 @@ export default {
             val <= 0 && (
                 this.$store.commit('setScore'),
                 this.$store.commit('handleSummary'),
-                this.$store.dispatch('audio/handleAudio', { audioId: 'basketball_buzzer', mode: 'play' })
+                this.$store.dispatch('audio/handleAudio', { audioId: 'basketball_buzzer', mode: 'play' }),
+                this.$nextTick(this.$store.dispatch('audio/handleAudio', { audioId: 'basketball_arena', mode: 'stop' }))
+
             )
         },
     },

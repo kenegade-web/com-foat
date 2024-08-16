@@ -67,8 +67,8 @@ export default {
         },
     },
     router: {
-        base: process.env.NODE_ENV === 'production' ? '/olympics-2024/game' : '/',
-        // base: process.env.NODE_ENV === 'production' ? '/quest-for-gold/game' : '/',
+        // base: process.env.NODE_ENV === 'production' ? '/olympics-2024/game' : '/',
+        base: process.env.NODE_ENV === 'production' ? '/quest-for-gold/game' : '/',
     },
     generate: {
         dir: 'game',
