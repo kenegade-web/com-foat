@@ -89,14 +89,18 @@ export default {
         padding-left: 10px
     .oly-score
         @include paris-font
-        font-size: 2rem
+        position: relative
+        margin-top: 6px
+        font-size: 2.5rem
         display: flex
         justify-content: center
         align-items: center
         &::before
+            position: absolute
+            top: 3px
             content: 'SCORE'
-            font-size: 1rem
-            margin-right: 5px
+            font-size: .8rem
+            margin-right: 2px
     .sporticon
         width: 30px
         margin-top: 10px
