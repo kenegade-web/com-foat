@@ -141,7 +141,7 @@ export default {
         box-shadow: 0 0 10px black
         color: $cb-white
         opacity: 0 //
-        // translate: 0 35% //
+        translate: 0 35% //
         background: transparentize(#00070d, 0.2)
         background-size: 100%
         background-position: top, bottom
