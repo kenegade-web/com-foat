@@ -6,7 +6,7 @@ categories:
   - Entertainement & Gaming
 intro:
   header: The NOW Navigator
-  copy: Use the NOW Navigator to help customers discover the right product for their needs. Click the discovery bubbles for each person to practice mix-and-match, upgrade, and downgrade scenarios.
+  copy: Use the NOW Navigator to help customers discover the perfect product! Click the discovery bubbles for each person to practice mix-and-match, upgrade, and downgrade scenarios.
   button: Let's go
 characters:
 #/////   JOE  *//////
@@ -107,12 +107,12 @@ characters:
     name: Max
     position: 18
     offset: -110
-    setup: Existing Xfinity customer Max is worried about losing his ACP benefit and wants to save money.
+    setup: Existing Xfinity customer Max had participated in ACP government program but is no longer receiving the $30 internet and mobile credit due to the funded program ending on May 30, 2024. He is now looking for another connection option.
     discovery:
       -
       - There are 2 adults and 2 infants in my family.
-      - We get $30 relief from ACP with the Connect tier and have 2 lines of By the Gig mobile service.
-      - My partner and I have 2 iPhones and share a computer.
+      - We live in an area where Xfinity service is available and qualify for housing assistance.
+      - My partner and I have 2 iPhones with By-the-gig mobile service and share a computer.
       - The internet is like a utility to me. Speed isn’t that important.
       - We’ve never exceeded our shared 3 GB threshold.
     question: What would you say are the best products for Max’s family?
@@ -123,10 +123,10 @@ characters:
     correct: 1
     right: 
       header: Great choice. 
-      response: <strong>Downgrading to Internet Essentials</strong> would allow Max to <strong>keep his ACP benefit while saving</strong> money. And the lower tier would <strong>put him in a better financial position if ACP goes away</strong>. <br><br>Because NOW Mobile is strictly unlimited, and Max doesn’t need that, <strong>he’d actually save money by keeping his current Xfinity Mobile BTG plan</strong>.
+      response: Since Max qualifies for Internet Essentials, this would allow Max to keep his Xfinity internet while saving money. And the lower tier would put him in a better financial position since the $30 ACP credit is no longer available. The fast, reliable speeds up to 50Mbps, are just what Max needs for online learning, working from home and more! <br><br>Because NOW Mobile is strictly unlimited, and Max doesn’t need that, he’d actually save money by keeping his current Xfinity Mobile BTG plan</strong>.
     wrong:
       header: Good try.
-      response: While it’s tempting to try and save Max money by moving him to NOW Mobile, he’ll actually save more sticking with Xfinity Mobile BTG. That’s because <strong>Max doesn’t need NOW Mobile’s unlimited data</strong>.<br><br>Additionally, the <strong>lower Internet Essentials tier provides enough bandwidth</strong> for Max and his partner’s usage <strong>while reducing their bill</strong> and allowing them to <strong>retain the ACP benefit</strong> that’s currently available to them. 
+      response: While it’s tempting to try and save Max money by moving him to NOW Mobile, he’ll actually save more sticking with Xfinity Mobile BTG. That’s because <strong>Max doesn’t need NOW Mobile’s unlimited data</strong>.<br><br>Additionally, the <strong>lower Internet Essentials tier provides enough bandwidth</strong> for Max and his partner’s usage <strong>while reducing their bill</strong>. The fast, reliable speeds up to 50Mbps, are just what Max needs for online learning, working from home and more!
     button: Roll again
 
   #/////   ANNE *//////

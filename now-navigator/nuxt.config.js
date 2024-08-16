@@ -3,7 +3,7 @@ export default {
     target: 'static',
 
     head: {
-        title: 'Comcast NOW Navigator',
+        title: 'Comcast NOW Navigator | Dev',
         htmlAttrs: {
             lang: 'en'
         },
@@ -67,7 +67,7 @@ export default {
 
     },
     router: {
-        base: process.env.NODE_ENV === 'production' ? '/now-navigator/game' : '/',
+        base: process.env.NODE_ENV === 'production' ? '/now-navigator-dev/game' : '/',
     },
     generate: {
         dir: 'game',

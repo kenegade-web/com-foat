@@ -33,14 +33,6 @@ export default {
     },
     watch: {
         animate(val) {
-            // if (val === 'reset') {
-            //     this.$nextTick(() => {
-            //         setTimeout(() => {
-            //             this.$store.commit('setBoard')
-            //             this.setBoard()
-            //         }, 1000)
-            //     })
-            // }
             if (val === 'logo') {
                 this.playLogo()
             }
