@@ -93,6 +93,10 @@ export default {
         display: flex
         justify-content: center
         align-items: center
+        &::before
+            content: 'SCORE'
+            font-size: 1rem
+            margin-right: 5px
     .sporticon
         width: 30px
         margin-top: 10px
