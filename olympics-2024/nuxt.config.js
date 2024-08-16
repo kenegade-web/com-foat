@@ -3,7 +3,7 @@ export default {
     target: 'static',
 
     head: {
-        title: 'CB Olympics 2024',
+        title: 'CB Quest For Gold',
         htmlAttrs: {
             lang: 'en'
         },
