@@ -75,9 +75,9 @@ export const basketballGame = {
                   .to('#ball .meters', { opacity: 1, ease: 'sine' }, '>')
                   .to('#ball #border', { stroke: this.firstTime ? 'rgba(255, 255, 255, 0.65)' : 'rgba(0, 0, 0, 0.1)', duration: 0.5, repeat: 3, yoyo: true, ease: 'sine' }, '>')
             }
-
             setTimeout(() => (this.aimBasketball()), 1000)
             setTimeout(() => this.startTimer(), 3000)
+            setTimeout(() => this.$store.dispatch('audio/handleAudio', { audioId: 'basketball_start', mode: 'play' }), 1000)
         },
         aimBasketball() {
             const ball = document.querySelector("#ball")
@@ -132,6 +132,7 @@ export const basketballGame = {
                 let hitFeedback = hitNum === 1 ? `Nice Shot!` : 'Missed!'
                 let hitColor = hitNum === 1 ? 'rgba(100, 190, 19, 0.75)' : 'rgba(230, 48, 16, 0.75)'
                 let isBasket = false
+                const handleBasketballAudio = (audioId) => this.$store.dispatch('audio/handleAudio', { audioId: audioId, mode: 'play' })
                 scoreIt(hitScore)
                 handleShot(hitFeedback)
                 setMissed(false)
@@ -167,7 +168,8 @@ export const basketballGame = {
                       .to('#ball .meters', { opacity: 1, ease: 'sine', duration: 0.5 }, '>')
                       .add(() => nextShot(), '<')
                       .add(() =>  this.$store.commit('setFreeze', false))
-                      isHit = true
+                    isHit = true
+                    handleBasketballAudio('basketball_make')
                 } else if(hitNum !== 1 && !isHit) {
                     gsap.to(`#box3bg`, { fill: hitColor, duration: 0.25, repeat: 5, yoyo: true, ease: 'sine.inOut' })
                     gsap.to(`#box3bg`, { opacity: 0.65, duration: 0.25, repeat: 5, yoyo: true, ease: 'sine.inOut' })
@@ -180,8 +182,10 @@ export const basketballGame = {
                       .to('#ball .meters', { opacity: 1, ease: 'sine', duration: 0.5 }, '>')
                       .add(() => nextShot(), '<')
                       .add(() =>  this.$store.commit('setFreeze', false))
-                      isHit = true
+                    isHit = true
+                    handleBasketballAudio('basketball_miss')
                 }
+
             }
             
             Draggable.create('#ball', {

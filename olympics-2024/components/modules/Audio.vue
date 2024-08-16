@@ -26,7 +26,7 @@ export default {
                 audioMode == 'play' ? this.playAudio() :
                 audioMode == 'stop' ? this.killAudio() :
                 audioMode == 'volume' ? this.handleVolume() : null
-                this.$store.commit('audio/setAudioMode','')
+                this.$nextTick(this.$store.commit('audio/setAudioMode', ''))
             }
         },
          volume(volume){

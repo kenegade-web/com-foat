@@ -42,7 +42,11 @@ export default {
                 })
         },
         timeBonus(val) {
-            val <= 0 && (this.$store.commit('setScore'), this.$store.commit('handleSummary'))
+            val <= 0 && (
+                this.$store.commit('setScore'),
+                this.$store.commit('handleSummary'),
+                this.$store.dispatch('audio/handleAudio', { audioId: 'basketball_buzzer', mode: 'play' })
+            )
         },
     },
     computed: {

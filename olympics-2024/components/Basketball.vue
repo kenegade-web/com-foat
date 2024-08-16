@@ -10,6 +10,9 @@
 <script>
 import { mapState } from 'vuex'
 export default {
+    mounted() {
+        this.$store.dispatch('audio/handleAudio', {mode:'play', audioId:'basketball_arena'})
+    },
     computed: {
         ...mapState(['gamePart']),
     },
