@@ -123,10 +123,10 @@ characters:
     correct: 1
     right: 
       header: Great choice. 
-      response: Since Max qualifies for Internet Essentials, this would allow Max to keep his Xfinity internet while saving money. And the lower tier would put him in a better financial position since the $30 ACP credit is no longer available. The fast, reliable speeds up to 50Mbps, are just what Max needs for online learning, working from home and more! <br><br>Because NOW Mobile is strictly unlimited, and Max doesn’t need that, he’d actually save money by keeping his current Xfinity Mobile BTG plan</strong>.
+      response: Since Max qualifies for Internet Essentials, this would allow Max to keep his Xfinity internet while saving money. And the lower tier would put him in a better financial position since the $30 ACP credit is no longer available. The fast, reliable speeds up to 50 Mbps, are just what Max needs for online learning, working from home and more! <br><br>Because NOW Mobile is strictly unlimited, and Max doesn’t need that, he’d actually save money by keeping his current Xfinity Mobile BTG plan</strong>.
     wrong:
       header: Good try.
-      response: While it’s tempting to try and save Max money by moving him to NOW Mobile, he’ll actually save more sticking with Xfinity Mobile BTG. That’s because <strong>Max doesn’t need NOW Mobile’s unlimited data</strong>.<br><br>Additionally, the <strong>lower Internet Essentials tier provides enough bandwidth</strong> for Max and his partner’s usage <strong>while reducing their bill</strong>. The fast, reliable speeds up to 50Mbps, are just what Max needs for online learning, working from home and more!
+      response: While it’s tempting to try and save Max money by moving him to NOW Mobile, he’ll actually save more sticking with Xfinity Mobile BTG. That’s because <strong>Max doesn’t need NOW Mobile’s unlimited data</strong>.<br><br>Additionally, the <strong>lower Internet Essentials tier provides enough bandwidth</strong> for Max and his partner’s usage <strong>while reducing their bill</strong>. The fast, reliable speeds up to 50 Mbps, are just what Max needs for online learning, working from home and more!
     button: Roll again
 
   #/////   ANNE *//////

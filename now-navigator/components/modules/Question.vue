@@ -40,7 +40,7 @@ include ../../assets/pug/jill_head
                 button(v-else).next Spin again
         .buttons.flex.w-full(v-else)
             button.mb-6.mt-3(v-for='option, i in packageOptions' @click='handleAnswer' :data-choice="option" :data-option='i + 1' v-html="option")
-        button(v-if="!response").text-link(@click="handleQuestionStage('discovery')") Let me check again.
+        button.text-link(v-if="!response" @click="handleQuestionStage('discovery')") Let me check again.
     .question-bg(v-if="questionStage")
 </template>
 <script>
