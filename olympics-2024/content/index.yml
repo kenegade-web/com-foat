@@ -185,7 +185,7 @@ questions:
           - Ethernet Virtual Private Line (EvPL)
           - Ethernet Private Line (EPL)
           - Ethernet Network Language (ENL)
-          - Ethernet Dedicate Internet (EDI)
+          - Ethernet Dedicated Internet (EDI)
       correct: 3
       right: Correct
       wrong: Not Quite
