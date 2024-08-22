@@ -43,7 +43,7 @@ export default {
         },
         scoreUpdate() {
             if (this.summary) {
-                    return `You scored <span class="scorespan">${this.roundScore}</span> points in archery.<br>That brings your total score to ${this.score}!`
+                    return `You scored <span class="scorespan">${this.roundScore}</span> points in archery.<br>That brings your total score to ${this.score + this.roundScore}!`
             } else {
                 return ''
             }
