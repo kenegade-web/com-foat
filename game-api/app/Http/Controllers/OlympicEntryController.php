@@ -50,6 +50,7 @@ class OlympicEntryController extends Controller
         $entry = OlympicEntry::where([['email', '=', $request->input('email')]])->first();
         // dd($entry->display_name);
         if(isset($entry)){
+            $entry->increment('finishes');
             if($entry->score > $request->input('score')){
                 return response('success', 200);
             }
