@@ -3,7 +3,7 @@ export default {
     target: 'static',
 
     head: {
-        title: 'Comcast NOW Navigator | V2',
+        title: 'Comcast NOW Navigator',
         htmlAttrs: {
             lang: 'en'
         },
