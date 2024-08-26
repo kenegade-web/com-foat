@@ -148,9 +148,9 @@ characters:
     question: Now that you understand where Anne’s coming from, what’s your recommendation?
     options:
       - 
-      - Xfinity Internet<br>Xfinity Mobile
       - NOW Internet 100<br>NOW Mobile
-    correct: 2
+      - Xfinity Internet<br>Xfinity Mobile
+    correct: 1
     right: 
       header: Good answer. 
       response: Anne’s <strong>internet needs are fairly low</strong>, and <strong>she’s not interested in Xfinity TV</strong> services, <strong>so NOW Internet 100 is the perfect fit</strong>.<br><br>You could also meet her interest in mobile services with <strong>NOW Mobile</strong>, which <strong>allows her to bring her existing phone. <br><br>Both NOW Mobile and NOW Internet meet her desire for a low price, no annual contract, and flexible terms</strong>.
