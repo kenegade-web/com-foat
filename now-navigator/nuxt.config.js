@@ -67,7 +67,7 @@ export default {
 
     },
     router: {
-        base: process.env.NODE_ENV === 'production' ? '/now-navigator-v2/game' : '/',
+        base: process.env.NODE_ENV === 'production' ? '/now-navigator/game' : '/',
     },
     generate: {
         dir: 'game',
