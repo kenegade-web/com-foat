@@ -437,7 +437,7 @@ export const mutations = {
 
     preloadImages(state, val) {
         // let dir = process.env.NODE_ENV === "production" ? '/solutions-explorer/game/img/' : '/img/'
-        let dir = process.env.NODE_ENV === "production" ? '/solutions-explorer/escape/img/spooky' : '/img/spooky/'
+        let dir = process.env.NODE_ENV === "production" ? '/solutions-explorer/escape/img/spooky/' : '/img/spooky/'
         let imgs = []
         val.forEach(img => (imgs = [...imgs, `${dir}${img}`]))
         imgs.forEach(path => (new Image().src = path))
