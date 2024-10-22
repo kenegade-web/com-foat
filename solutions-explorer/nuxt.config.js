@@ -87,7 +87,7 @@ export default {
         base: process.env.NODE_ENV === "production" ? "/solutions-explorer/escape" : "/",
     },
     generate: {
-        dir: "game",
+        dir: "escape",
     },
     server: {
         host: "0.0.0.0", // default: localhost
