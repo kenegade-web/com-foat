@@ -202,7 +202,7 @@ export default {
     border: 8px solid $cb-white
     box-shadow: 0 0 12px transparentize($cb-primary, 0.5 )
     padding: 0 2.5%
-    background: transparentize($cb-primary, 0.03 )
+    background: url('~static/img/spooky/cobweb.png') transparentize($cb-primary, 0.03 )
     z-index: 100
     opacity: 0 // gsap
     header, section, footer
@@ -229,7 +229,7 @@ export default {
             content: url(~/static/img/icon-close.svg)
             position: absolute
             width: 38px
-            top: 10px 
+            top: 10px
             right: 9px
             cursor: pointer
     section
@@ -333,7 +333,7 @@ export default {
             img
                 margin-top: 0px
     &.current-10
-        header 
+        header
             h1
                 margin-bottom: 0.5rem
         section

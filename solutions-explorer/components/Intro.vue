@@ -108,7 +108,8 @@ export default {
     flex-flow: column wrap
     padding: 0 2.5%
     border-radius: 3rem
-    background: transparentize($cb-primary, 0.03 )
+    background: url('~static/img/spooky/frame.png') transparentize($cb-primary, 0.01 ) no-repeat
+    background-size: cover
     z-index: 110
     header, section, footer
         @include flex-center

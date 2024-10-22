@@ -124,7 +124,7 @@ export default {
 <style lang='sass' scoped>
 .leaderboard-page
     @include flex-center-absolute
-    background: url(~static/img/bg-room-1-backdrop-2.jpg)
+    background: url(~static/img/spooky/bg-room-1-backdrop-3.jpg)
     background-size: cover
     .exit-icon
         position: fixed
@@ -148,7 +148,8 @@ export default {
         height: 92%
         padding: 0 2.5%
         border-radius: 3rem
-        background: transparentize($cb-primary, 0.03 )
+        background: url('~static/img/spooky/frame.png') transparentize($cb-primary, 0.01 ) no-repeat
+        background-size: cover
         z-index: 100
         header, section, footer
             @include flex-center

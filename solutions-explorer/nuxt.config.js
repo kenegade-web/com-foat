@@ -84,7 +84,7 @@ export default {
         },
     },
     router: {
-        base: process.env.NODE_ENV === "production" ? "/solutions-explorer/game" : "/",
+        base: process.env.NODE_ENV === "production" ? "/solutions-explorer/escape" : "/",
     },
     generate: {
         dir: "game",

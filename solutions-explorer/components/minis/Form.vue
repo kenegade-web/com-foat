@@ -53,8 +53,8 @@ export default {
       errors: [],
       formData: {
         team_name: '',
-        display_name: '',
-        email: ''
+        display_name: 'ken',
+        email: 'ken@ken.com'
       },
       isConfirm: false
     }

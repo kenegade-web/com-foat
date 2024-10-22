@@ -1,5 +1,5 @@
 <template lang='pug'>
-.map-mini 
+.map-mini
     include ../../assets/pug/index
     template(v-if='!mapIntro')
         button.secondary(@click='handleIntro') View Network
@@ -87,13 +87,14 @@ export default {
         z-index: 3
     .detail
         @include flex-center-absolute
+        flex-direction: column
         background: white
         color: $cb-primary
         outline: 8px solid $cb-primary
         top: 33%
         width: 100%
         height: 33%
-        padding: 1rem 1.5rem
+        padding: 1rem 5rem
         font-size: 1.25rem
         line-height: 1.3
         font-weight: 500
@@ -103,7 +104,7 @@ export default {
             content: url(~/static/img/icon-close-invert.svg)
             position: absolute
             width: 38px
-            top: 1px 
+            top: 1px
             right: 0px
             cursor: pointer
     .result
