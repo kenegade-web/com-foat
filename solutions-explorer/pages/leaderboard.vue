@@ -149,6 +149,8 @@ export default {
         padding: 0 2.5%
         border-radius: 3rem
         background: url('~static/img/spooky/frame.png') transparentize($cb-primary, 0.01 ) no-repeat
+        border: 2px solid #d6d6d6
+        box-shadow: 0 0 30px
         background-size: cover
         z-index: 100
         header, section, footer

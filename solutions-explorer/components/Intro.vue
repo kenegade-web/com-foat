@@ -110,6 +110,8 @@ export default {
     border-radius: 3rem
     background: url('~static/img/spooky/frame.png') transparentize($cb-primary, 0.01 ) no-repeat
     background-size: cover
+    border: 2px solid #d6d6d6
+    box-shadow: 0 0 30px
     z-index: 110
     header, section, footer
         @include flex-center

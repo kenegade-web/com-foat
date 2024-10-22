@@ -27,13 +27,13 @@ intro:
       button: Small Business
       button2: Enterprise Business
     intro:
-      copy: <strong>THE SITUATION</strong><span style="display:block;height:10px"></span><br>The team at Next-Day Designs is out having lunch. While they’re away, double-check to make sure they have all the Comcast Business solutions they need to stay running.
+      copy: <strong>THE SITUATION</strong><span style="display:block;height:10px"></span><br>The team at Next-Day Designs heard some strange noises and stepped out of office for a few moments. While they’re away, double-check to make sure they have all the Comcast Business solutions they need to stay running.
       copy2: Explore the room to find clues and solve the puzzles.<br>But remember, the clock is ticking.
       button: Enter the Office
   room2:
     title: Upper Market
     intro:
-      copy: <strong>THE SITUATION</strong><span style="display:block;height:10px"></span><br>Universal Resorts International is a luxury hotel chain with dozens of destinations around the world. They need secure, reliable solutions, especially during a busy event like they have this weekend.<span style="display:block;height:10px"></span>Explore the hotel to find clues and solve the puzzles in time.
+      copy: <strong>THE SITUATION</strong><span style="display:block;height:10px"></span><br>Universal Resorts International is a luxury hotel chain with dozens of destinations around the world. They need secure, reliable solutions, especially during a busy event like the Sppoky Family Fun weekend.<span style="display:block;height:10px"></span>Explore the hotel to find clues and solve the puzzles in time.
       copy2: "HINT: Some puzzles are in the back-of-house office.<br>Now, how might an employee get there?"
       button: Enter the Hotel
 
@@ -48,13 +48,13 @@ questions:
       alt: Looks like you need the WiFi password. Hm, where would someone write down the WiFi password, so it would be easy to find?
       image: task-1-2-image.jpg
       image2: task-1-2b-image.jpg
-      text: "The Next-Day Designs team is going to come back to a huge client request: Upload a full resolution CAD rendering ASAP. Lucky for them, they have Comcast Business Internet with speeds up to 2 Gigs."
+      text: "The Next-Day Designs team is going to come back to a huge client request. Lucky for them, they have Comcast Business Internet with speeds up to 2 Gigs."
       game:
         copy: <strong>Click to match each speed tier to the correct number of devices that speed can support.</strong>
         options:
-          - Essential (100 Mbps)
-          - Performance (250 Mbps)
-          - Advanced (500 Mbps)
+          - Essential (150 Mbps)
+          - Performance (500 Mbps)
+          - Advanced (800 Mbps)
           - Gigabit Extra (1.25 Gbs)
           - 2 Gigabit (2 Gbs)
           - 7 devices
@@ -228,5 +228,5 @@ results:
       button2: GO TO Small Business
   finish:
     title: You're a Business Expert
-    copy: "But there’s a lot more to Comcast business. Find out even more at ComcastNow or mySource. SEARCH: <a href='https://comcastcorp.sharepoint.com/sites/cn-comcastbusiness/SitePages/Comcast-Business-Knowledge-Network.aspx?web=1' target='_blank'>CB Knowledge Network</a>."
+    copy: "But there’s a lot more to Comcast business. Find out even more in Xchange, ComcastNow or mySource. SEARCH: <a href='https://comcastcorp.sharepoint.com/sites/cn-comcastbusiness/SitePages/Comcast-Business-Knowledge-Network.aspx?web=1' target='_blank'>CB Knowledge Network</a>."
     button: VISIT THE SOLUTIONS<br>EXPLORER LEADERBOARD
