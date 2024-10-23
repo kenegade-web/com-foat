@@ -17,7 +17,7 @@ intro:
   room1:
     title:
     select1:
-      copy: '<strong>Comcast Business</strong> is more than just fast internet — it’s all the innovative ways we power possibilities for businesses. <span style="display:block;height:12px"></span><strong>Escape Room: Solutions Explorer</strong> is easy to play. Just visit each location and find all the various Comcast Business Solutions. You can play as an individual or as a team. <span style="display:block;height:12px"></span><strong>CB Knowledge Network</strong> is designed to help employees learn about CB solutions and to inspire expertise.'
+      copy: '<strong>Comcast Business</strong> is more than just fast internet — it’s all the innovative ways we power possibilities for businesses. This activity is easy to play. Just visit each location and find all the various Comcast Business Solutions. You can play as an individual or as a team. <span style="display:block;height:12px"></span><br><strong>CB Knowledge Network</strong> is designed to help employees learn about CB solutions and to inspire expertise.'
       copy2: Choose Your Experience
       button: Individual player
       button2: Team Session
@@ -33,7 +33,7 @@ intro:
   room2:
     title: Upper Market
     intro:
-      copy: <strong>THE SITUATION</strong><span style="display:block;height:10px"></span><br>Universal Resorts International is a luxury hotel chain with dozens of destinations around the world. They need secure, reliable solutions, especially during a busy event like the Sppoky Family Fun weekend.<span style="display:block;height:10px"></span>Explore the hotel to find clues and solve the puzzles in time.
+      copy: <strong>THE SITUATION</strong><span style="display:block;height:10px"></span><br>Universal Resorts International is a luxury hotel chain with dozens of destinations around the world. They need secure, reliable solutions, especially during a busy event like the Spooky Family Fun weekend.<span style="display:block;height:10px"></span>Explore the hotel to find clues and solve the puzzles in time.
       copy2: "HINT: Some puzzles are in the back-of-house office.<br>Now, how might an employee get there?"
       button: Enter the Hotel
 
@@ -78,7 +78,7 @@ questions:
           - Copier
           - Cell Phone
           - Smart Board
-      response: <strong>SecurityEdge</strong> protects all that and more.<span style="display:block;height:10px"></span>Now hurry. They take really short lunch breaks.
+      response: <strong>SecurityEdge</strong> protects all that and more.<span style="display:block;height:10px"></span>Now hurry, you never know what could be lurking under a desk.
       button: Continue
     - title: Comcast Business Mobile
       alt: Looks like you need the WiFi password. Hm, where would someone write down the WiFi password, so it would be easy to find?
@@ -148,7 +148,7 @@ questions:
     - title: Managed WiFi with Analytics
       alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring Universal Resorts International. Find the kiosk.
       image: 'spooky/task-2-3-image.jpg'
-      text: Hotel guests expect seamless connectivity, and this weekend Universal Resorts International will welcome hundreds of high schoolers. With Comcast Business, they know their WiFi will be up to the challenge.
+      text: Hotel guests expect seamless connectivity, and this weekend Universal Resorts International will welcome hundreds of middle schoolers and their families. With Comcast Business, they know their WiFi will be up to the challenge.
     - title: Data Networking
       alt: Did you check in yet?<span style="display:block;height:10px"></span>Welcome, guest. Please check in at one of our kiosks before exploring Universal Resorts International. Find the kiosk.
       copy: Networking means more than just connecting to the internet.

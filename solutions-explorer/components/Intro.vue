@@ -3,7 +3,7 @@
     header(:class='{form}')
         span(@click='handleExit')
             h3 Comcast Business
-            h2 <strong>Escape Room:</strong> <br class="br">Solutions Explorer
+            h2.mt-5 <strong>Solutions Explorer:</strong><br>Haunted Escape Room
         .lb-link(v-if='intro' @click='goLeader' v-html='"View Leaderboard"')
     section
         ModulesFormWrap(v-if='form')
@@ -40,8 +40,8 @@ export default {
                 this.$store.commit("preloadImages", [
                     "bg-room-1.jpg",
                     "task-1-1-image.jpg",
-                    "task-1-2-image.jpg",
-                    "task-1-3-image.jpg",
+                    // "task-1-2-image.jpg",
+                    "task-1-3-game.jpg",
                     "task-1-4-image.jpg",
                     "task-1-5b-image.jpg",
                     "task-1-6-image.jpg",
@@ -67,15 +67,15 @@ export default {
                     "task-2-2-image.jpg",
                     "task-2-3-image.jpg",
                     "task-2-4a-image.jpg",
-                    "task-2-4b-image.png",
+                    // "task-2-4b-image.png",
                     "task-2-5-game.jpg",
                     "task-2-6-image.jpg",
                     "task-2-7-image.jpg",
                     "task-2-8-image.jpg",
-                    "task-2-9-image.jpg",
+                    // "task-2-9-image.jpg",
                     "task-2-10a-image.jpg",
                     "task-2-10b-image.jpg",
-                    "task-2-10c-image.jpg",
+                    "task-2-10d-image.jpg",
                     "task-2-11-image.jpg",
                 ])
             }
@@ -105,6 +105,7 @@ export default {
 .intro-module
     @include flex-center-absolute
     width: 86% !important
+    max-width: 1200px
     flex-flow: column wrap
     padding: 0 2.5%
     border-radius: 3rem
@@ -168,6 +169,7 @@ export default {
             &:hover
                 opacity: 0.78
     section
+        width: 90%
         flex-flow: column
         justify-content: center
         text-align: left
@@ -175,6 +177,8 @@ export default {
         line-height: 1.2
         padding: 0 2.5%
         height: 50%
+        p
+          line-height: 1.625
     footer
         height: 20%
         padding: 0 2.5%

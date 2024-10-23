@@ -10,7 +10,7 @@ div(:class="{'mt-0': this.isConfirm}")
   .flex(v-else)
     .form.mx-auto.text-left.cb-inner(:class="{'w-7/12': (isTeam && !isLeader) || !isTeam, isTeam, isLeader: !isLeader}")
       p.text-center.font-bold.mb-2(v-if='isTeam && isLeader') We need one team leader to enter your info.
-      div.w-100.flex
+      div.w-100.flex.mx-auto
         p
           label.mb-0.pb-0.leading-5(for='display_name')
             span(v-if="isLeader && isTeam") *
@@ -53,8 +53,8 @@ export default {
       errors: [],
       formData: {
         team_name: '',
-        display_name: 'ken',
-        email: 'ken@ken.com'
+        display_name: '',
+        email: ''
       },
       isConfirm: false
     }
@@ -162,6 +162,8 @@ footer
   max-width: 98%
   & > div
     flex-flow: row wrap
+    width: 80%
+    max-width: 900px
     p
       width: 98%
       margin: 0 1%

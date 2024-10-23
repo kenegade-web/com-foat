@@ -4,13 +4,13 @@
         header
             span(@click='handleExit')
                 h3 Comcast Business
-                h2 <strong>Escape Room:</strong> Solutions Explorer
+                h2 <strong>Solutions Explorer:</strong><br>Haunted Escape Room
         .buttons.flex.mb-4(class="w-3/4")
             button.secondary(@click="setLeaderVersion('singleResults')" :class="{'active': leaderVersion == 'singleResults'}") Individuals
             button.secondary(@click="setLeaderVersion('groupResults')" :class="{'active': leaderVersion == 'groupResults'}") Teams
         .title.font-medium.mb-3.text-white.text-center
             h1.text-3xl {{leaderVersion == 'singleResults' ? 'Individual': 'Teams'}} Leaderboard
-            p For sorting purposes, times are displayed in minutes, seconds and milliseconds. To sort a column, click the location name. Click the "Combined Time" header to see the fastest single-session combined times.
+            p(class="w-3/4 mx-auto") For sorting purposes, times are displayed in minutes, seconds and milliseconds. To sort a column, click the location name. Click the "Combined Time" header to see the fastest single-session combined times.
         section
             .row
                 .column

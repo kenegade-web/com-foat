@@ -60,6 +60,7 @@
             img(:src='`img/${data[current].image}`')
         span(v-if='current === 8')
             .video
+
         span(v-if='current === 9')
             img(:src='`img/${data[current].image}`')
         span(v-if='current === 10')
@@ -102,8 +103,9 @@
             p(v-html='data[current].text')
         span(v-if='current === 7')
             p(v-html='data[current].text')
-        span(v-if='current === 10')
-            p(v-show='videoWatched.includes(2)' @click='closeAfterVideo()') Skip Video
+        span(v-if='current === 10 || current === 8')
+            //- p(v-show='videoWatched.includes(2)' @click='closeAfterVideo()') Skip Video
+            p( @click='closeAfterVideo(current)') Skip Video
         span(v-if='current === 12')
             p(v-html='data[current].text')
     .overlay(@click='closeModal')
@@ -129,8 +131,7 @@ export default {
             player.getVolume().then((vol) => console.log(`volume: ${vol}`))
 
             player.on('ended', () => {
-                this.$store.commit('handleWatched', 1)
-                this.closeAfterVideo()
+                this.closeAfterVideo(1)
             })
 
         }
@@ -150,14 +151,15 @@ export default {
                 time.seconds >= 32 && !this.videoWatched.includes(2) && this.$store.commit('handleWatched', 2)
             })
             player.on('ended', () => {
-                this.closeAfterVideo()
-                this.$store.commit('handleWatched', 2)
+                this.closeAfterVideo(2)
             })
 
         }
     },
     methods: {
-        closeAfterVideo() {
+      closeAfterVideo(val) {
+            let videoIndex = val === 8 ? 1 : 2
+            this.$store.commit('handleWatched', videoIndex)
             this.$store.commit('handleAnimate', 'wall')
             this.dismissRound ? (this.$store.dispatch('endRound'),
                 setTimeout(() => {
@@ -323,15 +325,16 @@ export default {
             height: 65%
             img
                 margin-top: 0px
-    &.current-8
-        section
-            height: 70%
-            margin-bottom: -3%
+    // &.current-8
+    //     section
+    //         height: 70%
+    //         margin-bottom: -3%
     &.current-9
         section
             height: 55%
             img
                 margin-top: 0px
+    &.current-8,
     &.current-10
         header
             h1
