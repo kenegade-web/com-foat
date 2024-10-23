@@ -18,7 +18,7 @@ class OwnCors
     {
        $http_origin = $_SERVER['HTTP_ORIGIN'];
 
-        if ($http_origin == "https://games.xcentercentral.com" || $http_origin == "http://localhost:3000" || $http_origin == "https://cbescaperoom.com")
+        if (in_array($http_origin, ["https://games.xcentercentral.com", "http://localhost:3000", "https://cbescaperoom.com", "https://www.cbescaperoom.com"]))
         {
             header("Access-Control-Allow-Origin: $http_origin");
         }
