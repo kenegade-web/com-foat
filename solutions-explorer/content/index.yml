@@ -115,7 +115,7 @@ questions:
       button: Continue
       button2: Try Again
     - title: Garbage Can
-      image: task-1-8-image.jpg
+      image: spooky/task-1-8-image.jpg
       text: Why are you going through someone’s garbage? We don’t have a lot of time.
     - title: Post-It
       image: spooky/task-1-9-image.jpg
