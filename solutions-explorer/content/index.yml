@@ -53,11 +53,13 @@ questions:
         copy: <strong>Click to match each speed tier to the correct number of devices that speed can support.</strong>
         options:
           - Essential (150 Mbps)
+          - Standard (250 Mbps)
           - Performance (500 Mbps)
           - Advanced (800 Mbps)
           - Gigabit Extra (1.25 Gbs)
           - 2 Gigabit (2 Gbs)
           - 7 devices
+          - 9 devices
           - 12 devices
           - 15 devices
           - 17+ devices

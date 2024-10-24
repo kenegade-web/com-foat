@@ -4,11 +4,11 @@
         .result(v-html='data[current].response')
     template(v-else)
         .left
-            .tile(v-for='item, i in data[current].game.options.slice(0,5)' v-html='item' :data-match='i + 1' :style='{order: random1[i]}' @click='handleClick' ref='tile')
+            .tile(v-for='item, i in data[current].game.options.slice(0,6)' v-html='item' :data-match='i + 1' :style='{order: random1[i]}' @click='handleClick' ref='tile')
         .right
-            .tile(v-for='item, i in data[current].game.options.slice(5,10)' v-html='item' :data-match='i + 1' :style='{order: random2[i]}' @click='handleClick' ref='tile')
+            .tile(v-for='item, i in data[current].game.options.slice(6,12)' v-html='item' :data-match='i + 1' :style='{order: random2[i]}' @click='handleClick' ref='tile')
 </template>
-    
+
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
@@ -20,14 +20,15 @@ export default {
                 c2: this.matchRight.includes(2),
                 c3: this.matchRight.includes(3),
                 c4: this.matchRight.includes(4),
-                c5: this.matchRight.includes(5)
+                c5: this.matchRight.includes(5),
+                c6: this.matchRight.includes(6)
             }
         },
         random1() {
-            return [...Array(5).keys()].sort(() => 0.5 - Math.random())
+            return [...Array(6).keys()].sort(() => 0.5 - Math.random())
         },
         random2() {
-            return [...Array(5).keys()].sort(() => 0.5 - Math.random())
+            return [...Array(6).keys()].sort(() => 0.5 - Math.random())
         }
     },
     watch: {
@@ -55,7 +56,7 @@ export default {
     }
 }
 </script>
-    
+
 <style lang='sass' scoped>
 .match-mini
     @include flex-center-absolute
