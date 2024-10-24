@@ -115,6 +115,11 @@ export default {
             background: darken($x-green, 8%)
             border-color: $x-green
             animation: none
+    &.c6
+        .tile:nth-child(6)
+            background: darken($x-green, 8%)
+            border-color: $x-green
+            animation: none
 @keyframes wrong
     0%
         background: darken($cb-secondary, 20%)
