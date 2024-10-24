@@ -338,7 +338,7 @@ export const mutations = {
                 (state.firstMatch = 0))
             : state.firstMatch = 0
 
-            const all = [0,1,2,3,4,5]
+            const all = [0,1,2,3,4,5,6]
             all.every(el => state.matchRight.includes(el)) && (state.wonMatch = true)
     },
 
