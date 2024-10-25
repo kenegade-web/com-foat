@@ -605,7 +605,7 @@ export const actions = {
       commit('GA_DATAPUSH')
   },
   getLeaderboard({ commit, state }) {
-      this.$axios.get(state.axiosLink + '/solutions-leaderboard')
+      this.$axios.get(state.axiosLink + '/solutions-leaderboard/spooky')
           .then(res => {
               commit('setLeaderboard', res.data)
           }).catch(err => console.log(err))
