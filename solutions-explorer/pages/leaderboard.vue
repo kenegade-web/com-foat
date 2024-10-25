@@ -252,7 +252,7 @@ export default {
                             display: block
                             position: relative
                             width: 100%
-                            font-size: 1.5vh
+                            font-size: 1.75vh
                             font-weight: 500
                             padding: 0.35rem 0.5rem 0.25rem 0
                             border-bottom: 1px solid $mtm-gray

@@ -3,7 +3,7 @@
     header
         span(@click='handleExit')
             h3 Comcast Business
-            h2 <strong>Escape Room:</strong> <br class="br">Solutions Explorer
+            h2.mt-5 <strong>Solutions Explorer:</strong><br>Haunted Escape Room
     section
         span(v-if='result === "win" && combo == false')
             h3(v-html='data.win.title')
