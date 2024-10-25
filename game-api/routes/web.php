@@ -27,7 +27,7 @@ use App\Http\Controllers\OlympicEntryController;
 //     return ['token' => $token->plainTextToken];
 // });
 
-Route::get('/solutions-leaderboard', [SolutionsEntryController::class, 'index']);
+Route::get('/solutions-leaderboard/{version?}', [SolutionsEntryController::class, 'index']);
 Route::post('/solutions-leaderboard/{version?}', [SolutionsEntryController::class, 'store']);
 Route::get('/event-leaderboard/{version?}', [EventEntryController::class, 'index']);
 Route::post('/event-leaderboard/{version?}', [EventEntryController::class, 'store']);
