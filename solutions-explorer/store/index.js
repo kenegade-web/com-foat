@@ -446,7 +446,7 @@ export const mutations = {
     handlePlayers(state, val) {
       state.isTeam = val > 1 ?? true
       val > 1 ? sessionStorage.setItem('team', true) : sessionStorage.setItem('team', false)
-      state.entry.event_id = state.isTeam ? 'solutions-group' : 'solutions-single'
+      state.entry.event_id = state.isTeam ? 'spooky-solutions-group' : 'spooky-solutions-single'
     },
 
     handleLeader(state, val) {
@@ -605,7 +605,7 @@ export const actions = {
       commit('GA_DATAPUSH')
   },
   getLeaderboard({ commit, state }) {
-      this.$axios.get(state.axiosLink + '/solutions-leaderboard')
+      this.$axios.get(state.axiosLink + '/solutions-leaderboard/spooky')
           .then(res => {
               commit('setLeaderboard', res.data)
           }).catch(err => console.log(err))
@@ -643,7 +643,7 @@ export const actions = {
         // commit('handleFormResponse', 'fail')
       })
   },
-    postScore({ commit, state }) {
+  postScore({ commit, state }) {
     this.$axios.post(state.axiosLink + '/solutions-leaderboard/' + state.entry.event_id, state.entry)
       .then(res => {
         this.dispatch('formResponse')

@@ -19,10 +19,16 @@ class SolutionsEntryController extends Controller
     public function index($version = null)
     {
         //
-        $groupResults = SolutionsEntry::where('event_id','solutions-group')->orderBy('time_1_raw', 'asc')->get(['team_name', 'time_1','time_2','time_3', 'time_1_raw', 'time_2_raw', 'time_3_raw']);
-        $singleResults = SolutionsEntry::where('event_id','solutions-single')->orderBy('time_1_raw', 'asc')->get(['display_name', 'time_1','time_2','time_3', 'time_1_raw', 'time_2_raw', 'time_3_raw']);
-        $results = ['groupResults'=>$groupResults, 'singleResults'=>$singleResults];
-        return $results;
+        if($version == 'spooky'){
+            $groupResults = SolutionsEntry::where('event_id','spooky-solutions-group')->orderBy('time_1_raw', 'asc')->get(['team_name', 'time_1','time_2','time_3', 'time_1_raw', 'time_2_raw', 'time_3_raw']);
+            $singleResults = SolutionsEntry::where('event_id','spooky-solutions-single')->orderBy('time_1_raw', 'asc')->get(['display_name', 'time_1','time_2','time_3', 'time_1_raw', 'time_2_raw', 'time_3_raw']);
+            $results = ['groupResults'=>$groupResults, 'singleResults'=>$singleResults];
+            return $results;
+        }
+            $groupResults = SolutionsEntry::where('event_id','solutions-group')->orderBy('time_1_raw', 'asc')->get(['team_name', 'time_1','time_2','time_3', 'time_1_raw', 'time_2_raw', 'time_3_raw']);
+            $singleResults = SolutionsEntry::where('event_id','solutions-single')->orderBy('time_1_raw', 'asc')->get(['display_name', 'time_1','time_2','time_3', 'time_1_raw', 'time_2_raw', 'time_3_raw']);
+            $results = ['groupResults'=>$groupResults, 'singleResults'=>$singleResults];
+            return $results;
     }
 
     /**
@@ -44,14 +50,19 @@ class SolutionsEntryController extends Controller
     public function store(Request $request, $version = null)
     {
         $teamLeaderInput = Arr::exists($request->input(), 'display_name');
-        if(($version == 'solutions-group' && $teamLeaderInput) || $version == 'solutions-single'){
+        if(
+            (
+                ($version == 'solutions-group' || $version == 'spooky-solutions-group') && $teamLeaderInput
+            ) || (
+                $version == 'solutions-single' || $version == 'spooky-solutions-single'
+            )
+        ) {
             $this->addEntry($request->input());
         } else {
             foreach($request->input() as $entryData){
                 $this->addTeamEntry($entryData);
             }
         }
-
         return response('success', 200);
     }
 
@@ -75,8 +86,9 @@ class SolutionsEntryController extends Controller
                 $entry = SolutionsEntry::create(
                     $entryData
                 );
-            }
         }
+    }
+
     public function addTeamEntry($entryData){
         $teamMember = TeamMember::where([['email', '=', $entryData["email"]],['event_id', '=', $entryData["event_id"]]])->first();
         if(isset($teamMember)){
@@ -120,7 +132,7 @@ class SolutionsEntryController extends Controller
     public function update(Request $request, SolutionsEntry $solutionsEntry)
     {
         //
-		$entry = SolutionsEntry::where('email', $request->input('email'))->first();
+		$entry = SolutionsEntry::where([['email', '=',$request->input("email")],['event_id', '=',$request->input("event_id")]])->first();
         if(isset($entry)){
 			$entry->display_name = $request->input('display_name');
 			$entry->score = $request->input('score');
