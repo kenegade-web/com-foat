@@ -105,7 +105,7 @@
                         this.$parent.playAudio('swoosh')
                     }, 1000);
                 } else if (next==='reset'){
-                    
+
                     this.$emit('reset');
                     this.exiting = true
                     setTimeout(() => {
@@ -135,7 +135,7 @@
                     this.overlayStage = 'roundEnd'
                 } else {
                     this.overlayStage = 'gameEnd'
-                    xurealEX.gameEventOver(this.score, this.gameStage, 3);
+                    // xurealEX.gameEventOver(this.score, this.gameStage, 3);
                 }
                 this.exiting = false
                 this.entering = true
