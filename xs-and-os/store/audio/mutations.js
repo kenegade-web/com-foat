@@ -5,7 +5,11 @@ export default {
     toggleAudio(state) {
         state.audioOn = !state.audioOn
     },
-    setAudioMode(state, payload) {
+  setAudioMode(state, payload) {
+        // console.log('setAudioMode', payload)
         state.audioMode = payload
+    },
+    setVolume(state, payload) {
+        payload == 'volume-down' ? state.volume = .25 : state.volume = 1
     }
 }

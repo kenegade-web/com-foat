@@ -1,5 +1,5 @@
 <template>
- 
+
     <div> <!--- Introduction -->
         <span v-html="sideBarBodyText"></span>
         <UiButton
@@ -29,7 +29,7 @@ export default {
     },
     methods:{
         gameStart(){
-            xurealEX.gameEventStart()
+            // xurealEX.gameEventStart()
             this.$store.commit('game/setGameState','choose')
         }
     }

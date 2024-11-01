@@ -4,8 +4,8 @@
     style="min-height: 500px"
   >
     <!-- eslint-disable-next-line prettier/prettier -->
-    <div 
-      class="absolute h-24 left-0 top-0 w-full" 
+    <div
+      class="absolute h-24 left-0 top-0 w-full"
       style="background: linear-gradient(180deg, rgb(251 251 251) 0%, rgb(255 255 255) 50%);">
     </div>
     <div class="border-4 border-black w-full h-full p-4 z-10 relative">
@@ -16,9 +16,9 @@
         <SidebarWinner v-if="currentState ==='board' && (gameState === 'Xwinner' || gameState === 'Owinner' || gameState === 'TIEwinner')" :sideBarBodyText="sideBarBodyText"/>
         <SidebarQuestion v-if="currentState === 'question' && gameState !== 'wager'" :statement = "statement"/>
         <!--- BONUS Span -->
-       
+
         <SidebarBonus v-if="currentState === 'bonus' || currentState == 'bonusQuestion'" :sideBarBodyText="sideBarBodyText"/>
-        <div class="text-2xl mt-16 animate__animated animate__fadeIn text-center" v-if="currentState === 'question' && gameState === 'wager'" v-html="bonusQuestion"/> 
+        <div class="text-2xl mt-16 animate__animated animate__fadeIn text-center" v-if="currentState === 'question' && gameState === 'wager'" v-html="bonusQuestion"/>
         <SidebarChoose v-if="currentState === 'board' && gameState == 'choose'"  :sideBarBodyText="sideBarBodyText" />
         <SidebarReturn v-if="currentState === 'return'"/>
         <SidebarComputer v-if="currentState === 'computer' && winner !== 'O' && winner !=='X'" :sideBarBodyText="sideBarBodyText"/>
@@ -28,7 +28,7 @@
       class="flex border-t-4 bg-blue-800 border-blue-500 w-full absolute bottom-0 p-1 z-20"
     >
       <div
-        class="bg-white flex text-lg font-bold uppercase mx-auto my-auto w-48 px-4 pt-2 pb-1 text-center"
+        class="bg-white flex text-lg font-bold uppercase mx-auto my-auto w-48 px-4 pt-2 pb-3 text-center"
       >
         <div class="mx-auto flex space-x-2 text-2xl">
           <div class="text-blue-500 ">{{ score }}</div>
@@ -61,7 +61,7 @@ export default {
         (question) => question.id === this.card.randomQuestionId
       ).statement
     },
-   
+
     sideBarBodyText(){
       return this.gameText[this.gameState]
     }

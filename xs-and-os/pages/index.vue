@@ -154,7 +154,7 @@ export default {
           self.$store.commit('board/resetBoardState')
         }, 100);
         // xurealEX.gameEventStart()
-          //this.$store.commit('board/setGameState', 'choose')
+          this.$store.commit('board/setGameState', 'choose')
       }
     },
   },
@@ -172,7 +172,7 @@ export default {
               numCorrect: this.winner+" | "+this.moveCount,
               value:this.score,
             }
-            dataLayer.push(results)
+            // dataLayer.push(results)
     },
     checkBoard(turnVariable){
       console.log(this.moveCount)

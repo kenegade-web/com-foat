@@ -4,13 +4,15 @@
             <img src="imgs/audio-off.svg" alt="" v-if="!this.audioOn">
             <img src="imgs/audio-on.svg" alt="" v-else>
         </div>
-        <audio v-for="audio in audioTracks" :ref="audio.name" :key="audio.id" :src="require('@/static/sfx/'+ audio.file )" :loop="audio.loop"/>
+        <audio v-for="audio in audioTracks" :ref="audio.name" :key="audio.id" :src="'sfx/'+audio.fileName" :loop="audio.loop"/>
     </div>
 </template>
 <script>
-import {mapState} from 'vuex'
+import { mapState } from 'vuex'
 export default {
-
+  // mounted() {
+  //     // console.log(this.$store.state.audioTracks)
+  //   },
     computed:{
         ...mapState({
             audioTracks: (state)=> state.audio.audioTracks,
@@ -22,7 +24,7 @@ export default {
     watch:{
         audioMode(audioMode){
             if(this.audioOn && audioMode !== ''){
-                audioMode == 'play' ? this.playAudio() : 
+                audioMode == 'play' ? this.playAudio() :
                 audioMode == 'stop' ? this.killAudio() : null
                 this.$store.commit('audio/setAudioMode','')
             }
@@ -34,11 +36,11 @@ export default {
                 this.$refs[this.audioId][0].volume = 1
                 this.$refs[this.audioId][0].play()
                 this.$store.commit('audio/setAudioId','')
-            }) : null 
+            }) : null
         },
         killAudio(){
             this.$refs['music'][0].volume = 0
-            this.audioId !== '' ? this.$refs[this.audioId][0].volume = 0 : null 
+            this.audioId !== '' ? this.$refs[this.audioId][0].volume = 0 : null
         },
         toggleAudio(){
             this.audioOn ? this.killAudio() : null

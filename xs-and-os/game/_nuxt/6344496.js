@@ -1,0 +1,1 @@
+(window.webpackJsonp=window.webpackJsonp||[]).push([[5],{352:function(t,e,n){"use strict";n.r(e);var o={props:{sideBarBodyText:String}},r=n(27),component=Object(r.a)(o,(function(){var t=this;return(0,t._self._c)("div",{staticClass:"block text-center text-3xl font-bold mt-24",domProps:{innerHTML:t._s(t.sideBarBodyText)}})}),[],!1,null,null,null);e.default=component.exports}}]);

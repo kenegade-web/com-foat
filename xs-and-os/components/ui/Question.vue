@@ -15,7 +15,7 @@
     </div>
 
     <div
-      v-if="mode === 'statement'" 
+      v-if="mode === 'statement'"
       class="flex absolute top-0 w-full h-full"
       style="width: 590px"
     >
@@ -27,10 +27,10 @@
           </UiButton>
         </div>
       </div>
-      
+
     </div>
     <div
-      v-if="mode === 'playVideo' " 
+      v-if="mode === 'playVideo' "
       class="flex absolute top-0 w-full h-full"
       style="width: 590px"
     >
@@ -42,7 +42,7 @@
           </UiButton>
         </div>
       </div>
-      
+
     </div>
        <div
       v-if="mode === 'answer'"
@@ -76,7 +76,7 @@
           <video preload="auto" muted autoplay class="w-full" :src="`imgs/mp4s/${card.card.id}/${answerState}.mp4`" />
       </div>
     </div>
-    
+
   </div>
 </template>
 <script>
@@ -167,7 +167,7 @@ export default {
               // Auto-play was prevented
               // Show Play Button
               console.log(error)
-              
+
               console.log('still failing')
               //this.$refs.player.play()
             });
@@ -182,7 +182,7 @@ export default {
       const currentScore = this.$store.state.game.score
 
       const card = { ...this.card.card }
-      let newState 
+      let newState
       if (answer === this.card.answerType) {
         newState = 'correct'
         this.answerState = 'correct'
@@ -211,7 +211,7 @@ export default {
               response:this.answerState,
               value: this.answerState === 'correct' ? 100 : 0,
             }
-      dataLayer.push(data);
+      //dataLayer.push(data);
     }
   },
 }

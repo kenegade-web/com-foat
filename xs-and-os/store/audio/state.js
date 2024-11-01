@@ -7,8 +7,9 @@ export default () => ({
         { "name": "incorrect", "fileName": "fail_trombone.mp3", "id": 4, "loop": false },
         { "name": "correct", "fileName": "success_cheer.mp3", "id": 5, "loop": false },
         { "name": "game_win", "fileName": "game_win.mp3", "id": 6, "loop": false },
-        { "name": "game_fail", "fileName": "game_fail.mp3", "id": 7, "loop": false },
+        { "name": "game_fail", "fileName": "game_fail.mp3", "id": 7, "loop": false }
     ],
     audioId: '',
-    audioMode: ''
+    audioMode: '',
+    volume: 1
 })

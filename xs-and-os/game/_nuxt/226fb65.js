@@ -1,0 +1,1 @@
+(window.webpackJsonp=window.webpackJsonp||[]).push([[9],{350:function(t,n,e){"use strict";e.r(n);var r={props:{statement:String}},l=e(27),component=Object(l.a)(r,(function(){var t=this;return(0,t._self._c)("div",{staticClass:"text-2xl mt-12",domProps:{innerHTML:t._s(t.statement)}})}),[],!1,null,null,null);n.default=component.exports}}]);
