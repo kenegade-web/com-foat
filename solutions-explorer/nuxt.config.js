@@ -85,10 +85,10 @@ export default {
     },
     router: {
         // base: process.env.NODE_ENV === "production" ? "/solutions-explorer/escape" : "/",
-        base: process.env.NODE_ENV === "production" ? "/" : "/",
+        base: process.env.NODE_ENV === "production" ? "/solutions-explorer/game" : "/",
     },
     generate: {
-        dir: "escape",
+        dir: "game",
     },
     server: {
         host: "0.0.0.0", // default: localhost
