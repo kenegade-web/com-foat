@@ -4,7 +4,7 @@
         header
             span(@click='handleExit')
                 h3 Comcast Business
-                h2 <strong>Solutions Explorer:</strong> Haunted Escape Room
+                h2 <strong>Solutions Explorer:</strong> Escape Room
         .buttons.flex.mb-4(class="w-3/4")
             button.secondary(@click="setLeaderVersion('singleResults')" :class="{'active': leaderVersion == 'singleResults'}") Individuals
             button.secondary(@click="setLeaderVersion('groupResults')" :class="{'active': leaderVersion == 'groupResults'}") Teams
