@@ -436,8 +436,8 @@ export const mutations = {
     },
 
     preloadImages(state, val) {
-        // let dir = process.env.NODE_ENV === "production" ? '/solutions-explorer/game/img/' : '/img/'
-        let dir = process.env.NODE_ENV === "production" ? '/img/spooky/' : '/img/spooky/'
+        let dir = process.env.NODE_ENV === "production" ? '/solutions-explorer/game/img/' : '/img/'
+        // let dir = process.env.NODE_ENV === "production" ? '/img/spooky/' : '/img/spooky/'
         let imgs = []
         val.forEach(img => (imgs = [...imgs, `${dir}${img}`]))
         imgs.forEach(path => (new Image().src = path))
@@ -446,7 +446,7 @@ export const mutations = {
     handlePlayers(state, val) {
       state.isTeam = val > 1 ?? true
       val > 1 ? sessionStorage.setItem('team', true) : sessionStorage.setItem('team', false)
-      state.entry.event_id = state.isTeam ? 'spooky-solutions-group' : 'spooky-solutions-single'
+      state.entry.event_id = state.isTeam ? 'solutions-group' : 'solutions-single'
     },
 
     handleLeader(state, val) {
@@ -605,7 +605,7 @@ export const actions = {
       commit('GA_DATAPUSH')
   },
   getLeaderboard({ commit, state }) {
-      this.$axios.get(state.axiosLink + '/solutions-leaderboard/spooky')
+      this.$axios.get(state.axiosLink + '/solutions-leaderboard/'+state.entry.event_id)
           .then(res => {
               commit('setLeaderboard', res.data)
           }).catch(err => console.log(err))
