@@ -3,7 +3,7 @@
     header(:class='{form}')
         span(@click='handleExit')
             h3 Comcast Business
-            h2.mt-5 <strong>Solutions Explorer:</strong><br>Haunted Escape Room
+            h2.mt-5 <strong>Solutions Explorer:</strong><br> Escape Room
         .lb-link(v-if='intro' @click='goLeader' v-html='"View Leaderboard"')
     section
         ModulesFormWrap(v-if='form')
@@ -109,7 +109,8 @@ export default {
     flex-flow: column wrap
     padding: 0 2.5%
     border-radius: 3rem
-    background: url('~static/img/spooky/frame.png') transparentize($cb-primary, 0.01 ) no-repeat
+    background: transparentize($cb-primary, 0.01 ) no-repeat
+    // background: url('~static/img/spooky/frame.png') transparentize($cb-primary, 0.01 ) no-repeat
     background-size: cover
     border: 2px solid #d6d6d6
     box-shadow: 0 0 30px

@@ -27,13 +27,13 @@ intro:
       button: Small Business
       button2: Enterprise Business
     intro:
-      copy: <strong>THE SITUATION</strong><span style="display:block;height:10px"></span><br>The team at Next-Day Designs heard some strange noises and stepped out of office for a few moments. While they’re away, double-check to make sure they have all the Comcast Business solutions they need to stay running.
+      copy: <strong>THE SITUATION</strong><span style="display:block;height:10px"></span><br>The team at Next-Day Designs stepped out of office for a few moments. While they’re away, double-check to make sure they have all the Comcast Business solutions they need to stay running.
       copy2: Explore the room to find clues and solve the puzzles.<br>But remember, the clock is ticking.
       button: Enter the Office
   room2:
     title: Upper Market
     intro:
-      copy: <strong>THE SITUATION</strong><span style="display:block;height:10px"></span><br>Universal Resorts International is a luxury hotel chain with dozens of destinations around the world. They need secure, reliable solutions, especially during a busy event like the Spooky Family Fun weekend.<span style="display:block;height:10px"></span>Explore the hotel to find clues and solve the puzzles in time.
+      copy: <strong>THE SITUATION</strong><span style="display:block;height:10px"></span><br>Universal Resorts International is a luxury hotel chain with dozens of destinations around the world. They need secure, reliable solutions, especially during a busy event like the East Regional Finals.<span style="display:block;height:10px"></span>Explore the hotel to find clues and solve the puzzles in time.
       copy2: "HINT: Some puzzles are in the back-of-house office.<br>Now, how might an employee get there?"
       button: Enter the Hotel
 
@@ -159,9 +159,9 @@ questions:
       game:
         copy: Find areas that are connected via the hotel’s network.
         options:
-          - The temperature of the gym, the pool, the haunted wing and other areas can easily be adjusted remotely.
+          - The temperature of the gym and the pool can easily be adjusted remotely.
           - Guests can quickly make reservations in the hotel restaurant or salon online or via the hotel’s app.
-          - <strong>Guests can check in, but they can't check out! </strong><br> Just kidding. They can be checked in or out via the front desk or a convenient kiosk.
+          - Guests can check in or out via the front desk or a convenient kiosk.
           - The hotel’s property management system makes it easy to track housekeeping, custodial services, and more.
       response: ALL THAT DATA & MORE<span style="display:block;height:10px"></span>Comcast Business reliably handles all that data, plus a lot more, including network traffic from thousands of guests.
       response2: You’re doing great. Don’t stop now.

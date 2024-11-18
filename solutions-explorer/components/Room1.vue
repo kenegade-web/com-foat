@@ -144,6 +144,7 @@ export default {
     box-shadow: 0 0 12px transparentize($cb-primary, 0.5 )
     padding: 0 2.5%
     background: url('~static/img/spooky/cobweb.png') transparentize($cb-primary, 0.03 )
+    // background: transparentize($cb-primary, 0.03 )
     z-index: 100
     opacity: 0 // gsap
     header, section, footer
