@@ -237,8 +237,6 @@ export default {
                 text-align: center
                 line-height: 5rem
                 margin-bottom: 2rem
-        section
-            p
         footer
             justify-content: center
             display: flex

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 670.7 377.3">
+  <!-- Generator: Adobe Illustrator 29.1.0, SVG Export Plug-In . SVG Version: 2.1.0 Build 142)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #ececf3;
+      }
+
+      .st0, .st1, .st2, .st3 {
+        stroke: #fff;
+        stroke-miterlimit: 10;
+      }
+
+      .st4 {
+        fill: #6f01a0;
+      }
+
+      .st5 {
+        fill: #b662a7;
+      }
+
+      .st1 {
+        fill: #8b8b97;
+      }
+
+      .st2 {
+        fill: #5a23b9;
+      }
+
+      .st6 {
+        fill: #50aa6a;
+      }
+
+      .st3 {
+        fill: #6a6a73;
+      }
+    </style>
+  </defs>
+  <polygon id="puzzle4TriLarge" class="st2" points="273.3 245.2 273.3 101.9 416.6 101.9 273.3 245.2"/>
+  <polygon id="puzzle4TriLarge2" class="st5" points="103.4 296.2 2.1 194.8 103.4 93.5 103.4 296.2"/>
+  <polygon id="puzzle4Trap" class="st4" points="568.5 224.5 496.7 152.8 424.4 152.8 496.9 224.5 568.5 224.5"/>
+  <polygon id="puzzle4TriMed2" class="st0" points="273.3 245.2 345 173.6 416.6 245.2 273.3 245.2"/>
+  <polygon id="puzzle4Trap2" class="st6" points="568.1 371.8 640.6 300.1 568.3 300.1 496.5 371.8 568.1 371.8"/>
+  <polygon id="puzzle4TriMed3" class="st1" points="417.2 245.2 345.3 173.3 417.1 101.6 417.2 245.2"/>
+  <path id="puzzle4Rect" class="st3" d="M230.2,201.1h-50.7v-73.2h50.7v73.2Z"/>
+</svg>

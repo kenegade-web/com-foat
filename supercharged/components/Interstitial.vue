@@ -73,7 +73,7 @@ export default {
                     font-size: 1.5rem
         section
             h3
-            font-size: 2.25rem
+                font-size: 2.25rem
             p
                 font-size: 1.5rem
                 text-align: center
@@ -85,7 +85,7 @@ export default {
                 margin-bottom: 1.5rem
                 margin-left: 1rem
                 li
-                margin-bottom: 1.15rem
+                    margin-bottom: 1.15rem
         footer
             width: 40%
             button

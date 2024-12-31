@@ -37,8 +37,6 @@ export default {
     ...mapState(["view", "freeze", "round", "counter", "round1Trans"]),
     timer() {
       return this.timeProcess(this.counter);
-      let timeString = this.counter < 10 ? "0" + this.counter : this.counter;
-      return ":" + timeString;
     },
   },
   mounted() {
@@ -105,8 +103,6 @@ export default {
         flex-flow: column
         justify-content: center
         width: 100vw
-        // justify-content: flex-start
-        // text-align: left
     header
         flex-flow: row
         justify-content: space-evenly
@@ -207,8 +203,6 @@ export default {
                 text-align: center
                 line-height: 5rem
                 margin-bottom: 2rem
-        section
-            p
         footer
             justify-content: center
             display: flex
