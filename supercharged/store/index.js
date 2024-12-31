@@ -2,7 +2,7 @@ import data from '@/content/index.yml'
 export const state = () => ({
     data,
     animate: '',
-    counter: 5,
+    counter: 10,
     engageAI: false,
     view: 'intro',
     round: 0,
@@ -577,7 +577,7 @@ export const actions = {
                 // commit('handleView')
             } else if (state.counter === 120 && state.round == 2) {
                 clearInterval(timer)
-                this.commit('handleEnd', false)
+                commit('handleEnd', false)
             } else {
                 state.pause
                 ? (commit('startCounter', false), commit('reverseCounter', false))

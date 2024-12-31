@@ -5,7 +5,7 @@ include ../assets/pug/seven
         .timer
             span(v-html='`TIME ${timer}`')
         button(@click='handleAI') Activate AI
-    section.border#puzzleContainer
+    section#puzzleContainer
         +svg-puzzle7Trap
         +svg-puzzle7SquareMed
         +svg-puzzle7TriSmall3
