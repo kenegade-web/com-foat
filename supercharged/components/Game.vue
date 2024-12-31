@@ -124,6 +124,10 @@ export default {
             font-size: 6rem
           h2
              font-size: 1.5rem
+        .timer
+          font-size: 1.5rem
+          margin-top: 1rem
+          margin-right: 2rem
     section
         #puzzleMap
             position: absolute
