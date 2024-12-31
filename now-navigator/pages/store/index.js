@@ -1,0 +1,186 @@
+import data from '@/content/index.yml'
+export const state = () => ({
+    data,
+    animate: '',
+    view: 'intro',
+    response: false,
+    characterIndex: 1,
+    characterBank: [],
+    selectedCharacter: 'none',
+    selectedCharacterName: '',
+    discoveryClicked: false,
+    correct: [],
+    incorrect: [],
+    win: false,
+    end: false,
+    freeze: false,
+    started: false,
+    restart: false,
+    reduceAnimations: false, 
+    gaData: {
+        event: 'QuestionAnswered',
+        category: 'Version 1',
+        question: '',
+        choice: '',
+        value: 0,
+    },
+    gaStart: {
+        event: "GameStart",
+        gameId: "Now Navigator"
+    },
+    gaResult: {
+        event: "GameEnd",
+        gameId: "Now Navigator",
+        numCorrect: "",
+        winLose: 0
+    },
+    entry: {
+        event_id: 'now_navigator',
+        // event_id: 'mobile_event',
+        display_name: '',
+        email: '',
+        ntid: '',
+        score: 0,
+        time: '',
+        timeRaw: ''
+    },
+    // axiosLink: 'https://games.renegadecommunications.com/game-api/public',
+    // axiosLink: 'http://127.0.0.1:8000'
+})
+
+
+export const getters = {
+    characterData: state => state.characterBank[state.characterIndex - 1],
+    introData: state => state.data.intro,
+    outroData: state => state.data.results,
+    formData: state => state.data.intro.form
+}
+
+export const mutations = {
+    handleView(state) {
+        switch (state.view) {
+            case 'intro':
+                state.view = 'trans'
+                break
+            case 'trans':
+                state.view = 'game'
+                state.response = false
+                this.commit('handleAnimate', 'spinLeft')
+                this.commit('handleFreeze', { val: true, time: 3500 })
+            ///THESE 2 Timeouts are just to hack the watcher in the character module to show the characters, then hide the unselected ones.
+                setTimeout(() => { this.commit('setCharacterName','reset') }, 1)
+                setTimeout(() => { this.commit('setCharacterName', 'selected') }, 2700)
+            ////////    
+                break
+            case 'game':
+                state.end ?  ( this.commit('handleEnd') ) : (this.commit('setNextCharacter'), state.view ='trans') 
+                break
+            case 'outro':
+                this.commit('handleAnimate', 'restart')
+                break
+        }
+    },
+    handleStart(state) {
+        state.animate = 'introTrans'
+        this.commit('GA_STARTENDDATAPUSH', 'start')
+    },
+    handleAnimate(state, val) {
+        state.animate = val
+    },
+    handleAccessibility(state, val) {
+         state.reduceAnimations = val
+    },
+    setNextCharacter(state, val) {
+        state.characterIndex++
+        // state.characterIndex == state.characterBank.length ? state.end = true : null
+        this.commit('selectCharacter')
+    },
+    selectCharacter(state, val) {
+        state.selectedCharacter = state.characterBank[state.characterIndex - 1]
+    },
+    setCharacterName(state, val) {
+        val === 'reset' ? state.selectedCharacterName = val : state.selectedCharacterName = state.selectedCharacter.name
+    },
+    setCharacters(state) {
+        let getRandom = () => [...Array(5).keys()].map(i => i).sort(() => Math.random() - 0.5)
+        let random = getRandom()
+        random.forEach(i => state.characterBank.push(state.data.characters[i]))
+        //random.forEach(i => state.characterBank = [...state.characterBank, state.data.characters[i]])
+        this.commit('selectCharacter')
+      
+    },
+    handleDiscoveryClick() {
+        this.discoveryClicked = !this.discoveryClicked
+    },
+    setFreeze(state, val) {
+        state.freeze = val
+    },
+    handleFreeze(state, { val, time }) {
+        state.freeze = val
+        setTimeout(() => this.commit('setFreeze', !val), time)
+    },
+    handleAnswer(state, val) {
+        if (val) {
+            // correct
+            state.correct.push(state.selectedCharacterName)
+            state.gaData.value = 1
+            state.entry.score++
+        } else {
+            // incorrect
+            state.incorrect.push(state.selectedCharacterName)
+            state.gaData.value = 0
+        }
+        state.gaData.character = state.selectedCharacterName
+        state.characterIndex === state.characterBank.length && (state.end = true, this.commit('GA_RESULTSET'))
+    },
+    handleResponse(state, val) {
+        state.response = val
+    },
+    handleProgress(state) {
+        state.character++
+        state.response = false
+    },
+    handleEnd(state) {
+        state.view = 'outro'
+    },
+    handleRestart(state) {
+        state.view = 'intro',
+            state.response = false,
+            state.animate = '',
+            state.characterIndex = 1,
+            state.characterBank = [],
+            state.correct = [],
+            state.incorrect = [],
+            state.end = false,
+            state.freeze = false,
+            state.entry = {
+                event_id: 'now_navigator',
+                display_name: '',
+                email: '',
+                ntid: '',
+                score: 0,
+                time: '',
+                timeRaw: ''
+            },
+        state.timeRestart = false
+        this.commit('setCharacters')
+        state.restart = !state.restart
+        this.commit('handleAnimate', 'resetBG' )
+    },
+    //GOOGLE ANALYTICS STUFF
+    GA_DATAHANDLE(state, payload) {
+        state.gaData.category = payload.category
+        state.gaData.question = payload.question
+        state.gaData.choice = payload.choice
+        window.dataLayer.push(state.gaData)
+            // console.log(state.gaData.event)
+    },
+    GA_RESULTSET(state) {
+        state.gaResult.numCorrect = state.correct.length
+        state.gaResult.winLose = state.correct.length > 2 ? 1 : 0
+        this.commit('GA_STARTENDDATAPUSH', 'end')
+    },
+    GA_STARTENDDATAPUSH(state, val) {
+        val == 'start' ? window.dataLayer.push(state.gaStart) : window.dataLayer.push(state.gaResult)
+    },
+}
