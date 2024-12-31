@@ -84,8 +84,6 @@ export default {
                 line-height: 2rem
                 margin-bottom: 1.5rem
                 margin-left: 1rem
-                li
-                    margin-bottom: 1.15rem
         footer
             width: 40%
             button
