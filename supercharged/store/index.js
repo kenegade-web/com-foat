@@ -496,7 +496,7 @@ export const mutations = {
         state.round1Trans = !state.round1Trans
     },
     handleSuccess(state, val) {
-        if (val) {
+        if (val == false) {
             state.success = val
         } else {
             state.success = !state.success
