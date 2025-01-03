@@ -51,7 +51,7 @@ export default {
         z-index: 10
     .bg-back
         background-color: radial-gradient(ellipse at center, #000 0%, darken($super-primary, 20%) 100%)
-        background: url(/superbg.jpg) repeat
+        background: url(~/static/superbg.jpg) repeat
 @media (max-height: 700px) and (orientation: landscape)
     .background-module
         .targetBg
