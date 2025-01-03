@@ -2,10 +2,10 @@
 .title-module
     section
         .title-graphic
-            img.bright-front(src="/svg/AIPowered.svg")
-            img.bright(src="/svg/AIPowered.svg")
-            img.glow(src="/svg/AIPowered.svg")
-            img.glow-bg(src="/svg/AIPowered.svg")
+            img.bright-front(src="~/static/svg/AIPowered.svg")
+            img.bright(src="~/static/svg/AIPowered.svg")
+            img.glow(src="~/static/svg/AIPowered.svg")
+            img.glow-bg(src="~/static/svg/AIPowered.svg")
     footer
         button.primary(@click='handleTransition') START
 </template>

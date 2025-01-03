@@ -606,7 +606,7 @@ export const mutations = {
         val == 'start' ? window.dataLayer.push(state.gaStart) : window.dataLayer.push(state.gaResult)
     },
     preloadVideos(state, val) {
-        let dir = process.env.NODE_ENV === "production" ? '/supercharged/game/video/' : '/video/'
+        let dir = process.env.NODE_ENV === "production" ? '/supercharged/game/video/' : '~/static/video/'
         // let dir = process.env.NODE_ENV === "production" ? '/vid/spooky/' : '/img/spooky/'
         let vids = []
         val.forEach(vid => (vids = [...vids, `${dir}${vid}`]))
