@@ -23,7 +23,12 @@ export default {
     handleStart() {
       if (this.freeze !== true) {
         setTimeout(() => {
-          this.$store.commit("handleStart");
+          this.$store.commit("handleVideo", {
+            val: "play",
+            video: "lightningTrans2.mp4",
+            time: 900,
+          });
+          // this.$store.commit("handleStart");
         }, 100);
       }
       this.$store.commit("handleFreeze", { val: true, time: 1000 });
@@ -35,20 +40,20 @@ export default {
 <style lang="sass" scoped>
 .how-to-module
     @include flex-center-fill
-    justify-content: center
+    justify-content: flex-start
     max-width: 1200px
     flex-flow: column
     color: white
     z-index: 200
+    transform: translateY(15vh)
     header, section, footer
         display: flex
         flex-flow: column
         justify-content: center
-        // justify-content: flex-start
-        // text-align: left
-        width: 70%
+        align-items: center
+        width: 80%
     header
-        margin-top: 5vh
+        // margin-top: 5vh
         h1
             @mixin x-font
             font-size: 4rem
@@ -71,20 +76,12 @@ export default {
         p
             font-size: 1.5rem
             text-align: center
-        ul
-            max-width: 600px
-            list-style: disc
-            font-size: 1.35rem
-            line-height: 2rem
-            margin-bottom: 1.5rem
-            margin-left: 1rem
-            li
-              margin-bottom: 1.15rem
         .images
             display: flex
+            justify-content: center
             img
                 @apply w-1/3
-                max-width: 33vw
+                max-width: 275px
     footer
         button
             margin: auto
@@ -94,24 +91,30 @@ export default {
             border-radius: 10px
             font-size: 1.5rem
             font-weight: 400
-            margin-top: 4vh
+            margin-top: 8vh
             &:hover
-              background: white
-              color: lightgreen
+                background: white
+                color: $super-primary
 @media (max-height: 700px) and (orientation: landscape)
     .how-to-module
-        scale: 0.9
+        padding-top: 10vh
         header
             width: 115%
+            h2
+                display: none
         section
             width: 115%
             p
                 max-width: 90%
             ul
                 max-width: 100%
+            .images
+                justify-content: center
+                img
+                    max-width: 215px
+                    margin: 0 2rem
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .how-to-module
-        scale: 1
         justify-content: flex-start
         padding: 2rem 0.5rem 0 1rem
         header
@@ -131,8 +134,6 @@ export default {
             flex-flow: row
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
     .how-to-module
-        scale: 1
-        margin-left: -5%
         header
             width: 100%
         section

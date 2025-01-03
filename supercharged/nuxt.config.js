@@ -62,7 +62,7 @@ export default {
                 type: "json",
                 use: "yaml-loader",
             }, {
-                test: /\.(ogg|mp3|wav|mpe?g)$/i,
+                test: /\.(ogg|mp3|wav|mov|mpe?g)$/i,
                 loader: "file-loader",
                 options: {
                     name: "[path][name].[ext]",

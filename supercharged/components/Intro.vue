@@ -5,7 +5,7 @@
     section
         p(v-html="data.copy")
     footer
-        button.primary.sm(@click='handleHowTo') {{data.button}}
+        button.primary(@click='handleHowTo') {{data.button}}
 </template>
 
 <script>
@@ -13,7 +13,7 @@ import { mapState, mapGetters } from "vuex";
 export default {
   computed: { ...mapGetters({ data: "introData" }), ...mapState(["view", "freeze"]) },
   mounted() {
-    this.$store.commit("handleAnimate", "charactersIn");
+    this.$store.commit("handleAnimate", "introIn");
   },
   methods: {
     handleHowTo() {
@@ -22,7 +22,7 @@ export default {
           this.$store.commit("handleHowTo");
         }, 100);
       }
-      this.$store.commit("handleFreeze", { val: true, time: 1000 });
+      this.$store.commit("handleFreeze", { val: true, time: 900 });
     },
   },
 };
@@ -31,27 +31,22 @@ export default {
 <style lang="sass" scoped>
 .intro-module
     @include flex-center-fill
-    justify-content: center
+    justify-content: flex-start
     max-width: 1200px
     flex-flow: column
     color: white
     z-index: 200
+    transform: translateY(23vh)
     header, section, footer
         display: flex
         flex-flow: column
-        justify-content: center
-        // justify-content: flex-start
+        // justify-content: center
+        justify-content: flex-start
         // text-align: left
-        width: 70%
+        width: 80%
     header
-        h1
-            @mixin x-font
-            font-size: 4rem
-            line-height: 3.5rem
-            margin-bottom: 1rem
-            transition: all 1s
         h2
-            font-size: 2rem
+            font-size: 2.5rem
             font-weight: 400
             transition: all 1s
             margin-bottom: 1rem
@@ -84,17 +79,18 @@ export default {
             border-radius: 10px
             font-size: 1.5rem
             font-weight: 400
-            margin-top: 4vh
+            margin-top: 10vh
             &:hover
-              background: white
-              color: lightgreen
+                background: white
+                color: $super-primary
+
 @media (max-height: 700px) and (orientation: landscape)
     .intro-module
-        scale: 0.9
         header
             width: 115%
         section
             width: 115%
+            align-items: center
             p
                 max-width: 90%
             ul

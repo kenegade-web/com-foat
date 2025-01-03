@@ -2,9 +2,9 @@ import data from '@/content/index.yml'
 export const state = () => ({
     data,
     animate: '',
-    counter: 10,
+    counter: 20,
     engageAI: false,
-    view: 'intro',
+    view: 'title',
     round: 0,
     //////DONT FORGET TO SET PAUSE FALSE THIS AFTER TESTING 
     pause: false,
@@ -16,6 +16,8 @@ export const state = () => ({
     started: false,
     success: false,
     restart: false,
+    videoPlay: false,
+    videoFile: "lightningTrans2.mp4",
     target: {
         top: 0,
         right: 0,
@@ -78,7 +80,7 @@ export const state = () => ({
             top: 0,
             left: 159,
             start: {
-                x: 1106,
+                x: 406,
                 y: 200
             },
             placed: false
@@ -100,7 +102,7 @@ export const state = () => ({
         },
         "pzle4Rect": {
             start: {
-                x: 1485,
+                x: 1085,
                 y: 320
             },
         },
@@ -344,6 +346,9 @@ export const getters = {
 export const mutations = {
     handleView(state) {
         switch (state.view) {
+            case 'title':
+                state.view = 'intro'
+                break
             case 'intro':
                 state.view = 'howto'
                 break
@@ -360,6 +365,18 @@ export const mutations = {
             case 'outro':
                 this.commit('handleAnimate', 'restart')
                 break
+        }
+    },
+
+    handleVideo(state, payload) {
+        payload.video && (state.videoFile = payload.video) 
+        // state.videoFile = payload.video
+        state.videoPlay = payload.val
+        if (payload.val == 'play') {
+            setTimeout(() => {
+                (state.view == 'title' || state.view =='howto') && this.commit('handleView')
+                this.commit('handleVideo', {  val: "stop",  time: 900 })
+            }, payload.time);
         }
     },
     handleStart(state) {
@@ -401,18 +418,25 @@ export const mutations = {
         let windowWidth = window.innerWidth
         let windowHeight = window.innerHeight
         ///SET ALL THE X POSITIONS FOR THE PUZZLE PIECES
-        state.puzzle7['pzle7TrapTallThin'].start.x = Math.floor(state.target.right + windowWidth/3)
-        state.puzzle7['pzle7TrapWideLG'].start.x = Math.floor(state.target.right +  windowWidth/6)
+        state.puzzle4['puzzle4TriMed1'].start.x = Math.floor(state.target.right )
+        state.puzzle4['pzle4Rect'].start.x = Math.floor(state.target.right + windowWidth / 4)
+        state.puzzle4['puzzle4TriLarge'].start.x = Math.floor(state.target.left -  windowWidth/5)
+        state.puzzle4['puzzle4TriMed2'].start.x = Math.floor(state.target.left -  windowWidth/4.5)
+        state.puzzle4['pzle4Trap2'].start.x = Math.floor(state.target.left -  windowWidth/3)
+        state.puzzle4['puzzle4Trap'].start.x = Math.floor(state.target.left +  windowWidth/3)
+        
         state.puzzle7['puzzle7Square'].start.x = Math.floor(state.target.right +  windowWidth/4)
         state.puzzle7['puzzle7TriSmall1'].start.x = Math.floor(state.target.left -  windowWidth/6)
         state.puzzle7['puzzle7TriLarge2'].start.x = Math.floor(state.target.right +  windowWidth/16)
         state.puzzle7['puzzle7TriMed'].start.x = Math.floor(state.target.right +  windowWidth/6)
-        state.puzzle7['pzle7TriTiny'].start.x = Math.floor(state.target.right +  windowWidth/14)
         state.puzzle7['puzzle7Trap'].start.x = Math.floor(state.target.left - windowWidth/4)
+        state.puzzle7['puzzle7TriLarge1'].start.x = Math.floor(state.target.left - windowWidth/16)
+        state.puzzle7['pzle7TrapTallThin'].start.x = Math.floor(state.target.right + windowWidth/3)
+        state.puzzle7['pzle7TrapWideLG'].start.x = Math.floor(state.target.right +  windowWidth/6)
+        state.puzzle7['pzle7TriTiny'].start.x = Math.floor(state.target.right +  windowWidth/14)
         state.puzzle7['pzle7HexMD'].start.x = Math.floor(state.target.right +  windowWidth/16)
         state.puzzle7['pzle7TrapWideMD'].start.x = Math.floor(state.target.right +  windowWidth/7)
         state.puzzle7['pzle7TriMed2'].start.x = Math.floor(state.target.left +  windowWidth/12)
-        state.puzzle7['puzzle7TriLarge1'].start.x = Math.floor(state.target.left - windowWidth/16)
         state.puzzle7['pzle7SquareSM2'].start.x = Math.floor(state.target.right)
         state.puzzle7['pzle7TrapSM'].start.x = Math.floor(state.target.left + windowWidth/16)
         state.puzzle7['pzle7HexSM'].start.x = Math.floor(state.target.left - windowWidth/12)
@@ -423,6 +447,11 @@ export const mutations = {
         state.puzzle7['pzle7Circle'].start.x = Math.floor(state.target.left - windowWidth / 2.5)
         
         ///SET ALL THE Y POSITIONS FOR THE PUZZLE PIECES
+        state.puzzle4['pzle4Rect'].start.y = Math.floor(state.container.bottom - windowHeight/3 )
+        state.puzzle4['puzzle4Trap'].start.y = Math.floor(state.container.top - windowHeight/16)
+        state.puzzle4['puzzle4TriLarge'].start.y = Math.floor(state.container.bottom - windowHeight/2.5)
+        state.puzzle4['pzle4Trap2'].start.y = Math.floor(state.container.top - windowHeight/8)
+        
         state.puzzle7['pzle7TrapTallThin'].start.y = Math.floor(state.container.top - windowHeight/16)
         state.puzzle7['pzle7TrapWideLG'].start.y = Math.floor(state.container.bottom - windowHeight/4)
         state.puzzle7['puzzle7Square'].start.y = Math.floor(state.container.top + windowHeight/4)
@@ -480,17 +509,28 @@ export const mutations = {
         if (state.round == 1) {
             let placed = Object.keys(state.puzzle4).filter(item => { return state.puzzle4[item].placed == true })
             console.log('placed', placed)
-            placed.length == 4 && this.commit('handleView')
+            placed.length == 4 && (this.commit('handleVideo', { val: "play", video: "lightningTrans.mp4", time: 900}), this.commit('handleView'))
         } else {
             let placed = Object.keys(state.puzzle7).filter(item => { return state.puzzle7[item].placed == true })
             console.log('placed', placed)
-            placed.length == 7 && (this.commit('handleEnd', true))
+            placed.length == 7 && (this.commit('handleVideo', { val: "play", video: "superlogo.mp4", time: 7000 }), setTimeout(() => { this.commit('handleEnd', true) }, 500))
         }
     },
+
     resetProgress(state) {
-        Object.keys(state.puzzle7).forEach(piece => {
-            state.puzzle7[piece].placed = false
-        })
+        if (state.round == 0) {
+            Object.keys(state.puzzle7).forEach(piece => {
+                state.puzzle7[piece].placed = false
+            })
+            Object.keys(state.puzzle4).forEach(piece => {
+                state.puzzle4[piece].placed = false
+            })
+        } else {
+            let puzzle = state.round == 1 ? state.puzzle4 : state.puzzle7
+            Object.keys(puzzle).forEach(piece => {
+                puzzle[piece].placed = false
+            })
+        }
     },
     handleRound1Trans(state) {
         state.round1Trans = !state.round1Trans
@@ -521,9 +561,6 @@ export const mutations = {
         state.freeze = val
         setTimeout(() => this.commit('setFreeze', !val), time)
     },
-    handleResponse(state, val) {
-        state.response = val
-    },
     handleEnd(state, val) {
         this.commit('handleSuccess', val)
         state.view = 'outro'
@@ -535,9 +572,11 @@ export const mutations = {
         state.animate = '',
         state.counter = 10,
         state.round = 0,
+        state.round1Trans = true,
         state.characterBank = [],
         state.end = false,
         state.freeze = false,
+        state.success = false,
         state.entry = {
             event_id: 'supercharged',
             display_name: '',
@@ -565,6 +604,13 @@ export const mutations = {
     },
     GA_STARTENDDATAPUSH(state, val) {
         val == 'start' ? window.dataLayer.push(state.gaStart) : window.dataLayer.push(state.gaResult)
+    },
+    preloadVideos(state, val) {
+        let dir = process.env.NODE_ENV === "production" ? '/supercharged/game/video/' : '/video/'
+        // let dir = process.env.NODE_ENV === "production" ? '/vid/spooky/' : '/img/spooky/'
+        let vids = []
+        val.forEach(vid => (vids = [...vids, `${dir}${vid}`]))
+        vids.forEach(path => (new Image().src = path))
     },
 }
 

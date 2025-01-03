@@ -86,7 +86,7 @@ $x-purple: #683eff
 
 @mixin x-font
     font-family: 'XfinityBrownWeb Regular Web', sans-serif
-    font-weight: medium
+    font-weight: 500
 
 @mixin x-font-light
     font-family: 'XfinityBrownWeb Light Web', sans-serif
@@ -132,29 +132,23 @@ $x-purple: #683eff
 
 // button
 button
-    @include x-font-light
-    border: 3px solid
-    // width: 100%
-    padding: .8rem 1rem 0.4rem 1rem
+    @include x-font
+    border: 2px solid #e18eff
+    width: 40%
+    // max-width: 40%
+    color: #f9eaff
+    margin: auto
+    padding: .8rem 2rem 0.4rem 2rem
     border-radius: 10px
     font-size: 1.5rem
     font-weight: 400
     background: $super-primary
+    box-shadow: 0 0 20px #6e6666, 0 0 30px $super-primary, 0 0 40px $super-primary, 0 0 50px $super-primary, 0 0 60px $super-primary, 0 0 50px $super-primary, 0 0 10px $super-primary
     &.sm
         padding: .6rem 1rem 0.4rem 1rem
-
-    // text-transform: uppercase
     &:hover
         background: white
         color: $super-primary
-    &.text-link
-        background: none
-        color: #eaeaea
-        border: none
-        text-decoration: underline
-        &:hover
-            background: transparent
-            color: white
 
 
 // helpers

@@ -47,12 +47,12 @@ export const puzzle1 = {
         },
         organizePieces() {
             let extraPieces = document.querySelectorAll('.puzzlePiece.extra')
-            gsap.to('.extra', { scale: 0, duration: 1, stagger: .05, delay: .05, ease: "back.in", transformOrigin: "center center" })
+            gsap.to('.extra', { scale: 0, duration: .5, stagger: .05, delay: .05, ease: "back.in", transformOrigin: "center center" })
             let targetBox = document.querySelector('.targetBox').getBoundingClientRect()
             setTimeout(() => {
                 let pieces = document.querySelectorAll('.real')
                 pieces.forEach((piece, index) => {
-                    let xPos = 100 + (index * 250)
+                    let xPos = 200 + (index * 250)
                     gsap.to(piece, { x: xPos, y: this.target.top/2,  delay: .05, duration: 1, ease: "back.out", transformOrigin: "center center" })
                 })
             }, 2000);

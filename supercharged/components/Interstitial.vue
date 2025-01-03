@@ -10,7 +10,7 @@
         section
             p(v-html="data.copy")
         footer
-            button.primary.sm(@click='handleView') {{data.button}}
+            button.primary(@click='handleView') {{data.button}}
 </template>
 
 <script>
@@ -26,9 +26,14 @@ export default {
   methods: {
     handleView() {
       if (this.freeze !== true) {
+        this.$store.commit("handleVideo", {
+          val: "play",
+          video: "lightningTrans2.mp4",
+          time: 900,
+        });
         setTimeout(() => {
           this.$store.commit("handleAnimate", "interOut");
-        }, 100);
+        }, 200);
       }
       this.$store.commit("handleFreeze", { val: true, time: 1000 });
     },
@@ -39,11 +44,12 @@ export default {
 <style lang="sass" scoped>
 .interstitial-module
     @include flex-center-fill
-    justify-content: center
+    justify-content: flex-start
     max-width: 1200px
     flex-flow: column
     color: white
     z-index: 200
+    transform: translateY(23vh)
     #success, #interstitial
         display: flex
         flex-flow: column
@@ -55,14 +61,8 @@ export default {
             flex-flow: column
             justify-content: center
         header
-            h1
-                @mixin x-font
-                font-size: 4rem
-                line-height: 3.5rem
-                margin-bottom: 1rem
-                transition: all 1s
             h2
-                font-size: 2rem
+                font-size: 2.5rem
                 font-weight: 400
                 transition: all 1s
                 margin-bottom: 1rem
@@ -71,36 +71,44 @@ export default {
                     font-size: 6rem
                 h2
                     font-size: 1.5rem
+        footer
+            width: 100%
+            button
+                margin-top: 6vh
+                // margin: auto
+                // color: white
+                // border: 1.5px solid
+                // border-radius: 10px
+                // font-size: 1.5rem
+                // font-weight: 400
+                // width: 70%
+                // &:hover
+                //     background: white
+                //     color: $super-primary
+    #success
+        header
+            margin-top: 15vh
+            font-weight: 400
+            transition: all 1s
+            margin-bottom: 1rem
+            text-shadow: 0 0 20px #fff, 0 0 10px #9C27B0, 0 0 40px #5A23B9, 0 0 20px #FF8F00, 0 0 50px #5A23B9, 0 0 60px #5A23B9, 0 0 30px #dd4af6
+            h1
+                font-size: 6rem
+                letter-spacing: -3px
+
+    #intersitial
+        header
+            margin-top: initial
         section
+            align-items: center
             h3
                 font-size: 2.25rem
             p
                 font-size: 1.5rem
                 text-align: center
-            ul
-                max-width: 600px
-                list-style: disc
-                font-size: 1.35rem
-                line-height: 2rem
-                margin-bottom: 1.5rem
-                margin-left: 1rem
-        footer
-            width: 40%
-            button
-                margin: auto
-                color: white
-                border: 1.5px solid
-                border-radius: 10px
-                font-size: 1.5rem
-                font-weight: 400
-                margin-top: 4vh
-                width: 70%
-                &:hover
-                    background: white
-                    color: lightgreen
+
 @media (max-height: 700px) and (orientation: landscape)
     .interstitial-module
-        scale: 0.9
         header
             width: 115%
         section
@@ -111,7 +119,6 @@ export default {
                 max-width: 100%
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .interstitial-module
-        scale: 1
         justify-content: flex-start
         padding: 2rem 0.5rem 0 1rem
         header
@@ -131,8 +138,6 @@ export default {
             flex-flow: row
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
     .interstitial-module
-        scale: 1
-        margin-left: -5%
         header
             width: 100%
         section

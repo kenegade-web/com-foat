@@ -12,8 +12,8 @@
         p.mx-auto(v-html="data.copy")
         p.mx-auto(v-html="data.copy2")
     footer
-        button.primary.sm(v-if="success" @click='handleRestart') {{data.buttonSuccess}}
-        button.primary.sm(v-else @click='handleRestart') {{data.buttonFail}}
+        button.primary(v-if="success" @click='handleRestart') {{data.buttonSuccess}}
+        button.primary(v-else @click='handleRestart') {{data.buttonFail}}
 </template>
 
 <script>
@@ -86,8 +86,8 @@ export default {
             font-weight: 400
             // margin-top: 35vh
             &:hover
-              background: white
-              color: $now-lightgreen
+                background: white
+                color: $super-primary
 
 @media (max-height: 700px) and (orientation: landscape)
     .outro-module

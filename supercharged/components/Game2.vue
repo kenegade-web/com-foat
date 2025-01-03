@@ -4,7 +4,7 @@ include ../assets/pug/seven
     header.flex-col
         .timer
             span(v-html='`TIME ${timer}`')
-        button(@click='handleAI') Activate AI
+        button(@click='activateAI', v-if="this.showButton") ACTIVATE AI
     section#puzzleContainer
         +svg-puzzle7Trap
         +svg-puzzle7SquareMed
@@ -52,6 +52,7 @@ export default {
   data() {
     return {
       selectedElement: false,
+      showButton: true,
     };
   },
   watch: {
@@ -63,10 +64,6 @@ export default {
     },
   },
   methods: {
-    modalClick() {
-      this.$store.commit("handleAnimate", "modalClick");
-      // this.$store.commit("handleAI");
-    },
     setBoxes() {
       let targetBox = document.querySelector(".targetBox");
       let targetBoxPosition = targetBox.getBoundingClientRect();
@@ -87,8 +84,16 @@ export default {
 
       return str_pad_left(minutes, "0", 2) + ":" + str_pad_left(seconds, "0", 2);
     },
-    handleAI() {
+    activateAI() {
+      this.$store.commit("handleVideo", {
+        val: "play",
+        video: "lightningTrans.mp4",
+        time: 900,
+      });
       this.$store.commit("handleAI");
+      setTimeout(() => {
+        this.showButton = false;
+      }, 200);
     },
   },
 };
@@ -132,9 +137,20 @@ export default {
           h2
              font-size: 1.5rem
         .timer
-            font-size: 1.5rem
-            margin-top: 1rem
-            margin-right: 2rem
+          @include x-font-light
+          position: absolute
+          width: 180px
+          text-align: center
+          font-size: 1.5rem
+          margin-top: .5rem
+          margin-right: 1rem
+          right: 0
+          top: 0
+          background: #673ab74d
+          padding: 7px 10px 0
+          border-radius: 10px 0px
+          border: 2px solid #e18eff
+          box-shadow: 0 0 20px #fff, 0 0 30px #5A23B9, 0 0 20px #5A23B9, 0 0 10px #5A23B9, 0 0 5px #5A23B9, 0 0 20px #5A23B9, 0 0 10px #5A23B9
     section
         #puzzleMap
             position: absolute
@@ -197,7 +213,6 @@ export default {
 
 @media (max-height: 700px) and (orientation: landscape)
     .game-module
-        scale: 0.9
         header
             width: 115%
         section
@@ -243,8 +258,6 @@ export default {
             flex-flow: row
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
     .game-module
-        scale: 1
-        margin-left: -5%
         header
             width: 100%
         section

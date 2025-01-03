@@ -3,29 +3,29 @@ game:
 intro:
   subheader: Simplify Your World to Focus on What Matters
   copy: You work in a world of relationships. The stronger these bonds, the more effective you can be. You strengthen relationships with our customers every day when you instill confidence, show appreciation, and build genuine connections. That commitment is the reason AI-Powered Interactions is so powerful.  It helps you succeed more often by making your interactions more personal, more accurate and more rewarding.<br><br>Still unclear what that means? No problem. This short activity should help.
-  button: Let's go
+  button: LET'S GO
 howTo:
   header: "AI-Powered Interactions: Your Ally for Success"
   subheader: Solve the Puzzle
-  copy: "Click and drag the outer shapes into the square playing board. You’ll have one minute (exact time to be determined by testing) to place the right pieces in the correct configuration so that the entire board is covered with no gaps and no overlapping pieces.<br><br>Hint: Not all the pieces are part of the final solution."
-  button: Ready
+  copy: "Click and drag the shapes into the square playing board. You’ll have :20 to place the right pieces in the correct configuration so that the entire board is covered with no gaps and no overlapping pieces.<br><em>Hint: Not all the pieces are part of the final solution.</em>"
+  button: READY
 round1:
   header: Feeling Overwhelmed?
   copy: No doubt! With that many pieces to search through, this could take a while. What you need is a way to focus on the best pieces for this specific puzzle and ignore the ones that are getting in your way.
   copy2: That’s where AI-Powered Interactions can help! It sifts through hundreds of datapoints simultaneously to create a short list of laser focused offers.  With customer-tailored offers helping to guide the conversation, you’ll have positive outcomes more often. Let’s try the puzzle again with the power of AI.
   headerAlt: That’s better!<br>Now give it a shot!
-  button: Activate the AI
+  button: ACTIVATE THE AI
 transition:
   successHeader: Great Work
   successSubHeader: You solved the puzzle!
-  header: AI Removed the Guesswork
-  copy: See how much simpler that was? The power of AI helped, but you still had to bring it home. <br><br>That was just a warm-up. Let’s see how you do with a more challenging puzzle. As you work, try to imagine that the game pieces are offers. You’re trying to find the right combination to satisfy the customer, based on your conversation about their needs. The power of AI helps by focusing on what they’re most likely to respond to favorably.
-  button: Final Puzzle
+  header: AI Removes the Guesswork
+  copy: The power of AI can help, but you still have to bring it home. <br><br>That was just a warm-up. Let’s see how you do with a more challenging puzzle. As you work, try to imagine that the game pieces are offers. You’re trying to find the right combination to satisfy the customer, based on your conversation about their needs. The power of AI helps by focusing on what they’re most likely to respond to favorably.
+  button: FINAL PUZZLE
 results:
   successHeader: You Did It!
   failHeader: This Puzzle Can be Tricky
   successSubHeader: The AI Helps You, but it Can’t Replace You
   copy: Was that one tougher? Notice that the power of AI made your job much simpler, but it was still up to you to make the final decisions. 
-  copy2: Remember! We rely on you to build meaningful customer relationships that stand the test of time. With AI-Powered Interactions in your corner, you’ll have more time to do just that.<br><br>Thanks for playing!
+  copy2: Remember! <strong>We rely on you to build meaningful customer relationships that stand the test of time.</strong> With AI-Powered Interactions in your corner, you’ll have more time to do just that.<br><br><strong>Thanks for playing!</strong>
   buttonSuccess: PLAY AGAIN
   buttonFail: TRY AGAIN

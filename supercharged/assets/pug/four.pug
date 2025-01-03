@@ -1,38 +1,27 @@
-mixin svg-4boxPieces()
-  svg(id="puzzleContainer4" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="100 0 670.7 377.3")
-    <g>
-      <polygon id="puzzle4TriLarge" class="puzzlePiece real" points="416.6 245.2 273.3 245.2 273.3 101.9 416.6 245.2" style="fill: rebeccapurple;"/>
-      <polygon id="puzzle4TriMed1" data-name="puzzleTriMed" class="puzzlePiece real" points="345 101.9 416.6 101.9 416.6 173.5 345 101.9" style="fill:pink"/>
-      <polygon id="puzzle4Trap" class="puzzlePiece real" points="416.6 173.6 344.8 101.9 272.5 101.9 345 173.6 416.6 173.6" style="fill:mediumpurple;"/>
-      <polygon id="puzzle4TriMed2" data-name="puzzleTriMed real" class="puzzlePiece" points="345 173.5 416.6 173.5 416.6 245.2 345 173.5" style="fill: gray"/>
-      <polygon id="pzle4TriLarge2" class="puzzlePiece extra"  points="200 254.5 98.6 153.2 199.9 51.9 200 254.5" style="fill: green"/>
-      <polygon id="pzle4Trap2" class="puzzlePiece extra"  points="319.4 347.3 391.9 275.6 319.6 275.6 247.8 347.3 319.4 347.3" style="fill: brown"/>
-      <polygon id="pzle4TriMed3" class="puzzlePiece extra"  points="502.6 254.5 502.6 326.2 431 326.2 502.6 254.5" style="fill: tan"/>
-      <path id="pzle4Rect" class="puzzlePiece extra"  d="M134.6,333.4H62.6v-104.1h72.1v104.1Z" style="fill: orange"/>
-    </g>
 mixin svg-puzzle4TriLarge()
   svg.puzzlePiece.real(id="puzzle4TriLarge" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 143.3 143.3")&attributes(attributes)
-    <g id="Layer_2-2"><polygon points="143.3 143.3 0 143.3 0 0 143.3 143.3" style="fill: rebeccapurple;"/></g>
+    <g><polygon points="143.3 143.3 0 143.3 0 0 143.3 143.3" style="stroke: #fff; fill: #5A23B9"/></g>
+    
 mixin svg-puzzle4TriLarge2()
   svg.puzzlePiece.extra(id="pzle4TriLarge2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 101.33 202.66")&attributes(attributes)
-    <g id="Layer_2-2"><polygon points="101.33 202.66 0 101.33 101.33 0 101.33 202.66" style="fill: #b662a7;"/></g>
+    <g><polygon points="101.33 202.66 0 101.33 101.33 0 101.33 202.66" style="stroke: #fff; fill: #7b4eca"/></g>
 mixin svg-puzzle4TriMed1()
   svg.puzzlePiece.half.real(id="puzzle4TriMed1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 71.6 71.6")&attributes(attributes)
-    <g id="Layer_2-2"><polygon points="0 0 71.6 0 71.6 71.6 0 0" style="fill: tan;"/></g>
+    <g><polygon points="0 0 71.6 0 71.6 71.6 0 0" style="stroke: #fff; fill: #ceced1;"/></g>
 mixin svg-puzzle4TriMed2()
   svg.puzzlePiece.half.real(id="puzzle4TriMed2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 71.6 71.6")&attributes(attributes)
-    <g id="Layer_2-2"><polygon points="0 0 71.6 0 71.6 71.6 0 0" style="fill:#d16caa;"/></g>
+    <g><polygon points="0 0 71.6 0 71.6 71.6 0 0" style="stroke: #fff; fill: #a986e5;"/></g>
 mixin svg-puzzle4Rect()
   svg.puzzlePiece.half.extra(id="pzle4Rect" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72.05 84.05")&attributes(attributes)
-    <g id="Layer_2-2"><path id="pect" d="M72.05,84.05H0V0h52.05v84.05Z" style="fill:#b6a36f;"/></g>
+    <g><path id="pect" d="M72.05,84.05H0V0h52.05v84.05Z" style="fill: #fff;"/></g>
 mixin svg-puzzle4Trap()
   svg.puzzlePiece.real(id="puzzle4Trap" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144.1 71.7")&attributes(attributes)
-    <g id="Layer_2-2"><polygon id="puzzle4Trap" points="144.1 71.7 72.3 0 0 0 72.5 71.7 144.1 71.7" style="fill:#7654a3;"/></g>
+    <g><polygon id="puzzle4Trap" points="144.1 71.7 72.3 0 0 0 72.5 71.7 144.1 71.7" style="stroke: #fff; fill: #8b8c97;"/></g>
 mixin svg-puzzle4Trap2()
-  svg.puzzlePiece.extra(id="pzle4Trap2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144.1 71.7")&attributes(attributes)
-    <g id="Layer_2-2"><polygon id="pzle4Trap2" points="71.6 71.7 144.1 0 71.8 0 0 71.7 71.6 71.7" style="fill:#50aa6a;"/></g>
+  svg.puzzlePiece.half.extra(id="pzle4Trap2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144.1 71.7")&attributes(attributes)
+    <g><polygon id="pzle4Trap2" points="71.6 71.7 144.1 0 71.8 0 0 71.7 71.6 71.7" style="stroke: #fff; fill: #2b2b2b;"/></g>
 mixin svg-puzzle4TriMed3()
   svg.puzzlePiece.half.extra(id="pzle4TriMed3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 71.6 71.7")&attributes(attributes)
-    <g id="Layer_2-2"><polygon id="pzle4TriMed3" points="71.6 0 71.6 71.7 0 71.7 71.6 0" style="fill:#b6a36f;"/></g>
+    <g><polygon id="pzle4TriMed3" points="71.6 0 71.6 71.7 0 71.7 71.6 0" style="stroke: #fff; fill: #fff;"/></g>
 
               

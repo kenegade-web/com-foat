@@ -7,7 +7,7 @@ include ../assets/pug/four
             h1(v-html="gameData.header")
             p.mb-4(v-html="gameData.copy")
             p.mb-8(v-html="gameData.copy2")
-            button(@click='modalClick') Activate AI
+            button(@click='modalClick') ACTIVATE AI
         .modal-content(v-else)
             h2(v-html="gameData.headerAlt")
             //- p.mb-4(v-html="gameData.copy")
@@ -62,6 +62,12 @@ export default {
   },
   methods: {
     modalClick() {
+      this.$store.commit("handleVideo", {
+        val: "play",
+        video: "lightningTrans.mp4",
+        time: 900,
+      });
+
       this.$store.commit("handleAnimate", "modalClick");
       // this.$store.commit("handleAI");
     },
@@ -125,9 +131,20 @@ export default {
           h2
              font-size: 1.5rem
         .timer
+          @include x-font-light
+          width: 220px
+          text-align: center
+          position: absolute
           font-size: 1.5rem
-          margin-top: 1rem
-          margin-right: 2rem
+          margin-top: .5rem
+          margin-right: 1rem
+          right: 0
+          top: 0
+          background: #673ab74d
+          padding: 7px 10px 0
+          border-radius: 10px 0px
+          border: 2px solid #e18eff
+          box-shadow: 0 0 20px #fff, 0 0 30px #5A23B9, 0 0 20px #5A23B9, 0 0 10px #5A23B9, 0 0 5px #5A23B9, 0 0 20px #5A23B9, 0 0 10px #5A23B9
     section
         #puzzleMap
             position: absolute
@@ -144,13 +161,13 @@ export default {
         .puzzle
             z-index: 2
         .puzzlePiece
-            width: 21.75vw
-            max-height: 21.75vw
+            width: 19.35vw
+            max-height: 19.35vw
             // aspect-ratio: 1 / 1
             pointer-events: none
             position: absolute
             &.half
-                width: 10.875vw
+                width: 9.75vw
             polygon
               pointer-events: fill
             path
@@ -160,20 +177,11 @@ export default {
         p
             font-size: 1.5rem
             text-align: center
-        ul
-            max-width: 600px
-            list-style: disc
-            font-size: 1.35rem
-            line-height: 2rem
-            margin-bottom: 1.5rem
-            margin-left: 1rem
-            li
-              margin-bottom: 1.15rem
     .modal
       @include full-center
       z-index: 2000
       top: 0
-      background: radial-gradient(#5126cca1, rgba(0, 0, 0, 0) 60%)
+      background: radial-gradient(#1a035dde 25%, rgba(0, 0, 0, 0) 70%)
       backdrop-filter: blur(3px)
       .modal-content
         width: 50vw
@@ -183,7 +191,7 @@ export default {
 
 @media (max-height: 700px) and (orientation: landscape)
     .game-module
-        scale: 0.9
+        // scale: 0.9
         header
             width: 115%
         section
@@ -192,6 +200,9 @@ export default {
                 max-width: 90%
             ul
                 max-width: 100%
+        .modal
+          .modal-content
+            width: 70vw
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .game-module
         scale: 1
@@ -213,8 +224,6 @@ export default {
             flex-flow: row
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
     .game-module
-        scale: 1
-        margin-left: -5%
         header
             width: 100%
         section

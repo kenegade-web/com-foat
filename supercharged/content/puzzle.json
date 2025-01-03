@@ -1,1 +1,1 @@
-this.$store.commit("handleTarget", targetBoxPosition);
+// this.$store.commit("handleTarget", targetBoxPosition);

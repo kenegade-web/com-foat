@@ -22,6 +22,26 @@ export const animations = {
         ...mapState(['question', 'correct', 'incorrect', 'end','round1Trans']),
     },
     methods: {
+        titleIn() {
+            gsap.set(['.title-graphic'], { scale: 0 , opacity: 0, rotation: -30, transformOrigin: "center center" })
+            gsap.set(['button.primary'], { opacity: 0  })
+            const tl = gsap.timeline()
+            tl
+                .to('.title-graphic', { scale: 1, rotation: 0, delay: .5, opacity: 1, duration: 1.1, ease: "back.out" })
+                .to('button.primary', { opacity: 1, duration: 1.1 },"<2")
+                .then(() => {
+                // this.$store.commit('handleView')
+            })               
+        },
+        introIn() {
+            gsap.set(['#intro header', '#intro section'], { scale: .75 , opacity: 0 })
+            gsap.set(['#intro footer'], { opacity: 0 })
+            const tl = gsap.timeline()
+            tl
+                .to(['#intro header', '#intro section'], {  scale: 1, opacity: 1.5, duration: 1.1, ease: "strong.inOut" })
+                .to(['#intro footer'], { delay: 1.5, opacity: 1.5, duration: 1.1 })
+                           
+        },
         introTrans() {
             const tl = gsap.timeline()
             tl
@@ -74,7 +94,7 @@ export const animations = {
                     this.$store.commit('handleView')
                 })
         },
-       modalIn() {
+        modalIn() {
             const tl = gsap.timeline()
              tl
                .to('.modal', { scale: 1, duration: 1.1, ease: "back.out" })
@@ -84,16 +104,18 @@ export const animations = {
         },
         modalTrans() {
             if (this.round1Trans) {
+                setTimeout(() => {
+                        this.$store.commit('handleAI')
+                    }, 900);
                 const tl = gsap.timeline()
                 tl
                 .to('.modal', { opacity: 0, duration: 1.1, ease: "back.out" })
                 .then(() => {
-                    this.$store.commit('handleAI')
                     this.$store.commit('handleRound1Trans')
                     this.$store.commit('resetCounter', 30)
                     setTimeout(() => {
                         this.modalTrans()
-                    }, 4000);
+                    }, 3000);
                 })               
             } else {
                 const tl = gsap.timeline()

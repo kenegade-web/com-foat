@@ -37,7 +37,7 @@ export default {
         align-items: center
         .targetBox
             aspect-ratio: 1 / 1
-            height: 21.75vw
+            height: 19.75vw
             // height: 230px
             border: 4px solid white
             z-index: 10
@@ -50,11 +50,15 @@ export default {
         background: radial-gradient(ellipse at center, rgba(27, 39, 53, 0.9) 20%, rgba(9, 10, 15, 0.062745098) 100%)
         z-index: 10
     .bg-back
-        background: radial-gradient(ellipse at center, #1b2735 0%, #090a0f 100%)
+        background-color: radial-gradient(ellipse at center, #000 0%, darken($super-primary, 20%) 100%)
+        background: url(/superbg.jpg) repeat
 @media (max-height: 700px) and (orientation: landscape)
     .background-module
         .targetBg
             .targetBox
                 &.round2
                     height: 14vw
+        .bg-forward
+            background-color: radial-gradient(ellipse at center, rgba(27, 39, 53, 0.9) 45%, rgba(9, 10, 15, 0.252745) 100%)
+            z-index: 10
 </style>

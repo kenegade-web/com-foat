@@ -1,8 +1,10 @@
 <template lang="pug">
 .main-screen
-    header(:class="{'small': this.view !== 'intro'}")
+    header(v-if="this.view !== 'title'" :class="{'small': this.view !== 'intro'}")
         h1(v-html="data.header")
     section
+        Video(:key='videoFile')
+        TitleComp(v-if='view === "title"')
         Intro(v-if='view === "intro"')
         HowTo(v-if='view === "howto"')
         Interstitial(v-if='view === "interstitial"')
@@ -21,13 +23,25 @@ export default {
   mixins: [animations],
   computed: {
     ...mapGetters({ data: "gameData" }),
-    ...mapState(["view", "character", "animate", "freeze", "round", "reduceAnimations"]),
+    ...mapState([
+      "view",
+      "character",
+      "animate",
+      "freeze",
+      "round",
+      "reduceAnimations",
+      "videoFile",
+    ]),
   },
   mounted() {
     // this.$store.commit("setCharacters");
     window.gsap = gsap;
     this.$nextTick(() => {
-      this.charactersSet = true;
+      this.$store.commit("preloadVideos", [
+        "lightningTrans.mp4",
+        "lightningTrans2.mp4",
+        "superlogo.mp4",
+      ]);
     });
   },
   data() {
@@ -55,9 +69,14 @@ export default {
       }
     },
     animate(val) {
-      if (val === "questionTransIn") {
+      if (val === "titleIn") {
         this.$nextTick(() => {
-          this.questionTransIn();
+          this.titleIn();
+        });
+      }
+      if (val === "introIn") {
+        this.$nextTick(() => {
+          this.introIn();
         });
       }
       if (val === "introTrans") {
@@ -130,13 +149,17 @@ export default {
         transition: all 1s
         margin-top: 5vh
         z-index: 1
-        h1
-            @mixin x-font
-            text-align: center
-            font-size: 4rem
+        h1, span
+            @include x-font-bold
+            // font-size: clamp(1rem, 10vw, 10rem)
             line-height: 3.5rem
             margin-bottom: 1rem
             transition: all 1s
+            letter-spacing: -4px
+            margin-bottom: 10vh
+            text-shadow: 0 0 20px #fff, 0 0 30px $super-primary, 0 0 40px $super-primary, 0 0 50px $super-primary, 0 0 60px $super-primary, 0 0 70px $super-primary, 0 0 80px $super-primary
+        span
+            position: absolute
         h2
             font-size: 2rem
             font-weight: 400
@@ -146,6 +169,7 @@ export default {
           h1
             font-size: 2.8rem
             line-height: 1
+            letter-spacing: -3px
     section
         @include flex-center-absolute
         flex-direction: column
@@ -168,6 +192,11 @@ export default {
     footer
         min-height: 50px
 
+@media (max-height: 700px) and (orientation: landscape)
+    .main-screen
+      header
+          h1
+            font-size: 3rem
 
 // @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
 //     .main-screen
@@ -186,17 +215,6 @@ export default {
 //                 height: 60vh
 //                 left: 0
 //                 top: 0vh
-// @media (max-height: 700px) and (orientation: landscape)
-//     .main-screen
-//             height: 100%
-//             overflow-y: visible
-//             section
-//                 &.right
-//                     width: 50%
-//                     left: 50%
-//                 &.left
-//                     width: 60%
-//                     left: 0
 // @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
 //     .main-screen
 //         height: 100.25%
