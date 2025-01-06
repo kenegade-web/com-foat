@@ -151,6 +151,7 @@ export default {
         z-index: 1
         h1, span
             @include x-font-bold
+            @apply text-center
             // font-size: clamp(1rem, 10vw, 10rem)
             line-height: 3.5rem
             margin-bottom: 1rem

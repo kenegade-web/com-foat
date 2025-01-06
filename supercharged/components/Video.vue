@@ -1,7 +1,7 @@
 <template lang="pug">
 .video-module
     video.videoOverlay(muted playsinline width="100%" height="100%" id="video" autoplay :class="{show: videoPlay === 'play'}")
-        source(:src="`@/static/video/${videoFile}`" :key='videoFile' type="video/mp4")
+        source(:src="`${this.videoDir}${videoFile}`" :key='videoFile' type="video/mp4")
 </template>
 
 <script>
@@ -12,6 +12,11 @@ export default {
   },
   computed: {
     ...mapState(["videoPlay", "view", "videoFile"]),
+    videoDir() {
+      let dir =
+        process.env.NODE_ENV === "production" ? "supercharged/game/video/" : "video/";
+      return dir;
+    },
   },
   watch: {
     videoPlay(newVal) {
