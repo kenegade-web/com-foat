@@ -13,8 +13,7 @@ export default {
   computed: {
     ...mapState(["videoPlay", "view", "videoFile"]),
     videoDir() {
-      let dir =
-        process.env.NODE_ENV === "production" ? "supercharged/game/video/" : "video/";
+      let dir = process.env.NODE_ENV === "production" ? "video/" : "video/";
       return dir;
     },
   },
