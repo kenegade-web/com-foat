@@ -26,15 +26,11 @@ export default {
   methods: {
     startGame() {
       this.$store.commit("handleAnimate", "titleIn");
-      //   this.$store.dispatch("audio/handleAudio", {
-      //     mode: "play",
-      //     audioId: "grow2",
-      //   });
       this.$nextTick(() => {
         setTimeout(() => {
           this.$store.dispatch("audio/handleAudio", {
             mode: "play",
-            audioId: "super_music",
+            audioId: "super_ambiant",
           });
         }, 2000);
         this.$store.dispatch("audio/handleAudio", {

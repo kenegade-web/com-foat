@@ -62,11 +62,6 @@ export default {
     view(val) {
       if (val === "trans") {
         this.trans = true;
-        // this.$nextTick(() => {
-        //     setTimeout(() => {
-        //         this.$store.commit('handleTimer')
-        //     }, 500);
-        // })
       } else {
         this.trans = false;
       }
@@ -216,24 +211,6 @@ export default {
           margin-top: 2vh
           margin-left: auto
 
-
-// @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
-//     .main-screen
-//         height: 100.25%
-//         width: 100.25%
-//         flex-flow: row
-//         overflow-y: visible
-//         section
-//             &.right
-//                 width: 100%
-//                 height: 55vh
-//                 left: 0
-//                 top: 40vh
-//             &.left
-//                 width: 100%
-//                 height: 60vh
-//                 left: 0
-//                 top: 0vh
 @media only screen and (min-device-width: 320px) and (max-width: 1350px)
     .main-screen
         header
@@ -250,13 +227,4 @@ export default {
             margin-left: auto
             h1
               margin-bottom: 2vh
-//     .main-screen
-//         height: 100.25%
-//         section
-//             &.right
-//                 width: 50%
-//                 left: 50%
-//             &.left
-//                 width: 60%
-//                 left: 0
 </style>

@@ -584,7 +584,7 @@ export const mutations = {
     },
     handleEnd(state, val) {
         this.commit('handleSuccess', val)
-         this.dispatch("audio/handleAudio", { mode: "stop", audioId: "super_music" })
+        this.dispatch("audio/handleAudio", { mode: "stop", audioId: "super_ambiant" })
         state.view = 'outro'
         state.counter = 0
     },

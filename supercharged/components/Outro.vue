@@ -12,8 +12,7 @@
         p.mx-auto(v-html="data.copy")
         p.mx-auto(v-html="data.copy2")
     footer
-        button.primary(v-if="success" @click='handleRestart') {{data.buttonSuccess}}
-        button.primary(v-else @click='handleRestart') {{data.buttonFail}}
+        button.primary(v-if="!success" @click='handleRestart') {{data.buttonFail}}
 </template>
 
 <script>
@@ -23,8 +22,13 @@ export default {
   mounted() {
     this.$store.commit("handleAnimate", "outroIn");
     this.$store.commit("showActivateButton", false);
-    this.success &&
-      this.$store.dispatch("audio/handleAudio", { mode: "play", audioId: "endshine" });
+        if (this.success) {
+            this.$store.dispatch("audio/handleAudio", { mode: "play", audioId: "endshine" });
+        } 
+        setTimeout(() => {
+          this.$store.dispatch("audio/handleAudio", { mode: "stop", audioId: "super_ambiant" });
+        }, 2000);
+      
   },
   methods: {
     handleRestart() {
