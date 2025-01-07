@@ -1,5 +1,4 @@
 <template lang="pug">
-include ../assets/pug/seven
 include ../assets/pug/four
 .game-module#game
     .modal
@@ -10,9 +9,6 @@ include ../assets/pug/four
             button(@click='modalClick') ACTIVATE AI
         .modal-content(v-else)
             h2(v-html="gameData.headerAlt")
-            //- p.mb-4(v-html="gameData.copy")
-            //- p.mb-8(v-html="gameData.copy2")
-            //- button(@click='modalClick') Activate AI
     header
         .timer
             span(v-html='`TIME LEFT ${timer}`' v-if='this.showTimer')
@@ -47,6 +43,10 @@ export default {
       window.addEventListener("resize", this.setBoxes);
       window.addEventListener("resize", this.placePieces);
     });
+  },
+  destroyed() {
+    window.removeEventListener("resize", this.setBoxes);
+    window.removeEventListener("resize", this.placePieces);
   },
   data() {
     return {

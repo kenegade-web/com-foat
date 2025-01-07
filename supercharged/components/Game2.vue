@@ -50,6 +50,10 @@ export default {
       window.addEventListener("resize", this.placePieces);
     });
   },
+  destroyed() {
+    window.removeEventListener("resize", this.setBoxes);
+    window.removeEventListener("resize", this.placePieces);
+  },
   data() {
     return {
       selectedElement: false,

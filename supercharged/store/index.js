@@ -587,7 +587,7 @@ export const mutations = {
     },
     handleRestart(state) {
         state.view = 'game',
-        state.pause = false,
+        state.pause = true,
         state.animate = '',
         state.counter = 0,
         state.round = 2,

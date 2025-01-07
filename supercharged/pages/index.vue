@@ -42,6 +42,7 @@ export default {
       this.$store.commit("preloadVideos", [
         "lightningTrans.mp4",
         "lightningTrans2.mp4",
+        "lightningTrans3.mp4",
         "superlogo.mp4",
       ]);
     });
@@ -246,6 +247,8 @@ export default {
           header
             margin-top: 2vh
             margin-left: auto
+            h1
+              margin-bottom: 2vh
 //     .main-screen
 //         height: 100.25%
 //         section
