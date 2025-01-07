@@ -1,5 +1,6 @@
 <template lang="pug">
 .main-screen(:class="this.view")
+    PhoneRotationMessage
     header(v-if="this.view !== 'title' && !showActivateButton" :class="{'small': this.view !== 'intro', 'game' : this.view === 'game'}")
         h1(v-html="data.header")
     section
