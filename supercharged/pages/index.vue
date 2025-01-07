@@ -243,7 +243,8 @@ export default {
               h1
                 font-size: 3vw
                 letter-spacing: initial
-        &.outro
+        &.outro,
+        &.interstitial
           header
             margin-top: 2vh
             margin-left: auto
