@@ -530,8 +530,10 @@ export const mutations = {
             console.log('placed', placed)
             if (placed.length == 7) {
                 this.commit('handleVideo', { val: "play", video: "superlogo.mp4", time: 7000 })
-                setTimeout(() => { this.commit('handleEnd', true), this.dispatch("audio/handleAudio", { mode: "stop", audioId: "super_music" }) }, 6000)
                 this.dispatch("audio/handleAudio", { mode: "play", audioId: "superending" })
+                setTimeout(() => {
+                    this.commit('handleEnd', true)
+                }, 6000)
             }
         }
     },
@@ -582,6 +584,7 @@ export const mutations = {
     },
     handleEnd(state, val) {
         this.commit('handleSuccess', val)
+         this.dispatch("audio/handleAudio", { mode: "stop", audioId: "super_music" })
         state.view = 'outro'
         state.counter = 0
     },
