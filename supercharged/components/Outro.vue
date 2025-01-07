@@ -22,6 +22,9 @@ export default {
   computed: { ...mapGetters({ data: "outroData" }), ...mapState(["view", "success"]) },
   mounted() {
     this.$store.commit("handleAnimate", "outroIn");
+    this.$store.commit("showActivateButton", false);
+    this.success &&
+      this.$store.dispatch("audio/handleAudio", { mode: "play", audioId: "endshine" });
   },
   methods: {
     handleRestart() {
@@ -43,14 +46,10 @@ export default {
         display: flex
         flex-flow: column
         justify-content: center
-        // justify-content: flex-start
-        // text-align: left
         width: 100%
-
     header
         transition: all 1s
         margin: 20vh auto 0
-        // margin: auto
         h1
             @mixin x-font
             // font-size: 3rem
@@ -65,8 +64,6 @@ export default {
     section
         h2
             font-size: 1.75rem
-            // font-weight: 600
-            // margin-bottom: -1rem
             transition: all 1s
         h3
           font-size: 2.25rem
@@ -91,7 +88,6 @@ export default {
 
 @media (max-height: 700px) and (orientation: landscape)
     .outro-module
-        scale: 0.9
         header
             width: 100%
         section
@@ -121,37 +117,6 @@ export default {
             justify-content: center
             display: flex
             flex-flow: row
-        .character-art
-            margin-left: -15%
-            svg
-                width: auto
-                height: 45vh
-                position: absolute
-                top: 0
-                &#stan
-                    left: 8cqw
-                &#rachel
-                    top: 8vh
-                    left: 17cqw
-                &#john
-                    left: 18cqw
-                &#jill
-                    left: 55cqw
-                &#kirk
-                    left: 35cqw
-                    transform: scale(1.02)
-                &#shareen
-                    top: 1vh
-                    left: 64cqw
-                &#jeff
-                    left: 66cqw
-                &#rhonda
-                    display: none
-                &#lisa
-                    left: -7cqw
-                &#joe
-                    top: 2vh
-                    left: -14cqw
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
     .outro-module
         scale: 1
@@ -166,7 +131,6 @@ export default {
                 max-width: 100%
 @media only screen and (min-device-width: 1919px) and (min-device-height: 1079px) and (orientation: portrait)
     .outro-module
-        scale: 1.1
         margin-top: 1vh
         header
             width: 100%
@@ -179,7 +143,6 @@ export default {
 
 @media only screen and (min-device-width: 1919px) and (min-device-height: 1079px) and (orientation: portrait)
     .outro-module
-        scale: 1.1
         margin-top: 1vh
         header
             width: 100%

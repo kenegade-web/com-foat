@@ -9,7 +9,7 @@
             img(src="@/static/svg/howto3.svg")
         p(v-html="data.copy")
     footer
-        button.primary.sm(@click='handleStart') {{data.button}}
+        button.primary(@click='handleStart') {{data.button}}
 </template>
 
 <script>
@@ -28,7 +28,10 @@ export default {
             video: "lightningTrans2.mp4",
             time: 900,
           });
-          // this.$store.commit("handleStart");
+          this.$store.dispatch("audio/handleAudio", {
+            mode: "play",
+            audioId: "lightning1",
+          });
         }, 100);
       }
       this.$store.commit("handleFreeze", { val: true, time: 1000 });
@@ -84,20 +87,10 @@ export default {
                 max-width: 275px
     footer
         button
-            margin: auto
-            color: white
-            border: 1.5px solid
-            width: 40%
-            border-radius: 10px
-            font-size: 1.5rem
-            font-weight: 400
             margin-top: 8vh
-            &:hover
-                background: white
-                color: $super-primary
 @media (max-height: 700px) and (orientation: landscape)
     .how-to-module
-        padding-top: 10vh
+        padding-top:5vh
         header
             width: 115%
             h2

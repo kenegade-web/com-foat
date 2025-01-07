@@ -31,9 +31,15 @@ export default {
           video: "lightningTrans2.mp4",
           time: 900,
         });
+        this.$store.dispatch("audio/handleAudio", {
+          mode: "play",
+          audioId: "lightning1",
+        });
         setTimeout(() => {
-          this.$store.commit("handleAnimate", "interOut");
-        }, 200);
+          //   this.$store.commit("handleAnimate", "interOut");
+
+          this.$store.commit("handleView");
+        }, 100);
       }
       this.$store.commit("handleFreeze", { val: true, time: 1000 });
     },
@@ -109,14 +115,8 @@ export default {
 
 @media (max-height: 700px) and (orientation: landscape)
     .interstitial-module
-        header
-            width: 115%
-        section
-            width: 115%
-            p
-                max-width: 90%
-            ul
-                max-width: 100%
+        transform: translateY(15vh)
+
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .interstitial-module
         justify-content: flex-start

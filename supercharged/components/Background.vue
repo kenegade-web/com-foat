@@ -50,14 +50,14 @@ export default {
         background: radial-gradient(ellipse at center, rgba(27, 39, 53, 0.9) 20%, rgba(9, 10, 15, 0.062745098) 100%)
         z-index: 10
     .bg-back
-        background-color: radial-gradient(ellipse at center, #000 0%, darken($super-primary, 20%) 100%)
+        background-color: black
         background: url(~/static/superbg.jpg) repeat
 @media (max-height: 700px) and (orientation: landscape)
     .background-module
         .targetBg
             .targetBox
                 &.round2
-                    height: 14vw
+                    height: 15.55vw
         .bg-forward
             background-color: radial-gradient(ellipse at center, rgba(27, 39, 53, 0.9) 45%, rgba(9, 10, 15, 0.252745) 100%)
             z-index: 10

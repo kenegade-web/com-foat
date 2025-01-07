@@ -13,6 +13,7 @@ export const state = () => ({
     win: false,
     end: false,
     freeze: false,
+    showActivateButton: false,
     started: false,
     success: false,
     restart: false,
@@ -390,6 +391,9 @@ export const mutations = {
     handleAnimate(state, val) {
         state.animate = val
     },
+    showActivateButton(state, val) {
+        state.showActivateButton = val
+    },
 
     handleTarget(state, payload) {
         state.target.top = payload.top
@@ -405,6 +409,7 @@ export const mutations = {
         state.puzzle7['puzzle7TriSmall2'].left = Math.floor(payload.width / 2)
         state.puzzle4['puzzle4TriMed1'].left = Math.floor(payload.width/2)
         state.puzzle4['puzzle4TriMed2'].left = Math.floor(payload.width/2)
+        state.puzzle4['puzzle4TriMed2'].top = Math.floor(payload.height / 2)
         state.puzzle4['puzzle4TriMed2'].top = Math.floor(payload.height / 2)
     },
     handleContainer(state, payload) {
@@ -424,6 +429,7 @@ export const mutations = {
         state.puzzle4['puzzle4TriMed2'].start.x = Math.floor(state.target.left -  windowWidth/4.5)
         state.puzzle4['pzle4Trap2'].start.x = Math.floor(state.target.left -  windowWidth/3)
         state.puzzle4['puzzle4Trap'].start.x = Math.floor(state.target.left +  windowWidth/3)
+        state.puzzle4['pzle4TriLarge2'].start.x = Math.floor(state.target.left +  windowWidth/5)
         
         state.puzzle7['puzzle7Square'].start.x = Math.floor(state.target.right +  windowWidth/4)
         state.puzzle7['puzzle7TriSmall1'].start.x = Math.floor(state.target.left -  windowWidth/6)
@@ -449,7 +455,9 @@ export const mutations = {
         ///SET ALL THE Y POSITIONS FOR THE PUZZLE PIECES
         state.puzzle4['pzle4Rect'].start.y = Math.floor(state.container.bottom - windowHeight/3 )
         state.puzzle4['puzzle4Trap'].start.y = Math.floor(state.container.top - windowHeight/16)
-        state.puzzle4['puzzle4TriLarge'].start.y = Math.floor(state.container.bottom - windowHeight/2.5)
+        state.puzzle4['puzzle4TriLarge'].start.y = Math.floor(state.container.bottom - windowHeight/2)
+        state.puzzle4['pzle4TriLarge2'].start.y = Math.floor(state.container.bottom - windowHeight/2.2)
+        state.puzzle4['puzzle4TriMed2'].start.y = Math.floor(state.container.bottom - windowHeight/1.25)
         state.puzzle4['pzle4Trap2'].start.y = Math.floor(state.container.top - windowHeight/8)
         
         state.puzzle7['pzle7TrapTallThin'].start.y = Math.floor(state.container.top - windowHeight/16)
@@ -509,11 +517,22 @@ export const mutations = {
         if (state.round == 1) {
             let placed = Object.keys(state.puzzle4).filter(item => { return state.puzzle4[item].placed == true })
             console.log('placed', placed)
-            placed.length == 4 && (this.commit('handleVideo', { val: "play", video: "lightningTrans.mp4", time: 900}), this.commit('handleView'))
+            placed.length == 4 && (
+                this.commit('handleVideo', { val: "play", video: "lightningTrans2.mp4", time: 900 }),
+                setTimeout(() => { this.commit('handleView') }, 500),
+                this.dispatch("audio/handleAudio", { mode: "play", audioId: "lightning1" }),
+                setTimeout(() => {
+                    this.dispatch("audio/handleAudio", { mode: "play", audioId: "grow" })
+                }, 1000)
+            )
         } else {
             let placed = Object.keys(state.puzzle7).filter(item => { return state.puzzle7[item].placed == true })
             console.log('placed', placed)
-            placed.length == 7 && (this.commit('handleVideo', { val: "play", video: "superlogo.mp4", time: 7000 }), setTimeout(() => { this.commit('handleEnd', true) }, 500))
+            if (placed.length == 7) {
+                this.commit('handleVideo', { val: "play", video: "superlogo.mp4", time: 7000 })
+                setTimeout(() => { this.commit('handleEnd', true), this.dispatch("audio/handleAudio", { mode: "stop", audioId: "super_music" }) }, 6000)
+                this.dispatch("audio/handleAudio", { mode: "play", audioId: "superending" })
+            }
         }
     },
 
@@ -567,16 +586,17 @@ export const mutations = {
         state.counter = 0
     },
     handleRestart(state) {
-        state.view = 'intro',
+        state.view = 'game',
         state.pause = false,
         state.animate = '',
-        state.counter = 10,
-        state.round = 0,
+        state.counter = 0,
+        state.round = 2,
         state.round1Trans = true,
         state.characterBank = [],
         state.end = false,
         state.freeze = false,
         state.success = false,
+        state.showActivateButton = true,
         state.entry = {
             event_id: 'supercharged',
             display_name: '',

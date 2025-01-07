@@ -1,6 +1,6 @@
 <template lang="pug">
-.main-screen
-    header(v-if="this.view !== 'title'" :class="{'small': this.view !== 'intro'}")
+.main-screen(:class="this.view")
+    header(v-if="this.view !== 'title' && !showActivateButton" :class="{'small': this.view !== 'intro', 'game' : this.view === 'game'}")
         h1(v-html="data.header")
     section
         Video(:key='videoFile')
@@ -12,6 +12,7 @@
         Game2(v-if='view === "game" && round == 2')
         Outro(v-if='view === "outro"')
     Background
+    Audio
 </template>
 
 <script>
@@ -30,6 +31,7 @@ export default {
       "freeze",
       "round",
       "reduceAnimations",
+      "showActivateButton",
       "videoFile",
     ]),
   },
@@ -69,6 +71,11 @@ export default {
       }
     },
     animate(val) {
+      if (val === "setTitle") {
+        this.$nextTick(() => {
+          this.setTitle();
+        });
+      }
       if (val === "titleIn") {
         this.$nextTick(() => {
           this.titleIn();
@@ -154,7 +161,6 @@ export default {
             text-align: center
             // font-size: clamp(1rem, 10vw, 10rem)
             line-height: 3.5rem
-            margin-bottom: 1rem
             transition: all 1s
             letter-spacing: -4px
             margin-bottom: 10vh
@@ -193,11 +199,22 @@ export default {
     footer
         min-height: 50px
 
-@media (max-height: 700px) and (orientation: landscape)
+@media only screen and (max-height: 700px) and (orientation: landscape)
     .main-screen
       header
-          h1
-            font-size: 3rem
+          margin-left: 2%
+          margin-top: 4vh
+          &.small
+            h1
+              font-size: 1.9vw
+              letter-spacing: initial
+      &.intro,
+      &.howto,
+      &.interstitial
+        header
+          margin-top: 2vh
+          margin-left: auto
+
 
 // @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
 //     .main-screen
@@ -216,7 +233,19 @@ export default {
 //                 height: 60vh
 //                 left: 0
 //                 top: 0vh
-// @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+@media only screen and (min-device-width: 320px) and (max-width: 1350px)
+    .main-screen
+        header
+            margin-left: 2%
+            margin-top: 2vh
+            &.small
+              h1
+                font-size: 3vw
+                letter-spacing: initial
+        &.outro
+          header
+            margin-top: 2vh
+            margin-left: auto
 //     .main-screen
 //         height: 100.25%
 //         section

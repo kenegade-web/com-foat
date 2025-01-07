@@ -4,7 +4,7 @@ include ../assets/pug/seven
     header.flex-col
         .timer
             span(v-html='`TIME ${timer}`')
-        button(@click='activateAI', v-if="this.showButton") ACTIVATE AI
+        button(@click='activateAI', v-if="showActivateButton"  ) ACTIVATE AI
     section#puzzleContainer
         +svg-puzzle7Trap
         +svg-puzzle7SquareMed
@@ -30,18 +30,19 @@ include ../assets/pug/seven
 </template>
 
 <script>
-import { puzzle2 } from "../assets/gsap/puzzle2";
+import { puzzleGame } from "../assets/gsap/puzzleGame";
 import { mapState, mapGetters } from "vuex";
 export default {
-  mixins: [puzzle2],
+  mixins: [puzzleGame],
   computed: {
     ...mapGetters({ data: "introData", gameData: "round1Data" }),
-    ...mapState(["view", "freeze", "round", "counter"]),
+    ...mapState(["view", "freeze", "round", "counter", "showActivateButton"]),
     timer() {
       return this.timeProcess(this.counter);
     },
   },
   mounted() {
+    this.$store.commit("showActivateButton", true);
     this.$nextTick(() => {
       this.setBoxes();
       this.placePieces();
@@ -87,12 +88,16 @@ export default {
     activateAI() {
       this.$store.commit("handleVideo", {
         val: "play",
-        video: "lightningTrans.mp4",
+        video: "lightningTrans3.mp4",
         time: 900,
+      });
+      this.$store.dispatch("audio/handleAudio", {
+        mode: "play",
+        audioId: "lightning2",
       });
       this.$store.commit("handleAI");
       setTimeout(() => {
-        this.showButton = false;
+        this.$store.commit("showActivateButton", false);
       }, 200);
     },
   },
@@ -120,53 +125,33 @@ export default {
         justify-content: center
         transition: all 1s
         margin-top: 2vh
-        h1
-            @mixin x-font
-            font-size: 4rem
-            line-height: 3.5rem
-            margin-bottom: 1rem
-            transition: all 1s
-        h2
-            font-size: 2rem
-            font-weight: 400
-            margin-bottom: -1rem
-            transition: all 1s
-        &.small
-          h1
-            font-size: 6rem
-          h2
-             font-size: 1.5rem
+        &.shown
+          margin-top: -30px
+        button
+          width: 20%
+          min-width: 250px
+          padding: .5rem 2rem .2rem 2rem
         .timer
           @include x-font-light
           position: absolute
+          right: 0
+          top: 0
           width: 180px
           text-align: center
           font-size: 1.5rem
           margin-top: .5rem
           margin-right: 1rem
-          right: 0
-          top: 0
           background: #673ab74d
           padding: 7px 10px 0
           border-radius: 10px 0px
           border: 2px solid #e18eff
           box-shadow: 0 0 20px #fff, 0 0 30px #5A23B9, 0 0 20px #5A23B9, 0 0 10px #5A23B9, 0 0 5px #5A23B9, 0 0 20px #5A23B9, 0 0 10px #5A23B9
     section
-        #puzzleMap
-            position: absolute
-            z-index: 1
-            justify-content: center
-            align-items: center
-            width: 100%
-            height: 100%
-            max-width: 315px
         &#puzzleContainer
           width: 95vw
           aspect-ratio: 3/1.3
           margin: auto
-          max-height: 650px
-        .puzzle
-            z-index: 2
+          max-height: 82vh
         .puzzlePiece
             width: 7.2vw
             // max-height: 6.95vw
@@ -185,42 +170,10 @@ export default {
               pointer-events: fill
             path
               pointer-events: fill
-        h3
-          font-size: 2.25rem
-        p
-            font-size: 1.5rem
-            text-align: center
-        ul
-            max-width: 600px
-            list-style: disc
-            font-size: 1.35rem
-            line-height: 2rem
-            margin-bottom: 1.5rem
-            margin-left: 1rem
-            li
-              margin-bottom: 1.15rem
-    .modal
-      @include full-center
-      z-index: 2000
-      top: 0
-      background: radial-gradient(#5126cca1, rgba(0, 0, 0, 0) 60%)
-      backdrop-filter: blur(3px)
-      .modal-content
-        width: 50vw
-        height: 50vh
-        @include flex-center
-        flex-direction: column
 
 @media (max-height: 700px) and (orientation: landscape)
     .game-module
-        header
-            width: 115%
         section
-            width: 115%
-            p
-                max-width: 90%
-            ul
-                max-width: 100%
             .puzzlePiece
                 width: 7.6vw
                 pointer-events: none

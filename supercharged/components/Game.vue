@@ -15,7 +15,8 @@ include ../assets/pug/four
             //- button(@click='modalClick') Activate AI
     header
         .timer
-            span(v-html='`TIME LEFT ${timer}`')
+            span(v-html='`TIME LEFT ${timer}`' v-if='this.showTimer')
+            span( v-else) KEEP GOING! 
     section#puzzleContainer
         +svg-puzzle4TriLarge
         +svg-puzzle4TriLarge2
@@ -28,10 +29,10 @@ include ../assets/pug/four
 </template>
 
 <script>
-import { puzzle1 } from "../assets/gsap/puzzle1";
+import { puzzleGame } from "../assets/gsap/puzzleGame";
 import { mapState, mapGetters } from "vuex";
 export default {
-  mixins: [puzzle1],
+  mixins: [puzzleGame],
   computed: {
     ...mapGetters({ data: "introData", gameData: "round1Data" }),
     ...mapState(["view", "freeze", "round", "counter", "round1Trans"]),
@@ -50,13 +51,21 @@ export default {
   data() {
     return {
       selectedElement: false,
+      showTimer: true,
     };
   },
   watch: {
     counter(val) {
-      if (val === 0) {
+      if (val === 0 && this.round1Trans) {
         this.$store.commit("handleAnimate", "modalIn");
         this.$store.commit("setPause");
+        this.$store.dispatch("audio/handleAudio", {
+          mode: "play",
+          audioId: "modalIn",
+        });
+      } else if (val === 0) {
+        this.$store.commit("setPause");
+        this.showTimer = false;
       }
     },
   },
@@ -64,10 +73,13 @@ export default {
     modalClick() {
       this.$store.commit("handleVideo", {
         val: "play",
-        video: "lightningTrans.mp4",
-        time: 900,
+        video: "lightningTrans3.mp4",
+        time: 1200,
       });
-
+      this.$store.dispatch("audio/handleAudio", {
+        mode: "play",
+        audioId: "lightning2",
+      });
       this.$store.commit("handleAnimate", "modalClick");
       // this.$store.commit("handleAI");
     },
@@ -97,7 +109,7 @@ export default {
 
 <style lang="sass" scoped>
 .game-module
-    // width: 100vw
+    width: 100vw
     // height: 100%
     display: grid
     grid-template-rows: 1fr 7fr
@@ -158,6 +170,7 @@ export default {
           width: 95vw
           aspect-ratio: 3/1.3
           margin: auto
+          max-height: 82vh
         .puzzle
             z-index: 2
         .puzzlePiece

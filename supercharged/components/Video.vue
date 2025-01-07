@@ -28,16 +28,6 @@ export default {
   methods: {
     playVideo(val) {
       let playPromise = this.theVideo.play();
-      if (playPromise !== undefined) {
-        playPromise
-          .then(function () {
-            console.log("playing");
-          })
-          .catch(function (error) {
-            // Automatic playback failed.
-            // Show a UI element to let the user manually start playback.
-          });
-      }
     },
   },
 };
@@ -46,11 +36,9 @@ export default {
 <style lang="sass" scoped>
 .video-module
     position: absolute
-    width: 101%
-    height: 101%
+    width: 100%
+    height: 100%
     z-index: 1000
-    left: -0.5%
-    top: -0.5%
     pointer-events: none
     .videoOverlay
         opacity: 0
@@ -62,7 +50,7 @@ export default {
         top: 50% !important
         left: 50% !important
         transform: translate(-50%, -50%)
-        transition: all .3s
+        transition: all .25s
         &.show
             opacity: 1
 </style>

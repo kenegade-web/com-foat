@@ -1,12 +1,11 @@
 import gsap from 'gsap'
 import Draggable from 'gsap/Draggable'
 gsap.registerPlugin(Draggable)
-import { mapState, mapGetters } from 'vuex'
+import { mapState } from 'vuex'
 
 const landscape = window.matchMedia('only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)')
 const portrait = window.matchMedia('only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)')
 const shortLandscape = window.matchMedia('(max-height: 700px) and (orientation: landscape)')
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 const isLandscape = landscape.matches
 const isPortrait = portrait.matches
 const isShortLandscape = shortLandscape.matches
@@ -22,16 +21,20 @@ export const animations = {
         ...mapState(['question', 'correct', 'incorrect', 'end','round1Trans']),
     },
     methods: {
-        titleIn() {
+        setTitle() {
             gsap.set(['.title-graphic'], { scale: 0 , opacity: 0, rotation: -30, transformOrigin: "center center" })
+            gsap.set(['button.primary'], { opacity: 0  })
+            gsap.to('button.primary', { delay: .5,  opacity: 1, duration: 1.1 })
+            // const tl = gsap.timeline()
+            // tl
+            //     .to('.title-graphic', { scale: 1, rotation: 0, delay: .5, opacity: 1, duration: 1.1, ease: "back.out" })
+        },
+        titleIn() {
             gsap.set(['button.primary'], { opacity: 0  })
             const tl = gsap.timeline()
             tl
-                .to('.title-graphic', { scale: 1, rotation: 0, delay: .5, opacity: 1, duration: 1.1, ease: "back.out" })
+                .to('.title-graphic', { scale: 1, rotation: 0, delay: .5, opacity: 1, duration: 2, ease: "back.out" })
                 .to('button.primary', { opacity: 1, duration: 1.1 },"<2")
-                .then(() => {
-                // this.$store.commit('handleView')
-            })               
         },
         introIn() {
             gsap.set(['#intro header', '#intro section'], { scale: .75 , opacity: 0 })
@@ -50,7 +53,11 @@ export const animations = {
                 .to('#intro footer', { scale: 0, duration: 1.1, ease: "back.in" },"<")
                 .then(() => {
                 this.$store.commit('handleView')
-            })               
+                })          
+            this.$store.dispatch("audio/handleAudio", {
+                mode: "play",
+                audioId: "transWhoosh",
+            });
         },
         gameTrans() {
             const tl = gsap.timeline()
@@ -69,9 +76,6 @@ export const animations = {
             tl
                 .to(['#howTo header','#howTo img'], { scale: 1, rotation: 0, stagger: .25, duration: 1.1, ease: "back.out" },"<")
                 .to(['#howTo p', '#howTo button'], { opacity: 1, duration: 1.1 },"<2")
-                .then(() => {
-                // this.$store.commit('handleView')
-            })               
         },
         interIn() {
             gsap.set(['#success','#interstitial'], { opacity: 0, scale: 0  })
@@ -112,7 +116,7 @@ export const animations = {
                 .to('.modal', { opacity: 0, duration: 1.1, ease: "back.out" })
                 .then(() => {
                     this.$store.commit('handleRound1Trans')
-                    this.$store.commit('resetCounter', 30)
+                    this.$store.commit('resetCounter', 20)
                     setTimeout(() => {
                         this.modalTrans()
                     }, 3000);
@@ -127,7 +131,6 @@ export const animations = {
                         gsap.to('.modal', { scale: 0, duration: 1.1, ease: "back.in" })
                         this.$store.commit("setPause")
                         this.$store.dispatch("startCounter");
-
                     }, 2000);
                 })               
             }

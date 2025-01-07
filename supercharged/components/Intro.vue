@@ -79,7 +79,7 @@ export default {
             border-radius: 10px
             font-size: 1.5rem
             font-weight: 400
-            margin-top: 10vh
+            margin-top: 5vh
             &:hover
                 background: white
                 color: $super-primary
@@ -87,9 +87,9 @@ export default {
 @media (max-height: 700px) and (orientation: landscape)
     .intro-module
         header
-            width: 115%
+            width: 100%
         section
-            width: 115%
+            width: 100%
             align-items: center
             p
                 max-width: 90%

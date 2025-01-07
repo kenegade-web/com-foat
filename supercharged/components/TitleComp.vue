@@ -2,12 +2,13 @@
 .title-module
     section
         .title-graphic
-            img.bright-front(src="~/static/svg/AIPowered.svg")
-            img.bright(src="~/static/svg/AIPowered.svg")
-            img.glow(src="~/static/svg/AIPowered.svg")
-            img.glow-bg(src="~/static/svg/AIPowered.svg")
+            img.bright-front(src="~/static/svg/AIPoweredAlt.svg")
+            img.bright(src="~/static/svg/AIPoweredAlt.svg")
+            img.glow(src="~/static/svg/AIPoweredAlt.svg")
+            img.glow-bg(src="~/static/svg/AIPoweredAlt.svg")
     footer
-        button.primary(@click='handleTransition') START
+        button.primary(@click='startGame' v-if="!this.started" style="margin-top: -20vh") BEGIN
+        button.primary(@click='handleTransition' v-else) GET STARTED
 </template>
 
 <script>
@@ -15,9 +16,34 @@ import { mapState, mapGetters } from "vuex";
 export default {
   computed: { ...mapGetters({ data: "introData" }), ...mapState(["view", "freeze"]) },
   mounted() {
-    this.$store.commit("handleAnimate", "titleIn");
+    this.$store.commit("handleAnimate", "setTitle");
+  },
+  data() {
+    return {
+      started: false,
+    };
   },
   methods: {
+    startGame() {
+      this.$store.commit("handleAnimate", "titleIn");
+      //   this.$store.dispatch("audio/handleAudio", {
+      //     mode: "play",
+      //     audioId: "grow2",
+      //   });
+      this.$nextTick(() => {
+        setTimeout(() => {
+          this.$store.dispatch("audio/handleAudio", {
+            mode: "play",
+            audioId: "super_music",
+          });
+        }, 2000);
+        this.$store.dispatch("audio/handleAudio", {
+          mode: "play",
+          audioId: "grow2",
+        });
+      });
+      this.started = true;
+    },
     handleTransition() {
       if (this.freeze !== true) {
         setTimeout(() => {
@@ -27,6 +53,10 @@ export default {
             time: 900,
           });
         }, 100);
+        this.$store.dispatch("audio/handleAudio", {
+          mode: "play",
+          audioId: "lightning1",
+        });
       }
       this.$store.commit("handleFreeze", { val: true, time: 1000 });
     },
@@ -52,7 +82,7 @@ export default {
         // justify-content: flex-start
         // text-align: left
         width: 70%
-
+        margin-bottom: 10vh
         .title-graphic
             display: flex
             flex-flow: column
@@ -88,8 +118,6 @@ export default {
             align-items: center
             p
                 max-width: 90%
-            ul
-                max-width: 100%
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .intro-module
         scale: 1
