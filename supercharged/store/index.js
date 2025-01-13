@@ -86,7 +86,7 @@ export const mutations = {
             case 'interstitial':
                 state.view = 'game'
                 state.round++
-                state.counter = 0
+                state.round == 2 && (state.counter = 0)
                 this.commit('handleFreeze', { val: true, time: 3500 })
                 break
             case 'game':

@@ -64,7 +64,7 @@ export default {
           audioId: "modalIn",
         });
       } else if (val === 0) {
-        this.$store.commit("setPause");
+        // this.$store.commit("setPause");
         this.showTimer = false;
       }
     },
