@@ -347,7 +347,6 @@ export const mutations = {
             // console.log(state.gaData.event)
     },
     GA_RESULTSET(state) {
-        state.gaResult.numCorrect = state.correct.length
         state.gaResult.winLose = state.correct.length > 2 ? 1 : 0
         this.commit('GA_STARTENDDATAPUSH', 'end')
     },
