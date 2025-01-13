@@ -1,4 +1,5 @@
 import data from '@/content/index.yml'
+import puzzle from '@/content/puzzle.json'
 export const state = () => ({
     data,
     animate: '',
@@ -6,7 +7,6 @@ export const state = () => ({
     engageAI: false,
     view: 'title',
     round: 0,
-    //////DONT FORGET TO SET PAUSE FALSE THIS AFTER TESTING 
     pause: false,
     round1Trans: true,
     response: false,
@@ -58,279 +58,8 @@ export const state = () => ({
         time: '',
         timeRaw: ''
     },
-    puzzle4: {
-        "puzzle4TriLarge": {
-            top: 0,
-            left: 2,
-            start: {
-                x: 456,
-                y: 400
-            },
-            placed: false
-        },
-        "puzzle4Trap": {
-            top: 0,
-            left: 0,
-            start: {
-                x: 1105,
-                y: -40
-            },
-            placed: false
-        },
-        "puzzle4TriMed1": {
-            top: 0,
-            left: 159,
-            start: {
-                x: 406,
-                y: 200
-            },
-            placed: false
-        },
-        "puzzle4TriMed2": {
-            top: 0,
-            left: 159,
-            start: {
-                x: 185,
-                y: 225
-            },
-            placed: false
-        },
-        "pzle4TriLarge2": {
-            start: {
-                x: 892,
-                y: 488
-            },
-        },
-        "pzle4Rect": {
-            start: {
-                x: 1085,
-                y: 320
-            },
-        },
-        "pzle4Trap2": {
-            start: {
-                x: 240,
-                y: -40
-            },
-        },
-        "pzle4TriMed3": {
-            start: {
-                x: 98,
-                y: 397
-            },
-        },
-    },
-    puzzle7:{
-        "puzzle7TriLarge1": {
-            top: 0,
-            left: 0,
-            start: {
-                x: 480,
-                y: 600
-            },
-            placed: false
-        },
-        "puzzle7TriLarge2": {
-            top: 0,
-            left: 2,
-            start: {
-                x: 856,
-                y: 275
-            },
-            placed: false
-        },
-        "puzzle7Trap": {
-            top: 0,
-            left: 0,
-            start: {
-                x: 235,
-                y: 225
-            },
-            placed: false
-        },
-        "puzzle7Square": {
-            top: 0,
-            left: 84,
-            start: {
-                x: 1056,
-                y: 250
-            },
-            placed: false
-        },
-        "puzzle7TriSmall1": {
-            top: 0,
-            left: 0,
-            start: {
-                x: 356,
-                y: 300
-            },
-            placed: false
-        },
-        "puzzle7TriSmall2": {
-            top: 2,
-            left: 8,
-            start: {
-                x: 0,
-                y: 368
-            },
-            placed: false
-        },
-        "puzzle7TriMed": {
-            top: 0,
-            left: 159,
-            start: {
-                x: 956,
-                y: 400
-            },
-            placed: false
-        },
-        "pzle7TrapLg": {
-            top: 0,
-            left: 159,
-            start: {
-                x: 105,
-                y: 570
-            },
-            placed: false
-        },
-        "pzle7SquareSM": {
-            top: 0,
-            left: 159,
-            start: {
-                x: 425,
-                y: 500
-            },
-            placed: false
-        },
-        "pzle7HexMD": {
-            top: 0,
-            left: 159,
-            start: {
-                x: 425,
-                y: 500
-            },
-            placed: false
-        }
-        ,
-        "pzle7HexSM": {
-            top: 0,
-            left: 159,
-            start: {
-                x: 425,
-                y: 140
-            },
-            placed: false
-        }
-        ,
-        "pzle7HexMD": {
-            top: 0,
-            left: 159,
-            start: {
-                x: 825,
-                y: 550
-            },
-            placed: false
-        }
-        ,
-        "pzle7TriMed2": {
-            top: 0,
-            left: 159,
-            start: {
-                x: 725,
-                y: 600
-            },
-            placed: false
-        }
-        ,
-        "pzle7SquareSM2": {
-            top: 0,
-            left: 159,
-            start: {
-                x: 625,
-                y: 500
-            },
-            placed: false
-        },
-        "pzle7SquareLG": {
-            top: 0,
-            left: 159,
-            start: {
-                x: 225,
-                y: 500
-            },
-            placed: false
-        }
-        ,
-        "pzle7TrapSM": {
-            top: 0,
-            left: 159,
-            start: {
-                x: 645,
-                y: 125
-            },
-            placed: false
-        }
-        ,
-        "pzle7TrapWideMD": {
-            top: 0,
-            left: 159,
-            start: {
-                x: 945,
-                y: 175
-            },
-            placed: false
-        }
-        ,
-        "pzle7TrapWideLG": {
-            top: 0,
-            left: 159,
-            start: {
-                x: 1045,
-                y: 525
-            },
-            placed: false
-        }
-        ,
-        "pzle7TrapTallThin": {
-            top: 0,
-            left: 159,
-            start: {
-                x: 1200,
-                y: 225
-            },
-            placed: false
-        }
-        ,
-        "pzle7Circle": {
-            top: 0,
-            left: 159,
-            start: {
-                x: 45,
-                y: 125
-            },
-            placed: false
-        },
-        "pzle7TriTiny": {
-            top: 0,
-            left: 159,
-            start: {
-                x: 945,
-                y: 125
-            },
-            placed: false
-        },
-        "pzle7TrapWideThin": {
-            top: 0,
-            left: 159,
-            start: {
-                x: 245,
-                y: 380
-            },
-            placed: false
-        }
-    }
-    // axiosLink: 'https://games.renegadecommunications.com/game-api/public',
-    // axiosLink: 'http://127.0.0.1:8000'
+    puzzle4: puzzle.puzzle4,
+    puzzle7: puzzle.puzzle7,
 })
 
 
@@ -357,8 +86,8 @@ export const mutations = {
             case 'interstitial':
                 state.view = 'game'
                 state.round++
+                state.counter = 0
                 this.commit('handleFreeze', { val: true, time: 3500 })
-            ////////    
                 break
             case 'game':
                 state.end ?  this.commit('handleEnd')  :  (state.view ='interstitial', this.commit('setPause'), this.commit('handleSuccess'))
@@ -504,13 +233,11 @@ export const mutations = {
             if (state['puzzle7'][payload.id]) {
                 left = state['puzzle7'][payload.id].left
                 top = state['puzzle7'][payload.id].top
-                // console.table(["Piece: "+payload.id, "targetLeft:"+state.target.left, "left: "+left, "pieceLeft: "+payload.pieceLeft, "targetTop: "+state.target.top, "top: "+top, "pieceTop: "+payload.pieceTop])
                 console.table(['leftDiff:' +Math.floor(state.target.left + left - payload.pieceLeft), 'topDiff: '+Math.floor(state.target.top + top - payload.pieceTop)])
                 state['puzzle7'][payload.id].placed = checkBetween(Math.floor(state.target.left + left - payload.pieceLeft)) && checkBetween(Math.floor(state.target.top + top - payload.pieceTop))
             }
         }
         this.commit('checkProgress')
-
     },
     
     checkProgress(state) {
@@ -537,7 +264,6 @@ export const mutations = {
             }
         }
     },
-
     resetProgress(state) {
         if (state.round == 0) {
             Object.keys(state.puzzle7).forEach(piece => {
@@ -654,11 +380,4 @@ export const actions = {
             } 
         }, 1000)
     },
-    // reverseCounter: ({ commit, state }) => {
-    //     setInterval(() => {
-    //         state.pause
-    //             ? commit('reverseCounter', false)
-    //             : state.round === 2 ? commit('reverseCounter', true) : null
-    //     }, 1000)
-    // },
 }

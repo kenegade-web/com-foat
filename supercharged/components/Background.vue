@@ -2,8 +2,6 @@
 .background-module
     .targetBg
         .targetBox(:class="view === 'game' ?  (round === 1 ? 'round1' : 'round2') : 'hidden'")
-        //- .targetBox(:class="round === 1 ? 'round1' : round === 2 ? 'round2' : 'hidden'")
-            //- img(:src="view.bg")
     .bg-forward
     Stars
     .bg-back
@@ -38,7 +36,6 @@ export default {
         .targetBox
             aspect-ratio: 1 / 1
             height: 19.75vw
-            // height: 230px
             border: 4px solid white
             z-index: 10
             &.hidden

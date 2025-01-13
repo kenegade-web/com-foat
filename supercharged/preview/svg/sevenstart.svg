@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1583.5 885.8">
+  <!-- Generator: Adobe Illustrator 29.1.0, SVG Export Plug-In . SVG Version: 2.1.0 Build 142)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #7654a3;
+      }
+
+      .st1 {
+        fill: #b662a7;
+      }
+
+      .st2 {
+        fill: #bfe2cc;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1_copy">
+    <path class="st0" d="M722.8,280.5l47.2-47.2,45.9,45.9-47.2,47.2-45.9-45.9Z"/>
+    <polygon id="puzzleTriSmall" class="st0" points="425.3 721.3 378.1 674.1 425.3 626.8 425.3 721.3"/>
+    <polygon id="puzzleTrap" class="st0" points="646.1 640.5 599.8 594.2 599.8 499.1 646.1 544.8 646.1 640.5"/>
+    <polygon id="puzzleTriSmall2" class="st0" points="435.4 441 388.2 488.2 341 441 435.4 441"/>
+    <polygon id="puzzleTriMed" class="st1" points="489.9 232.7 584.4 232.7 584.4 327.1 489.9 232.7"/>
+    <polygon id="pzleTriTiny" class="st2" points="1055.2 342.8 1077.3 320.6 1099.5 342.8 1055.2 342.8"/>
+    <polygon id="pzleTriMed" class="st2" points="1028.1 550.9 1074.1 505 1120 550.9 1028.1 550.9"/>
+    <polygon id="pzleTrapSmall" class="st2" points="941 472.5 964.4 449.1 1012.5 449.1 989.4 472.5 941 472.5"/>
+    <polygon id="pzleTrapMed" class="st2" points="378.1 594.6 423.9 548.9 517.9 548.9 472.7 594.6 378.1 594.6"/>
+    <polygon id="pzleTrapMed2" class="st2" points="1055.2 424.2 1009.4 378.5 915.4 378.5 960.6 424.2 1055.2 424.2"/>
+    <polygon id="pzleTrapMed3" class="st2" points="654.4 354.5 700.2 308.7 700.2 214.8 654.4 259.9 654.4 354.5"/>
+    <polygon id="pzleTriMed-2" class="st2" points="1006.3 548.7 1006.3 640.5 914.4 640.5 1006.3 548.7"/>
+    <path class="st2" d="M896.1,484.2h65v66.8h-65v-66.8Z"/>
+    <rect id="pzleSquareSmall" class="st2" x="1113.1" y="342.8" width="32.5" height="33.4"/>
+    <polygon id="puzzleTriMed-2" class="st1" points="965 164.5 1060 259.5 965 354.5 965 164.5"/>
+    <polygon id="puzzleTriMed-3" class="st1" points="1099.5 708.6 1194.5 613.7 1289.4 708.6 1099.5 708.6"/>
+    <polygon id="pzlHexMed" class="st2" points="522 454.5 487.1 454.5 469.6 481.7 487.1 508.9 522 508.9 539.5 481.7 522 454.5"/>
+    <polygon id="pzlHexSmall" class="st2" points="883.4 557 864.9 557 855.7 573 864.9 589 883.4 589 892.6 573 883.4 557"/>
+    <polygon id="pzlHexSmall2" class="st2" points="796.6 651.9 796.6 633.5 780.7 624.3 764.7 633.5 764.7 651.9 780.7 661.2 796.6 651.9"/>
+    <polygon id="pzleTrapSmall2" class="st2" points="858.1 647.8 835.2 670.7 835.2 817.6 858.1 795 858.1 647.8"/>
+    <polygon id="pzlHexLG" class="st2" points="579.1 585 527.6 585 501.9 629.5 527.6 674.1 579.1 674.1 604.8 629.5 579.1 585"/>
+    <path class="st2" d="M862.3,284.6c17.8,0,32.3,14.5,32.3,32.3s-14.5,32.3-32.3,32.3-32.3-14.5-32.3-32.3,14.5-32.3,32.3-32.3Z"/>
+    <circle id="pzlCircLg" class="st2" cx="346.2" cy="379.2" r="52.1"/>
+    <polygon id="pzlHexMed2" class="st2" points="623 438.3 623 403.3 584.4 385.8 545.8 403.3 545.8 438.3 584.4 455.7 623 438.3"/>
+    <circle id="pzlCircSm" class="st2" cx="925.1" cy="332.8" r="16.5"/>
+    <path class="st2" d="M848.9,484.5l19.9-19.9,19.4,19.4-19.9,19.9-19.4-19.4Z"/>
+    <polygon id="pzleTrapWide" class="st2" points="1163.2 525.6 1257.5 479.8 1257.5 385.9 1163.2 431.1 1163.2 525.6"/>
+    <polygon id="pzleTrapWideSm" class="st2" points="1096.4 646.5 1143.6 623.6 1143.6 576.6 1096.4 599.2 1096.4 646.5"/>
+    <polygon id="pzleTrapWideSm2" class="st2" points="364.6 560.5 317.4 537.6 317.4 490.7 364.6 513.3 364.6 560.5"/>
+    <polygon id="pzlshardLg" class="st2" points="517.9 335.4 473.5 291 426.1 294 423.1 341.4 467.5 385.8 514.9 382.8 517.9 335.4"/>
+    <polygon id="pzlshardMd" class="st2" points="694.4 680.8 667.2 653.6 638.2 655.5 636.3 684.5 663.5 711.7 692.6 709.9 694.4 680.8"/>
+  </g>
+  <path class="st2" d="M755.1,342.5h65v130h-65v-130Z"/>
+</svg>

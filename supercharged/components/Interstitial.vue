@@ -81,16 +81,6 @@ export default {
             width: 100%
             button
                 margin-top: 6vh
-                // margin: auto
-                // color: white
-                // border: 1.5px solid
-                // border-radius: 10px
-                // font-size: 1.5rem
-                // font-weight: 400
-                // width: 70%
-                // &:hover
-                //     background: white
-                //     color: $super-primary
     #success
         header
             margin-top: 15vh
@@ -144,6 +134,4 @@ export default {
             width: 100%
             p
                 max-width: 90%
-            ul
-                max-width: 100%
 </style>

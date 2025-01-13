@@ -45,7 +45,8 @@
     width: 0
     height: 0
     border: 0 solid #eeeeee
-    background-image: linear-gradient(to top right, #f3d896, #f19d6d, #d691a1, #b1afcc, #a1cce2, #88b99b, #e8d4a1)
+    // background-image: linear-gradient(to top right, #f3d896, #f19d6d, #d691a1, #b1afcc, #a1cce2, #88b99b, #e8d4a1)
+    background-image: linear-gradient(to top right, #673AB7, #483170, #414141, #676767, #fafafa)
     border-radius: 10px
     box-sizing: border-box
     & i

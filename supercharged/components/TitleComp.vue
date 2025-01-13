@@ -102,48 +102,4 @@ export default {
                     position: absolute
                     z-index: 15
                     opacity: 0.6
-
-@media (max-height: 700px) and (orientation: landscape)
-    .intro-module
-        scale: 0.9
-        padding-top: 10vh
-        header
-            width: 115%
-        section
-            width: 115%
-            align-items: center
-            p
-                max-width: 90%
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
-    .intro-module
-        scale: 1
-        justify-content: flex-start
-        padding: 2rem 0.5rem 0 1rem
-        header
-            margin-top: 1vh
-            margin-bottom: 4vh
-            h1
-                font-size: 6rem
-                text-align: center
-                line-height: 5rem
-                margin-bottom: 2rem
-        section
-            p
-                max-width: 96%
-        footer
-            justify-content: center
-            display: flex
-            flex-flow: row
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
-    .intro-module
-        scale: 1
-        margin-left: -5%
-        header
-            width: 100%
-        section
-            width: 100%
-            p
-                max-width: 90%
-            ul
-                max-width: 100%
 </style>

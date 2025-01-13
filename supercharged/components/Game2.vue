@@ -199,28 +199,11 @@ export default {
         scale: 1
         justify-content: flex-start
         padding: 2rem 0.5rem 0 1rem
-        .character-art
-            margin-left:-30%
         header
             margin-top: 1vh
             margin-bottom: 4vh
-            h1
-                font-size: 6rem
-                text-align: center
-                line-height: 5rem
-                margin-bottom: 2rem
         footer
             justify-content: center
             display: flex
             flex-flow: row
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
-    .game-module
-        header
-            width: 100%
-        section
-            width: 100%
-            p
-                max-width: 90%
-            ul
-                max-width: 100%
 </style>

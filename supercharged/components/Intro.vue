@@ -56,33 +56,21 @@ export default {
           h2
              font-size: 1.5rem
     section
-        h3
-          font-size: 2.25rem
         p
-            font-size: 1.5rem
             text-align: center
-        ul
-            max-width: 600px
-            list-style: disc
-            font-size: 1.35rem
-            line-height: 2rem
-            margin-bottom: 1.5rem
-            margin-left: 1rem
-            li
-              margin-bottom: 1.15rem
     footer
         button
-            margin: auto
-            color: white
-            border: 1.5px solid
-            width: 40%
-            border-radius: 10px
-            font-size: 1.5rem
-            font-weight: 400
             margin-top: 5vh
-            &:hover
-                background: white
-                color: $super-primary
+        //     margin: auto
+        //     color: white
+        //     border: 1.5px solid
+        //     width: 40%
+        //     border-radius: 10px
+        //     font-size: 1.5rem
+        //     font-weight: 400
+        //     &:hover
+        //         background: white
+        //         color: $super-primary
 
 @media (max-height: 700px) and (orientation: landscape)
     .intro-module
@@ -93,8 +81,6 @@ export default {
             align-items: center
             p
                 max-width: 90%
-            ul
-                max-width: 100%
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .intro-module
         scale: 1
@@ -118,13 +104,10 @@ export default {
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
     .intro-module
         scale: 1
-        margin-left: -5%
         header
             width: 100%
         section
             width: 100%
             p
                 max-width: 90%
-            ul
-                max-width: 100%
 </style>

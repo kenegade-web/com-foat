@@ -185,8 +185,6 @@ export default {
               pointer-events: fill
             path
               pointer-events: fill
-        h3
-          font-size: 2.25rem
         p
             font-size: 1.5rem
             text-align: center
@@ -209,10 +207,6 @@ export default {
             width: 115%
         section
             width: 115%
-            p
-                max-width: 90%
-            ul
-                max-width: 100%
         .modal
           .modal-content
             width: 70vw
@@ -221,8 +215,6 @@ export default {
         scale: 1
         justify-content: flex-start
         padding: 2rem 0.5rem 0 1rem
-        .character-art
-            margin-left:-30%
         header
             margin-top: 1vh
             margin-bottom: 4vh
@@ -241,8 +233,4 @@ export default {
             width: 100%
         section
             width: 100%
-            p
-                max-width: 90%
-            ul
-                max-width: 100%
 </style>

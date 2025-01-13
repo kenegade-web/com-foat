@@ -56,28 +56,13 @@ export default {
         align-items: center
         width: 80%
     header
-        // margin-top: 5vh
-        h1
-            @mixin x-font
-            font-size: 4rem
-            line-height: 3.5rem
-            margin-bottom: 1rem
-            transition: all 1s
         h2
             font-size: 2rem
             font-weight: 400
             margin-bottom: -1rem
             transition: all 1s
-        &.small
-          h1
-            font-size: 6rem
-          h2
-             font-size: 1.5rem
     section
-        h3
-          font-size: 2.25rem
         p
-            font-size: 1.5rem
             text-align: center
         .images
             display: flex
@@ -99,8 +84,6 @@ export default {
             width: 115%
             p
                 max-width: 90%
-            ul
-                max-width: 100%
             .images
                 justify-content: center
                 img
@@ -133,6 +116,4 @@ export default {
             width: 100%
             p
                 max-width: 90%
-            ul
-                max-width: 100%
 </style>

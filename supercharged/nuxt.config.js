@@ -73,10 +73,10 @@ export default {
 
     },
     router: {
-        base: process.env.NODE_ENV === 'production' ? '/supercharged/game' : '/',
+        base: process.env.NODE_ENV === 'production' ? '/supercharged/preview' : '/',
     },
     generate: {
-        dir: 'game',
+        dir: 'preview',
     },
     server: {
         host: '0.0.0.0', // default: localhost

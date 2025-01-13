@@ -27,11 +27,9 @@ export default {
     ...mapGetters({ data: "gameData" }),
     ...mapState([
       "view",
-      "character",
       "animate",
       "freeze",
       "round",
-      "reduceAnimations",
       "showActivateButton",
       "videoFile",
     ]),
@@ -123,16 +121,6 @@ export default {
           this.outroIn();
         });
       }
-      if (val === "endButton") {
-        this.$nextTick(() => {
-          this.endButtonFade();
-        });
-      }
-      if (val === "restart") {
-        this.$nextTick(() => {
-          this.newGame();
-        });
-      }
       setTimeout(() => this.$store.commit("handleAnimate", ""), 1000);
     },
   },
@@ -185,8 +173,6 @@ export default {
             transition: all 1s
             &.shrink
                 transform: scale(0)
-            p
-                color: lightgreen
         button
             color: white
             border-width: 1.5px
