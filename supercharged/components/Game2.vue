@@ -60,14 +60,7 @@ export default {
       showButton: true,
     };
   },
-  watch: {
-    counter(val) {
-      if (val === 0) {
-        this.$store.commit("handleAnimate", "modalIn");
-        this.$store.commit("setPause");
-      }
-    },
-  },
+  
   methods: {
     setBoxes() {
       let targetBox = document.querySelector(".targetBox");
@@ -103,6 +96,7 @@ export default {
       setTimeout(() => {
         this.$store.commit("showActivateButton", false);
       }, 200);
+      this.$store.commit("GA_DATAHANDLE")
     },
   },
 };

@@ -7,7 +7,7 @@
             img.glow(src="~/static/svg/AIPoweredAlt.svg")
             img.glow-bg(src="~/static/svg/AIPoweredAlt.svg")
     footer
-        button.primary(@click='startGame' v-if="!this.started" style="margin-top: -20vh") BEGIN
+        button.primary.fade-leave-active#begin(@click='startGame' v-if="!this.started" style="margin-top: -20vh" :class="{'fade-enter' :!this.showButton}") BEGIN
         button.primary(@click='handleTransition' v-else) GET STARTED
 </template>
 
@@ -17,10 +17,14 @@ export default {
   computed: { ...mapGetters({ data: "introData" }), ...mapState(["view", "freeze"]) },
   mounted() {
     this.$store.commit("handleAnimate", "setTitle");
+    setTimeout(() => {
+      this.showButton = true;
+    }, 500);
   },
   data() {
     return {
       started: false,
+      showButton: false,
     };
   },
   methods: {

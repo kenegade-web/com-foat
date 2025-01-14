@@ -2,6 +2,8 @@ import data from '@/content/index.yml'
 import puzzle from '@/content/puzzle.json'
 export const state = () => ({
     data,
+    puzzle4: puzzle.puzzle4,
+    puzzle7: puzzle.puzzle7,
     animate: '',
     counter: 20,
     engageAI: false,
@@ -43,23 +45,13 @@ export const state = () => ({
         gameId: "Supercharged"
     },
     gaResult: {
-        event: "GameEnd",
+        event: "SuperGameEnd",
         gameId: "Supercharged",
-        numCorrect: "",
-        winLose: 0
-    },
-    entry: {
-        event_id: 'supercharged',
-        // event_id: 'mobile_event',
-        display_name: '',
-        email: '',
-        ntid: '',
-        score: 0,
-        time: '',
-        timeRaw: ''
-    },
-    puzzle4: puzzle.puzzle4,
-    puzzle7: puzzle.puzzle7,
+        aiActivateTime: 0,
+        finishTime: "",
+        winLose: 0,
+        attempts: 1
+    }
 })
 
 
@@ -215,6 +207,7 @@ export const mutations = {
     handleAI(state) {
         state.engageAI == false ? (this.commit('resetProgress'), state.engageAI = true, setTimeout(() => { this.commit('handleAI') }, 5)) : state.engageAI = false
     },
+
     checkPiece(state, payload) {
         let left, top, tri1Top, tri2Top
         const checkBetween = (num) => num > -15 && num < 15
@@ -311,6 +304,7 @@ export const mutations = {
     handleEnd(state, val) {
         this.commit('handleSuccess', val)
         this.dispatch("audio/handleAudio", { mode: "stop", audioId: "super_ambiant" })
+        this.commit('GA_RESULTSET', val)
         state.view = 'outro'
         state.counter = 0
     },
@@ -321,33 +315,23 @@ export const mutations = {
         state.counter = 0,
         state.round = 2,
         state.round1Trans = true,
-        state.characterBank = [],
         state.end = false,
         state.freeze = false,
         state.success = false,
         state.showActivateButton = true,
-        state.entry = {
-            event_id: 'supercharged',
-            display_name: '',
-            email: '',
-            ntid: '',
-            score: 0,
-            time: '',
-            timeRaw: ''
-        },
+        state.gaResult.attempts = state.gaResult.attempts + 1
         this.commit('resetProgress')
         state.restart = !state.restart
     },
     //GOOGLE ANALYTICS STUFF
     GA_DATAHANDLE(state, payload) {
-        state.gaData.category = payload.category
-        state.gaData.question = payload.question
-        state.gaData.choice = payload.choice
-        window.dataLayer.push(state.gaData)
+        state.gaResult.aiActivateTime = state.counter
+        // window.dataLayer.push(state.gaData)
             // console.log(state.gaData.event)
     },
-    GA_RESULTSET(state) {
-        state.gaResult.winLose = state.correct.length > 2 ? 1 : 0
+    GA_RESULTSET(state, val) {
+        state.gaResult.winLose = val
+        state.gaResult.finishTime = state.counter
         this.commit('GA_STARTENDDATAPUSH', 'end')
     },
     GA_STARTENDDATAPUSH(state, val) {

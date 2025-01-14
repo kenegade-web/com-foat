@@ -46,6 +46,7 @@ export const puzzleGame = {
                 })
                 this.$store.dispatch('startCounter')
                 this.round == 2 && this.$store.commit('setPause')
+                this.$store.commit('GA_STARTENDDATAPUSH','start')
             })
         },
         organizePieces() {
@@ -82,7 +83,5 @@ export const puzzleGame = {
                 this.$store.commit('checkPiece', pieceInfo)
             }
         },
-       
     }
-
 }
