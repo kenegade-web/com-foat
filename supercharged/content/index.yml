@@ -23,10 +23,13 @@ transition:
   copy: <strong>The power of AI can help, but you still have to bring it home.</strong> <br><br>That was just a warm-up. Let’s see how you do with a more challenging puzzle. Try to imagine that the game pieces are offers. You’re trying to find the right combination to satisfy the customer, based on your conversation about their needs.<br><br><strong>The power of AI helps by focusing on what the customer is most likely to respond to favorably.</strong>
   button: FINAL PUZZLE
 results:
-  successHeader: You Did It!
+  successAchievement: 
+    - Lightning Speed!
+    - Electric Performance!  
+    - Boom! 
   failHeader: This Puzzle Can be Tricky
   successSubHeader: The AI Helps You, But it Can’t Replace You
-  copy: Was that one tougher? Notice that the power of AI made your job much simpler, but it was still up to you to make the final decisions. 
+  copy: Notice that the power of AI made your job much simpler, but it was still up to you to make the final decisions. 
   copy2: <strong><br>We rely on you to build meaningful customer relationships that stand the test of time.</strong> With AI-Powered Interactions in your corner, you’ll have more time to do just that.  <strong>Remember, if you see it, you can sell it!</strong><br>Thanks for playing.
   buttonSuccess: PLAY AGAIN
   buttonFail: TRY AGAIN

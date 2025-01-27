@@ -2,8 +2,9 @@
 .outro-module
     div#success(v-if="success")
         header
-            h1 {{data.successHeader}}
-            h2 {{data.successSubHeader}}
+            h1.mb-8 {{data.successAchievement[this.achievementIndex]}}
+            h2.mb-8 You solved puzzle 2 in {{finalTime}}!
+            h3 {{data.successSubHeader}}
     div#fail(v-else)
         header
             h1 {{data.failHeader}}
@@ -18,7 +19,13 @@
 <script>
 import { mapState, mapGetters } from "vuex";
 export default {
-  computed: { ...mapGetters({ data: "outroData" }), ...mapState(["view", "success"]) },
+    computed: {
+        ...mapGetters({ data: "outroData" }), ...mapState(["view", "success", "counter", "finalTime"]),
+        achievementIndex() {
+            let finalCounterIndex = this.counter > 90 ? 2  : this.counter > 45 ? 1 : 0;
+            return finalCounterIndex;
+        },
+    },
   mounted() {
     this.$store.commit("handleAnimate", "outroIn");
     this.$store.commit("showActivateButton", false);
@@ -35,6 +42,7 @@ export default {
       this.$store.commit("handleRestart");
     },
   },
+  
 };
 </script>
 
@@ -51,23 +59,23 @@ export default {
         flex-flow: column
         justify-content: center
         width: 100%
-    #success
+    #success, #fail
         header
             transition: all 1s
-            margin: 25vh auto 0
+            margin: 20vh auto 0
             font-weight: 400
             transition: all 1s
             margin-bottom: 1rem
-            text-shadow: 0 0 20px #fff, 0 0 10px #9C27B0, 0 0 40px #5A23B9, 0 0 20px #FF8F00, 0 0 50px #5A23B9, 0 0 60px #5A23B9, 0 0 30px #dd4af6
             h1
+                text-shadow: 0 0 20px #fff, 0 0 10px #9C27B0, 0 0 40px #5A23B9, 0 0 20px #FF8F00, 0 0 50px #5A23B9, 0 0 60px #5A23B9, 0 0 30px #dd4af6
                 @mixin x-font
-                font-size: 6rem
+                font-size: 4.5rem
                 letter-spacing: -3px
+                margin-bottom: 2rem
     header
         h1
             // font-size: 3rem
             line-height: 3.5rem
-            margin-bottom: 1rem
             transition: all 1s
         &.small
           h1
@@ -107,8 +115,7 @@ export default {
             width: 100%
             p
                 max-width: 90%
-            ul
-                max-width: 100%
+
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .outro-module
         scale: 1
@@ -140,19 +147,6 @@ export default {
             width: 100%
             p
                 max-width: 90%
-            ul
-                max-width: 100%
-@media only screen and (min-device-width: 1919px) and (min-device-height: 1079px) and (orientation: portrait)
-    .outro-module
-        margin-top: 1vh
-        header
-            width: 100%
-        section
-            width: 100%
-            p
-                max-width: 90%
-            ul
-                max-width: 100%
 
 @media only screen and (min-device-width: 1919px) and (min-device-height: 1079px) and (orientation: portrait)
     .outro-module
@@ -163,6 +157,16 @@ export default {
             width: 100%
             p
                 max-width: 90%
-            ul
-                max-width: 100%
+
+
+@media only screen and (min-device-width: 1919px) and (min-device-height: 1079px) and (orientation: portrait)
+    .outro-module
+        margin-top: 1vh
+        header
+            width: 100%
+        section
+            width: 100%
+            p
+                max-width: 90%
+
 </style>

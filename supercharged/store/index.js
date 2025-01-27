@@ -315,7 +315,7 @@ export const mutations = {
         this.dispatch("audio/handleAudio", { mode: "stop", audioId: "super_ambiant" })
         this.commit('GA_RESULTSET', val)
         state.view = 'outro'
-        state.counter = 0
+        // state.counter = 0
     },
     handleRestart(state) {
         state.view = 'game',
