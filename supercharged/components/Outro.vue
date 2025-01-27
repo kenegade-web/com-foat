@@ -51,11 +51,20 @@ export default {
         flex-flow: column
         justify-content: center
         width: 100%
+    #success
+        header
+            transition: all 1s
+            margin: 25vh auto 0
+            font-weight: 400
+            transition: all 1s
+            margin-bottom: 1rem
+            text-shadow: 0 0 20px #fff, 0 0 10px #9C27B0, 0 0 40px #5A23B9, 0 0 20px #FF8F00, 0 0 50px #5A23B9, 0 0 60px #5A23B9, 0 0 30px #dd4af6
+            h1
+                @mixin x-font
+                font-size: 6rem
+                letter-spacing: -3px
     header
-        transition: all 1s
-        margin: 20vh auto 0
         h1
-            @mixin x-font
             // font-size: 3rem
             line-height: 3.5rem
             margin-bottom: 1rem

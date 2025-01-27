@@ -5,7 +5,7 @@ export const state = () => ({
     puzzle4: puzzle.puzzle4,
     puzzle7: puzzle.puzzle7,
     animate: '',
-    counter: 20,
+    counter: 15,
     engageAI: false,
     view: 'title',
     round: 0,
@@ -14,7 +14,9 @@ export const state = () => ({
     response: false,
     win: false,
     end: false,
+    finalTime: 0,
     freeze: false,
+    gameTime: 0,
     showActivateButton: false,
     started: false,
     success: false,
@@ -139,7 +141,12 @@ export const mutations = {
         state.container.bottom = payload.bottom
         state.container.right = payload.right
     },
-
+    handleGameTime(state, val) {
+       state.gameTime = val  
+    },
+    setFinalTime(state) {
+       state.finalTime = state.gameTime  
+    },
     placePieces(state) {
         let windowWidth = window.innerWidth
         let windowHeight = window.innerHeight
@@ -251,6 +258,7 @@ export const mutations = {
             if (placed.length == 7) {
                 this.commit('handleVideo', { val: "play", video: "superlogo.mp4", time: 7000 })
                 this.dispatch("audio/handleAudio", { mode: "play", audioId: "superending" })
+                this.commit('setFinalTime')
                 setTimeout(() => {
                     this.commit('handleEnd', true)
                 }, 6000)
@@ -303,6 +311,7 @@ export const mutations = {
     },
     handleEnd(state, val) {
         this.commit('handleSuccess', val)
+        this.commit('setFinalTime')
         this.dispatch("audio/handleAudio", { mode: "stop", audioId: "super_ambiant" })
         this.commit('GA_RESULTSET', val)
         state.view = 'outro'

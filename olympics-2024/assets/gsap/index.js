@@ -11,9 +11,6 @@ export const animations = {
     mounted() {
         this.setIntro()
         window.gsap = gsap
-        // window.goalBox = document.querySelector('.goal-wrap').getBoundingClientRect()
-        // window.ball =document.querySelector('#ball')
-        // this.setBoard()
     },
 
     methods: {

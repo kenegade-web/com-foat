@@ -3,10 +3,12 @@ include ../assets/pug/four
 .game-module#game
     .modal
         .modal-content(v-if='round1Trans')
-            h1(v-html="gameData.header")
-            p.mb-4(v-html="gameData.copy")
-            p.mb-8(v-html="gameData.copy2")
-            button(@click='modalClick') ACTIVATE AI
+            h3.mb-8(v-html="gameData.header" v-if="this.part1")
+            h3.mb-8(v-html="gameData.header2" v-else)
+            p.mb-4(v-html="gameData.copy" v-if="this.part1")
+            p.mb-8(v-html="gameData.copy2" v-else)
+            button.small(@click='part1 = false' v-if="this.part1") LEARN MORE
+            button(@click='modalClick' v-else="this.part1") ACTIVATE AI
         .modal-content(v-else)
             h2(v-html="gameData.headerAlt")
     header
@@ -52,6 +54,7 @@ export default {
     return {
       selectedElement: false,
       showTimer: true,
+      part1: true,
     };
   },
   watch: {
@@ -185,9 +188,6 @@ export default {
               pointer-events: fill
             path
               pointer-events: fill
-        p
-            font-size: 1.5rem
-            text-align: center
     .modal
       @include full-center
       z-index: 2000
@@ -199,6 +199,9 @@ export default {
         height: 50vh
         @include flex-center
         flex-direction: column
+        p
+          font-size: 1.5rem
+          text-align: center
 
 @media (max-height: 700px) and (orientation: landscape)
     .game-module

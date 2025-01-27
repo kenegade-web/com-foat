@@ -79,8 +79,9 @@ export default {
       function str_pad_left(string, pad, length) {
         return (new Array(length + 1).join(pad) + string).slice(-length);
       }
-
-      return str_pad_left(minutes, "0", 2) + ":" + str_pad_left(seconds, "0", 2);
+      let timeString = str_pad_left(minutes, "0", 2) + ":" + str_pad_left(seconds, "0", 2);
+      this.$store.commit("handleGameTime", timeString);
+      return timeString;
     },
     activateAI() {
       this.$store.commit("handleVideo", {

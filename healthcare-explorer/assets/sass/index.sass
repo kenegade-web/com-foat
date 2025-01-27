@@ -1,0 +1,200 @@
+// fonts
+@font-face
+    font-family: 'XBold'
+    src: url('@/assets/fonts/XfinityBrownWeb-Bold.eot')
+    src: url('@/assets/fonts/XfinityBrownWeb-Bold.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Bold.woff2') format('woff2')
+
+@font-face
+    font-family: 'XReg'
+    src: url('@/assets/fonts/XfinityBrownWeb-Regular.eot')
+    src: url('@/assets/fonts/XfinityBrownWeb-Regular.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Regular.woff2') format('woff2')
+@import '../fonts/montserrat.css'
+// colors
+$cb-primary: #192f61
+$cb-secondary: #86d9f3
+$cb-white: #ffffff
+$cb-black: #00082b
+//
+$mtm-primary: #6138f5
+$mtm-secondary: #1f69ff
+$mtm-gray: #cdc6e1
+$mtm-black: #00082b
+$mtm-white: #faf8ff
+$mtm-dark: #463da5
+
+// mtm roygbiv
+$mtm-red: #DD1251
+$mtm-orange: #E45125
+$mtm-yellow: #FDB614
+$mtm-green: #008656
+$mtm-blue: #2B70B8
+$mtm-purple: #6138f5
+
+// xfinty roygbiv
+$x-red: #f60054
+$x-orange: #ff600a
+$x-yellow: #ffc21c
+$x-green: #00bb5d
+$x-blue: #1f69ff
+$x-purple: #683eff
+
+// css variables
+:root
+    --opacity: 0
+
+// mixins
+@mixin flex-center
+    display: flex
+    justify-content: center
+    align-items: center
+    text-align: center
+@mixin flex-center-fill
+    display: flex
+    justify-content: center
+    align-items: center
+    text-align: center
+    width: 100%
+    height: 100%
+@mixin flex-center-absolute
+    display: flex
+    justify-content: center
+    align-items: center
+    position: absolute
+    width: 100%
+    height: 100%
+@mixin x-font
+    font-family: 'XBold', sans-serif
+    font-size: 2rem
+    font-weight: 100
+@mixin x-font-bold
+    font-family: 'XReg', sans-serif
+    font-size: 2rem
+    font-weight: 700
+@mixin gradient
+    background: -moz-linear-gradient(top, rgba(1,6,29,0) 0%, rgba(1,6,29,0.45) 35%)
+    background: -webkit-linear-gradient(top, rgba(1,6,29,0) 0%,rgba(1,6,29,0.45) 35%)
+    background: linear-gradient(to bottom, rgba(1,6,29,0) 0%,rgba(1,6,29,0.45) 35%)
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#0000082b', endColorstr='#7300082b',GradientType=0 )
+
+// animations
+.fade-leave-active
+    transition: opacity 1.5s ease
+
+.fade-enter,
+.fade-leave-to
+    opacity: 0
+
+@keyframes correct
+    0%
+        background: $mtm-primary
+        border-color: $mtm-dark
+
+    50%
+        background: $x-green
+        border-color: $mtm-green
+
+    100%
+        background: $mtm-primary
+        border-color: $mtm-dark
+
+@keyframes incorrect
+    0%
+        background: $mtm-primary
+        border-color: $mtm-dark
+
+    50%
+        background: $x-red
+        border-color: $mtm-red
+
+    100%
+        background: $mtm-primary
+        border-color: $mtm-dark
+
+@keyframes blink
+    to
+        visibility: hidden
+
+// button
+button
+    width: 100%
+    max-width: 325px
+    height: 52px
+    background: $cb-white
+    margin: 0.15rem auto
+    padding: 0.75rem 0.25rem 0.65rem 0.25rem
+    border: 3px solid $cb-primary
+    border-radius: 1.25rem
+    font-family: montserrat, sans-serif
+    font-weight: 700
+    font-size: 1.2rem
+    // letter-spacing: 1px
+    line-height: 1.1
+    text-transform: uppercase
+    color: $cb-primary
+    transition: border 0.25s ease, color 0.25s ease, background 0.25s ease
+    appearance: none
+    cursor: pointer
+    &:hover
+        border: 3px solid $cb-secondary
+        color: $cb-secondary
+        background: white
+    &.primary
+        background: $cb-white
+        border: 3px solid $cb-primary
+        color: $cb-primary
+        &:hover
+            border: 3px solid $cb-black
+            background: darken($cb-white, 4%)
+            color: $cb-black
+    &.secondary
+        background: $cb-secondary
+        border: 3px solid $cb-secondary
+        color: $cb-primary
+        &:hover
+            border: 3px solid darken($cb-secondary, 3%)
+            background: lighten($cb-secondary, 3%)
+            color: darken($cb-primary, 3%)
+    &.correct
+        animation: correct ease-in-out 0.65s 3
+    &.incorrect
+        animation: incorrect ease-in-out 0.65s 3
+    &.disabled
+        pointer-events: none
+        opacity: 0.5
+
+// helpers
+body
+    overflow: hidden
+.freeze
+    pointer-events: none !important
+.x
+    display: none
+svg
+    width: 100%
+    height: 100%
+strong
+    font-weight: 600
+.tally strong
+    font-weight: 800
+    color: $cb-secondary
+.mute-button
+    color: $mtm-dark
+.outro-module a
+    color: #86d9f3
+    text-decoration: underline
+    text-underline-offset: 0.15rem
+// et
+@media (max-height: 650px)
+
+    .intro-1
+        p
+            font-size: 1rem
+        section
+            height: 65%
+    .intro-module.intro-3
+        section
+            span:nth-of-type(1)
+                margin-bottom: -24px
+
+// svg base styles
+@import svg.sass

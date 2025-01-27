@@ -1,0 +1,114 @@
+groupResults:
+  - team_name: Team Dy No Mite
+    time_1: "00:41:46"
+    time_2: "00:58:43"
+    time_3: 1:39:89
+    time_1_raw: 41461
+    time_2_raw: 58434
+    time_3_raw: 99895
+  - team_name: Superstars
+    time_1: "06:04:50"
+    time_2: 05:41:83
+    time_3: "11:46:33"
+    time_1_raw: 364501
+    time_2_raw: 341830
+    time_3_raw: 706331
+  - team_name: Team SuperWomen
+    time_1: "07:54:58"
+    time_2:
+    time_3:
+    time_1_raw: 474589
+    time_2_raw: 1000000
+    time_3_raw: 1000000
+singleResults:
+  - display_name: Kenneth Hall
+    time_1: "00:38:53"
+    time_2: 00:45:77
+    time_3: "1:24:31"
+    time_1_raw: 38538
+    time_2_raw: 45773
+    time_3_raw: 84311
+  - display_name: Jimmy
+    time_1: 00:38:76
+    time_2:
+    time_3:
+    time_1_raw: 38767
+    time_2_raw: 100000000
+    time_3_raw: 100000000
+  - display_name: test3
+    time_1: 00:38:80
+    time_2: "00:59:35"
+    time_3: 1:50:85
+    time_1_raw: 38806
+    time_2_raw: 59354
+    time_3_raw: 110851
+  - display_name: Kenny Hill
+    time_1: "00:41:12"
+    time_2: "00:49:40"
+    time_3: "1:30:52"
+    time_1_raw: 41128
+    time_2_raw: 49400
+    time_3_raw: 90528
+  - display_name: JJJ
+    time_1: "00:43:57"
+    time_2: "00:56:59"
+    time_3: "1:40:17"
+    time_1_raw: 43574
+    time_2_raw: 56597
+    time_3_raw: 100171
+  - display_name: JJWalker
+    time_1: 00:46:62
+    time_2: 01:07:81
+    time_3: "1:54:43"
+    time_1_raw: 46627
+    time_2_raw: 67810
+    time_3_raw: 114437
+  - display_name: Jess
+    time_1: "00:47:50"
+    time_2: "00:44:13"
+    time_3: 1:31:64
+    time_1_raw: 47505
+    time_2_raw: 44137
+    time_3_raw: 91642
+  - display_name: Ashlyn
+    time_1: 01:40:82
+    time_2:
+    time_3:
+    time_1_raw: 100826
+    time_2_raw: 1000000
+    time_3_raw: 1000000
+  - display_name: testo testerton
+    time_1: "04:53:07"
+    time_2:
+    time_3:
+    time_1_raw: 293071
+    time_2_raw: 1000000
+    time_3_raw: 1000000
+  - display_name: sa
+    time_1:
+    time_2: 00:53:61
+    time_3:
+    time_1_raw: 1000000
+    time_2_raw: 53613
+    time_3_raw: 1000000
+  - display_name: Patty
+    time_1:
+    time_2: "00:46:56"
+    time_3:
+    time_1_raw: 1000000
+    time_2_raw: 46569
+    time_3_raw: 1000000
+  - display_name: Kenneth Hall
+    time_1:
+    time_2:
+    time_3:
+    time_1_raw: 38538
+    time_2_raw: 45773
+    time_3_raw: 84311
+  - display_name: Kenneth Hall
+    time_1:
+    time_2: 00:45:77
+    time_3:
+    time_1_raw: 38538
+    time_2_raw: 45773
+    time_3_raw: 84311

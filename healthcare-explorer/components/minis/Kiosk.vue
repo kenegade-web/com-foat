@@ -1,0 +1,140 @@
+<template lang='pug'>
+.kiosk-mini
+    template(v-if='wonKiosk')
+        .overlay
+        .result(v-html='data[current].response')
+    template(v-else)
+        .full
+            #pick.tile(v-for='item, i in data[current].game.options' v-html='item' :data-pick='i + 1' ref='tile')
+</template>
+    
+<script>
+import { mapState, mapGetters } from 'vuex'
+export default {
+    computed: {
+        ...mapGetters({ data: 'taskData' }), ...mapState(['current', 'wonKiosk']),
+    },
+    mounted() {
+        this.$store.commit('handleFreeze', { val: true, time: 1500 })
+    },
+    watch: {
+        wonKiosk(val) {
+            this.$store.commit('handleComplete', 'correct')
+        }
+    },
+
+    methods: {
+        // handleClick(e) {
+        //     // e.target.classList.toggle('active')
+
+        //     // this.$store.commit('handleKiosk', e)
+        //     // this.firstPick === 0 ? (
+        //     //     e.target.classList.remove('active'),
+        //     //     e.target.classList.add('wrong'),
+        //     //     this.prevPick.classList.add('wrong'),
+        //     //     this.$refs.tile.forEach((item) => {
+        //     //         item.classList.remove('active')
+        //     //     }),
+        //     //     setTimeout(() => {
+        //     //         e.target.classList.remove('wrong'),
+        //     //             this.prevPick.classList.remove('wrong')
+        //     //     }, 650)
+        //     // ) : e.target.classList.add('active')
+        // }
+    },
+}
+</script>
+    
+<style lang='sass' scoped>
+.kiosk-mini
+    @include flex-center-absolute
+    flex-flow: row wrap
+    width: 50%
+    height: 50%
+    top: 25%
+    right: 50px
+    z-index: 10
+    .overlay
+        position: absolute
+    .result
+        font-size: 1.5rem
+        font-weight: 500
+        color: $cb-white
+        font-weight: 600
+        text-shadow: 0 0 40px rgb(0 0 0 / 88%)
+    .full
+        @include flex-center
+        flex-flow: row wrap
+        padding-bottom: 0.25rem
+        width: 100%
+        height: 100%
+        .tile
+            @include flex-center
+            justify-content: flex-start
+            width: 100%
+            height: 22.5%
+            font-size: 1rem
+            font-weight: 600
+            padding: 0 0.5rem 0 1rem
+            text-align: left
+            margin: 0.25rem 0
+            background: darken($cb-secondary, 20%)
+            border: $cb-secondary 4px solid
+            transition: border-color 0.35s ease
+            cursor: pointer
+            &:hover, &.active
+                border-color: $cb-primary
+            &.wrong
+                animation: wrong ease-in-out 0.65s 2
+            &.right
+                animation: right ease-in-out 0.65s 2
+    &.c1
+        .tile:nth-child(1)
+            background: darken($x-green, 8%)
+            border-color: $x-green
+            animation: none
+    &.c2
+        .tile:nth-child(2)
+            background: darken($x-green, 8%)
+            border-color: $x-green
+            animation: none
+    &.c3
+        .tile:nth-child(3)
+            background: darken($x-green, 8%)
+            border-color: $x-green
+            animation: none
+    &.c4
+        .tile:nth-child(4)
+            background: darken($x-green, 8%)
+            border-color: $x-green
+            animation: none
+    &.c5
+        .tile:nth-child(5)
+            background: darken($x-green, 8%)
+            border-color: $x-green
+            animation: none
+@keyframes right
+    0%
+        background: darken($cb-secondary, 20%)
+        border-color: $cb-secondary
+
+    50%
+        background: darken($x-green, 8%)
+        border-color: $x-green
+
+    100%
+        background: darken($cb-secondary, 20%)
+        border-color: $cb-secondary
+@keyframes wrong
+    0%
+        background: darken($cb-secondary, 20%)
+        border-color: $cb-secondary
+
+    50%
+        background: darken($x-red, 8%)
+        border-color: $x-red
+
+    100%
+        background: darken($cb-secondary, 20%)
+        border-color: $cb-secondary
+</style>
