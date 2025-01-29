@@ -12,7 +12,7 @@
 
 //Rotation Overlay
 .overlay
-    display: block
+    display: none
     position: absolute
     top: 0
     background: rgb(59, 56, 56)
@@ -20,12 +20,6 @@
     width: 100%
     height: 100%
     z-index: 10000
-.overlay .phone
-    animation: sizeIncrease .5s forwards ease, borderIncrease .5s .5s forwards ease, rotateRight .7s 1s forwards ease
-.overlay .phone i
-    animation: fadePhoneIn .5s .8s forwards ease
-.overlay .iconContainer p
-    animation: fadePhoneIn .5s 1.3s forwards ease
 
 
 .iconContainer
@@ -64,10 +58,15 @@
         opacity: 0
 
 
-@media (min-width: 567px)
+@media screen and (max-width: 768px) 
     .overlay
-        display: none
-
+        display: block
+    .overlay .phone
+        animation: sizeIncrease .5s forwards ease, borderIncrease .5s .5s forwards ease, rotateRight .7s 1s forwards ease
+    .overlay .phone i
+        animation: fadePhoneIn .5s .8s forwards ease
+    .overlay .iconContainer p
+        animation: fadePhoneIn .5s 1.3s forwards ease
 
 
 
