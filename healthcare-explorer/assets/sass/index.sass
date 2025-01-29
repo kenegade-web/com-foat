@@ -1,42 +1,4 @@
-// fonts
-@font-face
-    font-family: 'XBold'
-    src: url('@/assets/fonts/XfinityBrownWeb-Bold.eot')
-    src: url('@/assets/fonts/XfinityBrownWeb-Bold.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Bold.woff2') format('woff2')
 
-@font-face
-    font-family: 'XReg'
-    src: url('@/assets/fonts/XfinityBrownWeb-Regular.eot')
-    src: url('@/assets/fonts/XfinityBrownWeb-Regular.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Regular.woff2') format('woff2')
-@import '../fonts/montserrat.css'
-// colors
-$cb-primary: #192f61
-$cb-secondary: #86d9f3
-$cb-white: #ffffff
-$cb-black: #00082b
-//
-$mtm-primary: #6138f5
-$mtm-secondary: #1f69ff
-$mtm-gray: #cdc6e1
-$mtm-black: #00082b
-$mtm-white: #faf8ff
-$mtm-dark: #463da5
-
-// mtm roygbiv
-$mtm-red: #DD1251
-$mtm-orange: #E45125
-$mtm-yellow: #FDB614
-$mtm-green: #008656
-$mtm-blue: #2B70B8
-$mtm-purple: #6138f5
-
-// xfinty roygbiv
-$x-red: #f60054
-$x-orange: #ff600a
-$x-yellow: #ffc21c
-$x-green: #00bb5d
-$x-blue: #1f69ff
-$x-purple: #683eff
 
 // css variables
 :root
@@ -144,16 +106,17 @@ button
         color: $cb-primary
         &:hover
             border: 3px solid $cb-black
-            background: darken($cb-white, 4%)
+            // background: darken($cb-white, 4%)
+            background: color.scale($cb-white, $lightness: -4%)
             color: $cb-black
     &.secondary
         background: $cb-secondary
         border: 3px solid $cb-secondary
         color: $cb-primary
         &:hover
-            border: 3px solid darken($cb-secondary, 3%)
-            background: lighten($cb-secondary, 3%)
-            color: darken($cb-primary, 3%)
+            border: 3px solid color.scale($cb-white, $lightness: -3%)
+            background: color.scale($cb-secondary, $lightness: 3%)
+            color: color.scale($cb-primary, $lightness: -3%)
     &.correct
         animation: correct ease-in-out 0.65s 3
     &.incorrect
@@ -185,7 +148,6 @@ strong
     text-underline-offset: 0.15rem
 // et
 @media (max-height: 650px)
-
     .intro-1
         p
             font-size: 1rem
@@ -196,5 +158,3 @@ strong
             span:nth-of-type(1)
                 margin-bottom: -24px
 
-// svg base styles
-@import svg.sass

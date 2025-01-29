@@ -12,10 +12,11 @@ export const state = () => ({
     view: 'game',
     animate: '',
     modal: false,
-    dock: 'false',
+    // dock: 'false',
+    dock: true,
 
     // Game progress
-    intro: 1,
+    intro: 0,
     outro: false,
     carl: 0,
     note: 0,
@@ -31,6 +32,7 @@ export const state = () => ({
 
     // Game state
     current: '',
+    //complete: [kiosk]
     complete: [0,0,0,0,0,0,0],
     roomWin: 0,
     isRestart: false,
@@ -142,9 +144,9 @@ export const getters = {
 
     // Get modal data based on room
     modalData: state => state.room === 1
-        ? ['smartboard', 'computer', 'fax', 'phone', 'keyboard', 'light', 'printer', 'trash', 'postit', 'poster']
-        : state.room === 2 && !state.isOffice
-        ? ['kiosk', 'tv', 'table', 'sign', 'desk', 'light', 'pillow', 'remote']
+        ? ['kiosk',  'magazines', 'painting', 'receptionist', 'door']
+        : state.room === 2
+        ? ['tablet', 'bloodpressure', 'otoscope', 'laptop', 'stool', 'door']
         : ['cell', 'laptop', 'note', 'tent', 'monitor']
 }
 
@@ -360,21 +362,18 @@ export const mutations = {
             state.current === 4 && val === 'correct' && (state.complete[4] = 1)
 
             // Task 5: Complete if Task 1 done
-            state.current === 5 && state.complete[1] && (state.complete[5] = 1, state.animate = 'check')
-
-            // Task 6: Auto-complete with light animation
-            state.current === 6 && (state.complete[6] = 1, state.animate = 'checkLight')
-
-            // Task 7: Auto-complete
-            state.current === 7 && (state.complete[7] = 1)
-
-            // Carl counter
-            state.current === 9 && state.carl < 6 && state.modal && state.carl++
+            state.current === 5 && state.complete[1] && (
+                // state.complete[5] = 1,
+                // state.animate = 'check',
+                setTimeout(() => {
+                    this.commit('handleDismissRound', true)
+                }, 2000)
+            )
 
             // Check all complete
-            state.complete.length === 8 && state.complete.reduceRight((a, b) => a + b) === 7 && setTimeout(() => {
-                this.commit('handleDismissRound', true)
-            }, 1000)
+            // state.complete.length === 8 && state.complete.reduceRight((a, b) => a + b) === 7 && setTimeout(() => {
+            //     this.commit('handleDismissRound', true)
+            // }, 1000)
         }
 
         // For room 2 tasks
@@ -437,26 +436,34 @@ export const mutations = {
         state.animate = 'outro'
         state.roomWin = state.room
     },
+    // Handle game end
+    handleRoom(state) {
+        state.animate = 'examIn'
+        state.room == 1 ? state.room = 2 :
+            state.room == 2 ? state.room = 3 :
+                state.room == 3 ? state.room = 1 :
+                    null
+    },
 
     // Progress to next room
-    handleNextRoom(state) {
-        state.room = state.room === 1 ? 2 : 1
-        state.result = ''
-        state.outro = false
-        state.animate = 'intro'
-        state.complete = [0,0,0,0,0,0,0]
-        state.current = ''
-        state.modal = false
-        state.lastMinute = false
-        state.lastSecond = false
-        state.timerStopped = false
-        state.timerFirstGo = true
-        state.timerGo = false
-        state.timerReset = true
-        state.clearChecks = true
-        state.intro = 3
-        state.combo = true
-    },
+    // handleNextRoom(state) {
+    //     state.room = state.room === 1 ? 2 : 1
+    //     state.result = ''
+    //     state.outro = false
+    //     state.animate = 'intro'
+    //     state.complete = [0,0,0,0,0,0,0]
+    //     state.current = ''
+    //     state.modal = false
+    //     state.lastMinute = false
+    //     state.lastSecond = false
+    //     state.timerStopped = false
+    //     state.timerFirstGo = true
+    //     state.timerGo = false
+    //     state.timerReset = true
+    //     state.clearChecks = true
+    //     state.intro = 3
+    //     state.combo = true
+    // },
 
     // Handle pick game
     handlePick(state, val) {
@@ -739,6 +746,12 @@ export const actions = {
   // End current round
   endRound({ commit, state }) {
     this.commit('handleEnd')
+    commit('stopTimerWin')
+    },
+  
+  // End current round
+  nextRoom({ commit }) {
+    this.commit('handleRoom')
     commit('stopTimerWin')
   },
 

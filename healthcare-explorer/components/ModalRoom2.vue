@@ -10,58 +10,25 @@
         span(v-if='current === 1')
             p(v-html='data[current].text')
         span(v-if='current === 2')
-            span(v-if='complete[1]')
-                p(v-html='data[current].text')
+            p(v-html='data[current].text')
         span(v-if='current === 3')
-            span(v-if='complete[7]')
-                p(v-html='data[current].text')
+            p(v-html='data[current].text')
         span(v-if='current === 4')
             span(v-if='complete[1]')
+                p.info(v-html='data[current].complete')
+            span(v-else)
                 p.info(v-html='data[current].text')
         span(v-if='current === 5')
             span(v-if='complete[1]')
+                p(v-html='data[current].complete')
+            span(v-else)
                 p(v-html='data[current].text')
-        span(v-if='current === 6')
-            p(v-html='data[current].text')
     section
         .checked
             img(src='img/icon-complete.svg')
-        span(v-if='current === 2')
-            span.mini(v-if='complete[1]')
-                img(:src='`img/${data[current].image}`')
-                MinisMatch
-            img(v-else :src='`img/${data[current].image2}`')
-        span.w-full(v-else-if='current === 3')
-            span.mini(v-if='complete[7]')
-                p.tally(v-html='`<strong>${pickRight.length - 1}</strong>&nbsp;/ 5`' :class='{complete: wonPick}')
-                template(v-if='wonPick')
-                    .result
-                        p(v-html='data[current].response')
-                template(v-else)
-                    +pickGame
-            img(v-else :src='`img/${data[current].image2}`')
-        span.w-full(v-else-if='current === 4')
-            template(v-if='wonPhone')
-                .result
-                    p(v-html='data[current].response')
-            template(v-else)
-                span.mini(v-if='complete[1]')
-                    +phoneGame
-                span(v-else)
-                    img(:src='`img/${data[current].image2}`')
-        span(v-else-if='current === 5')
-            img(v-if='complete[1]' :src='`img/${data[current].image}`')
-            img(v-else :src='`img/${data[current].image2}`')
-        span(v-else-if='current === 6')
-            img.light-on(:src='`img/${data[current].image2}`')
-            img(:src='`img/${data[current].image}`')
-        span(v-else-if='current === 9')
-            span(v-if='carl === 2')
-                img(:src='`img/${data[current].image}`')
-            span(v-if='carl === 4')
-                img(:src='`img/${data[current].image2}`')
-            span(v-if='carl === 6')
-                img(:src='`img/${data[current].image3}`')
+        span(v-if='current === 5')
+            img(v-if='complete[1]' :src='`img/${data[current].image2}`')
+            img(v-else :src='`img/${data[current].image}`')
         span(v-else)
             img(:src='`img/${data[current].image}`')
     footer
@@ -69,37 +36,26 @@
             span
                 p(v-html='data[current].alt')
         span(v-else-if='current === 2')
-            span(v-if='complete[1]')
-                p.info(v-html='data[current].game.copy')
-            span(v-else)
-                p(v-html='data[current].alt')
+            p.info(v-html='data[current].alt')
         span(v-else-if='current === 3')
-            span(v-if='complete[7]')
-                p.info(v-html='data[current].game.copy')
-            span(v-else)
-                p(v-html='data[current].alt')
+            p.info(v-html='data[current].alt')
         span(v-else-if='current === 4')
             span(v-if='complete[1]')
-                p.hint(v-html='data[current].response2' :class='{active: wrongPhone}')
-                p.info(v-html='data[current].game.copy')
+                p.info(v-html='data[current].alt2')
             span(v-else)
-                p(v-html='data[current].alt')
+                p.info(v-html='data[current].alt')
         span(v-else-if='current === 5')
             span(v-if='!complete[1]')
                 p(v-html='data[current].alt')
-        span(v-else-if='current === 7')
-            span
-                p(v-html='data[current].text')
-        span(v-else-if='current === 8')
-            span
-                p(v-html='data[current].text')
+            span(v-else)
+                button.next(@click='closeModal') Next
     .overlay(@click='closeModal')
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'taskData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'outro', 'carl', 'pickRight', 'wonPick', 'wonPhone', 'wrongPhone', 'dismissRound']) },
+    computed: { ...mapGetters({ data: 'taskData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'dismissRound'])},
     mounted() {
         this.getSize()
     },
@@ -110,11 +66,11 @@ export default {
     },
     methods: {
         closeModal(e) {
-            if (e.srcElement.className === 'overlay' || e.srcElement.className === 'close') {
-                this.dismissRound ? (this.$store.dispatch('endRound'),
+            if (e.srcElement.className === 'overlay' || e.srcElement.className === 'close' || e.srcElement.className === 'next' ) {
+                this.dismissRound ? (this.$store.dispatch('nextRoom'),
                     setTimeout(() => {
                         this.$store.commit('handleDismissRound', false)
-                        this.$store.dispatch('postScore')
+                        // this.$store.dispatch('postScore')
                     }, 1000)) : this.modal && this.$store.commit('handleModal')
             }
         },
@@ -141,9 +97,11 @@ export default {
     // min-height: 525px !important
     // border-radius: 3rem
     border: 8px solid $cb-white
-    box-shadow: 0 0 12px transparentize($cb-primary, 0.5 )
+    box-shadow: 0 0 12px color.scale($cb-primary, $alpha: -50%)
+    // box-shadow: 0 0 12px transparentize($cb-primary, 0.5 )
     padding: 0 2.5%
-    background: url('~static/img/cobweb.png') transparentize($cb-primary, 0.03 )
+    background: radial-gradient(ellipse, rgb(85, 138, 246) 27%, rgb(25, 42, 168) 66%, #192f61 100%)
+    //  color.scale($cb-primary, $alpha: -3%)
     // background: transparentize($cb-primary, 0.03 )
     z-index: 100
     opacity: 0 // gsap
@@ -160,13 +118,14 @@ export default {
             margin-top: 10px
     header
         flex-flow: column
-        padding: 0.75rem 0.25rem 0.25rem 0.25rem
-        color: $cb-secondary
+        padding: 1.25rem 0.25rem .75rem 0.25rem
         z-index: 101
         h1
             font-family: XReg, sans-serif
             font-size: 2.25rem
-            margin-bottom: 1rem
+            // margin-bottom: 1rem
+        p
+            line-height: 1.5
         .close
             content: url(~/static/img/icon-close.svg)
             position: absolute
@@ -174,8 +133,9 @@ export default {
             top: 10px
             right: 9px
             cursor: pointer
+        
     section
-        height: 50%
+        height: 70%
         border-radius: 2.5rem
         overflow: hidden
         position: relative

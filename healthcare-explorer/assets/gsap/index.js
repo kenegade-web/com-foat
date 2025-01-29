@@ -37,6 +37,12 @@ export const animations = {
             tl.to('.dock-module', {duration: 0.5, y: '100%', opacity: 0, ease: 'power2.out'})
               .to('.game-board', {duration: 0.5, opacity: 0, ease: 'power2.out'}, '<')
         },
+        playExam() {
+            console.log('exam in')
+            const tl = gsap.timeline()
+            tl.set('.game-board', {opacity: 0})
+              .to('.game-board', {duration: 0.5, opacity: 1, ease: 'power2.out'}, '> +0.25')
+        },
         playOffice() {
             console.log('office in')
             const tl = gsap.timeline()

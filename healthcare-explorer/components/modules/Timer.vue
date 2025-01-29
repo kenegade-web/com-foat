@@ -119,5 +119,5 @@ export default {
           color: $x-red
     &.blink
       span
-        animation: blink 1s steps(5, start) infinite
+        animation: blink 1s steps(3, start) infinite
 </style>

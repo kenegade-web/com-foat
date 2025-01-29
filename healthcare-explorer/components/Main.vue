@@ -22,6 +22,9 @@ export default {
     middleware: ['password-protect'],
     mixins: [animations],
     computed: { ...mapGetters({}), ...mapState(['view', 'intro', 'outro', 'animate']) },
+    mounted() {
+        this.$store.commit('handleAnimate', 'intro')
+    },
     watch: {
         // gsap watcher
         animate(val) {
@@ -40,6 +43,11 @@ export default {
                     this.playModal()
                 })
             }
+            if (val === 'examIn') {
+                this.$nextTick(() => {
+                    this.playExam()
+                })
+            }
             if (val === 'check') {
                 this.$nextTick(() => {
                     this.playCheck()
@@ -48,11 +56,6 @@ export default {
             if (val === 'checkLight') {
                 this.$nextTick(() => {
                     this.playCheckLight()
-                })
-            }
-            if (val === 'officeIn') {
-                this.$nextTick(() => {
-                    this.playOffice()
                 })
             }
             if (val === 'officeOut') {

@@ -54,7 +54,7 @@ export default {
     min-height: 525px !important
     padding: 0 2.5%
     border-radius: 3rem
-    background: transparentize($cb-primary, 0.03 )
+    background: color.scale($cb-primary, $alpha: -3%)
     z-index: 100
     header, section, footer
         @include flex-center

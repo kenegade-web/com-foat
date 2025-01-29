@@ -3,26 +3,25 @@
     include ../assets/pug/index
     .exit-icon(v-if='intro === 0 && !outro' @click='handleExit')
         +exit
-    Room1(v-if='modal && room === 1')
-    Room2(v-if='modal && room === 2')
+    ModalRoom1(v-if='modal && (room === 1 || room === 2)')
+    //- ModalRoom2(v-if='modal && room === 2')
     .game-board(v-if='room === 1' :class='{intro: !intro, outro: outro}' :key='1')
         .over(v-if='complete[6]' :style='boardSize')
-        +room1
-    .game-board(v-if='room === 2 && !isOffice' :class='{intro: !intro, outro: outro}' :key='2')
-        +room2
-    .game-board.office(v-if='room === 2 && isOffice' :class='{intro: !intro, outro: outro}' :key='3')
-        .cta( :style='modalSize')
-            p.tally(v-html='`<strong>${officeRight}</strong>&nbsp;/ 2`' :class='{complete: officeRight === 2}')
-            button.secondary(@click='handleRoom') ← Return to Lobby
+        //- +room1
+        +room1Alt
+    .game-board(v-if='room === 2' :class='{intro: !intro, outro: outro}' :key='2')
+        +room2Alt
+    .game-board(v-if='room === 3' :class='{intro: !intro, outro: outro}' :key='2')
         +room3
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ items: 'modalData' }), ...mapState(['modalSize', 'room', 'modal', 'intro', 'outro', 'dock', 'complete', 'boardSize', 'isOffice', 'freeze', 'roomWin', 'officeRight', 'isRestart']) },
+    computed: { ...mapGetters({ items: 'modalData' }), ...mapState(['modalSize', 'room', 'modal', 'intro', 'outro', 'dock', 'complete', 'boardSize', 'freeze', 'isRestart']) },
     mounted() {
         this.getSize()
+        this.handleClicks(this.items)
     },
     watch: {
         room(val) {
@@ -88,63 +87,64 @@ export default {
                 document.querySelector(`#${item}`).addEventListener('click', () => {
                     console.log(id + 1)
                     console.log(item)
-                    this.room === 2 && this.isOffice
-                        ? this.$store.commit('handleCurrent', id + 9)
-                        : this.$store.commit('handleCurrent', id + 1)
+                    this.$store.commit('handleCurrent', id + 1)
+                //     this.room === 2 && this.isOffice
+                //         ? this.$store.commit('handleCurrent', id + 9)
+                //         : this.$store.commit('handleCurrent', id + 1)
 
 
                     if (this.room === 1) {
-                        // add phone game
-                        if (id + 1 === 4 && this.complete[1]) {
-                            setTimeout(() => {
-                                let num = document.querySelectorAll('#num')
-                                num.forEach((el) => {
-                                    el.addEventListener('click', (e) => {
-                                        e.currentTarget.classList.contains('num5') ? (
-                                            e.currentTarget.classList.add('right'),
-                                            this.$store.commit('handlePhone'),
-                                            this.$store.commit('handleComplete', 'correct')
-                                        ) : (
-                                            setTimeout(() => {
-                                                this.$store.commit('handlePhone', 'wrong')
-                                            }, 1500),
-                                            e.currentTarget.classList.add('wrong')
-                                        )
-                                        setTimeout(() => {
-                                            el.classList.remove('wrong')
-                                        }, 1500)
-                                    })
-                                })
+                //         // add phone game
+                //         if (id + 1 === 4 && this.complete[1]) {
+                //             setTimeout(() => {
+                //                 let num = document.querySelectorAll('#num')
+                //                 num.forEach((el) => {
+                //                     el.addEventListener('click', (e) => {
+                //                         e.currentTarget.classList.contains('num5') ? (
+                //                             e.currentTarget.classList.add('right'),
+                //                             this.$store.commit('handlePhone'),
+                //                             this.$store.commit('handleComplete', 'correct')
+                //                         ) : (
+                //                             setTimeout(() => {
+                //                                 this.$store.commit('handlePhone', 'wrong')
+                //                             }, 1500),
+                //                             e.currentTarget.classList.add('wrong')
+                //                         )
+                //                         setTimeout(() => {
+                //                             el.classList.remove('wrong')
+                //                         }, 1500)
+                //                     })
+                //                 })
 
-                            }, 1500)
-                        }
-                        // add pick game
-                        if (id + 1 === 3 && this.complete[7]) {
-                            setTimeout(() => {
-                                let picks = document.querySelectorAll('#pick')
-                                picks.forEach((pick) => {
-                                    pick.addEventListener('click', (e) => {
-                                        e.currentTarget.classList.toggle('active')
-                                        this.$store.commit('handlePick', e)
-                                    })
-                                })
-                            }, 1500)
-                        }
+                //             }, 1500)
+                //         }
+                //         // add pick game
+                //         if (id + 1 === 3 && this.complete[7]) {
+                //             setTimeout(() => {
+                //                 let picks = document.querySelectorAll('#pick')
+                //                 picks.forEach((pick) => {
+                //                     pick.addEventListener('click', (e) => {
+                //                         e.currentTarget.classList.toggle('active')
+                //                         this.$store.commit('handlePick', e)
+                //                     })
+                //                 })
+                //             }, 1500)
+                //         }
                     }
-                    if (this.room === 2) {
-                        // add kiosk game
-                        if (id + 1 === 1) {
-                            setTimeout(() => {
-                                let picks = document.querySelectorAll('#pick')
-                                picks.forEach((pick) => {
-                                    pick.addEventListener('click', (e) => {
-                                        e.currentTarget.classList.toggle('active')
-                                        this.$store.commit('handleKiosk', e)
-                                    })
-                                })
-                            }, 1500)
-                        }
-                    }
+                //     if (this.room === 2) {
+                //         // add kiosk game
+                //         if (id + 1 === 1) {
+                //             setTimeout(() => {
+                //                 let picks = document.querySelectorAll('#pick')
+                //                 picks.forEach((pick) => {
+                //                     pick.addEventListener('click', (e) => {
+                //                         e.currentTarget.classList.toggle('active')
+                //                         this.$store.commit('handleKiosk', e)
+                //                     })
+                //                 })
+                //             }, 1500)
+                //         }
+                    // }
                 })
             })
         },
@@ -228,7 +228,7 @@ export default {
         position: absolute
         overflow: visible
         width: 90%
-        max-width: 1080px
+        max-width: 1200px
         max-height: 750px
         #border
             stroke: $cb-black
@@ -240,7 +240,7 @@ export default {
         left: 1vw
         z-index: 100
         rotate: 180deg
-        background: transparentize($cb-primary, 0.7)
+        background: color.scale($cb-primary, $alpha: -70%)
         border-radius: 8px
         cursor: pointer
         opacity: 1

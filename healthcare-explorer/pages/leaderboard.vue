@@ -132,7 +132,8 @@ export default {
         left: 1vw
         z-index: 100
         rotate: 180deg
-        background: transparentize($cb-primary, 0.7)
+        background: color.scale($cb-primary, $alpha: -7%)
+        // background: transparentize($cb-primary, 0.7)
         border-radius: 8px
         cursor: pointer
         opacity: 1
@@ -148,7 +149,7 @@ export default {
         height: 92%
         padding: 0 2.5%
         border-radius: 3rem
-        background: url('~static/img/frame.png') transparentize($cb-primary, 0.01 ) no-repeat
+        background: url('~static/img/frame.png') color.scale($cb-primary, $alpha: -.02%) no-repeat
         border: 2px solid #d6d6d6
         box-shadow: 0 0 30px
         background-size: cover
@@ -215,7 +216,7 @@ export default {
                 display: flex
                 width: 100%
                 height: 100%
-                background: transparentize($cb-white, 0.025)
+                background: color.scale($cb-white, $alpha: -.07%)
                 padding: 0.5rem 1rem
                 overflow-y: scroll
                 max-height: 55vh

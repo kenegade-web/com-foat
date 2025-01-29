@@ -78,7 +78,8 @@ export default {
             padding: 0 0.5rem 0 1rem
             text-align: left
             margin: 0.25rem 0
-            background: darken($cb-secondary, 20%)
+            // background: darken($cb-secondary, 20%)
+            background: color.scale($cb-secondary, $lightness: -20%)
             border: $cb-secondary 4px solid
             transition: border-color 0.35s ease
             cursor: pointer
@@ -90,51 +91,54 @@ export default {
                 animation: right ease-in-out 0.65s 2
     &.c1
         .tile:nth-child(1)
-            background: darken($x-green, 8%)
+            // background: darken($x-green, 8%)
+            background: color.scale($x-green, $lightness: -8%)
             border-color: $x-green
             animation: none
     &.c2
         .tile:nth-child(2)
-            background: darken($x-green, 8%)
+            background: color.scale($x-green, $lightness: -8%)
             border-color: $x-green
             animation: none
     &.c3
         .tile:nth-child(3)
-            background: darken($x-green, 8%)
+            background: color.scale($x-green, $lightness: -8%)
             border-color: $x-green
             animation: none
     &.c4
         .tile:nth-child(4)
-            background: darken($x-green, 8%)
+            background: color.scale($x-green, $lightness: -8%)
             border-color: $x-green
             animation: none
     &.c5
         .tile:nth-child(5)
-            background: darken($x-green, 8%)
+            background: color.scale($x-green, $lightness: -8%)
             border-color: $x-green
             animation: none
 @keyframes right
     0%
-        background: darken($cb-secondary, 20%)
+        // background: darken($cb-secondary, 20%)
+        background: color.scale($cb-secondary, $lightness: -20%)
         border-color: $cb-secondary
 
     50%
-        background: darken($x-green, 8%)
+        background: color.scale($x-green, $lightness: -8%)
         border-color: $x-green
 
     100%
-        background: darken($cb-secondary, 20%)
+        background: color.scale($cb-secondary, $lightness: -20%)
         border-color: $cb-secondary
 @keyframes wrong
     0%
-        background: darken($cb-secondary, 20%)
+        background: color.scale($cb-secondary, $lightness: -20%)
         border-color: $cb-secondary
 
     50%
-        background: darken($x-red, 8%)
+        // background: darken($x-red, 8%)
+        background: color.scale($x-red, $lightness: -8%)
         border-color: $x-red
 
     100%
-        background: darken($cb-secondary, 20%)
+        background: color.scale($cb-secondary, $lightness: -20%)
         border-color: $cb-secondary
 </style>

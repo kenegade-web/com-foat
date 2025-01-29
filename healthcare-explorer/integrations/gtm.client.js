@@ -12,7 +12,8 @@ export const onLoad = (callback, delay = 1) => {
 
 export default ({ app }) => {
     onLoad(() => {
-        const gId = 'GTM-MZ3NBT2';
+        const gId = '####';
+        // const gId = 'GTM-MZ3NBT2';
         const script = document.createElement("script");
         script.defer = true;
 

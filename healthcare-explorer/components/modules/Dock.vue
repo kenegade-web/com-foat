@@ -21,6 +21,7 @@ export default {
         // maybe use $el instead of document
         modal(val) {
             this.$store.commit('handleComplete')
+            console.log('modal', val)
             if (val) {
                 setTimeout(() => {
                     this.$store.commit('handleComplete')

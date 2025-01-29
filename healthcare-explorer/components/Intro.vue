@@ -109,7 +109,7 @@ export default {
     flex-flow: column wrap
     padding: 0 2.5%
     border-radius: 3rem
-    background: transparentize($cb-primary, 0.01 ) no-repeat
+    background: color.scale($cb-primary, $alpha: -1%)
     // background: url('~static/img/spooky/frame.png') transparentize($cb-primary, 0.01 ) no-repeat
     background-size: cover
     border: 2px solid #d6d6d6

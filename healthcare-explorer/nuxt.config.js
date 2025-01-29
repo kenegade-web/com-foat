@@ -3,7 +3,7 @@ export default {
     target: "static",
 
     head: {
-        title: "Solutions Explorer",
+        title: "Healthcare Explorer",
         htmlAttrs: {
             lang: "en",
         },
@@ -85,10 +85,10 @@ export default {
     },
     router: {
         // base: process.env.NODE_ENV === "production" ? "/solutions-explorer/escape" : "/",
-        base: process.env.NODE_ENV === "production" ? "/solutions-explorer/game" : "/",
+        base: process.env.NODE_ENV === "production" ? "/healthcare-explorer/game" : "/",
     },
     generate: {
-        dir: "game",
+        dir: "preview",
     },
     server: {
         host: "0.0.0.0", // default: localhost

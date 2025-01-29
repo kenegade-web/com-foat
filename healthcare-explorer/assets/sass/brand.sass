@@ -1,0 +1,56 @@
+@use 'sass:color'
+
+@font-face
+    font-family: 'XBold'
+    src: url('@/assets/fonts/XfinityBrownWeb-Bold.eot')
+    src: url('@/assets/fonts/XfinityBrownWeb-Bold.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Bold.woff2') format('woff2')
+
+@font-face
+    font-family: 'XReg'
+    src: url('@/assets/fonts/XfinityBrownWeb-Regular.eot')
+    src: url('@/assets/fonts/XfinityBrownWeb-Regular.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Regular.woff2') format('woff2')
+@import '../fonts/montserrat.css'
+// colors
+$cb-primary: #192f61
+$cb-secondary: #86d9f3
+$cb-white: #ffffff
+$cb-black: #00082b
+//
+$mtm-primary: #6138f5
+$mtm-secondary: #1f69ff
+$mtm-gray: #cdc6e1
+$mtm-black: #00082b
+$mtm-white: #faf8ff
+$mtm-dark: #463da5
+
+// mtm roygbiv
+$mtm-red: #DD1251
+$mtm-orange: #E45125
+$mtm-yellow: #FDB614
+$mtm-green: #008656
+$mtm-blue: #2B70B8
+$mtm-purple: #6138f5
+
+// xfinty roygbiv
+$x-red: #f60054
+$x-orange: #ff600a
+$x-yellow: #ffc21c
+$x-green: #00bb5d
+$x-blue: #1f69ff
+$x-purple: #683eff
+
+svg#board
+    #areas
+        & > g
+            cursor: pointer
+            z-index: 2
+            .item-stroke, .item-fill
+                transition: fill-opacity, 0.35s ease
+            &:hover, &.active
+                .item-stroke
+                    fill-opacity: 0.5
+                    filter: blur(10px)
+                .item-fill
+                    stroke: $cb-secondary
+                    stroke-width: 4px
+                    // fill-opacity: 0.25
