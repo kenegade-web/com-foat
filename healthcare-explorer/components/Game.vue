@@ -3,8 +3,9 @@
     include ../assets/pug/index
     .exit-icon(v-if='intro === 0 && !outro' @click='handleExit')
         +exit
-    ModalRoom1(v-if='modal && (room === 1 || room === 2)')
-    //- ModalRoom2(v-if='modal && room === 2')
+    ModalRoom1(v-if='modal && room === 1')
+    ModalRoom2(v-if='modal && room === 2')
+    ModalRoom3(v-if='modal && room === 3')
     .game-board(v-if='room === 1' :class='{intro: !intro, outro: outro}' :key='1')
         .over(v-if='complete[6]' :style='boardSize')
         //- +room1

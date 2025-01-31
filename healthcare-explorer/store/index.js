@@ -146,8 +146,10 @@ export const getters = {
     modalData: state => state.room === 1
         ? ['kiosk',  'magazines', 'painting', 'receptionist', 'door']
         : state.room === 2
-        ? ['tablet', 'bloodpressure', 'otoscope', 'laptop', 'stool', 'door']
-        : ['cell', 'laptop', 'note', 'tent', 'monitor']
+        ? ['tablet', 'otoscope', 'laptop', 'stool', 'door']
+        : state.room === 3 
+        ? ['coffee', 'phone', 'computer', 'door']
+        : ['coffee', 'phone', 'computer', 'door']
 }
 
 // State mutations
@@ -383,15 +385,17 @@ export const mutations = {
             state.current === 2 && state.complete[7] && (state.complete[1] = 1, state.animate = 'check')
             state.current === 3 && (state.complete[2] = 1, state.animate = 'check')
             state.current === 4 && val === 'correct' && (state.complete[4] = 1)
-            state.current === 8 && state.videoWatched.includes(1) && (state.complete[7] = 1)
-            state.current === 10 && state.videoWatched.includes(2) && (state.complete[5] = 1)
-            state.current === 11 && state.note < 6 && state.modal && state.note++
-            state.current === 13 && val === 2 && (state.complete[6] = 1)
+            state.current === 5 && (state.complete[2] && state.complete[3]) && (this.commit('handleDismissRound', true))
+        }
 
-            // Check all complete
-            state.complete.length === 8 && state.complete.reduceRight((a, b) => a + b) === 7 && setTimeout(() => {
-                this.commit('handleDismissRound', true)
-            }, 1000)
+        // For room 3 tasks
+        if(state.room === 3) {
+            // Task completions
+            state.current === 1 && val === 'correct' && (state.complete[3] = 1)
+            state.current === 2 && state.complete[7] && (state.complete[1] = 1, state.animate = 'check')
+            state.current === 3 && (state.complete[2] = 1, state.animate = 'check')
+            state.current === 4 && val === 'correct' && (state.complete[4] = 1)
+            state.current === 5 && (state.complete[2] && state.complete[3]) && (this.commit('handleDismissRound', true))
         }
     },
 
@@ -410,8 +414,11 @@ export const mutations = {
                 (state.firstMatch = 0))
             : state.firstMatch = 0
 
-            const all = [0,1,2,3,4,5,6]
-            all.every(el => state.matchRight.includes(el)) && (state.wonMatch = true)
+            const all = [0,1,2,3]
+        all.every(el => state.matchRight.includes(el)) && (
+            state.wonMatch = true,
+            state.animate = 'check'
+        )
     },
 
     // Handle office completion

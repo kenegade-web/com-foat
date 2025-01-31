@@ -68,6 +68,9 @@ export default {
                 },
             },
         },
+        sass: {
+            silenceDeprecations: ['legacy-js-api'],
+        },
         extend(config) {
             config.module.rules.push({
                 test: /\.ya?ml$/,

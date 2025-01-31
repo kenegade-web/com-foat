@@ -39,18 +39,3 @@ $x-green: #00bb5d
 $x-blue: #1f69ff
 $x-purple: #683eff
 
-svg#board
-    #areas
-        & > g
-            cursor: pointer
-            z-index: 2
-            .item-stroke, .item-fill
-                transition: fill-opacity, 0.35s ease
-            &:hover, &.active
-                .item-stroke
-                    fill-opacity: 0.5
-                    filter: blur(10px)
-                .item-fill
-                    stroke: $cb-secondary
-                    stroke-width: 4px
-                    // fill-opacity: 0.25

@@ -1,12 +1,12 @@
 <template lang='pug'>
 .match-mini(:class='handleClass')
     template(v-if='wonMatch')
-        .result(v-html='data[current].response')
+        .result(v-html='data[current].game.complete')
     template(v-else)
         .left
-            .tile(v-for='item, i in data[current].game.options.slice(0,6)' v-html='item' :data-match='i + 1' :style='{order: random1[i]}' @click='handleClick' ref='tile')
+            .tile(v-for='item, i in data[current].game.options.slice(0,4)' v-html='item' :data-match='i + 1' :style='{order: random1[i]}' @click='handleClick' ref='tile')
         .right
-            .tile(v-for='item, i in data[current].game.options.slice(6,12)' v-html='item' :data-match='i + 1' :style='{order: random2[i]}' @click='handleClick' ref='tile')
+            .tile(v-for='item, i in data[current].game.options.slice(4,8)' v-html='item' :data-match='i + 1' :style='{order: random2[i]}' @click='handleClick' ref='tile')
 </template>
 
 <script>
@@ -61,15 +61,16 @@ export default {
 .match-mini
     @include flex-center-absolute
     flex-flow: row wrap
-    width: 82%
-    left: 9%
-    height: 60%
-    top: 20%
+    width: 60%
+    left: 20%
+    height: 50%
+    top: 25%
     z-index: 10
     .result
         font-size: 1.5rem
+        line-height: 1.5
         font-weight: 500
-        color: $cb-primary
+        color: $cb-white
     .left, .right
         @include flex-center
         flex-flow: row wrap
@@ -79,16 +80,17 @@ export default {
             @include flex-center
             width: 96%
             height: 16%
-            font-size: 1rem
+            font-size: 1.33rem
             font-weight: 600
-            padding: 1rem
+            padding: 2rem
             background: color.scale($cb-secondary, $lightness: -20%)
             // background: darken($cb-secondary, 20%)
             border: $cb-secondary 4px solid
             transition: border-color 0.35s ease
             cursor: pointer
             &:hover, &.active
-                border-color: $cb-primary
+                border-color: color.scale($cb-secondary, $lightness: 20%)
+                background-color: $cb-primary
             &.wrong
                 animation: wrong ease-in-out 0.65s 2
     &.c1

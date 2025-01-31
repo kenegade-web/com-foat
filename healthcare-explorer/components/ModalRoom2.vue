@@ -14,20 +14,20 @@
         span(v-if='current === 3')
             p(v-html='data[current].text')
         span(v-if='current === 4')
-            span(v-if='complete[1]')
-                p.info(v-html='data[current].complete')
-            span(v-else)
-                p.info(v-html='data[current].text')
+            p.info(v-html='data[current].text')
         span(v-if='current === 5')
-            span(v-if='complete[1]')
+            span(v-if='complete[2] && complete[3]')
                 p(v-html='data[current].complete')
             span(v-else)
                 p(v-html='data[current].text')
     section
         .checked
             img(src='img/icon-complete.svg')
-        span(v-if='current === 5')
-            img(v-if='complete[1]' :src='`img/${data[current].image2}`')
+        span.mini(v-if='current === 1')
+            img(:src='`img/${data[current].image}`')
+            MinisMatch
+        span(v-else-if='current === 5')
+            img(v-if='complete[2] && complete[3]' :src='`img/${data[current].image2}`')
             img(v-else :src='`img/${data[current].image}`')
         span(v-else)
             img(:src='`img/${data[current].image}`')
@@ -37,18 +37,13 @@
                 p(v-html='data[current].alt')
         span(v-else-if='current === 2')
             p.info(v-html='data[current].alt')
-        span(v-else-if='current === 3')
-            p.info(v-html='data[current].alt')
         span(v-else-if='current === 4')
-            span(v-if='complete[1]')
-                p.info(v-html='data[current].alt2')
-            span(v-else)
-                p.info(v-html='data[current].alt')
+            p.info(v-html='data[current].alt')
         span(v-else-if='current === 5')
-            span(v-if='!complete[1]')
-                p(v-html='data[current].alt')
-            span(v-else)
+            span(v-if='complete[2] && complete[3]')
                 button.next(@click='closeModal') Next
+            span(v-else)
+                p(v-html='data[current].alt')
     .overlay(@click='closeModal')
 </template>
 
@@ -70,7 +65,6 @@ export default {
                 this.dismissRound ? (this.$store.dispatch('nextRoom'),
                     setTimeout(() => {
                         this.$store.commit('handleDismissRound', false)
-                        // this.$store.dispatch('postScore')
                     }, 1000)) : this.modal && this.$store.commit('handleModal')
             }
         },
@@ -123,7 +117,7 @@ export default {
         h1
             font-family: XReg, sans-serif
             font-size: 2.25rem
-            // margin-bottom: 1rem
+            margin-bottom: 1rem
         p
             line-height: 1.5
         .close

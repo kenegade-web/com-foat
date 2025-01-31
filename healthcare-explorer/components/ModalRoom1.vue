@@ -67,11 +67,18 @@ export default {
     methods: {
         closeModal(e) {
             if (e.srcElement.className === 'overlay' || e.srcElement.className === 'close' || e.srcElement.className === 'next' ) {
-                this.dismissRound ? (this.$store.dispatch('nextRoom'),
+                if (this.dismissRound) {
+                    setTimeout(() => {
+                        this.modal && this.$store.commit('handleModal')
+                        this.$store.dispatch('nextRoom')
+                    }, 1000)
                     setTimeout(() => {
                         this.$store.commit('handleDismissRound', false)
                         // this.$store.dispatch('postScore')
-                    }, 1000)) : this.modal && this.$store.commit('handleModal')
+                    }, 2000)
+                } else {
+                    this.modal && this.$store.commit('handleModal')
+                }
             }
         },
         getSize() {
@@ -123,7 +130,7 @@ export default {
         h1
             font-family: XReg, sans-serif
             font-size: 2.25rem
-            // margin-bottom: 1rem
+            margin-bottom: 1rem
         p
             line-height: 1.5
         .close
