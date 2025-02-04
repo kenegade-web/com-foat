@@ -5,7 +5,8 @@
         Outro(v-if='outro')
         Game(v-if='view === "game"')
     footer
-        ModulesDock
+        ModulesDock(v-if="!outro && !intro")
+        //- ModulesDock
         .logo
             img(v-if='intro || outro' src='img/cb-logo.png')
     ModulesBackground
@@ -23,7 +24,7 @@ export default {
     mixins: [animations],
     computed: { ...mapGetters({}), ...mapState(['view', 'intro', 'outro', 'animate']) },
     mounted() {
-        this.$store.commit('handleAnimate', 'intro')
+        // this.$store.commit('handleAnimate', 'intro')
     },
     watch: {
         // gsap watcher
@@ -46,6 +47,11 @@ export default {
             if (val === 'examIn') {
                 this.$nextTick(() => {
                     this.playExam()
+                })
+            }
+            if (val === 'clinicIn') {
+                this.$nextTick(() => {
+                    this.playClinic()
                 })
             }
             if (val === 'check') {

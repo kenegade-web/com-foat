@@ -68,6 +68,7 @@ export default {
         closeModal(e) {
             if (e.srcElement.className === 'overlay' || e.srcElement.className === 'close' || e.srcElement.className === 'next' ) {
                 if (this.dismissRound) {
+                    this.$store.commit('handleFreeze', { val: true, time: 1500 })
                     setTimeout(() => {
                         this.modal && this.$store.commit('handleModal')
                         this.$store.dispatch('nextRoom')
@@ -157,7 +158,6 @@ export default {
             width: 100%
             height: 100%
             pointer-events: none
-            background-color: rgba(255,255,255,0)
             z-index: 2
             img
                 width: 100%

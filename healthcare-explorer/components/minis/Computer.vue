@@ -1,88 +1,103 @@
 <template lang='pug'>
-.kiosk-mini
-    template(v-if='wonKiosk')
+.computer-mini(:class="{'full': wonComputer}")
+    template(v-if='wonComputer')
         .overlay
-        .result(v-html='data[current].response')
+        .result(v-html='data[current].game.complete')
     template(v-else)
         .full
-            #pick.tile(v-for='item, i in data[current].game.options' v-html='item' :data-pick='i + 1' ref='tile')
+            #pick.tile(v-for='item, i in data[current].game.options' :data-pick='i + 1' ref='tile' @click='handleClick')
+                img(:src='`img/${item.image}`')
+                span(v-html='item.caption')
 </template>
     
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters({ data: 'taskData' }), ...mapState(['current', 'wonKiosk']),
+        ...mapGetters({ data: 'taskData' }), ...mapState(['current', 'wonComputer']),
     },
     mounted() {
         this.$store.commit('handleFreeze', { val: true, time: 1500 })
     },
     watch: {
-        wonKiosk(val) {
+        wonComputer(val) {
             this.$store.commit('handleComplete', 'correct')
         }
     },
 
     methods: {
-        // handleClick(e) {
-        //     // e.target.classList.toggle('active')
+        handleClick(e) {
+            e.target.classList.toggle('active')
 
-        //     // this.$store.commit('handleKiosk', e)
-        //     // this.firstPick === 0 ? (
-        //     //     e.target.classList.remove('active'),
-        //     //     e.target.classList.add('wrong'),
-        //     //     this.prevPick.classList.add('wrong'),
-        //     //     this.$refs.tile.forEach((item) => {
-        //     //         item.classList.remove('active')
-        //     //     }),
-        //     //     setTimeout(() => {
-        //     //         e.target.classList.remove('wrong'),
-        //     //             this.prevPick.classList.remove('wrong')
-        //     //     }, 650)
-        //     // ) : e.target.classList.add('active')
-        // }
+            this.$store.commit('handleComputer', e)
+            // this.firstPick === 0 ? (
+            //     e.target.classList.remove('active'),
+            //     e.target.classList.add('wrong'),
+            //     this.prevPick.classList.add('wrong'),
+            //     this.$refs.tile.forEach((item) => {
+            //         item.classList.remove('active')
+            //     }),
+            //     setTimeout(() => {
+            //         e.target.classList.remove('wrong'),
+            //             this.prevPick.classList.remove('wrong')
+            //     }, 650)
+            // ) : e.target.classList.add('active')
+        }
     },
 }
 </script>
     
 <style lang='sass' scoped>
-.kiosk-mini
+.computer-mini
     @include flex-center-absolute
-    flex-flow: row wrap
-    width: 50%
-    height: 50%
-    top: 25%
-    right: 50px
-    z-index: 10
+    top: 0
+    width: 77%
+    left: 12%
+    padding-left: 5%
+    padding-right: 5%
+    &.full
+        height: 100%
     .overlay
         position: absolute
     .result
         font-size: 1.5rem
+        line-height: 1.5
         font-weight: 500
         color: $cb-white
-        font-weight: 600
-        text-shadow: 0 0 40px rgb(0 0 0 / 88%)
     .full
         @include flex-center
-        flex-flow: row wrap
+        display: grid
+        grid-template-columns: 1fr 1fr 1fr
+        gap: 10px
         padding-bottom: 0.25rem
         width: 100%
         height: 100%
         .tile
             @include flex-center
-            justify-content: flex-start
-            width: 100%
-            height: 22.5%
-            font-size: 1rem
-            font-weight: 600
-            padding: 0 0.5rem 0 1rem
-            text-align: left
-            margin: 0.25rem 0
+            flex-direction: column
+            width: 70%
+            aspect-ratio: 2/1
+            padding: 10px
+            // text-align: left
+            margin: auto
             // background: darken($cb-secondary, 20%)
-            background: color.scale($cb-secondary, $lightness: -20%)
+            background: $cb-white
             border: $cb-secondary 4px solid
             transition: border-color 0.35s ease
             cursor: pointer
+            img
+                width: 55%
+                pointer-events: none
+            span
+                @include flex-center
+                font-weight: 600
+                font-family: montserrat, sans-serif
+                font-size: 1rem
+                padding-top: 8px
+                width: 100%
+                color: $cb-primary
+                z-index: 100
+                pointer-events: none
             &:hover, &.active
                 border-color: $cb-primary
             &.wrong

@@ -16,19 +16,24 @@ div(:class="{'mt-0': this.isConfirm}")
             span(v-if="isLeader && isTeam") *
               | Team Leader Name
             span(v-else) *
-              | Employee Full Name
+              | Full Name
           input(type='text' v-model='formData.display_name')
         p
           label.mb-0.pb-0.leading-5(for='email')
             span *
-              | Comcast Employee Email
+              | Work Email
           input(type='email' v-model='formData.email')
-          span.text-sm.float-left.pl-3 Comcast email only, please
+          span.text-sm.float-left.pl-3 Email will be used for prizing.
         p(v-if="isTeam && isLeader")
           label.mb-0.pb-0.leading-5(for='team_name')
             span *
             | Team Name to Display on the Leaderboard
           input(type='text' v-model='formData.team_name')
+        p.checkbox.mt-3
+          input(type='checkbox' name="marketing" v-model='formData.marketing')
+          label.mb-0.pb-0.leading-5(for='marketing')
+            span
+              | I would like to receive Comcast Business email updates on products, services, news, and events. We will handle your contact details in line with our privacy policy. 
       div.text-sm.float-left.pl-3.pb-3.text-red-600.w-full(v-if="this.errors.length") Please correct the following error(s):
         ul
           li(v-for="error in errors") {{ error }}
@@ -53,8 +58,9 @@ export default {
       errors: [],
       formData: {
         team_name: '',
-        display_name: '',
-        email: ''
+        display_name: 'Ken Hall',
+        email: 'khall@renegadecommunications.com',
+        marketing: true
       },
       isConfirm: false
     }
@@ -66,9 +72,9 @@ export default {
         this.errors.push("Name required.")
       }
       if (!this.formData.email) {
-        this.errors.push('Valid Comcast email required.')
+        this.errors.push('Valid email required.')
       } else if (!this.validEmail(this.formData.email)) {
-        this.errors.push('Valid Comcast email required.')
+        this.errors.push('Valid email required.')
       }
 
       if (!this.errors.length) {
@@ -170,6 +176,17 @@ footer
       &:last-child
         label
           margin-top:  0.5rem
+      &.checkbox
+        width: 100%
+        display: flex
+        flex-direction: row
+      
+        input
+          transform: scale(1.5)
+          margin-right: 1rem
+          width: 1rem
+          height: 1rem
+          margin-top: 1rem
   &.isTeam
     & > p
       width: 100%
@@ -208,6 +225,7 @@ footer
       &:last-child
         label
           margin-top:  1%
+
   input
       padding: .75rem
   &.isTeam

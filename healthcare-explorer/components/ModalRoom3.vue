@@ -1,8 +1,6 @@
 <template lang='pug'>
-.modal-module(:class='[`current-${current}`, {outro}, {"step-2": complete[1]}, {"step-3": complete[7] }]' :style='modalSize')
+.modal-module(:class='[`current-${current}`,  {"step-3": complete[7] }]' :style='modalSize')
     include ../assets/pug/index
-    //- CURRENT  1-smartbaord 2-computer 3-fax 4-phone 5-keyboard 6-light 7-paper 8-garbage 9-postit 10-poster
-    //- COMPLETE 1-wifi 2-speed 3-asecurity 4-mobile 5-support 6-connection 7-paper
     header
         .close(@click='closeModal')
         span(v-if='current < 7')
@@ -16,34 +14,35 @@
         span(v-if='current === 4')
             p.info(v-html='data[current].text')
         span(v-if='current === 5')
-            span(v-if='complete[2] && complete[3]')
+            span(v-if='complete[4] && complete[5]')
                 p(v-html='data[current].complete')
             span(v-else)
                 p(v-html='data[current].text')
     section
         .checked
             img(src='img/icon-complete.svg')
-        span.mini(v-if='current === 1')
+        span(v-if='current === 2')
             img(:src='`img/${data[current].image}`')
-            MinisMatch
-        span(v-else-if='current === 5')
-            img(v-if='complete[2] && complete[3]' :src='`img/${data[current].image2}`')
-            img(v-else :src='`img/${data[current].image}`')
+            MinisComputer
+        //- span(v-else-if='current === 5')
+        //-     img(v-if='complete[2] && complete[3]' :src='`img/${data[current].image2}`')
+        //-     img(v-else :src='`img/${data[current].image}`')
         span(v-else)
             img(:src='`img/${data[current].image}`')
     footer
         span(v-if='current === 1')
             span
                 p(v-html='data[current].alt')
-        span(v-else-if='current === 2')
+        span(v-else-if='current === 3')
             p.info(v-html='data[current].alt')
         span(v-else-if='current === 4')
-            p.info(v-html='data[current].alt')
+            //- p.info(v-html='data[current].alt')
         span(v-else-if='current === 5')
-            span(v-if='complete[2] && complete[3]')
+            span(v-if='complete[4] && complete[5]')
                 button.next(@click='closeModal') Next
-            span(v-else)
-                p(v-html='data[current].alt')
+            p(v-else v-html='data[current].alt')
+        span(v-else)
+            p(v-html='data[current].alt')
     .overlay(@click='closeModal')
 </template>
 
@@ -54,18 +53,19 @@ export default {
     mounted() {
         this.getSize()
     },
-    watch: {
-        wonPick(val) {
-            this.$store.commit('handleComplete', 'correct')
-        }
-    },
     methods: {
         closeModal(e) {
             if (e.srcElement.className === 'overlay' || e.srcElement.className === 'close' || e.srcElement.className === 'next' ) {
-                this.dismissRound ? (this.$store.dispatch('nextRoom'),
+                if (this.dismissRound) {
+                    this.$store.commit('handleFreeze', { val: true, time: 1500 })
                     setTimeout(() => {
+                        this.modal && this.$store.commit('handleModal')
+                        this.$store.dispatch('nextRoom')
                         this.$store.commit('handleDismissRound', false)
-                    }, 1000)) : this.modal && this.$store.commit('handleModal')
+                    }, 1000)
+                } else {
+                    this.modal && this.$store.commit('handleModal')
+                } 
             }
         },
         getSize() {
@@ -99,6 +99,7 @@ export default {
     // background: transparentize($cb-primary, 0.03 )
     z-index: 100
     opacity: 0 // gsap
+    min-height: 600px
     header, section, footer
         @include flex-center
         font-family: montserrat, sans-serif
@@ -144,8 +145,7 @@ export default {
             width: 100%
             height: 100%
             pointer-events: none
-            background-color: rgba(255,255,255,0)
-            z-index: 2
+            z-index: 11
             img
                 width: 100%
                 height: 100%

@@ -1,18 +1,20 @@
 <template lang='pug'>
 .game-module(:class='{freeze}')
     include ../assets/pug/index
-    .exit-icon(v-if='intro === 0 && !outro' @click='handleExit')
-        +exit
-    ModalRoom1(v-if='modal && room === 1')
+    ModalRoom1(v-if='modal && room === 1 && !complete[5]')
     ModalRoom2(v-if='modal && room === 2')
     ModalRoom3(v-if='modal && room === 3')
-    .game-board(v-if='room === 1' :class='{intro: !intro, outro: outro}' :key='1')
-        .over(v-if='complete[6]' :style='boardSize')
+    ModalRoom1End(v-if='modal && room === 1 && complete[5]')
+    .game-board(v-if='room === 1 && complete[5]' :class='{intro: !intro, outro: outro}' :key='1')
         //- +room1
+        .over(v-if='complete[6]' :style='boardSize')
         +room1Alt
+    .game-board(v-if='room === 1 && !complete[5]'  :class='{intro: !intro, outro: outro}' :key='1')
+        //- +room1
+        +room1
     .game-board(v-if='room === 2' :class='{intro: !intro, outro: outro}' :key='2')
         +room2Alt
-    .game-board(v-if='room === 3' :class='{intro: !intro, outro: outro}' :key='2')
+    .game-board(v-if='room === 3' :class='{intro: !intro, outro: outro}' :key='3')
         +room3
 </template>
 
@@ -26,26 +28,19 @@ export default {
     },
     watch: {
         room(val) {
-            if (val === 2) {
+            if (val === 2 || val === 3) {
+                this.$nextTick(() => {
+                    this.handleClicks(this.items)
+                })
+            } else if(val === 1 && this.complete[5]){
                 this.$nextTick(() => {
                     this.handleClicks(this.items)
                 })
             }
         },
         intro(val) {
+            console.log('introval:' +val)
             if (val === 0 && this.room === 1) {
-                this.$nextTick(() => {
-                    this.handleClicks(this.items)
-                })
-            }
-        },
-        isOffice(val) {
-            if (val === true) {
-                this.$nextTick(() => {
-                    this.handleClicks(this.items)
-                })
-            }
-            if (val === false) {
                 this.$nextTick(() => {
                     this.handleClicks(this.items)
                 })
@@ -53,12 +48,6 @@ export default {
         }
     },
     methods: {
-        handleRoom() {
-            this.$store.commit('setOffice', false)
-        },
-        handleExit() {
-            this.$store.commit('handleExit')
-        },
         getSize() {
             const box = document.querySelector('.game-module #board #image')
             let init = box.getBoundingClientRect()
@@ -89,63 +78,6 @@ export default {
                     console.log(id + 1)
                     console.log(item)
                     this.$store.commit('handleCurrent', id + 1)
-                //     this.room === 2 && this.isOffice
-                //         ? this.$store.commit('handleCurrent', id + 9)
-                //         : this.$store.commit('handleCurrent', id + 1)
-
-
-                    if (this.room === 1) {
-                //         // add phone game
-                //         if (id + 1 === 4 && this.complete[1]) {
-                //             setTimeout(() => {
-                //                 let num = document.querySelectorAll('#num')
-                //                 num.forEach((el) => {
-                //                     el.addEventListener('click', (e) => {
-                //                         e.currentTarget.classList.contains('num5') ? (
-                //                             e.currentTarget.classList.add('right'),
-                //                             this.$store.commit('handlePhone'),
-                //                             this.$store.commit('handleComplete', 'correct')
-                //                         ) : (
-                //                             setTimeout(() => {
-                //                                 this.$store.commit('handlePhone', 'wrong')
-                //                             }, 1500),
-                //                             e.currentTarget.classList.add('wrong')
-                //                         )
-                //                         setTimeout(() => {
-                //                             el.classList.remove('wrong')
-                //                         }, 1500)
-                //                     })
-                //                 })
-
-                //             }, 1500)
-                //         }
-                //         // add pick game
-                //         if (id + 1 === 3 && this.complete[7]) {
-                //             setTimeout(() => {
-                //                 let picks = document.querySelectorAll('#pick')
-                //                 picks.forEach((pick) => {
-                //                     pick.addEventListener('click', (e) => {
-                //                         e.currentTarget.classList.toggle('active')
-                //                         this.$store.commit('handlePick', e)
-                //                     })
-                //                 })
-                //             }, 1500)
-                //         }
-                    }
-                //     if (this.room === 2) {
-                //         // add kiosk game
-                //         if (id + 1 === 1) {
-                //             setTimeout(() => {
-                //                 let picks = document.querySelectorAll('#pick')
-                //                 picks.forEach((pick) => {
-                //                     pick.addEventListener('click', (e) => {
-                //                         e.currentTarget.classList.toggle('active')
-                //                         this.$store.commit('handleKiosk', e)
-                //                     })
-                //                 })
-                //             }, 1500)
-                //         }
-                    // }
                 })
             })
         },
@@ -159,12 +91,12 @@ export default {
                 }
             })
 
-            // const timer = document.querySelector('.timer')
-            // timer.addEventListener('click', (e) => {
-            //     if (e.shiftKey === true) {
-            //         this.$store.commit('pauseTimer')
-            //     }
-            // })
+            const timer = document.querySelector('.timer')
+            timer.addEventListener('click', (e) => {
+                if (e.shiftKey === true) {
+                    this.$store.commit('pauseTimer')
+                }
+            })
         }
     }
 }
@@ -177,8 +109,8 @@ export default {
     .game-board
         @include flex-center
         position: relative
-        width: calc(100% - 50px)
-        height: calc(100% - 50px)
+        width: calc(100%)
+        height: calc(100%)
         filter: blur(6px) saturate(0.5)
         transition: filter 1.5s ease
         opacity: 0
@@ -194,41 +126,10 @@ export default {
             z-index: 2
             pointer-events: none
             background-size: cover
-        &.office
-            .cta
-                position: relative
-                .tally
-                    position: absolute
-                    right: 20px
-                    bottom: 0
-                    z-index: 2
-                    height: 52px
-                    width: 100px
-                    display: flex
-                    align-items: center
-                    justify-content: center
-                    padding-top: 0.25rem
-                    border-radius: 1.25rem
-                    font-family: XBold, sans-serif
-                    font-size: 1.6rem
-                    font-weight: 600
-                    background: $cb-primary
-                    color: white
-                    &.complete
-                        color: $cb-secondary
-            button
-                position: absolute
-                left: 20px
-                bottom: 0
-                z-index: 2
-                max-width: 275px
-                font-size: 1.1rem
-                // &:before
-                //     content: '‹'
     #board
         position: absolute
         overflow: visible
-        width: 90%
+        width: 97%
         max-width: 1200px
         max-height: 750px
         #border

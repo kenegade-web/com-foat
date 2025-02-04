@@ -43,6 +43,12 @@ export const animations = {
             tl.set('.game-board', {opacity: 0})
               .to('.game-board', {duration: 0.5, opacity: 1, ease: 'power2.out'}, '> +0.25')
         },
+        playClinic() {
+            console.log('clinic in')
+            const tl = gsap.timeline()
+            tl.set('.game-board', {opacity: 0})
+              .to('.game-board', {duration: 0.5, opacity: 1, ease: 'power2.out'}, '> +0.25')
+        },
         playOffice() {
             console.log('office in')
             const tl = gsap.timeline()
@@ -60,9 +66,9 @@ export const animations = {
             gsap.set('.checked', {backgroundColor: 'rgba(134, 217, 243, 0)'}) 
             const tl = gsap.timeline({delay: 0.5})
             tl.to('.checked img', {duration: 1, width: '10vw', opacity: 1, ease: 'power2.out'})
-              .to('.checked', {duration: 1, backgroundColor: 'rgb(134, 217, 243, 0.4)', opacity: 1, ease: 'power2.out'}, '<')
+              .to('.checked', {duration: 1, opacity: 1, ease: 'power2.out'}, '<')
               .to('.checked img', {duration: 1, width: '5vw', right: 'calc(0% + 25px)', top: 'calc(-50% + 50px)',ease: 'power2'}, '> + 2.5')
-              .to('.checked', {duration: 1, backgroundColor: 'rgb(134, 217, 243, 0.3)', opacity: 1, ease: 'power2'}, '<')
+              .to('.checked', {duration: 1,  opacity: 1, ease: 'power2'}, '<')
         },
         playCheckLight() {
             gsap.set('.checked img', {opacity: 0}) 

@@ -3,22 +3,22 @@
     header(:class='{form}')
         span(@click='handleExit')
             h3 Comcast Business
-            h2.mt-5 <strong>Solutions Explorer:</strong><br> Escape Room
+            h2.mt-2 <strong>Solutions Explorer:</strong> Urgent Health
         .lb-link(v-if='intro' @click='goLeader' v-html='"View Leaderboard"')
     section
         ModulesFormWrap(v-if='form')
         p(v-if='intro === 1 && !form' v-html='data.select1.copy')
-        p(v-if='intro === 2' v-html='data.select2.copy')
-        p(v-if='intro === 3' v-html='data.intro.copy')
+        span.text-center(v-if='intro === 2')
+            h2.font-bold.text-2xl.mt-4(v-html='data.select2.title')
+            p.px-5(class="w-11/12 mx-auto" v-html='data.select2.copy')
+            p.mt-3.text-base.italic(v-html='data.select2.hint')
+        //- p(v-if='intro === 3' v-html='data.intro.copy')
     footer(v-if='!form')
         p(v-if='intro === 2' v-html='data.select2.copy2')
-        p(v-if='intro === 3' v-html='data.intro.copy2')
+        //- p(v-if='intro === 3' v-html='data.intro.copy2')
         .buttons
             button.secondary(v-if='intro === 1' @click='goForm(1)' v-html='data.select1.button')
-            button.secondary.xl(v-if='intro === 2' @click='handleNext(1)' v-html='data.select2.button' :class='{disabled: roomWin === 1}')
-            button.secondary.xl(v-if='intro === 3' @click='handleNext' v-html='data.intro.button')
-            button.secondary(v-if='intro === 1' @click='goForm(2)' v-html='data.select1.button2')
-            button.secondary.xl(v-if='intro === 2' @click='handleNext(2)' v-html='data.select2.button2' :class='{disabled: roomWin === 2}')
+            button.secondary(v-if='intro === 2' @click='handleNext(1)' v-html='data.select2.button')
 </template>
 
 <script>
@@ -83,10 +83,10 @@ export default {
     },
     methods: {
         handleNext(val) {
-            this.intro === 2 && val && this.$store.commit("handleRoom", val)
-            this.intro < 3
-                ? this.$store.commit("handleIntro")
-                : this.$store.commit("handleView")
+            this.intro === 2 && val && this.$store.commit("handleView")
+            // this.intro < 3
+            //     ? this.$store.commit("handleIntro")
+            //     : this.$store.commit("handleView")
         },
         handleExit() {
             this.$store.commit("handleExit")
@@ -108,8 +108,8 @@ export default {
     max-width: 1200px
     flex-flow: column wrap
     padding: 0 2.5%
-    border-radius: 3rem
-    background: color.scale($cb-primary, $alpha: -1%)
+    border-radius: 1rem
+    background: radial-gradient(ellipse, rgb(85, 138, 246) 27%, rgb(25, 42, 168) 66%, #192f61 100%)
     // background: url('~static/img/spooky/frame.png') transparentize($cb-primary, 0.01 ) no-repeat
     background-size: cover
     border: 2px solid #d6d6d6

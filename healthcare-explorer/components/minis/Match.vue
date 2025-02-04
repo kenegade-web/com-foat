@@ -20,15 +20,13 @@ export default {
                 c2: this.matchRight.includes(2),
                 c3: this.matchRight.includes(3),
                 c4: this.matchRight.includes(4),
-                c5: this.matchRight.includes(5),
-                c6: this.matchRight.includes(6)
             }
         },
         random1() {
-            return [...Array(6).keys()].sort(() => 0.5 - Math.random())
+            return [...Array(4).keys()].sort(() => 0.5 - Math.random())
         },
         random2() {
-            return [...Array(6).keys()].sort(() => 0.5 - Math.random())
+            return [...Array(4).keys()].sort(() => 0.5 - Math.random())
         }
     },
     watch: {

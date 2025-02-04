@@ -1,5 +1,5 @@
 <template lang='pug'>
-.modal-module(:class='[`current-${current}`, {outro}, {"step-2": complete[1]}, {"step-3": complete[7] }]' :style='modalSize')
+.modal-module(:class='[`current-${current}`,  {"step-2": complete[1]}, {"step-3": complete[7] }]' :style='modalSize')
     include ../assets/pug/index
     //- CURRENT  1-smartbaord 2-computer 3-fax 4-phone 5-keyboard 6-light 7-paper 8-garbage 9-postit 10-poster
     //- COMPLETE 1-wifi 2-speed 3-asecurity 4-mobile 5-support 6-connection 7-paper
@@ -62,10 +62,19 @@ export default {
     methods: {
         closeModal(e) {
             if (e.srcElement.className === 'overlay' || e.srcElement.className === 'close' || e.srcElement.className === 'next' ) {
-                this.dismissRound ? (this.$store.dispatch('nextRoom'),
+                if (this.dismissRound) {
+                    this.$store.commit('handleFreeze', { val: true, time: 1500 })
+                    setTimeout(() => {
+                        this.modal && this.$store.commit('handleModal')
+                        this.$store.dispatch('nextRoom')
+                    }, 1000)
                     setTimeout(() => {
                         this.$store.commit('handleDismissRound', false)
-                    }, 1000)) : this.modal && this.$store.commit('handleModal')
+                        // this.$store.dispatch('postScore')
+                    }, 2000)
+                } else {
+                    this.modal && this.$store.commit('handleModal')
+                } 
             }
         },
         getSize() {
@@ -144,8 +153,7 @@ export default {
             width: 100%
             height: 100%
             pointer-events: none
-            background-color: rgba(255,255,255,0)
-            z-index: 2
+            z-index: 11
             img
                 width: 100%
                 height: 100%
