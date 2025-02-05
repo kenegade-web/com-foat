@@ -151,7 +151,7 @@ export const getters = {
         : state.room === 2
         ? ['tablet', 'otoscope', 'laptop', 'stool', 'door']
         : state.room === 3 
-        ? ['phone', 'computer', 'coffee','deskphone', 'door']
+        ? ['phone', 'computer', 'coffee','deskphone', 'sign']
         : ['magazines', 'painting', 'receptionist']
 }
 
@@ -331,7 +331,6 @@ export const mutations = {
         state.pickRight.includes(+val.currentTarget.dataset.pick)
             ? (state.pickRight.splice(state.pickRight.indexOf(+val.currentTarget.dataset.pick), 1))
             : state.pickRight = [+val.currentTarget.dataset.pick, ...state.pickRight]
-
             state.pickRight.reduceRight((a, b) => a + b) === 15 && state.pickRight.length === 6 && (state.wonPick = true)
     },
     // Handle pick game

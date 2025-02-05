@@ -82,7 +82,7 @@ export default {
         line-height: 1.5
         font-weight: 500
         color: $cb-white
-        width: 90%
+        width: 80%
         margin: auto
         margin-bottom: 1rem
     .full
