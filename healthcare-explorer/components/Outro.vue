@@ -3,7 +3,7 @@
     header
         span(@click='handleExit')
             h3 Comcast Business
-            h2.mt-5 <strong>Solutions Explorer:</strong>Urgent Health
+            h2.mt-5 <strong>Solutions Explorer:</strong> Urgent Health
     section
         span
             h3(v-html='finish.title')

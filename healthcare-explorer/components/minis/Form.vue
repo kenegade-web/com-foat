@@ -1,21 +1,21 @@
 <template lang='pug'>
 div(:class="{'mt-0': this.isConfirm}")
-  .confirmation.flex.flex-col(v-if="(this.isConfirm)")
-    h2.text-3xl.text-center.font-bold.mb-4 Is team {{this.formData.team_name}}  all set?
-    ul.text-center.mb-12.flex.flex-wrap
-      li.font-normal.text-xl.border(v-for="member in teamMembers" class="w-1/3") {{ member.display_name }}
-    .flex.flex-col
-      button.primary(@click='submitTeam') LET'S GO
-      button.mb-4.secondary.small(@click='confirmTeam') GO BACK
-  .flex(v-else)
-    .form.mx-auto.text-left.cb-inner(:class="{'w-7/12': (isTeam && !isLeader) || !isTeam, isTeam, isLeader: !isLeader}")
-      p.text-center.font-bold.mb-2(v-if='isTeam && isLeader') We need one team leader to enter your info.
+  .flex
+    .form.mx-auto.text-left.cb-inner
       div.w-100.flex.mx-auto
         p
           label.mb-0.pb-0.leading-5(for='display_name')
-            span(v-if="isLeader && isTeam") *
-              | Team Leader Name
-            span(v-else) *
+            span *
+              | First Name
+          input(type='text' v-model='formData.first_name')
+        p
+          label.mb-0.pb-0.leading-5(for='display_name')
+            span *
+              | Last Name
+          input(type='text' v-model='formData.last_name')
+        p
+          label.mb-0.pb-0.leading-5(for='display_name')
+            span *
               | Full Name
           input(type='text' v-model='formData.display_name')
         p
@@ -24,11 +24,6 @@ div(:class="{'mt-0': this.isConfirm}")
               | Work Email
           input(type='email' v-model='formData.email')
           span.text-sm.float-left.pl-3 Email will be used for prizing.
-        p(v-if="isTeam && isLeader")
-          label.mb-0.pb-0.leading-5(for='team_name')
-            span *
-            | Team Name to Display on the Leaderboard
-          input(type='text' v-model='formData.team_name')
         p.checkbox.mt-3
           input(type='checkbox' name="marketing" v-model='formData.marketing')
           label.mb-0.pb-0.leading-5(for='marketing')
@@ -38,13 +33,7 @@ div(:class="{'mt-0': this.isConfirm}")
         ul
           li(v-for="error in errors") {{ error }}
       footer.pb-8.text-center
-        button.secondary(@click='checkForm' v-if='isTeam && !isLeader') Add Team Member
-        button.primary(@click='checkForm' v-else) Submit
-    .team-list.text-center(class="w-5/12 flex -mt-12 flex-col justify-center" v-if="isTeam && !isLeader")
-      h2.font-bold.text-2xl {{this.formData.team_name}} Members
-      ul
-        li.font-normal.text-xl(v-for="member in teamMembers") {{ member.display_name }}
-        button.secondary(@click='confirmTeam') DONE
+        button.primary(@click='checkForm') Submit
 </template>
 
 <script>
@@ -58,7 +47,9 @@ export default {
       errors: [],
       formData: {
         team_name: '',
-        display_name: 'Ken Hall',
+        first_name: 'Ken',
+        last_name: 'Hall',
+        display_name: 'Kenegade',
         email: 'khall@renegadecommunications.com',
         marketing: true
       },
