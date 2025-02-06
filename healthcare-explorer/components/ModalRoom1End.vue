@@ -26,14 +26,14 @@
         span(v-else-if='current === 2')
             p.info(v-html='data[current].alt')
         span(v-else-if='current === 3')
-            p.info(v-html='data[current].alt')
+            p.info(v-html='data[current].alt' v-if='!wonReception')
     .overlay(@click='closeModal')
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'taskData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'dismissRound'])},
+    computed: { ...mapGetters({ data: 'taskData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'dismissRound','wonReception'])},
     mounted() {
         this.getSize()
     },

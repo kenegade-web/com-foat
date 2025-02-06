@@ -529,7 +529,6 @@ export const mutations = {
     // Start board scroll
     startBoardScroll(state) {
         state.boardScroll = true
-        console.log('start')
     },
 
     // Set user data

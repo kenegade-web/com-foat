@@ -4,35 +4,55 @@
         header
             span(@click='handleExit')
                 h3 Comcast Business
-                h2 <strong>Solutions Explorer:</strong> Escape Room
-        .buttons.flex.mb-4(class="w-3/4")
+                h2 <strong>Solutions Explorer:</strong> Urgent Health
+        //- .buttons.flex.mb-4(class="w-3/4")
             button.secondary(@click="setLeaderVersion('singleResults')" :class="{'active': leaderVersion == 'singleResults'}") Individuals
-            button.secondary(@click="setLeaderVersion('groupResults')" :class="{'active': leaderVersion == 'groupResults'}") Teams
-        .title.font-medium.mb-3.text-white.text-center
+            //- button.secondary(@click="setLeaderVersion('groupResults')" :class="{'active': leaderVersion == 'groupResults'}") Teams
+        .font-medium.mb-3.text-white.text-center
             h1.text-3xl {{leaderVersion == 'singleResults' ? 'Individual': 'Teams'}} Leaderboard
-            p(class="w-3/4 mx-auto") For sorting purposes, times are displayed in minutes, seconds and milliseconds. To sort a column, click the location name. Click the "Combined Time" header to see the fastest single-session combined times.
+            p(class="w-3/4 mx-auto") For sorting purposes, times are displayed in minutes, seconds and milliseconds. The leaderboard will automatically refresh every 30 seconds. 
         section
             .row
-                .column
-                    .cb-rank
-                        .rank &nbsp;
-                        span(v-for='(el, index) in this.filterData' :key="index") {{ index+1 }}
-                    .cb-name(v-if="leaderVersion == 'singleResults'")
-                        .title Player Name
-                        span(v-for='el in this.filterData') {{ el.display_name }}
-                    .cb-name(v-else)
-                        .title Team Name
-                        span(v-for='el in this.filterData') {{ el.team_name }}
-                    .cb-time
-                        .title(@click="sortLeaderboard('time_1_raw')" :class="{'active': sortMetric == 'time_1_raw'}") Next-Day Designs<br><small>(MM:SS:MS)</small><br>
-                        span(v-for='el in this.filterData') {{ el.time_1 != null ? el.time_1 : '--' }}
-                    .cb-time
-                        .title(@click="sortLeaderboard('time_2_raw')" :class="{'active': sortMetric == 'time_2_raw'}") Universal Resorts International<br><small>(MM:SS:MS)</small>
-                        span(v-for='el in this.filterData') {{ el.time_2 != null ? el.time_2 : '--' }}
-                    .cb-time
-                        .title(@click="sortLeaderboard('time_3_raw')" :class="{'active': sortMetric == 'time_3_raw'}") Single Session Combined Time<br><small>(MM:SS:MS)</small>
-                        span(v-for='el in this.filterData') {{ el.time_3 != null ? el.time_3 : '--'}}
-        footer
+                .column.flex-col
+                    .row.p-0
+                        .cb-rank
+                            .rank Rank
+                        .cb-name
+                            .title Player Name
+                        .cb-time
+                            .title(@click="sortLeaderboard('time_1_raw')" :class="{'active': sortMetric == 'time_1_raw'}") Urgent Health <br><small>(MM:SS:MS)</small><br>
+                    .row.p-0(v-for='(el, index) in this.top15' :key="index")
+                        .cb-rank
+                            span {{ index+1 }}
+                        .cb-name(v-if="leaderVersion == 'singleResults'")
+                            span {{ el.display_name }}
+                        .cb-name(v-else)
+                            span {{ el.team_name }}
+                        .cb-time
+                            span {{ el.time_1 != null ? el.time_1 : '--' }}
+                    //- .cb-time
+                    //-     .title(@click="sortLeaderboard('time_2_raw')" :class="{'active': sortMetric == 'time_2_raw'}") Universal Resorts International<br><small>(MM:SS:MS)</small>
+                    //-     span(v-for='el in this.filterData') {{ el.time_2 != null ? el.time_2 : '--' }}
+                    //- .cb-time
+                    //-     .title(@click="sortLeaderboard('time_3_raw')" :class="{'active': sortMetric == 'time_3_raw'}") Single Session Combined Time<br><small>(MM:SS:MS)</small>
+                    //-     span(v-for='el in this.filterData') {{ el.time_3 != null ? el.time_3 : '--'}}
+                .column.flex-col
+                    .row.p-0
+                        .cb-rank
+                            .rank Rank
+                        .cb-name
+                            .title Player Name
+                        .cb-time
+                            .title(@click="sortLeaderboard('time_1_raw')" :class="{'active': sortMetric == 'time_1_raw'}") Urgent Health <br><small>(MM:SS:MS)</small><br>
+                    .row.p-0(v-for='(el, index) in this.top30' :key="index")
+                        .cb-rank
+                            span {{ index+16 }}
+                        .cb-name(v-if="leaderVersion == 'singleResults'")
+                            span {{ el.display_name }}
+                        .cb-name(v-else)
+                            span {{ el.team_name }}
+                        .cb-time
+                            span {{ el.time_1 != null ? el.time_1 : '--' }}
 
 </template>
 
@@ -43,10 +63,17 @@ export default {
         this.$store.dispatch('getLeaderboard')
     },
     mounted() {
-        const isTeam = sessionStorage.getItem('team')
-        console.log(isTeam)
-        isTeam == 'true' ? this.setLeaderVersion('groupResults') : this.setLeaderVersion('singleResults')
-        this.leaderVersion && this.sortLeaderboard('time_3_raw')
+        // const isTeam = sessionStorage.getItem('team')
+        // console.log(isTeam)
+        // isTeam == 'true' ? this.setLeaderVersion('groupResults') : this.setLeaderVersion('singleResults')
+        // this.leaderVersion && this.sortLeaderboard('time_3_raw')
+        this.$nextTick(() => {
+            this.$store.dispatch('getLeaderboard')
+            this.$store.commit('startBoardScroll')
+        })
+        setInterval(() => {
+            this.$store.dispatch('getLeaderboard')
+        }, 30000)
     },
     data() {
         return {
@@ -56,19 +83,19 @@ export default {
         }
     },
     computed: {
-        ...mapGetters({}), ...mapState(['leaderboard', 'boardScroll', 'leaderVersion', 'sortMetric']),
+        ...mapGetters({}), ...mapState(['leaderboard', 'boardScroll', 'leaderVersion', 'sortMetric', 'dummy']),
         // ...mapGetters({}), ...mapState({ leaderboard: 'dummy', boardScroll: 'boardScroll', leaderVersion: 'leaderVersion', sortMetric: 'sortMetric' }),
-        // top15() {
-        //   return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].slice(this.boardsLeft[0], this.boardsLeft[1]) : []
-        // },
-        // top30() {
-        //   return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].slice(this.boardsRight[0], this.boardsRight[1]) : []
-        // },
+        top15() {
+          return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].slice(this.boardsLeft[0], this.boardsLeft[1]) : []
+        },
+        top30() {
+          return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].slice(this.boardsRight[0], this.boardsRight[1]) : []
+        },
         leaderboardData() {
-            return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion] : []
+            return this.dummy[this.leaderVersion] ? this.dummy[this.leaderVersion] : []
         },
         boardLength() {
-            return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].length / 15 : .5
+            return this.dummy[this.leaderVersion] ? this.dummy[this.leaderVersion].length / 15 : .5
         },
         boardStart() {
             return this.boardIndex * 15
@@ -95,9 +122,9 @@ export default {
             this.boardLength > 2 && this.$store.commit('startBoardScroll')
         },
         boardScroll(val) {
-            console.log('boardScroll' + val)
             val ? setInterval(() => {
                 this.boardIndex++
+                console.log('index ' + this.boardIndex)
             }, 7000) : null
         }
     },
@@ -124,7 +151,7 @@ export default {
 <style lang='sass' scoped>
 .leaderboard-page
     @include flex-center-absolute
-    background: url(~static/img/bg-room-1-backdrop-3.jpg)
+    background: url(~static/img/bg-room-1-backdrop-a.jpg)
     background-size: cover
     .exit-icon
         position: fixed
@@ -149,7 +176,7 @@ export default {
         height: 92%
         padding: 0 2.5%
         border-radius: 3rem
-        background: url('~static/img/frame.png') color.scale($cb-primary, $alpha: -.02%) no-repeat
+        background: radial-gradient(ellipse, rgb(85, 138, 246) 27%, rgb(25, 42, 168) 66%, #192f61 100%)
         border: 2px solid #d6d6d6
         box-shadow: 0 0 30px
         background-size: cover
@@ -227,26 +254,28 @@ export default {
                     justify-content: space-between
                     text-align: left
                     padding: 1rem 1rem
+                    .row
+                        display: grid
+                        grid-template-columns: 0.2fr 2fr 1fr
+                        overflow-y: visible
+                        padding: 0
                     .rank, .title
                         font-size: max(.5vw, 14px)
                         text-transform: uppercase
                         font-weight: bold
                         color: $mtm-dark
                         background: none
-                        min-height: 52px
+                        // min-height: 52px
                     .cb-time
                       .title
                         cursor: pointer
                         text-align: center
-                        font-weight: 500
+                        // font-weight: 500
+                        font-weight: bold
                         &.active
                           font-weight: bold
                       span
                         text-align: center
-                      &:nth-child(4)
-                        width: 30%
-                      &:nth-child(5)
-                        width: 20%
                     div
                         width: 100%
                         span
@@ -260,19 +289,17 @@ export default {
                             z-index: 2
                             color: $mtm-dark
                     .cb-rank
-                            width: 5%
                             text-align: center
                             span
                                 color: #4e4e4e
                     .cb-name
-                          width: 33%
                           span
                               padding-left: 10px
                           .title
                             padding-left:10px
                     .cb-time
                             text-align: right
-                            width: 25%
+                            
         footer
             height: 100px
 

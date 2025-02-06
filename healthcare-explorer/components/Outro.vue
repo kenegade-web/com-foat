@@ -8,6 +8,10 @@
         span
             h3(v-html='finish.title')
             p(v-html='finish.copy')
+            .flex
+                img(class="w-1/5 p-4" src='img/cb-healthcare.svg')
+                p(class="w-4/5" v-html='finish.copy2')
+            p(v-html='finish.copy3')
     footer
         button.secondary.xl(@click='goLeader' v-html='finish.button')
 </template>
@@ -49,7 +53,7 @@ export default {
         font-family: montserrat, sans-serif
         font-size: 1.3rem
         line-height: 1.2
-        height: 33.333%
+        // height: 33.333%
         width: 100%
         color: $cb-white
         z-index: 100
@@ -83,8 +87,10 @@ export default {
         font-size: 1.25rem
         line-height: 1.25
         padding: 0 2.5%
+        .flex
+            align-items: center
         p
-            padding: 0 7.5%
+            padding: 0 2.5%
             line-height: 1.5
         h3
             font-size: 1.5rem

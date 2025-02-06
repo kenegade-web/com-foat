@@ -99,7 +99,9 @@ export default {
                 z-index: 100
                 pointer-events: none
             &:hover, &.active
-                border-color: $cb-primary
+                border-color: $mtm-yellow
+                border-width: 5px
+                // transition: border-width 0.35s ease
             &.wrong
                 animation: wrong ease-in-out 0.65s 2
             &.right

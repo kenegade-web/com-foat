@@ -24,32 +24,32 @@ intro:
   room1:
     title:
     select1:
-      copy: 'The need for advanced technology solutions in healthcare is always growing. That’s why Comcast Business powers healthcare clients so they can look for ways to <strong>reimagine the patient experience</strong>. <br> <br> Solutions Explorer is easy to play. Click on items throughout the Health Care Center to reveal key Comcast Business solutions.  Find all six and earn a spot on the leaderboard.'
+      copy: 'The need for advanced technology solutions in healthcare is always growing. That’s why Comcast Business powers healthcare clients so they can look for ways to <strong>reimagine the patient experience</strong>. <br> <br> Urgent Health Explorer is easy to play. Click on items throughout the Health Care Center to reveal key Comcast Business solutions.  Find all six and earn a spot on the leaderboard.'
       button: Get Started
     select2:
       title: THE SITUATION
-      copy: Uh oh! It seems you’ve caught that bug that’s been going around. Lucky for you, your local Urgent Health Clinic is powered by Comcast Business solutions with Connectivity, Networking and Cyber Security Solutions that fuel thier business operations.<br><br> <strong>Explore the clinic to find clues and solve puzzles. But remember, the clock is ticking.</strong>
+      copy: Uh oh! It seems you’ve caught that bug that’s been going around. Lucky for you, your local Urgent Health Clinic is powered by Comcast Business solutions with Connectivity, Networking and Cyber Security Solutions that fuel their business operations.<br><br> <strong>Explore the clinic. But remember, the clock is ticking.</strong>
       hint: "Hint: Some puzzles require you to solve another puzzle first."
       button: Let's Explore
-    intro:
-      copy: <strong>THE SITUATION</strong><span style="display:block;height:10px"></span><br>The team at Next-Day Designs stepped out of office for a few moments. While they’re away, double-check to make sure they have all the Comcast Business solutions they need to stay running.
-      copy2: Explore the room to find clues and solve the puzzles.<br>But remember, the clock is ticking.
-      button: CHECK IN
-  room2:
-    title: Upper Market
-    intro:
-      copy: <strong>THE SITUATION</strong><span style="display:block;height:10px"></span><br>Universal Resorts International is a luxury hotel chain with dozens of destinations around the world. They need secure, reliable solutions, especially during a busy event like the East Regional Finals.<span style="display:block;height:10px"></span>Explore the hotel to find clues and solve the puzzles in time.
-      copy2: "HINT: Some puzzles are in the back-of-house office.<br>Now, how might an employee get there?"
-      button: Enter the Hotel
-    copy: Monkeys are cool.
+    # intro:
+    #   copy: <strong>THE SITUATION</strong><span style="display:block;height:10px"></span><br>The team at Next-Day Designs stepped out of office for a few moments. While they’re away, double-check to make sure they have all the Comcast Business solutions they need to stay running.
+    #   copy2: Explore the room to find clues and solve the puzzles.<br>But remember, the clock is ticking.
+    #   button: CHECK IN
+  # room2:
+  #   title: Upper Market
+  #   intro:
+  #     copy: <strong>THE SITUATION</strong><span style="display:block;height:10px"></span><br>Universal Resorts International is a luxury hotel chain with dozens of destinations around the world. They need secure, reliable solutions, especially during a busy event like the East Regional Finals.<span style="display:block;height:10px"></span>Explore the hotel to find clues and solve the puzzles in time.
+  #     copy2: "HINT: Some puzzles are in the back-of-house office.<br>Now, how might an employee get there?"
+  #     button: Enter the Hotel
+  #   copy: Monkeys are cool.
 
 questions:
   room1:
     - null
     - title: Managed WiFi
       image: task-1-1-image.jpg
-      text: In healthcare, everything is connected. A separate, back office WiFi network transfers sensitive information in real time from a nurse’s tablet to a patient’s chart, while public networks, like lobby WiFi, can be used by waiting patients. <span style="display:block;height:10px"></span>
-      alt: You're all checked in. Please proceed to Exam Room 1.
+      text: In healthcare, everything is connected. A separate, back-office WiFi network transfers sensitive information in real time from a nurse’s tablet to a patient’s chart, while public networks, like lobby WiFi, can be used by waiting patients. <span style="display:block;height:10px"></span>
+      alt: You're all checked in. Please proceed to Exam Room 3.
     - title: Magazines
       image: task-1-2-image.jpg
       text: Ooh! Turn to page 34. There’s a great article about how medical offices still have magazines.
@@ -108,7 +108,7 @@ questions:
     - null
     - title: Secure Networking Solutions
       image: task-2-1-image.jpg
-      text: "There may be nothing more important to clinics, hospitals, and their patients than reliable networking technology. Dedicated Internet connections and SD-WAN (Software-Defined Wide-Area Network) solutions help with network management and keep networks connected."
+      text: "There may be nothing more important to clinics, hospitals, and their patients than <strong>reliable networking technology</strong>. Dedicated Internet connections and SD-WAN (Software-Defined Wide-Area Network) solutions help with network management and keep networks connected."
       alt: PAIR OUR NETWORKING SOLUTIONS BENEFITS
       game:
         options:
@@ -143,12 +143,12 @@ questions:
     - null
     - title: Sandra's Phone
       image: 'task-3-1-image.jpg'
-      text: Oh sure, Sandra loves it when total randos pick up her phone and start going through it!
+      text: Oh sure, Sandra loves it when random people pick up her phone and start going through it!
       alt: Let's see what else we can find.
     - title: Unified Communications
-      text: Thanks to Unified Communications (UCaaS), like Comcast Business VoiceEdge®, care teams can collaborate and relay information via a variety of channels. This lets doctors, nurses, and staff communicate faster and more efficiently.
+      text: With Unified Communications (UCaaS), like Comcast Business VoiceEdge®, care teams can collaborate and relay information via a variety of channels. This lets doctors, nurses, and staff communicate quickly and efficiently.
       image: task-3-2-image.jpg
-      alt: CLICK ON ALL THE WAYS UCAAS LETS YOU CONNECT
+      alt: CLICK ON ALL THE WAYS UCaaS LETS YOU CONNECT
       game:
         copy: Find areas that are connected via the hotel’s network.
         options:
@@ -164,14 +164,14 @@ questions:
             caption: Video Chat
           - image: photo.svg
             caption: Meme Sharing
-        complete: That’s right! Voice, video, chat, virtual collaboration tools like WebEx and Teams, and more.
+        complete: That’s right! Voice, video, chat, and virtual collaboration tools are available.
     - title: Fresh Coffee
       image: 'task-3-3-image.jpg'
-      text: That's not yours. Don't drink it! Didn't you come her because you were feeling sick?
+      text: That's not yours. Don't drink it! Didn't you come here because you were feeling sick?
       alt: Let's see what else we can find.
     - title: Comcast Business VoiceEdge®
       image: 'task-3-4-image.jpg'
-      text: Comcast Business VoiceEdge® is a cloud-based phone system that lets you make and receive calls from your desk phone, computer, or mobile device. It’s perfect for healthcare providers who need to stay connected with patients and staff.
+      text: Comcast Business VoiceEdge® is a cloud-based virtual voice solution that lets your care team easily manage calls across devices, quickly transfer calls, read voicemail and more — with managed costs, simple management, and a customizable, scalable experience.
     - title: Exit To Reception
       image: 'task-3-5-image.jpg'
       image2: 'task-3-5b-image.jpg'
@@ -204,5 +204,7 @@ results:
       button2: GO TO Small Business
   finish:
     title: FOR SOMEONE WHO’S SICK — YOU DID AMAZING!
-    copy: "Comcast Business delivers all that to our healthcare customers, plus a lot more!<br><br>Learn more about how Comcast Business technology solutions help healthcare clients reimagine the patient experience at business.comcast.com/enterprise/industry-solutions/healthcare.<br> Now take Dr. Franklin’s advice and get better soon."
+    copy: "Comcast Business delivers all that to our healthcare customers, plus a lot more!"
+    copy2: Learn more about how Comcast Business technology solutions help healthcare clients reimagine the patient experience at business.comcast.com/enterprise/industry-solutions/healthcare.
+    copy3: "Comcast Business delivers all that to our healthcare customers, plus a lot more!<br><br> Now take Dr. Franklin’s advice and get better soon."
     button: PLAY AGAIN
