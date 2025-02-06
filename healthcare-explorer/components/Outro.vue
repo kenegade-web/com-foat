@@ -49,9 +49,11 @@ export default {
     background: radial-gradient(ellipse, rgb(85, 138, 246) 27%, rgb(25, 42, 168) 66%, #192f61 100%)
     border: 2px solid #d6d6d6
     z-index: 100
+    max-height: 700px
+    max-width: 1300px
+    justify-content: space-evenly
     header, section, footer
         @include flex-center
-        justify-content: space-evenly
         font-family: montserrat, sans-serif
         font-size: 1.3rem
         line-height: 1.2
@@ -91,6 +93,8 @@ export default {
         padding: 0 2.5%
         .flex
             align-items: center
+            p
+                text-align: left
         p
             padding: 0 2.5%
             line-height: 1.5
