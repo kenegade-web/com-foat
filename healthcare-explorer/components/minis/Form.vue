@@ -16,7 +16,7 @@ div(:class="{'mt-0': this.isConfirm}")
         p
           label.mb-0.pb-0.leading-5(for='display_name')
             span *
-              | Full Name
+              | Leaderboard Display Name
           input(type='text' v-model='formData.display_name')
         p
           label.mb-0.pb-0.leading-5(for='email')
