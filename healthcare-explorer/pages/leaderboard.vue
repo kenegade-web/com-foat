@@ -2,51 +2,45 @@
 .leaderboard-page
     .modal
         header
-            span(@click='handleExit')
-                h3 Comcast Business
-                h2 <strong>Solutions Explorer:</strong> Urgent Health
+            span.w-full.text-center(@click='handleExit')
+                h3.text-center Comcast Business
+                h2.text-center <strong>Solutions Explorer:</strong> Urgent Health
         //- .buttons.flex.mb-4(class="w-3/4")
             button.secondary(@click="setLeaderVersion('singleResults')" :class="{'active': leaderVersion == 'singleResults'}") Individuals
             //- button.secondary(@click="setLeaderVersion('groupResults')" :class="{'active': leaderVersion == 'groupResults'}") Teams
         .font-medium.mb-3.text-white.text-center
-            h1.text-3xl Leaderboard
-            p(class="w-3/4 mx-auto") For sorting purposes, times are displayed in minutes, seconds and milliseconds. The leaderboard will automatically refresh every 30 seconds. 
+            h1.text-4xl.uppercase Powering a next generation healthcare experience for patients.
+            p(class="w-3/4 mx-auto mt-3 text-lg") For sorting purposes, times are displayed in minutes, seconds and milliseconds. The leaderboard will automatically refresh every 30 seconds. 
         section
             .row
                 .column.flex-col
                     .row.p-0
                         .cb-rank
-                            .rank Rank
+                            .rank #
                         .cb-name
                             .title Player Name
                         .cb-time
                             .title(@click="sortLeaderboard('time_1_raw')" :class="{'active': sortMetric == 'time_1_raw'}") Urgent Health <br><small>(MM:SS:MS)</small><br>
                     .row.p-0(v-for='(el, index) in this.top15' :key="index")
                         .cb-rank
-                            span {{ index+1 }}
+                            span(v-html="index+1") 
                         .cb-name(v-if="leaderVersion == 'singleResults'")
                             span {{ el.display_name }}
                         .cb-name(v-else)
                             span {{ el.team_name }}
                         .cb-time
                             span {{ el.time_1 != null ? el.time_1 : '--' }}
-                    //- .cb-time
-                    //-     .title(@click="sortLeaderboard('time_2_raw')" :class="{'active': sortMetric == 'time_2_raw'}") Universal Resorts International<br><small>(MM:SS:MS)</small>
-                    //-     span(v-for='el in this.filterData') {{ el.time_2 != null ? el.time_2 : '--' }}
-                    //- .cb-time
-                    //-     .title(@click="sortLeaderboard('time_3_raw')" :class="{'active': sortMetric == 'time_3_raw'}") Single Session Combined Time<br><small>(MM:SS:MS)</small>
-                    //-     span(v-for='el in this.filterData') {{ el.time_3 != null ? el.time_3 : '--'}}
                 .column.flex-col
                     .row.p-0
                         .cb-rank
-                            .rank Rank
+                            .rank #
                         .cb-name
                             .title Player Name
                         .cb-time
                             .title(@click="sortLeaderboard('time_1_raw')" :class="{'active': sortMetric == 'time_1_raw'}") Urgent Health <br><small>(MM:SS:MS)</small><br>
                     .row.p-0(v-for='(el, index) in this.top30' :key="index")
                         .cb-rank
-                            span {{ index+16 }}
+                            span(v-html="index+16") 
                         .cb-name(v-if="leaderVersion == 'singleResults'")
                             span {{ el.display_name }}
                         .cb-name(v-else)
@@ -68,12 +62,12 @@ export default {
         // isTeam == 'true' ? this.setLeaderVersion('groupResults') : this.setLeaderVersion('singleResults')
         // this.leaderVersion && this.sortLeaderboard('time_3_raw')
         this.$nextTick(() => {
-            this.$store.dispatch('getLeaderboard')
+            // this.$store.dispatch('getLeaderboard')
             this.$store.commit('startBoardScroll')
         })
-        setInterval(() => {
-            this.$store.dispatch('getLeaderboard')
-        }, 30000)
+        // setInterval(() => {
+        //     this.$store.dispatch('getLeaderboard')
+        // }, 30000)
     },
     data() {
         return {
@@ -113,11 +107,11 @@ export default {
 
     },
     watch: {
-        boardIndex() {
-            if (this.boardIndex >= this.boardLength) {
-                this.boardIndex = 0
-            }
-        },
+        // boardIndex() {
+        //     if (this.boardIndex >= this.boardLength) {
+        //         this.boardIndex = 0
+        //     }
+        // },
         boardLength() {
             this.boardLength > 2 && this.$store.commit('startBoardScroll')
         },
@@ -192,7 +186,8 @@ export default {
             z-index: 100
         header
             justify-content: space-between
-            padding: 1rem 2.5%
+            height: 17%
+            // padding: 1rem 2.5%
             h3
                 font-family: XReg, sans-serif
                 line-height: 1
@@ -246,7 +241,7 @@ export default {
                 background: color.scale($cb-white, $alpha: -.07%)
                 padding: 0.5rem 1rem
                 overflow-y: scroll
-                max-height: 55vh
+                max-height: 63vh
                 z-index: 1
                 .column
                     display: flex
@@ -260,7 +255,7 @@ export default {
                         overflow-y: visible
                         padding: 0
                     .rank, .title
-                        font-size: max(.5vw, 14px)
+                        font-size:  max(0.5vw, 24px)
                         text-transform: uppercase
                         font-weight: bold
                         color: $mtm-dark
