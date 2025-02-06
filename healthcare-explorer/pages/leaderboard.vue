@@ -23,7 +23,7 @@
                             .title(@click="sortLeaderboard('time_1_raw')" :class="{'active': sortMetric == 'time_1_raw'}") Urgent Health <br><small>(MM:SS:MS)</small><br>
                     .row.p-0(v-for='(el, index) in this.top15' :key="index")
                         .cb-rank
-                            span(v-html="index+1") 
+                            span(v-html="boardStart+index+1") 
                         .cb-name(v-if="leaderVersion == 'singleResults'")
                             span {{ el.display_name }}
                         .cb-name(v-else)
@@ -40,7 +40,7 @@
                             .title(@click="sortLeaderboard('time_1_raw')" :class="{'active': sortMetric == 'time_1_raw'}") Urgent Health <br><small>(MM:SS:MS)</small><br>
                     .row.p-0(v-for='(el, index) in this.top30' :key="index")
                         .cb-rank
-                            span(v-html="index+16") 
+                            span(v-html="boardStart+16+index") 
                         .cb-name(v-if="leaderVersion == 'singleResults'")
                             span {{ el.display_name }}
                         .cb-name(v-else)
