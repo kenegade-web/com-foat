@@ -15,7 +15,7 @@ export default {
             { name: 'csrf-token', content: '{{ csrf_token() }}' },
             { name: 'robots', content: 'noindex, nofollow' },
         ],
-        link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.png" }],
+        link: [{ rel: "icon", type: "image/x-icon", href: process.env.NODE_ENV === 'production' ? './favicon.png' : '/favicon.png'}],
         script: [
             { type: "text/javascript", src: process.env.NODE_ENV === 'production' ? './player.js' : '/player.js' }
         ]

@@ -5,9 +5,6 @@
             span.w-full.text-center(@click='handleExit')
                 h3.text-center Comcast Business
                 h2.text-center <strong>Solutions Explorer:</strong> Urgent Health
-        //- .buttons.flex.mb-4(class="w-3/4")
-            button.secondary(@click="setLeaderVersion('singleResults')" :class="{'active': leaderVersion == 'singleResults'}") Individuals
-            //- button.secondary(@click="setLeaderVersion('groupResults')" :class="{'active': leaderVersion == 'groupResults'}") Teams
         .font-medium.mb-3.text-white.text-center
             h1.text-4xl.uppercase Powering a next generation healthcare experience for patients.
             p(class="w-3/4 mx-auto mt-3 text-lg") For sorting purposes, times are displayed in minutes, seconds and milliseconds. The leaderboard will automatically refresh every 30 seconds. 
@@ -57,17 +54,10 @@ export default {
         this.$store.dispatch('getLeaderboard')
     },
     mounted() {
-        // const isTeam = sessionStorage.getItem('team')
-        // console.log(isTeam)
-        // isTeam == 'true' ? this.setLeaderVersion('groupResults') : this.setLeaderVersion('singleResults')
-        // this.leaderVersion && this.sortLeaderboard('time_3_raw')
         this.$nextTick(() => {
-            // this.$store.dispatch('getLeaderboard')
             this.$store.commit('startBoardScroll')
         })
-        // setInterval(() => {
-        //     this.$store.dispatch('getLeaderboard')
-        // }, 30000)
+
     },
     data() {
         return {
@@ -132,8 +122,6 @@ export default {
                 'sortMetric': val
             }
             this.$store.commit('sortLeaderboard', payload)
-            // console.log('leader'+ leaderData)
-            // this.sortedLeaderboard = leaderData.sort((a, b) => { return b.time_1_raw - a.time_1_raw})
         },
         handleExit() {
             window.open(window.location.href.replace('leaderboard/', ''), '_self')
