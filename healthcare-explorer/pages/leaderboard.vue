@@ -241,7 +241,7 @@ export default {
                 background: color.scale($cb-white, $alpha: -.07%)
                 padding: 0.5rem 1rem
                 overflow-y: scroll
-                max-height: 63vh
+                max-height: 61vh
                 z-index: 1
                 .column
                     display: flex
@@ -255,7 +255,7 @@ export default {
                         overflow-y: visible
                         padding: 0
                     .rank, .title
-                        font-size:  max(0.5vw, 24px)
+                        font-size:  max(.5vw,18px)
                         text-transform: uppercase
                         font-weight: bold
                         color: $mtm-dark
