@@ -130,7 +130,7 @@ export default {
         position: absolute
         overflow: visible
         width: 97%
-        max-width: 1200px
+        max-width: 1250px
         max-height: 750px
         #border
             stroke: $cb-black

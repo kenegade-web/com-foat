@@ -9,7 +9,7 @@
             button.secondary(@click="setLeaderVersion('singleResults')" :class="{'active': leaderVersion == 'singleResults'}") Individuals
             //- button.secondary(@click="setLeaderVersion('groupResults')" :class="{'active': leaderVersion == 'groupResults'}") Teams
         .font-medium.mb-3.text-white.text-center
-            h1.text-3xl {{leaderVersion == 'singleResults' ? 'Individual': 'Teams'}} Leaderboard
+            h1.text-3xl Leaderboard
             p(class="w-3/4 mx-auto") For sorting purposes, times are displayed in minutes, seconds and milliseconds. The leaderboard will automatically refresh every 30 seconds. 
         section
             .row

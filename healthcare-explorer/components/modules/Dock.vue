@@ -5,7 +5,7 @@
     .task-list
         template(v-for='(item, i) in tasks')
             .item
-                span {{ item }}
+                span(v-html="item")
                 .check(v-if='modal || !modal' :class='{complete: complete[i + 1]}')
 </template>
 

@@ -4,21 +4,21 @@ tasks:
     - Secure Networking Solutions
     - Managed Detection & Response
     - Unified Communications
-    - Comcast Business VoiceEdge®
+    - Comcast Business VoiceEdge<sup>&reg;</sup>
     - Advanced Technology Solutions
   room2:
     - Managed WiFi
     - Secure Networking Solutions
     - Managed Detection & Response
     - Unified Communications
-    - Comcast Business VoiceEdge®
+    - Comcast Business VoiceEdge<sup>&reg;</sup>
     - Advanced Technology Solutions
   room3:
     - Managed WiFi
     - Secure Networking Solutions
     - Managed Detection & Response
     - Unified Communications
-    - Comcast Business VoiceEdge®
+    - Comcast Business VoiceEdge<sup>&reg;</sup>
     - Advanced Technology Solutions    
 intro:
   room1:
@@ -66,7 +66,7 @@ questions:
       image: task-1-4-image.jpg
     - title: Exam Rooms
       text: Did you check in yet?<br>Please check in at the virtual kiosk in our reception area, so our staff will best know how to help you.
-      complete: That was quick. Proceed to exam room 3 down the hall to the left.
+      complete: That was quick. Proceed to Exam Room 3 down the hall to the left.
       alt: Looks like you need to find the kiosk.
       image: task-1-5-image.jpg
       image2: task-1-5b-image.jpg
@@ -120,12 +120,12 @@ questions:
           - Reliability
           - 24/7 Support
           - Data
-        complete: You want a fast, reliable, secure internet connection you can depend on. So does your doctor … and ALL of her patients.
+        complete: You want a fast, reliable internet connection you can depend on.  So does your doctor.
     - title: Otoscope
       image: 'task-2-2-image.jpg'
       text: Okay, we all want our own otoscope. Looking in ears is very fun. So do what everyone else does and buy one on the internet...
       alt: Let's keep looking.
-    - title: Managed Detection and Response
+    - title: Managed Detection and Response (MDR)
       image: 'task-2-3-image.jpg'
       text: Security is crucial in today’s healthcare world. With 24/7 network monitoring and security solutions like MDR, Comcast Business helps protect data and networks. 
     - title: It's a Stool
@@ -169,16 +169,15 @@ questions:
       image: 'task-3-3-image.jpg'
       text: That's not yours. Don't drink it! Didn't you come here because you were feeling sick?
       alt: Let's see what else we can find.
-    - title: Comcast Business VoiceEdge®
+    - title: Comcast Business VoiceEdge<sup>&reg;</sup>
       image: 'task-3-4-image.jpg'
-      text: Comcast Business VoiceEdge® is a cloud-based virtual voice solution that lets your care team easily manage calls across devices, quickly transfer calls, read voicemail and more — with managed costs, simple management, and a customizable, scalable experience.
+      text: Comcast Business VoiceEdge<sup>&reg;</sup> is a cloud-based virtual voice solution that lets your care team easily manage calls across devices, quickly transfer calls, read voicemail and more — with managed costs, simple management, and a customizable, scalable experience.
     - title: Exit To Reception
       image: 'task-3-5-image.jpg'
       image2: 'task-3-5b-image.jpg'
       text: Have you finished everything with Nurse Sandra?
       alt: Find both Comcast Business solutions at Sandra’s station.
       complete: Looks like you’re all set. Please stop by the front desk before you leave.
-
 results:
   room1:
     win:
@@ -206,5 +205,5 @@ results:
     title: FOR SOMEONE WHO’S SICK — YOU DID AMAZING!
     copy: "Comcast Business delivers all that to our healthcare customers, plus a lot more!"
     copy2: Learn more about how Comcast Business technology solutions help healthcare clients reimagine the patient experience at business.comcast.com/enterprise/industry-solutions/healthcare.
-    copy3: "Comcast Business delivers all that to our healthcare customers, plus a lot more!<br><br> Now take Dr. Franklin’s advice and get better soon."
+    copy3: "<br><br> Now take Dr. Franklin’s advice and get better soon."
     button: PLAY AGAIN

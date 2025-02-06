@@ -3,24 +3,25 @@
     header
         span(@click='handleExit')
             h3 Comcast Business
-            h2.mt-5 <strong>Solutions Explorer:</strong> Urgent Health
+            h2 <strong>Solutions Explorer:</strong> Urgent Health
     section
         span
             h3(v-html='finish.title')
             p(v-html='finish.copy')
-            .flex
+            .flex.mt-5
                 img(class="w-1/5 p-4" src='img/cb-healthcare.svg')
-                p(class="w-4/5" v-html='finish.copy2')
+                p.text-left(class="w-4/5" v-html='finish.copy2')
             p(v-html='finish.copy3')
     footer
-        button.secondary.xl(@click='goLeader' v-html='finish.button')
+        button.secondary.xl(@click='handleExit' v-html='finish.button')
+        //- button.secondary.xl(@click='goLeader' v-html='finish.button')
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters({ data: 'outroData', finish: 'finishData' }), ...mapState(['outro', 'modalSize', 'result', 'room', 'combo']),
+        ...mapGetters({ data: 'outroData', finish: 'finishData' }), ...mapState(['outro', 'modalSize', 'boardSize', 'result', 'room', 'combo']),
     },
     methods: {
         handleNext(val) {
@@ -50,6 +51,7 @@ export default {
     z-index: 100
     header, section, footer
         @include flex-center
+        justify-content: space-evenly
         font-family: montserrat, sans-serif
         font-size: 1.3rem
         line-height: 1.2
@@ -92,10 +94,11 @@ export default {
         p
             padding: 0 2.5%
             line-height: 1.5
+            text-align: center
         h3
             font-size: 1.5rem
             font-weight: 700
-            padding: 0 7.5% 10px 7.5%
+            text-align: center
     footer
         flex-flow: column
         p
