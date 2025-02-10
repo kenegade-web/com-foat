@@ -28,20 +28,7 @@ export default {
     methods: {
         handleClick(e) {
             e.target.classList.toggle('active')
-
             this.$store.commit('handleComputer', e)
-            // this.firstPick === 0 ? (
-            //     e.target.classList.remove('active'),
-            //     e.target.classList.add('wrong'),
-            //     this.prevPick.classList.add('wrong'),
-            //     this.$refs.tile.forEach((item) => {
-            //         item.classList.remove('active')
-            //     }),
-            //     setTimeout(() => {
-            //         e.target.classList.remove('wrong'),
-            //             this.prevPick.classList.remove('wrong')
-            //     }, 650)
-            // ) : e.target.classList.add('active')
         }
     },
 }
@@ -64,6 +51,7 @@ export default {
         line-height: 1.5
         font-weight: 500
         color: $cb-white
+        width: 90%
     .full
         @include flex-center
         display: grid

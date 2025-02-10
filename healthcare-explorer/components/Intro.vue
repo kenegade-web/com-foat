@@ -1,11 +1,16 @@
 <template lang="pug">
+include ../assets/pug/index
 .intro-module(:class='[`intro-${intro}`, `room-${room}`]' :style='modalSize')
-    header(:class='{form}')
+    header(v-if="!logo" :class='{form}')
         span(@click='handleExit')
             h3 Comcast Business
             h2.mt-2 <strong>Solutions Explorer:</strong> Urgent Health
         .lb-link(v-if='intro' @click='goLeader' v-html='"View Leaderboard"')
-    section
+    section(v-if="logo")
+       +glass
+       +logo
+        //- p(v-if='intro === 3' v-html='data.intro.copy')
+    section.fade-leave-active(v-else :class="{'fade-enter': !showText}")
         ModulesFormWrap(v-if='form')
         p(v-if='intro === 1 && !form' v-html='data.select1.copy')
         span.text-center(v-if='intro === 2')
@@ -16,7 +21,9 @@
     footer(v-if='!form')
         p(v-if='intro === 2' v-html='data.select2.copy2')
         //- p(v-if='intro === 3' v-html='data.intro.copy2')
-        .buttons
+        .buttons.mt-5(v-if="logo")
+            button.secondary(@click='killLogo') Start
+        .buttons.mt-3(v-else)
             button.secondary(v-if='intro === 1' @click='goForm(1)' v-html='data.select1.button')
             button.secondary(v-if='intro === 2' @click='handleNext(1)' v-html='data.select2.button')
 </template>
@@ -26,7 +33,7 @@ import { mapState, mapGetters } from "vuex"
 export default {
     computed: {
         ...mapGetters({ data: "introData" }),
-        ...mapState(["intro", "modalSize", "form", "room", "roomWin"]),
+        ...mapState(["intro", "modalSize", "form", "room", "roomWin", "logo"]),
     },
     // mounted() {
     //     this.$store.commit("preloadImages", [
@@ -34,7 +41,17 @@ export default {
     //         "bg-room-2-backdrop-a.jpg",
     //     ])
     // },
+    data() {
+        return {
+            showText: false,
+        }
+    },
     watch: {
+        logo(val) {
+            val === 0 ? setTimeout(() => {
+                this.showText = true
+            }, 500) : this.showText = false
+        },
         intro(val) {
             if (val === 3 && this.room === 1) {
                 this.$store.commit("preloadImages", [
@@ -96,6 +113,9 @@ export default {
         },
         goLeader() {
             this.$store.dispatch("openLeaderboard")
+        },
+        killLogo() {
+            this.$store.commit("handleAnimate", 'logoOut')
         },
     },
 }
@@ -181,6 +201,11 @@ export default {
         height: 50%
         p
           line-height: 1.625
+
+        #glass
+            position: absolute
+            scale: .8
+            z-index: 100
     footer
         height: 20%
         padding: 0 2.5%
@@ -205,7 +230,6 @@ export default {
             @include flex-center
             justify-content: space-between
             width: 100%
-            margin-top: 1rem
             button
                 line-height: 1
                 max-width: 48%

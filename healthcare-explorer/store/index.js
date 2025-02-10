@@ -12,27 +12,18 @@ export const state = () => ({
     view: 'game',
     animate: '',
     modal: false,
-    // dock: 'false',
+    dockKey: 0,
     dock: true,
+    checkIt: false,
 
     // Game progress
     intro: 1,
+    logo: 1,
     outro: false,
-    carl: 0,
-    note: 0,
     room: 1,
-    combo: false,
-
-    // Team state
-    isTeam: false,
-    isLeader: true,
-    addTeam: false,
-    teamMembers: [],
-    teamLeader:{},
 
     // Game state
     current: '',
-    //complete: [kiosk]
     complete: [0,0,0,0,0,0,0],
     roomWin: 0,
     isRestart: false,
@@ -42,7 +33,6 @@ export const state = () => ({
     matchRight: [0],
     pickRight: [0],
     computerIcons: [0],
-    officeRight: 0,
     firstMatch: 0,
     receptionRight: [0],
     tooFew: false,
@@ -63,12 +53,6 @@ export const state = () => ({
     wonMap: false,
 
     // Game flags
-    isOffice: false,
-    metaGameOpen: false,
-    wrongPhone: false,
-    mapIntro: false,
-    mapSelect: 0,
-    mapDetail: false,
     lastMinute: false,
     lastSecond: false,
     result: '',
@@ -86,7 +70,7 @@ export const state = () => ({
     leaderboard: [],
     boardScroll: false,
     showLeaderboard: false,
-    sortMetric:'time_3_raw',
+    sortMetric:'time_1_raw',
 
     // Timer state
     time: '',
@@ -118,16 +102,14 @@ export const state = () => ({
 
     // Player/team data
     entry: {
-        event_id: 'solutions-explorer',
-        team_name: '',
+        event_id: 'healthcare-explorer',
         display_name: '',
+        first_name: '',
+        last_name: '',
         email: '',
         time_1: '',
         time_1_raw: 1000000,
-        time_2: '',
-        time_2_raw: 1000000,
-        time_3: '',
-        time_3_raw: 1000000
+        event_date: ''
     },
 
     // API endpoint
@@ -206,10 +188,17 @@ export const mutations = {
         state.animate = val
     },
 
-
+    handleLogo(state) {
+        state.logo = 0
+    },
     // Toggle modal
     handleModal(state) {
         state.modal = !state.modal
+    },
+
+    // Toggle modal
+    handleCheckIt(state) {
+        state.checkIt = !state.checkIt
     },
 
     // Increment intro counter
@@ -235,12 +224,7 @@ export const mutations = {
         // For room 1 tasks
         if(state.room === 1 && !state.complete[5]) {
             // Task 1: Auto-complete with check animation
-            state.current === 1 && (state.complete[1] = 1, state.animate = 'check')
-
-            // Tasks 2-4: Complete if correct
-            state.current === 2 && val === 'correct' && (state.complete[2] = 1)
-            state.current === 3 && val === 'correct' && (state.complete[3] = 1)
-            state.current === 4 && val === 'correct' && (state.complete[4] = 1)
+            state.current === 1 && (state.complete[1] = 1, state.animate = 'check', this.commit('handleCheckIt'))
 
             // Task 5: Complete if Task 1 done
             state.current === 5 && state.complete[1] && (
@@ -248,35 +232,34 @@ export const mutations = {
                 // state.animate = 'check',
                 this.commit('handleDismissRound', true)
             )
-
-            // Check all complete
-            // state.complete.length === 8 && state.complete.reduceRight((a, b) => a + b) === 7 && setTimeout(() => {
-            //     this.commit('handleDismissRound', true)
-            // }, 1000)
         }
 
         // For room 2 tasks
         if(state.room === 2) {
             // Task completions
-            state.current === 1 && val === 'correct' && (state.complete[2] = 1)
-            state.current === 2 && state.complete[7] && (state.complete[1] = 1, state.animate = 'check')
-            state.current === 3 && (state.complete[3] = 1, state.animate = 'check')
-            state.current === 4 && val === 'correct' && (state.complete[4] = 1)
+ 
+            state.current === 1 && val === 'correct' && (state.complete[2] = 1,  this.commit('handleCheckIt'))
+            state.current === 3 && (state.complete[3] = 1, state.animate = 'check',  this.commit('handleCheckIt'))
             state.current === 5 && (state.complete[2] && state.complete[3]) && (this.commit('handleDismissRound', true))
         }
 
         // For room 3 tasks
         if (state.room === 3) {
-            console.log(state.current)
+            console.log(state.current, val)
             // Task completions
-            state.current === 2 && val === 'correct'  && (state.complete[4] = 1, state.animate = 'check')
+            if (state.current === 2 && val === 'correct') {
+                state.complete[4] = 1
+                state.animate = 'check'
+                this.commit('handleCheckIt')
+            } 
             // state.current === 3 && (state.complete[2] = 1, state.animate = 'check')
-            state.current === 4 && (state.complete[5] = 1, state.animate = 'check')
+            state.current === 4 && (state.complete[5] = 1, state.animate = 'check',  this.commit('handleCheckIt'))
             state.current === 5 && (state.complete[4] && state.complete[5]) && (this.commit('handleDismissRound', true))
         }
 
-        if(state.room === 1 && state.complete[5]) {
-            state.current === 3 && val === 'correct' && (state.complete[6])
+        if (state.room === 1 && state.complete[5]) {
+            console.log('current', state.current, val)
+            state.current === 3 && val === 'correct' && (state.complete[6] = 1, state.animate = 'check', this.commit('handleCheckIt'), this.commit('stopTimerWin'))
         }
     },
 
@@ -310,7 +293,8 @@ export const mutations = {
 
     // Handle game end
     handleEnd(state) {
-        console.log('end')
+        console.log('end Winner')
+
         state.result = 'win',
         state.outro = true,
         state.animate = 'outro'
@@ -492,20 +476,11 @@ export const mutations = {
     setEntryTime(state, payload) {
       console.log(`room ${state.room} time ${payload.time}`)
 
-      state.room == 1 ? (
         state.entry.time_1 = payload.time,
         state.entry.time_1_raw = payload.timeRaw
-      ) : (
-        state.entry.time_2 = payload.time,
-        state.entry.time_2_raw = payload.timeRaw
-        )
 
-        if (state.combo) {
-          state.entry.time_3_raw = (state.entry.time_1_raw + state.entry.time_2_raw)
-          this.dispatch('convertComboTime')
-      }
-      this.dispatch('postScore')
-      state.timeStopped = false
+        // this.dispatch('postScore')
+        state.timeStopped = false
 
       console.log(`state entry - time1 ${state.entry.time_1} - time2 ${state.entry.time_2} - time3 ${state.entry.time_3} `)
     },

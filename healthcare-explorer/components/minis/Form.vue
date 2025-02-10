@@ -28,7 +28,7 @@ div(:class="{'mt-0': this.isConfirm}")
           input(type='checkbox' name="marketing" v-model='formData.marketing')
           label.mb-0.pb-0.leading-5(for='marketing')
             span
-              | I would like to receive Comcast Business email updates on products, services, news, and events. We will handle your contact details in line with our privacy policy. 
+              | By providing my email address and checking the box, I agree to receive promotional emails from Comcast Business. Comcast Business’s privacy is available <a href="https://www.xfinity.com/privacy/policy" target="_blank">here</a>.
       div.text-sm.float-left.pl-3.pb-3.text-red-600.w-full(v-if="this.errors.length") Please correct the following error(s):
         ul
           li(v-for="error in errors") {{ error }}

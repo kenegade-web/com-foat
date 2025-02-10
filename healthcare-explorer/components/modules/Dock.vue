@@ -6,14 +6,14 @@
         template(v-for='(item, i) in tasks')
             .item
                 span(v-html="item")
-                .check(v-if='modal || !modal' :class='{complete: complete[i + 1]}')
+                .check(v-if='checkIt || !checkIt' :class='{complete: complete[i + 1]}' )
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters(['tasks']), ...mapState(['dock', 'room', 'current', 'complete', 'modal', 'wonPhone', 'wonPick', 'wonMatch', 'wonKiosk', 'wonMap', 'wonOffice', 'officeRight', 'clearChecks', 'videoWatched'])
+        ...mapGetters(['tasks']), ...mapState(['dock', 'room', 'current', 'complete', 'modal', 'checkIt', 'wonPhone', 'wonPick', 'wonMatch', 'wonKiosk', 'wonMap', 'wonOffice', 'officeRight', 'clearChecks', 'videoWatched'])
     },
     watch: {
         // idk / force update

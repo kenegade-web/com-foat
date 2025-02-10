@@ -1,12 +1,14 @@
 <template lang='pug'>
 .outro-module(:style='modalSize')
-    header
+    header.flex(style="flex-direction: row;")
         span(@click='handleExit')
             h3 Comcast Business
             h2 <strong>Solutions Explorer:</strong> Urgent Health
+        p.text-3xl {{entry.display_name}} |  {{entry.time_1}}
     section
         span
             h3(v-html='finish.title')
+
             p(v-html='finish.copy')
             .flex.mt-5
                 img(class="w-1/5 p-4" src='img/cb-healthcare.svg')
@@ -21,14 +23,10 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters({ data: 'outroData', finish: 'finishData' }), ...mapState(['outro', 'modalSize', 'boardSize', 'result', 'room', 'combo']),
+        ...mapGetters({ data: 'outroData', finish: 'finishData' }), ...mapState(['outro', 'modalSize', 'boardSize', 'result', 'room', 'combo', 'entry']),
     },
+
     methods: {
-        handleNext(val) {
-            val === 1 || val === 4
-                ? this.$store.commit('handleNextRoom')
-                : location.reload()
-        },
         handleExit() {
             this.$store.commit('handleExit')
         },
@@ -62,9 +60,9 @@ export default {
         color: $cb-white
         z-index: 100
     header
-        flex-flow: column
-        align-items: flex-start
         padding: 0 2.5%
+        flex-direction: row
+        justify-content: space-between
         h3
             font-family: XReg, sans-serif
             font-size: 2.15rem

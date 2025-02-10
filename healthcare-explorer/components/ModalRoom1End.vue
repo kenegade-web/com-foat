@@ -93,7 +93,7 @@ export default {
     opacity: 0 // gsap
     min-height: 600px
     max-height: 700px
-    max-width: 1200px
+    max-width: 1300px
     header, section, footer
         @include flex-center
         font-family: montserrat, sans-serif

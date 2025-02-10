@@ -22,9 +22,9 @@ export default {
     },
     middleware: ['password-protect'],
     mixins: [animations],
-    computed: { ...mapGetters({}), ...mapState(['view', 'intro', 'outro', 'animate']) },
+    computed: { ...mapGetters({}), ...mapState(['view', 'intro', 'outro', 'animate','dockKey']) },
     mounted() {
-        // this.$store.commit('handleAnimate', 'intro')
+        this.$store.commit('handleAnimate', 'logo')
     },
     watch: {
         // gsap watcher
@@ -32,6 +32,17 @@ export default {
             if (val === 'intro') {
                 this.$nextTick(() => {
                     this.playIntro()
+                   
+                })
+            }
+            if (val === 'logo') {
+                this.$nextTick(() => {
+                    this.playLogo()
+                })
+            }
+            if (val === 'logoOut') {
+                this.$nextTick(() => {
+                    this.playLogoOut()
                 })
             }
             if (val === 'outro') {

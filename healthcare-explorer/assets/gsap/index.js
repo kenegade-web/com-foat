@@ -20,9 +20,26 @@ export const animations = {
         setIntro() {
             console.log('set')
             gsap.set('.dock-module', {y: '100%', opacity: 0})
+            gsap.set('#glass', {scale: 4, rotation: 360, opacity: 0})
+            gsap.set(['#title, #cb', '.buttons'], {scale: .5, opacity: 0, transformOrigin: 'center'})
         },
 
         // TRIGGER
+         playLogo() {
+            const tl = gsap.timeline()
+            tl.to(['#title, #cb'], {duration: 2, delay: .5, scale: 1, opacity: 1, ease: 'power2.out'})
+            .to('#glass', {duration: 2,  scale:.8, rotation: 0, opacity: 1, ease: 'power2.out'}, '< +0.25')
+            .to('.buttons', {duration: 1,  scale:1, rotation: 0, opacity: 1, ease: 'power2.out'}, '> +1.25')
+            
+        },
+        playLogoOut() {
+            const tl = gsap.timeline()
+            tl.to(['#glass'], {duration: .5, scale: 16, y:"+200", ease: 'power2.in'})
+                setTimeout(() => {
+                    this.$store.commit('handleLogo')
+                }, 500);
+            
+        },
         playIntro() {
             const tl = gsap.timeline()
             tl.to('.dock-module', {duration: 0.5, y: '-22%', opacity: 1, ease: 'power2.out'})
