@@ -19,7 +19,7 @@ class HealthEntryController extends Controller
     {
         //
 
-            $singleResults = HealthEntry::where('event_id','solutions-single')->orderBy('time_1_raw', 'asc')->get(['display_name', 'time_1', 'time_1_raw']);
+            $singleResults = HealthEntry::where('event_id',$version)->orderBy('time_1_raw', 'asc')->get(['display_name', 'time_1', 'time_1_raw']);
             $results = ['singleResults'=>$singleResults];
             return $results;
     }
