@@ -1,10 +1,9 @@
 <template lang="pug">
 include ../assets/pug/index
 .intro-module(:class='[`intro-${intro}`, `room-${room}`]' :style='modalSize')
-    header(v-if="!logo" :class='{form}')
-        span(@click='handleExit')
-            h3 Comcast Business
-            h2.mt-2 <strong>Solutions Explorer:</strong> Urgent Health
+    header(v-if="!logo" )
+        h3 Comcast Business
+        h2.mt-2 <strong>Solutions Explorer:</strong> Urgent Health
         .lb-link(v-if='intro' @click='goLeader' v-html='"View Leaderboard"')
     section(v-if="logo")
        +glass
@@ -35,12 +34,9 @@ export default {
         ...mapGetters({ data: "introData" }),
         ...mapState(["intro", "modalSize", "form", "room", "roomWin", "logo"]),
     },
-    // mounted() {
-    //     this.$store.commit("preloadImages", [
-    //         "bg-room-1-backdrop-2.jpg",
-    //         "bg-room-2-backdrop-a.jpg",
-    //     ])
-    // },
+    mounted() {
+        this.getSize()
+    },
     data() {
         return {
             showText: false,
@@ -72,13 +68,27 @@ export default {
         killLogo() {
             this.$store.commit("handleAnimate", 'logoOut')
         },
+        getSize() {
+            // let box = document.querySelector('.game-module #board #image')
+            let box = document.querySelector('.main-screen section')
+            let init = box.getBoundingClientRect()
+
+            this.$store.commit('setBoardSize', [(init.width * .9), (init.height * .9)])
+
+            window.addEventListener('resize', () => {
+                let size = box.getBoundingClientRect()
+                this.$store.commit('setBoardSize', [size.width, size.height])
+            })
+        }
     },
+    
 }
 </script>
 
 <style lang="sass" scoped>
 .intro-module
     @include flex-center-absolute
+    justify-content: space-around
     width: 86% !important
     max-width: 1200px
     flex-flow: column wrap
@@ -96,7 +106,7 @@ export default {
         font-family: montserrat, sans-serif
         font-size: 1.3rem
         line-height: 1.2
-        height: 33.333%
+        // height: 33.333%
         width: 100%
         color: $cb-white
         z-index: 110
@@ -105,7 +115,7 @@ export default {
         align-items: flex-start
         justify-content: flex-start
         padding: 0 2.5%
-        height: 15%
+        // height: 15%
         z-index: 115
         h3
             font-family: XReg, sans-serif

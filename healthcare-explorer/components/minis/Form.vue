@@ -40,7 +40,7 @@ div(:class="{'mt-0': this.isConfirm}")
 import { mapState } from 'vuex'
 export default {
   computed: {
-    ...mapState(['view', 'time', 'timeRaw', 'isTeam', 'isLeader', 'teamMembers'])
+    ...mapState(['view', 'time', 'timeRaw'])
   },
   data() {
     return {
@@ -59,8 +59,14 @@ export default {
   methods: {
     checkForm(e) {
       this.errors = []
+      if (!this.formData.first_name) {
+        this.errors.push("First name required.")
+      }
+      if (!this.formData.last_name) {
+        this.errors.push("Last name required.")
+      }
       if (!this.formData.display_name) {
-        this.errors.push("Name required.")
+        this.errors.push("Display name required.")
       }
       if (!this.formData.email) {
         this.errors.push('Valid email required.')

@@ -91,18 +91,18 @@ export const state = () => ({
     },
     gaStart: {
         event: "GameStart",
-        gameId: "Solutions Explorer"
+        gameId: "Healthcare Explorer"
     },
     gaResult: {
         event: "GameEnd",
-        gameId: "Solutions Explorer",
+        gameId: "Healthcare Explorer",
         numCorrect: "",
         winLose: 0
     },
 
     // Player/team data
     entry: {
-        event_id: 'healthcare-explorer',
+        event_id: 'vive-1',
         display_name: '',
         first_name: '',
         last_name: '',
@@ -266,7 +266,8 @@ export const mutations = {
     // Set board dimensions
     setBoardSize(state, payload) {
         state.boardSize = {width: payload[0] + 'px', height: payload[1] + 'px'}
-        state.modalSize = {width: (payload[0] - 50) + 'px', height: (payload[1] - 50) + 'px'}
+        state.modalSize = { width: (payload[0] - 50) + 'px', height: (payload[1] - 50) + 'px' }
+        console.log('boardSize '+payload)
     },
 
     // Handle matching game
@@ -504,6 +505,8 @@ export const mutations = {
     setUser(state, payload) {
         state.entry.team_name = payload.team_name !== '' ? payload.team_name : ''
         state.entry.display_name = payload.display_name
+        state.entry.first_name = payload.first_name
+        state.entry.last_name = payload.last_name
         state.entry.email = payload.email
         this.dispatch('postScore', state.entry)
     },
@@ -648,7 +651,7 @@ export const actions = {
 
   // Get leaderboard data
   getLeaderboard({ commit, state }) {
-      this.$axios.get(state.axiosLink + '/solutions-leaderboard/'+state.entry.event_id)
+      this.$axios.get(state.axiosLink + '/health-leaderboard/'+state.entry.event_id)
           .then(res => {
               commit('setLeaderboard', res.data)
           }).catch(err => console.log(err))
@@ -675,54 +678,21 @@ export const actions = {
     // this.commit('stopTimerWin')
   },
 
-  // Post team data
-  postTeam({ commit, state }) {
-    this.$axios.post(state.axiosLink + '/solutions-leaderboard/' + state.entry.event_id, state.teamMembers)
-      .then(res => {
-        commit('handleForm', false)
-        commit('handleIntro')
-        commit('resetEntry')
-        console.log(res)
-      }).catch(err => {
-          this.dispatch('postScore', state.entry)
-            ////ADDED CODE FOR GETTING THROUGH CLIENT MEETING///
-            // commit('handleForm', false)
-            // commit('handleIntro')
-            // console.log(err)
-            ////////////////// KILL THIS IN PRODUCTION //////
-
-            //this.dispatch('formResponse')
-            // commit('handleForm', false)
-            // commit('handleIntro')
-            // console.log(err)
-            // commit('handleFormResponse', 'fail')        ////ADDED CODE FOR GETTING THROUGH CLIENT MEETING///
-            // commit('handleForm', false)
-            // commit('handleIntro')
-            // console.log(err)
-            ////////////////// KILL THIS IN PRODUCTION //////
-
-            //this.dispatch('formResponse')
-            // commit('handleForm', false)
-            // commit('handleIntro')
-            // console.log(err)
-            // commit('handleFormResponse', 'fail')
-      })
-  },
 
   // Post score data
   postScore({ commit, state }) {
-      commit('handleForm', false)
-      commit('handleIntro')
-    
-    //   this.$axios.post(state.axiosLink + '/solutions-leaderboard/' + state.entry.event_id, state.entry)
-    // .then(res => {
-    //     this.dispatch('formResponse')
-    //     console.log(res)
-    // }).catch(err => {
-    //     console.log(err)
-    //         console.log(err)
-    //         // commit('handleFormResponse', 'fail')
-    //   })
+      
+    //   commit('handleForm', false)
+    //   commit('handleIntro')
+      this.$axios.post(state.axiosLink + '/health-leaderboard/' + state.entry.event_id, state.entry)
+      .then(res => {
+          this.dispatch('formResponse')
+          console.log(res)
+    }).catch(err => {
+        console.log(err)
+            console.log(err)
+            // commit('handleFormResponse', 'fail')
+      })
   },
 
   // Get CSRF token
@@ -732,15 +702,15 @@ export const actions = {
 
   // Handle form response
   formResponse({ commit, state }) {
-    if (state.isTeam && state.isLeader) {
-          commit('handleLeader', false)
-          commit('addTeamMember')
-    } else if(state.isTeam && !state.isLeader){
-          commit('addTeamMember')
-    } else {
+    // if (state.isTeam && state.isLeader) {
+    //       commit('handleLeader', false)
+    //       commit('addTeamMember')
+    // } else if(state.isTeam && !state.isLeader){
+    //       commit('addTeamMember')
+    // } else {
       commit('handleForm', false)
-      state.intro === 1 ? commit('handleIntro') : null
-    }
+      commit('handleIntro')
+    // }
   },
 
   // Open leaderboard in new window

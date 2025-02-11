@@ -29,7 +29,7 @@ use App\Http\Controllers\OlympicEntryController;
 // });
 
 Route::get('/health-leaderboard/{version?}', [HealthEntryController::class, 'index']);
-Route::post('/health-leaderboard/{version?}', [SolutionsEntryController::class, 'store']);
+Route::post('/health-leaderboard/{version?}', [HealthEntryController::class, 'store']);
 Route::get('/solutions-leaderboard/{version?}', [SolutionsEntryController::class, 'index']);
 Route::post('/solutions-leaderboard/{version?}', [SolutionsEntryController::class, 'store']);
 Route::get('/event-leaderboard/{version?}', [EventEntryController::class, 'index']);

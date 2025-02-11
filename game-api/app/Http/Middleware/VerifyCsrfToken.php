@@ -16,6 +16,7 @@ class VerifyCsrfToken extends Middleware
         // '/event-leaderboard',
         // '/solutions-leaderboard/solutions/single',
         'solutions-leaderboard/*',
+        'health-leaderboard/*',
         'golf-event/*',
         'olympics-2024/*',
         'quest-for-gold/*',
