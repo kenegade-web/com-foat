@@ -503,7 +503,6 @@ export const mutations = {
 
     // Set user data
     setUser(state, payload) {
-        state.entry.team_name = payload.team_name !== '' ? payload.team_name : ''
         state.entry.display_name = payload.display_name
         state.entry.first_name = payload.first_name
         state.entry.last_name = payload.last_name
@@ -640,7 +639,6 @@ export const actions = {
 
   // Set players and show form
   setPlayersAndForm({ commit }, val) {
-    commit('handlePlayers', val)
     commit('handleForm', true)
   },
 
