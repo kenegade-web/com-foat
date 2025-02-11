@@ -91,6 +91,8 @@ export default {
                 background-color: $cb-primary
             &.wrong
                 animation: wrong ease-in-out 0.65s 2
+            &.active
+                pointer-events: none
     &.c1
         .tile:nth-child(1)
             background: color.scale($x-green, $lightness: -8%)

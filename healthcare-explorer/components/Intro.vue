@@ -50,7 +50,7 @@ export default {
         logo(val) {
             val === 0 ? setTimeout(() => {
                 this.showText = true
-            }, 500) : this.showText = false
+            }, 500) : (this.showText = false, this.$store.commit("handleAnimate", 'logo'))
         },
     },
     methods: {
