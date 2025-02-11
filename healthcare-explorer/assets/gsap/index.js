@@ -25,7 +25,9 @@ export const animations = {
         },
 
         // TRIGGER
-         playLogo() {
+        playLogo() {
+            gsap.set('#glass', {scale: 4, rotation: 360, opacity: 0})
+            gsap.set(['#title, #cb', '.buttons'], {scale: .5, opacity: 0, transformOrigin: 'center'})
             const tl = gsap.timeline()
             tl.to(['#title, #cb'], {duration: 2, delay: .5, scale: 1, opacity: 1, ease: 'power2.out'})
             .to('#glass', {duration: 2,  scale:.8, rotation: 0, opacity: 1, ease: 'power2.out'}, '< +0.25')
