@@ -51,9 +51,6 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: { ...mapGetters({ data: 'taskData' }), ...mapState(['modalSize', 'modal', 'current', 'complete', 'dismissRound'])},
-    mounted() {
-        this.getSize()
-    },
     watch: {
         wonPick(val) {
             this.$store.commit('handleComplete', 'correct')
@@ -77,17 +74,6 @@ export default {
                 } 
             }
         },
-        getSize() {
-            let box = document.querySelector('.main-screen section')
-            let init = box.getBoundingClientRect()
-
-            this.$store.commit('setBoardSize', [(init.width * .9), (init.height * .9)])
-
-            window.addEventListener('resize', () => {
-                let size = box.getBoundingClientRect()
-                this.$store.commit('setBoardSize', [size.width, size.height])
-            })
-        }
     },
 }
 </script>

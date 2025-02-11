@@ -52,7 +52,7 @@ class HealthEntryController extends Controller
             if($entryData['time_1'] !== '' && $entryData['time_1_raw'] !== '1000000' && ($entryData['time_1_raw'] < $entry->time_1_raw)) {
                 $entry->time_1 = $entryData['time_1'];
                 $entry->time_1_raw = $entryData['time_1_raw'];
-                $entry->count->increment(1);
+                $entry->increment('count', 1);
             }
             $entry->save();
             } else {

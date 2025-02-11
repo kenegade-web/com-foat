@@ -267,7 +267,6 @@ export const mutations = {
     setBoardSize(state, payload) {
         state.boardSize = {width: payload[0] + 'px', height: payload[1] + 'px'}
         state.modalSize = { width: (payload[0] - 50) + 'px', height: (payload[1] - 50) + 'px' }
-        console.log('boardSize '+payload)
     },
 
     // Handle matching game
@@ -439,6 +438,7 @@ export const mutations = {
     // Stop timer on win
     stopTimerWin(state) {
         state.timerGo = false
+        
     },
 
     // Pause timer
@@ -474,7 +474,7 @@ export const mutations = {
         state.entry.time_1 = payload.time,
         state.entry.time_1_raw = payload.timeRaw
 
-        // this.dispatch('postScore')
+        this.dispatch('postFinalScore')
         state.timeStopped = false
 
       console.log(`state entry - time1 ${state.entry.time_1} - time2 ${state.entry.time_2} - time3 ${state.entry.time_3} `)
@@ -691,6 +691,16 @@ export const actions = {
             console.log(err)
             // commit('handleFormResponse', 'fail')
       })
+  },
+  // Post score data
+  postFinalScore({ commit, state }) {
+    this.$axios.post(state.axiosLink + '/health-leaderboard/' + state.entry.event_id, state.entry)
+    .then(res => {
+        //   this.dispatch('formResponse')
+          console.log(res)
+    }).catch(err => {
+        console.log(err)
+    })
   },
 
   // Get CSRF token
