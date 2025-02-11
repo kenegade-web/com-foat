@@ -47,10 +47,10 @@ export default {
       errors: [],
       formData: {
         team_name: '',
-        first_name: 'Ken',
-        last_name: 'Hall',
-        display_name: 'Kenegade',
-        email: 'khall@renegadecommunications.com',
+        first_name: '',
+        last_name: '',
+        display_name: '',
+        email: '',
         marketing: true
       },
       isConfirm: false
