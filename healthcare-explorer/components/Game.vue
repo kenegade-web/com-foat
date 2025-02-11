@@ -122,7 +122,6 @@ export default {
             opacity: 0
         .over
             margin: 0 auto
-            background-image: url('~static/img/bg-room-1-over.png')
             z-index: 2
             pointer-events: none
             background-size: cover
