@@ -1,20 +1,20 @@
 <template lang='pug'>
 .game-module(:class='{freeze}')
     include ../assets/pug/index
-    ModalRoom1(v-if='modal && room === 1 && !complete[5]')
+    ModalRoom1(v-if='modal && room === 1 && !complete[6]')
     ModalRoom2(v-if='modal && room === 2')
     ModalRoom3(v-if='modal && room === 3')
-    ModalRoom1End(v-if='modal && room === 1 && complete[5]')
-    .game-board(v-if='room === 1 && complete[5]' :class='{intro: !intro, outro: outro}' :key='1')
+    ModalRoom1End(v-if='modal && room === 1 && complete[6]')
+    .game-board(v-if='room === 1 && complete[6]' :class='{intro: !intro, outro: outro}' :key='1')
         //- +room1
         .over(v-if='complete[6]' :style='boardSize')
         +room1Alt
-    .game-board(v-if='room === 1 && !complete[5]'  :class='{intro: !intro, outro: outro}' :key='1')
+    .game-board(v-if='room === 1 && !complete[6]'  :class='{intro: !intro, outro: outro}' :key='2')
         //- +room1
         +room1
-    .game-board(v-if='room === 2' :class='{intro: !intro, outro: outro}' :key='2')
+    .game-board(v-if='room === 2' :class='{intro: !intro, outro: outro}' :key='3')
         +room2Alt
-    .game-board(v-if='room === 3' :class='{intro: !intro, outro: outro}' :key='3')
+    .game-board(v-if='room === 3' :class='{intro: !intro, outro: outro}' :key='4')
         +room3
 </template>
 
@@ -32,7 +32,7 @@ export default {
                 this.$nextTick(() => {
                     this.handleClicks(this.items)
                 })
-            } else if(val === 1 && this.complete[5]){
+            } else if(val === 1 && this.complete[6]){
                 this.$nextTick(() => {
                     this.handleClicks(this.items)
                 })
@@ -73,7 +73,6 @@ export default {
             }
 
             val.forEach((item, id) => {
-                console.log('set clicks')
                 document.querySelector(`#${item}`).addEventListener('click', () => {
                     console.log(id + 1)
                     console.log(item)
@@ -81,23 +80,7 @@ export default {
                 })
             })
         },
-        enableCheats() {
-            const logo = document.querySelector('.logo')
-            logo.addEventListener('click', (e) => {
-                if (e.shiftKey === true) {
-                    console.log('enabled')
-                    let btns = document.querySelectorAll('button')
-                    btns.forEach((el) => el.classList.remove('disabled'))
-                }
-            })
-
-            const timer = document.querySelector('.timer')
-            timer.addEventListener('click', (e) => {
-                if (e.shiftKey === true) {
-                    this.$store.commit('pauseTimer')
-                }
-            })
-        }
+        
     }
 }
 </script>

@@ -1,13 +1,16 @@
 <template lang='pug'>
+include ../assets/pug/index
 .leaderboard-page
     .modal
         header
-            span.w-full.text-center(@click='handleExit')
-                h3.text-center Comcast Business
-                h2.text-center <strong>Solutions Explorer:</strong> Urgent Health
-        .font-medium.mb-3.text-white.text-center
-            h1.text-4xl.uppercase Powering a next generation healthcare experience for patients.
-            p(class="w-3/4 mx-auto mt-3 text-lg") For sorting purposes, times are displayed in minutes, seconds and milliseconds. The leaderboard will automatically refresh every 30 seconds. 
+            //- span.w-full(@click='handleExit')
+            //-     h3 Comcast Business
+            //-     h2 <strong>Solutions Explorer:</strong> Urgent Health
+            .logo.my-5
+                img(src='~static/img/urgenthealth-logo.svg')
+            .font-medium.mb-3.text-white.text-center
+                h1.text-3xl.uppercase Powering a next generation healthcare experience for patients.
+           
         section
             .row
                 .column.flex-col
@@ -17,7 +20,7 @@
                         .cb-name
                             .title Player Name
                         .cb-time
-                            .title(@click="sortLeaderboard('time_1_raw')" :class="{'active': sortMetric == 'time_1_raw'}") Urgent Health <br><small>(MM:SS:MS)</small><br>
+                            .title(@click="sortLeaderboard('time_1_raw')" :class="{'active': sortMetric == 'time_1_raw'}") TIME
                     .row.p-0(v-for='(el, index) in this.top15' :key="index")
                         .cb-rank
                             span(v-html="boardStart+index+1") 
@@ -34,7 +37,7 @@
                         .cb-name
                             .title Player Name
                         .cb-time
-                            .title(@click="sortLeaderboard('time_1_raw')" :class="{'active': sortMetric == 'time_1_raw'}") Urgent Health <br><small>(MM:SS:MS)</small><br>
+                            .title(@click="sortLeaderboard('time_1_raw')" :class="{'active': sortMetric == 'time_1_raw'}") TIME
                     .row.p-0(v-for='(el, index) in this.top30' :key="index")
                         .cb-rank
                             span(v-html="boardStart+16+index") 
@@ -44,6 +47,8 @@
                             span {{ el.team_name }}
                         .cb-time
                             span {{ el.time_1 != null ? el.time_1 : '--' }}
+        footer
+            p(class="w-full mx-auto text-lg") Times are displayed in minutes, seconds and milliseconds. The leaderboard will automatically refresh every 30 seconds. 
 
 </template>
 
@@ -166,23 +171,22 @@ export default {
         header, section, footer
             @include flex-center
             font-family: montserrat, sans-serif
-            font-size: 1.3rem
+            // font-size: 1.3rem
             line-height: 1.2
-            height: 20.333%
             width: 100%
             color: $cb-white
             z-index: 100
         header
-            justify-content: space-between
-            height: 17%
+            // height: 17%
             // padding: 1rem 2.5%
+            flex-direction: column
             h3
                 font-family: XReg, sans-serif
                 line-height: 1
                 font-size: 2.2rem
                 color: $cb-secondary
             h2, h1
-                font-size: 2.2rem
+                // font-size: 2.2rem
                 line-height: 1.05
                 font-weight: 600
             h2
@@ -195,6 +199,14 @@ export default {
                 transition: opacity 0.35s ease
                 &:hover
                     opacity: 0.78
+            .logo
+                scale: 1
+                position: relative
+                width: 450px
+            #glass
+                position: absolute
+                scale:  1
+                z-index: 100
             .title
                 display: flex
                 flex-flow: column
@@ -284,6 +296,7 @@ export default {
                             text-align: right
                             
         footer
-            height: 100px
+            height: 70px
+
 
 </style>

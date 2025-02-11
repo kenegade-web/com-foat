@@ -121,14 +121,14 @@ export const state = () => ({
 // Getters for accessing state data
 export const getters = {
     // Get task data for current room
-    tasks: state => state.data.tasks[`room${state.room}`],
-    taskData: state => (state.room === 1 && state.complete[5]) ?  state.data.questions['room1Alt'] : state.data.questions[`room${state.room}`],
+    tasks: state => state.data.tasks,
+    taskData: state => (state.room === 1 && state.complete[6]) ?  state.data.questions['room1Alt'] : state.data.questions[`room${state.room}`],
     introData: state => state.data.intro[`room${state.room}`],
     outroData: state => state.data.results[`room${state.room}`],
     finishData: state => state.data.results.finish,
 
     // Get modal data based on room
-    modalData: state => (state.room === 1 && !state.complete[5])
+    modalData: state => (state.room === 1 && !state.complete[6])
         ? ['kiosk',  'magazines', 'painting', 'receptionist', 'door']
         : state.room === 2
         ? ['tablet', 'otoscope', 'laptop', 'stool', 'door']
@@ -222,7 +222,7 @@ export const mutations = {
     // Handle task completion
     handleComplete(state, val) {
         // For room 1 tasks
-        if(state.room === 1 && !state.complete[5]) {
+        if(state.room === 1 && !state.complete[6]) {
             // Task 1: Auto-complete with check animation
             state.current === 1 && (state.complete[1] = 1, state.animate = 'check', this.commit('handleCheckIt'))
 
@@ -239,8 +239,8 @@ export const mutations = {
             // Task completions
  
             state.current === 1 && val === 'correct' && (state.complete[2] = 1,  this.commit('handleCheckIt'))
-            state.current === 3 && (state.complete[3] = 1, state.animate = 'check',  this.commit('handleCheckIt'))
-            state.current === 5 && (state.complete[2] && state.complete[3]) && (this.commit('handleDismissRound', true))
+            state.current === 3 && (state.complete[4] = 1, state.animate = 'check',  this.commit('handleCheckIt'))
+            state.current === 5 && (state.complete[2] && state.complete[4]) && (this.commit('handleDismissRound', true))
         }
 
         // For room 3 tasks
@@ -248,18 +248,18 @@ export const mutations = {
             console.log(state.current, val)
             // Task completions
             if (state.current === 2 && val === 'correct') {
-                state.complete[4] = 1
+                state.complete[3] = 1
                 state.animate = 'check'
                 this.commit('handleCheckIt')
             } 
             // state.current === 3 && (state.complete[2] = 1, state.animate = 'check')
-            state.current === 4 && (state.complete[5] = 1, state.animate = 'check',  this.commit('handleCheckIt'))
-            state.current === 5 && (state.complete[4] && state.complete[5]) && (this.commit('handleDismissRound', true))
+            state.current === 4 && (state.complete[6] = 1, state.animate = 'check',  this.commit('handleCheckIt'))
+            state.current === 5 && (state.complete[6] && state.complete[3]) && (this.commit('handleDismissRound', true))
         }
 
-        if (state.room === 1 && state.complete[5]) {
+        if (state.room === 1 && state.complete[6]) {
             console.log('current', state.current, val)
-            state.current === 3 && val === 'correct' && (state.complete[6] = 1, state.animate = 'check', this.commit('handleCheckIt'), this.commit('stopTimerWin'))
+            state.current === 3 && val === 'correct' && (state.complete[5] = 1, state.animate = 'check', this.commit('handleCheckIt'), this.commit('stopTimerWin'))
         }
     },
 
@@ -303,10 +303,11 @@ export const mutations = {
     },
     // Handle game end
     handleRoom(state) {
+        
         state.animate = 'examIn'
         state.room == 1 ? (state.room = 2, state.animate = 'examIn') :
             state.room == 2 ? (state.animate = 'clinicIn', state.room = 3) :
-                state.room == 3 ? state.room = 1 :
+                state.room == 3 ? (state.dismissRound = false, state.room = 1) :
                     null
     },
 
@@ -366,13 +367,6 @@ export const mutations = {
             )
     },
 
-    // Handle map selection
-    handleMap(state, val) {
-        state.mapSelect = +val.currentTarget.dataset.pick - 1
-        state.mapRight.includes(+val.currentTarget.dataset.pick)
-            ? (state.kioskRight.splice(state.mapRight.indexOf(+val.currentTarget.dataset.pick), 1))
-            : state.mapRight = [+val.currentTarget.dataset.pick, ...state.mapRight]
-    },
 
     // Preload images
     preloadImages(state, val) {

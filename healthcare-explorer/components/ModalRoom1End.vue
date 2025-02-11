@@ -52,7 +52,7 @@ export default {
                         this.$store.dispatch('nextRoom')
                     }, 1000)
                     setTimeout(() => {
-                        this.$store.commit('handleDismissRound', false)
+                        // this.$store.commit('handleDismissRound', false)
                     }, 2000)
                 } else {
                     this.modal && this.$store.commit('handleModal')

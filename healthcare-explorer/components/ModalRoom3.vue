@@ -14,7 +14,7 @@
         span(v-if='current === 4')
             p.info(v-html='data[current].text')
         span(v-if='current === 5')
-            span(v-if='complete[4] && complete[5]')
+            span(v-if='complete[3] && complete[6]')
                 p(v-html='data[current].complete')
             span(v-else)
                 p(v-html='data[current].text')
@@ -38,7 +38,7 @@
         span(v-else-if='current === 4')
             //- p.info(v-html='data[current].alt')
         span(v-else-if='current === 5')
-            span(v-if='complete[4] && complete[5]')
+            span(v-if='complete[3] && complete[6]')
                 button.next(@click='closeModal') Next
             p(v-else v-html='data[current].alt')
         span(v-else)

@@ -22,7 +22,7 @@ export default {
     },
     middleware: ['password-protect'],
     mixins: [animations],
-    computed: { ...mapGetters({}), ...mapState(['view', 'intro', 'outro', 'animate','dockKey']) },
+    computed: { ...mapGetters({}), ...mapState(['view', 'intro', 'outro', 'animate']) },
     mounted() {
         this.$store.commit('handleAnimate', 'logo')
     },

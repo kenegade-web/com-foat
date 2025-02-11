@@ -16,7 +16,7 @@
         span(v-if='current === 4')
             p.info(v-html='data[current].text')
         span(v-if='current === 5')
-            span(v-if='complete[2] && complete[3]')
+            span(v-if='complete[2] && complete[4]')
                 p(v-html='data[current].complete')
             span(v-else)
                 p(v-html='data[current].text')
@@ -27,7 +27,7 @@
             img(:src='`img/${data[current].image}`')
             MinisMatch
         span(v-else-if='current === 5')
-            img(v-if='complete[2] && complete[3]' :src='`img/${data[current].image2}`')
+            img(v-if='complete[2] && complete[4]' :src='`img/${data[current].image2}`')
             img(v-else :src='`img/${data[current].image}`')
         span(v-else)
             img(:src='`img/${data[current].image}`')
@@ -40,7 +40,7 @@
         span(v-else-if='current === 4')
             p.info(v-html='data[current].alt')
         span(v-else-if='current === 5')
-            span(v-if='complete[2] && complete[3]')
+            span(v-if='complete[2] && complete[4]')
                 button.next(@click='closeModal') Next
             span(v-else)
                 p(v-html='data[current].alt')
@@ -78,10 +78,10 @@ export default {
             }
         },
         getSize() {
-            let box = document.querySelector('.game-module #board #image')
+            let box = document.querySelector('.main-screen section')
             let init = box.getBoundingClientRect()
 
-            this.$store.commit('setBoardSize', [init.width, init.height])
+            this.$store.commit('setBoardSize', [(init.width * .9), (init.height * .9)])
 
             window.addEventListener('resize', () => {
                 let size = box.getBoundingClientRect()

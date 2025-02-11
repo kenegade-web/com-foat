@@ -1,25 +1,10 @@
 tasks:
-  room1:
-    - Managed WiFi
+    - "Connectivity: Managed WiFi"
     - Secure Networking Solutions
-    - Managed Detection & Response
     - Unified Communications
-    - Comcast Business VoiceEdge<sup>&reg;</sup>
+    - Managed Detection & Response
     - Advanced Technology Solutions
-  room2:
-    - Managed WiFi
-    - Secure Networking Solutions
-    - Managed Detection & Response
-    - Unified Communications
     - Comcast Business VoiceEdge<sup>&reg;</sup>
-    - Advanced Technology Solutions
-  room3:
-    - Managed WiFi
-    - Secure Networking Solutions
-    - Managed Detection & Response
-    - Unified Communications
-    - Comcast Business VoiceEdge<sup>&reg;</sup>
-    - Advanced Technology Solutions    
 intro:
   room1:
     title:
@@ -28,7 +13,7 @@ intro:
       button: Get Started
     select2:
       title: THE SITUATION
-      copy: Uh oh! It seems you’ve caught that bug that’s been going around. Lucky for you, your local Urgent Health Clinic is powered by Comcast Business solutions with Connectivity, Networking and Cyber Security Solutions that fuel their business operations.<br><br> <strong>Explore the clinic. But remember, the clock is ticking.</strong>
+      copy: Uh oh! It seems you’ve caught that bug that’s been going around. Lucky for you, your local Urgent Health Clinic is powered by Comcast Business solutions with Connectivity, Networking and Cybersecurity Solutions that fuel their business operations.<br><br> <strong>Explore the clinic. But remember, the clock is ticking.</strong>
       hint: "Hint: Some puzzles require you to solve another puzzle first."
       button: Let's Explore
     # intro:
@@ -46,7 +31,7 @@ intro:
 questions:
   room1:
     - null
-    - title: Managed WiFi
+    - title: "Connectivity: Managed WiFi"
       image: task-1-1-image.jpg
       text: In healthcare, everything is connected. A separate, back-office WiFi network transfers sensitive information in real time from a nurse’s tablet to a patient’s chart, while public networks, like lobby WiFi, can be used by waiting patients. <span style="display:block;height:10px"></span>
       alt: You're all checked in. Please proceed to Exam Room 3.
@@ -114,7 +99,7 @@ questions:
         options:
           - Fast
           - Network
-          - Service Level Agreements
+          - Service Level Agreement
           - Helps Protect
           - Connection
           - Reliability
@@ -171,7 +156,7 @@ questions:
       alt: Let's see what else we can find.
     - title: Comcast Business VoiceEdge<sup>&reg;</sup>
       image: 'task-3-4-image.jpg'
-      text: Comcast Business VoiceEdge<sup>&reg;</sup> is a cloud-based virtual voice solution that lets your care team easily manage calls across devices, quickly transfer calls, read voicemail and more — with managed costs, simple management, and a customizable, scalable experience.
+      text: Comcast Business VoiceEdge<sup>&reg;</sup> is a cloud-based virtual voice solution that lets your care team easily manage calls across devices, quickly transfer calls, read voicemail, and more — with managed costs, simple management, and a customizable, scalable experience.
     - title: Exit To Reception
       image: 'task-3-5-image.jpg'
       image2: 'task-3-5b-image.jpg'
