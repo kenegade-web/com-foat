@@ -679,9 +679,6 @@ export const actions = {
 
   // Post score data
   postScore({ commit, state }) {
-      
-    //   commit('handleForm', false)
-    //   commit('handleIntro')
       this.$axios.post(state.axiosLink + '/health-leaderboard/' + state.entry.event_id, state.entry)
       .then(res => {
           this.dispatch('formResponse')
@@ -693,7 +690,8 @@ export const actions = {
       })
   },
   // Post score data
-  postFinalScore({ commit, state }) {
+    postFinalScore({ commit, state }) {
+      console.log('post final score')
     this.$axios.post(state.axiosLink + '/health-leaderboard/' + state.entry.event_id, state.entry)
     .then(res => {
         //   this.dispatch('formResponse')

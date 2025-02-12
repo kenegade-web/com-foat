@@ -60,9 +60,8 @@ export default {
     },
     mounted() {
         this.$nextTick(() => {
-            this.$store.commit('startBoardScroll')
+            // this.$store.commit('startBoardScroll')
         })
-
     },
     data() {
         return {
@@ -73,7 +72,6 @@ export default {
     },
     computed: {
         ...mapGetters({}), ...mapState(['leaderboard', 'boardScroll', 'leaderVersion', 'sortMetric', 'dummy']),
-        // ...mapGetters({}), ...mapState({ leaderboard: 'dummy', boardScroll: 'boardScroll', leaderVersion: 'leaderVersion', sortMetric: 'sortMetric' }),
         top15() {
           return this.leaderboard[this.leaderVersion] ? this.leaderboard[this.leaderVersion].slice(this.boardsLeft[0], this.boardsLeft[1]) : []
         },
@@ -102,11 +100,11 @@ export default {
 
     },
     watch: {
-        // boardIndex() {
-        //     if (this.boardIndex >= this.boardLength) {
-        //         this.boardIndex = 0
-        //     }
-        // },
+        boardIndex() {
+            if (this.boardIndex >= this.boardLength) {
+                this.boardIndex = 0
+            }
+        },
         boardLength() {
             this.boardLength > 2 && this.$store.commit('startBoardScroll')
         },
@@ -246,7 +244,7 @@ export default {
                 .column
                     display: flex
                     width: 100%
-                    justify-content: space-between
+                    align-self: self-start
                     text-align: left
                     padding: 1rem 1rem
                     .row
