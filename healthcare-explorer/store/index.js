@@ -109,7 +109,8 @@ export const state = () => ({
         email: '',
         time_1: '',
         time_1_raw: 1000000,
-        event_date: ''
+        event_date: '',
+        marketing: ''
     },
 
     // API endpoint
