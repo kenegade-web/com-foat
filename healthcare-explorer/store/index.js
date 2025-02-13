@@ -149,6 +149,7 @@ export const mutations = {
                 setTimeout(() => this.commit('handleTimer'), 1500)
                 this.commit('GA_STARTENDDATAPUSH', 'start')
                 break
+            
         }
     },
 

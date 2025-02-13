@@ -44,18 +44,6 @@ export default {
         credentials: true,
     },
 
-    passwordProtect: {
-        enabled: false,
-        formPath: '/locked',
-        password: '59dje!r',
-        tokenSeed: 10101010,
-        queryString: '_pw',
-        cookieName: '_password',
-        cookie: {
-            prefix: '',
-            expires: 5,
-        },
-    },
 
     build: {
         postcss: {
