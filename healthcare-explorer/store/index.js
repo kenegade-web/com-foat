@@ -468,7 +468,7 @@ export const mutations = {
     setEntryTime(state, payload) {
 
         state.entry.time_1 = state.gaResult.time_1 = payload.time,
-        state.entry.time_1_raw = state.gaResult.timeRaw = payload.timeRaw
+        state.entry.time_1_raw = state.gaResult.time_1_raw = payload.timeRaw
 
         this.dispatch('postFinalScore')
         state.timeStopped = false
