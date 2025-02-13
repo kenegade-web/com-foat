@@ -102,7 +102,7 @@ export const state = () => ({
 
     // Player/team data
     entry: {
-        event_id: 'vive-1',
+        event_id: 'vive-2',
         display_name: '',
         first_name: '',
         last_name: '',
