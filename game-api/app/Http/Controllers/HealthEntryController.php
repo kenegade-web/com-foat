@@ -102,6 +102,7 @@ class HealthEntryController extends Controller
 			$entry->display_name = $request->input('display_name');
 			$entry->time = $request->input('time');
 			$entry->timeraw = $request->input('timeraw');
+			$entry->marketing = $request->input('marketing');
             $entry->count->increment(1);
             $entry->save();
         } else {
