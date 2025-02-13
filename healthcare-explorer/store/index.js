@@ -96,8 +96,8 @@ export const state = () => ({
     gaResult: {
         event: "GameEnd",
         gameId: "Healthcare Explorer",
-        numCorrect: "",
-        winLose: 0
+        time_1: '',
+        time_1_raw: 1000000,
     },
 
     // Player/team data
@@ -147,6 +147,7 @@ export const mutations = {
                 state.intro = 0
                 state.animate = 'intro'
                 setTimeout(() => this.commit('handleTimer'), 1500)
+                this.commit('GA_STARTENDDATAPUSH', 'start')
                 break
         }
     },
@@ -293,8 +294,6 @@ export const mutations = {
 
     // Handle game end
     handleEnd(state) {
-        console.log('end Winner')
-
         state.result = 'win',
         state.outro = true,
         state.animate = 'outro'
@@ -303,7 +302,6 @@ export const mutations = {
     },
     // Handle game end
     handleRoom(state) {
-        
         state.animate = 'examIn'
         state.room == 1 ? (state.room = 2, state.animate = 'examIn') :
             state.room == 2 ? (state.animate = 'clinicIn', state.room = 3) :
@@ -438,7 +436,6 @@ export const mutations = {
     // Stop timer on win
     stopTimerWin(state) {
         state.timerGo = false
-        
     },
 
     // Pause timer
@@ -469,15 +466,13 @@ export const mutations = {
 
     // Set entry time
     setEntryTime(state, payload) {
-      console.log(`room ${state.room} time ${payload.time}`)
 
-        state.entry.time_1 = payload.time,
-        state.entry.time_1_raw = payload.timeRaw
+        state.entry.time_1 = state.gaResult.time_1 = payload.time,
+        state.entry.time_1_raw = state.gaResult.timeRaw = payload.timeRaw
 
         this.dispatch('postFinalScore')
         state.timeStopped = false
 
-      console.log(`state entry - time1 ${state.entry.time_1} - time2 ${state.entry.time_2} - time3 ${state.entry.time_3} `)
     },
 
     // Set leaderboard data
@@ -539,8 +534,8 @@ export const mutations = {
 
     // Push GA start/end data
     GA_STARTENDDATAPUSH(state, val) {
-        // val == 'start' ? window.dataLayer.push(state.gaStart) : window.dataLayer.push(state.gaResult)
-        // console.log(val === 'end' && state.gaResult)
+        val == 'start' ? window.dataLayer.push(state.gaStart) : window.dataLayer.push(state.gaResult)
+        console.log(val === 'end' && state.gaResult)
     },
 
      // Reset game state after outro
@@ -691,14 +686,15 @@ export const actions = {
   },
   // Post score data
     postFinalScore({ commit, state }) {
-      console.log('post final score')
-    this.$axios.post(state.axiosLink + '/health-leaderboard/' + state.entry.event_id, state.entry)
-    .then(res => {
-        //   this.dispatch('formResponse')
-          console.log(res)
-    }).catch(err => {
-        console.log(err)
-    })
+        console.log('post final score')
+        this.commit('GA_STARTENDDATAPUSH', 'end')
+        this.$axios.post(state.axiosLink + '/health-leaderboard/' + state.entry.event_id, state.entry)
+        .then(res => {
+            //   this.dispatch('formResponse')
+            console.log(res)
+        }).catch(err => {
+            console.log(err)
+        })
   },
 
   // Get CSRF token
