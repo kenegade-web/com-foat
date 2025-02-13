@@ -135,7 +135,7 @@ export default {
     100%
         background:  color.scale($cb-secondary, $lightness: -20%)
         border-color: $cb-secondary
-@media (max-height: 650px)
+@media (max-height: 700px)
     .match-mini
         @include flex-center-absolute
         flex-flow: row wrap
@@ -144,4 +144,11 @@ export default {
         height: 56%
         top: 22%
         z-index: 10
+        .left, .right
+            height: 80%
+            .tile
+                @include flex-center
+                height: 10%
+                font-size: 1.33rem
+                padding: 1.5rem
 </style>
