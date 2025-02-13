@@ -110,7 +110,7 @@ export const state = () => ({
         time_1: '',
         time_1_raw: 1000000,
         event_date: '',
-        marketing: ''
+        marketing: '1'
     },
 
     // API endpoint
@@ -504,6 +504,7 @@ export const mutations = {
         state.entry.first_name = payload.first_name
         state.entry.last_name = payload.last_name
         state.entry.email = payload.email
+        state.entry.marketing = payload.marketing
         this.dispatch('postScore', state.entry)
     },
 
