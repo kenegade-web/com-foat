@@ -1,6 +1,7 @@
 <template lang="pug">
 include ../assets/pug/index
-.intro-module(:class='[`intro-${intro}`, `room-${room}`]' :style='modalSize')
+//- .intro-module(:class='[`intro-${intro}`, `room-${room}`]' :style='modalSize')
+.intro-module(:class='[`intro-${intro}`, `room-${room}`]')
     header(v-if="!logo" )
         h3 Comcast Business
         h2.mt-2 <strong>Solutions Explorer:</strong> Urgent Health

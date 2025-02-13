@@ -88,10 +88,10 @@ export default {
     },
     router: {
         // base: process.env.NODE_ENV === "production" ? "/solutions-explorer/escape" : "/",
-        base: process.env.NODE_ENV === "production" ? "/healthcare-explorer/preview" : "/",
+        base: process.env.NODE_ENV === "production" ? "/healthcare-explorer/game" : "/",
     },
     generate: {
-        dir: "preview",
+        dir: "game",
     },
     server: {
         host: "0.0.0.0", // default: localhost

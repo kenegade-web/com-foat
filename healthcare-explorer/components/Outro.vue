@@ -1,5 +1,5 @@
 <template lang='pug'>
-.outro-module(:style='modalSize')
+.outro-module
     header.flex(style="flex-direction: row;")
         span(@click='handleExit')
             h3 Comcast Business

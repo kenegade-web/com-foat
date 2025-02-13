@@ -29,7 +29,7 @@ div(:class="{'mt-0': this.isConfirm}")
           label.mb-0.pb-0.leading-5(for='marketing')
             span
               | By providing my email address and checking the box, I agree to receive promotional emails from Comcast Business. Comcast Business’s privacy is available <a href="https://www.xfinity.com/privacy/policy" target="_blank">here</a>.
-      div.text-sm.float-left.pl-3.pb-3.text-red-600.w-full(v-if="this.errors.length") Please correct the following error(s):
+      div.text-sm.float-left.pl-3.pb-3.w-full(v-if="this.errors.length") Please correct the following error(s):
         ul
           li(v-for="error in errors") {{ error }}
       footer.pb-8.text-center
@@ -101,7 +101,7 @@ export default {
     flex-flow: column
     justify-content: center
     max-width: 80%
-    margin-top: 2em
+    // margin-top: 2em
     p:nth-child(2)
       margin-top: 3px
     input, label
