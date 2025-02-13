@@ -5,7 +5,6 @@ main
 </template>
 <script>
 export default {
-  middleware: ['password-protect'],
   mounted() {
     this.$store.commit("preloadImages", [
         "bg-room-1.jpg",
