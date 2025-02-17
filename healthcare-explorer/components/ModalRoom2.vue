@@ -114,9 +114,10 @@ export default {
         h1
             font-family: XReg, sans-serif
             font-size: 2.25rem
-            margin-bottom: 1rem
+            margin-bottom: 5px
         p
             line-height: 1.5
+            font-size: 1.1rem
         .close
             content: url(~/static/img/icon-close.svg)
             position: absolute
@@ -274,24 +275,8 @@ export default {
         opacity: 0 !important
 @media (max-height: 650px)
     .modal-module
-        width: 57% !important
-        height: 77% !important
-        padding-bottom: 1rem
-        &.current-2
-            &.step-2
-                padding-bottom: 0.15rem
-                header
-                    h1
-                        font-size: 2rem
-                    p
-                        font-size: 1.05rem
-                        line-height: 1.05
-                        margin-top: -15px
-                        margin-bottom: 5px
-                footer
-                    p
-                        font-size: 1.05rem
-                        line-height: 1.05
-                        margin: 0
+        width: 80% !important
+        height: 80% !important
+        padding-bottom: 0
 
 </style>

@@ -11,8 +11,8 @@
 
             p(v-html='finish.copy')
             .flex.mt-5
-                img(class="w-1/5 p-4" src='img/cb-healthcare.svg')
-                p(class="w-4/5" v-html='finish.copy2')
+                img(class="w-1/6 p-4" src='img/cb-healthcare.svg')
+                p(class="w-5/6" v-html='finish.copy2')
             p.text-2xl.font-bold(v-html='finish.copy3')
     footer
         button.secondary.xl(@click='handleExit' v-html='finish.button')

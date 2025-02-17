@@ -182,4 +182,27 @@ export default {
     100%
         background: color.scale($cb-secondary, $lightness: -20%)
         border-color: $cb-secondary
+
+@media (max-height: 700px)
+    .reception-mini
+        .full
+            height: 42%
+            .tile
+                span
+                    // @include flex-center
+                    text-align: left
+                    font-weight: 400
+                    font-family: montserrat, sans-serif
+                    font-size: .95rem
+                    padding-top: 6px
+                    width: 100%
+                    color: $cb-white
+                    z-index: 100
+                    pointer-events: none
+        button
+            height: initial
+            font-size: 1rem
+            padding: .5rem
+            max-width: 180px
+
 </style>

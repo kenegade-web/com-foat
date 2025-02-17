@@ -63,14 +63,14 @@ export default {
         .tile
             @include flex-center
             flex-direction: column
-            width: 70%
+            width: 80%
             aspect-ratio: 2/1
             padding: 10px
             // text-align: left
             margin: auto
             // background: darken($cb-secondary, 20%)
             background: $cb-white
-            border: $cb-secondary 4px solid
+            border: $cb-secondary 5px solid
             transition: border-color 0.35s ease
             cursor: pointer
             img
@@ -146,4 +146,35 @@ export default {
     100%
         background: color.scale($cb-secondary, $lightness: -20%)
         border-color: $cb-secondary
+@media (max-height: 700px)
+    .computer-mini
+        .full
+            gap: 5px
+            .tile
+                @include flex-center
+                flex-direction: column
+                width: 80%
+                aspect-ratio: 2/1
+                padding: 10px
+                // text-align: left
+                margin: auto
+                // background: darken($cb-secondary, 20%)
+                background: $cb-white
+                border: $cb-secondary 4px solid
+                transition: border-color 0.35s ease
+                cursor: pointer
+                img
+                    width: 35%
+                    pointer-events: none
+                span
+                    @include flex-center
+                    font-weight: 600
+                    font-family: montserrat, sans-serif
+                    font-size: 1rem
+                    padding-top: 8px
+                    width: 100%
+                    color: $cb-primary
+                    z-index: 100
+                    pointer-events: none
+
 </style>

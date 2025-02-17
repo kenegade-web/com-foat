@@ -145,10 +145,15 @@ export default {
         top: 22%
         z-index: 10
         .left, .right
-            height: 80%
+            height: 75%
             .tile
                 @include flex-center
                 height: 10%
                 font-size: 1.33rem
                 padding: 1.5rem
+        .result
+            height: 75%
+            width: 70%
+            justify-items: center
+            align-content: center
 </style>
