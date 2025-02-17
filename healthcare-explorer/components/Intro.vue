@@ -101,7 +101,7 @@ export default {
     border: 2px solid #d6d6d6
     box-shadow: 0 0 30px
     z-index: 110
-    max-height: 700px
+    max-height: 550px
     header, section, footer
         @include flex-center
         font-family: montserrat, sans-serif

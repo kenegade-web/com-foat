@@ -1,0 +1,327 @@
+videos:
+    - 983327332
+    - 983350773
+intro:
+    title: CB Skills Challenge
+    subhead: Comcast Business hits the target with 99.99% reliability every time.
+    copy: Accuracy, consistency and reliability drive success on the golf course as much as they do in business. Discover more about how Comcast Business delivers big while testing your skills on Sawgrass’ famous 17th hole.  
+    copy2: The goal is to land your ball as close to the pin as possible. After three attempts you’ll keep your best score. Qualified leaderboard winners will receive an email notification with prize redemption details.
+    button: Take Your Shot
+golfIntro:
+    title: Choose Your Club
+    copy1: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. 
+    copy2: Greetings! I’m Cad-E, Comcast Business’s virtual AI caddy, here to help you start strong and optimize your choices. Based on my quick analysis, I would recommend the wedge.
+    buttons:
+      - icon: putter.svg
+        club: Putter
+      - icon: wedge.svg
+        club: Wedge
+      - icon: driver.svg
+        club: Driver
+howToGolf:
+    title: Welcome to The Esplanade des Invalides
+    copy: To shoot, click and pull back on arrow to ready your shot. Time your release to hit the moving target.
+    copy1: Hitting different parts of the target will earn you different points. Bullseyes are worth the most.
+    image1: howto-archery.svg
+    button2: I'm Ready
+form:
+    title: "Who’s hitting the links?"
+    endTitle: You're all set
+    copy: Play to win! Qualified leaderboard winners will receive an email notification with prize redemption details.
+    formResponse: "Great!  Let's get started."
+questions:
+    - id: 0
+    - id: 1
+      text: 'True or False: SecurityEdge™ can be built into a Comcast Business router, so customers get an all-in-one connectivity and security solution.'
+      options:
+          -
+          - True
+          - False
+      correct: 1
+      right: Correct
+      wrong: Sorry
+      response: SecurityEdge™ can be built into a Comcast Business router, making all-in-one connectivity and security easier for our customers.
+    - id: 2
+      text: Comcast Business Mobile offers up to __ lines of service.
+      options:
+        -
+        - 10
+        - 15
+        - 20
+        - 50
+      correct: 3
+      right: Yup
+      wrong: Nope
+      response: Comcast Business Internet customers can add up to 20 lines and a variety of data options to their account.  
+    - id: 3
+      text: For this year’s Olympic Games, Comcast Business is partnering with NBCUniversal to …
+      options:
+          -
+          - Sell branded merchandise
+          - Provide digital linear distribution transport
+          - Design new events
+          - Develop a website for the Olympic Games
+      correct: 2
+      right: Excellent
+      wrong: Oh! So close
+      response: For this year’s Olympic Games, Comcast Business is partnering with NBCUniversal to provide digital linear distribution transport.
+    - id: 4
+      text: 'True or False: With Comcast Business’s solutions, NBCUniversal is bringing thousands of hours of broadcast and online content to millions of homes and businesses across the country, so viewers never miss a minute.'
+      options:
+          -
+          - True
+          - False
+      correct: 1
+      right: Yes
+      wrong: Not Quite
+      response: With Comcast Business’s solutions, customers can watch full linear coverage on the NBC broadcast and cable network and stream every minute on Peacock Premium, NBCOlympics.com, and the NBC Sports app.
+    - id: 5
+      text: 'Which of the following is NOT an Advanced Global Connectivity solution Comcast Business is providing to NBCUniversal?'
+      options:
+          -
+          - 10 Gig Wavelength Services
+          - IoT enablement software
+          - Ethernet Virtual Private Line (EvPL)
+          - Over 200 circuits with speeds ranging from 1 GBPS to 100 GBPS
+      correct: 2
+      right: Well played
+      wrong: Too bad
+      response: IoT enablement software is not an Advanced Global Connectivity solution Comcast Business is providing to NBCUniversal.
+    - id: 6
+      text: Which is the fastest speed on Comcast Business’s network?
+      options:
+          -
+          - 10 GBPS
+          - 30 GBPS
+          - 50 GBPS
+          - 100 GBPS
+      correct: 4
+      right: Absolutely
+      wrong: Nope
+      response: Comcast Business is capable of a scorching 100 GBPS.
+    - id: 7
+      text: Comcast Business customers can watch every minute of the Olympic Games if they have …
+      options:
+          -
+          - X1 Business
+          - Comcast Business SecurityEdge™
+          - Connection Pro
+          - SD-WAN
+      correct: 1
+      right: Perfect
+      wrong: No, Sorry
+      response: X1 Business allows customers to watch every minute of the Olympics.
+    - id: 8
+      text: Which of the following is NOT a service showing the Olympics?
+      options:
+          -
+          - Peacock Premium
+          - NBCOlympics.com
+          - Max
+          - NBC Sports app
+      correct: 3
+      right: Splendid
+      wrong: Not quite right.
+      response: Max is not a destination for the Olympics. Instead, customers can stream every minute of the Olympic Games on Peacock Premium, NBCOlympics.com, and the NBC Sports app.
+    - id: 9
+      text: What can X1 Business customers say into their Voice Remote to access Olympics coverage?
+      options:
+          -
+          - '"Olympics"'
+          - '"Paris"'
+          - '"Champs"'
+          - '"NFL"'
+      correct: 1
+      right: Incredible
+      wrong: Close, but no medal
+      response: Customers can quickly leap to the action by saying “Olympics” into their Voice Remote.
+    - id: 10
+      text: 'True or False: Comcast Business’s Enterprise solution is on the largest converged IP network in the country, with a global point of presence in 50+ locations that cover 5 continents.'
+      options:
+          -
+          - True
+          - False
+      correct: 1
+      right: Nice job
+      wrong: Sorry
+      response: Comcast Business’s Enterprise solution is indeed on the largest converged IP network in the country.
+    - id: 11
+      text: What is the most common cyberattack, with over 6.6 billion recorded in 2023?
+      options:
+          -
+          - Botnet
+          - Phishing
+          - Malware
+          - Denial-of-Service (DoS) attacks
+      correct: 3
+      right: You're right
+      wrong: Better luck next time
+      response: Malware is the most common cyberattack across the globe.
+    - id: 12
+      text: Which of these is NOT a Comcast Business Ethernet Solution?
+      options:
+          -
+          - Ethernet Virtual Private Line (EvPL)
+          - Ethernet Private Line (EPL)
+          - Ethernet Network Language (ENL)
+          - Ethernet Dedicated Internet (EDI)
+      correct: 3
+      right: Correct
+      wrong: Not Quite
+      response: Comcast Business Ethernet Solutions include EvPL, EPL, and EDI. ENL is not included.
+    - id: 13
+      text: Which Ethernet solution creates a "hub and spoke" network model?
+      options:
+          -
+          - EPL
+          - EvPL
+          - ENS
+          - EDI
+      correct: 2
+      right: Bingo
+      wrong: Not exactly
+      response: It’s Ethernet Virtual Private Lines (EvPL) that create a “hub and spoke” network model.
+    - id: 14
+      text: Which of the following customers are in the market for Enterprise solutions?
+      options:
+          -
+          - Bank with multiple locations
+          - Coffee Shop
+          - Home-based single location business
+          - Independent bookstore
+      correct: 1
+      right: Indeed
+      wrong: Good try
+      response: Of this group, only banks with multiple locations are large enough to warrant Enterprise solutions.
+    - id: 15
+      text: What does Wavelength Services do?
+      options:
+          -
+          - Increases a customer's speed using public internet
+          - Creates a high-speed private network connection with dedicated capacity
+          - Establishes a seamless physical connection between multiple locations
+          - Lets customers quickly access websites about surfing
+      correct: 2
+      right: Kudos
+      wrong: Not quite
+      response: Wavelength Services creates a high-speed private network connection with dedicated capacity.
+    - id: 16
+      text: What are the benefits of Comcast Business X1?
+      options:
+          -
+          - Ultimate customer viewing experience to with Live TV and Voice Remote functionality
+          - Creates a high-speed private network connection with dedicated capacity
+          - Makes it easy for staff to find content and control TVs
+          - All of these are benefits
+      correct: 4
+      right: Amazing
+      wrong: Almost
+      response: All of these, and many, MANY more are benefits of X1.
+    - id: 17
+      text: 'If something has “symmetrical speeds”, the upload and download speeds are:'
+      options:
+        -
+        - Evenly spaced apart
+        - Equal at different times of the day
+        - Identical
+        - The same shape
+      correct: 3
+      right: Right On 
+      wrong: Not Quite
+      response: Symmetrical speeds are identical for both uploads and downloads.
+    - id: 18
+      text: Which of the following is NOT a service that SD-WAN provides?
+      options:
+          -
+          - Network management and visibility
+          - Router placement suggestions
+          - Intelligent application routing
+          - Advanced security capabilities
+      correct: 2
+      right: Excellent
+      wrong: Not Quite
+      response: Software-defined wide area network (SD-WAN) provides network management and visibility, intelligent application routing and advanced software capabilities. 
+    - id: 19
+      text: 'True or False: X1 customers CANNOT watch YouTube in 4K.'
+      options:
+          -
+          - true
+          - false
+      correct: 2
+      right: Awesome
+      wrong: Not Quite
+      response: Prime Video, Disney+, Netflix and YouTube are all available to stream in 4K via X1.
+    - id: 20
+      text: "True or False: Our Managed Detection and Response (MDR) service provides customers with a human touch. "
+      options:
+          -
+          - true
+          - false
+      correct: 1
+      right: Nice
+      wrong: Hmm... No
+      response: One of the main benefits of MDR service is that customers get round the clock monitoring by cybersecurity experts.
+    - id: 21
+      text: During a power outage, how many hours of backup does Connection Pro provide?
+      options:
+          -
+          - 4
+          - 8
+          - 16
+          - 20
+      correct: 3
+      right: Awesome
+      wrong: Not Quite
+      response: When the unexpected happens, Connection Pro delivers 16 hours of 4G LTE backup.
+    - id: 22
+      text: 'True or False: In a single day, SecurityEdge™ has blocked over 70 million instances of malicious bot activity.'
+      options:
+          -
+          - true
+          - false
+      correct: 1
+      right: Nice
+      wrong: Actually, It's True
+      response: Over one day, SecurityEdge™ helped protect small business customers from 70+ million bot threats and over 30,000 phishing attempts.
+    - id: 23
+      text: "True or False: SD-WAN and advanced security are only available for multi-site enterprises."
+      options:
+          -
+          - true
+          - false
+      correct: 2
+      right: You Got It
+      wrong: No, that's false
+      response: Whether it's a mid-sized business or a large enterprise with an international presence, we have a solution to fit the need.
+    - id: 24
+      text: Comcast Business delivers secure access to which top cloud service provider?
+      options:
+          -
+          - Amazon Web Services
+          - Microsoft Azure
+          - Google Cloud
+          - All of these
+      correct: 4
+      right: Yup
+      wrong: Nope, Even More.
+      response: Comcast Business provides secure access to top cloud service providers like Amazon Web Services, Microsoft Azure, Google Cloud, IBM Cloud, and Oracle.
+
+results:
+    title: Medal-Worthy Performance
+    nomedal: Just Off the Podium
+    copy: You’ve shown you know Comcast Business and how it’s powering the Paris Olympics. Check out the leaderboard to see how you stack up against the competition, and then, like any good champion, try again to improve your score and shine!
+    copy2: 'Visit CB Knowledge Network to learn more about CB Solutions.'
+    button1: Leaderboard
+    button2: Play Again
+    gold:
+        copy: 'Gold Medal<br>Fantastic!'
+        image: 'gold-medal.svg'
+    silver:
+        copy: 'Silver Medal<br>Outstanding!'
+        image: 'silver-medal.svg'
+    bronze:
+        copy: 'Bronze Medal<br>Great Effort!'
+        image: 'bronze-medal.svg'
+    none:
+        copy: 'No Medal Today<br>Try Again!'
+        image: 'none-medal.svg'

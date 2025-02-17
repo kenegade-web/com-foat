@@ -73,14 +73,14 @@ export default {
         @include flex-center
         flex-flow: row wrap
         width: 50%
-        height: 100%
+        height: 85%
         .tile
             @include flex-center
             width: 96%
-            height: 16%
-            font-size: 1.33rem
+            height: 10%
+            font-size: 1.2rem
             font-weight: 600
-            padding: 2rem
+            padding: 1.5rem 2rem
             background: color.scale($cb-secondary, $lightness: -20%)
             // background: darken($cb-secondary, 20%)
             border: $cb-secondary 4px solid

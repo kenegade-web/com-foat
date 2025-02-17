@@ -1,0 +1,275 @@
+// fonts
+@font-face
+    font-family: 'XfinityBrownWeb Bold Web'
+    src: url('@/assets/fonts/XfinityBrownWeb-Bold.eot')
+    src: url('@/assets/fonts/XfinityBrownWeb-Bold.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Bold.woff2') format('woff2')
+
+@font-face
+    font-family: 'XfinityBrownWeb Regular Web'
+    src: url('@/assets/fonts/XfinityBrownWeb-Regular.eot')
+    src: url('@/assets/fonts/XfinityBrownWeb-Regular.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Regular.woff2') format('woff2')
+// fonts
+@font-face
+    font-family: 'Paris 2024'
+    src: url('@/assets/fonts/Paris2024-Bold.woff2') format('woff2')
+
+// colors legacy
+$fb-primary: #1d552e
+$fb-secondary: #64BF13
+$fb-blue: #30588f
+$fb-green: #12854b
+$fb-lightblue: #9DBFE2
+$fb-white: #f8fff8
+$fb-dark: #125135
+
+
+// colors
+$cb-primary: #1a4ebc
+$cb-secondary: #EEC140
+$cb-tertiary: #D2E0FC
+$cb-gray: #414141
+$cb-black: #111326
+$cb-white: #ffffff
+$cb-dark: #173061
+$cb-light: #1c54cb
+$cb-red: #c51337
+// css variables
+:root
+    --opacity: 0
+body, html
+    background-color: $cb-dark
+    overscroll-behavior-y: contain
+    overflow: hidden
+    height: 100%
+    -webkit-perspective: 1000
+    -webkit-backface-visibility: hidden
+    -webkit-transform: translate3d(0,0,0)
+
+// mixins
+@mixin flex-center
+    display: flex
+    justify-content: center
+    align-items: center
+    text-align: center
+@mixin flex-center-fill
+    display: flex
+    justify-content: center
+    align-items: center
+    text-align: center
+    width: 100%
+    height: 100%
+@mixin flex-center-absolute
+    display: flex
+    justify-content: center
+    align-items: center
+    position: absolute
+    width: 100%
+    height: 100%
+@mixin max
+    max-width: 1100px
+@mixin x-font
+    font-family: 'XfinityBrownWeb Regular Web', sans-serif
+    font-size: 2rem
+@mixin paris-font
+    font-family: 'Paris 2024', sans-serif
+    font-size: 2rem
+@mixin x-font-bold
+    font-family: 'XfinityBrownWeb Bold Web', sans-serif
+    font-size: 2rem
+    font-weight: normal
+// animations
+.fade-enter-active
+    transition: opacity 0.25s ease
+    transition-delay: 0.25s
+
+.fade-leave-active
+    transition: opacity 0.25s cubic-bezier(0.3, 0.5, 0.8, 1)
+
+.fade-enter,
+.fade-leave-to
+    opacity: 0
+
+@keyframes correct
+    0%
+        background: $cb-white
+        border-color: darken($cb-white, 5%)
+
+    50%
+        background: $fb-green
+        border-color: darken($fb-green, 5%)
+        color: $cb-white
+
+    100%
+        background: $cb-white
+        border-color: darken($fb-green, 5%)
+        color: $fb-green
+
+@keyframes incorrect
+    0%
+        background: $cb-white
+        border-color: darken($cb-primary, 5%)
+
+    50%
+        background: $cb-red
+        border-color: darken($cb-red, 5%)
+        color: $cb-white
+
+    100%
+        background: $cb-white
+        border-color: darken($cb-red, 5%)
+        color: $cb-red
+// button
+button
+    width: 100%
+    max-width: 40%
+    height: 70px
+    background: $cb-white
+    margin: 0.15rem
+    padding: 0.85rem 0.25rem 0.65rem 0.25rem
+    border: 3px solid lighten($cb-primary, 2.5%)
+    // border-radius: 8px
+    @include x-font
+    font-size: 1.3rem
+    letter-spacing: 1px
+    line-height: 1.1
+    text-transform: uppercase
+    color: $cb-light
+    transition: border 0.25s ease, background 0.25s ease
+    appearance: none
+    -webkit-tap-highlight-color: transparent
+    cursor: pointer
+    &.club-choice
+        display: inline-flex
+        flex-direction: column
+        justify-content: space-around
+        align-items: center
+        height: 230px
+        border-radius: 30px
+        width: 23%
+    &:hover
+        border: 3px solid $cb-light
+        background: white
+    &.primary
+        background: $cb-primary
+        border: 3px solid $cb-primary
+        color: white
+        &:hover
+            border: 3px solid $cb-primary
+            background: $cb-light
+    &.red
+        background: $cb-red
+        border: 3px solid $cb-red
+        color: white
+        &:hover
+            border: 3px solid $cb-red
+            background: $cb-white
+            color: $cb-red
+    &.secondary
+        background: $cb-light
+        border: 3px solid $cb-primary
+        color: $cb-white
+        &:hover
+            border: 3px solid $cb-primary
+            color: $cb-primary
+            background: $cb-white
+    &.correct
+        animation: correct ease-in-out 1s 1 forwards
+
+    &.incorrect
+        animation: incorrect ease-in-out 1s 1 forwards
+    &.disabled
+        opacity: 0.9
+        border-color: $cb-tertiary !important
+        color: $cb-tertiary !important
+        pointer-events: none !important
+// helpers
+.freeze
+    pointer-events: none
+.x
+    display: none
+svg
+    height: 100%
+    overflow: visible
+// svg
+.target
+    ellipse:nth-child(1)
+        fill: #A00B2F
+    ellipse:nth-child(2)
+        fill: #BB2E49
+    ellipse:nth-child(3)
+        fill: #E13758
+.icon
+    path
+        stroke: none
+        fill: #FFFFFF
+.point
+    path:nth-child(1)
+        stroke: none
+        fill: white
+    path:nth-child(2)
+        stroke: none
+        fill: #A00B2F
+.aim, .wrong-ball
+    overflow: visible
+    .ring, #bounds
+        fill: none
+        stroke: none
+.bonus
+    path
+        opacity: 0
+        z-index: 800
+    path:nth-child(1)
+        stroke: none
+        fill: white
+    path:nth-child(2)
+        stroke: none
+        fill: #57A013
+.meters
+    position: absolute
+    top: 0
+    pointer-events: none
+    .meter
+        &:nth-child(1)
+            stroke-width: 16px
+            stroke-linecap: round
+            stroke-miterlimit: 10
+            stroke: rgb(255 255 255 / 50%)
+            fill: none
+            filter: drop-shadow(0px 0px 6px rgb(122 185 64 / 80%))
+        &:nth-child(2)
+            stroke-width: 4px
+            stroke-linecap: round
+            stroke-miterlimit: 10
+            stroke: rgb(255 255 255 / 50%)
+            fill: rgb(122 185 64)
+            filter: drop-shadow(0px 0px 0px rgb(122 185 64 / 50%))
+        &:nth-child(3)
+            stroke-linecap: round
+            stroke-miterlimit: 10
+            stroke: rgb(122 185 64)
+            fill: none
+            stroke-width: 10px
+        &:nth-child(4)
+            stroke-linecap: round
+            stroke-miterlimit: 10
+            stroke: rgb(122 185 64)
+            fill: none
+            stroke-width: 10px
+        &:nth-child(5)
+            stroke-linecap: round
+            stroke-miterlimit: 10
+            stroke-width: 0
+            fill: rgb(255 255 255 / 60%)
+            stroke: rgb(255 255 255 / 60%)
+//
+
+.welcome section .modal .copy strong
+    font-size: 2.2rem
+svg
+    width: 100%
+    height: 100%
+
+.mute-button
+    color: $cb-dark
+strong
+    font-family: 'XfinityBrownWeb Bold Web', sans-serif
