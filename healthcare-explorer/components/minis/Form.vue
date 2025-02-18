@@ -3,16 +3,16 @@ div(:class="{'mt-0': this.isConfirm}")
   .flex
     .form.mx-auto.text-left.cb-inner
       div.w-100.flex.mx-auto
-        p
-          label.mb-0.pb-0.leading-5(for='display_name')
-            span *
-              | First Name
-          input(type='text' v-model='formData.first_name')
-        p
-          label.mb-0.pb-0.leading-5(for='display_name')
-            span *
-              | Last Name
-          input(type='text' v-model='formData.last_name')
+        //- p
+        //-   label.mb-0.pb-0.leading-5(for='display_name')
+        //-     span *
+        //-       | First Name
+        //-   input(type='text' v-model='formData.first_name')
+        //- p
+        //-   label.mb-0.pb-0.leading-5(for='display_name')
+        //-     span *
+        //-       | Last Name
+        //-   input(type='text' v-model='formData.last_name')
         p
           label.mb-0.pb-0.leading-5(for='display_name')
             span *
@@ -23,7 +23,7 @@ div(:class="{'mt-0': this.isConfirm}")
             span *
               | Work Email
           input(type='email' v-model='formData.email')
-          span.text-sm.float-left.pl-3 Email will be used for prizing.
+          span.text-sm.float-left.pl-3 Email will just be used for validation.
         p.checkbox.mt-3
           input(type='checkbox' name="marketing" v-model='formData.marketing')
           label.mb-0.pb-0.leading-5(for='marketing')
@@ -32,7 +32,7 @@ div(:class="{'mt-0': this.isConfirm}")
       div.text-sm.float-left.pl-3.pb-3.w-full(v-if="this.errors.length") Please correct the following error(s):
         ul
           li(v-for="error in errors") {{ error }}
-      footer.pb-8.text-center
+      footer.text-center
         button.primary(@click='checkForm') Submit
 </template>
 
@@ -46,9 +46,8 @@ export default {
     return {
       errors: [],
       formData: {
-        team_name: '',
-        first_name: '',
-        last_name: '',
+        first_name: 'First',
+        last_name: 'Last',
         display_name: '',
         email: '',
         marketing: true
@@ -102,8 +101,6 @@ export default {
     justify-content: center
     max-width: 80%
     // margin-top: 2em
-    p:nth-child(2)
-      margin-top: 3px
     input, label
         display: flex
         font-size: 85%
@@ -129,12 +126,12 @@ export default {
             outline-style: solid
 
     button
-        margin: 2rem auto
+        margin: 1rem auto
 footer
     width: 100%
     button
-      padding: 0.75rem 0.25rem 0.45rem 0.25rem
-      height: 60px
+      padding: .5rem 0.25rem 0.6rem 0.25rem
+      // height: 60px
 
     .option
         width: 100%
@@ -207,75 +204,42 @@ footer
 
 
 @media (max-height: 650px)
-.cb-inner
-  width: 100%
-  max-width: 98%
-
-  & > div
-    flex-flow: row wrap
-    p
-      width: 48%
-      margin: 0 1%
-      display: flex
-      flex-flow: column
-      align-items: flex-start
-      &:last-child
-        label
-          margin-top:  1%
+  .cb-inner
+    width: 100%
+    max-width: 98%
+    & > div
+      flex-flow: row wrap
+      p
+        width: 48%
+        margin: 0 1%
+        display: flex
+        flex-flow: column
+        align-items: flex-start
+        &:last-child
+          label
+            margin-top:  1%
 
   input
       padding: .75rem
-  &.isTeam
-    & > p
-        width: 100%
-        margin-top: 5.5em
-    & > div
-      p
-        label
-          min-height: auto
-          margin-top: 10px
-    input
-      padding: .5rem
-    footer
-      button
-        padding: 0.5rem 0.25rem 0.45rem 0.25rem
-        height: 40px
-  &.isLeader
-    div
-      p:first-child
-        margin-top: 4%
-.team-list
+  .confirmation
     h2
-      // margin-top: 40px
-      font-size: 1.4rem
-    ul li
-      font-size: 1.2rem
+      font-size: 1.5rem
+      margin-top: 50px
+      margin-bottom: 10px
+      text-align: left
+    ul
+      margin-bottom: 1.75rem
     button
-      margin-top: 4%
-      width: 60%
-      background: none
-      color: white
-      height: 38px
-      padding: .35rem .25rem .5rem
-.confirmation
-  h2
-    font-size: 1.5rem
-    margin-top: 50px
-    margin-bottom: 10px
-    text-align: left
-  ul
-    margin-bottom: 1.75rem
-  button
-    &.primary
-      height: 50px
-      margin-top: 0px
-      padding: .45rem .25rem .5rem
-    &.secondary
-      font-size: 1rem
-      height: 35px
-      padding: .35rem .25rem .3rem
-      width: 150px
-footer
-  margin-top: -1rem
+      &.primary
+        height: 50px
+        margin-top: 0px
+        padding: .45rem .25rem .5rem
+      &.secondary
+        font-size: 1rem
+        height: 35px
+        padding: .35rem .25rem .3rem
+        width: 150px
+  footer
+    // margin-top: -1rem
 </style>
 

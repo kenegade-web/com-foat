@@ -14,7 +14,6 @@ export const animations = {
     },
 
     methods: {
-
         setIntro() {
             // gsap.set('.ren-logo, .ren-logo path:nth-of-type(3), .modal, .start, .top, .leaderboard', { opacity: 0 })
             gsap.set('.fb-logo', { y: '100%', opacity: 0 })

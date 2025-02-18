@@ -123,4 +123,5 @@ export default {
       footer
         .logo
           height: 75px
+          display: none
 </style>

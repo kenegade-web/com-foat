@@ -1,7 +1,7 @@
 <template lang="pug">
 include ../assets/pug/index
 //- .intro-module(:class='[`intro-${intro}`, `room-${room}`]' :style='modalSize')
-.intro-module(:class='[`intro-${intro}`, `room-${room}`]')
+.intro-module(:class='[`intro-${intro}`, `room-${room}`, {"space-around": !logo}]' )
     header(v-if="!logo" )
         h3 Comcast Business
         h2.mt-2 <strong>Solutions Explorer:</strong> Urgent Health
@@ -11,21 +11,21 @@ include ../assets/pug/index
        +logo
         //- p(v-if='intro === 3' v-html='data.intro.copy')
     section.fade-leave-active(v-else :class="{'fade-enter': !showText}")
-        ModulesFormWrap(v-if='form')
-        p(v-if='intro === 1 && !form' v-html='data.select1.copy')
+        //- ModulesFormWrap(v-if='form')
+        p(v-if='intro === 1 ' v-html='data.select1.copy')
         span.text-center(v-if='intro === 2')
             h2.font-bold.text-2xl.mt-4(v-html='data.select2.title')
             p.px-5(class="w-11/12 mx-auto" v-html='data.select2.copy')
             p.mt-3.text-base.italic(v-html='data.select2.hint')
         //- p(v-if='intro === 3' v-html='data.intro.copy')
-    footer(v-if='!form')
+    footer
         p(v-if='intro === 2' v-html='data.select2.copy2')
         //- p(v-if='intro === 3' v-html='data.intro.copy2')
         .buttons.mt-5(v-if="logo")
             button.secondary(@click='killLogo') Start
         .buttons.mt-3(v-else)
-            button.secondary(v-if='intro === 1' @click='goForm(1)' v-html='data.select1.button')
-            button.secondary(v-if='intro === 2' @click='handleNext(1)' v-html='data.select2.button')
+            button.secondary(v-if='intro === 1' @click='handleNext(0)' v-html='data.select1.button')
+            button.secondary(v-else @click='handleNext(1)'  v-html='data.select2.button')
 </template>
 
 <script>
@@ -52,7 +52,7 @@ export default {
     },
     methods: {
         handleNext(val) {
-            this.intro === 2 && val && this.$store.commit("handleView")
+            (this.intro === 2 && val) ? this.$store.commit("handleView") : this.$store.commit("handleIntro")
             // this.intro < 3
             //     ? this.$store.commit("handleIntro")
             //     : this.$store.commit("handleView")
@@ -89,7 +89,7 @@ export default {
 <style lang="sass" scoped>
 .intro-module
     @include flex-center-absolute
-    justify-content: space-around
+    // justify-content: space-around
     width: 86% !important
     max-width: 1200px
     flex-flow: column wrap
@@ -102,10 +102,12 @@ export default {
     box-shadow: 0 0 30px
     z-index: 110
     max-height: 550px
+    &.space-around
+        justify-content: space-around
     header, section, footer
         @include flex-center
         font-family: montserrat, sans-serif
-        font-size: 1.3rem
+        font-size: 1.5rem
         line-height: 1.2
         // height: 33.333%
         width: 100%

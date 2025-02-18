@@ -40,7 +40,7 @@ export const state = () => ({
     wrongChoice: false,
 
     // Form state
-    form: false,
+    form: true,
     formResponse: '',
     prevMatch: 0,
 
@@ -472,7 +472,7 @@ export const mutations = {
         state.entry.time_1 = state.gaResult.time_1 = payload.time,
         state.entry.time_1_raw = state.gaResult.time_1_raw = payload.timeRaw
 
-        this.dispatch('postFinalScore')
+        // this.dispatch('postFinalScore')
         state.timeStopped = false
 
     },
@@ -505,7 +505,7 @@ export const mutations = {
         state.entry.last_name = payload.last_name
         state.entry.email = payload.email
         state.entry.marketing = payload.marketing
-        this.dispatch('postScore', state.entry)
+        this.dispatch('postFinalScore', state.entry)
     },
 
     // Set team data
@@ -557,14 +557,13 @@ export const mutations = {
         state.isRestart = true
         state.intro = 1
         state.logo = 1
-        state.outro = false
         state.receptionRight = [0]
         state.computerIcons = [0]
         state.matchRight = [0]
         state.kioskRight = [0]
         state.officeRight = 0
         state.firstMatch = 0
-        state.form = false
+        state.form = true
         state.formResponse = ''
         state.prevMatch = 0
         state.wonMatch = false
@@ -693,7 +692,7 @@ export const actions = {
         this.commit('GA_STARTENDDATAPUSH', 'end')
         this.$axios.post(state.axiosLink + '/health-leaderboard/' + state.entry.event_id, state.entry)
         .then(res => {
-            //   this.dispatch('formResponse')
+            commit('handleForm', false)
             console.log(res)
         }).catch(err => {
             console.log(err)
@@ -713,8 +712,8 @@ export const actions = {
     // } else if(state.isTeam && !state.isLeader){
     //       commit('addTeamMember')
     // } else {
-      commit('handleForm', false)
-      commit('handleIntro')
+     
+    //   commit('handleIntro')
     // }
   },
 

@@ -100,22 +100,6 @@ export default {
 
 <style lang='sass' scoped>
 .modal-module
-    @include flex-center-absolute
-    flex-flow: column
-    justify-content: space-around
-    // min-height: 525px !important
-    // border-radius: 3rem
-    border: 8px solid $cb-white
-    box-shadow: 0 0 12px color.scale($cb-primary, $alpha: -50%)
-    // box-shadow: 0 0 12px transparentize($cb-primary, 0.5 )
-    padding: 0 2.5%
-    background: radial-gradient(ellipse, rgb(85, 138, 246) 27%, rgb(25, 42, 168) 66%, #192f61 100%)
-    //  color.scale($cb-primary, $alpha: -3%)
-    // background: transparentize($cb-primary, 0.03 )
-    z-index: 100
-    opacity: 0 // gsap
-    max-height: 700px
-    max-width: 1300px
     header, section, footer
         @include flex-center
         font-family: montserrat, sans-serif
@@ -271,26 +255,6 @@ export default {
                 margin-top: -2%
             #pick-game
                 margin-top: -35px
-    &.current-4
-        section
-            #phone-game
-                margin-top: 50px
-        &.step-2
-            footer
-                p:first-child
-                    font-weight: 400
-                p.hint
-                    opacity: 0
-                    height: 15px
-                    transition: opacity, height 0.35s ease
-                    &.active
-                        height: 35px
-                        opacity: 1
-    &.current-6
-        section
-            height: 60%
-            img
-                margin-top: -50px
     &.outro
         opacity: 0 !important
 @media (max-height: 650px)
@@ -298,5 +262,5 @@ export default {
         width: 80% !important
         height: 80% !important
         padding-bottom: 0
-
+        min-height: auto
 </style>

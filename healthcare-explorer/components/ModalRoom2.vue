@@ -80,22 +80,6 @@ export default {
 
 <style lang='sass' scoped>
 .modal-module
-    @include flex-center-absolute
-    flex-flow: column
-    justify-content: space-around
-    // min-height: 525px !important
-    // border-radius: 3rem
-    border: 8px solid $cb-white
-    box-shadow: 0 0 12px color.scale($cb-primary, $alpha: -50%)
-    // box-shadow: 0 0 12px transparentize($cb-primary, 0.5 )
-    padding: 0 2.5%
-    background: radial-gradient(ellipse, rgb(85, 138, 246) 27%, rgb(25, 42, 168) 66%, #192f61 100%)
-    //  color.scale($cb-primary, $alpha: -3%)
-    // background: transparentize($cb-primary, 0.03 )
-    z-index: 100
-    opacity: 0 // gsap
-    max-height: 700px
-    max-width: 1300px
     header, section, footer
         @include flex-center
         font-family: montserrat, sans-serif
@@ -277,6 +261,7 @@ export default {
     .modal-module
         width: 80% !important
         height: 80% !important
+        min-height: auto
         padding-bottom: 0
 
 </style>

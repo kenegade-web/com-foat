@@ -144,11 +144,33 @@ strong
     color: #86d9f3
     text-decoration: underline
     text-underline-offset: 0.15rem
-// et
+
+
+.modal-module
+    @include flex-center-absolute
+    flex-flow: column
+    justify-content: space-around
+    // min-height: 525px !important
+    // border-radius: 3rem
+    border: 8px solid $cb-white
+    box-shadow: 0 0 12px color.scale($cb-primary, $alpha: -50%)
+    // box-shadow: 0 0 12px transparentize($cb-primary, 0.5 )
+    padding: 0 2.5%
+    background: radial-gradient(ellipse, rgb(85, 138, 246) 27%, rgb(25, 42, 168) 66%, #192f61 100%)
+    //  color.scale($cb-primary, $alpha: -3%)
+    // background: transparentize($cb-primary, 0.03 )
+    z-index: 100
+    opacity: 0 // gsap
+    min-height: 600px
+    max-height: 700px
+    max-width: 1300px
+
+
+
 @media (max-height: 650px)
     .intro-1
         p
-            font-size: 1rem
+            // font-size: 1rem
         section
             height: 65%
     .intro-module.intro-3

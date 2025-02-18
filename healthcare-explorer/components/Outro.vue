@@ -1,20 +1,25 @@
 <template lang='pug'>
 .outro-module
     header.flex(style="flex-direction: row;")
-        span(@click='handleExit')
+        span
             h3 Comcast Business
             h2 <strong>Solutions Explorer:</strong> Urgent Health
-        p.text-3xl {{entry.display_name}} |  {{entry.time_1}}
+        p.text-3xl Time:  <strong>{{entry.time_1}}</strong>
     section
         span
-            h3(v-html='finish.title')
-
-            p(v-html='finish.copy')
-            .flex.mt-5
-                img(class="w-1/6 p-4" src='img/cb-healthcare.svg')
-                p(class="w-5/6" v-html='finish.copy2')
-            p.text-2xl.font-bold(v-html='finish.copy3')
-    footer
+            h3
+                span(v-if='form' v-html='finish.title')
+                span(v-else v-html='finish.copy4')
+            p(v-html='finish.copy' v-if='form')
+            //- p(v-else v-html='finish.copy4')
+            .form-wrap.mt-5(v-if='form')
+                ModulesFormWrap
+            span(v-else)
+                .flex.mt-5
+                    img(class="w-1/6 p-4" src='img/cb-healthcare.svg')
+                    p(class="w-5/6" v-html='finish.copy2')
+                p.text-2xl.font-bold(v-html='finish.copy3')
+    footer(v-if='!form')
         button.secondary.xl(@click='handleExit' v-html='finish.button')
         //- button.secondary.xl(@click='goLeader' v-html='finish.button')
 </template>
@@ -23,7 +28,7 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters({ data: 'outroData', finish: 'finishData' }), ...mapState(['outro', 'modalSize', 'boardSize', 'result', 'room', 'combo', 'entry']),
+        ...mapGetters({ data: 'outroData', finish: 'finishData' }), ...mapState(['outro', 'modalSize', 'boardSize', 'result', 'room', 'combo', 'entry', 'form']),
     },
 
     methods: {
@@ -40,7 +45,7 @@ export default {
 <style lang='sass' scoped>
 .outro-module
     @include flex-center-absolute
-    flex-flow: column wrap
+    flex-direction: column
     min-height: 525px !important
     padding: 0 2.5%
     border-radius: 1rem

@@ -6,18 +6,18 @@
         span(v-if='current < 7')
             h1(v-html='data[current].title')
         span(v-if='current === 1')
-            p(v-html='data[current].text')
+            p.info(v-html='data[current].text')
         span(v-if='current === 2')
-            p(v-html='data[current].text')
+            p.info(v-html='data[current].text')
         span(v-if='current === 3')
-            p(v-html='data[current].text')
+            p.info(v-html='data[current].text')
         span(v-if='current === 4')
             p.info(v-html='data[current].text')
         span(v-if='current === 5')
             span(v-if='complete[3] && complete[6]')
-                p(v-html='data[current].complete')
+                p.info(v-html='data[current].complete')
             span(v-else)
-                p(v-html='data[current].text')
+                p.info(v-html='data[current].text')
     section
         .checked
             img(src='img/icon-complete.svg')
@@ -71,23 +71,6 @@ export default {
 
 <style lang='sass' scoped>
 .modal-module
-    @include flex-center-absolute
-    flex-flow: column
-    justify-content: space-around
-    // min-height: 525px !important
-    // border-radius: 3rem
-    border: 8px solid $cb-white
-    box-shadow: 0 0 12px color.scale($cb-primary, $alpha: -50%)
-    // box-shadow: 0 0 12px transparentize($cb-primary, 0.5 )
-    padding: 0 2.5%
-    background: radial-gradient(ellipse, rgb(85, 138, 246) 27%, rgb(25, 42, 168) 66%, #192f61 100%)
-    //  color.scale($cb-primary, $alpha: -3%)
-    // background: transparentize($cb-primary, 0.03 )
-    z-index: 100
-    opacity: 0 // gsap
-    min-height: 600px
-    max-height: 700px
-    max-width: 1300px
     header, section, footer
         @include flex-center
         font-family: montserrat, sans-serif
@@ -200,69 +183,7 @@ export default {
         height: 100%
         z-index: 99
         cursor: pointer
-    &.current-7, &.current-8, &.current-9, &.current-10
-        section
-            height: auto
-            img
-                margin-top: 0
-    &.current-2
-        section
-            img
-                margin-top: 25px
-        &.step-2
-            header
-                p
-                    font-size: 1.17
-                    line-height: 1.16
-                    margin-top: -10px
-                    margin-bottom: 5px
-            section
-                height: 54%
-            img
-                margin-top: 0
-                max-width: 110%
-                margin-left: -6.5%
-    &.current-3
-        section
-            img
-                margin-top: -50px
-            #pick-game
-                margin-top: 50px
-        &.step-3
-            header
-                p
-                    width: 106%
-                    margin-left: -3%
-                    margin-top: -2%
-            section
-                width: 80%
-                height: 58%
-                .mini
-                    flex-flow: column
-            footer
-                margin-top: -2%
-            #pick-game
-                margin-top: -35px
-    &.current-4
-        section
-            #phone-game
-                margin-top: 50px
-        &.step-2
-            footer
-                p:first-child
-                    font-weight: 400
-                p.hint
-                    opacity: 0
-                    height: 15px
-                    transition: opacity, height 0.35s ease
-                    &.active
-                        height: 35px
-                        opacity: 1
-    &.current-6
-        section
-            height: 60%
-            img
-                margin-top: -50px
+    
     &.outro
         opacity: 0 !important
 @media (max-height: 650px)
