@@ -1,10 +1,8 @@
 <template lang="pug">
 .aim-module(v-if ="!summary")
     include ../../assets/pug/index
-    template(v-if='view !== "basketball"')
+    template
         +aim
-    template(v-else)
-        +aimBasketball
 
 </template>
 <script>

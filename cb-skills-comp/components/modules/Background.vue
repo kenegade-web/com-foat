@@ -1,7 +1,7 @@
 <template lang="pug">
 .background-module
     .bg-transition
-        img(src='~static/CB_USOPC_FullColor_r3.svg')
+        img(src='~static/cb_logo.svg')
     .bg-main(v-if='view === "intro" || view === "video" || view === "form"')
     .bg-game(v-else :class='`${view}-${gamePart}`')
 
@@ -57,7 +57,7 @@ export default {
             height: auto
             object-fit: contain
     .bg-main
-        background-image: url(~static/planet-bg.jpg)
+        background-image: url(~static/bg-temp.jpg)
     .bg-game
         opacity: 0
         z-index: 3

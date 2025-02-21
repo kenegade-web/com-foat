@@ -12,16 +12,12 @@
     font-family: 'XfinityBrownWeb Regular Web'
     src: url('@/assets/fonts/XfinityBrownWeb-Regular.eot')
     src: url('@/assets/fonts/XfinityBrownWeb-Regular.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Regular.woff2') format('woff2')
-// fonts
-@font-face
-    font-family: 'Paris 2024'
-    src: url('@/assets/fonts/Paris2024-Bold.woff2') format('woff2')
+
 
 // colors legacy
 $fb-primary: #1d552e
 $fb-secondary: #64BF13
 $fb-blue: #30588f
-$fb-green: #12854b
 $fb-lightblue: #9DBFE2
 $fb-white: #f8fff8
 $fb-dark: #125135
@@ -29,13 +25,14 @@ $fb-dark: #125135
 
 // colors
 $cb-primary: #1a4ebc
+$cb-light: #0d62ff
+$cb-green: #7dedb5
 $cb-secondary: #EEC140
 $cb-tertiary: #D2E0FC
 $cb-gray: #414141
 $cb-black: #111326
 $cb-white: #ffffff
 $cb-dark: #173061
-$cb-light: #1c54cb
 $cb-red: #c51337
 // css variables
 :root
@@ -55,6 +52,13 @@ body, html
     justify-content: center
     align-items: center
     text-align: center
+
+@mixin flex-start
+    display: flex
+    justify-content: flex-start
+    align-items: flex-start
+    text-align: left
+
 @mixin flex-center-fill
     display: flex
     justify-content: center
@@ -72,15 +76,21 @@ body, html
 @mixin max
     max-width: 1100px
 @mixin x-font
-    font-family: 'XfinityBrownWeb Regular Web', sans-serif
+    font-family: 'montserrat', sans-serif
     font-size: 2rem
 @mixin paris-font
     font-family: 'Paris 2024', sans-serif
     font-size: 2rem
 @mixin x-font-bold
-    font-family: 'XfinityBrownWeb Bold Web', sans-serif
+    font-family:  'montserrat', sans-serif
     font-size: 2rem
-    font-weight: normal
+    font-weight: bold
+@mixin slide-in
+    transition: transform
+    transition-duration: 1.5s
+    transform: translateX(5vw)
+    // transition-timing-function: cubic-bezier(.4,0,.2,1)   
+    transition-delay: 1s     
 // animations
 .fade-enter-active
     transition: opacity 0.25s ease
@@ -99,14 +109,14 @@ body, html
         border-color: darken($cb-white, 5%)
 
     50%
-        background: $fb-green
-        border-color: darken($fb-green, 5%)
+        background: $cb-green
+        border-color: darken($cb-green, 5%)
         color: $cb-white
 
     100%
         background: $cb-white
-        border-color: darken($fb-green, 5%)
-        color: $fb-green
+        border-color: darken($cb-green, 5%)
+        color: $cb-green
 
 @keyframes incorrect
     0%
@@ -277,3 +287,60 @@ svg
     color: $cb-dark
 strong
     font-family: 'XfinityBrownWeb Bold Web', sans-serif
+
+.modal
+    display: grid
+    grid-template-rows: 1fr auto 1fr
+    border-radius: 0 300px 300px 0
+    width: 85%
+    min-height: 550px
+    color: $cb-primary
+    opacity: 1 //
+    padding: 20px 50px
+    // translate: 0 50% //
+    background: $cb-white
+    z-index: 100
+    header, section, footer
+        // padding: 0 5%
+    header
+        @include x-font
+        background: none
+        font-size: 2.25rem
+        line-height: 1.5
+        img
+            max-width: 300px
+    section
+        @include flex-start
+        @include max
+        @include x-font
+        font-size: 1.4rem
+        font-weight: 300
+        margin: auto
+        span
+            line-height: 1.35
+            span
+                display: block
+    footer
+        @include flex-center
+        button
+            max-width: 250px
+            height: auto
+            padding: 1.1rem 0.25rem 0.85rem 0.25rem
+            font-size: 1rem
+            border-radius: 7px
+            background: $cb-light
+            color: $cb-white
+            border: 2px solid $cb-light
+            &:hover
+                background: $cb-white
+                color: $cb-light
+.modal-bg
+    @include slide-in
+    background: $cb-green
+    position: absolute
+    content: ''
+    // right: 10vw
+    width: 85%
+    height: 100%
+    border-radius: 0 300px 300px 0
+    z-index: 10

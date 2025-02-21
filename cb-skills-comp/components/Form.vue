@@ -42,11 +42,10 @@
                             ul
                                 li(v-for="error in errors") {{ error }}
                         .response(v-else)
-                            img.max-h-64.mx-auto.pb-2(:src='data.image')
-                            //- p.form-response(v-html='formResponse')
+                            p.form-response(v-html='formResponse')
                 footer
                     button.primary(v-if='!formResponse' @click='checkForm') Submit
-                    button.primary(v-else @click='handleView()' ) Let's Grab a Club
+                    button.primary(v-else @click='handleView()' ) Grab a Club
         footer
 </template>
 
@@ -113,103 +112,77 @@ export default {
         width: 100%
         height: 100vh
         header, section, footer
-            @include flex-center
-        header
-            position: relative
-            min-height: 110px
-            background: linear-gradient(180deg, rgba(0, 0, 0, 0.5411764706), transparent)
-            .cb-logo
-                top: 3.6rem
-                width: 30%
-                min-width: 300px
-                max-width: 350px
-                position: absolute
+            @include flex-start
         section
-            .modal
-                display: grid
-                grid-template-rows: 0.5fr auto 1.5fr
-                width: 100%
-                height: auto
-                color: $cb-white
-                opacity: 1 //
-                // translate: 0 50% //
-                background: $cb-dark
-                min-height: 30vh
-                header, section, footer
-                    @include flex-center
-                    flex-direction: column
-                header
-                    padding: 2% 0 0 0
-                    background: linear-gradient(180deg, #0000008a, transparent)
-                    h1
-                        @include x-font-bold
-                        font-size: 3rem
-                        font-weight: 500
-                        text-transform: uppercase
-                section
-                    @include max
+            header, section
+                @include flex-start
+                flex-direction: column
+            header
+                h1
+                    @include x-font-bold
+                    font-size: 3rem
+                    font-weight: 500
+                    text-transform: uppercase
+            section
+                @include x-font
+                font-size: 1.4rem
+                font-weight: 300
+                margin: auto
+                h2
                     @include x-font
-                    font-size: 1.4rem
-                    font-weight: 300
-                    margin: auto
-                    p
-                        width: 80%
-                        margin: auto
-                    h2
-                        @include x-font
-                        max-width: 800px
-                        color: $cb-white
-                        font-size: 1.3rem
-                        line-height: 1.25
-                        margin-bottom: 2rem
-                    .form
-                        display: flex
-                        flex-flow: column
-                        justify-content: center
-                        width: 100%
-                        max-width: 80%
-                        p.name-section
-                            display: flex
-                            justify-content: space-between
-                            span.name
-                                width:48%
-                        input, label
-                            display: flex
-                            font-size: 80%
-                            font-weight: 300
-                            text-align: left
-                            padding: 0.5rem .5rem 0
-                            span
-                                font-size: 90%
-                                text-align: left
-                        input
-                            border-radius: 2px
-                            padding: .45rem .45rem .3rem
-                            margin-bottom: 1em
-                            border: 2px solid $cb-white
-                            background: rgb(0 0 0 / 25%)
-                            width: 100%
-                            margin: auto auto 2%
-                            font-size: 100%
-                            font-weight: 300
-                            &:focus-visible
-                                outline-color: green
-                                outline-style: solid
-                            &[type="checkbox"]
-                                width: 10%
-                                height: 20px
-                                margin: 20px 0
-                        button
-                            margin: 2rem auto
-                        .response
-                            p
-                                line-height: 1.1
-                        p.errors
-                            color: $cb-secondary
-                footer
+                    max-width: 800px
+                    color: $cb-white
+                    font-size: 1.3rem
+                    line-height: 1.25
+                    margin-bottom: 2rem
+                .form
+                    display: flex
+                    flex-flow: column
+                    justify-content: center
                     width: 100%
+                    p.name-section
+                        display: flex
+                        justify-content: space-between
+                        span.name
+                            width:48%
+                    input, label
+                        display: flex
+                        font-size: 80%
+                        font-weight: 300
+                        text-align: left
+                        padding: 0.5rem .5rem 0
+                        span
+                            font-size: 90%
+                            text-align: left
+                    input
+                        border-radius: 2px
+                        padding: .45rem .45rem .3rem
+                        margin-bottom: 1em
+                        border: 2px solid $cb-white
+                        background: whitesmoke
+                        width: 100%
+                        margin: auto auto 2%
+                        font-size: 100%
+                        font-weight: 300
+                        &:focus-visible
+                            outline-color: green
+                            outline-style: solid
+                        &[type="checkbox"]
+                            width: 10%
+                            height: 20px
+                            margin: 20px 0
                     button
-                        max-width: 350px
+                        margin: 2rem auto
+                    .response
+                        p
+                            line-height: 1.1
+                    p.errors
+                        color: $cb-secondary
+            footer
+                @include flex-center
+                width: 100%
+                button
+                    max-width: 350px
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .form-module
         .enter

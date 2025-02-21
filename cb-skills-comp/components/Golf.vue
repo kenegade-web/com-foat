@@ -1,9 +1,9 @@
 <template lang="pug">
 .golf-wrap
-    .modal
-        img.cad-e(src='~/static/cad-e.svg')
-        h2.mb-5(v-html='data.copy2')
-        button.start(@click='handleView') OKAY
+    //- .modal
+    //-     img.cad-e(src='~/static/cad-e.svg')
+    //-     h2.mb-5(v-html='data.copy2')
+    //-     button.start(@click='handleView') OKAY
     ModulesGameIntro(v-if='gamePart === "intro"')
     ModulesQuestion(v-if='gamePart === "trivia"')
     ModulesHowTo(v-if='gamePart === "howto"')
@@ -20,6 +20,11 @@
         computed: {
             ...mapGetters({ data: 'introGolfData' }),
             ...mapState(['gamePart']),
+        },
+        methods: {
+            handleView() {
+                this.$store.commit('handleView')
+            },
         },
        
     }

@@ -1,0 +1,230 @@
+videos:
+  - 918708628
+  - 918708773
+  - 918708924
+  - 918709046
+  - 918709125
+  - 918709296
+  - 918709450
+  - 918709599
+  - 918709685
+intro:
+  button: Hit The Links
+  copy: Accuracy, consistency and reliability drive success on the golf course as much as they do in business.  Play the CB Back 9 and learn how our Dedicated Internet solution delivers reliable, high-performance connectivity to enterprise customers and prospects. 
+  copy2: Comcast Business is a proud partner of <strong>The PLAYERS<sup>®</sup> Championship</strong> and official sponsor of the <strong>PGA TOUR</strong>.
+  howto:
+    copy:
+      - AIM FOR THE PIN TO WIN!
+      - Monthly prizing awarded.
+      - Qualified leaderboard winners will receive an email notification with prize redemption details at the end of each month.
+  confirm:
+    title: <strong>YOU’RE ALL TEED UP!</strong>
+    copy: "HINT: Remember, this is golf. The lowest score wins."
+    copy2: Now let's head to the <strong>Back 9</strong> – starting on <strong>Hole 10</strong>!
+    button: Let's Play
+questions:
+  - id: 0
+    par: 0
+  - id: 10
+    par: 4
+    text: "Comcast Business Dedicated Internet (DI) is a reliable, high-performance connectivity solution that:"
+    options:
+      -
+      - Supports businesses with high data demands 
+      - Eliminates network congestion 
+      - Ensures uninterrupted performance during peak usage
+      - All of the Above
+    correct: 4
+    right:
+      - Hole-in-one!
+      - Eagle!
+      - Birdie!
+      - That's a par.
+    wrong:
+      - Were you aiming for the sand? Take another swing.
+      - You’re on the green! Send that ball home.
+      - That was a tough one.
+    response: Comcast Business Dedicated Internet is perfect for businesses seeking reliable, robust network connectivity, rapid deployment and the confidence of 24/7 customer support.
+  - id: 11
+    par: 5
+    text: Dedicated Internet is ideal for businesses that rely heavily on cloud-based applications and data intensive operations. Which of the following industries is not a good DI prospect? 
+    options:
+      -
+      - Banking
+      - Auto Repair
+      - Healthcare
+      - Software
+      - Manufacturing
+    correct: 2
+    right:
+      - Hole-in-one!
+      - Ooh, a rare albatross!
+      - Eagle!
+      - Birdie!
+      - That's a par.
+    wrong:
+      - Ooh, in the rough. That’ll cost you a stroke.
+      - Shake it off. Everyone hits that tree.
+      - Ooh, just shy of the green. Hope you’ve got a good short game.
+      - That was a tough one. Let’s head to the next hole.
+    response: The guaranteed internet performance delivered by DI ensures larger enterprises can maintain operational efficiency and avoid costly interruptions.  Smaller businesses, like an auto repair shop, are better suited for other CB solutions.
+    tip: "“Golfers can take risks and recover. But businesses shouldn’t have to. That’s why Dedicated Internet ensures consistent performance, supports compliance requirements, and minimizes downtime to enhance productivity.”"
+  - id: 12
+    par: 4
+    text: What does SD-WAN stand for?
+    options:
+      -
+      - Split Division — Wired Area Network
+      - Self Directing — Wireless Area Network
+      - Software Defined — Wide Area Network
+      - Security Domain — Wide Area Network
+    correct: 3
+    right:
+      - Hole-in-one!
+      - Eagle!
+      - Birdie!
+      - That's a par.
+    wrong:
+      - Ooh, in the rough. That’ll cost you a stroke.
+      - You’re on the green! Send that ball home.
+      - That was a tough one. Let’s head to the next hole.
+    response: Software Defined — Wide Area Network is just one of the many CB solutions that Dedicated Internet seamlessly integrates with to provide a comprehensive, end-to-end connectivity and security ecosystem for businesses. 
+  - id: 13
+    par: 3
+    text: Our industry-leading service-level agreements (SLAs) offer 99.99% uptime, 15-minute response time, and a ___ resolution time.
+    options:
+      -
+      - 8 hour
+      - 6 hour
+      - 4 hour
+    correct: 3
+    right:
+      - Hole-in-one!
+      - Birdie!
+      - That's a par.
+    wrong:
+      - Were you aiming for the water? You can still get a birdie.
+      - That was a tough one.
+    response: The Comcast Business team is committed to respond/resolve service disruptions within 15 mins/4hrs.  Our stellar customer service team is one more reason businesses can rely on the CB’s dependable performance. 
+    tip: "“Yelling ‘Fore!’ is how golfers communicate that a ball is about to hit you. Businesses communicate via email, text, instant message, voice, and more.  Our CB services make it easier for them to unify their communications.”"
+  - id: 14
+    par: 4
+    text: "Competitive Advantages of Dedicated Internet include: "
+    options:
+      -
+      - Guaranteed SLAs (Service Level Agreements)
+      - 24/7 proactive monitoring
+      - Dedicated customer support 
+      - All of the Above
+    correct: 4
+    right:
+      - Hole-in-one!
+      - Eagle!
+      - Birdie!
+      - That's a par.
+    wrong:
+      - Ooh, in the rough. That’ll cost you a stroke.
+      - Maybe don't aim for the trees either.
+      - Just missed it. Maybe listen to those Caddie Hacks.
+    response: These features, along with DI’s robust security measures, deliver enhanced reliability and give our customers peace of mind.
+  - id: 15
+    par: 4
+    text: Flexibility and scalability are core components of Dedicated Internet, enabling businesses to __________ as their needs evolve.
+    options:
+      -
+      - Diffuse outages
+      - Adjust bandwidth 
+      - Refuse requests
+      - Extend business hours 
+    correct: 2
+    right:
+      - Hole-in-one!
+      - Eagle!
+      - Birdie!
+      - That's a par.
+    wrong:
+      - Were you aiming for the sand?
+      - You’re on the green! Send that ball home.
+      - That was a tough one.
+    response: With Dedicated Internet businesses can adjust bandwidth as they grow and customize their connectivity to meet changing needs.
+    tip: "“What a gorgeous day to be out on the links! Don’t forget that Dedicated Internet helps businesses link locations. delivering secure private connections, guaranteed performance, and ability to support business growth.”"
+  - id: 16
+    par: 5
+    text: Dedicated Internet is offered with customizable bandwidth options ranging from 10 Mbps to ___ .
+    options:
+      -
+      - 10 Gbps
+      - 20 Gbps
+      - 50 Gbps
+      - 100 Gbps
+      - 500 Gbps
+    correct: 4
+    right:
+      - Hole-in-one!
+      - Ooh, a rare albatross!
+      - Eagle!
+      - Birdie!
+      - That's a par.
+    wrong:
+      - Were you aiming for the water?
+      - Whoa! You sky’d the green on that one. Dial it back, Hercules.
+      - Ooh, just shy of the green. Hope you’ve got a good short game.
+      - That was a tough one.
+    response: Dedicated Internet can deliver 100Mbps/100/Mbps speeds for Hybrid Fiber Coax customers, 100 Gbps/100 Gbps for Fiber customers and up to 400 Gbps/400 Gbps is available to select Custom Enterprise customers. 
+  - id: 17
+    par: 3
+    text: Which of the following is NOT used to deliver Dedicated Internet?  
+    options:
+      -
+      - Hybrid Fiber Coaxial (HFC)
+      - Fiber
+      - Coax
+    correct: 3
+    right:
+      - Hole-in-one!
+      - Birdie!
+      - That's a par.
+    wrong:
+      - Everyone goes in the drink here. But you can still get that birdie.
+      - That was a tough one.
+    response: Our HFC offering leverages existing Comcast infrastructure to deliver high-speed connectivity to more locations than any other provider.  Our Fiber option delivers symmetrical speeds up to 100 Gbps for bandwidth-intensive applications.
+  - id: 18
+    par: 4
+    text: The demand for Dedicated Internet services will increase as businesses continue to adopt ______ applications, remote work solutions, and other technologies that require high-speed, reliable connectivity.
+    options:
+      -
+      - Internal facing
+      - Cloud-based
+      - Seasonal
+      - Exponential
+    correct: 2
+    right:
+      - Hole-in-one!
+      - Eagle!
+      - Birdie!
+      - That's a par.
+    wrong:
+      - Oh, maybe you were aiming for the trees? Try again.
+      - Last shot. Drop it in the cup and head for the clubhouse.
+      - That was a tough one. Let’s head to the clubhouse.
+    response: "Like an express lane on a highway: Dedicated Internet provides businesses with guaranteed “private lane”, ensuring consistent performance for critical applications and operations."
+
+results:
+  win:
+    title: Champion level results!
+    copy: You’re clearly an Enterprise-level Comcast Business expert.<br>Your score has earned you a spot near the top of our leaderboard AND the chance to try out your swing on the 17th hole, just like the world class golfers playing at Sawgrass. 
+    copy2: Did this game help you learn more or reinforce your Comcast Business solutions knowledge?
+    button: ACTIVATE THE CB SKILLS CHALLENGE
+  pass:
+    title: A Premier Showing!
+    copy: Not a perfect score, but you got close.<br>You’re obviously a premium talent, just like a pro golfer or Comcast Business’ premium services. <br>Play again to better your score and unlock the CB Skills Challenge.
+    copy2: Did this game help you learn more or reinforce your Comcast Business solutions knowledge?
+    button: View Leaderboard
+  lose:
+    title: You Tried, But Seriously, Golf is Hard.
+    copy: The best players never rest and are always improving.<br>That’s the same reason Comcast Business is always innovating.<br>The future is always coming, and we’re future-ready.
+    copy2: Did this game help you learn more or reinforce your Comcast Business solutions knowledge?
+    button: View Leaderboard
+  confirmation:
+    title: Thank you for playing the Comcast Business Back 9
+    copy: Now see where you stand on our leaderboard.

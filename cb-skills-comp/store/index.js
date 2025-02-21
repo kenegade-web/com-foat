@@ -33,7 +33,7 @@ export const state = () => ({
     vidProgress: 0,
     video: 1,
     videoId: 983327332,
-    view: 'golf',
+    view: 'intro',
     win: false,
     gaData: {
         event: 'QuestionAnswered',
@@ -78,13 +78,8 @@ export const mutations = {
         console.log('handleView:', state.view)
         switch (state.view) {
             case 'intro':
-                state.firstLoad ? (state.firstLoad = false, this.dispatch('audio/handleAudio', {
-                mode: 'play',
-                audioId: 'music',
-            })) : (
                     state.animate = 'intro',
                     state.view = 'form'
-                )
                 break
             case 'form':
                 state.animate = 'video'

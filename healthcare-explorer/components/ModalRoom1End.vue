@@ -246,7 +246,6 @@ export default {
         height: 80% !important
         padding-bottom: 0
         min-height: auto
-        
         footer
             span
                 p.info

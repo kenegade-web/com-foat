@@ -1,0 +1,193 @@
+// fonts
+@font-face
+    font-family: 'XfinityBrownWeb Bold Web'
+    src: url('@/assets/fonts/XfinityBrownWeb-Bold.eot')
+    src: url('@/assets/fonts/XfinityBrownWeb-Bold.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Bold.woff2') format('woff2')
+
+@font-face
+    font-family: 'XfinityBrownWeb Regular Web'
+    src: url('@/assets/fonts/XfinityBrownWeb-Regular.eot')
+    src: url('@/assets/fonts/XfinityBrownWeb-Regular.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Regular.woff2') format('woff2')
+
+// colors
+$cb9-primary: #1a4ebc
+$cb9-secondary: #EEC140
+$cb9-tertiary: #D2E0FC
+$cb9-gray: #414141
+$cb9-black: #111326
+$cb9-white: #ffffff
+$cb9-dark: #173061
+$cb9-light: #1c54cb
+
+// colors
+$mtm-primary: #5A23B9
+$mtm-secondary: #5A23B9
+$mtm-gray: #5A23B9
+$mtm-black: #231f20
+$mtm-white: #faf8ff
+$mtm-dark: #5A23B9
+
+// mtm roygbiv
+$mtm-red: #5A23B9
+$mtm-orange: #5A23B9
+$mtm-yellow: #5A23B9
+$mtm-green: #5A23B9
+$mtm-blue: #5A23B9
+$mtm-purple: #5A23B9
+
+// xfinty roygbiv
+$x-red: #f60054
+$x-orange: #ff600a
+$x-yellow: #ffc21c
+$x-green: #00bb5d
+$x-blue: #1f69ff
+$x-purple: #5A23B9
+
+// css variables
+:root
+    --opacity: 0
+
+// mixins
+@mixin flex-center
+    display: flex
+    justify-content: center
+    align-items: center
+    text-align: center
+@mixin flex-center-fill
+    display: flex
+    justify-content: center
+    align-items: center
+    text-align: center
+    width: 100%
+    height: 100%
+@mixin flex-center-absolute
+    display: flex
+    justify-content: center
+    align-items: center
+    position: absolute
+    width: 100%
+    height: 100%
+@mixin x-font
+    font-family: 'XfinityBrownWeb Regular Web', sans-serif
+    font-size: 2rem
+@mixin x-font-bold
+    font-family: 'XfinityBrownWeb Bold Web', sans-serif
+    font-size: 2rem
+    font-weight: normal
+
+// animations
+.fade-enter-active
+    transition: opacity 0.25s ease
+    transition-delay: 0.25s
+
+.fade-leave-active
+    transition: opacity 0.25s cubic-bezier(0.3, 0.5, 0.8, 1)
+
+.fade-enter,
+.fade-leave-to
+    opacity: 0
+
+@keyframes correct
+    0%
+        border-color: $cb9-black
+        color: $cb9-black
+    20%
+        border-color: $x-green
+        color: $x-green
+    40%
+        border-color: $cb9-black
+        color: $cb9-black
+    60%
+        border-color: $x-green
+        color: $x-green
+    80%
+        border-color: $cb9-black
+        color: $cb9-black
+    100%
+        border-color: $x-green
+        color: $x-green
+
+@keyframes incorrect
+    0%
+        border-color: $cb9-black
+        color: $cb9-black
+    20%
+        border-color: $x-red
+        color: $x-red
+    40%
+        border-color: $cb9-black
+        color: $cb9-black
+    60%
+        border-color: $x-red
+        color: $x-red
+    80%
+        border-color: $cb9-black
+        color: $cb9-black
+    100%
+        border-color: $x-red
+        color: $x-red
+
+// button
+button
+    width: 100%
+    max-width: 40%
+    height: 70px
+    background: $cb9-white
+    margin: 0.15rem
+    padding: 0.85rem 0.25rem 0.65rem 0.25rem
+    border: 3px solid lighten($cb9-primary, 2.5%)
+    // border-radius: 8px
+    @include x-font
+    font-size: 1.3rem
+    letter-spacing: 1px
+    line-height: 1.1
+    text-transform: uppercase
+    color: $cb9-light
+    transition: border 0.25s ease, background 0.25s ease
+    appearance: none
+    -webkit-tap-highlight-color: transparent
+    cursor: pointer
+    &:hover
+        border: 3px solid $cb9-light
+        background: white
+    &.primary
+        background: $cb9-primary
+        border: 3px solid $cb9-primary
+        color: white
+        &:hover
+            border: 3px solid $cb9-primary
+            background: $cb9-light
+    &.secondary
+        background: $mtm-white
+        border: 3px solid $mtm-secondary
+        color: $mtm-secondary
+        &:hover
+            border: 3px solid $mtm-primary
+            color: $mtm-primary
+            background: $mtm-white
+    &.correct
+        animation: correct ease-in-out 1s 1 forwards
+
+    &.incorrect
+        animation: incorrect ease-in-out 1s 1 forwards
+    &.disabled
+        opacity: 0.9
+        border-color: $cb9-tertiary !important
+        color: $cb9-tertiary !important
+        pointer-events: none !important
+
+// helpers
+.freeze
+    pointer-events: none
+.x
+    display: none
+svg
+    width: 100%
+    height: 100%
+
+.mute-button
+    color: $mtm-dark
+strong
+    font-family: 'XfinityBrownWeb Bold Web', sans-serif
+// svg base styles
+@import svg.sass

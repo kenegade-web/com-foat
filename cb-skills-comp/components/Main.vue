@@ -13,7 +13,7 @@
     footer
         ModulesAim(v-if='gamePart === "action" && (view === "golf")')
     ModulesBackground
-    ModulesAudio
+    //- ModulesAudio
 </template>
 
 <script>
@@ -51,12 +51,6 @@ export default {
             }
             if (val === 'fadeVideo') {
                 this.fadeVideo()
-            }
-            if (val === 'question') {
-                this.transitionQuestion()
-            }
-            if (val === 'fadeQuestion') {
-                this.fadeQuestion()
             }
             if (val === 'outro') {
                 setTimeout(() => {
