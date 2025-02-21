@@ -33,7 +33,7 @@ export const state = () => ({
     vidProgress: 0,
     video: 1,
     videoId: 983327332,
-    view: 'golf',
+    view: 'intro',
     win: false,
     gaData: {
         event: 'QuestionAnswered',
