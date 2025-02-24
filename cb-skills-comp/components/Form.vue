@@ -4,36 +4,35 @@
         header
             //- img.cb-logo(src="cb-flag-lockup.svg")
         section
-            .modal#formModal
-                header(v-if='!formResponse')
+            .modal#formModal(v-if='!formResponse')
+                header(class="w-10/12 mx-auto")
                     h1(v-html='data.title')
-                header(v-else)
-                    h1(v-html='data.endTitle')
-                section
-                    p(v-html='data.copy' v-if='!formResponse')
+                section(class="w-10/12 mx-auto" v-if='!formResponse')
+                    p(v-html='data.copy')
                     .form.mt-3
-                        p(v-if='!formResponse')
-                            label(for='display_name')
-                                span *
-                                | Name to Display on Leaderboard
-                            input(type='text' name="display_name" v-model='entry.display_name' placeholder="Name to Display")
-                        p.flex.name-section(v-if='!formResponse')
-                            span.name
-                                label(for='first_name')
+                        span.flex.name-section
+                            p
+                                label(for='display_name')
                                     span *
-                                    | First Name
-                                input(type='text' name="first_name" v-model='entry.first_name' placeholder="First")
-                            span.name
-                                label(for='first_name')
+                                    | Name to Display on Leaderboard
+                                input(type='text' name="display_name" v-model='entry.display_name' placeholder="Name to Display")
+                            //- p.flex.name-section(v-if='!formResponse')
+                            //-     span.name
+                            //-         label(for='first_name')
+                            //-             span *
+                            //-             | First Name
+                            //-         input(type='text' name="first_name" v-model='entry.first_name' placeholder="First")
+                            //-     span.name
+                            //-         label(for='first_name')
+                            //-             span *
+                            //-             | Last Name
+                            //-         input(type='text' name="last_name" v-model='entry.last_name' placeholder="Last")
+                            p
+                                label(for='email')
                                     span *
-                                    | Last Name
-                                input(type='text' name="last_name" v-model='entry.last_name' placeholder="Last")
-                        p(v-if='!formResponse')
-                            label(for='email')
-                                span *
-                                | Email
-                            input(type='email' name="email" v-model='entry.email' placeholder="Email")
-                        p.flex.checkbox.mt-3(v-if='!formResponse')
+                                    | Email
+                                input(type='email' name="email" v-model='entry.email' placeholder="Email")
+                        p.flex.checkbox.mt-3
                             input(type='checkbox' name="marketing" v-model='entry.marketing')
                             label.mb-0.pb-0.leading-5(for='marketing')
                                 span
@@ -44,8 +43,14 @@
                         .response(v-else)
                             p.form-response(v-html='formResponse')
                 footer
-                    button.primary(v-if='!formResponse' @click='checkForm') Submit
-                    button.primary(v-else @click='handleView()' ) Grab a Club
+                    button.primary(@click='checkForm') Submit
+                    
+            .modal.response(v-else)                
+                header(class="w-10/12 mx-auto pb-4")
+                    h1.text-center(v-html='data.endTitle')
+                footer
+                    button.primary(@click='handleView()') Let's Grab a Club
+            .modal-bg.slide-in
         footer
 </template>
 
@@ -108,7 +113,7 @@ export default {
     z-index: 1
     .enter
         display: grid
-        grid-template-rows: 0.5fr 4fr 0.5fr
+        grid-template-rows: 0.5fr auto 0.5fr
         width: 100%
         height: 100vh
         header, section, footer
@@ -128,42 +133,34 @@ export default {
                 font-size: 1.4rem
                 font-weight: 300
                 margin: auto
-                h2
-                    @include x-font
-                    max-width: 800px
-                    color: $cb-white
-                    font-size: 1.3rem
-                    line-height: 1.25
-                    margin-bottom: 2rem
                 .form
                     display: flex
                     flex-flow: column
                     justify-content: center
                     width: 100%
-                    p.name-section
+                    p.name-section, span.name-section
                         display: flex
-                        justify-content: space-between
-                        span.name
-                            width:48%
-                    input, label
+                        justify-content: space-around
+                        p
+                            width: 48%
+                    label
                         display: flex
                         font-size: 80%
                         font-weight: 300
                         text-align: left
                         padding: 0.5rem .5rem 0
+                        color: $cb-dark
                         span
                             font-size: 90%
                             text-align: left
                     input
+                        padding: 0.5rem
                         border-radius: 2px
-                        padding: .45rem .45rem .3rem
                         margin-bottom: 1em
                         border: 2px solid $cb-white
                         background: whitesmoke
                         width: 100%
                         margin: auto auto 2%
-                        font-size: 100%
-                        font-weight: 300
                         &:focus-visible
                             outline-color: green
                             outline-style: solid
@@ -173,9 +170,6 @@ export default {
                             margin: 20px 0
                     button
                         margin: 2rem auto
-                    .response
-                        p
-                            line-height: 1.1
                     p.errors
                         color: $cb-secondary
             footer
@@ -183,6 +177,17 @@ export default {
                 width: 100%
                 button
                     max-width: 350px
+        .modal.response
+            @include flex-center
+            flex-direction: column
+            header
+                @include flex-center
+        .modal-bg
+            min-height: 550px
+            height: auto
+            left: 40px
+
+
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .form-module
         .enter

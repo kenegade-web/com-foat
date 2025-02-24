@@ -4,8 +4,8 @@
     header
         ModulesTop(v-if='gamePart === "action" && (view === "golf")')
     section
-        Form(v-if='view === "form"')
         Intro(v-if='view === "intro"')
+        Form(v-if='view === "form"')
         ModulesVideo(v-if='view === "feature-video"')
         Golf(v-if='view === "golf"')
         HowTo(v-if='view === "howto"')
@@ -25,6 +25,9 @@ export default {
     computed: { ...mapGetters({}), ...mapState(['view', 'current', 'animate', 'response', 'gamePart', 'freeze', 'showLeaderboard']) },
     watch: {
         animate(val) {
+            if (val === 'intro') {
+                this.playIntro()
+            }
             if (val === 'logo') {
                 this.playLogo()
             }

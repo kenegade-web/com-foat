@@ -9,14 +9,14 @@
                     img.mt-3.cb-logo(src="cb_logo.svg")
                     //- img.mt-3(src="QfG-Logo.svg")
                 section
-                    h1(v-html='data.subhead')
+                    h1.w-full(v-html='data.subhead')
                     span.mt-3(v-html='data.copy')
                 footer
                     //- button.leaderboard.secondary(@click='showLeader' v-if="!firstLoad") {{data.leaderboard}}
                     button.start(@click='handleView' ) BEGIN
             .modal-bg.slide-in
         footer
-            img.cb-kn-logo(src="cb-kn-logo.png" @click="handlePreview")
+            //- img.cb-kn-logo(src="cb-kn-logo.png" @click="handlePreview")
 </template>
 
 <script>

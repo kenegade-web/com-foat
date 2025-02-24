@@ -85,12 +85,12 @@ body, html
     font-family:  'montserrat', sans-serif
     font-size: 2rem
     font-weight: bold
-@mixin slide-in
-    transition: transform
-    transition-duration: 1.5s
-    transform: translateX(5vw)
-    // transition-timing-function: cubic-bezier(.4,0,.2,1)   
-    transition-delay: 1s     
+// @mixin slide-in
+//     transition: transform
+//     transition-duration: 1.5s
+//     transform: translateX(5vw)
+//     // transition-timing-function: cubic-bezier(.4,0,.2,1)   
+//     transition-delay: 1s     
 // animations
 .fade-enter-active
     transition: opacity 0.25s ease
@@ -335,7 +335,6 @@ strong
                 background: $cb-white
                 color: $cb-light
 .modal-bg
-    @include slide-in
     background: $cb-green
     position: absolute
     content: ''

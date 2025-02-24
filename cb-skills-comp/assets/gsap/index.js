@@ -16,15 +16,14 @@ export const animations = {
     methods: {
         setIntro() {
             // gsap.set('.ren-logo, .ren-logo path:nth-of-type(3), .modal, .start, .top, .leaderboard', { opacity: 0 })
-            gsap.set('.fb-logo', { y: '100%', opacity: 0 })
+            gsap.set('.intro-module', { x: '-100%'})
             this.playIntro()
         },
 
         playIntro() {
             const tl = gsap.timeline()
-            tl.to('.ren-logo', { opacity: 1, duration: 1, ease: 'sine' }, '0.5')
-                .to('.fb-logo', { y: 0, opacity: 1, duration: 3, ease: 'elastic.inOut' }, '< + 2')
-                .to('button.start, button.leaderboard', { opacity: 1 }, '> -0.5')
+            tl.to('.intro-module', { x: 0, duration: 1, ease: 'sine' }, '0.5')
+              .to('.modal-bg', { x: 40, duration: 2, ease: 'power.inOut' }, '< 1')
         },
         playVideo() {
             gsap.set('.video', { opacity: 0 })

@@ -82,8 +82,8 @@ export const mutations = {
                     state.view = 'form'
                 break
             case 'form':
-                state.animate = 'video'
-                state.view = 'video'
+                state.animate = 'golf'
+                state.view = 'golf'
                 break
             case 'video':
                 state.animate = 'feature-video'

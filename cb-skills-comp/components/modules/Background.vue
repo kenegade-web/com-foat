@@ -2,7 +2,7 @@
 .background-module
     .bg-transition
         img(src='~static/cb_logo.svg')
-    .bg-main(v-if='view === "intro" || view === "video" || view === "form"')
+    .bg-main(v-if='view === "intro" || view === "video" || view === "form" || view === "golf"')
     .bg-game(v-else :class='`${view}-${gamePart}`')
 
 </template>

@@ -1,18 +1,21 @@
 <template lang="pug">
 .gameintro-module
     include ../../assets/pug/index
-    .intro
-        section
-            .modal#intro
-                section.flex-col(v-if="view=='golf'")
-                    .copy
-                        h1(v-html='golfData.title')
-                        p(v-html='golfData.copy1' v-if="intro1")
-                        p(v-html='golfData.copy2' v-if="intro2")
-                    .clubs.w-full
-                        button.club-choice.primary(@click='handleView' v-for="(button, index) in golfData.buttons" :key="index")
-                            img.club-icon(:src="button.icon")
-                            span {{ button.club }}
+    header
+    section
+        .modal#intro
+            header
+            section.w-full.flex-col(v-if="view=='golf'")
+                .copy
+                    h1(v-html='golfData.title')
+                    p.pb-4(v-html='golfData.copy1' v-if="intro1")
+                    p(v-html='golfData.copy2' v-if="intro2")
+                .clubs.w-full
+                    button.club-choice.primary(@click='handleView' v-for="(button, index) in golfData.buttons" :key="index")
+                        img.club-icon(:src="button.icon")
+                        span {{ button.club }}
+            footer
+        .modal-bg.slide-in
 </template>
 
 <script>
@@ -20,8 +23,11 @@ import { mapState, mapGetters } from 'vuex'
 import gsap from 'gsap'
 export default {
     mounted() {
-        gsap.set('.modal#intro', { x: "100%" })
-        gsap.to('.modal#intro', { duration: 1, x: 0, delay: 1.5, opacity: 1, ease: 'power4.out' })
+        gsap.set('.modal#intro', { x: "-100%" })
+        gsap.set('.modal-bg', { x: "-100%", duration: 0 })
+        gsap.to('.modal#intro', { duration: 1, x: 0, delay: .5, ease: 'power.inOut'})
+        gsap.to('.modal-bg', { duration: 3, x: 40,  delay: .24, ease: 'power.inOut'})
+        
     },
     computed: {
         ...mapGetters({ golfData: 'introGolfData' }),
@@ -53,60 +59,64 @@ export default {
 
 <style lang="sass" scoped>
 .gameintro-module
-    display: flex
-    justify-content: center
+    position: relative
+    display: grid
+    grid-template-rows: 0.5fr auto 0.5fr
     width: 100%
-    height: 100%
-    z-index: 1
+    height: 100vh
     // @include max
-    .intro
-        position: relative
-        display: flex
-        flex-direction: column
-        width: 100%
-        height: 100vh
-        header, section, footer
-            @include flex-center
-        section
-            height: 100%
-            h1
-                @include x-font-bold
-                font-size: 2.85rem
-                font-weight: 500
-                color: $fb-white
-                line-height: 1.15
-                opacity: 1 //
+    header, section, footer
+        @include flex-start
+    section
+        height: 100%
+        h1
+            @include x-font-bold
+            font-size: 2.85rem
+            font-weight: 500
+            color: $cb-primary
+            line-height: 1.15
+            opacity: 1 //
 
-            .modal
-                display: flex
-                width: 100%
-                height: auto
-                color: $cb-white
-                opacity: 0 //
-                // translate: 0 50% //
-                padding: 2%
-                background: transparentize($cb-dark, .1)
-                section
-                    @include flex-center
-                    @include max
-                    @include x-font
-                    font-size: 1.4rem
-                    font-weight: 300
-                    margin: auto
-                    p
-                        margin-bottom: 1rem
-                    .copy
-                        display: flex
-                        flex-direction: column
-                        justify-content: space-around
-                        align-items: center
-                        min-height: 250px
-                    .clubs
-                        display: flex
-                        justify-content: space-around
-                        .club-choice
-                            cursor: pointer
-
+        .modal
+            display: flex
+            // width: 100%
+            height: auto
+            // color: $cb-white
+            // opacity: 0 //
+            // // translate: 0 50% //
+            // padding: 2%
+            // background: transparentize($cb-dark, .1)
+            section
+                @include flex-center
+                @include max
+                @include x-font
+                font-size: 1.4rem
+                font-weight: 300
+                margin: auto
+                p
+                    margin-bottom: 1rem
+                .copy
+                    display: flex
+                    flex-direction: column
+                    justify-content: space-around
+                    align-items: center
+                    min-height: 250px
+                .clubs
+                    display: flex
+                    justify-content: center
+                    .club-choice
+                        cursor: pointer
+                        width: 150px
+                        height: 150px
+                        margin: auto 2rem
+                        img
+                            width: 70px
+                            height: 70px
+        .modal-bg
+            min-height: 550px
+            height: auto
+            transition-delay: 0s
+            transition-duration: 0s
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .gameintro-module
         .intro

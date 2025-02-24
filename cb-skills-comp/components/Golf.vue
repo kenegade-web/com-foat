@@ -32,8 +32,9 @@
 
 <style lang="sass" scoped>
 .golf-wrap
-    @include flex-center-absolute
+    @include flex-center
     z-index: 10
+    width: 100%
     .modal
         @include flex-center-absolute
         width: 70%
