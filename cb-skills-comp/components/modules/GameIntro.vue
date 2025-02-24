@@ -10,7 +10,7 @@
                     h1(v-html='golfData.title')
                     p.pb-4(v-html='golfData.copy1' v-if="intro1")
                     p(v-html='golfData.copy2' v-if="intro2")
-                .clubs.w-full
+                .clubs.w-full(:class="{'disable-clubs': gamePart !== 'chooseClub'}")
                     button.club-choice.primary(@click='handleView' v-for="(button, index) in golfData.buttons" :key="index")
                         img.club-icon(:src="button.icon")
                         span {{ button.club }}
@@ -27,11 +27,11 @@ export default {
         gsap.set('.modal-bg', { x: "-100%", duration: 0 })
         gsap.to('.modal#intro', { duration: 1, x: 0, delay: .5, ease: 'power.inOut'})
         gsap.to('.modal-bg', { duration: 3, x: 40,  delay: .24, ease: 'power.inOut'})
-        
+
     },
     computed: {
         ...mapGetters({ golfData: 'introGolfData' }),
-        ...mapState(['view', 'howto']),
+        ...mapState(['view', 'howto','gamePart']),
     },
     data() {
         return {
@@ -79,13 +79,7 @@ export default {
 
         .modal
             display: flex
-            // width: 100%
             height: auto
-            // color: $cb-white
-            // opacity: 0 //
-            // // translate: 0 50% //
-            // padding: 2%
-            // background: transparentize($cb-dark, .1)
             section
                 @include flex-center
                 @include max
@@ -112,6 +106,14 @@ export default {
                         img
                             width: 70px
                             height: 70px
+                    &.disable-clubs
+                        .club-choice
+                            &:first-child,
+                            &:last-child
+                                transition: all 1s
+                                pointer-events: none
+                                opacity: 0.5
+                                scale: 0.8
         .modal-bg
             min-height: 550px
             height: auto
@@ -136,37 +138,4 @@ export default {
                     button
                         font-size: 1.5rem
                         margin-bottom: 1rem
-//     .howto-module
-//         .welcome
-//             grid-template-rows: 0.25fr 3.5fr 0.5fr
-//             section
-//                 h1
-//                     font-size: 3.5rem
-//                 .modal
-//                     grid-template-rows: 0fr 2fr 0.5fr
-//                     width: 92%
-//                     background-image: url(~static/bg-modal-left.svg), url(~static/bg-modal-right.svg)
-//                     background-position: top left
-//                     section
-//                         flex-flow: column
-//                         .details
-//                             img
-//                                 width: 100%
-//                                 height: 110%
-//                                 margin: -5% 0 0 0
-//                         .copy
-//                             width: 90%
-//                             min-height: 325px
-//                             font-size: 2rem
-//                             margin-top: 1rem
-//                             p
-//                                 margin-bottom: 1rem
-//                     footer
-//                         p
-//                             width: 96%
-//                             font-size: 2rem
-//                         button
-//                             height: 90px
-//                             max-width: 98%
-//                             font-size: 1.95rem
 </style>

@@ -3,7 +3,7 @@ export default {
     target: 'static',
 
     head: {
-        title: 'CB Quest For Gold',
+        title: 'CB Skills Challenge',
         htmlAttrs: {
             lang: 'en'
         },

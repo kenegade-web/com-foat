@@ -13,7 +13,7 @@ export const state = () => ({
     firstLoad: true,
     formResponse: '',
     freeze: false,
-    gamePart: 'intro',
+    gamePart: 'chooseClub',
     gameStop: true,
     gameLive: true,
     howto: true,
@@ -26,6 +26,7 @@ export const state = () => ({
     round: 1,
     roundScore: 0,
     score: 0,
+    showCadE: false,
     summary: false,
     throws: 0,
     timeBonus: 10,
@@ -82,8 +83,10 @@ export const mutations = {
                     state.view = 'form'
                 break
             case 'form':
-                state.animate = 'golf'
                 state.view = 'golf'
+                setTimeout(() => {
+                    this.commit('showCadE', true) 
+                }, 5000);
                 break
             case 'video':
                 state.animate = 'feature-video'
@@ -96,6 +99,10 @@ export const mutations = {
                 break
             case 'golf':
                 switch (state.gamePart) {
+                    case 'chooseClub':
+                        state.gamePart = 'intro'
+                        state.showCadE = false
+                        break
                     case 'intro':
                         state.gamePart = 'trivia'
                         break
@@ -221,7 +228,10 @@ export const mutations = {
             ? state.win = true
             : state.win = false
     },
-
+    showCadE(state, val) {
+        state.showCadE = val
+        this.commit('setAnimate', 'cad-e')
+    },
     setVidProgress(state, val) {
         state.vidProgress = val
     },

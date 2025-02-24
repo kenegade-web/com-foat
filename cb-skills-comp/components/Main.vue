@@ -31,6 +31,16 @@ export default {
             if (val === 'logo') {
                 this.playLogo()
             }
+            if (val === 'cad-e') {
+                this.$nextTick(()=>{
+                    this.playCadE()
+                })
+            }
+            if (val === 'hideCadE') {
+                this.$nextTick(()=>{
+                    this.hideCadE()
+                })
+            }
             if (val === 'video') {
                 this.playVideo()
             }
