@@ -33,23 +33,22 @@
                                     | Email
                                 input(type='email' name="email" v-model='entry.email' placeholder="Email")
                         p.flex.checkbox.mt-3
-                            input(type='checkbox' name="marketing" v-model='entry.marketing')
                             label.mb-0.pb-0.leading-5(for='marketing')
                                 span
-                                    | By providing my email address and checking the box, I agree to receive promotional emails from Comcast Business. Comcast Business’s privacy is available <a href="https://www.xfinity.com/privacy/policy" target="_blank">here</a>. I understand that I can opt out at any time.
+                                    | By entering your email address and clicking “Choose Your Club  ”, you agree to receive marketing and sales emails from Comcast Business and PGA TOUR.  You agree to Comcast’s and PGA Tour’s respective privacy policies, available at: <a href="https://www.xfinity.com/privacy/policy" target="_blank">Comcast Privacy Policy</a> and <a href="https://www.pgatour.com/company/privacy-policy" target="_blank">PGA Privacy Policy</a>.
                         p.errors.text-sm.float-left.pl-3.w-full(v-if="this.errors.length") Please correct the following error(s):
                             ul
                                 li(v-for="error in errors") {{ error }}
                         .response(v-else)
                             p.form-response(v-html='formResponse')
                 footer
-                    button.primary(@click='checkForm') Submit
+                    button(@click='checkForm') Choose Your Club
                     
             .modal.response(v-else)                
                 header(class="w-10/12 mx-auto pb-4")
                     h1.text-center(v-html='data.endTitle')
-                footer
-                    button.primary(@click='handleView()') Let's Grab a Club
+                //- footer
+                //-     button.primary(@click='handleView()') Let's Grab a Club
             .modal-bg.slide-in
         footer
 </template>
@@ -124,10 +123,12 @@ export default {
                 flex-direction: column
             header
                 h1
+                    width: 100%
                     @include x-font-bold
                     font-size: 3rem
                     font-weight: 500
                     text-transform: uppercase
+                    text-align: center
             section
                 @include x-font
                 font-size: 1.4rem
@@ -185,7 +186,7 @@ export default {
         .modal-bg
             min-height: 550px
             height: auto
-            left: 40px
+            left: 75px
 
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)

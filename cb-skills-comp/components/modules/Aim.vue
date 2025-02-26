@@ -2,7 +2,8 @@
 .aim-module(v-if ="!summary")
     include ../../assets/pug/index
     template
-        +aim
+        //- +aim
+        h1 Golf GAME Begins
 
 </template>
 <script>

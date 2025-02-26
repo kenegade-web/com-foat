@@ -5,7 +5,7 @@ include ../../assets/pug/index
         //shotStatus comes from handleShot() in soccer.js
         p {{shotStatus}}
     .target-area(v-if='animate !== "reset"')
-        +archeryTarget
+        //- +archeryTarget
     .summary(v-if='summary')
         header
             h1(v-html='title')

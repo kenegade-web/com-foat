@@ -15,25 +15,24 @@ export const animations = {
 
     methods: {
         setIntro() {
-            // gsap.set('.ren-logo, .ren-logo path:nth-of-type(3), .modal, .start, .top, .leaderboard', { opacity: 0 })
             gsap.set('.intro-module', { x: '-100%'})
             this.playIntro()
         },
         playIntro() {
             const tl = gsap.timeline()
             tl.to('.intro-module', { x: 0, duration: 1, ease: 'sine' }, '0.5')
-              .to('.modal-bg', { x: 40, duration: 2, ease: 'power.inOut' }, '< 1')
+              .to('.modal-bg', { x: 75, duration: 2, ease: 'power.inOut' }, '< 1')
         },
         playCadE() {
             gsap.set('.vertical-modal', { opacity: 0 })
-            gsap.set('.vertical-modal>.modal', { y: "+100%"})
+            gsap.set('.vertical-modal>.modal', { y: "+100%", scale: 0})
             const tl = gsap.timeline()
             tl.to('.vertical-modal', { opacity: 1, duration: .25, ease: 'sine' }, '0.5')
-              .to('.vertical-modal>.modal', { y: "10%", duration: 1, ease: 'power.inOut' }, '< .25')
+              .to('.vertical-modal>.modal', { y: "8%", scale: 1, duration: .75, ease: 'back.out' }, '< .25')
         },
         hideCadE() {
-            gsap.to('.vertical-modal', { duration: .5, opacity: 0 })
-            gsap.to('.vertical-modal>.modal', { duration: .5, y: "+100%", onComplete: () => this.$store.commit('handleView')  })
+            gsap.to('.vertical-modal', { duration: .5, opacity: 0, delay: .5 })
+            gsap.to('.vertical-modal>.modal', { duration: .5, y: "+50%", scale: 0,  ease: 'back.in', onComplete: () => this.$store.commit('handleView')  })
         },
         playVideo() {
             gsap.set('.video', { opacity: 0 })

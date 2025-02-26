@@ -2,7 +2,7 @@
 .vertical-modal
     .modal
         img.cad-e(src='~/static/cad-e.svg')
-        p.mb-12(v-html='data.copy2')
+        p.my-8(v-html='data.copy2')
         footer
             button.w-full(@click='handleView') OKAY
 </template>
@@ -33,12 +33,13 @@ export default {
     background: color.scale($cb-primary, $alpha: -25%)
     .modal
         @include flex-center-absolute
-        width: 70%
-        max-width: 500px
+        width: 85vw
+        height: auto
+        max-width: 550px
         flex-flow: column
         justify-content: flex-start
         // max-height: 60vh
-        border-radius: 300px 300px 0 0
+        border-radius: 100%
         padding: 0 2.5%
         background: radial-gradient(ellipse, rgb(85, 138, 246) 27%, rgb(25, 42, 168) 66%, #192f61 100%)
         opacity: 1 // gsap
@@ -48,13 +49,8 @@ export default {
         img
             margin-top: 5vh
             &.cad-e
-                scale: 0.75
-                animation: rotatelogo 17s 1 
-                -moz-animation: rotatelogo 17s 1 
-                -webkit-animation: rotatelogo 17s 1 
-                -o-animation: rotatelogo 17s 1 
-                animation-iteration-count: infinite
-                animation-timing-function: linear
+                @include slowrotate
+                max-width: 100px
         footer
             @include flex-center
             width: 100%
@@ -65,10 +61,6 @@ export default {
                     background: $cb-green
                     color: $cb-primary
 
-@keyframes rotatelogo
-    from
-        transform: rotateZ(0deg)
-    to
-        transform: rotateZ(360deg)
+
             
 </style>

@@ -4,33 +4,23 @@
     .instructions
         section
             .modal#howto
-                section(v-if="view==='soccer'")
-                    .details
-                        img(:src='soccerData.image1')
-                    .copy.text-left
-                        h1(v-html='soccerData.title')
-                        p(v-html='soccerData.copy')
-                        p(v-html='soccerData.copy1')
-                        p.earning(v-html="throwsEarned") 
-                        button.hack.primary(@click='handleView') {{soccerData.button2}}
-                section(v-if="view==='archery'")
-                    .details
-                        img(:src='archeryData.image1')
-                    .copy.text-left
-                        h1(v-html='archeryData.title')
-                        p(v-html='archeryData.copy')
-                        p(v-html='archeryData.copy1')
-                        p.earning(v-html="throwsEarned") 
-                        button.hack.primary(@click='handleView') {{archeryData.button2}}
-                section(v-if="view==='basketball'")
-                    .details
-                        img(:src='basketballData.image1')
-                    .copy.text-left
-                        h1(v-html='basketballData.title')
-                        p(v-html='basketballData.copy')
-                        p(v-html='basketballData.copy1')
-                        p.earning(v-html="timeEarned") 
-                        button.hack.primary(@click='handleView') {{basketballData.button2}}
+                header
+                    //- h1(v-html='powerUpData.title')
+                section
+                    .details.mb-8
+                        img.w-full(:src='powerUpData.logo')
+                    .powerups.w-full
+                        button.power-choice.primary(:class="{'disabled': !cadE}" @click='handleView' v-for="(button, index) in powerUpData.buttons" :key="index")
+                            img.power-icon(:src="`/powerups/${button.icon}`")
+                            p.pt-3.pb-1.mb-2 {{ button.title }}
+                            p {{ button.desc }}
+                    .copy(v-if='!this.cadE')
+                        p.text-left.py-3(v-html='powerUpData.copy')
+                        button.mt-8(@click='showCadE') Got It
+                    .cad-e.mt-3.flex(v-else)
+                        img(src='~/static/cad-e-dark.svg')
+                        span(v-html='powerUpData.cadE')
+            .modal-bg(:style="this.modalSize")
 </template>
 
 <script>
@@ -38,36 +28,48 @@ import gsap from 'gsap'
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters({ soccerData: 'howtoSoccerData', archeryData: 'howtoArcheryData', basketballData: 'howtoBasketballData' }),
-        ...mapState(['view', 'howto', 'throws']),
-        throwsEarned() {
-            let throwCopy =
-                this.throws === 5 ? `You got all the questions correct, so you earned 4 shots, plus a bonus ${this.shot}! Have fun!` :
-                    this.throws === 0 ? `Next time, answer more questions correctly to earn more shots. We'll give you one this time, anyway.` : `You earned ${this.throws} shots.  Have fun!` 
-            return throwCopy
-        },
-        timeEarned() {
-            let timeCopy =
-                this.throws === 5 ? `You got all the questions correct, so you earned 30 seconds on the clock, plus a 5 second bonus! Have fun!` :
-                this.throws === 0 ? `Answer more questions correctly, and give yourself a chance next time.  We'll put 10 seconds on the clock, anyway.` :  `You earned ${this.time} seconds on the clock.  Have fun!`
-            return timeCopy
-        },
-        time(){
-            return +(10 + this.throws * 5)
-        },
-        shot() {
-            return this.view === 'soccer' ? 'ball' : 'arrow'
-        },
+        ...mapGetters({ powerUpData: 'powerUpData' }),
+        ...mapState(['view', 'howto']),
+        
+    },
+    mounted() {
+        gsap.set('.modal#howto', { x: "-100%" })
+        gsap.set('.modal-bg', { opacity: 0 })
+        const tl = gsap.timeline()
+            // tl.to('.howto-module', { x: 0, duration: 1, ease: 'sine' }, '0.5')
+            //   .to('.modal-bg', { x: 75, duration: 2, ease: 'power.inOut' }, '< 1')
+        tl.to('.modal#howto', { duration: 1, x: 0, delay: .5, ease: 'power.inOut' })
+        tl.set('.modal-bg', { opacity: 1 })
+        tl.to('.modal-bg', { duration: 2.5, x: 75,  ease: 'power.inOut'})
+       setTimeout(() => {
+             this.setModalBG()
+       }, 1000);
+        window.addEventListener('resize', () => {
+                this.setModalBG()
+        })
+    },
+    data() {
+        return {
+            cadE: false,
+            modalSize: {
+                height: 'auto',
+            }
+        }
     },
     methods: {
         handleView() {
             this.$store.commit('handleView')
             this.$store.commit('handleFreeze', { val: true, time: 1500 })
         },
-    },
-    mounted() {
-        gsap.set('.modal#howto', { x: '100%' })
-        gsap.to('.modal#howto', { duration: 1, x: 0, delay: 1, opacity: 1, ease: 'power4.out' })
+        showCadE() {
+            this.cadE = true
+        },
+        setModalBG() {
+            let box = document.querySelector('.modal')
+            let init = box.getBoundingClientRect()
+            this.modalSize.height = init.height + 'px' 
+            console.log(this.modalSize.height)
+        },
     },
 }
 </script>
@@ -90,90 +92,101 @@ export default {
         section, footer
             @include flex-center
         section
+            flex-direction: column
             position: relative
+            @include flex-start
             h1
-                @include paris-font
+                @include x-font
                 font-size: 2.85rem
                 font-weight: 500
-                color: $fb-white
                 line-height: 1.15
                 opacity: 1 //
                 margin-bottom: 20px
 
             .modal
-                display: flex
-                width: 100%
-                height: auto
-                color: $cb-white
-                opacity: 0 //
-                // translate: 0 50% //
-                padding: 2%
-                background: $cb-dark
+                grid-template-rows: .5fr auto
                 section
+                    width: 100%
                     @include flex-center
                     @include max
                     @include x-font
                     font-size: 1.4rem
                     font-weight: 300
                     margin: auto
-                    .details
-                        width: 35%
-                        margin-right: 3rem
-                        box-shadow: 0 0 10px #0000006b
-                        background: #1a4ebc82
                     .copy
                         padding-left: 2%
-                        button
-                            margin-top: 1rem
-                    p
-                        margin-bottom: 1rem
-                        &.earning
-                            font-size: 1.6rem
-                            color: $cb-secondary
+                    .powerups
+                        display: flex
+                        justify-content: center
+                        .power-choice
+                            @include flex-center
+                            flex-direction: column
+                            width: 20vw
+                            max-width: 300px
+                            height: auto
+                            margin: 1rem auto
+                            // background: linear-gradient(35deg, $cb-light 30%, #78bff8 50%, $cb-light 70%)
+                            border-radius: 10px
+                            @include x-font
+                            font-size: 1.25rem
+                            text-transform: none
+                            transition: all 0.5s
+                            &:hover
+                                background: linear-gradient(45deg, $cb-light 25%, #78bff8 50%, $cb-light 75%)
+                            img
+                                width: 100px
+                                height: auto
+                                margin-top:-70px
+                            p:nth-child(2)
+                                text-transform: uppercase
+                                font-weight: 600
+                                border-bottom: 1px solid white
+                            p:last-child
+                                font-size: 1rem
+                                font-weight: 300
+                                padding: 0 1rem
+                                line-height: normal
+                                
+                    .cad-e
+                        display: flex
+                        justify-content: center
+                        align-items: center
+                        img
+                            @include slowrotate
+                            width: 50px
+                            height: auto
+                            margin-right: 1rem
+                        span
+                            @include x-font
+                            font-size: 1.4rem
+                            font-weight: 300
+                            color: $cb-dark            
+            .modal-bg
+                min-height: 550px
+                height: auto
+                transition-delay: 0s
+                transition-duration: 0s
 
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+
+@media only screen and (min-width: 320px) and (max-width: 1080px)
     .howto-module
         .instructions
             section
                 .modal
+                    grid-template-rows: .5fr auto
                     section
-                        .details
-                            width: 60%
-                            margin-right: 1rem
-                        .copy
-                            font-size: 1.7rem
-                            &.earning
-                                font-size: 1.85rem
-
-//             grid-template-rows: 0.25fr 3.5fr 0.5fr
-//             section
-//                 h1
-//                     font-size: 3.5rem
-//                 .modal
-//                     grid-template-rows: 0fr 2fr 0.5fr
-//                     width: 92%
-//                     background-image: url(~static/bg-modal-left.svg), url(~static/bg-modal-right.svg)
-//                     background-position: top left
-//                     section
-//                         flex-flow: column
-//                         .details
-//                             img
-//                                 width: 100%
-//                                 height: 110%
-//                                 margin: -5% 0 0 0
-//                         .copy
-//                             width: 90%
-//                             min-height: 325px
-//                             font-size: 2rem
-//                             margin-top: 1rem
-//                             p
-//                                 margin-bottom: 1rem
-//                     footer
-//                         p
-//                             width: 96%
-//                             font-size: 2rem
-//                         button
-//                             height: 90px
-//                             max-width: 98%
-//                             font-size: 1.95rem
+                        .powerups
+                            display: flex
+                            justify-content: center
+                            flex-direction: column
+                            .power-choice
+                                flex-wrap: wrap
+                                flex-direction: row-reverse
+                                width: 90vw
+                                max-width: 500px
+                                padding-top: 0
+                                p:first-child
+                                    margin-left: 2vw
+                                img
+                                    margin-bottom: 0
 </style>

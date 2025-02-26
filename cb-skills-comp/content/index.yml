@@ -3,7 +3,7 @@ videos:
     - 983350773
 intro:
     title: CB Skills Challenge
-    subhead: Comcast Business hits the target with 99.99% reliability every time.
+    subhead: Comcast Business hits the target with reliability every time.
     copy: Accuracy, consistency and reliability drive success on the golf course as much as they do in business. Discover more about how Comcast Business delivers big while testing your skills on Sawgrass’ famous 17th hole.  
     copy2: The goal is to land your ball as close to the pin as possible. After three attempts you’ll keep your best score. Qualified leaderboard winners will receive an email notification with prize redemption details.
     button: Take Your Shot
@@ -18,17 +18,27 @@ golfIntro:
         club: Wedge
       - icon: driver.svg
         club: Driver
-howToGolf:
-    title: Welcome to The Esplanade des Invalides
-    copy: To shoot, click and pull back on arrow to ready your shot. Time your release to hit the moving target.
-    copy1: Hitting different parts of the target will earn you different points. Bullseyes are worth the most.
-    image1: howto-archery.svg
-    button2: I'm Ready
 form:
     title: "Who’s hitting the links?"
     endTitle: You're all set
     copy: Play to win! Qualified leaderboard winners will receive an email notification with prize redemption details.
     formResponse: "Great!  Let's get started."
+howToPowerUp:
+    logo: powerup-logo.svg
+    title: How To Play
+    subhead: Pick a Powerup
+    copy: In golf and business, you have to evaluate your situation and react to the unexpected. Before each shot, activate a CB Powerup. To keep you on your toes, you must pick without knowing the conditions you’ll face. Are you feeling lucky?
+    cadE: Hello again! Which powerup can I activate for your shot? 
+    buttons:
+      - icon: powerup-storm.png
+        title: Calm in the Storm
+        desc: High winds won’t affect your shot.
+      - icon: powerup-bird.png
+        title: Clear Sailing 
+        desc: Airborne obstacles aren't an issue.
+      - icon: powerup-focus.png
+        title: Locked In
+        desc: Distractions won’t affect you.
 questions:
     - id: 0
     - id: 1

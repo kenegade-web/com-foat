@@ -24,9 +24,13 @@ import gsap from 'gsap'
 export default {
     mounted() {
         gsap.set('.modal#intro', { x: "-100%" })
-        gsap.set('.modal-bg', { x: "-100%", duration: 0 })
-        gsap.to('.modal#intro', { duration: 1, x: 0, delay: .5, ease: 'power.inOut'})
-        gsap.to('.modal-bg', { duration: 3, x: 40,  delay: .24, ease: 'power.inOut'})
+        gsap.set('.modal-bg', { opacity: 0 })
+        const tl = gsap.timeline()
+            // tl.to('.intro-module', { x: 0, duration: 1, ease: 'sine' }, '0.5')
+            //   .to('.modal-bg', { x: 75, duration: 2, ease: 'power.inOut' }, '< 1')
+        tl.to('.modal#intro', { duration: 1, x: 0, delay: .5, ease: 'power.inOut' })
+        tl.set('.modal-bg', { opacity: 1 })
+        tl.to('.modal-bg', { duration: 2.5, x: 75,  ease: 'power.inOut'})
 
     },
     computed: {

@@ -132,26 +132,36 @@ body, html
         background: $cb-white
         border-color: darken($cb-red, 5%)
         color: $cb-red
-// button
+
+@keyframes rotatelogo
+    from
+        transform: rotateZ(0deg) 
+    to
+        transform: rotateZ(360deg)    
+
+@mixin slowrotate
+    animation: rotatelogo 17s 1 
+    -moz-animation: rotatelogo 17s 1 
+    -webkit-animation: rotatelogo 17s 1 
+    -o-animation: rotatelogo 17s 1 
+    animation-iteration-count: infinite
+    animation-timing-function: linear    
+    
+    // button
 button
+    max-width: 250px
     width: 100%
-    max-width: 40%
-    height: 70px
-    background: $cb-white
-    margin: 0.15rem
-    padding: 0.85rem 0.25rem 0.65rem 0.25rem
-    border: 3px solid lighten($cb-primary, 2.5%)
-    // border-radius: 8px
-    @include x-font
-    font-size: 1.3rem
-    letter-spacing: 1px
-    line-height: 1.1
+    height: auto
+    padding: .7rem
+    border: 2px solid $cb-light
+    border-radius: 7px
+    background: $cb-light
+    font-size: 1.25rem
+    color: $cb-white
     text-transform: uppercase
-    color: $cb-light
-    transition: border 0.25s ease, background 0.25s ease
-    appearance: none
-    -webkit-tap-highlight-color: transparent
-    cursor: pointer
+    &:hover
+        background: $cb-white
+        color: $cb-light
     &.club-choice
         display: inline-flex
         flex-direction: column
@@ -322,18 +332,19 @@ strong
                 display: block
     footer
         @include flex-center
-        button
-            max-width: 250px
-            height: auto
-            padding: 1.1rem 0.25rem 0.85rem 0.25rem
-            font-size: 1rem
-            border-radius: 7px
-            background: $cb-light
-            color: $cb-white
-            border: 2px solid $cb-light
-            &:hover
-                background: $cb-white
-                color: $cb-light
+        // button
+        //     max-width: 250px
+        //     height: auto
+        //     padding: 1.1rem 0.25rem 0.85rem 0.25rem
+        //     font-size: 1rem
+        //     border-radius: 7px
+        //     background: $cb-light
+        //     color: $cb-white
+        //     border: 2px solid $cb-light
+        //     &:hover
+        //         background: $cb-white
+        //         color: $cb-light
+
 .modal-bg
     background: $cb-green
     position: absolute

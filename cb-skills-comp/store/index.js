@@ -68,7 +68,7 @@ export const state = () => ({
 export const getters = {
     introData: state => state.data.intro,
     introGolfData: state => state.data.golfIntro,
-    howtoGolfData: state => state.data.howToGolf,
+    powerUpData: state => state.data.howToPowerUp,
     formData: state => state.data.form,
     leaderboardData: state => state.leaderboard,
     resultData: state => state.data.results,
@@ -104,9 +104,6 @@ export const mutations = {
                         state.showCadE = false
                         break
                     case 'intro':
-                        state.gamePart = 'trivia'
-                        break
-                    case 'trivia':
                         state.gamePart = 'howto'
                         break
                     case 'howto':
@@ -318,7 +315,9 @@ export const mutations = {
 
     handleFormResponse(state, val) {
         val === 'success' ?
-            state.formResponse = state.data.form.formResponse :
+            (state.formResponse = state.data.form.formResponse, setTimeout(() => {
+                this.commit('handleView')
+            }, 2000)) :
             state.formResponse = 'Something went wrong.<br>Please try again.'
     },
 
@@ -375,9 +374,21 @@ export const actions = {
     //             commit('setLeaderboard', res.data)
     //         }).catch(err => console.log(err))
     // },
-    postUserData({ commit }) {
-        commit('handleFormResponse', 'success')
+    postUserData({ commit, state}) {
+        this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
+            .then((response) => {
+                this.$axios.post(state.axiosLink + '/cb-skills', state.entry)
+                    .then(res => {
+                        commit('handleFormResponse', 'success')
+                        commit('setLeaderboard', res.data)
+                    }).catch(err => {
+                        console.log(err)
+                        commit('handleFormResponse', 'fail')
+                    })
+                commit('handleFormResponse', 'success')
+            })
     },
+
     goToLeaderboard({ commit }) {
         window.location.href = './leaderboard'
     },
