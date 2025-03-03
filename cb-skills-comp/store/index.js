@@ -61,8 +61,16 @@ export const state = () => ({
         distance_raw: 1000000,
         marketing: '1'
     },
-    axiosLink: 'https://game-api.xcentercentral.com'
     // axiosLink: 'http://localhost:3000/'
+    axiosLink: 'https://game-api.xcentercentral.com',
+    // x_x
+    golfPower: 0,
+    golfDirection: 0,
+    golfWind: 0,
+    golfVideo: false,
+    playVideo: false,
+    buffered: false,
+    watched: false,
 })
 
 export const getters = {
@@ -80,7 +88,10 @@ export const mutations = {
         switch (state.view) {
             case 'intro':
                     state.animate = 'intro',
-                    state.view = 'form'
+                    state.view = 'golf'
+                    setTimeout(() => {
+                        this.commit('showCadE', true) 
+                    }, 5000);
                 break
             case 'form':
                 state.view = 'golf'
@@ -158,6 +169,29 @@ export const mutations = {
                 break
         }
     },
+    // x_x
+    setPower(state, val) {
+        state.golfPower = val
+    },
+    setDirection(state, val) {
+        state.golfDirection = val
+    },
+    setWind(state, val) {
+        state.golfWind = val
+    },
+    setVideo(state, val) {
+        state.golfVideo = val
+    },
+    handleVideo(state) {
+        state.video = state.video + 1
+    },
+    handleBuffered(state, val) {
+        state.buffered = val
+    },
+    handlePlayVideo(state, val) {
+        state.playVideo = val
+    },
+    // 
     transitionSceneIn(state) {
         state.animate = 'transitionCoverIn'
         console.log('transitionSceneIn:', state.animate)
@@ -178,18 +212,6 @@ export const mutations = {
 
     handleDev(state) {
         state.view = 'form'
-    },
-
-    handleVideo(state) {
-        state.video = state.video + 1
-    },
-
-    handlePlayVideo(state) {
-        state.playVideo = true
-    },
-
-    handleBuffered(state, val) {
-        state.buffered = val
     },
 
     nextQuestion(state) {

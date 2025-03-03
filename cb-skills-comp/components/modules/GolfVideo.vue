@@ -1,0 +1,115 @@
+<template lang="pug">
+.golfVideo-module
+    button(@click='handleNext') next
+    .video(:class='`v${videoId}`' :key='videoId')
+    .bg(class='q1')
+</template>
+
+<script>
+import { mapState, mapGetters } from 'vuex'
+import Player from '@vimeo/player'
+export default {
+	computed: { ...mapGetters({ videoId: 'videoId' }), ...mapState(['view', 'playVideo', 'question', 'video', 'watched']) },
+	mounted() {
+		this.setVideo()
+	},
+	watch: {
+		playVideo(val) {
+			if (val) {
+				this.$nextTick(() => {
+					this.setVideo(this.videoId)
+				})
+			}
+		},
+		watched(val) {
+			if (val === false) {
+				this.$nextTick(() => {
+					this.$store.commit('handleVideo')
+				})
+			}
+		},
+	},
+	methods: {
+		setVideo(val) {
+			const options = {
+				id: val ?? 918708628,
+				autoplay: false,
+				loop: false,
+				width: 'auto',
+				background: 1,
+				muted: 0,
+			}
+			const bg = document.querySelector(`.video.v${this.videoId}`)
+			const player = new Player(bg, options)
+			player.setCurrentTime(0)
+			player.setPlaybackRate('2')
+			player.getVideoId().then((id) => console.log(`player: ${id}`))
+			player.play()
+
+			if (val) {
+				console.log('in', val)
+				player.on('bufferend', () => {
+					this.$store.commit('handleBuffered', true)
+				})
+				player.on('timeupdate', (vid) => {
+					if (vid.percent >= 0.97) {
+						player.pause()
+						this.$store.commit('handleWatched', true)
+						setTimeout(() => {
+							this.$store.commit('setFreeze', false)
+						}, 1500)
+					}
+				})
+			}
+		},
+		handleNext() {
+			setTimeout(() => {
+				this.$store.commit('setAnimate', 'golfVideo')
+				setTimeout(() => this.$store.commit('setVideo', false), 1000)
+			}, 1000)
+		},
+	},
+}
+</script>
+
+<style lang="sass" scoped>
+.golfVideo-module
+    @include flex-center-absolute
+    .video
+        position: absolute
+        width: 100%
+        top: 0
+        bottom: 0
+        z-index: 2
+        container-type: inline-size
+    .bg
+        @include flex-center-absolute
+        background-size: cover
+        z-index: 1
+        &.q1
+            background-image: url(~static/golf-bg-1.jpg)
+    button
+        z-index: 20
+
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+    .golfVideo-module
+        .video
+            top: 140px
+            bottom: 0px
+        .bg.q0
+            background-position: bottom
+            background-size: 450%
+</style>
+<style lang="sass">
+.golfVideo-module
+    .video
+        iframe
+            width: 100cqw !important
+            height: 56.25cqw !important
+            min-height: 100cqh
+            min-width: 177.77cqh
+            position: absolute !important
+            top: 50% !important
+            left: 50% !important
+            transform: translate(-50%, -50%)
+</style>

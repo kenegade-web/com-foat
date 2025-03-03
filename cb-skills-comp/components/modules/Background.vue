@@ -11,37 +11,32 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'introData' }), ...mapState(['view', 'gamePart'])},
-    data() {
-        return {
-            player: Object,
-        }
-    },
-    mounted() {
-        this.preloadImages(['football-stadium.jpg', 'football-field.svg', 'archery-field-alt.jpg', 'archery-bg.svg', 'basketball-bg.png'])
-    },
-    methods: {
-        preloadImages(val) {
-            let dir =
-                process.env.NODE_ENV === 'production'
-                    ? '/quest-for-gold/game/'
-                    : '/'
-            let imgs = []
-            val.forEach((img) => (imgs = [...imgs, `${dir}${img}`]))
-            imgs.forEach((path) => (new Image().src = path))
-        },
-    },
+	computed: { ...mapGetters({ data: 'introData' }), ...mapState(['view', 'gamePart']) },
+	data() {
+		return {
+			player: Object,
+		}
+	},
+	mounted() {
+		this.preloadImages(['football-stadium.jpg', 'football-field.svg', 'archery-field-alt.jpg', 'archery-bg.svg', 'basketball-bg.png'])
+	},
+	methods: {
+		preloadImages(val) {
+			let dir = process.env.NODE_ENV === 'production' ? '/quest-for-gold/game/' : '/'
+			let imgs = []
+			val.forEach((img) => (imgs = [...imgs, `${dir}${img}`]))
+			imgs.forEach((path) => (new Image().src = path))
+		},
+	},
 }
 </script>
 
 <style lang="sass" scoped>
 .background-module
     position: absolute
-    width: 101%
-    height: 101%
+    width: 100%
+    height: 100%
     z-index: 0
-    left: -0.5%
-    top: -0.5%
     & > *
         position: absolute
         width: 100%

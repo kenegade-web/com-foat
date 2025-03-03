@@ -7,7 +7,7 @@ gsap.registerPlugin(Draggable, InertiaPlugin, drawSVG, Flip)
 import { mapState } from 'vuex'
 
 export const animations = {
-    computed: { ...mapState(['targets', 'throws', 'firstTime', 'rows', 'gameStop', 'transitionPoint']) },
+    computed: { ...mapState(['targets', 'throws', 'firstTime', 'rows', 'gameStop', 'transitionPoint', 'golfVideo']) },
     mounted() {
         this.setIntro()
         window.gsap = gsap
@@ -33,7 +33,22 @@ export const animations = {
         hideCadE() {
             gsap.to('.vertical-modal', { duration: .5, opacity: 0, delay: .5 })
             gsap.to('.vertical-modal>.modal', { duration: .5, y: "+50%", scale: 0,  ease: 'back.in', onComplete: () => this.$store.commit('handleView')  })
+            gsap.to('.vertical-modal', { duration: 0, bottom: '-100%'}) // fix pointer event
         },
+
+        // x_x
+        playGolfVideo() {
+            if(this.golfVideo) {
+                gsap.set('.golfVideo-module', {opacity: 0})
+                gsap.to('.golfVideo-module', {opacity: 1, delay: 1, duration: 2})
+            } else {
+                gsap.set('.golfVideo-module', {opacity: 1})
+                gsap.to('.golfVideo-module', {opacity: 0, delay: 1, duration: 2})
+            }
+
+        },
+        //
+
         playVideo() {
             gsap.set('.video', { opacity: 0 })
             gsap.to('#formModal', { opacity: 0, duration: 1.5, ease: 'sine' })
@@ -60,7 +75,6 @@ export const animations = {
                 .to('.ren-logo', { opacity: 0, ease: 'sine' }, '< +1')
                 .add(() => this.$store.commit('playVideo'))
         },
-
         playView() {
             let exists = document.querySelector('.modal')
             exists && gsap.to('.modal', { opacity: 1, y: 0, duration: 0.5, ease: 'sine' })
@@ -95,12 +109,10 @@ export const animations = {
             tl.to('.modal header, .modal section, .modal footer', { opacity: 1, duration: 0.5 })
                 .to('.modal', { opacity: 1, y: 0, duration: 0.5, ease: 'sine' }, '<')
         },
-
         fixLeaderboard() {
             const tl = gsap.timeline()
             tl.to('.modal', { opacity: 1, y: '10%', duration: 0.5 })
         },
-
         playTitle() {
             const title = 'section h1'
             gsap.set(title, { opacity: 0 })
@@ -113,7 +125,6 @@ export const animations = {
             tl.to('.ren-logo', { opacity: 1, duration: 1, ease: 'sine' }, '0.5')
                 .to('.fb-logo', { y: 0, scaleX: 1, opacity: 1, duration: 1, ease: 'elastic.inOut' }, '< + 2')
         },
-
         playBgIn() {
             gsap.set('.bg-game', { opacity: 1 })
             gsap.set('.aim-module', { opacity: 0 })
@@ -122,27 +133,23 @@ export const animations = {
             tl.to('.bg-main', { opacity: 0, delay: 0.25, duration: 0.25, ease: 'sine' })
                 .to('.aim-module', { opacity: 1, duration: 0.25, ease: 'sine' }, '<')
         },
-
         playBgOut() {
             const tl = gsap.timeline()
             tl.to('.game-module, .aim-module', { opacity: 0, duration: 0.25, ease: 'sine' })
                 .to('.bg-main', { opacity: 1, duration: 0.25, ease: 'sine' }, '<')
                 .to('.bg-game', { opacity: 1 })
         },
-
         playSummary() {
             const tl = gsap.timeline()
             tl.to('.arena-area, .target-area, .aim-module', { opacity: 0, duration: 0.25, ease: 'sine', pointerEvents: 'none' })
                 .to('.summary', { opacity: 1, y: '40%', scale: 1, duration: 0.5, ease: 'sine' })
         },
-
         playHalftime() {
             const tl = gsap.timeline()
             tl.to('.game-module, .aim-module', { opacity: 0, duration: 0.25, ease: 'sine' })
                 .to('.bg-main', { opacity: 1, duration: 0.25, ease: 'sine' }, '<')
                 .to('.bg-game', { opacity: 1 })
         },
-
         playOutro() {
             const tl = gsap.timeline()
             tl.to('.game-module, .aim-module', { opacity: 0, duration: 0.25, ease: 'sine' })
