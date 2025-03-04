@@ -25,19 +25,19 @@ form:
     formResponse: "Great!  Let's get started."
 howToPowerUp:
     logo: powerup-logo.svg
-    title: How To Play
+    title: HOW TO PLAY
     copy: In golf and business, you have to evaluate your situation and react to the unexpected. Before each shot, activate a CB Powerup. To keep you on your toes, you must pick without knowing the conditions you’ll face. Are you feeling lucky?
     cadE: Hello again! Which powerup can I activate for your shot? 
     buttons:
-      - icon: pullback.svg
+      - icon: wind-meter.svg
         title: Check the Wind 
-        desc: Steady winds will push the ball.
-      - icon: pullback.svg
-        title: Pull Back for Power
-        desc: The more you pull, the harder the swing.
-      - icon: pullback.svg
-        title: Aim for the Pin
-        desc: The closer you get, the better your score.
+        desc: Steady winds will move the ball.
+      - icon: aim-finger.svg
+        title: Aim at the Ball
+        desc: Drag left and right aim at ball.
+      - icon: power-finger.svg
+        title: Power Up
+        desc: Drag arrow back and forth to set power.
 questions:
     - id: 0
     - id: 1
