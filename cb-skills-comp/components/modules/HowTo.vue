@@ -5,21 +5,15 @@
         section
             .modal#howto
                 header
-                    //- h1(v-html='powerUpData.title')
+                    h1.my-4(v-html='powerUpData.title')
                 section
-                    .details.mb-8
-                        img.w-full(:src='powerUpData.logo')
                     .howtos.w-full
-                        .instruction.primary(:class="{'disabled': !cadE}" @click='handleView' v-for="(button, index) in powerUpData.buttons" :key="index")
+                        .instruction(:class="{'disabled': !cadE}" @click='handleView' v-for="(button, index) in powerUpData.buttons" :key="index")
                             img(:src="`/howto/${button.icon}`")
-                            p.pt-3.pb-1.mb-2 {{ button.title }}
+                            p.mb-2 {{ button.title }}
                             p {{ button.desc }}
-                    .copy(v-if='!this.cadE')
-                        p.text-left.py-3(v-html='powerUpData.copy')
-                        button.mt-8(@click='showCadE') Got It
-                    .cad-e.mt-3.flex(v-else)
-                        img(src='~/static/cad-e-dark.svg')
-                        span(v-html='powerUpData.cadE')
+                        //- p.text-left.py-3(v-html='powerUpData.copy')
+                    button(@click='handleView') Got It
             .modal-bg(:style="this.modalSize")
 </template>
 
@@ -104,7 +98,15 @@ export default {
                 margin-bottom: 20px
 
             .modal
-                grid-template-rows: .5fr auto
+                grid-template-rows: .25fr auto
+                header
+                    h1
+                        @include x-font
+                        font-size: 2.85rem
+                        font-weight: 500
+                        line-height: 1.15
+                        text-align: center
+                        // margin-bottom: 20px
                 section
                     width: 100%
                     @include flex-center
@@ -118,28 +120,30 @@ export default {
                     .howtos
                         display: flex
                         justify-content: center
+                        max-width: 900px
                         .instruction
-                            @include flex-center
+                            display: flex
                             flex-direction: column
+                            justify-content: flex-start
                             width: 20vw
-                            max-width: 300px
+                            max-width: 250px
                             height: auto
                             margin: 1rem auto
-                            background: $cb-primary
-                            border: 3px solid #1a4ebc
+                            // background: $cb-primary
+                            // border: 3px solid #1a4ebc
                             border-radius: 10px
                             padding: 0.7rem
                             @include x-font
-                            color: $cb-white
+                            color: $cb-primary
                             font-size: 1.25rem
                             text-transform: none
                             transition: all 0.5s
                             // &:hover
                             //     background: linear-gradient(45deg, $cb-light 25%, #78bff8 50%, $cb-light 75%)
                             img
-                                width: 150px
+                                width: 250px
                                 height: auto
-                                margin-top:-70px
+                                // margin-top:-70px
                             p:nth-child(2)
                                 text-transform: uppercase
                                 font-weight: 600
