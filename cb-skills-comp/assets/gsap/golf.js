@@ -47,7 +47,7 @@ export const golfGame = {
             this.$store.commit('setWind', Math.floor(Math.random() * 3))
             currentWind = this.golfWind
             // dev
-            gsap.set('#ball-paths path', {stroke: 'yellow',  strokeDasharray: '2 4'})
+            // gsap.set('#ball-paths path', {stroke: 'yellow',  strokeDasharray: '2 4'})
 
             // FLAG WAVE
             const flagPathLeft = document.querySelector('.flag-wave2')
@@ -194,9 +194,9 @@ export const golfGame = {
                 
                 // additional animations
                 const scale = gsap.utils.mapRange(initY, winHeight, 0, 100, clientY)
-                currentPower = scale
+                currentPower = scale < 0 ? 0 : scale > 100 ? 100 : scale
                 currentDirection = adjustedProgress * 100
-                this.$store.commit('setPower', scale.toFixed(2))
+                this.$store.commit('setPower', currentPower.toFixed(2))
                 this.$store.commit('setDirection', currentDirection.toFixed(2))
                 if (scale >= 0 && scale <= 100) {
                     // strength color
@@ -226,16 +226,24 @@ export const golfGame = {
                 const getPath = () => {
                     // basic hits
                     switch (true) {
-                        case (currentDirection <= 25):
-                            return currentWind === 0 ? "R2" : currentWind === 1 ? "R2L" : "R2L"
-                        case (currentDirection > 25 && currentDirection <= 40):
-                            return currentWind === 0 ? "R1" : currentWind === 1 ? "R1R" : "R1L"
-                        case (currentDirection > 40 && currentDirection <= 60):
-                            return currentWind === 0 ? "CC" : currentWind === 1 ? "CR" : "CL"
-                        case (currentDirection > 60 && currentDirection <= 75):
-                            return currentWind === 0 ? "L2" : currentWind === 1 ? "L2R" : "L2R"
-                        case (currentDirection > 75):
-                            return currentWind === 0 ? "L1" : currentWind === 1 ? "L1R" : "L1L"
+                        case (currentDirection <= 20):
+                            return 'R4'
+                        case (currentDirection > 20 && currentDirection <= 30):
+                            return 'R3'
+                        case (currentDirection > 30 && currentDirection <= 40):
+                            return 'R2'
+                        case (currentDirection > 40 && currentDirection <= 45):
+                            return 'R1'
+                        case (currentDirection > 45 && currentDirection <= 55):
+                            return 'CC'
+                        case (currentDirection > 55 && currentDirection <= 60):
+                            return 'L1'
+                        case (currentDirection > 60 && currentDirection <= 65):
+                            return 'L2'
+                        case (currentDirection > 70 && currentDirection <= 80):
+                            return 'L3'
+                        case (currentDirection >= 80):
+                            return 'L4'
                         default:
                             return "CC"
                     }
@@ -265,7 +273,7 @@ export const golfGame = {
                 if (pathElement) {
                     tlHit
                     .to(ball, {
-                        duration: 0.75, 
+                        duration: currentPower < 35 ? 1 : currentPower < 65 ? 0.75 : currentPower < 100 ? 0.5 : 0.75, 
                         delay: 0.25,
                         ease: 'circ.out',
                         scale: 0.5,
