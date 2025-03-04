@@ -6,9 +6,9 @@
     section
         Intro(v-if='view === "intro"')
         Form(v-if='view === "form"')
-        ModulesVideo(v-if='view === "feature-video"')
-        Golf(v-if='gamePart !== "action" && view === "golf"')
+        //- ModulesVideo(v-if='view === "feature-video"')
         HowTo(v-if='view === "howto"')
+        Golf(v-if='gamePart !== "action" && view === "golf"')
         Outro(v-if='view === "outro"')
     footer
         ModulesAim(v-if='gamePart === "action" && view === "golf" && !golfVideo')

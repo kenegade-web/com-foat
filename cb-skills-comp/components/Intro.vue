@@ -82,11 +82,13 @@ export default {
             h1
                 @include x-font
                 font-size: 1.8rem
-                // font-weight: 500
+                font-weight: 500
                 color: $cb-primary
                 line-height: 1.15
                 margin:  1rem 0
                 opacity: 1 //
+            span
+                color: $cb-black
             
         footer
             .cb-kn-logo

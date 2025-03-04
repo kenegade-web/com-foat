@@ -18,7 +18,7 @@ export default {
 		}
 	},
 	mounted() {
-		this.preloadImages(['football-stadium.jpg', 'football-field.svg', 'archery-field-alt.jpg', 'archery-bg.svg', 'basketball-bg.png'])
+		// this.preloadImages(['football-stadium.jpg', 'football-field.svg', 'archery-field-alt.jpg', 'archery-bg.svg', 'basketball-bg.png'])
 	},
 	methods: {
 		preloadImages(val) {

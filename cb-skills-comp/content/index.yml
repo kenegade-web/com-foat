@@ -25,7 +25,7 @@ form:
     formResponse: "Great!  Let's get started."
 howToPowerUp:
     logo: powerup-logo.svg
-    title: HOW TO PLAY
+    title: How To Play
     copy: In golf and business, you have to evaluate your situation and react to the unexpected. Before each shot, activate a CB Powerup. To keep you on your toes, you must pick without knowing the conditions you’ll face. Are you feeling lucky?
     cadE: Hello again! Which powerup can I activate for your shot? 
     buttons:

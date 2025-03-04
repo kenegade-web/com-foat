@@ -68,9 +68,13 @@ export const state = () => ({
     golfDirection: 0,
     golfWind: [],
     golfVideo: false,
+    golfVideoId: '',
     golfShot: '',
     golfSwings: 0,
     golfBlock: 0,
+    golfResultString: '',
+    golfFinalResultRaw: 100000,
+    golfFinalResultString: '',
     playVideo: false,
     buffered: false,
     watched: false,
@@ -183,8 +187,15 @@ export const mutations = {
     setVideo(state, val) {
         state.golfVideo = val
     },
+    setVideoId(state, val) {
+        state.golfVideoId = val
+    },
     setBlock(state, val) {
         state.golfBlock = val
+    },
+    setResult(state, val) {
+        val[0] < state.golfFinalResultRaw ?? (state.golfFinalResultRaw = val[0], state.golfFinalResultString = val[1])
+        state.golfResultString = val[1]
     },
     updateGolf(state) {
         state.golfSwings < 3 && state.golfSwings++

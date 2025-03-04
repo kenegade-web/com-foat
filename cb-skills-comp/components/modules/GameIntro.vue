@@ -99,6 +99,8 @@ export default {
                     justify-content: space-around
                     align-items: center
                     min-height: 250px
+                    color: $cb-black
+                    
                 .clubs
                     display: flex
                     justify-content: center

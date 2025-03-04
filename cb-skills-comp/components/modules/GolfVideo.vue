@@ -1,8 +1,7 @@
 <template lang="pug">
 .golfVideo-module
     .dev
-        p video: {{getBlock()}}
-        button(@click='handleNext') next
+        button(@click='handleNext') NEXT
     .video(:class='`v${videoId}`' :key='videoId')
     .bg(class='q1')
 </template>
@@ -11,15 +10,15 @@
 import { mapState, mapGetters } from 'vuex'
 import Player from '@vimeo/player'
 export default {
-    computed: { ...mapGetters({ videoId: 'videoId' }), ...mapState(['view', 'playVideo', 'question', 'video', 'watched', 'golfShot', 'golfSwings', 'golfBlock']) },
+    computed: { ...mapGetters({ videoId: 'videoId' }), ...mapState(['view', 'playVideo', 'question', 'video', 'watched', 'golfShot', 'golfVideoId','golfSwings', 'golfBlock', 'golfResultString']) },
     mounted() {
-        this.setVideo()
+        this.setVideo(this.golfVideoId)
     },
     watch: {
         playVideo(val) {
             if (val) {
                 this.$nextTick(() => {
-                    this.setVideo(this.videoId)
+                    this.setVideo(golfVideoId)
                 })
             }
         },
@@ -44,7 +43,7 @@ export default {
             const bg = document.querySelector(`.video.v${this.videoId}`)
             const player = new Player(bg, options)
             player.setCurrentTime(0)
-            player.setPlaybackRate('2')
+            // player.setPlaybackRate('.25')
             player.getVideoId().then((id) => console.log(`player: ${id}`))
             player.play()
 
@@ -56,7 +55,7 @@ export default {
                 player.on('timeupdate', (vid) => {
                     if (vid.percent >= 0.97) {
                         player.pause()
-                        this.$store.commit('handleWatched', true)
+                        // this.$store.commit('handleWatched', true)
                         setTimeout(() => {
                             this.$store.commit('setFreeze', false)
                         }, 1500)
@@ -81,7 +80,7 @@ export default {
 .golfVideo-module
     @include flex-center-absolute
     .video
-        display: none
+        // display: none
         position: absolute
         width: 100%
         top: 0
@@ -104,6 +103,9 @@ export default {
         p
             font-size: 2rem
             text-transform: uppercase
+        button
+            position: relative
+            bottom: -45vh
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .golfVideo-module
         .video

@@ -129,7 +129,7 @@ export default {
                             border-radius: 10px
                             padding: 0.7rem
                             @include x-font
-                            color: $cb-primary
+                            color: $cb-black
                             font-size: 1.25rem
                             text-transform: none
                             transition: all 0.5s
@@ -140,7 +140,7 @@ export default {
                                 height: auto
                                 // margin-top:-70px
                             p:nth-child(2)
-                                text-transform: uppercase
+                                // text-transform: uppercase
                                 font-weight: 600
                                 border-bottom: 1px solid white
                             p:last-child

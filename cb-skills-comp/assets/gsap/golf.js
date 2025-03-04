@@ -35,6 +35,8 @@ export const golfGame = {
             let currentPower
             let currentDirection
             let currentWind
+            let adjustedDirection
+            let adjustedPower
 
             // SET / RESET
             gsap.set('.aim-module', { scale: 0.8 })
@@ -50,18 +52,19 @@ export const golfGame = {
             const getWind = () => {
                 const dir = ['N', 'E', 'S', 'W']
                 const randomDir = dir[Math.floor(Math.random() * dir.length)]
-                const randomVal = Math.floor(Math.random() * 10) + 1
+                const randomVal = Math.floor(Math.random() * 15) + 1
                 return [randomDir, randomVal]
+                // return ['S', 0]
             }
               
               // Example usage
               const [direction, strength] = getWind()
-              console.log(`Wind is blowing from the ${direction} with strength ${strength}`)
-
-            this.$store.commit('setWind', getWind())
-            currentWind = this.golfWind
-            const windDir = currentWind[0] === 'N' ? 270 : currentWind[0] === 'E' ? 360 : currentWind[0] === 'S' ? 90 : currentWind[0] === 'W' ? 180 : 0
-            gsap.to(windMeter, { transformOrigin: "50% 50%", rotate: windDir})
+              
+              this.$store.commit('setWind', getWind())
+              currentWind = this.golfWind
+              const windDir = currentWind[0] === 'N' ? 270 : currentWind[0] === 'E' ? 360 : currentWind[0] === 'S' ? 90 : currentWind[0] === 'W' ? 180 : 0
+              gsap.to(windMeter, { transformOrigin: "50% 50%", rotate: windDir})
+              console.log(`Wind is blowing to the ${this.golfWind[0]} with strength ${this.golfWind[1]}`)
             // dev
             // gsap.set('#ball-paths path', {stroke: 'yellow',  strokeDasharray: '2 4'})
 
@@ -186,6 +189,7 @@ export const golfGame = {
                         align: path,
                         autoRotate: true,
                         alignOrigin: [0.5, 0.8],
+                        // start: .5
                     },
                     immediateRender: true,
                     ease: "sine.inOut"
@@ -297,43 +301,77 @@ export const golfGame = {
                 window.removeEventListener("mouseup", handleEnd)
                 window.removeEventListener("touchend", handleEnd)
                 
-
+                const adjustForWindDirection = (direction) => {
+                    const wind = currentWind[1]
+                    switch (direction) {
+                        case 'E':
+                            return -(1.5*wind)
+                        case 'W':
+                            return 1.5*wind
+                        default:
+                            return 0
+                    }
+                }
+                const adjustForWindSpeed = (direction) => {
+                    const wind = currentWind[1]
+                    switch (direction) {
+                        case 'N':
+                            return 1.5*wind
+                        case 'S':
+                            return -(1.5*wind)
+                        default:
+                            return 0
+                    }
+                }
                 const getPath = () => {
+                    let adjustedDirection = currentDirection + adjustForWindDirection(this.golfWind[0])
+                    console.table(['currentDirection: ' + currentDirection, 'adjustedDirection: ' + adjustedDirection])
                     switch (true) {
-                        case (currentDirection <= 20):
+                        case (adjustedDirection <= 10):
+                            return 'R5'
+                        case (adjustedDirection > 10 && adjustedDirection <= 19):
                             return 'R4'
-                        case (currentDirection > 20 && currentDirection <= 30):
+                        case (adjustedDirection > 19 && adjustedDirection <= 28):
                             return 'R3'
-                        case (currentDirection > 30 && currentDirection <= 40):
+                        case (adjustedDirection > 28 && adjustedDirection <= 37):
                             return 'R2'
-                        case (currentDirection > 40 && currentDirection <= 45):
+                        case (adjustedDirection > 37 && adjustedDirection <= 46):
                             return 'R1'
-                        case (currentDirection > 45 && currentDirection <= 55):
+                        case (adjustedDirection > 46 && adjustedDirection <= 55):
                             return 'CC'
-                        case (currentDirection > 55 && currentDirection <= 60):
+                        case (adjustedDirection > 55 && adjustedDirection <= 64):
                             return 'L1'
-                        case (currentDirection > 60 && currentDirection <= 65):
+                        case (adjustedDirection > 64 && adjustedDirection <= 73):
                             return 'L2'
-                        case (currentDirection > 70 && currentDirection <= 80):
+                        case (adjustedDirection > 73 && adjustedDirection <= 82):
                             return 'L3'
-                        case (currentDirection >= 80):
+                        case (adjustedDirection > 82 && adjustedDirection <= 90):
                             return 'L4'
+                        case (adjustedDirection > 90):
+                            return 'L5'
                         default:
                             return "CC"
                     }
                 }
                 const getPower = () => {
+                    let adjustedPower = currentPower + adjustForWindSpeed(this.golfWind[0])
+                    
+                    console.table(['currentPower: ' + currentPower, 'adjustedPower: ' + adjustedPower])
                     switch (true) {
-                        case (currentPower <= 20):
+                        case (adjustedPower <= 10):
+                            return '6'
+                        case (adjustedPower > 10 && adjustedPower <= 26):
                             return '5'
-                        case (currentPower > 20 && currentPower <= 40):
+                        case (adjustedPower > 26 && adjustedPower <= 42):
                             return '4'
-                        case (currentPower > 40 && currentPower <= 60):
+                        case (adjustedPower > 42 && adjustedPower <= 58):
                             return '3'
-                        case (currentPower > 60 && currentPower <= 80):
+                        case (adjustedPower > 58 && adjustedPower <= 74):
                             return '2'
-                        case (currentPower >= 80):
+                        case (adjustedPower > 74 && adjustedPower <= 90):
                             return '1'
+                        case (adjustedPower >= 90):
+                            return '0'
                         default:
                             return "3"
                     }
@@ -341,15 +379,65 @@ export const golfGame = {
                 // claude recommended a lookup table . pretty cool
                 const filterShot = (input) => {
                     const lookup = {
-                      'L4-1': 'L4-1', 'L4-2': 'L4-1', 'L4-3': 'L4-1', 'L4-4': 'L4-2', 'L4-5': 'L4-2',
-                      'L3-1': 'L3-1', 'L3-2': 'L3-1', 'L3-5': 'L3-4',
-                      'R2-1': 'R2-1', 'R2-2': 'R2-1', 'R2-3': 'R2-2', 'R2-4': 'R2-2', 'R2-5': 'R2-3',
-                      'R3-1': 'R3-1', 'R3-2': 'R3-1', 'R3-5': 'R3-4',
-                      'R4-1': 'R4-1', 'R4-2': 'R4-1', 'R4-3': 'R4-1', 'R4-4': 'R4-2', 'R4-5': 'R4-2'
+                    //   'L4-1': 'L4-1', 'L4-2': 'L4-1', 'L4-3': 'L4-1', 'L4-4': 'L4-2', 'L4-5': 'L4-2',
+                    //   'L3-1': 'L3-1', 'L3-2': 'L3-1', 'L3-5': 'L3-4',
+                    //   'R2-1': 'R2-1', 'R2-2': 'R2-2', 'R2-3': 'R2-3', 'R2-4': 'R2-4', 'R2-5': 'R2-5',
+                    //   'R3-1': 'R3-1', 'R3-2': 'R3-2', 'R3-2': 'R3-2', 'R3-5': 'R3-4',
+                    //   'R4-0': 'R4-1', 'R4-2': 'R4-1', 'R4-3': 'R4-1', 'R4-4': 'R4-3', 'R4-5': 'R4-3'
+                      'L5-0': 'L5-1', 'L5-1': 'L5-1', 'L5-2': 'L5-1', 'L5-3': 'L5-1', 'L5-4': 'L5-1', 'L5-1': 'L5-1', 'L5-6': 'L5-1',
+                      'R5-0': 'R5-1', 'R5-1': 'R5-1', 'R5-2': 'R5-1', 'R5-3': 'R5-1', 'R5-4': 'R5-1', 'R5-1': 'R5-1', 'R5-6': 'R5-1',
                     }
-                    
                     return lookup[input] || input
                   }
+                const filterVideo = (input) => {
+                    const lookupVids = {
+                        'L5-1': '1062070165',
+                        'L4-0': 'leftFarWater','L4-1': '1062200933', 'L4-2': '1062200924', 'L4-3': '1062070165', 'L4-4': '1062070165', 'L4-5': '1062070165',
+                        'L3-0': 'leftfarWater', 'L3-1': '1062200686', 'L3-2': '1062200660', 'L3-3': '1062201132', 'L3-4': '1062201122', 'L3-5': '1062070191',
+                        'L2-0': 'leftfarWater', 'L2-1': '1062200755', 'L2-2': '1062200745', 'L2-3': '1062201132', 'L2-4': '1062200723','L2-5': '1062070191',
+                        'L1-0': 'centerfarWater', 'L1-1': '1062200839', 'L1-2': '1062200755', 'L1-3': '1062200804', 'L1-4': '1062200794','L1-5': '1062200775','L1-6': '1062070191',
+                        'CC-0': 'centerfarWater', 'CC-1': '1062200893', 'CC-2': '1062200878', 'CC-3': '1062200906', 'CC-4': '1062200866', 'CC-5': '1062200852', 'CC-6': '1062070191',
+                        'R1-0': 'centerfarWater', 'R1-1': '1062201099', 'R1-2': '1062201099', 'R1-3': '1062201091', 'R1-4': '1062201077','R1-5': '1062201063', 'R1-6': '1062070191',
+                        'R2-0': 'rightfarWater', 'R2-1': '1062201044', 'R2-2': '1062201037', 'R2-3': '1062201020', 'R2-4': '1062097407','R2-5': '1062070191', 'R2-6': '1062070191',
+                        'R3-0': 'rightfarWater', 'R3-1': '1062201006', 'R3-2': '1062200997', 'R3-3': '1062200983', 'R3-4': '1062200973','R3-5': '1062070138', 'R3-6': '1062070191',
+                        'R4-0': 'rightfarWater', 'R4-1': '1062200961', 'R4-2': '1062200946', 'R4-3': '1062070138', 'R4-4': '1062070138','R4-5': '1062070138', 'R4-6': '1062070191',
+                        'R5-1': '1062070138',
+                    }
+                    return lookupVids[input] || input
+                }
+                
+                
+                //GET SHOT RESULTS
+                //GREEN IS 950 Inches x 300 Inches
+                let islandWidth = 950
+                let islandHeight = 300
+                const getResult = (direction, power) => {
+                    console.table(['direction: ' + direction, 'power: ' + power])
+                    let resultX = direction < 50 ? ((50 - direction)/50)*(islandWidth/2) : ((direction - 50)/50)*(islandWidth/2)
+                    let resultY = power < 50 ? ((50 - power) / 50) * (islandHeight / 2) : ((power - 50) / 50) * (islandHeight / 2)
+                    let distance = Math.sqrt(Math.pow(resultX, 2) + Math.pow(resultY, 2))
+                    return ['resultX: ' + resultX, 'resultY: ' + resultY, 'distance: ' + distance]  
+                }
+
+                
+                const pathId = getPath()
+                const pathElement = document.querySelector(`#${pathId}`)
+                const powerId = getPower()
+                const getShot = `${pathId}-${powerId}`
+                const result = getResult(currentDirection, currentPower)
+                console.log('shot', getShot)
+                // Convert inches to feet and inches string
+                const inchesToFeetAndInches = (inches) => {
+                    const feet = Math.floor(inches / 12)
+                    const remainingInches = Math.round(inches % 12)
+                    return `${feet}'${remainingInches}"`
+                }
+                
+                // Get distance from result array and convert
+                const distance = result[2].split(': ')[1] 
+                const formattedDistance = inchesToFeetAndInches(distance)
+                this.$store.commit('setResult', [distance, formattedDistance])
+                console.table([...result, `formatted distance: ${formattedDistance}`])
 
                 const tlEnd = gsap.timeline()
                 tlEnd
@@ -364,12 +452,6 @@ export const golfGame = {
                     }
                 })
                 .set(target, {opacity:0}, '<')
-
-
-                const pathId = getPath()
-                const pathElement = document.querySelector(`#${pathId}`)
-                const powerId = getPower()
-                const getShot = `${pathId}-${powerId}`
 
                 const tlHit = gsap.timeline()
                 if (pathElement) {
@@ -398,9 +480,11 @@ export const golfGame = {
                 setTimeout(() => {
                     this.$store.commit('setAnimate', 'golfVideo')
                     this.$store.commit('updateGolf')
+                    this.$store.commit('setVideoId', filterVideo(filterShot(getShot)))
                     setTimeout(() => {
                         this.$store.commit('setVideo', true)
-                    }, 1000)
+                        
+                    }, 3000)
                 }, 1000)
                 
                 isDragging = false
