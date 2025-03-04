@@ -69,6 +69,8 @@ export const state = () => ({
     golfWind: [],
     golfVideo: false,
     golfShot: '',
+    golfSwings: 0,
+    golfBlock: 0,
     playVideo: false,
     buffered: false,
     watched: false,
@@ -180,6 +182,12 @@ export const mutations = {
     },
     setVideo(state, val) {
         state.golfVideo = val
+    },
+    setBlock(state, val) {
+        state.golfBlock = val
+    },
+    updateGolf(state) {
+        state.golfSwings < 4 && state.golfSwings++
     },
     handleVideo(state) {
         state.video = state.video + 1

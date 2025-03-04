@@ -3,13 +3,7 @@ include ../../assets/pug/index
 include ../../assets/pug/golf
 .game-module
     ModulesWindMeter
-    .dev
-        p power: 
-            small {{golfPower}}
-        p direction: 
-            small {{golfDirection}}
-        p wind: 
-            small {{`${golfWind[0]}${golfWind[1]}` }}
+    .dev power: {{golfPower}} direction: {{golfDirection}} wind: {{`${golfWind[0]}${golfWind[1]}` }} swings: {{golfSwings}} blocked: {{golfBlock}}
     .target-area(v-if='animate !== "reset"')
         +courseGolf
 </template>
@@ -27,7 +21,7 @@ export default {
         shotStatus(val) { },
     },
     computed: {
-        ...mapState(['animate', 'question', 'score', 'answer', 'summary', 'roundScore', 'golfPower', 'golfDirection', 'golfWind']),
+        ...mapState(['animate', 'question', 'score', 'answer', 'summary', 'roundScore', 'golfPower', 'golfDirection', 'golfWind', 'golfSwings', 'golfBlock']),
         title() { },
         scoreUpdate() { },
     },
@@ -132,7 +126,7 @@ export default {
                 color: $cb-white
                 max-width: 550px
     .dev
-        font-size: 1.3rem
+        font-size: 1rem
         position: absolute
         top: 0
         left: 10px

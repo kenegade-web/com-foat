@@ -1,7 +1,7 @@
 <template lang="pug">
 .golfVideo-module
     .dev
-        p video: {{golfShot}}
+        p video: {{getBlock()}}
         button(@click='handleNext') next
     .video(:class='`v${videoId}`' :key='videoId')
     .bg(class='q1')
@@ -11,7 +11,7 @@
 import { mapState, mapGetters } from 'vuex'
 import Player from '@vimeo/player'
 export default {
-    computed: { ...mapGetters({ videoId: 'videoId' }), ...mapState(['view', 'playVideo', 'question', 'video', 'watched', 'golfShot']) },
+    computed: { ...mapGetters({ videoId: 'videoId' }), ...mapState(['view', 'playVideo', 'question', 'video', 'watched', 'golfShot', 'golfSwings', 'golfBlock']) },
     mounted() {
         this.setVideo()
     },
@@ -69,6 +69,9 @@ export default {
                 this.$store.commit('setAnimate', 'golfVideo')
                 setTimeout(() => this.$store.commit('setVideo', false), 1000)
             }, 1000)
+        },
+        getBlock() {
+            return this.golfBlock === 2 && this.golfBlock === this.golfSwings ? 'Sand Trap' : this.golfBlock === 3 && this.golfBlock === this.golfSwings ? 'Water Hazard' : this.golfShot
         },
     },
 }

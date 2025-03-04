@@ -25,6 +25,9 @@ import { animations } from '../assets/gsap'
 export default {
 	mixins: [animations],
 	computed: { ...mapGetters({}), ...mapState(['view', 'current', 'animate', 'response', 'gamePart', 'freeze', 'showLeaderboard', 'golfVideo']) },
+	mounted() {
+		this.$store.commit('setBlock', Math.random() < 0.5 ? 2 : 3)
+	},
 	watch: {
 		animate(val) {
 			if (val === 'intro') {

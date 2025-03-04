@@ -9,7 +9,7 @@ gsap.registerPlugin(Draggable, InertiaPlugin, drawSVG, Flip, MotionPathPlugin, M
 import { mapState } from 'vuex'
 
 export const golfGame = {
-    computed: { ...mapState(['throws', 'gameStop', 'timeBonus', 'missedBasket', 'hoopPosition', 'golfWind']) },
+    computed: { ...mapState(['throws', 'gameStop', 'timeBonus', 'missedBasket', 'hoopPosition', 'golfWind', 'golfSwings', 'golfBlock']) },
     data() {
         return {
             firstTime: true,
@@ -338,7 +338,7 @@ export const golfGame = {
                             return "3"
                     }
                 }
-
+                // claude recommended a lookup table . pretty cool
                 const filterShot = (input) => {
                     const lookup = {
                       'L4-1': 'L4-1', 'L4-2': 'L4-1', 'L4-3': 'L4-1', 'L4-4': 'L4-2', 'L4-5': 'L4-2',
@@ -346,9 +346,9 @@ export const golfGame = {
                       'R2-1': 'R2-1', 'R2-2': 'R2-1', 'R2-3': 'R2-2', 'R2-4': 'R2-2', 'R2-5': 'R2-3',
                       'R3-1': 'R3-1', 'R3-2': 'R3-1', 'R3-5': 'R3-4',
                       'R4-1': 'R4-1', 'R4-2': 'R4-1', 'R4-3': 'R4-1', 'R4-4': 'R4-2', 'R4-5': 'R4-2'
-                    };
+                    }
                     
-                    return lookup[input] || input;
+                    return lookup[input] || input
                   }
 
                 const tlEnd = gsap.timeline()
@@ -392,26 +392,16 @@ export const golfGame = {
                     .to(meter, { opacity: 0, duration: 0.25}, '<')
                     .add(() => this.$store.commit('setShot', filterShot(getShot)))
                 } else {
-                    console.error(`Path with ID ${pathId} not found!`)
+                    console.error(`#${pathId} not found!`)
                 }
-
-                // reset
-                // setTimeout(() => {
-                //     // gsap.set(arrow, { clearProps: "all" })
-                //     gsap.set('.strength-color', { drawSVG: 0 })
-                //     gsap.set(target, { scale: 0.8 })
-                //     // gsap.set('#lower', { y: 0, width: '' })
-                //     // gsap.set(arrow, { x: initialX, y: initialY})
-                //     // tl.progress(0)
-                //     // tlEnd.progress(0)
-                //     // gsap.set('#lower', { y: 0, width: '' })
-                //     // gsap.set(arrow, { x: initialX, y: initialY, ease: 'none' })
-                // }, 1000)
-
+                
                 setTimeout(() => {
                     this.$store.commit('setAnimate', 'golfVideo')
-                    setTimeout(() => this.$store.commit('setVideo', true), 1000)
-                }, 1500)
+                    this.$store.commit('updateGolf')
+                    setTimeout(() => {
+                        this.$store.commit('setVideo', true)
+                    }, 1000)
+                }, 1000)
                 
                 isDragging = false
                 hasVisibleFeedback = false
@@ -420,10 +410,6 @@ export const golfGame = {
             // add events
             arrow.addEventListener("mousedown", handleStart, { passive: false })
             arrow.addEventListener("touchstart", handleStart, { passive: false })
-            
-            // // Preload timeline
-            // tl.progress(0.5).progress(0)
-
 
         }
     }
