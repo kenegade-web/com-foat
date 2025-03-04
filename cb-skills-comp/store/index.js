@@ -68,6 +68,7 @@ export const state = () => ({
     golfDirection: 0,
     golfWind: 0,
     golfVideo: false,
+    golfShot: '',
     playVideo: false,
     buffered: false,
     watched: false,
@@ -163,6 +164,7 @@ export const mutations = {
                 break
         }
     },
+
     // x_x
     setPower(state, val) {
         state.golfPower = val
@@ -172,6 +174,9 @@ export const mutations = {
     },
     setWind(state, val) {
         state.golfWind = val
+    },
+    setShot(state, val) {
+        state.golfShot = val
     },
     setVideo(state, val) {
         state.golfVideo = val
@@ -186,6 +191,7 @@ export const mutations = {
         state.playVideo = val
     },
     // 
+
     transitionSceneIn(state) {
         state.animate = 'transitionCoverIn'
         console.log('transitionSceneIn:', state.animate)

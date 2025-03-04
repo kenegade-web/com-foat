@@ -224,7 +224,6 @@ export const golfGame = {
                 
 
                 const getPath = () => {
-                    // basic hits
                     switch (true) {
                         case (currentDirection <= 20):
                             return 'R4'
@@ -247,8 +246,35 @@ export const golfGame = {
                         default:
                             return "CC"
                     }
-
                 }
+                const getPower = () => {
+                    switch (true) {
+                        case (currentPower <= 20):
+                            return '5'
+                        case (currentPower > 20 && currentPower <= 40):
+                            return '4'
+                        case (currentPower > 40 && currentPower <= 60):
+                            return '3'
+                        case (currentPower > 60 && currentPower <= 80):
+                            return '2'
+                        case (currentPower >= 80):
+                            return '1'
+                        default:
+                            return "3"
+                    }
+                }
+
+                const filterShot = (input) => {
+                    const lookup = {
+                      'L4-1': 'L4-1', 'L4-2': 'L4-1', 'L4-3': 'L4-1', 'L4-4': 'L4-2', 'L4-5': 'L4-2',
+                      'L3-1': 'L3-1', 'L3-2': 'L3-1', 'L3-5': 'L3-4',
+                      'R2-1': 'R2-1', 'R2-2': 'R2-1', 'R2-3': 'R2-2', 'R2-4': 'R2-2', 'R2-5': 'R2-3',
+                      'R3-1': 'R3-1', 'R3-2': 'R3-1', 'R3-5': 'R3-4',
+                      'R4-1': 'R4-1', 'R4-2': 'R4-1', 'R4-3': 'R4-1', 'R4-4': 'R4-2', 'R4-5': 'R4-2'
+                    };
+                    
+                    return lookup[input] || input;
+                  }
 
                 const tlEnd = gsap.timeline()
                 tlEnd
@@ -267,7 +293,8 @@ export const golfGame = {
 
                 const pathId = getPath()
                 const pathElement = document.querySelector(`#${pathId}`)
-                console.log(`id:${pathId} exists:${Boolean(pathElement)} direction:${currentDirection.toFixed()} power:${currentPower.toFixed()} wind:tbd `)
+                const powerId = getPower()
+                const getShot = `${pathId}-${powerId}`
 
                 const tlHit = gsap.timeline()
                 if (pathElement) {
@@ -276,7 +303,7 @@ export const golfGame = {
                         duration: currentPower < 35 ? 1 : currentPower < 65 ? 0.75 : currentPower < 100 ? 0.5 : 0.75, 
                         delay: 0.25,
                         ease: 'circ.out',
-                        scale: 0.5,
+                        scale: currentPower < 35 ? 0.7 : currentPower < 65 ? 0.6 : currentPower < 100 ? 0.5 : 0.5,
                         motionPath: {
                             path: `#${pathId}`,
                             align: `#${pathId}`,
@@ -287,6 +314,7 @@ export const golfGame = {
                     })
                     .to(ball, { opacity: 0, duration: 0.25}, '< +0.2')
                     .to(arrow, { opacity: 0, duration: 0.25}, '<')
+                    .add(() => this.$store.commit('setShot', filterShot(getShot)))
                 } else {
                     console.error(`Path with ID ${pathId} not found!`)
                 }
