@@ -33,6 +33,7 @@ export default {
         display: flex
         flex-flow: column
         justify-content: center
+        align-items: center
         margin-bottom: -1.5rem
         color: white
         z-index: 1000
