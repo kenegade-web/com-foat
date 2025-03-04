@@ -9,7 +9,7 @@ include ../../assets/pug/golf
         p direction: 
             small {{golfDirection}}
         p wind: 
-            small {{golfWind === 0 ? 'no wind' : golfWind === 1 ? 'west' : 'east'}}
+            small {{`${golfWind[0]}${golfWind[1]}` }}
     .target-area(v-if='animate !== "reset"')
         +courseGolf
 </template>
@@ -18,24 +18,24 @@ include ../../assets/pug/golf
 import { mapState } from 'vuex'
 import { golfGame } from '../../assets/gsap/golf'
 export default {
-	mixins: [golfGame],
-	mounted() {
-		this.$store.commit('setAnimate', 'bgIn')
-		this.setGolf() // start golf
-	},
-	watch: {
-		shotStatus(val) {},
-	},
-	computed: {
-		...mapState(['animate', 'question', 'score', 'answer', 'summary', 'roundScore', 'golfPower', 'golfDirection', 'golfWind']),
-		title() {},
-		scoreUpdate() {},
-	},
-	methods: {
-		handleView(val) {
-			this.$store.commit('handleView')
-		},
-	},
+    mixins: [golfGame],
+    mounted() {
+        this.$store.commit('setAnimate', 'bgIn')
+        this.setGolf() // start golf
+    },
+    watch: {
+        shotStatus(val) { },
+    },
+    computed: {
+        ...mapState(['animate', 'question', 'score', 'answer', 'summary', 'roundScore', 'golfPower', 'golfDirection', 'golfWind']),
+        title() { },
+        scoreUpdate() { },
+    },
+    methods: {
+        handleView(val) {
+            this.$store.commit('handleView')
+        },
+    },
 }
 </script>
 
@@ -140,5 +140,4 @@ export default {
         img
             width: 50px
             height: 50px
-
 </style>

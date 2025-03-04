@@ -2,7 +2,9 @@
 .wind-meter(v-if ="!summary")
     include ../../assets/pug/wind
     template
-        .wind-number(v-html='golfWind')
+        .wind-number
+            p {{golfWind[1]}}
+            small mph
         +windMeter
 
 </template>
@@ -28,13 +30,20 @@ export default {
     .wind-number
         @include x-font-bold
         position: absolute
-        font-size: 3rem
+        display: flex
+        flex-flow: column
+        justify-content: center
+        margin-bottom: -1.5rem
         color: white
         z-index: 1000
+        p
+            font-size: 3rem
+            line-height: 1.5rem
+        small
+            font-size: 1rem
         // transform: rotate(90deg)
     svg
         width: 100%
         height: 100%
         transform: rotate(90deg)
-    
 </style>

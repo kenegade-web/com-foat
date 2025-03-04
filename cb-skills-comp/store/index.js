@@ -66,7 +66,7 @@ export const state = () => ({
     // x_x
     golfPower: 0,
     golfDirection: 0,
-    golfWind: 0,
+    golfWind: [],
     golfVideo: false,
     golfShot: '',
     playVideo: false,

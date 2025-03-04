@@ -21,86 +21,161 @@ export const golfGame = {
             let arrow = document.querySelector("#golf-arrow")
             let path = document.querySelector(".newbounds")
             let ball = document.querySelector("#golf-ball")
-            let meter = document.querySelector("#lower")
+            let meter = document.querySelector(".strength")
+            let lower = document.querySelector("#lower")
             let target = document.querySelector(".target")
             let targetPath = document.querySelector(".target-path")
             let arrowPath = document.querySelector(".arrow-path")
             let bounds = path.getBBox()
+            let windMeter = document.querySelector("#wind-meter")
             let clamp = gsap.utils.clamp(0, 1)
             let initY
-            let initMeter
+            let initLower
             let winHeight = window.innerHeight
             let currentPower
             let currentDirection
             let currentWind
 
-
             // SET / RESET
             gsap.set('.aim-module', { scale: 0.8 })
             gsap.set(arrow, { opacity: 1 })
+            gsap.set(meter, { opacity: 1 })
             gsap.set(ball, { clearProps: "all" })
             gsap.set('.strength-color', { drawSVG: 0 })
             gsap.set(target, { scale: 0.8, opacity: 1 })
             gsap.set(arrow,{cursor:"grab"})
             this.$store.commit('setPower', 0)
             this.$store.commit('setDirection', 0)
-            this.$store.commit('setWind', Math.floor(Math.random() * 3))
+
+            const getWind = () => {
+                const dir = ['N', 'E', 'S', 'W']
+                const randomDir = dir[Math.floor(Math.random() * dir.length)]
+                const randomVal = Math.floor(Math.random() * 10) + 1
+                return [randomDir, randomVal]
+            }
+              
+              // Example usage
+              const [direction, strength] = getWind()
+              console.log(`Wind is blowing from the ${direction} with strength ${strength}`)
+
+            this.$store.commit('setWind', getWind())
             currentWind = this.golfWind
+            const windDir = currentWind[0] === 'N' ? 270 : currentWind[0] === 'E' ? 360 : currentWind[0] === 'S' ? 90 : currentWind[0] === 'W' ? 180 : 0
+            gsap.to(windMeter, { transformOrigin: "50% 50%", rotate: windDir})
             // dev
             // gsap.set('#ball-paths path', {stroke: 'yellow',  strokeDasharray: '2 4'})
 
             // FLAG WAVE
-            const flagPathLeft = document.querySelector('.flag-wave2')
-            const flagPathRight = document.querySelector('.flag-wave1')
-            const tlWaveRight = gsap.timeline({
+            const flagPathWest = document.querySelector('.flag-wave-west')
+            const flagPathEast = document.querySelector('.flag-wave-east')
+            const flagPathNorth = document.querySelector('.flag-wave-north')
+            const flagPathSouth = document.querySelector('.flag-wave-south')
+            const flags = [flagPathWest, flagPathEast, flagPathNorth, flagPathSouth]
+            const tlWaveEast = gsap.timeline({
                 repeat: -1,
                 ease: "rough.inOut",
                 paused: true
             })
-            const tlWaveLeft = gsap.timeline({
+            const tlWaveWest = gsap.timeline({
+                repeat: -1,
+                ease: "rough.inOut",
+                paused: true
+            })
+            const tlWaveNorth = gsap.timeline({
+                repeat: -1,
+                ease: "rough.inOut",
+                paused: true
+            })
+            const tlWaveSouth = gsap.timeline({
                 repeat: -1,
                 ease: "rough.inOut",
                 paused: true
             })
 
-            if(currentWind === 2) {
-                gsap.set(flagPathRight, {opacity: 0})
-                gsap.set(flagPathLeft, {opacity: 1})
-                tlWaveRight.pause()
-                tlWaveLeft.play()
-            } else {
-                gsap.set(flagPathLeft, {opacity: 0})
-                gsap.set(flagPathRight, {opacity: 1})
-                tlWaveLeft.pause()
-                tlWaveRight.play()
+            if(currentWind[0] === 'W') {
+                gsap.set(flags, {opacity: 0})
+                gsap.set(flagPathWest, {opacity: 1})
+                tlWaveNorth.pause()
+                tlWaveSouth.pause()
+                tlWaveEast.pause()
+                tlWaveWest.play()
+            } else if(currentWind[0] === 'E') {
+                gsap.set(flags, {opacity: 0})
+                gsap.set(flagPathEast, {opacity: 1})
+                tlWaveNorth.pause()
+                tlWaveSouth.pause()
+                tlWaveWest.pause()
+                tlWaveEast.play()
+            } else if(currentWind[0] === 'N') {
+                gsap.set(flags, {opacity: 0})
+                gsap.set(flagPathNorth, {opacity: 1})
+                tlWaveSouth.pause()
+                tlWaveEast.pause()
+                tlWaveWest.pause()
+                tlWaveNorth.play()
+            } else if(currentWind[0] === 'S') {
+                gsap.set(flags, {opacity: 0})
+                gsap.set(flagPathSouth, {opacity: 1})
+                tlWaveNorth.pause()
+                tlWaveEast.pause()
+                tlWaveWest.pause()
+                tlWaveSouth.play()
             }
 
-            tlWaveRight
-            .to(flagPathRight, {
+            tlWaveEast
+            .to(flagPathEast, {
                 duration:0.15,
                 morphSVG: 'M818.97,366.32c-1.65-1.01-2.89-2-4.77-2.71-1.78-.68-3.58-.94-5.48-.98v11.59c2.79-.8,5.32-2.01,8.32-1.59.85.12,1.66.46,2.5.53,4.16.31,8.25-1.97,10.74-5.17v-.09c-3.9.31-7.86.55-11.31-1.57Z'
             })
-            .to(flagPathRight, {
+            .to(flagPathEast, {
                 duration:0.15,
                 morphSVG: 'M819.5,370.4c-1.65-1.01-4.59-5.96-6.48-6.68-1.78-.68-2.4-1.06-4.31-1.09v11.59c2.79-.8,4.45.9,7.46,1.32.85.12,2.3.2,3.15.26,4.16.31,8.46-1.62,10.96-4.82v-.09c-3.9.31-7.33,1.62-10.78-.49Z'
             })
-            .to(flagPathRight, {
+            .to(flagPathEast, {
                 duration:0.15,
                 morphSVG: 'M820.97,366.32c-1.65-1.01-4.89-1-6.77-1.71-1.78-.68-3.58-1.94-5.48-1.98v11.59c2.79-.8,4.32-3.01,7.32-2.59.85.12,5.66.46,6.5.53,4.16.31,5.25,2.03,7.74-1.17v-.09c-3.9.31-5.86-2.45-9.31-4.57Z'
             })
 
-            tlWaveLeft
-            .to(flagPathLeft, {
+            tlWaveWest
+            .to(flagPathWest, {
                 duration:0.15,
                 morphSVG: 'M785.08,367.89v.09c2.5,3.2,6.58,5.48,10.74,5.17.85-.06,1.66-.41,2.5-.53,3-.42,5.53.79,8.32,1.59v-11.59c-1.9.03-3.7.3-5.48.98-1.88.71-3.12,1.7-4.77,2.71-3.45,2.11-7.41,1.88-11.31,1.57Z'
             })
-            .to(flagPathLeft, {
+            .to(flagPathWest, {
                 duration:0.15,
                 morphSVG: 'M785.08,370.89v.09c2.5,3.2,6.8,5.13,10.96,4.82.85-.06,2.3-.14,3.15-.26,3-.42,4.67-2.12,7.46-1.32v-11.59c-1.9.03-2.53.42-4.31,1.09-1.88.71-4.82,5.66-6.48,6.67-3.45,2.11-6.89.8-10.78.49Z'
             })
-            .to(flagPathLeft, {
+            .to(flagPathWest, {
                 duration:0.15,
                 morphSVG: 'M785.08,370.89v.09c2.5,3.2,3.58,1.48,7.74,1.17.85-.06,5.66-.41,6.5-.53,3-.42,4.53,1.79,7.32,2.59v-11.59c-1.9.03-3.7,1.3-5.48,1.98-1.88.71-5.12.7-6.77,1.71-3.45,2.11-5.41,4.88-9.31,4.57ZZ'
+            })
+
+            tlWaveNorth
+            .to(flagPathNorth, {
+                duration:0.15,
+                morphSVG: 'M815.88,363.51c-1.65-1.01-.34-.65-2.22-1.37-1.78-.68-3.04.52-4.95.49v11.59c2.79-.8,3.78-5.48,6.78-5.06.85.12,1.1.12,1.95.18,4.16.31-.04-1.59,2.45-4.79v-.09c-3.9.31-.57,1.17-4.02-.95Z'
+            })
+            .to(flagPathNorth, {
+                duration:0.15,
+                morphSVG: 'M814.03,362.5c-1.65-1.01-.34-.65-2.22-1.37-1.78-.68-1.19,1.53-3.09,1.5v11.59c2.79-.8,1.92-6.49,4.93-6.07.85.12,1.1.12,1.95.18,4.16.31.8-2.66,3.3-5.86v-.09c-3.9.31-1.41,2.24-4.87.12Z'
+            })
+            .to(flagPathNorth, {
+                duration:0.15,
+                morphSVG: 'M813.23,363.98c-1.65-1.01-.34-.65-2.22-1.37-1.78-.68-.39.05-2.29.02v11.59c2.79-.8,1.12-5,4.13-4.59.85.12,1.27-.18,2-.62,3.04-1.86.2-2.65,2.7-5.85v-.09c-3.9.31-.86,3.02-4.32.91Z'
+            })
+
+            tlWaveSouth
+            .to(flagPathSouth, {
+                duration:0.15,
+                morphSVG: 'M799.43,373.41c1.65,1.01.34.65,2.22,1.37,1.78.68,3.04-.52,4.95-.49v-11.59c-2.79.8-3.78,5.48-6.78,5.06-.85-.12-1.1-.12-1.95-.18-4.16-.31.04,1.59-2.45,4.79v.09c3.9-.31.57-1.17,4.02.95Z'
+            })
+            .to(flagPathSouth, {
+                duration:0.15,
+                morphSVG: 'M801.28,374.42c1.65,1.01.34.65,2.22,1.37,1.78.68,1.19-1.53,3.09-1.5v-11.59c-2.79.8-1.92,6.49-4.93,6.07-.85-.12-1.1-.12-1.95-.18-4.16-.31-.8,2.66-3.3,5.86v.09c3.9-.31,1.41-2.24,4.87-.12Z'
+            })
+            .to(flagPathSouth, {
+                duration:0.15,
+                morphSVG: 'M802.08,372.94c1.65,1.01.34.65,2.22,1.37,1.78.68.39-.05,2.29-.02v-11.59c-2.79.8-1.12,5-4.13,4.59-.85-.12-1.27.18-2,.62-3.04,1.86-.2,2.65-2.7,5.85v.09c3.9-.31.86-3.02,4.32-.91Z'
             })
 
             // DRAGGABLE TIMELINE 
@@ -155,7 +230,7 @@ export const golfGame = {
                 startX = clientX
                 startY = clientY
                 initY = ball.getBoundingClientRect().y + ball.getBoundingClientRect().height / 2
-                initMeter = meter.getBoundingClientRect().y
+                initLower = lower.getBoundingClientRect().y
                 
                 // reset
                 tl.progress(0)
@@ -314,6 +389,7 @@ export const golfGame = {
                     })
                     .to(ball, { opacity: 0, duration: 0.25}, '< +0.2')
                     .to(arrow, { opacity: 0, duration: 0.25}, '<')
+                    .to(meter, { opacity: 0, duration: 0.25}, '<')
                     .add(() => this.$store.commit('setShot', filterShot(getShot)))
                 } else {
                     console.error(`Path with ID ${pathId} not found!`)
