@@ -5,10 +5,10 @@
         section
             .modal#howto
                 header
-                    h1.my-4(v-html='powerUpData.title')
+                    h1.mt-4(v-html='powerUpData.title')
                 section
                     .howtos.w-full
-                        .instruction(:class="{'disabled': !cadE}" @click='handleView' v-for="(button, index) in powerUpData.buttons" :key="index")
+                        .instruction(@click='handleView' v-for="(button, index) in powerUpData.buttons" :key="index")
                             img(:src="`/howto/${button.icon}`")
                             p.mb-2 {{ button.title }}
                             p {{ button.desc }}
@@ -44,7 +44,6 @@ export default {
     },
     data() {
         return {
-            cadE: false,
             modalSize: {
                 height: 'auto',
             }
@@ -54,9 +53,6 @@ export default {
         handleView() {
             this.$store.commit('handleView')
             this.$store.commit('handleFreeze', { val: true, time: 1500 })
-        },
-        showCadE() {
-            this.cadE = true
         },
         setModalBG() {
             let box = document.querySelector('.modal')
@@ -95,7 +91,6 @@ export default {
                 font-weight: 500
                 line-height: 1.15
                 opacity: 1 //
-                margin-bottom: 20px
 
             .modal
                 grid-template-rows: .25fr auto

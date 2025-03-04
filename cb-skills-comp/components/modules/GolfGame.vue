@@ -2,6 +2,7 @@
 include ../../assets/pug/index
 include ../../assets/pug/golf
 .game-module
+    ModulesWindMeter
     .dev
         p power: 
             small {{golfPower}}
@@ -136,4 +137,8 @@ export default {
         top: 0
         left: 10px
         color: yellow
+        img
+            width: 50px
+            height: 50px
+
 </style>
