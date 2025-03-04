@@ -2,6 +2,7 @@
 .golfVideo-module
     .dev
         button(@click='handleNext') NEXT
+    ModulesResultModal(v-if='showResult')
     .video(:class='`v${videoId}`' :key='videoId')
     .bg(class='q1')
 </template>
@@ -10,7 +11,9 @@
 import { mapState, mapGetters } from 'vuex'
 import Player from '@vimeo/player'
 export default {
-    computed: { ...mapGetters({ videoId: 'videoId' }), ...mapState(['view', 'playVideo', 'question', 'video', 'watched', 'golfShot', 'golfVideoId','golfSwings', 'golfBlock', 'golfResultString']) },
+    computed: {
+        ...mapGetters({ videoId: 'videoId' }), ...mapState(['view', 'playVideo', 'question', 'video', 'watched', 'golfShot', 'golfVideoId', 'golfSwings', 'golfBlock', 'golfResultString', 'showResult'])
+    },
     mounted() {
         this.setVideo(this.golfVideoId)
     },
@@ -23,9 +26,9 @@ export default {
             }
         },
         watched(val) {
-            if (val === false) {
+            if (val === true) {
                 this.$nextTick(() => {
-                    this.$store.commit('handleVideo')
+                    this.$store.commit('showResult', true)
                 })
             }
         },
@@ -48,14 +51,14 @@ export default {
             player.play()
 
             if (val) {
-                console.log('in', val)
+                // console.log('in', val)
                 player.on('bufferend', () => {
                     this.$store.commit('handleBuffered', true)
                 })
                 player.on('timeupdate', (vid) => {
                     if (vid.percent >= 0.97) {
                         player.pause()
-                        // this.$store.commit('handleWatched', true)
+                        this.$store.commit('handleWatched', true)
                         setTimeout(() => {
                             this.$store.commit('setFreeze', false)
                         }, 1500)

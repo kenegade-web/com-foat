@@ -2,7 +2,6 @@
 .golf-wrap
     ModulesVerticalModal(v-if='showCadE')
     ModulesGameIntro(v-if='gamePart === "intro" || gamePart === "chooseClub"')
-    ModulesQuestion(v-if='gamePart === "trivia"')
     ModulesHowTo(v-if='gamePart === "howto"')
 </template>
 

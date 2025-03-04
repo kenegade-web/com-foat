@@ -1,0 +1,105 @@
+<template lang="pug">
+.vertical-modal
+    .modal
+        img.cad-e(src='~/static/cad-e.svg')
+        h3(v-html='data[this.resultSet].title')
+        p.my-8(v-html='data[this.resultSet].copy' v-if="this.resultSet == 'sand' || this.resultSet == 'water'")
+        p(v-else) You landed on the green and your distance from the hole was:<br><span>{{golfResultString}}</span>
+        footer
+            button.w-full(@click='handleNext' v-if="golfSwings < 3") NEXT SHOT
+            button.w-full(@click='handleNext' v-else) FINISH
+</template>
+
+<script>
+import { mapState, mapGetters } from 'vuex';
+
+export default {
+    computed: {
+        ...mapState(['view','golfResultString', 'golfResultRaw', 'golfFinalResultRaw', 'golfLanding', 'golfSwings']),
+        ...mapGetters({ data: 'golfShotResultData' }),
+        resultSet() {
+            switch (true) {
+                case (this.golfLanding == 'sand'):
+                    return 'sand'
+                case (this.golfLanding == 'water'):
+                    return 'water'
+                case (this.golfResultRaw <= 60):
+                    return 'best'
+                case (this.golfResultRaw > 60 && this.golfResultRaw <= 200):
+                    return 'better'
+                case (this.golfResultRaw > 200):
+                    return 'okay'
+            }
+        },
+    },
+    mounted() {
+        console.log('golfResults', this.golfResultRaw)
+    },
+    methods: {
+        handleView() {
+            this.$store.commit('setAnimate', 'hideCadE')
+        },
+        handleNext() {
+            setTimeout(() => {
+                this.$store.commit('setAnimate', 'golfVideo')
+                setTimeout(() => this.$store.commit('setVideo', false), 1000)
+            }, 1000)
+        },
+    },
+}
+</script>
+
+<style lang="sass" scoped>
+.vertical-modal
+    @include flex-center
+    position: absolute
+    width: 100%
+    height: 100%
+    z-index: 1000
+    background: color.scale($cb-primary, $alpha: -75%)
+    .modal
+        @include flex-center-absolute
+        width: 85vw
+        height: auto
+        max-width: 550px
+        flex-flow: column
+        justify-content: flex-start
+        // max-height: 60vh
+        border-radius: 100%
+        padding: 0 2.5%
+        background: radial-gradient(circle at top, #0d62ff 27%, #192f61 170%)
+        opacity: 1 // gsap
+        transform: translateY(5%)
+        color: white
+        font-weight: 300
+        img
+            margin-top: 5vh
+            &.cad-e
+                @include slowrotate
+                max-width: 100px
+        h3
+            font-size: 2rem
+            text-align: center
+            margin: 0 auto
+        p
+            span
+                display: block
+                font-weight: 800
+                letter-spacing: -6px
+                font-size: 5rem
+                color: $cb-secondary
+                margin-bottom: 2rem
+        footer
+            @include flex-center
+            width: 100%
+            button
+                background: $cb-white
+                color: $cb-primary
+                font-weight: 400
+                &:hover
+                    background: $cb-green
+                    color: $cb-primary
+
+
+            
+</style>

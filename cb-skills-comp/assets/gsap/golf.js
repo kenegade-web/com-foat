@@ -324,8 +324,8 @@ export const golfGame = {
                     }
                 }
                 const getPath = () => {
-                    let adjustedDirection = currentDirection + adjustForWindDirection(this.golfWind[0])
-                    console.table(['currentDirection: ' + currentDirection, 'adjustedDirection: ' + adjustedDirection])
+                    adjustedDirection = currentDirection + adjustForWindDirection(this.golfWind[0])
+                    // console.table(['currentDirection: ' + currentDirection, 'adjustedDirection: ' + adjustedDirection])
                     switch (true) {
                         case (adjustedDirection <= 10):
                             return 'R5'
@@ -354,9 +354,9 @@ export const golfGame = {
                     }
                 }
                 const getPower = () => {
-                    let adjustedPower = currentPower + adjustForWindSpeed(this.golfWind[0])
+                    adjustedPower = currentPower + adjustForWindSpeed(this.golfWind[0])
                     
-                    console.table(['currentPower: ' + currentPower, 'adjustedPower: ' + adjustedPower])
+                    // console.table(['currentPower: ' + currentPower, 'adjustedPower: ' + adjustedPower])
                     switch (true) {
                         case (adjustedPower <= 10):
                             return '6'
@@ -406,6 +406,25 @@ export const golfGame = {
                     return lookupVids[input] || input
                 }
                 
+                ////CHECK LANDING
+                const checkLanding = (shot) => {
+                    const lookupLandings = {
+                        'L5-1': 'water', 'L5-2': 'water', 'L5-3': 'water', 'L5-4': 'water', 'L5-5': 'water', 'L5-6': 'water',
+                        'L4-0': 'water', 'L4-3': 'water', 'L4-4': 'water', 'L4-5': 'water',
+                        'L3-0': 'water', 'L3-5': 'water',
+                        'L2-0': 'water', 'L2-5': 'water',
+                        'L1-0': 'water', 'L1-6': 'water',
+                        'CC-0': 'water', 'CC-6': 'water',
+                        'R1-0': 'water', 'R1-6': 'water',
+                        'R2-0': 'water', 'R2-4': 'sand', 'R2-5': 'sand', 'R2-6': 'water',
+                        'R3-0': 'water', 'R3-5': 'water', 'R3-6': 'water',
+                        'R4-0': 'water', 'R4-3': 'water', 'R4-4': 'water', 'R4-5': 'water', 'R4-6': 'water',
+                        'R5-1': 'water', 'R5-2': 'water', 'R5-3': 'water', 'R5-4': 'water', 'R5-5': 'water', 'R5-6': 'water'
+
+                    }
+                    return lookupLandings[shot] || 'safe'
+                
+                }
                 
                 //GET SHOT RESULTS
                 //GREEN IS 950 Inches x 300 Inches
@@ -416,6 +435,7 @@ export const golfGame = {
                     let resultX = direction < 50 ? ((50 - direction)/50)*(islandWidth/2) : ((direction - 50)/50)*(islandWidth/2)
                     let resultY = power < 50 ? ((50 - power) / 50) * (islandHeight / 2) : ((power - 50) / 50) * (islandHeight / 2)
                     let distance = Math.sqrt(Math.pow(resultX, 2) + Math.pow(resultY, 2))
+                    
                     return ['resultX: ' + resultX, 'resultY: ' + resultY, 'distance: ' + distance]  
                 }
 
@@ -424,20 +444,22 @@ export const golfGame = {
                 const pathElement = document.querySelector(`#${pathId}`)
                 const powerId = getPower()
                 const getShot = `${pathId}-${powerId}`
-                const result = getResult(currentDirection, currentPower)
-                console.log('shot', getShot)
+                const result = getResult(adjustedDirection, adjustedPower)
+                const landing = checkLanding(getShot)
+                // this.$store.commit('setLanding', checkLanding(getShot))
+                
                 // Convert inches to feet and inches string
                 const inchesToFeetAndInches = (inches) => {
                     const feet = Math.floor(inches / 12)
                     const remainingInches = Math.round(inches % 12)
-                    return `${feet}'${remainingInches}"`
+                    return `${feet}' ${remainingInches}"`
                 }
                 
                 // Get distance from result array and convert
                 const distance = result[2].split(': ')[1] 
                 const formattedDistance = inchesToFeetAndInches(distance)
-                this.$store.commit('setResult', [distance, formattedDistance])
                 console.table([...result, `formatted distance: ${formattedDistance}`])
+                this.$store.commit('setResult', [distance, formattedDistance, landing])
 
                 const tlEnd = gsap.timeline()
                 tlEnd

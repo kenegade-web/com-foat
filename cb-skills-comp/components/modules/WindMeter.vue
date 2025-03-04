@@ -39,7 +39,8 @@ export default {
         z-index: 1000
         p
             font-size: 3rem
-            line-height: 1.5rem
+            line-height: 2rem
+            margin-top: -1rem
         small
             font-size: 1rem
         // transform: rotate(90deg)

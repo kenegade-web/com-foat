@@ -45,7 +45,7 @@ export default {
         opacity: 1 // gsap
         transform: translateY(5%)
         color: white
-        font-weight: 100
+        font-weight: 300
         img
             margin-top: 5vh
             &.cad-e
@@ -57,6 +57,7 @@ export default {
             button
                 background: $cb-white
                 color: $cb-primary
+                font-weight: 400
                 &:hover
                     background: $cb-green
                     color: $cb-primary

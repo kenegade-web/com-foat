@@ -35,6 +35,7 @@ export const state = () => ({
     video: 1,
     videoId: 983327332,
     view: 'intro',
+    watched: false,
     win: false,
     gaData: {
         event: 'QuestionAnswered',
@@ -72,9 +73,11 @@ export const state = () => ({
     golfShot: '',
     golfSwings: 0,
     golfBlock: 0,
+    golfResultRaw: 0,
     golfResultString: '',
     golfFinalResultRaw: 100000,
     golfFinalResultString: '',
+    golfLanding: '',
     playVideo: false,
     buffered: false,
     watched: false,
@@ -83,6 +86,7 @@ export const state = () => ({
 export const getters = {
     introData: state => state.data.intro,
     introGolfData: state => state.data.golfIntro,
+    golfShotResultData: state => state.data.golfShotResults,
     powerUpData: state => state.data.howToPowerUp,
     formData: state => state.data.form,
     leaderboardData: state => state.leaderboard,
@@ -194,8 +198,16 @@ export const mutations = {
         state.golfBlock = val
     },
     setResult(state, val) {
-        val[0] < state.golfFinalResultRaw ?? (state.golfFinalResultRaw = val[0], state.golfFinalResultString = val[1])
+        if (+val[0] < state.golfFinalResultRaw) {
+            state.golfFinalResultRaw = +val[0]
+            state.golfFinalResultString = val[1]
+        } 
+        state.golfResultRaw = val[0]
         state.golfResultString = val[1]
+        state.golfLanding = val[2]
+    },
+    showResult(state, val) {
+        state.showResult = val
     },
     updateGolf(state) {
         state.golfSwings < 3 && state.golfSwings++
@@ -208,6 +220,9 @@ export const mutations = {
     },
     handlePlayVideo(state, val) {
         state.playVideo = val
+    },
+    handleWatched(state, val) {
+        state.watched = val
     },
     // 
 

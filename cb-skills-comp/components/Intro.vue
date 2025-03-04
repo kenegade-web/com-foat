@@ -6,14 +6,15 @@
         section
             .modal(v-if='intro')
                 header
-                    img.mt-3.cb-logo(src="players_cb_lockup.png")
+                    img.cb-logo(src="players_cb_lockup.png")
                     //- img.mt-3(src="QfG-Logo.svg")
                 section
                     h1.w-full(v-html='data.subhead')
                     span.mt-3(v-html='data.copy')
                 footer
                     button.start(@click='handleView' v-html='data.button') 
-            .modal-bg.slide-in
+                    small.mt-6(v-html='data.disclaim')
+            .modal-bg.slide-in(:style="this.modalSize")
         footer
 </template>
 
@@ -23,6 +24,21 @@ export default {
     computed: {
         ...mapGetters({ data: 'introData' }),
         ...mapState(['view', 'intro', 'firstLoad']),
+    },
+    mounted() {
+        setTimeout(() => {
+             this.setModalBG()
+       }, 1000);
+        window.addEventListener('resize', () => {
+                this.setModalBG()
+        })
+    },
+    data() {
+        return {
+            modalSize: {
+                height: 'auto',
+            }
+        }
     },
     methods: {
         handleView() {
@@ -48,6 +64,12 @@ export default {
                 }, 1000)
             }
         },
+        setModalBG() {
+            let box = document.querySelector('.modal')
+            let init = box.getBoundingClientRect()
+            this.modalSize.height = init.height + 'px' 
+            console.log(this.modalSize.height)
+        },
     },
 }
 </script>
@@ -62,7 +84,7 @@ export default {
     .welcome
         position: relative
         display: grid
-        grid-template-rows: 0.5fr auto 0.5fr
+        grid-template-rows: 0.25fr auto 0.25fr
         width: 100%
         height: 100vh
         header, section, footer
@@ -71,7 +93,7 @@ export default {
             position: relative
             min-height: 110px
             .cb-logo
-                width: 50%
+                width: 35%
                 min-width: 300px
                 max-width: 450px
                 position: absolute
@@ -79,6 +101,8 @@ export default {
             position: relative
             align-items: flex-start
             flex-flow: column
+            .modal
+                grid-template-rows: 0.5fr auto
             h1
                 @include x-font
                 font-size: 1.8rem
@@ -89,6 +113,15 @@ export default {
                 opacity: 1 //
             span
                 color: $cb-black
+                font-size: 1.2rem
+                line-height: 1.75
+            footer
+                flex-direction: column
+                justify-content: flex-start
+                small
+                    font-weight: 400
+                    color: $cb-black
+                    margin-top: 1rem
             
         footer
             .cb-kn-logo
