@@ -1,9 +1,8 @@
 <template lang="pug">
 .aim-module(v-if ="!summary")
-    include ../../assets/pug/index
+    include ../../assets/pug/golf
     template
-        //- +aim
-        h1 Golf GAME Begins
+        +aimGolf
 
 </template>
 <script>

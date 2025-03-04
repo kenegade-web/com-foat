@@ -1,0 +1,318 @@
+import gsap from 'gsap'
+import Draggable from 'gsap/Draggable'
+import InertiaPlugin from 'gsap/InertiaPlugin'
+import MotionPathPlugin from 'gsap/MotionPathPlugin'
+import drawSVG from 'gsap/DrawSVGPlugin'
+import Flip from 'gsap/Flip'
+import MorphSVGPlugin from 'gsap/MorphSVGPlugin'
+gsap.registerPlugin(Draggable, InertiaPlugin, drawSVG, Flip, MotionPathPlugin, MorphSVGPlugin)
+import { mapState } from 'vuex'
+
+export const golfGame = {
+    computed: { ...mapState(['throws', 'gameStop', 'timeBonus', 'missedBasket', 'hoopPosition', 'golfWind']) },
+    data() {
+        return {
+            firstTime: true,
+            shotStatus: ''
+        }
+    },
+    methods: {
+        setGolf() {
+            let arrow = document.querySelector("#golf-arrow")
+            let path = document.querySelector(".newbounds")
+            let ball = document.querySelector("#golf-ball")
+            let meter = document.querySelector("#lower")
+            let target = document.querySelector(".target")
+            let targetPath = document.querySelector(".target-path")
+            let arrowPath = document.querySelector(".arrow-path")
+            let bounds = path.getBBox()
+            let clamp = gsap.utils.clamp(0, 1)
+            let initY
+            let initMeter
+            let winHeight = window.innerHeight
+            let currentPower
+            let currentDirection
+            let currentWind
+
+
+            // SET / RESET
+            gsap.set('.aim-module', { scale: 0.8 })
+            gsap.set(arrow, { opacity: 1 })
+            gsap.set(ball, { clearProps: "all" })
+            gsap.set('.strength-color', { drawSVG: 0 })
+            gsap.set(target, { scale: 0.8, opacity: 1 })
+            gsap.set(arrow,{cursor:"grab"})
+            this.$store.commit('setPower', 0)
+            this.$store.commit('setDirection', 0)
+            this.$store.commit('setWind', Math.floor(Math.random() * 3))
+            currentWind = this.golfWind
+            // dev
+            gsap.set('#ball-paths path', {stroke: 'yellow',  strokeDasharray: '2 4'})
+
+            // FLAG WAVE
+            const flagPathLeft = document.querySelector('.flag-wave2')
+            const flagPathRight = document.querySelector('.flag-wave1')
+            const tlWaveRight = gsap.timeline({
+                repeat: -1,
+                ease: "rough.inOut",
+                paused: true
+            })
+            const tlWaveLeft = gsap.timeline({
+                repeat: -1,
+                ease: "rough.inOut",
+                paused: true
+            })
+
+            if(currentWind === 2) {
+                gsap.set(flagPathRight, {opacity: 0})
+                gsap.set(flagPathLeft, {opacity: 1})
+                tlWaveRight.pause()
+                tlWaveLeft.play()
+            } else {
+                gsap.set(flagPathLeft, {opacity: 0})
+                gsap.set(flagPathRight, {opacity: 1})
+                tlWaveLeft.pause()
+                tlWaveRight.play()
+            }
+
+            tlWaveRight
+            .to(flagPathRight, {
+                duration:0.15,
+                morphSVG: 'M818.97,366.32c-1.65-1.01-2.89-2-4.77-2.71-1.78-.68-3.58-.94-5.48-.98v11.59c2.79-.8,5.32-2.01,8.32-1.59.85.12,1.66.46,2.5.53,4.16.31,8.25-1.97,10.74-5.17v-.09c-3.9.31-7.86.55-11.31-1.57Z'
+            })
+            .to(flagPathRight, {
+                duration:0.15,
+                morphSVG: 'M819.5,370.4c-1.65-1.01-4.59-5.96-6.48-6.68-1.78-.68-2.4-1.06-4.31-1.09v11.59c2.79-.8,4.45.9,7.46,1.32.85.12,2.3.2,3.15.26,4.16.31,8.46-1.62,10.96-4.82v-.09c-3.9.31-7.33,1.62-10.78-.49Z'
+            })
+            .to(flagPathRight, {
+                duration:0.15,
+                morphSVG: 'M820.97,366.32c-1.65-1.01-4.89-1-6.77-1.71-1.78-.68-3.58-1.94-5.48-1.98v11.59c2.79-.8,4.32-3.01,7.32-2.59.85.12,5.66.46,6.5.53,4.16.31,5.25,2.03,7.74-1.17v-.09c-3.9.31-5.86-2.45-9.31-4.57Z'
+            })
+
+            tlWaveLeft
+            .to(flagPathLeft, {
+                duration:0.15,
+                morphSVG: 'M785.08,367.89v.09c2.5,3.2,6.58,5.48,10.74,5.17.85-.06,1.66-.41,2.5-.53,3-.42,5.53.79,8.32,1.59v-11.59c-1.9.03-3.7.3-5.48.98-1.88.71-3.12,1.7-4.77,2.71-3.45,2.11-7.41,1.88-11.31,1.57Z'
+            })
+            .to(flagPathLeft, {
+                duration:0.15,
+                morphSVG: 'M785.08,370.89v.09c2.5,3.2,6.8,5.13,10.96,4.82.85-.06,2.3-.14,3.15-.26,3-.42,4.67-2.12,7.46-1.32v-11.59c-1.9.03-2.53.42-4.31,1.09-1.88.71-4.82,5.66-6.48,6.67-3.45,2.11-6.89.8-10.78.49Z'
+            })
+            .to(flagPathLeft, {
+                duration:0.15,
+                morphSVG: 'M785.08,370.89v.09c2.5,3.2,3.58,1.48,7.74,1.17.85-.06,5.66-.41,6.5-.53,3-.42,4.53,1.79,7.32,2.59v-11.59c-1.9.03-3.7,1.3-5.48,1.98-1.88.71-5.12.7-6.77,1.71-3.45,2.11-5.41,4.88-9.31,4.57ZZ'
+            })
+
+            // DRAGGABLE TIMELINE 
+            const tl = gsap.timeline({ paused: true })
+                .to(arrow, {
+                    motionPath: {
+                        path: path,
+                        align: path,
+                        autoRotate: true,
+                        alignOrigin: [0.5, 0.8],
+                    },
+                    immediateRender: true,
+                    ease: "sine.inOut"
+                })
+                .to(target, {
+                    motionPath: {
+                        path: targetPath,
+                        align: targetPath,
+                        autoRotate: false,
+                        alignOrigin: [0.5, 0.5],
+                    },
+                    immediateRender: true,
+                    ease: "sine.inOut"
+                }, "<")
+            
+            tl.progress(0)
+            
+            // save initial position
+            let initialX = arrow._gsap.x
+            let initialY = arrow._gsap.y
+            
+            // tweak progress
+            const adjustProgress = (rawProgress) => {
+                const adjustedProgress = rawProgress * 1.15 - 0.15
+                return clamp(adjustedProgress)
+            }
+
+            let isDragging = false
+            let startX, startY
+            let dragWidth = bounds.width
+            let hasVisibleFeedback = false
+            
+            // ON PRRESS
+            const handleStart = (e) => {
+                if (isDragging) return
+                isDragging = true
+                hasVisibleFeedback = false
+                gsap.set(arrow,{cursor:"grabbing"})
+                // set cords
+                const clientX = e.clientX || e.touches[0].clientX
+                const clientY = e.clientY || e.touches[0].clientY
+                startX = clientX
+                startY = clientY
+                initY = ball.getBoundingClientRect().y + ball.getBoundingClientRect().height / 2
+                initMeter = meter.getBoundingClientRect().y
+                
+                // reset
+                tl.progress(0)
+                gsap.set(arrow, { x: initialX, y: initialY })
+                gsap.set(target, { scale: 0.8 })
+                gsap.set(ball, { clearProps: "all" })
+                
+                // add handlers
+                window.addEventListener("mousemove", handleMove, { passive: false })
+                window.addEventListener("touchmove", handleMove, { passive: false })
+                window.addEventListener("mouseup", handleEnd)
+                window.addEventListener("touchend", handleEnd)
+                
+                // Give immediate feedback
+                tl.progress(0.01)
+                hasVisibleFeedback = true
+
+                e.preventDefault()
+            }
+            
+            // ON DRAG
+            const handleMove = (e) => {
+                if (!isDragging) return
+                
+                // set coordinates
+                const clientX = e.clientX || (e.touches && e.touches[0] ? e.touches[0].clientX : startX)
+                const clientY = e.clientY || (e.touches && e.touches[0] ? e.touches[0].clientY : startY)
+                const deltaX = clientX - startX
+                const rawProgress = deltaX / dragWidth
+                
+                // tweaked Progress
+                const adjustedProgress = adjustProgress(rawProgress)
+                
+                // update timeline
+                tl.progress(adjustedProgress)
+                
+                // additional animations
+                const scale = gsap.utils.mapRange(initY, winHeight, 0, 100, clientY)
+                currentPower = scale
+                currentDirection = adjustedProgress * 100
+                this.$store.commit('setPower', scale.toFixed(2))
+                this.$store.commit('setDirection', currentDirection.toFixed(2))
+                if (scale >= 0 && scale <= 100) {
+                    // strength color
+                    gsap.to('.strength-color', { drawSVG: `${scale}%` })
+                    const yValue = (scale - 25)
+                    // strength arrow 
+                    gsap.to('#lower', { y: `+${yValue}`})
+                    const widthAdjustment = (scale - 50) / 2
+                    gsap.to('#lower', { width: `+${widthAdjustment}` })
+                    const targetSize = (yValue / 100)
+                    // ball target
+                    gsap.set(target, { scale: 0.8 + targetSize })
+                }
+                e.preventDefault()
+            }
+            
+            // ON END
+            const handleEnd = (e) => {
+                if (!isDragging) return
+                // remove events
+                window.removeEventListener("mousemove", handleMove)
+                window.removeEventListener("touchmove", handleMove)
+                window.removeEventListener("mouseup", handleEnd)
+                window.removeEventListener("touchend", handleEnd)
+                
+
+                const getPath = () => {
+                    // basic hits
+                    switch (true) {
+                        case (currentDirection <= 25):
+                            return currentWind === 0 ? "R2" : currentWind === 1 ? "R2L" : "R2L"
+                        case (currentDirection > 25 && currentDirection <= 40):
+                            return currentWind === 0 ? "R1" : currentWind === 1 ? "R1R" : "R1L"
+                        case (currentDirection > 40 && currentDirection <= 60):
+                            return currentWind === 0 ? "CC" : currentWind === 1 ? "CR" : "CL"
+                        case (currentDirection > 60 && currentDirection <= 75):
+                            return currentWind === 0 ? "L2" : currentWind === 1 ? "L2R" : "L2R"
+                        case (currentDirection > 75):
+                            return currentWind === 0 ? "L1" : currentWind === 1 ? "L1R" : "L1L"
+                        default:
+                            return "CC"
+                    }
+
+                }
+
+                const tlEnd = gsap.timeline()
+                tlEnd
+                .to(arrow, {
+                    duration: 1, 
+                    delay: 0.2,
+                    ease: 'elastic.out',
+                    motionPath: {
+                        path: arrowPath,
+                        align: arrowPath,
+                        alignOrigin: [0.5, 0.5]
+                    }
+                })
+                .set(target, {opacity:0}, '<')
+
+
+                const pathId = getPath()
+                const pathElement = document.querySelector(`#${pathId}`)
+                console.log(`id:${pathId} exists:${Boolean(pathElement)} direction:${currentDirection.toFixed()} power:${currentPower.toFixed()} wind:tbd `)
+
+                const tlHit = gsap.timeline()
+                if (pathElement) {
+                    tlHit
+                    .to(ball, {
+                        duration: 0.75, 
+                        delay: 0.25,
+                        ease: 'circ.out',
+                        scale: 0.5,
+                        motionPath: {
+                            path: `#${pathId}`,
+                            align: `#${pathId}`,
+                            alignOrigin: [0.5, 0.5],
+                            start: 0,
+                            end: 1
+                        }
+                    })
+                    .to(ball, { opacity: 0, duration: 0.25}, '< +0.2')
+                    .to(arrow, { opacity: 0, duration: 0.25}, '<')
+                } else {
+                    console.error(`Path with ID ${pathId} not found!`)
+                }
+
+                // reset
+                // setTimeout(() => {
+                //     // gsap.set(arrow, { clearProps: "all" })
+                //     gsap.set('.strength-color', { drawSVG: 0 })
+                //     gsap.set(target, { scale: 0.8 })
+                //     // gsap.set('#lower', { y: 0, width: '' })
+                //     // gsap.set(arrow, { x: initialX, y: initialY})
+                //     // tl.progress(0)
+                //     // tlEnd.progress(0)
+                //     // gsap.set('#lower', { y: 0, width: '' })
+                //     // gsap.set(arrow, { x: initialX, y: initialY, ease: 'none' })
+                // }, 1000)
+
+                setTimeout(() => {
+                    this.$store.commit('setAnimate', 'golfVideo')
+                    setTimeout(() => this.$store.commit('setVideo', true), 1000)
+                }, 1500)
+                
+                isDragging = false
+                hasVisibleFeedback = false
+            }
+            
+            // add events
+            arrow.addEventListener("mousedown", handleStart, { passive: false })
+            arrow.addEventListener("touchstart", handleStart, { passive: false })
+            
+            // // Preload timeline
+            // tl.progress(0.5).progress(0)
+
+
+        }
+    }
+}
