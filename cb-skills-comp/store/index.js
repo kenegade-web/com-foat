@@ -187,7 +187,7 @@ export const mutations = {
         state.golfBlock = val
     },
     updateGolf(state) {
-        state.golfSwings < 4 && state.golfSwings++
+        state.golfSwings < 3 && state.golfSwings++
     },
     handleVideo(state) {
         state.video = state.video + 1
