@@ -87,18 +87,12 @@ export const mutations = {
         console.log('handleView:', state.view)
         switch (state.view) {
             case 'intro':
-                    state.animate = 'intro',
                     state.view = 'golf'
                     setTimeout(() => {
                         this.commit('showCadE', true) 
-                    }, 5000);
+                    }, 3000);
                 break
-            case 'form':
-                state.view = 'golf'
-                setTimeout(() => {
-                    this.commit('showCadE', true) 
-                }, 5000);
-                break
+            // case 'form':
             case 'video':
                 state.animate = 'feature-video'
                 state.view = 'feature-video'
