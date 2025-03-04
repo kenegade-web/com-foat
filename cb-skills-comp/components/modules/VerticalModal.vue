@@ -41,7 +41,7 @@ export default {
         // max-height: 60vh
         border-radius: 100%
         padding: 0 2.5%
-        background: radial-gradient(ellipse, rgb(85, 138, 246) 27%, rgb(25, 42, 168) 66%, #192f61 100%)
+        background: radial-gradient(circle at top, #0d62ff 27%, #192f61 170%)
         opacity: 1 // gsap
         transform: translateY(5%)
         color: white

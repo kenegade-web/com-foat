@@ -9,9 +9,9 @@
                 section
                     .details.mb-8
                         img.w-full(:src='powerUpData.logo')
-                    .powerups.w-full
-                        button.power-choice.primary(:class="{'disabled': !cadE}" @click='handleView' v-for="(button, index) in powerUpData.buttons" :key="index")
-                            img.power-icon(:src="`/powerups/${button.icon}`")
+                    .howtos.w-full
+                        .instruction.primary(:class="{'disabled': !cadE}" @click='handleView' v-for="(button, index) in powerUpData.buttons" :key="index")
+                            img(:src="`/howto/${button.icon}`")
                             p.pt-3.pb-1.mb-2 {{ button.title }}
                             p {{ button.desc }}
                     .copy(v-if='!this.cadE')
@@ -115,26 +115,29 @@ export default {
                     margin: auto
                     .copy
                         padding-left: 2%
-                    .powerups
+                    .howtos
                         display: flex
                         justify-content: center
-                        .power-choice
+                        .instruction
                             @include flex-center
                             flex-direction: column
                             width: 20vw
                             max-width: 300px
                             height: auto
                             margin: 1rem auto
-                            // background: linear-gradient(35deg, $cb-light 30%, #78bff8 50%, $cb-light 70%)
+                            background: $cb-primary
+                            border: 3px solid #1a4ebc
                             border-radius: 10px
+                            padding: 0.7rem
                             @include x-font
+                            color: $cb-white
                             font-size: 1.25rem
                             text-transform: none
                             transition: all 0.5s
-                            &:hover
-                                background: linear-gradient(45deg, $cb-light 25%, #78bff8 50%, $cb-light 75%)
+                            // &:hover
+                            //     background: linear-gradient(45deg, $cb-light 25%, #78bff8 50%, $cb-light 75%)
                             img
-                                width: 100px
+                                width: 150px
                                 height: auto
                                 margin-top:-70px
                             p:nth-child(2)
@@ -175,7 +178,7 @@ export default {
                 .modal
                     grid-template-rows: .5fr auto
                     section
-                        .powerups
+                        .howtos
                             display: flex
                             justify-content: center
                             flex-direction: column

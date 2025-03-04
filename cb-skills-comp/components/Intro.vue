@@ -6,17 +6,15 @@
         section
             .modal(v-if='intro')
                 header
-                    img.mt-3.cb-logo(src="cb_logo.svg")
+                    img.mt-3.cb-logo(src="players_cb_lockup.png")
                     //- img.mt-3(src="QfG-Logo.svg")
                 section
                     h1.w-full(v-html='data.subhead')
                     span.mt-3(v-html='data.copy')
                 footer
-                    //- button.leaderboard.secondary(@click='showLeader' v-if="!firstLoad") {{data.leaderboard}}
-                    button.start(@click='handleView' ) BEGIN
+                    button.start(@click='handleView' v-html='data.button') 
             .modal-bg.slide-in
         footer
-            //- img.cb-kn-logo(src="cb-kn-logo.png" @click="handlePreview")
 </template>
 
 <script>
@@ -73,9 +71,9 @@ export default {
             position: relative
             min-height: 110px
             .cb-logo
-                width: 30%
+                width: 50%
                 min-width: 300px
-                max-width: 350px
+                max-width: 450px
                 position: absolute
         section
             position: relative

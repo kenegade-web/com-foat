@@ -3,13 +3,13 @@ videos:
     - 983350773
 intro:
     title: CB Skills Challenge
-    subhead: Comcast Business hits the target with reliability every time.
-    copy: Accuracy, consistency and reliability drive success on the golf course as much as they do in business. Discover more about how Comcast Business delivers big while testing your skills on Sawgrass’ famous 17th hole.  
+    subhead: Comcast Business hits the target with reliability!
+    copy: Accuracy, consistency and reliability drive success on the golf course as much as they do in business. Discover more about how Comcast Business delivers big while testing your skills on Sawgrass’ famous 17<sup>th</sup> hole.  
     copy2: The goal is to land your ball as close to the pin as possible. After three attempts you’ll keep your best score. Qualified leaderboard winners will receive an email notification with prize redemption details.
     button: Take Your Shot
 golfIntro:
     title: Choose Your Club
-    copy1: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. 
+    copy1: Selecting the proper equipment is critical. With speeds up to 400Gbps, Comcast Business is certainly doing something right.
     copy2: Greetings! I’m Cad-E, Comcast Business’s virtual AI caddy, here to help you start strong and optimize your choices.<br><br>Based on my quick analysis, I would recommend the wedge.
     buttons:
       - icon: putter.svg
@@ -26,19 +26,18 @@ form:
 howToPowerUp:
     logo: powerup-logo.svg
     title: How To Play
-    subhead: Pick a Powerup
     copy: In golf and business, you have to evaluate your situation and react to the unexpected. Before each shot, activate a CB Powerup. To keep you on your toes, you must pick without knowing the conditions you’ll face. Are you feeling lucky?
     cadE: Hello again! Which powerup can I activate for your shot? 
     buttons:
-      - icon: powerup-storm.png
-        title: Calm in the Storm
-        desc: High winds won’t affect your shot.
-      - icon: powerup-bird.png
-        title: Clear Sailing 
-        desc: Airborne obstacles aren't an issue.
-      - icon: powerup-focus.png
-        title: Locked In
-        desc: Distractions won’t affect you.
+      - icon: pullback.svg
+        title: Check the Wind 
+        desc: Steady winds will push the ball.
+      - icon: pullback.svg
+        title: Pull Back for Power
+        desc: The more you pull, the harder the swing.
+      - icon: pullback.svg
+        title: Aim for the Pin
+        desc: The closer you get, the better your score.
 questions:
     - id: 0
     - id: 1
