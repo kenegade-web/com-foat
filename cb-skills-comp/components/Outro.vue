@@ -2,33 +2,19 @@
 .outro-module
     include ../assets/pug/index
     .outro
+        header
         section
-            .modal#outro
+            .modal(v-if='intro')
                 header
-                    img(src="~static/players_cb_lockup.png")
+                    img.cb-logo(src="players_cb_lockup.png")
                 section
-                    .details
-                        span(v-if="medal === 'gold'")
-                            img(:src='data.gold.image' )
-                            p(v-html='data.gold.copy')
-                        span(v-if="medal === 'silver'")
-                            img(:src='data.silver.image' )
-                            p(v-html='data.silver.copy')
-                        span(v-if="medal === 'bronze'")
-                            img(:src='data.bronze.image' )
-                            p(v-html='data.bronze.copy')
-                        span(v-if="medal === 'none'")
-                            img(:src='data.none.image' )
-                            p(v-html='data.none.copy')
-                    .copy
-                        h1(v-html='data.nomedal' v-if="medal === 'none'")
-                        h1(v-html='data.title' v-else)
-                        h2.mt-3.uppercase(v-html='this.points')
-                        p(v-html='data.copy')
-                        p(v-html='data.copy2')
+                    h1.w-full(v-html='data.subhead')
+                    span.mt-3(v-html='data.copy')
                 footer
-                    button.red(@click='handleView("leaderboard")') {{data.button1}}
-                    button.primary(@click='handleView("restart")') {{data.button2}}
+                    button.start(@click='handleView' v-html='data.button') 
+                    small.mt-6(v-html='data.disclaim')
+            .modal-bg.slide-in(:style="this.modalSize")
+        footer
 </template>
 
 <script>
@@ -66,62 +52,46 @@ export default {
     z-index: 1
     // @include max
     .outro
-        position: relative
-        display: flex
-        flex-direction: column
+         position: relative
+        display: grid
+        grid-template-rows: 0.25fr auto 0.25fr
         width: 100%
         height: 100vh
         header, section, footer
             @include flex-center
         header
-            // background: linear-gradient(180deg, #0000008a, transparent)
-            max-width: none
-            padding-top: 1%
+            position: relative
+            min-height: 110px
+            .cb-logo
+                width: 35%
+                min-width: 300px
+                max-width: 450px
+                position: absolute
         section
-            height: 100%
-            h1
-                @include paris-font
-                font-size: 2.55rem
-                font-weight: 500
-                color: $fb-white
-                line-height: 1.15
-                opacity: 1 //
+            position: relative
+            align-items: flex-start
+            flex-flow: column
             .modal
-                display: grid
-                grid-template-rows: 0.5fr auto 1.5fr
-                width: 100%
-                height: auto
-                color: $cb-white
-                opacity: 0 //
-                // translate: 0 50% //
-                padding: 0
-                background: $cb-dark
-                header
-                    img
-                        max-width: 450px
-                section
-                    @include flex-center
-                    @include max
-                    @include x-font
-                    font-size: 1.4rem
-                    font-weight: 300
-                    margin: auto
-                    .details
-                        width: 50%
-                    .copy
-                        text-align: left
-                        padding-left: 2%
-                        h2
-                            font-size: 1.25em
-                        button
-                            margin-top: 1rem
-                    p
-                        margin-bottom: 1rem
-                footer
-                    justify-content: center
-                    button
-                        margin: auto 1rem
-                        max-width: 300px
+                grid-template-rows: 0.5fr auto
+            h1
+                @include x-font
+                font-size: 1.8rem
+                font-weight: 500
+                color: $cb-primary
+                line-height: 1.15
+                margin:  1rem 0
+                opacity: 1 //
+            span
+                color: $cb-black
+                font-size: 1.2rem
+                line-height: 1.75
+            footer
+                flex-direction: column
+                justify-content: flex-start
+                small
+                    font-weight: 400
+                    color: $cb-black
+                    margin-top: 1rem
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .outro-module
