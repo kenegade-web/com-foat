@@ -1,7 +1,7 @@
 <template lang="pug">
 .background-module
     .bg-transition
-        img(src='~static/CB_Logo_White_RGB.svg')
+        img(src='~static/CB_Horizontal_TagLineTagline_White.svg')
     .bg-main
     //- .bg-main(v-if='view === "intro" || view === "video" || view === "form" || view === "golf"')
     //- .bg-game(v-else :class='`${view}-${gamePart}`')

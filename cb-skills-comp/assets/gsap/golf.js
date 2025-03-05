@@ -501,7 +501,7 @@ export const golfGame = {
                 const checkPowerUp = () => {
                     let powerUp = Math.round(Math.random())
                     if(!this.$store.state.powerUpUsed && powerUp == 1) {
-                        const randomNum = Math.floor(Math.random() * 3)
+                        const randomNum = Math.floor(Math.random() * 3) 
                         this.$store.commit('setPowerUp', randomNum)
                         return true
                     }
