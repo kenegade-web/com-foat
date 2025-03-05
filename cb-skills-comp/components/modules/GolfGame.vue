@@ -3,7 +3,7 @@ include ../../assets/pug/index
 include ../../assets/pug/golf
 .game-module
     ModulesWindMeter
-    .dev power: {{golfPower}} direction: {{golfDirection}} wind: {{`${golfWind[0]}${golfWind[1]}` }} swings: {{golfSwings}} blocked: {{golfBlock}}
+    //- .dev power: {{golfPower}} direction: {{golfDirection}} wind: {{`${golfWind[0]}${golfWind[1]}` }} swings: {{golfSwings}} blocked: {{golfBlock}}
     .target-area(v-if='animate !== "reset"')
         +courseGolf
 </template>

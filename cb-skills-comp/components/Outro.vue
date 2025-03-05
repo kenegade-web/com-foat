@@ -52,7 +52,7 @@ export default {
     z-index: 1
     // @include max
     .outro
-         position: relative
+        position: relative
         display: grid
         grid-template-rows: 0.25fr auto 0.25fr
         width: 100%
