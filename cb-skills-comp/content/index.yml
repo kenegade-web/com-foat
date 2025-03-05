@@ -24,12 +24,12 @@ form:
     endTitle: You're all set
     copy: Play to win! Qualified leaderboard winners will receive an email notification with prize redemption details.
     formResponse: "Great!  Let's get started."
-howToPowerUp:
+howTo:
     logo: powerup-logo.svg
     title: How To Play
     copy: In golf and business, you have to evaluate your situation and react to the unexpected. Before each shot, activate a CB Powerup. To keep you on your toes, you must pick without knowing the conditions you’ll face. Are you feeling lucky?
     cadE: Hello again! Which powerup can I activate for your shot? 
-    buttons:
+    instructions:
       - icon: wind-meter.svg
         title: Check the Wind 
         desc: Steady winds will move the ball.
@@ -39,6 +39,19 @@ howToPowerUp:
       - icon: power-finger.svg
         title: Power Up
         desc: Drag arrow back and forth to set power.
+powerUps:
+    - video: 1062183252
+      title: You narrowly avoided a seagull. 
+      copy: That was close!  SD-WAN solutions from Comcast Business intelligently route traffic on your network. Adaptable for cloud, on-premises, or hybrid environments, they can be scaled to meet your network’s needs.
+      button: TO THE GREEN
+    - video: 1062183228
+      title: Your were locked in so the noisy fans didn’t disturb you!
+      copy: Congratulations, you maintained focus in the face of mounting distractions. Comcast Business helps with a portfolio of hosted voice services — for every size enterprise business — supported by our advanced network. Enjoy managed costs, simple management, a turn-key system experience, and great scalability. 
+      button: TO THE GREEN
+    - video: 1062133290
+      title: Your CB Powerup kept you on course!
+      copy: The unpredictable world isn’t so worrying when you have Comcast Business’s Global Secure Networking & Cybersecurity solutions. <br>24/7 network and monitoring through Managed Detection & Response (MDR), Endpoint with EDR, DDoS for Enterprise businesses, Comcast Business SASE, or SecurityEdge(TM) for small businesses, all add up to scalable security.
+      button: TO THE GREEN 
 golfShotResults:
     best:
       title: Amazing!

@@ -6,7 +6,7 @@
         p.my-8(v-html='data[this.resultSet].copy' v-if="this.resultSet == 'sand' || this.resultSet == 'water'")
         p(v-else) You landed on the green and your distance from the hole was:<br><span>{{golfResultString}}</span>
         footer
-            button.w-full(@click='handleNext' v-if="golfSwings < 3") NEXT SHOT
+            button.w-full(@click='handleNext' v-if="this.golfSwings < 3") NEXT SHOT
             button.w-full(@click='handleNext' v-else) FINISH
 </template>
 
@@ -40,10 +40,14 @@ export default {
             this.$store.commit('setAnimate', 'hideCadE')
         },
         handleNext() {
-            setTimeout(() => {
-                this.$store.commit('setAnimate', 'golfVideo')
-                setTimeout(() => this.$store.commit('setVideo', false), 1000)
-            }, 1000)
+            this.$store.commit('setVideo', false)
+            this.$store.commit('showResult', false)
+            this.$store.commit('handleWatched', false)
+            this.$store.commit('setAnimate', 'golfVideo')
+            // setTimeout(() => {
+            //     setTimeout(() => {
+            //     }, 1000)
+            // }, 1000)
         },
     },
 }
@@ -64,12 +68,12 @@ export default {
         max-width: 550px
         flex-flow: column
         justify-content: flex-start
-        // max-height: 60vh
         border-radius: 100%
         padding: 0 2.5%
         background: radial-gradient(circle at top, #0d62ff 27%, #192f61 170%)
-        opacity: 1 // gsap
-        transform: translateY(5%)
+        border: 3px solid $cb-white
+        box-shadow: 0 0 20px $cb-primary
+        transform: translateY(0%)
         color: white
         font-weight: 300
         img
@@ -79,15 +83,18 @@ export default {
                 max-width: 100px
         h3
             font-size: 2rem
+            font-weight: 500
             text-align: center
             margin: 0 auto
         p
+            width: 80%
             span
                 display: block
                 font-weight: 800
                 letter-spacing: -6px
                 font-size: 5rem
                 color: $cb-secondary
+                margin-top: -1rem
                 margin-bottom: 2rem
         footer
             @include flex-center

@@ -5,10 +5,10 @@
         section
             .modal#howto
                 header
-                    h1.mt-4(v-html='powerUpData.title')
+                    h1.mt-4(v-html='howToData.title')
                 section
                     .howtos.w-full
-                        .instruction(v-for="(howto, index) in powerUpData.buttons" :key="index")
+                        .instruction(v-for="(howto, index) in howToData.instructions" :key="index")
                             img(:src="`/howto/${howto.icon}`")
                             p.mb-2 {{ howto.title }}
                             p {{ howto.desc }}
@@ -22,7 +22,7 @@ import gsap from 'gsap'
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters({ powerUpData: 'powerUpData' }),
+        ...mapGetters({ howToData: 'howToData' }),
         ...mapState(['view', 'howto']),
         
     },

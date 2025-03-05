@@ -21,12 +21,17 @@ export const state = () => ({
     leaderboard: [],
     mobile: false,
     playVideo: false,
+    powerUpUsed: false,
+    showPowerUp: false,
+    powerUpIndex: 0,
+    question: 1,
     response: false,
     restart: false,
     round: 1,
     roundScore: 0,
     score: 0,
     showCadE: false,
+    showResult: false,
     summary: false,
     throws: 0,
     timeBonus: 10,
@@ -34,6 +39,7 @@ export const state = () => ({
     vidProgress: 0,
     video: 1,
     videoId: 983327332,
+    tempGolfVideoId: 1111111111,
     view: 'intro',
     watched: false,
     win: false,
@@ -87,7 +93,8 @@ export const getters = {
     introData: state => state.data.intro,
     introGolfData: state => state.data.golfIntro,
     golfShotResultData: state => state.data.golfShotResults,
-    powerUpData: state => state.data.howToPowerUp,
+    howToData: state => state.data.howTo,
+    powerUpData: state => state.data.powerUps,
     formData: state => state.data.form,
     leaderboardData: state => state.leaderboard,
     resultData: state => state.data.results,
@@ -194,6 +201,9 @@ export const mutations = {
     setVideoId(state, val) {
         state.golfVideoId = val
     },
+    setTempVideoId(state, val) {
+        state.tempGolfVideoId = val
+    },
     setBlock(state, val) {
         state.golfBlock = val
     },
@@ -209,8 +219,17 @@ export const mutations = {
     showResult(state, val) {
         state.showResult = val
     },
+    showPowerUp(state, val) {
+        state.showPowerUp = val
+    },
     updateGolf(state) {
         state.golfSwings < 3 && state.golfSwings++
+    },
+    setPowerUp(state, val) {
+        state.powerUpIndex = val
+        state.powerUpUsed = true
+        this.commit('showPowerUp', true)
+        this.commit('setVideoId', state.data.powerUps[state.powerUpIndex].video)
     },
     handleVideo(state) {
         state.video = state.video + 1
@@ -270,7 +289,6 @@ export const mutations = {
             : null
         state.summary = false
     },
-
 
     handleResponse(state, val) {
         state.response = val

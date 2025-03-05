@@ -54,7 +54,6 @@ export const golfGame = {
                 const randomDir = dir[Math.floor(Math.random() * dir.length)]
                 const randomVal = Math.floor(Math.random() * 15) + 1
                 return [randomDir, randomVal]
-                // return ['S', 0]
             }
               
               // Example usage
@@ -222,7 +221,7 @@ export const golfGame = {
             let dragWidth = bounds.width
             let hasVisibleFeedback = false
             
-            // ON PRRESS
+            // ON PRESS
             const handleStart = (e) => {
                 if (isDragging) return
                 isDragging = true
@@ -391,17 +390,17 @@ export const golfGame = {
                   }
                 const filterVideo = (input) => {
                     const lookupVids = {
-                        'L5-1': '1062070165',
-                        'L4-0': 'leftFarWater','L4-1': '1062200933', 'L4-2': '1062200924', 'L4-3': '1062070165', 'L4-4': '1062070165', 'L4-5': '1062070165',
-                        'L3-0': 'leftfarWater', 'L3-1': '1062200686', 'L3-2': '1062200660', 'L3-3': '1062201132', 'L3-4': '1062201122', 'L3-5': '1062070191',
-                        'L2-0': 'leftfarWater', 'L2-1': '1062200755', 'L2-2': '1062200745', 'L2-3': '1062201132', 'L2-4': '1062200723','L2-5': '1062070191',
-                        'L1-0': 'centerfarWater', 'L1-1': '1062200839', 'L1-2': '1062200755', 'L1-3': '1062200804', 'L1-4': '1062200794','L1-5': '1062200775','L1-6': '1062070191',
-                        'CC-0': 'centerfarWater', 'CC-1': '1062200893', 'CC-2': '1062200878', 'CC-3': '1062200906', 'CC-4': '1062200866', 'CC-5': '1062200852', 'CC-6': '1062070191',
-                        'R1-0': 'centerfarWater', 'R1-1': '1062201099', 'R1-2': '1062201099', 'R1-3': '1062201091', 'R1-4': '1062201077','R1-5': '1062201063', 'R1-6': '1062070191',
-                        'R2-0': 'rightfarWater', 'R2-1': '1062201044', 'R2-2': '1062201037', 'R2-3': '1062201020', 'R2-4': '1062097407','R2-5': '1062070191', 'R2-6': '1062070191',
-                        'R3-0': 'rightfarWater', 'R3-1': '1062201006', 'R3-2': '1062200997', 'R3-3': '1062200983', 'R3-4': '1062200973','R3-5': '1062070138', 'R3-6': '1062070191',
-                        'R4-0': 'rightfarWater', 'R4-1': '1062200961', 'R4-2': '1062200946', 'R4-3': '1062070138', 'R4-4': '1062070138','R4-5': '1062070138', 'R4-6': '1062070191',
-                        'R5-1': '1062070138',
+                        'L5-1': '1062563029',
+                        'L4-0': '1062563114','L4-1': '1062200933', 'L4-2': '1062200924', 'L4-3': '1062070165', 'L4-4': '1062070165', 'L4-5': '1062070165',
+                        'L3-0': '1062563114', 'L3-1': '1062200686', 'L3-2': '1062200660', 'L3-3': '1062201132', 'L3-4': '1062201122', 'L3-5': '1062070191',
+                        'L2-0': '1062563114', 'L2-1': '1062200755', 'L2-2': '1062200745', 'L2-3': '1062201132', 'L2-4': '1062200723','L2-5': '1062070191',
+                        'L1-0': '1062563135', 'L1-1': '1062200839', 'L1-2': '1062200755', 'L1-3': '1062200804', 'L1-4': '1062200794','L1-5': '1062200775','L1-6': '1062070191',
+                        'CC-0': '1062563135', 'CC-1': '1062200893', 'CC-2': '1062200878', 'CC-3': '1062200906', 'CC-4': '1062200866', 'CC-5': '1062200852', 'CC-6': '1062563070',
+                        'R1-0': '1062563135', 'R1-1': '1062201099', 'R1-2': '1062201099', 'R1-3': '1062201091', 'R1-4': '1062201077','R1-5': '1062201063', 'R1-6': '1062070191',
+                        'R2-0': '1062562998', 'R2-1': '1062201044', 'R2-2': '1062201037', 'R2-3': '1062201020', 'R2-4': '1062097407','R2-5': '1062070191', 'R2-6': '1062070191',
+                        'R3-0': '1062562998', 'R3-1': '1062201006', 'R3-2': '1062200997', 'R3-3': '1062200983', 'R3-4': '1062200973','R3-5': '1062563038', 'R3-6': '1062563038',
+                        'R4-0': '1062562998', 'R4-1': '1062200961', 'R4-2': '1062200946', 'R4-3': '1062070138', 'R4-4': '1062070138','R4-5': '1062070138', 'R4-6': '1062070191',
+                        'R5-1': '1062563010',
                     }
                     return lookupVids[input] || input
                 }
@@ -446,8 +445,8 @@ export const golfGame = {
                 const getShot = `${pathId}-${powerId}`
                 const result = getResult(adjustedDirection, adjustedPower)
                 const landing = checkLanding(getShot)
-                // this.$store.commit('setLanding', checkLanding(getShot))
                 
+
                 // Convert inches to feet and inches string
                 const inchesToFeetAndInches = (inches) => {
                     const feet = Math.floor(inches / 12)
@@ -499,14 +498,34 @@ export const golfGame = {
                     console.error(`#${pathId} not found!`)
                 }
                 
+                const checkPowerUp = () => {
+                    let powerUp = Math.round(Math.random())
+                    if(!this.$store.state.powerUpUsed && powerUp == 1) {
+                        const randomNum = Math.floor(Math.random() * 3)
+                        this.$store.commit('setPowerUp', randomNum)
+                        return true
+                    }
+                    return false
+                }
+
                 setTimeout(() => {
-                    this.$store.commit('setAnimate', 'golfVideo')
-                    this.$store.commit('updateGolf')
-                    this.$store.commit('setVideoId', filterVideo(filterShot(getShot)))
-                    setTimeout(() => {
-                        this.$store.commit('setVideo', true)
-                        
-                    }, 3000)
+                    if (checkPowerUp()) {
+                        this.$store.commit('setAnimate', 'golfVideo')
+                        this.$store.commit('updateGolf')
+                        this.$store.commit('setTempVideoId', filterVideo(filterShot(getShot)))
+                        setTimeout(() => {
+                            this.$store.commit('setVideo', true)
+                        }, 2000)
+                    } else {
+
+                        this.$store.commit('setAnimate', 'golfVideo')
+                        this.$store.commit('updateGolf')
+                        this.$store.commit('setVideoId', filterVideo(filterShot(getShot)))
+                        setTimeout(() => {
+                            this.$store.commit('setVideo', true)
+                        }, 3000)
+
+                    }
                 }, 1000)
                 
                 isDragging = false

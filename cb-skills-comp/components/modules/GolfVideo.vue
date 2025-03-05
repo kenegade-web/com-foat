@@ -1,9 +1,10 @@
 <template lang="pug">
 .golfVideo-module
-    .dev
-        button(@click='handleNext') NEXT
-    ModulesResultModal(v-if='showResult')
-    .video(:class='`v${videoId}`' :key='videoId')
+    //- .dev
+    //-     button(@click='handleNext') NEXT
+    ModulesResultModal(v-if='showResult && !showPowerUp')
+    ModulesPowerUpModal(v-if='showResult && showPowerUp')
+    .video(:class='`v${videoId}`' :key='golfVideoId')
     .bg(class='q1')
 </template>
 
@@ -12,7 +13,8 @@ import { mapState, mapGetters } from 'vuex'
 import Player from '@vimeo/player'
 export default {
     computed: {
-        ...mapGetters({ videoId: 'videoId' }), ...mapState(['view', 'playVideo', 'question', 'video', 'watched', 'golfShot', 'golfVideoId', 'golfSwings', 'golfBlock', 'golfResultString', 'showResult'])
+        ...mapGetters({ videoId: 'videoId' }),
+        ...mapState(['view', 'playVideo', 'video', 'watched', 'golfShot', 'golfVideoId', 'golfSwings', 'golfBlock', 'golfResultString', 'showResult', 'showPowerUp'])
     },
     mounted() {
         this.setVideo(this.golfVideoId)
@@ -21,7 +23,7 @@ export default {
         playVideo(val) {
             if (val) {
                 this.$nextTick(() => {
-                    this.setVideo(golfVideoId)
+                    this.setVideo(this.golfVideoId)
                 })
             }
         },
@@ -29,6 +31,7 @@ export default {
             if (val === true) {
                 this.$nextTick(() => {
                     this.$store.commit('showResult', true)
+                    console.log('showResult', this.$store.state.showResult)
                 })
             }
         },
@@ -59,6 +62,7 @@ export default {
                     if (vid.percent >= 0.97) {
                         player.pause()
                         this.$store.commit('handleWatched', true)
+                        this.$store.commit('handlePlayVideo', false)
                         setTimeout(() => {
                             this.$store.commit('setFreeze', false)
                         }, 1500)

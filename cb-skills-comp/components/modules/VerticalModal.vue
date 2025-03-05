@@ -40,10 +40,11 @@ export default {
         justify-content: flex-start
         // max-height: 60vh
         border-radius: 100%
+        border: 3px solid $cb-white
+        box-shadow: 0 0 20px $cb-primary
         padding: 0 2.5%
         background: radial-gradient(circle at top, #0d62ff 27%, #192f61 170%)
-        opacity: 1 // gsap
-        transform: translateY(5%)
+        transform: translateY(-5%)
         color: white
         font-weight: 300
         img
