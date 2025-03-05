@@ -1,7 +1,7 @@
 <template lang="pug">
 section
     .modal#leaderboard
-        h1 2024 Leaderboard
+        h1 2025 Leaderboard
         .column.board-grid.grid1
             ModulesLeaderboardEntry(v-for='(entry, index) in all' :key='index' :rank='index' :medal='entry.medal' :name='entry.display_name' :correct='entry.correct' :football='entry.soccer' :archery='entry.archery' :basketball='entry.basketball' :score='entry.score')
 </template>
@@ -71,7 +71,7 @@ export default {
             this.$store.commit('handleLeader')
         },
         goHome() {
-            window.location = '/olympics-2024/game'
+            window.location = '/cb-skills-comp/game'
         },
         handleMobile(val) {
             // watch media query
@@ -118,7 +118,7 @@ section
   margin-top: 2dvh
   flex-wrap: wrap
   h1
-    @include paris-font
+    @include x-font-bold
   button
     flex-basis: 100%
     z-index: 10

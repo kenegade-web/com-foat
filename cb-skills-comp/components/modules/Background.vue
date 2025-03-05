@@ -53,28 +53,8 @@ export default {
             height: auto
             object-fit: contain
     .bg-main
-        background-image: url(~static/bg-temp.jpg)
-    .bg-game
-        opacity: 0
-        z-index: 3
-        &.soccer-intro, &.soccer-trivia
-            opacity: 1
-            background-image: url(~static/football-stadium.jpg)
-        &.soccer-howto, &.soccer-action
-            opacity: 1
-            background-image: url(~static/football-field.svg)
-        &.archery-intro, &.archery-trivia
-            opacity: 1
-            background-image: url(~static/archery-field-alt.jpg)
-        &.archery-howto, &.archery-action
-            opacity: 1
-            background-image: url(~static/archery-bg.svg)
-        &.basketball-intro, &.basketball-trivia
-            opacity: 1
-            background-image: url(~static/bercy-arena.avif)
-        &.basketball-howto, &.basketball-action
-            opacity: 1
-            background-image: url(~static/basketball-bg.png)
+        background-image: url(~static/bg-temp-noflag.jpg)
+    
     .video
         opacity: 0
         position: absolute

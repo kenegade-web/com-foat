@@ -5,7 +5,7 @@
         section
             .modal#outro
                 header
-                    img(src="~static/QfG-Logo.svg")
+                    img(src="~static/players_cb_lockup.png")
                 section
                     .details
                         span(v-if="medal === 'gold'")

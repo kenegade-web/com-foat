@@ -67,11 +67,12 @@ export default {
         },
     },
     router: {
-        // base: process.env.NODE_ENV === 'production' ? '/olympics-2024/game' : '/',
-        base: process.env.NODE_ENV === 'production' ? '/quest-for-gold/game' : '/',
+        // base: process.env.NODE_ENV === 'production' ? '/cb-skills-comp/game' : '/',
+        base: process.env.NODE_ENV === 'production' ? '/cb-skills-comp/preview' : '/',
     },
     generate: {
-        dir: 'game',
+        dir: 'preview',
+        // dir: 'game',
     },
     server: {
         host: '0.0.0.0', // default: localhost

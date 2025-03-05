@@ -59,7 +59,7 @@ export default {
                     cursor: pointer 
 .bg
     @include flex-center-absolute
-    background-image: url(~static/athlete-parade.jpg)
+    background-image: url(~static/bg-temp-noflag.jpg)
     background-color: $cb-dark
     background-size: cover
     z-index: 1

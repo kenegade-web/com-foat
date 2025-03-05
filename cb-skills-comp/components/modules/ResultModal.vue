@@ -73,7 +73,7 @@ export default {
         background: radial-gradient(circle at top, #0d62ff 27%, #192f61 170%)
         border: 3px solid $cb-white
         box-shadow: 0 0 20px $cb-primary
-        transform: translateY(0%)
+        transform: translateY(-5%)
         color: white
         font-weight: 300
         img
