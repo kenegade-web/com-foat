@@ -7,7 +7,6 @@
             .modal(v-if='intro')
                 header
                     img.cb-logo(src="players_cb_lockup.png")
-                    //- img.mt-3(src="QfG-Logo.svg")
                 section
                     h1.w-full(v-html='data.subhead')
                     span.mt-3(v-html='data.copy')

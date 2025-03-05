@@ -77,7 +77,7 @@ export const state = () => ({
     golfVideo: false,
     golfVideoId: '',
     golfShot: '',
-    golfSwings: 0,
+    golfSwings: 2,
     golfBlock: 0,
     golfResultRaw: 0,
     golfResultString: '',
@@ -102,11 +102,11 @@ export const getters = {
 }
 export const mutations = {
     handleView(state, val) {
-        console.log('handleView:', state.view)
         if(val) {
             state.view = val
             return
         }
+        console.log('handleView:', state.view)
         switch (state.view) {
             case 'intro':
                     state.view = 'golf'
@@ -141,8 +141,6 @@ export const mutations = {
                         state.gamePart = 'done'
                         break
                     case 'done':
-                        // state.videoId = 990303891
-                        // this.commit('setFinalScore')
                         state.view = 'outro'
                         this.commit('GA_RESULTSET')
                         // setTimeout(() => {
@@ -155,33 +153,7 @@ export const mutations = {
                 }
                 break
             case 'outro':
-            case 'restart':
-                    state.animate = '',
-                    state.answer = false,
-                    state.bonus = 0,
-                    state.correct = 0,
-                    state.entry.archery = 0,
-                    state.entry.basketball = 0,
-                    state.entry.medal = '',
-                    state.entry.score = 0,
-                    state.entry.soccer = 0,
-                    state.formResponse = '',
-                    state.freeze = false,
-                    state.gamePart = 'intro',
-                    state.howto = false,
-                    state.intro = false,
-                    state.leaderboard = [],
-                    state.playVideo = false,
-                    state.question = 1,
-                    state.questionBank = [],
-                    state.response = false,
-                    state.round = 1,
-                    state.roundScore = 0,
-                    state.score = 0,
-                    state.summary = false,
-                    state.throws = 0,
-                    state.view = 'feature-video'
-                    state.win = false
+            
                 break
         }
     },
@@ -316,7 +288,35 @@ export const mutations = {
     },
 
     handleRestart(state) {
-        state.restart = true
+        state.animate = 'playBgOut',
+        state.formResponse = '',
+        state.freeze = false,
+        state.view = 'intro',
+        state.gamePart = 'chooseClub',
+        state.howto = false,
+        state.intro = true,
+        state.leaderboard = [],
+        state.playVideo = false,
+        state.response = false,
+        state.round = 1,
+        state.roundScore = 0,
+        state.score = 0,
+        state.showCadE = false,
+        state.summary = false,
+        state.golfPower = 0,
+        state.golfDirection = 0,
+        state.golfWind = [],
+        state.golfVideo = false,
+        state.golfVideoId = '',
+        state.golfShot = '',
+        state.golfSwings = 0,
+        state.golfBlock = 0,
+        state.golfResultRaw = 0,
+        state.golfResultString = '',
+        state.golfFinalResultRaw = 100000,
+        state.golfFinalResultString = '',
+        state.golfLanding = ''
+        state.watched = false
     },
 
     setFreeze(state, val) {

@@ -11,7 +11,7 @@ intro:
 golfIntro:
     title: Choose Your Club
     copy1: Selecting the proper equipment is critical. With speeds up to 400Gbps, Comcast Business is certainly doing something right.
-    copy2: Greetings! I’m Cad-E, Comcast Business’s virtual AI caddy, here to help you start strong and optimize your choices.<br><br>Based on my quick analysis, I would recommend the wedge.
+    copy2: Greetings! I’m Cad-E, Comcast Business’ virtual AI caddy, here to help you start strong and optimize your choices.<br><br>Based on my quick analysis, I would recommend the wedge.
     buttons:
       - icon: putter.svg
         club: Putter
@@ -23,7 +23,7 @@ form:
     title: Post Your Score
     copy: Qualified leaderboard winners will receive an email notification with prize redemption details.
     endTitle: You're All Set
-    endCopy: Talk to our team to learn more about how our high-performance connectivity, unified communications, and robust networking and cybersecurity solutions can take your company to a Championship level.   
+    endCopy: Talk to our team to learn more about how our high-performance connectivity, unified communications, and robust networking and cybersecurity solutions can take your company to a championship level.   
     formResponse: "Great!  Let's get started."
     button1: Leaderboard
     button2: Play Again
@@ -53,7 +53,7 @@ powerUps:
       button: TO THE GREEN!
     - video: 1062133290
       title: Your CB Power Up kept you on course!
-      copy: The unpredictable world isn’t so worrying when you have Comcast Business’s Global Secure Networking & Cybersecurity solutions. <br>24/7 network and monitoring through Managed Detection & Response (MDR), Endpoint with EDR, DDoS for Enterprise businesses, Comcast Business SASE, or SecurityEdge<sup>TM</sup> for small businesses, all add up to scalable security.
+      copy: The unpredictable world isn’t so worrying when you have Comcast Business’ Global Secure Networking & Cybersecurity solutions. <br>24/7 network and monitoring through Managed Detection & Response (MDR), Endpoint with EDR, DDoS for Enterprise businesses, Comcast Business SASE, or SecurityEdge<sup>TM</sup> for small businesses, all add up to scalable security.
       button: TO THE GREEN! 
 golfShotResults:
     best:

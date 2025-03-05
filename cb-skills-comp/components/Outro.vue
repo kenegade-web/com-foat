@@ -12,7 +12,7 @@
                     span.mt-3(v-html="scoreCopy")
                     //- span.mt-3(v-html='data.copy')
                 footer
-                    button.restart(@click="handleView('restart')" v-html='data.button2') 
+                    button.restart(@click="handleRestart()" v-html='data.button2') 
                     button.start(@click="handleView('form')" v-html='data.button1') 
             .modal-bg.slide-in(:style="this.modalSize")
         footer
@@ -56,6 +56,9 @@ export default {
     methods: {
         handleView(val) {
             this.$store.commit('handleView', val)
+        },
+        handleRestart(val) {
+            this.$store.commit('handleRestart')
         },
     },
     setModalBG() {
@@ -119,6 +122,7 @@ export default {
                         color: $cb-primary
                         &:hover
                             background: $cb-dark
+                            color: $cb-white
             .modal-bg
                 min-height: 550px
                 height: auto

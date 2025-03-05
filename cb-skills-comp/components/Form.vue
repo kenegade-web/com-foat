@@ -52,7 +52,7 @@
                     p(v-html='data.endCopy')
                 footer
                     button.start(@click="handleView('leaderboard')" v-html='data.button1') 
-                    button.restart(@click="handleView('restart')" v-html='data.button2') 
+                    button.restart(@click="handleRestart()" v-html='data.button2') 
                 //- footer
                 //-     button.primary(@click='handleView()') Let's Grab a Club
             .modal-bg.slide-in
@@ -71,14 +71,15 @@ export default {
             errors: [],
             entry: {
                 display_name: 'Kenegade',
-                first_name: 'Ken',
-                last_name: 'Hall',
-                email: 'kenegade@gmail.com',
+                email: '',
                 marketing: true,
             },
         }
     },
     methods: {
+        handleRestart(val) {
+            this.$store.commit('handleRestart')
+        },
         handleView() {
             this.$store.commit('handleView', 'restart')
             this.$store.commit('handleFreeze', { val: true, time: 1500 })

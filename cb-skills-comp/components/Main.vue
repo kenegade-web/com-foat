@@ -100,6 +100,9 @@ export default {
 				// 	this.$store.commit('handleNext') // <-- smells
 				// }, 2000)
 			}
+			if (val === 'playBgOut') {
+				this.playBgOut()
+			}
 			if (val === 'summary') {
 				setTimeout(() => {
 					this.playSummary()

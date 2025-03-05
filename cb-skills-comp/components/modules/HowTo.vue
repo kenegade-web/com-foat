@@ -12,7 +12,6 @@
                             img(:src="`howto/${howto.icon}`")
                             p.mb-2 {{ howto.title }}
                             p {{ howto.desc }}
-                        //- p.text-left.py-3(v-html='powerUpData.copy')
                     button(@click='handleView') Got It
             .modal-bg(:style="this.modalSize")
 </template>
@@ -30,8 +29,6 @@ export default {
         gsap.set('.modal#howto', { x: "-100%" })
         gsap.set('.modal-bg', { opacity: 0 })
         const tl = gsap.timeline()
-            // tl.to('.howto-module', { x: 0, duration: 1, ease: 'sine' }, '0.5')
-            //   .to('.modal-bg', { x: 75, duration: 2, ease: 'power.inOut' }, '< 1')
         tl.to('.modal#howto', { duration: 1, x: 0, delay: .5, ease: 'power.inOut' })
         tl.set('.modal-bg', { opacity: 1 })
         tl.to('.modal-bg', { duration: 2.5, x: 75,  ease: 'power.inOut'})
