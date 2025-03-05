@@ -10,11 +10,14 @@
 
 <script>
 import { mapState, mapGetters } from 'vuex';
-
+import gsap from 'gsap'
 export default {
     computed: {
         ...mapState(['view', 'powerUpIndex', 'tempGolfVideoId']),
         ...mapGetters({ data: 'powerUpData' }),
+    },
+    mounted() {
+        this.$store.commit('setAnimate', 'showModal')
     },
     methods: {
         handleShotResult() {

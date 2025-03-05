@@ -74,7 +74,7 @@ export default {
         header, section, footer
             @include flex-center
         header
-            background: linear-gradient(180deg, #0000008a, transparent)
+            // background: linear-gradient(180deg, #0000008a, transparent)
             max-width: none
             padding-top: 1%
         section

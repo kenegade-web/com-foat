@@ -28,9 +28,22 @@ export const animations = {
             gsap.set('.vertical-modal>.modal', { y: "+100%", scale: 0})
             const tl = gsap.timeline()
             tl.to('.vertical-modal', { opacity: 1, duration: .25, ease: 'sine' }, '0.5')
-              .to('.vertical-modal>.modal', { y: "8%", scale: 1, duration: .75, ease: 'back.out' }, '< .25')
+              .to('.vertical-modal>.modal', { y: "0%", scale: 1, duration: .75, ease: 'back.out' }, '< .25')
         },
         hideCadE() {
+            gsap.to('.vertical-modal', { duration: .5, opacity: 0, delay: .5 })
+            gsap.to('.vertical-modal>.modal', { duration: .5, y: "+50%", scale: 0,  ease: 'back.in', onComplete: () => this.$store.commit('handleView')  })
+            gsap.to('.vertical-modal', { duration: 0, bottom: '-100%'}) // fix pointer event
+        },
+
+        showModal() {
+            gsap.set('.vertical-modal', { opacity: 0 })
+            gsap.set('.vertical-modal>.modal', { y: "+100%", scale: 0})
+            const tl = gsap.timeline()
+            tl.to('.vertical-modal', { opacity: 1, duration: .25, ease: 'sine' }, '0.5')
+              .to('.vertical-modal>.modal', { y: "0%", scale: 1, duration: .75, ease: 'back.out' }, '< .25')
+        },
+        hideModal() {
             gsap.to('.vertical-modal', { duration: .5, opacity: 0, delay: .5 })
             gsap.to('.vertical-modal>.modal', { duration: .5, y: "+50%", scale: 0,  ease: 'back.in', onComplete: () => this.$store.commit('handleView')  })
             gsap.to('.vertical-modal', { duration: 0, bottom: '-100%'}) // fix pointer event

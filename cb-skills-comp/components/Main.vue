@@ -46,6 +46,16 @@ export default {
 					this.hideCadE()
 				})
 			}
+			if (val === 'showModal') {
+				this.$nextTick(() => {
+					this.showModal()
+				})
+			}
+			if (val === 'hideModal') {
+				this.$nextTick(() => {
+					this.hideModal()
+				})
+			}
 			if (val === 'form') {
 				this.playForm()
 			}

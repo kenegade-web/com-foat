@@ -5,7 +5,7 @@
     ModulesResultModal(v-if='showResult && !showPowerUp')
     ModulesPowerUpModal(v-if='showResult && showPowerUp')
     .video(:class='`v${videoId}`' :key='golfVideoId')
-    .bg(class='q1')
+    .bg
 </template>
 
 <script>
@@ -98,8 +98,8 @@ export default {
         @include flex-center-absolute
         background-size: cover
         z-index: 1
-        &.q1
-            background-image: url(~static/golf-bg-1.jpg)
+        background-image: url(~static/golf-bg-1.jpg)
+        background-position: center center
     .dev
         display: flex
         flex-flow: column
@@ -116,7 +116,7 @@ export default {
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .golfVideo-module
         .video
-            top: 140px
+            // top: 140px
             bottom: 0px
         .bg.q0
             background-position: bottom

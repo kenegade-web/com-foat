@@ -7,7 +7,7 @@
         p(v-else) You landed on the green and your distance from the hole was:<br><span>{{golfResultString}}</span>
         footer
             button.w-full(@click='handleNext' v-if="this.golfSwings < 3") NEXT SHOT
-            button.w-full(@click='handleNext' v-else) FINISH
+            button.w-full(@click='handleView' v-else) FINISH
 </template>
 
 <script>
@@ -33,11 +33,12 @@ export default {
         },
     },
     mounted() {
-        console.log('golfResults', this.golfResultRaw)
+        // gsa
+        this.$store.commit('setAnimate', 'showModal')
     },
     methods: {
         handleView() {
-            this.$store.commit('setAnimate', 'hideCadE')
+            this.$store.commit('setAnimate', 'hideModal')
         },
         handleNext() {
             this.$store.commit('setVideo', false)
