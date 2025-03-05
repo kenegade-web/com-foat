@@ -101,8 +101,12 @@ export const getters = {
     videoId: state => state.data.videos[state.video],
 }
 export const mutations = {
-    handleView(state) {
+    handleView(state, val) {
         console.log('handleView:', state.view)
+        if(val) {
+            state.view = val
+            return
+        }
         switch (state.view) {
             case 'intro':
                     state.view = 'golf'
@@ -137,16 +141,16 @@ export const mutations = {
                         state.gamePart = 'done'
                         break
                     case 'done':
-                        state.videoId = 990303891
-                        this.commit('setFinalScore')
+                        // state.videoId = 990303891
+                        // this.commit('setFinalScore')
                         state.view = 'outro'
                         this.commit('GA_RESULTSET')
-                        setTimeout(() => {
-                            this.dispatch('audio/handleAudio', {
-                                mode: 'play',
-                                audioId: 'music',
-                            })
-                        }, 2800)
+                        // setTimeout(() => {
+                        //     this.dispatch('audio/handleAudio', {
+                        //         mode: 'play',
+                        //         audioId: 'music',
+                        //     })
+                        // }, 2800)
                         break
                 }
                 break

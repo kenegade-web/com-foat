@@ -4,15 +4,16 @@
     .outro
         header
         section
-            .modal(v-if='intro')
+            .modal#outro
                 header
                     img.cb-logo(src="players_cb_lockup.png")
                 section
-                    h1.w-full(v-html='data.subhead')
-                    span.mt-3(v-html='data.copy')
+                    h1.w-full(v-html='data.title')
+                    span.mt-3(v-html="scoreCopy")
+                    //- span.mt-3(v-html='data.copy')
                 footer
-                    button.start(@click='handleView' v-html='data.button') 
-                    small.mt-6(v-html='data.disclaim')
+                    button.restart(@click="handleView('restart')" v-html='data.button2') 
+                    button.start(@click="handleView('form')" v-html='data.button1') 
             .modal-bg.slide-in(:style="this.modalSize")
         footer
 </template>
@@ -22,22 +23,46 @@ import { mapState, mapGetters } from 'vuex'
 import gsap from 'gsap'
 export default {
     mounted() {
-        gsap.set('.modal#outro', { x: "100%" })
-        // gsap.to('.modal#outro', { duration: 1, x: 0,  opacity: 1, ease: 'power4.out' })
-        gsap.to('.modal#outro', { duration: 1, x: 0, delay: 6.5, opacity: 1, ease: 'power4.out' })
+        gsap.set('.modal#outro', { x: "-100%" })
+        gsap.set('.modal-bg', { opacity: 0 })
+        const tl = gsap.timeline()
+            tl.to('.modal#outro', { duration: 1, x: 0, delay: 2.5, ease: 'power.inOut' })
+            tl.set('.modal-bg', { opacity: 1 })
+            tl.to('.modal-bg', { duration: 2.5, x: 75,  ease: 'power.inOut'})
+
+        setTimeout(() => {
+             this.setModalBG()
+        }, 1000);
+
+        window.addEventListener('resize', () => {
+                this.setModalBG()
+        })
     },
+    
     computed: {
         ...mapGetters({ data: 'resultData' }),
-        ...mapState(['view', 'score', 'win', 'medal']),
-        points() {
-            return `You Scored <span style="font-weight: 700; text-shadow: 4px -4px 0 rgb(0 0 0 / 0.15), 4px 4px 0 rgb(0 0 0 / 0.15), -4px 4px 0 rgb(0 0 0 / 0.15), -4px -4px 0 rgb(0 0 0 / 0.15); line-height: 1.15; margin: -1rem 0 2rem 0;">${this.score}</span> POINTS!`
+        ...mapState(['view', 'score', 'win', 'golfFinalResultString']),
+        scoreCopy() {
+            return `After three shots, your best distance was <strong>${this.golfFinalResultString }</strong>.  Check out the leaderboard to see how you fared against the pack. You delivered an outstanding performance, just like Comcast Business.`
         },
+    },
+    data() {
+        return {
+            modalSize: {
+                height: 'auto',
+            }
+        }
     },
     methods: {
         handleView(val) {
-            console.log(val)
-            val === 'restart' ? this.$store.commit('handleView') : this.$store.dispatch('goToLeaderboard')
+            this.$store.commit('handleView', val)
         },
+    },
+    setModalBG() {
+        let box = document.querySelector('.modal')
+        let init = box.getBoundingClientRect()
+        this.modalSize.height = init.height + 'px' 
+        console.log(this.modalSize.height)
     },
 }
 </script>
@@ -72,26 +97,33 @@ export default {
             align-items: flex-start
             flex-flow: column
             .modal
-                grid-template-rows: 0.5fr auto
+                grid-template-rows: 0.25fr auto
             h1
                 @include x-font
-                font-size: 1.8rem
+                font-size: 2.85rem
                 font-weight: 500
                 color: $cb-primary
                 line-height: 1.15
                 margin:  1rem 0
-                opacity: 1 //
             span
                 color: $cb-black
-                font-size: 1.2rem
+                font-size: 1.4rem
                 line-height: 1.75
             footer
-                flex-direction: column
-                justify-content: flex-start
-                small
-                    font-weight: 400
-                    color: $cb-black
-                    margin-top: 1rem
+                flex-direction: row
+                justify-content: center
+                button
+                    margin: 0 1rem
+                    &.restart
+                        background: $cb-secondary
+                        color: $cb-primary
+                        &:hover
+                            background: $cb-dark
+            .modal-bg
+                min-height: 550px
+                height: auto
+
+
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .outro-module

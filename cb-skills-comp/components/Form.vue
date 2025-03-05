@@ -9,7 +9,7 @@
                     h1(v-html='data.title')
                 section(class="w-10/12 mx-auto" v-if='!formResponse')
                     p(v-html='data.copy')
-                    .form.mt-3
+                    .form.my-4
                         span.flex.name-section
                             p
                                 label(for='display_name')
@@ -32,21 +32,27 @@
                                     span *
                                     | Email
                                 input(type='email' name="email" v-model='entry.email' placeholder="Email")
-                        p.flex.checkbox.mt-3
-                            label.mb-0.pb-0.leading-5(for='marketing')
-                                span
-                                    | By entering your email address and clicking “Choose Your Club  ”, you agree to receive marketing and sales emails from Comcast Business and PGA TOUR.  You agree to Comcast’s and PGA Tour’s respective privacy policies, available at: <a href="https://www.xfinity.com/privacy/policy" target="_blank">Comcast Privacy Policy</a> and <a href="https://www.pgatour.com/company/privacy-policy" target="_blank">PGA Privacy Policy</a>.
+                        p.flex.mt-3
+                            label.mb-0.pb-0(for='marketing')
+                                span(style="line-height: 1.7")
+                                    | By entering your email address and clicking “Post My Score”, you agree to receive marketing and sales emails from Comcast Business and PGA TOUR.  You agree to Comcast’s and PGA Tour’s respective privacy policies, available at: <a href="https://www.xfinity.com/privacy/policy" target="_blank">Comcast Privacy Policy</a> and <a href="https://www.pgatour.com/company/privacy-policy" target="_blank">PGA Privacy Policy</a>.
                         p.errors.text-sm.float-left.pl-3.w-full(v-if="this.errors.length") Please correct the following error(s):
                             ul
                                 li(v-for="error in errors") {{ error }}
                         .response(v-else)
                             p.form-response(v-html='formResponse')
                 footer
-                    button(@click='checkForm') Choose Your Club
+                    button(@click='checkForm') POST MY SCORE
                     
             .modal.response(v-else)                
                 header(class="w-10/12 mx-auto pb-4")
-                    h1.text-center(v-html='data.endTitle')
+                    img.cb-logo(src="players_cb_lockup.png")
+                section    
+                    h3.text-center(v-html='data.endTitle')
+                    p(v-html='data.endCopy')
+                footer
+                    button.start(@click="handleView('leaderboard')" v-html='data.button1') 
+                    button.restart(@click="handleView('restart')" v-html='data.button2') 
                 //- footer
                 //-     button.primary(@click='handleView()') Let's Grab a Club
             .modal-bg.slide-in
@@ -74,7 +80,7 @@ export default {
     },
     methods: {
         handleView() {
-            this.$store.commit('handleView')
+            this.$store.commit('handleView', 'restart')
             this.$store.commit('handleFreeze', { val: true, time: 1500 })
         },
         checkForm(e) {
@@ -119,21 +125,22 @@ export default {
             @include flex-start
         section
             header, section
-                @include flex-start
+                @include flex-center
                 flex-direction: column
             header
                 h1
-                    width: 100%
-                    @include x-font-bold
-                    font-size: 3rem
+                    @include x-font
+                    font-size: 2.5rem
                     font-weight: 500
-                    text-transform: uppercase
-                    text-align: center
+                    color: $cb-primary
+                    line-height: 1.15
+                    margin:  1rem 0
             section
                 @include x-font
                 font-size: 1.4rem
                 font-weight: 300
                 margin: auto
+                color: $cb-dark
                 .form
                     display: flex
                     flex-flow: column
@@ -181,8 +188,42 @@ export default {
         .modal.response
             @include flex-center
             flex-direction: column
+            justify-content: flex-start
             header
                 @include flex-center
+                @include x-font
+                img.cb-logo
+                    width: 80%
+                    max-width: 500px
+                    margin: 0 auto
+            section
+                @include flex-center
+                margin-top: 0rem
+                margin-bottom: 4rem
+                h3
+                    color: $cb-primary
+                    font-size: 2.85rem
+                    font-weight: 300
+                    line-height: 1.15
+                    text-align: center
+                    margin: 1rem 0
+                p
+                    color: $cb-black
+                    font-size: 1.4rem
+                    font-weight: 300
+            footer
+                flex-direction: row
+                justify-content: center
+                button
+                    margin: 0 1rem
+                    &.start
+                        background: $cb-secondary
+                        color: $cb-primary
+                        &:hover
+                            background: $cb-dark
+                            color: $cb-white
+                
+
         .modal-bg
             min-height: 550px
             height: auto

@@ -56,6 +56,11 @@ export default {
 					this.hideModal()
 				})
 			}
+			if (val === 'endModal') {
+				this.$nextTick(() => {
+					this.hideEndModal()
+				})
+			}
 			if (val === 'form') {
 				this.playForm()
 			}
@@ -90,10 +95,10 @@ export default {
 			if (val === 'outro') {
 				setTimeout(() => {
 					this.playBgOut()
-				}, 1000)
-				setTimeout(() => {
-					this.$store.commit('handleNext') // <-- smells
 				}, 2000)
+				// setTimeout(() => {
+				// 	this.$store.commit('handleNext') // <-- smells
+				// }, 2000)
 			}
 			if (val === 'summary') {
 				setTimeout(() => {
@@ -127,7 +132,8 @@ export default {
     font-size: 150%
     font-weight: 600
     height: 100vh
-    background: $cb-dark
+    background-image: url(~static/cb_radial_gradient.svg)
+    background-size: cover
     header, section, footer
         @include flex-center
         position: relative

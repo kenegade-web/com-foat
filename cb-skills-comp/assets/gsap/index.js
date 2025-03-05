@@ -45,8 +45,16 @@ export const animations = {
         },
         hideModal() {
             gsap.to('.vertical-modal', { duration: .5, opacity: 0, delay: .5 })
-            gsap.to('.vertical-modal>.modal', { duration: .5, y: "+50%", scale: 0,  ease: 'back.in', onComplete: () => this.$store.commit('handleView')  })
-            gsap.to('.vertical-modal', { duration: 0, bottom: '-100%'}) // fix pointer event
+            gsap.to('.vertical-modal>.modal', { duration: .5, y: "+50%", scale: 0,  ease: 'back.in', onComplete: () => this.$store.commit('handleView') })
+            // gsap.to('.vertical-modal', { duration: 0, bottom: '-100%'}) // fix pointer event
+        },
+        hideEndModal() {
+            gsap.to('.vertical-modal', { duration: .5, opacity: 0, delay: .5 })
+            gsap.to('.vertical-modal>.modal', { duration: .5, y: "+50%", scale: 0, ease: 'back.in', onComplete: () => this.$store.commit('showResult', false) })
+            setTimeout(() => {
+                this.$store.commit('handleView')
+            }, 2000);
+            // gsap.to('.vertical-modal', { duration: 0, bottom: '-100%'}) // fix pointer event
         },
 
         // x_x
@@ -96,17 +104,9 @@ export const animations = {
             let videoFrame = document.querySelector('.video-modal')
             videoFrame && gsap.to(videoFrame, { opacity: 0, duration: 0.5, ease: 'sine', onComplete: () => this.$store.commit('transitionSceneIn') })
         },
-        fadeQuestion() {
-            const question = document.querySelector('.question')
-            question && gsap.to(question, { opacity: 0, scale: 0, duration: 0.5, ease: 'sine', onComplete: () => this.$store.commit('transitionSceneIn') })
-        },
         transitionCoverIn() {
             const transitionCover = document.querySelector('.bg-transition')
             transitionCover && gsap.to(transitionCover, { opacity: 1, duration: 0.5, ease: 'sine',  onComplete: () => this.$store.commit('transitionSceneOut') })
-        },
-        transitionQuestion() {
-            const question = document.querySelector('.question')
-            gsap.fromTo(question, {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: 0.5, ease: 'Back.Out'})
         },
         
         transitionCoverOut() {

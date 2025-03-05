@@ -6,7 +6,7 @@ intro:
     subhead: Comcast Business hits the target with reliability!
     copy: The PLAYERS<sup>&copy;</sup> Championship hosts the world’s premier professional golfers. Comcast Business’ advanced technology solutions empower businesses worldwide with a human touch.  Discover more about how CB delivers big while testing your skills on Sawgrass’ famous 17<sup>th</sup> hole.  
     copy2: The goal is to land your ball as close to the pin as possible. After three attempts you’ll keep your best score. Qualified leaderboard winners will receive an email notification with prize redemption details.
-    disclaim: Comcast Business is a proud partner of The PLAYERS® Championship<br>and an official sponsor of the PGA TOUR.
+    disclaim: Comcast Business is a proud partner of The PLAYERS Championship<br>and an official sponsor of the PGA TOUR.
     button: Take Your Shot
 golfIntro:
     title: Choose Your Club
@@ -20,10 +20,13 @@ golfIntro:
       - icon: driver.svg
         club: Driver
 form:
-    title: "Who’s hitting the links?"
-    endTitle: You're all set
-    copy: Play to win! Qualified leaderboard winners will receive an email notification with prize redemption details.
+    title: Post Your Score
+    copy: Qualified leaderboard winners will receive an email notification with prize redemption details.
+    endTitle: You're All Set
+    endCopy: Talk to our team to learn more about how our high-performance connectivity, unified communications, and robust networking and cybersecurity solutions can take your company to a Championship level.   
     formResponse: "Great!  Let's get started."
+    button1: Leaderboard
+    button2: Play Again
 howTo:
     logo: powerup-logo.svg
     title: How To Play
@@ -43,15 +46,15 @@ powerUps:
     - video: 1062183252
       title: You narrowly avoided a seagull. 
       copy: That was close!  SD-WAN solutions from Comcast Business intelligently route traffic on your network. Adaptable for cloud, on-premises, or hybrid environments, they can be scaled to meet your network’s needs.
-      button: TO THE GREEN
+      button: TO THE GREEN!
     - video: 1062183228
       title: Your were locked in so the noisy fans didn’t disturb you!
       copy: Congratulations, you maintained focus in the face of mounting distractions. Comcast Business helps with a portfolio of hosted voice services — for every size enterprise business — supported by our advanced network. Enjoy managed costs, simple management, a turn-key system experience, and great scalability. 
-      button: TO THE GREEN
+      button: TO THE GREEN!
     - video: 1062133290
       title: Your CB Power Up kept you on course!
-      copy: The unpredictable world isn’t so worrying when you have Comcast Business’s Global Secure Networking & Cybersecurity solutions. <br>24/7 network and monitoring through Managed Detection & Response (MDR), Endpoint with EDR, DDoS for Enterprise businesses, Comcast Business SASE, or SecurityEdge(TM) for small businesses, all add up to scalable security.
-      button: TO THE GREEN 
+      copy: The unpredictable world isn’t so worrying when you have Comcast Business’s Global Secure Networking & Cybersecurity solutions. <br>24/7 network and monitoring through Managed Detection & Response (MDR), Endpoint with EDR, DDoS for Enterprise businesses, Comcast Business SASE, or SecurityEdge<sup>TM</sup> for small businesses, all add up to scalable security.
+      button: TO THE GREEN! 
 golfShotResults:
     best:
       title: Amazing!
@@ -66,21 +69,7 @@ golfShotResults:
       title: You’re buried in the bunker.
       copy: The ball is in the sand. Not a good beach day.
 results:
-    title: Medal-Worthy Performance
-    nomedal: Just Off the Podium
-    copy: You’ve shown you know Comcast Business and how it’s powering the Paris Olympics. Check out the leaderboard to see how you stack up against the competition, and then, like any good champion, try again to improve your score and shine!
-    copy2: 'Visit CB Knowledge Network to learn more about CB Solutions.'
-    button1: Leaderboard
+    title: A Leaderboard-Worthy Performance
+    copy: Talk to our team to learn more about how our high-performance connectivity, unified communications, and robust networking and cybersecurity solutions can take your company to a Championship level.   
+    button1: Post Your Score
     button2: Play Again
-    gold:
-        copy: 'Gold Medal<br>Fantastic!'
-        image: 'gold-medal.svg'
-    silver:
-        copy: 'Silver Medal<br>Outstanding!'
-        image: 'silver-medal.svg'
-    bronze:
-        copy: 'Bronze Medal<br>Great Effort!'
-        image: 'bronze-medal.svg'
-    none:
-        copy: 'No Medal Today<br>Try Again!'
-        image: 'none-medal.svg'

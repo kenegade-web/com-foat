@@ -38,7 +38,7 @@ export default {
     },
     methods: {
         handleView() {
-            this.$store.commit('setAnimate', 'hideModal')
+            this.$store.commit('setAnimate', 'endModal')
         },
         handleNext() {
             this.$store.commit('setVideo', false)

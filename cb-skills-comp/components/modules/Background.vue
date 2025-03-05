@@ -1,7 +1,7 @@
 <template lang="pug">
 .background-module
     .bg-transition
-        img(src='~static/cb_logo.svg')
+        img(src='~static/CB_Logo_White_RGB.svg')
     .bg-main
     //- .bg-main(v-if='view === "intro" || view === "video" || view === "form" || view === "golf"')
     //- .bg-game(v-else :class='`${view}-${gamePart}`')
@@ -47,7 +47,7 @@ export default {
         @include flex-center-absolute
         z-index: 1000000
         opacity: 0
-        background-image: url(~static/transition-bg.jpg)
+        background-image: url(~static/cb_radial_gradient.svg)
         img
             width: 50%
             height: auto
