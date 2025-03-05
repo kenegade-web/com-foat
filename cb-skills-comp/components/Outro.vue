@@ -136,50 +136,29 @@ export default {
             section
                 .modal
                     grid-template-rows: 0.5fr auto 1fr
-                    height: 80%
+                    height: 90%
+                    width: 95%
+                    margin: auto
+                    border-radius: 20px
                     header
                         img
-                            max-width: 70vw
+                            width: 100%
+                            max-width: 80vw
                         h1
                             font-size: 2.2rem
                             max-width: 100%
-                    section
-                        display: flex
-                        min-height: auto
-                        flex-direction: column
-                        .details
-                            width: 60%
-                            display: none
-                            span
-                                display: flex
-                                align-items: center
-                                img
-                                    max-width: 20%
-                                p
-                                    width: 80%
-                                    line-height: 1
-                                    margin: auto
-                        .copy
-                            padding: 0 3%
-                            text-align: center
-                            h1
-                                font-size: 2em
-                            h2
-                                font-size: 1.7em
-                            p
-                                font-size: 1.5em
-                                margin-top: 1em
-                                margin-bottom: 1em
-                        button  
-                            margin-top: 1rem
+
                     footer
                         display: flex
-                        flex-direction: column
+                        flex-direction: column-reverse
                         padding-bottom: 1rem
                         button
                             margin: 1rem
                             font-size: 2rem
-                            height: 70px
+                            height: 90px
                             max-width: 400px
+            .modal-bg
+                display: none
+
 
 </style>

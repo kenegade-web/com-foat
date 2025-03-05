@@ -10,8 +10,9 @@
                     .howtos.w-full
                         .instruction(v-for="(howto, index) in howToData.instructions" :key="index")
                             img(:src="`howto/${howto.icon}`")
-                            p.mb-2 {{ howto.title }}
-                            p {{ howto.desc }}
+                            span
+                                p.mb-2 {{ howto.title }}
+                                p {{ howto.desc }}
                     button(@click='handleView') Got It
             .modal-bg(:style="this.modalSize")
 </template>
@@ -167,25 +168,46 @@ export default {
                 transition-duration: 0s
 
 
-@media only screen and (min-width: 320px) and (max-width: 1080px)
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .howto-module
         .instructions
             section
                 .modal
                     grid-template-rows: .5fr auto
+                    width: 90vw
+                    margin: auto
+                    border-radius: 20px
                     section
                         .howtos
                             display: flex
                             justify-content: center
                             flex-direction: column
-                            .power-choice
-                                flex-wrap: wrap
-                                flex-direction: row-reverse
+                            .instruction
+                                flex-wrap: nowrap
+                                flex-direction: row
+                                align-items: center
                                 width: 90vw
                                 max-width: 500px
                                 padding-top: 0
-                                p:first-child
-                                    margin-left: 2vw
                                 img
                                     margin-bottom: 0
+                                    max-width: 155px
+                                span
+                                    p
+                                        text-align: left
+                                        font-size: 1.75rem
+                                    p:first-child
+                                        margin-left: 1.5rem
+                                        font-weight: 500
+                                    p:last-child
+                                        font-size: 1.25rem
+                                        font-weight: 300
+                                        line-height: 1.5
+                                        padding-left: 1.5rem
+                                        padding-right: 4rem
+                        button
+                            margin: 2rem
+
+                .modal-bg
+                    display: none
 </style>

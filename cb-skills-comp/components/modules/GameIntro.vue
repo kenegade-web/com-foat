@@ -126,22 +126,24 @@ export default {
             transition-delay: 0s
             transition-duration: 0s
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
-    .gameintro-module
-        .intro
+.gameintro-module
+    section
+        .modal
+            border-radius: 20px
+            width: 90vw
+            margin: auto
             section
-                .modal
-                    padding: 2rem
-                    min-height: 40vh
-                    section
-                        p
-                            font-size: 1.8rem
-                            margin: 2rem auto
-                        .copy
-                            h1
-                                font-size: 2.5rem
-                            min-height: 500px
-                            padding: 0 20px
-                    button
-                        font-size: 1.5rem
-                        margin-bottom: 1rem
+                p
+                    font-size: 1.8rem
+                    margin: 2rem auto
+                .copy
+                    h1
+                        font-size: 2.5rem
+                    min-height: 500px
+                    padding: 0 20px
+            button
+                font-size: 1.5rem
+                margin-bottom: 1rem
+        .modal-bg
+            display: none
 </style>

@@ -2,7 +2,6 @@
 .form-module
     .enter
         header
-            //- img.cb-logo(src="cb-flag-lockup.svg")
         section
             .modal#formModal(v-if='!formResponse')
                 header(class="w-10/12 mx-auto")
@@ -91,9 +90,9 @@ export default {
                 this.errors.push('Name required.')
             }
             if (!this.entry.email) {
-                this.errors.push('Valid Comcast email required.')
+                this.errors.push('Valid email required.')
             } else if (!this.validEmail(this.entry.email)) {
-                this.errors.push('Valid Comcast email required.')
+                this.errors.push('Valid email required.')
             }
 
             if (!this.errors.length) {
@@ -180,7 +179,8 @@ export default {
                     button
                         margin: 2rem auto
                     p.errors
-                        color: $cb-secondary
+                        color: red
+                        padding-top: 1rem
             footer
                 @include flex-center
                 width: 100%
@@ -233,15 +233,55 @@ export default {
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .form-module
+        grid-template-rows: .5fr 2fr .5fr
         .enter
-            header
-                .cb-logo
-                    width: 80%
-                    max-width: 500px
-        #formModal
-            grid-template-rows: .5fr auto 1fr
-            header
-                padding: 1% 0 0 0
-                h1
-                    font-size: 2.5rem
+            section
+                .modal
+                    grid-template-rows: 0.5fr auto 1fr
+                    min-height: 60vh
+                    width: 90vw
+                    margin: auto
+                    border-radius: 20px
+                    header
+                        img
+                            width: 100%
+                            max-width: 80vw
+                        h1
+                            font-size: 2.2rem
+                            max-width: 100%
+                    section
+                        .form
+                            span.name-section
+                                flex-direction: column
+                                margin: 2rem 0
+                                p
+                                    width: 100%
+                    footer
+                        display: flex
+                        flex-direction: column-reverse
+                        padding-bottom: 1rem
+                        button
+                            margin: 1rem
+                            font-size: 2rem
+                            height: 90px
+                            max-width: 400px
+            .modal.response
+                header
+                    img.cb-logo
+                        width: 100%
+                        max-width: 80vw
+                        margin: 0 auto
+                footer
+                    flex-direction: column
+                    justify-content: center
+                    button
+                        margin: 1rem
+                        &.start
+                            background: $cb-secondary
+                            color: $cb-primary
+                            &:hover
+                                background: $cb-dark
+                                color: $cb-white
+            .modal-bg
+                display: none
 </style>

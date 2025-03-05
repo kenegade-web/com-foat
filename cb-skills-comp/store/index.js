@@ -187,7 +187,9 @@ export const mutations = {
         state.powerUpIndex = val
         state.powerUpUsed = true
         this.commit('showPowerUp', true)
+        state.mobile ? this.commit('setVideoId', state.data.powerUps[state.powerUpIndex].videoMobile) :
         this.commit('setVideoId', state.data.powerUps[state.powerUpIndex].video)
+        
     },
     handleVideo(state) {
         state.video = state.video + 1
@@ -391,6 +393,7 @@ export const mutations = {
     },
 
     handleMobile(state, val) {
+        console.log('handleMobile:', val)
         state.mobile = val
     },
     //

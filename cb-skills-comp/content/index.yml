@@ -21,7 +21,7 @@ golfIntro:
         club: Driver
 form:
     title: Post Your Score
-    copy: Qualified leaderboard winners will receive an email notification with prize redemption details.
+    copy: You’re obviously a premium talent, just like a pro golfer or Comcast Business’ premium services.
     endTitle: You're All Set
     endCopy: Talk to our team to learn more about how our high-performance connectivity, unified communications, and robust networking and cybersecurity solutions can take your company to a championship level.   
     formResponse: "Great!  Let's get started."
@@ -44,17 +44,17 @@ howTo:
         desc: Drag arrow back and forth to set power.
 powerUps:
     - video: 1062183252
-      mobilevideo: 1062183252
+      videoMobile: 1062868578
       title: You narrowly avoided a seagull. 
       copy: That was close!  SD-WAN solutions from Comcast Business intelligently route traffic on your network. Adaptable for cloud, on-premises, or hybrid environments, they can be scaled to meet your network’s needs.
       button: TO THE GREEN!
     - video: 1062183228
-      mobilevideo: 1062183228
+      videoMobile: 1062868641
       title: Your were locked in so the noisy fans didn’t disturb you!
       copy: Congratulations, you maintained focus in the face of mounting distractions. Comcast Business helps with a portfolio of hosted voice services — for every size enterprise business — supported by our advanced network. Enjoy managed costs, simple management, a turn-key system experience, and great scalability. 
       button: TO THE GREEN!
     - video: 1062133290
-      mobilevideo: 1062133290
+      videoMobile: 1062868550
       title: Your CB Power Up kept you on course!
       copy: The unpredictable world isn’t so worrying when you have Comcast Business’ Global Secure Networking & Cybersecurity solutions. <br>24/7 network and monitoring through Managed Detection & Response (MDR), Endpoint with EDR, DDoS for Enterprise businesses, Comcast Business SASE, or SecurityEdge<sup>TM</sup> for small businesses, all add up to scalable security.
       button: TO THE GREEN! 

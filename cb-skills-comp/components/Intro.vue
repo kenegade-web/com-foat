@@ -48,26 +48,11 @@ export default {
             this.$store.commit('handleFreeze', { val: true, time: 1500 })
             this.$store.dispatch('goToLeaderboard')
         },
-        handleDevBasketball() {
-            this.$store.commit('handleDevBasketball')
-            setTimeout(() => {
-                this.$store.commit('setAnimate', 'fadeQuestion')
-            }, 1000)
-        },
 
-        handlePreview(event) {
-            if (event.shiftKey) {
-                this.$store.commit('handleDevBasketball')
-                setTimeout(() => {
-                    this.$store.commit('setAnimate', 'fadeQuestion')
-                }, 1000)
-            }
-        },
         setModalBG() {
             let box = document.querySelector('.modal')
             let init = box.getBoundingClientRect()
             this.modalSize.height = init.height + 'px' 
-            console.log(this.modalSize.height)
         },
     },
 }
@@ -128,5 +113,26 @@ export default {
                 align-self: flex-end
                 margin-bottom: 1rem
                 // pointer-events: none
-
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+.intro-module
+    .welcome
+        section
+            .modal
+                width: 95vw
+                border-radius: 20px
+                margin: auto
+                header
+                    min-height: 175px
+                    .cb-logo
+                        width: 100%
+                        min-width: 300px
+                        max-width: 450px
+                        margin: 2rem auto
+                footer
+                    margin: 2rem auto
+                    small
+                        br
+                            display: none
+            .modal-bg
+                display: none
 </style>

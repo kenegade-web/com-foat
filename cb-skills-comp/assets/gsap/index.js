@@ -31,7 +31,7 @@ export const animations = {
               .to('.vertical-modal>.modal', { y: "0%", scale: 1, duration: .75, ease: 'back.out' }, '< .25')
         },
         hideCadE() {
-            gsap.to('.vertical-modal', { duration: .5, opacity: 0, delay: .5 })
+            gsap.to('.vertical-modal', { duration: .5, opacity: 0, delay: .5, onComplete: () => this.$store.commit('handleView')  })
             gsap.to('.vertical-modal>.modal', { duration: .5, y: "+50%", scale: 0,  ease: 'back.in', onComplete: () => this.$store.commit('handleView')  })
             gsap.to('.vertical-modal', { duration: 0, bottom: '-100%'}) // fix pointer event
         },

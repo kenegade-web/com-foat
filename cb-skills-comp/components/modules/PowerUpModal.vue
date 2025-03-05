@@ -86,7 +86,10 @@ export default {
                 &:hover
                     background: $cb-green
                     color: $cb-primary
-
-
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+    .vertical-modal
+        .modal
+            padding: 5.5% 2%
+            // min-height: 650px
             
 </style>
