@@ -9,7 +9,7 @@
                 section
                     .howtos.w-full
                         .instruction(v-for="(howto, index) in howToData.instructions" :key="index")
-                            img(:src="`/howto/${howto.icon}`")
+                            img(:src="`howto/${howto.icon}`")
                             p.mb-2 {{ howto.title }}
                             p {{ howto.desc }}
                         //- p.text-left.py-3(v-html='powerUpData.copy')
