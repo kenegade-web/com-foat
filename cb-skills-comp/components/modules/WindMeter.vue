@@ -23,9 +23,9 @@ export default {
     display: flex
     align-items: center
     justify-content: center
-    width: 10vw
-    height: 10vw
-    top: 2.5%
+    width: 12vw
+    height: 12vw
+    top: 1.5%
     z-index: 999
     .wind-number
         @include x-font-bold
