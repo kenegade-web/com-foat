@@ -103,7 +103,7 @@ export default {
                 flex-direction: column
                 justify-content: flex-start
                 small
-                    width: 66%
+                    width: 70%
                     font-weight: 300
                     color: $cb-black
                     // margin-top: 1rem

@@ -299,6 +299,7 @@ export const golfGame = {
                 window.removeEventListener("touchmove", handleMove)
                 window.removeEventListener("mouseup", handleEnd)
                 window.removeEventListener("touchend", handleEnd)
+                this.$store.dispatch('audio/handleAudio', { mode: 'play', audioId: 'golf_hit' })
                 
                 const adjustForWindDirection = (direction) => {
                     const wind = currentWind[1]
@@ -355,7 +356,6 @@ export const golfGame = {
                 const getPower = () => {
                     adjustedPower = currentPower + adjustForWindSpeed(this.golfWind[0])
                     
-                    // console.table(['currentPower: ' + currentPower, 'adjustedPower: ' + adjustedPower])
                     switch (true) {
                         case (adjustedPower <= 10):
                             return '6'

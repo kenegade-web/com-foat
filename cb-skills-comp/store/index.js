@@ -185,6 +185,24 @@ export const mutations = {
         state.golfResultRaw = val[0]
         state.golfResultString = val[1]
     },
+    
+    handleResponseAudio(state) {
+        if (state.golfLanding === 'safe') {
+            state.golfResultRaw < 100 ? this.dispatch('audio/handleAudio', {
+                mode: 'play',
+                audioId: 'large_cheer',
+            }) : 
+            this.dispatch('audio/handleAudio', {
+                mode: 'play',
+                audioId: 'small_clap',
+            })
+        } else {
+            this.dispatch('audio/handleAudio', {
+                mode: 'play',
+                audioId: 'golf_miss',
+            })
+        }
+    },
 
     showResult(state, val) {
         state.showResult = val
@@ -329,14 +347,6 @@ export const mutations = {
     },
 
 
-    setScore(state) {
-        console.log('setScore:', state.roundScore)
-        state.score += state.roundScore
-    },
-
-    setRoundScore(state, val) {
-        state.roundScore += val += state.timeBonus
-    },
 
     setFinalScore(state) {
         state.medal = state.score >= 275 ? 'gold' : state.score >= 175 ? 'silver' : state.score >= 100 ? 'bronze' : 'none'
@@ -349,23 +359,6 @@ export const mutations = {
     resetBonus(state) {
         state.throws -= 1
         state.bonus = 0
-    },
-
-    setThrows(state) {
-        state.throws > 0 && state.throws-- 
-    },
-    
-    handleSummary(state) {
-        state.throws === 0 && (
-            state.animate = 'summary',
-            state.summary = true,
-            state.entry[state.view] = state.roundScore
-        )
-    },
-
-    handleThrows(state) {
-        state.throws++
-        (state.correct === 4 || state.correct === 8) && state.throws++
     },
 
     setAnimate(state, val) {
@@ -391,7 +384,8 @@ export const mutations = {
       state.entry.rating = payload.rating
       // state.rating = payload.rating
     },
-      handleRating(state, payload) {
+    
+    handleRating(state, payload) {
         this.commit('setRating')
     },
     handleFormResponse(state, val) {

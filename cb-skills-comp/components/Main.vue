@@ -14,7 +14,7 @@
     ModulesGolfVideo(v-if='gamePart === "action" && view === "golf" && golfVideo')
     ModulesGolfGame(v-if='gamePart === "action" && view === "golf" && !golfVideo')
     ModulesBackground
-    //- ModulesAudio
+    ModulesAudio
 </template>
 
 <script>
