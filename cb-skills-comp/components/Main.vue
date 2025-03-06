@@ -2,7 +2,6 @@
 .main-screen(:class='[view, {freeze}]')
     include ../assets/pug/index
     header
-    //- ModulesTop(v-if='gamePart === "action" && (view === "golf")')
     section
         Intro(v-if='view === "intro"')
         Form(v-if='view === "form"')

@@ -87,7 +87,6 @@ export default {
 .golfVideo-module
     @include flex-center-absolute
     .video
-        // display: none
         position: absolute
         width: 100%
         top: 0
@@ -103,7 +102,10 @@ export default {
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .golfVideo-module
         .video
-            // top: 140px
+            top: 0
+            bottom: 0
+            z-index: 2
+            container-type: inline-size
             // bottom: 0px
         .bg.q0
             background-position: bottom
