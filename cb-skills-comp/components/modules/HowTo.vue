@@ -177,7 +177,7 @@ export default {
                     width: 90vw
                     margin: auto
                     border-radius: 20px
-                    margin: -10vh auto
+                    margin: -15vh auto
                     section
                         .howtos
                             display: flex

@@ -121,7 +121,7 @@ export default {
                 .modal
                     width: 95vw
                     border-radius: 20px
-                    margin: -10vh auto
+                    margin: -15vh auto
                     header
                         min-height: 175px
                         .cb-logo
