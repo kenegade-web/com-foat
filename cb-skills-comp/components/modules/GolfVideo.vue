@@ -86,6 +86,7 @@ export default {
 <style lang="sass" scoped>
 .golfVideo-module
     @include flex-center-absolute
+    margin-top: 0
     .video
         position: absolute
         width: 100%
@@ -103,9 +104,8 @@ export default {
     .golfVideo-module
         .video
             position: absolute
-            top: -70px
+            top: 0
             z-index: 2
-            // bottom: 0px
         // .bg.q0
         //     background-position: bottom
         //     background-size: 450%
