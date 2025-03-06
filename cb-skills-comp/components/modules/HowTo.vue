@@ -27,7 +27,7 @@ export default {
         
     },
     mounted() {
-        gsap.set('.modal#howto', { x: "-100%" })
+        gsap.set('.modal#howto', { x: "-110%" })
         gsap.set('.modal-bg', { opacity: 0 })
         const tl = gsap.timeline()
         tl.to('.modal#howto', { duration: 1, x: 0, delay: .5, ease: 'power.inOut' })
@@ -188,7 +188,8 @@ export default {
                                 align-items: center
                                 width: 90vw
                                 max-width: 500px
-                                padding-top: 0
+                                padding-top: 10px
+                                box-shadow: 0 0 10px #f4f4f4
                                 img
                                     margin-bottom: 0
                                     max-width: 155px

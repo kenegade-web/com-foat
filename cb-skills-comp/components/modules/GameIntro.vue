@@ -23,7 +23,7 @@ import { mapState, mapGetters } from 'vuex'
 import gsap from 'gsap'
 export default {
     mounted() {
-        gsap.set('.modal#intro', { x: "-100%" })
+        gsap.set('.modal#intro', { x: "-110%" })
         gsap.set('.modal-bg', { opacity: 0 })
         const tl = gsap.timeline()
             // tl.to('.intro-module', { x: 0, duration: 1, ease: 'sine' }, '0.5')
@@ -126,24 +126,28 @@ export default {
             transition-delay: 0s
             transition-duration: 0s
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
-.gameintro-module
-    section
-        .modal
-            border-radius: 20px
-            width: 90vw
-            margin: auto
-            section
-                p
-                    font-size: 1.8rem
-                    margin: 2rem auto
-                .copy
-                    h1
-                        font-size: 2.5rem
-                    min-height: 500px
-                    padding: 0 20px
-            button
-                font-size: 1.5rem
-                margin-bottom: 1rem
-        .modal-bg
-            display: none
+    .gameintro-module
+        section
+            .modal
+                border-radius: 20px
+                width: 90vw
+                margin: auto
+                padding: 20px
+                section
+                    p
+                        font-size: 1.8rem
+                        margin: 2rem auto
+                    .copy
+                        h1
+                            font-size: 2.5rem
+                        min-height: 400px
+                        padding: 0 20px
+                    .clubs
+                        .club-choice
+                            width: 100%
+                            font-size: 1.5rem
+                            margin: auto .5rem
+                            // margin-bottom: 1rem
+            .modal-bg
+                display: none
 </style>

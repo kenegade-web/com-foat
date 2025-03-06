@@ -114,25 +114,25 @@ export default {
                 margin-bottom: 1rem
                 // pointer-events: none
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
-.intro-module
-    .welcome
-        section
-            .modal
-                width: 95vw
-                border-radius: 20px
-                margin: auto
-                header
-                    min-height: 175px
-                    .cb-logo
-                        width: 100%
-                        min-width: 300px
-                        max-width: 450px
+    .intro-module
+        .welcome
+            section
+                .modal
+                    width: 95vw
+                    border-radius: 20px
+                    margin: auto
+                    header
+                        min-height: 175px
+                        .cb-logo
+                            width: 100%
+                            min-width: 300px
+                            max-width: 450px
+                            margin: 2rem auto
+                    footer
                         margin: 2rem auto
-                footer
-                    margin: 2rem auto
-                    small
-                        br
-                            display: none
-            .modal-bg
-                display: none
+                        small
+                            br
+                                display: none
+                .modal-bg
+                    display: none
 </style>

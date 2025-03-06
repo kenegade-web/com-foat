@@ -46,11 +46,10 @@ export const state = () => ({
     entry: {
         event_id: 'tpc_players',
         display_name: '',
-        first_name: '',
-        last_name: '',
         email: '',
         distance: '',
         distance_raw: 1000000,
+        rating: 0,
         marketing: '1'
     },
     // axiosLink: 'http://localhost:3000/'
@@ -166,13 +165,18 @@ export const mutations = {
         state.golfBlock = val
     },
     setResult(state, val) {
-        if (+val[0] < state.golfFinalResultRaw) {
-            state.golfFinalResultRaw = +val[0]
-            state.golfFinalResultString = val[1]
+        state.golfLanding = val[2]
+        if (state.golfLanding = val[2] !== 'safe') {
+            return
+        }
+        
+        if (+val[0] < state.entry.golfFinalResultRaw) {
+            state.win = true
+            state.entry.golfFinalResultRaw = +val[0]
+            state.entry.golfFinalResultString = val[1]
         } 
         state.golfResultRaw = val[0]
         state.golfResultString = val[1]
-        state.golfLanding = val[2]
     },
     showResult(state, val) {
         state.showResult = val
@@ -261,7 +265,7 @@ export const mutations = {
     },
     showCadE(state, val) {
         state.showCadE = val
-        this.commit('setAnimate', 'cad-e')
+        val ? this.commit('setAnimate', 'cad-e') : null
     },
     setVidProgress(state, val) {
         state.vidProgress = val
@@ -375,6 +379,13 @@ export const mutations = {
         this.dispatch('postUserData', state.entry)
     },
 
+    setRating(state, payload) {
+      state.entry.rating = payload.rating
+      // state.rating = payload.rating
+    },
+      handleRating(state, payload) {
+        this.commit('setRating')
+    },
     handleFormResponse(state, val) {
         val === 'success' ?
             (state.formResponse = state.data.form.formResponse, setTimeout(() => {

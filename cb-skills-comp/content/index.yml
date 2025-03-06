@@ -73,6 +73,8 @@ golfShotResults:
       copy: The ball is in the sand. Not a good beach day.
 results:
     title: A Leaderboard-Worthy Performance
+    failTitle: Hmmm... well.
+    failCopy: The best players never rest and are always improving. That’s the same reason Comcast Business is always innovating. Try again and better your score.
     copy: Talk to our team to learn more about how our high-performance connectivity, unified communications, and robust networking and cybersecurity solutions can take your company to a Championship level.   
     button1: Post Your Score
     button2: Play Again

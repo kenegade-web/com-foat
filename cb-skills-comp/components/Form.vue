@@ -31,6 +31,17 @@
                                     span *
                                     | Email
                                 input(type='email' name="email" v-model='entry.email' placeholder="Email")
+                        .rating.w-full.flex.justify-center
+                            p How was your overall experience with the CB Skills Challenge?
+                            StarRating( @rating-selected='setRating'
+                                :increment='1'
+                                :max-rating='5'
+                                inactive-color='#616161'
+                                active-color='#EEC140'
+                                :star-size='44'
+                                :show-rating='false'
+                                v-model='entry.rating'
+                            )
                         p.flex.mt-3
                             label.mb-0.pb-0(for='marketing')
                                 span(style="line-height: 1.7")
@@ -60,10 +71,22 @@
 
 <script>
 import { mapState, mapGetters } from 'vuex'
+import StarRating from 'vue-star-rating'
 export default {
+    components: {
+        StarRating
+    },
     computed: {
         ...mapGetters({ data: 'formData' }),
-        ...mapState(['view', 'formResponse']),
+        ...mapState(['view', 'formResponse', ]),
+    },
+    mounted() {
+        setTimeout(() => {
+             this.setModalBG()
+       }, 1000);
+        window.addEventListener('resize', () => {
+                this.setModalBG()
+        })
     },
     data() {
         return {
@@ -72,6 +95,7 @@ export default {
                 display_name: 'Kenegade',
                 email: '',
                 marketing: true,
+                rating: 0,
             },
         }
     },
@@ -104,6 +128,15 @@ export default {
         validEmail() {
             var re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
             return re.test(this.entry.email)
+        },
+        setRating(val) {
+            this.$store.commit('setRating', { version: 'after', rating: val })
+        },
+        setModalBG() {
+            let box = document.querySelector('.modal')
+            let init = box.getBoundingClientRect()
+            this.modalSize.height = init.height + 'px' 
+            console.log(this.modalSize.height)
         },
     },
 }
@@ -176,6 +209,10 @@ export default {
                             width: 10%
                             height: 20px
                             margin: 20px 0
+                    .rating
+                        flex-direction: column
+                        align-items: center
+                        margin: 2rem auto
                     button
                         margin: 2rem auto
                     p.errors
@@ -266,6 +303,11 @@ export default {
                             height: 90px
                             max-width: 400px
             .modal.response
+                grid-template-rows: 0.5fr auto 1fr
+                min-height: 60vh
+                width: 90vw
+                margin: auto
+                border-radius: 20px
                 header
                     img.cb-logo
                         width: 100%

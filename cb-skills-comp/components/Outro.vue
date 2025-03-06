@@ -4,6 +4,16 @@
     .outro
         header
         section
+            .modal#outro(v-if='!win')
+                header
+                    img.cb-logo(src="players_cb_lockup.png")
+                section
+                    h1.w-full(v-html='data.failTitle')
+                    span.mt-3(v-html="data.failCopy")
+                    //- span.mt-3(v-html='data.copy')
+                footer
+                    button.restart(@click="handleRestart()" v-html='data.button2') 
+                    //- button.start(@click="handleView('form')" v-html='data.button1') 
             .modal#outro
                 header
                     img.cb-logo(src="players_cb_lockup.png")
