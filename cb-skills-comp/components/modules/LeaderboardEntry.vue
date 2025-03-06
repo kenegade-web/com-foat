@@ -65,8 +65,25 @@ export default {
             content: 'DISTANCE'
             font-size: .5rem
             margin-right: 2px
-
-
-
+@media (max-width: 980px)
+    .entry
+        .cb-skills-rank
+            display: flex
+            font-size: 1.5rem
+            justify-content: center
+            align-items: center
+        .cb-skills-name
+            text-align: left
+            font-size: 1.4rem
+            line-height: 1.1
+            display: flex
+            align-items: center
+            justify-content: start
+            font-weight: 400
+        .cb-skills-score
+            font-size: 1.6rem
+            &::before
+                position: absolute
+                font-size: .6rem
     
 </style>
