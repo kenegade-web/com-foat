@@ -2,17 +2,6 @@
 @import '../fonts/montserrat.css'
 
 
-// fonts
-@font-face
-    font-family: 'XfinityBrownWeb Bold Web'
-    src: url('@/assets/fonts/XfinityBrownWeb-Bold.eot')
-    src: url('@/assets/fonts/XfinityBrownWeb-Bold.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Bold.woff2') format('woff2')
-
-@font-face
-    font-family: 'XfinityBrownWeb Regular Web'
-    src: url('@/assets/fonts/XfinityBrownWeb-Regular.eot')
-    src: url('@/assets/fonts/XfinityBrownWeb-Regular.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Regular.woff2') format('woff2')
-
 
 // colors legacy
 $fb-primary: #1d552e
@@ -45,6 +34,8 @@ body, html
     -webkit-perspective: 1000
     -webkit-backface-visibility: hidden
     -webkit-transform: translate3d(0,0,0)
+    font-family: 'montserrat', sans-serif
+    font-weight: 300
 
 // mixins
 @mixin flex-center
@@ -78,9 +69,7 @@ body, html
 @mixin x-font
     font-family: 'montserrat', sans-serif
     font-size: 2rem
-@mixin paris-font
-    font-family: 'Paris 2024', sans-serif
-    font-size: 2rem
+
 @mixin x-font-bold
     font-family:  'montserrat', sans-serif
     font-size: 2rem

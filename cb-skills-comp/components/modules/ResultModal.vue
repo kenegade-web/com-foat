@@ -4,7 +4,7 @@
         img.cad-e(src='~/static/cad-e.svg')
         h3(v-html='data[this.resultSet].title')
         p.my-8(v-html='data[this.resultSet].copy' v-if="this.resultSet == 'sand' || this.resultSet == 'water'")
-        p(v-else) You landed on the green and your distance from the hole was:<br><span>{{golfResultString}}</span>
+        p.my-8(v-else) You landed on the green and your distance from the hole was:<br><span>{{golfResultString}}</span>
         footer
             button.w-full(@click='handleNext' v-if="this.golfSwings < 3") NEXT SHOT
             button.w-full(@click='handleView' v-else) FINISH
@@ -66,9 +66,10 @@ export default {
         @include flex-center-absolute
         width: 85vw
         height: auto
-        max-width: 550px
+        max-width: 575px
+        aspect-ratio: 1
         flex-flow: column
-        justify-content: flex-start
+        justify-content: center
         border-radius: 100%
         padding: 0 2.5%
         background: radial-gradient(circle at top, #0d62ff 27%, #192f61 170%)
@@ -78,7 +79,7 @@ export default {
         color: white
         font-weight: 300
         img
-            margin-top: 5vh
+            margin-top: -2vh
             &.cad-e
                 @include slowrotate
                 max-width: 100px
@@ -92,11 +93,10 @@ export default {
             span
                 display: block
                 font-weight: 800
-                letter-spacing: -6px
+                letter-spacing: -4px
                 font-size: 5rem
                 color: $cb-secondary
-                margin-top: -1rem
-                margin-bottom: 2rem
+                margin-bottom: -1rem
         footer
             @include flex-center
             width: 100%

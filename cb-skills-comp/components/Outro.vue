@@ -14,13 +14,13 @@
                 footer
                     button.restart(@click="handleRestart()" v-html='data.button2') 
                     //- button.start(@click="handleView('form')" v-html='data.button1') 
-            .modal#outro
+            .modal#outro(v-else)
                 header
                     img.cb-logo(src="players_cb_lockup.png")
                 section
                     h1.w-full(v-html='data.title')
                     span.mt-3(v-html="scoreCopy")
-                    //- span.mt-3(v-html='data.copy')
+                    span.mt-3 Check out the leaderboard to see how you fared against the pack. You delivered an outstanding performance, just like Comcast Business.
                 footer
                     button.restart(@click="handleRestart()" v-html='data.button2') 
                     button.start(@click="handleView('form')" v-html='data.button1') 
@@ -33,7 +33,7 @@ import { mapState, mapGetters } from 'vuex'
 import gsap from 'gsap'
 export default {
     mounted() {
-        gsap.set('.modal#outro', { x: "-100%" })
+        gsap.set('.modal#outro', { x: "-110%" })
         gsap.set('.modal-bg', { opacity: 0 })
         const tl = gsap.timeline()
             tl.to('.modal#outro', { duration: 1, x: 0, delay: 2.5, ease: 'power.inOut' })
@@ -50,10 +50,10 @@ export default {
     },
     
     computed: {
-        ...mapGetters({ data: 'resultData' }),
-        ...mapState(['view', 'score', 'win', 'golfFinalResultString']),
+        ...mapGetters({ data: 'resultData', entry: 'entryData'}),
+        ...mapState(['view', 'score', 'win', 'entry']),
         scoreCopy() {
-            return `After three shots, your best distance was <strong>${this.golfFinalResultString }</strong>.  Check out the leaderboard to see how you fared against the pack. You delivered an outstanding performance, just like Comcast Business.`
+            return `After three shots, your best distance was <strong>${this.entry.distance }</strong>.`
         },
     },
     data() {
@@ -119,17 +119,22 @@ export default {
                 line-height: 1.15
                 margin:  1rem 0
             span
+                align-self: center
                 color: $cb-black
-                font-size: 1.4rem
                 line-height: 1.75
+                &:nth-child(2)
+                    font-size: 1.5rem
+                    font-weight: 300
+                    
             footer
                 flex-direction: row
                 justify-content: center
                 button
                     margin: 0 1rem
+                    font-weight: 400
                     &.restart
                         background: $cb-secondary
-                        color: $cb-primary
+                        color: $cb-dark
                         &:hover
                             background: $cb-dark
                             color: $cb-white

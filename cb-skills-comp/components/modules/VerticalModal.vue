@@ -35,7 +35,8 @@ export default {
         @include flex-center-absolute
         width: 85vw
         height: auto
-        max-width: 550px
+        max-width: 600px
+        aspect-ratio: 1
         flex-flow: column
         justify-content: flex-start
         // max-height: 60vh
@@ -46,7 +47,7 @@ export default {
         background: radial-gradient(circle at top, #0d62ff 27%, #192f61 170%)
         transform: translateY(-5%)
         color: white
-        font-weight: 300
+        // font-weight: 300
         img
             margin-top: 5vh
             &.cad-e

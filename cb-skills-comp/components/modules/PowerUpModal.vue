@@ -3,7 +3,7 @@
     .modal
         img.logo(src='~/static/powerup-logo.svg')
         h3(v-html='data[this.powerUpIndex].title')
-        p.my-8(v-html='data[this.powerUpIndex].copy')
+        p.my-6(v-html='data[this.powerUpIndex].copy')
         footer
             button.w-full(@click='handleShotResult' v-html="data[this.powerUpIndex].button")
 </template>
@@ -68,6 +68,7 @@ export default {
             margin: 0 auto
         p
             width: 90%
+            font-size: 1.38rem
             span
                 display: block
                 font-weight: 800

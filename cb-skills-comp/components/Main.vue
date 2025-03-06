@@ -142,7 +142,6 @@ export default {
     grid-template-rows: 0fr 4fr 2fr
     overflow: hidden
     font-size: 150%
-    font-weight: 600
     height: 100vh
     background-image: url(~static/cb_radial_gradient.svg)
     background-size: cover

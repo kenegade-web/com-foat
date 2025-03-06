@@ -113,13 +113,13 @@ export default {
                     .howtos
                         display: flex
                         justify-content: center
-                        max-width: 900px
+                        max-width: 1000px
                         .instruction
                             display: flex
                             flex-direction: column
                             justify-content: flex-start
                             width: 20vw
-                            max-width: 250px
+                            max-width: 300px
                             height: auto
                             margin: 1rem auto
                             // background: $cb-primary
@@ -137,15 +137,15 @@ export default {
                                 width: 250px
                                 height: auto
                                 // margin-top:-70px
-                            p:nth-child(2)
-                                // text-transform: uppercase
+                            p:first-child
+                                text-transform: uppercase
                                 font-weight: 600
                                 border-bottom: 1px solid white
                             p:last-child
-                                font-size: 1rem
+                                font-size: 1.2rem
                                 font-weight: 300
                                 padding: 0 1rem
-                                line-height: normal
+                                line-height: 1.5
                                 
                     .cad-e
                         display: flex

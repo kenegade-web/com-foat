@@ -88,7 +88,6 @@ export default {
         padding-top: 5px
         padding-left: 10px
     .oly-score
-        @include paris-font
         position: relative
         margin-top: 6px
         font-size: 2.5rem

@@ -42,17 +42,16 @@
                                 :show-rating='false'
                                 v-model='entry.rating'
                             )
-                        p.flex.mt-3
-                            label.mb-0.pb-0(for='marketing')
-                                span(style="line-height: 1.7")
-                                    | By entering your email address and clicking “Post My Score”, you agree to receive marketing and sales emails from Comcast Business and PGA TOUR.  You agree to Comcast’s and PGA Tour’s respective privacy policies, available at: <a href="https://www.xfinity.com/privacy/policy" target="_blank">Comcast Privacy Policy</a> and <a href="https://www.pgatour.com/company/privacy-policy" target="_blank">PGA Privacy Policy</a>.
+                        
                         p.errors.text-sm.float-left.pl-3.w-full(v-if="this.errors.length") Please correct the following error(s):
                             ul
                                 li(v-for="error in errors") {{ error }}
                         .response(v-else)
                             p.form-response(v-html='formResponse')
-                footer
+                footer(class="w-10/12 mx-auto")
                     button(@click='checkForm') POST MY SCORE
+                    p.mt-3
+                        | By entering your email address and clicking “Post My Score”, you agree to receive marketing and sales emails from Comcast Business and PGA TOUR.  You agree to Comcast’s and PGA Tour’s respective privacy policies, available at: <a href="https://www.xfinity.com/privacy/policy" target="_blank">Comcast Privacy Policy</a> and <a href="https://www.pgatour.com/company/privacy-policy" target="_blank">PGA Privacy Policy</a>.
                     
             .modal.response(v-else)                
                 header(class="w-10/12 mx-auto pb-4")
@@ -60,7 +59,7 @@
                 section    
                     h3.text-center(v-html='data.endTitle')
                     p(v-html='data.endCopy')
-                footer
+                footer(class="w-10/12 mx-auto pb-4")
                     button.start(@click="handleView('leaderboard')" v-html='data.button1') 
                     button.restart(@click="handleRestart()" v-html='data.button2') 
                 //- footer
@@ -92,7 +91,7 @@ export default {
         return {
             errors: [],
             entry: {
-                display_name: 'Kenegade',
+                display_name: '',
                 email: '',
                 marketing: true,
                 rating: 0,
@@ -157,6 +156,8 @@ export default {
         header, section, footer
             @include flex-start
         section
+            .modal
+                grid-template-rows: 0.25fr auto 0.5fr
             header, section
                 @include flex-center
                 flex-direction: column
@@ -187,13 +188,15 @@ export default {
                     label
                         display: flex
                         font-size: 80%
-                        font-weight: 300
+                        font-weight: 500
                         text-align: left
                         padding: 0.5rem .5rem 0
                         color: $cb-dark
                         span
                             font-size: 90%
                             text-align: left
+                        &.disclaim
+                            font-weight: 300
                     input
                         padding: 0.5rem
                         border-radius: 2px
@@ -213,6 +216,8 @@ export default {
                         flex-direction: column
                         align-items: center
                         margin: 2rem auto
+                        p
+                            margin-bottom: 1rem
                     button
                         margin: 2rem auto
                     p.errors
@@ -220,9 +225,17 @@ export default {
                         padding-top: 1rem
             footer
                 @include flex-center
-                width: 100%
+                flex-direction: column
                 button
                     max-width: 350px
+                p
+                    width: 95%
+                    align-self: flex-start
+                    font-size: 1rem
+                    font-weight: 300
+                    text-align: left
+                    padding: 0.5rem .5rem 0
+                    color: $cb-dark
         .modal.response
             @include flex-center
             flex-direction: column

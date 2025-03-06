@@ -9,10 +9,10 @@
                     img.cb-logo(src="players_cb_lockup.png")
                 section
                     h1.w-full(v-html='data.subhead')
-                    span.mt-3(v-html='data.copy')
+                    span.my-5(v-html='data.copy')
                 footer
                     button.start(@click='handleView' v-html='data.button') 
-                    small.mt-6(v-html='data.disclaim')
+                    small.mt-8(v-html='data.disclaim')
             .modal-bg.slide-in(:style="this.modalSize")
         footer
 </template>
@@ -97,15 +97,16 @@ export default {
                 opacity: 1 //
             span
                 color: $cb-black
-                font-size: 1.2rem
-                line-height: 1.75
+                font-size: 1.38rem
+                line-height: 1.5
             footer
                 flex-direction: column
                 justify-content: flex-start
                 small
-                    font-weight: 400
+                    width: 66%
+                    font-weight: 300
                     color: $cb-black
-                    margin-top: 1rem
+                    // margin-top: 1rem
             
         footer
             .cb-kn-logo
@@ -131,8 +132,8 @@ export default {
                     footer
                         margin: 2rem auto
                         small
-                            br
-                                display: none
+                            width: 80%
+                            
                 .modal-bg
                     display: none
 </style>

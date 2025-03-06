@@ -79,6 +79,7 @@ export const getters = {
     formData: state => state.data.form,
     leaderboardData: state => state.leaderboard,
     resultData: state => state.data.results,
+    entryData: state => state.entry,
     videoId: state => state.data.videos[state.video],
 }
 export const mutations = {
@@ -165,15 +166,18 @@ export const mutations = {
         state.golfBlock = val
     },
     setResult(state, val) {
+        console.table(val)
         state.golfLanding = val[2]
-        if (state.golfLanding = val[2] !== 'safe') {
+        if (state.golfLanding !== 'safe') {
+            state.golfResultRaw = 0
+            state.golfResultString = 'Out of bounds'
             return
         }
         
-        if (+val[0] < state.entry.golfFinalResultRaw) {
+        if (+val[0] < state.entry.distance_raw) {
             state.win = true
-            state.entry.golfFinalResultRaw = +val[0]
-            state.entry.golfFinalResultString = val[1]
+            state.entry.distance_raw = +val[0]
+            state.entry.distance = val[1]
         } 
         state.golfResultRaw = val[0]
         state.golfResultString = val[1]
