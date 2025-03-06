@@ -6,13 +6,13 @@
         section
             .modal(v-if='intro')
                 header
-                    img.cb-logo(src="players_cb_lockup.png")
+                    h1.w-full(v-html='data.title')
                 section
-                    h1.w-full(v-html='data.subhead')
                     span.my-5(v-html='data.copy')
                 footer
                     button.start(@click='handleView' v-html='data.button') 
-                    small.mt-8(v-html='data.disclaim')
+                    img.mt-8.cb-logo(src="players_cb_lockup.png")
+                    small(v-html='data.disclaim')
             .modal-bg.slide-in(:style="this.modalSize")
         footer
 </template>
@@ -75,12 +75,7 @@ export default {
             @include flex-center
         header
             position: relative
-            min-height: 110px
-            .cb-logo
-                width: 35%
-                min-width: 300px
-                max-width: 450px
-                position: absolute
+            // min-height: 110px
         section
             position: relative
             align-items: flex-start
@@ -89,11 +84,11 @@ export default {
                 grid-template-rows: 0.5fr auto
             h1
                 @include x-font
-                font-size: 1.8rem
+                font-size: 2rem
                 font-weight: 500
                 color: $cb-primary
                 line-height: 1.15
-                margin:  1rem 0
+                margin:  1rem 0 0
                 opacity: 1 //
             span
                 color: $cb-black
@@ -102,6 +97,11 @@ export default {
             footer
                 flex-direction: column
                 justify-content: flex-start
+                .cb-logo
+                    width: 50%
+                    min-width: 300px
+                    max-width: 350px
+                    // position: absolute
                 small
                     width: 70%
                     font-weight: 300
