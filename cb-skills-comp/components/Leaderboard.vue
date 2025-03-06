@@ -204,7 +204,7 @@ section
             font-size: 1.7rem
             font-weight: 600
             line-height: 1.15
-            margin:  1rem 0 0
+            margin:  1rem 0 .5rem
         p
             font-size: 1.2rem
             font-weight: 400
