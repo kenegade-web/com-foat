@@ -133,7 +133,7 @@ export default {
                 width: 90vw
                 margin: auto
                 padding: 20px
-                margin: -15vh auto
+                margin: -20vh auto
                 section
                     p
                         font-size: 1.8rem
