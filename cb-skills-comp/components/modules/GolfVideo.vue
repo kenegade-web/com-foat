@@ -103,7 +103,7 @@ export default {
     .golfVideo-module
         .video
             position: absolute
-            top: -30px
+            top: -70px
             z-index: 2
             // bottom: 0px
         // .bg.q0
