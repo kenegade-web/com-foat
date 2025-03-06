@@ -199,10 +199,10 @@ section
         height: 100%
         min-height: 88vh
         margin-bottom: 10%
+        color: $cb-white
         h1
             font-size: 1.7rem
             font-weight: 600
-            color: $cb-white
             line-height: 1.15
             margin:  1rem 0 0
         p
