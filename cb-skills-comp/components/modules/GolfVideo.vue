@@ -102,14 +102,13 @@ export default {
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .golfVideo-module
         .video
-            top: 0
-            bottom: 0
+            position: absolute
+            top: -30px
             z-index: 2
-            container-type: inline-size
             // bottom: 0px
-        .bg.q0
-            background-position: bottom
-            background-size: 450%
+        // .bg.q0
+        //     background-position: bottom
+        //     background-size: 450%
 </style>
 <style lang="sass">
 .golfVideo-module

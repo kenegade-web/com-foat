@@ -90,6 +90,7 @@ export default {
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .vertical-modal
         .modal
+            margin-top: -5vh
             padding: 5.5% 2%
             // min-height: 650px
             
