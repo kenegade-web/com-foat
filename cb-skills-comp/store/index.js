@@ -1,7 +1,9 @@
 import data from '@/content/index.yml'
+import dummy from '@/content/dummy.yml'
 
 export const state = () => ({
     data,
+    dummy,
     animate: '',
     boardScroll: false,
     buffered: false,
@@ -165,6 +167,7 @@ export const mutations = {
     setBlock(state, val) {
         state.golfBlock = val
     },
+
     setResult(state, val) {
         console.table(val)
         state.golfLanding = val[2]
@@ -182,6 +185,7 @@ export const mutations = {
         state.golfResultRaw = val[0]
         state.golfResultString = val[1]
     },
+
     showResult(state, val) {
         state.showResult = val
     },
@@ -439,11 +443,11 @@ export const actions = {
         commit('handleTimerInterval', interval)
     },
     getLeaderboard({ commit, state }) {
-        // commit('setLeaderboard', state.dummy)
-        this.$axios.get(state.axiosLink + '/olympics-2024/' + state.entry.event_id)
-            .then(res => {
-                commit('setLeaderboard', res.data)
-            }).catch(err => console.log(err))
+        commit('setLeaderboard', state.dummy)
+        // this.$axios.get(state.axiosLink + '/cb-skills-comp/' + state.entry.event_id)
+        //     .then(res => {
+        //         commit('setLeaderboard', res.data)
+        //     }).catch(err => console.log(err))
     },
     // getLeaderboard({ commit, state }, payload) {
     //     this.$axios.get(state.axiosLink + '/biggame-leaderboard', payload)
@@ -473,7 +477,7 @@ export const actions = {
     postScore({ commit, state }) {
         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
             .then((response) => {
-                this.$axios.post(state.axiosLink + '/olympics-2024/cb_olympics', state.entry)
+                this.$axios.post(state.axiosLink + '/cb-skills-comp/cb_olympics', state.entry)
                     .then(res => {
                         commit('handleFormResponse', 'success')
                         commit('setLeaderboard', res.data)

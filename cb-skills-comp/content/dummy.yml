@@ -1,40 +1,152 @@
-- score: 18
-  medal: gold
-  display_name: Jackie West
-  correct: 10
-  soccer: 12
-  archery: 8
-  basketball: 8
+- display_name: Mikey West
+  distance: 12' 6"
   rowNum: 1
-- score: 18
-  medal: gold
-  display_name: Skye Tillman
-  correct: 10
-  soccer: 12
-  archery: 8
-  basketball: 8
+- display_name: Skye Tillman
+  distance: 12' 6"
   rowNum: 2
-- score: 18
-  medal: gold
-  display_name: Name
-  correct: 18
-  soccer: 12
-  archery: 8
-  basketball: 8
+- display_name: Name
+  distance: 12' 6"
   rowNum: 3
 - score: 18
-  medal: gold
   display_name: Ken HAll
-  correct: 18
-  soccer: 12
-  archery: 8
-  basketball: 8
+  distance: 12' 6"
   rowNum: 4
 - score: 18
-  medal: gold
   display_name: Ms. Amelie White Sr.
-  correct: 13
-  soccer: 12
-  archery: 8
-  basketball: 8
+  distance: 12' 6"
   rowNum: 5
+- display_name: James Rodriguez
+  distance: 11' 8"
+  rowNum: 6
+- display_name: Sarah Chen
+  distance: 13' 2"
+  rowNum: 7
+- display_name: Marcus Johnson
+  distance: 12' 4"
+  rowNum: 8
+- display_name: Emily Thompson
+  distance: 14' 1"
+  rowNum: 9
+- display_name: David Wilson
+  distance: 11' 9"
+  rowNum: 10
+- display_name: Jessica Lee
+  distance: 13' 5"
+  rowNum: 11
+- display_name: Michael Brown
+  distance: 12' 8"
+  rowNum: 12
+- display_name: Rachel Garcia
+  distance: 13' 7"
+  rowNum: 13
+- display_name: Thomas Anderson
+  distance: 12' 3"
+  rowNum: 14
+- display_name: Michelle Kim
+  distance: 14' 2"
+  rowNum: 15
+- display_name: Christopher Martin
+  distance: 11' 11"
+  rowNum: 16
+- display_name: Amanda Taylor
+  distance: 13' 4"
+  rowNum: 17
+- display_name: Daniel Moore
+  distance: 12' 9"
+  rowNum: 18
+- display_name: Nicole White
+  distance: 13' 8"
+  rowNum: 19
+- display_name: Kevin Jackson
+  distance: 12' 1"
+  rowNum: 20
+- display_name: Elizabeth Davis
+  distance: 14' 3"
+  rowNum: 21
+- display_name: Ryan Miller
+  distance: 11' 10"
+  rowNum: 22
+- display_name: Jennifer Wilson
+  distance: 13' 6"
+  rowNum: 23
+- display_name: Brandon Thompson
+  distance: 12' 7"
+  rowNum: 24
+- display_name: Stephanie Lee
+  distance: 13' 9"
+  rowNum: 25
+- display_name: Andrew Clark
+  distance: 12' 2"
+  rowNum: 26
+- display_name: Lauren Martinez
+  distance: 14' 4"
+  rowNum: 27
+- display_name: Justin Rodriguez
+  distance: 11' 7"
+  rowNum: 28
+- display_name: Rebecca Anderson
+  distance: 13' 3"
+  rowNum: 29
+- display_name: William Taylor
+  distance: 12' 5"
+  rowNum: 30
+- display_name: Victoria Brown
+  distance: 13' 10"
+  rowNum: 31
+- display_name: Jonathan Chen
+  distance: 12' 0"
+  rowNum: 32
+- display_name: Samantha Moore
+  distance: 14' 5"
+  rowNum: 33
+- display_name: Alexander White
+  distance: 11' 6"
+  rowNum: 34
+- display_name: Katherine Davis
+  distance: 13' 1"
+  rowNum: 35
+- display_name: Patrick Johnson
+  distance: 12' 10"
+  rowNum: 36
+- display_name: Olivia Martin
+  distance: 13' 11"
+  rowNum: 37
+- display_name: Eric Garcia
+  distance: 11' 5"
+  rowNum: 38
+- display_name: Hannah Wilson
+  distance: 14' 6"
+  rowNum: 39
+- display_name: Benjamin Lee
+  distance: 12' 11"
+  rowNum: 40
+- display_name: Maria Thompson
+  distance: 13' 0"
+  rowNum: 41
+- display_name: Steven Jackson
+  distance: 11' 4"
+  rowNum: 42
+- display_name: Sophia Clark
+  distance: 14' 7"
+  rowNum: 43
+- display_name: Timothy Miller
+  distance: 12' 3"
+  rowNum: 44
+- display_name: Grace Rodriguez
+  distance: 13' 2"
+  rowNum: 45
+- display_name: Nathan Brown
+  distance: 11' 3"
+  rowNum: 46
+- display_name: Chloe Anderson
+  distance: 14' 8"
+  rowNum: 47
+- display_name: Adam Martinez
+  distance: 12' 4"
+  rowNum: 48
+- display_name: Megan Davis
+  distance: 13' 3"
+  rowNum: 49
+- display_name: Peter Chen
+  distance: 11' 2"
+  rowNum: 50

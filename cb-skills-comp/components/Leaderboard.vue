@@ -1,9 +1,20 @@
 <template lang="pug">
 section
     .modal#leaderboard
-        h1 2025 Leaderboard
-        .column.board-grid.grid1
-            ModulesLeaderboardEntry(v-for='(entry, index) in all' :key='index' :rank='index' :medal='entry.medal' :name='entry.display_name' :correct='entry.correct' :football='entry.soccer' :archery='entry.archery' :basketball='entry.basketball' :score='entry.score')
+        p Congratulations to all our players. Comcast Business helps keep your business on the green!
+        .boards
+            .column.qr-code
+                img(src="qr-code.svg")
+                p Play to earn your spot on the leaderboard.
+            .column.board-grid.grid1(v-if='!mobile')
+                ModulesLeaderboardEntry(v-for='(entry, index) in top15' :key='index' :rank='entry.rowNum' :name='entry.display_name' :distance='entry.distance')
+            .column.board-grid.grid2(v-if='!mobile')
+                ModulesLeaderboardEntry(v-for='(entry, index) in top30' :key='index' :rank='entry.rowNum' :name='entry.display_name' :distance='entry.distance')
+            .column.board-grid.mob-grid(v-if='mobile')
+                ModulesLeaderboardEntry(v-for='(entry, index) in all' :key='index' :rank='entry.rowNum' :name='entry.display_name' :distance='entry.distance')
+            //-     ModulesLeaderboardEntry(v-for='(entry, index) in top45' :key='index' :rank='entry.rowNum' :name='entry.display_name' :distance='entry.distance')
+        footer
+           
 </template>
 
 <script>
@@ -32,6 +43,9 @@ export default {
             return this.leaderboard.slice(this.boardsLeft[0], this.boardsLeft[1])
         },
         top30() {
+            return this.leaderboard.slice(this.boardsCenter[0], this.boardsCenter[1])
+        },
+        top45() {
             return this.leaderboard.slice(this.boardsRight[0], this.boardsRight[1])
         },
         top1() {
@@ -46,8 +60,11 @@ export default {
         boardsLeft() {
             return [this.boardIndex * 15, parseInt(this.boardIndex * 15 + 15)]
         },
-        boardsRight() {
+        boardsCenter() {
             return [(this.boardIndex + 1) * 15, parseInt((this.boardIndex + 1) * 15 + 15)]
+        },
+        boardsRight() {
+            return [(this.boardIndex + 2) * 15, parseInt((this.boardIndex + 2) * 15 + 15)]
         },
         boardLength() {
             return this.leaderboard.length / 15
@@ -93,14 +110,14 @@ export default {
         boardScroll(val) {
             console.log('boardScroll' + val)
             ///disable scrolling leaderboard
-            // val
-            //     ? setInterval(() => {
-            //         this.boardIndex++
-            //     }, 7000)
-            //     : null
+            val
+                ? setInterval(() => {
+                    this.boardIndex++
+                }, 7000)
+                : null
         },
         mobile(val) {
-            if (val === false) {
+            if (val === true) {
                 setInterval(() => {
                     this.$store.dispatch('getLeaderboard')
                 }, 30000)
@@ -112,69 +129,60 @@ export default {
 
 <style lang="sass" scoped>
 section
-  @include flex-center-absolute
-  @include x-font
-  position: relative
-  margin-top: 2dvh
-  flex-wrap: wrap
-  h1
-    @include x-font-bold
-  button
-    flex-basis: 100%
-    z-index: 10
-    background: #0d62ff
-    padding: 12px 24px 8px
-    min-width: 100px
-    font-size: 1.2rem
-    height: initial
-    border-radius: 5px
-    color: white
-    max-width: 80%
-    &:hover
-      background: #173061
-  .modal
-    // overflow-y: scroll
-    // overflow-x: hidden
-    overflow: hidden
-    &::before
-        content: ''
-        position: absolute
-        background: radial-gradient(transparent 39%, #fffef50f 70%, transparent 41%)
-        height: 170%
-        width: 90%
-        right: 50%
-        top: -60%
-        overflow: hidden
+    @include flex-center
+    @include x-font
     position: relative
-    aspect-ratio: 16 / 9
-    width: 85dvw
-    height: 84dvh
-    background: transparentize(white, 0.15)
-    border: 5px double #173061
-    padding: 0.5rem 1rem 4rem
-    z-index: 10
+    margin-top: initial
+    flex-wrap: wrap
+    .modal
+        // overflow-x: hidden
+        border-radius: 7px
+        display: flex
+        flex-flow: column
+        aspect-ratio: 16 / 9
+        width: 95vw
+        max-height: 85vh
+        // height: 84dvh
+        // background: url(~static/cb_radial_gradient.svg)
+        background: none
+        border: 2px solid $cb-white
+        padding: 0.5rem 1rem 
+        z-index: 10
+        backdrop-filter: blur(10px) saturate(0.5) brightness(.5) hue-rotate(15deg)
+    p
+        color: $cb-white
+        font-size: 1.5rem
+        margin: .5rem auto 1rem
+    .boards
+        display: flex
+        // height: 90%
+        overflow: hidden
+        overflow-y: auto
+        .column
+            width: 66%
+            padding: 0 1rem
+            &.qr-code
+                width: 30vw
+                padding: 2vw
+                display: flex
+                flex-flow: column
+                align-items: center
+                justify-content: flex-start
+                img
+                    max-width: 10vw
+                    position: fixed
+                    margin-top: 7vh
+                p
+                    position: fixed
+                    width: 15vw
+                    margin-top: 30vh
+                    font-size: 1.4rem
+                    font-weight: 600
+                    line-height: 1.3
+                    color: $cb-white
+
     .board-grid
         width: 100%
-        height: 100%
-        background: $cb-dark
-        overflow-y: scroll
-        overflow-x: hidden
-    &:after
-        // content: 'Play to earn your spot on the leaderboard.'
-        position: fixed
-        display: flex
-        justify-content: center
-        align-items: center
-        bottom: 0
-        left: 0
-        width: 100%
-        height: 10%
-        font-size: 3.2vh
-        color: white
-        letter-spacing: 3px
-        text-transform: uppercase
-        background: #230954
-        z-index: 2
     & > div
         width: 100%
         // display: flex
@@ -182,21 +190,33 @@ section
     .modal
         aspect-ratio: auto
         flex-flow: column
-        width: 100%
+        width: 90%
         min-width: 100%
         height: 100%
         min-height: 88vh
         margin-bottom: 10%
-        overflow-y: scroll
-        .column.qr-code
-            display: none
-        .board-grid
-            width: 100%
-            padding: 0 0.5rem
-            .xs-d-none
-                display: none
-        .board-grid.grid2:nth-child(3)
-            margin-left: 0px
+        p
+            font-size: 1.2rem
+            font-weight: 600
+            border-bottom: 1px solid $cb-white
+            padding-bottom: 1rem
+            margin: 1rem auto
+            width: 90%
+        .boards
+            display: block
+            // height: 90%
+            .column
+                width: 66%
+                padding: 0 1rem
+                &.qr-code
+                    display: none
+            .board-grid
+                width: 100%
+                padding: 0 0.5rem
+                .xs-d-none
+                    display: none
+            .board-grid.grid2:nth-child(3)
+                margin-left: 0px
         // &:after
         //   display: none
         // & > div

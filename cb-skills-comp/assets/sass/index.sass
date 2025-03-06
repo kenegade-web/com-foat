@@ -66,6 +66,7 @@ body, html
     height: 100%
 @mixin max
     max-width: 1100px
+    
 @mixin x-font
     font-family: 'montserrat', sans-serif
     font-size: 2rem
@@ -91,36 +92,6 @@ body, html
 .fade-enter,
 .fade-leave-to
     opacity: 0
-
-@keyframes correct
-    0%
-        background: $cb-white
-        border-color: darken($cb-white, 5%)
-
-    50%
-        background: $cb-green
-        border-color: darken($cb-green, 5%)
-        color: $cb-white
-
-    100%
-        background: $cb-white
-        border-color: darken($cb-green, 5%)
-        color: $cb-green
-
-@keyframes incorrect
-    0%
-        background: $cb-white
-        border-color: darken($cb-primary, 5%)
-
-    50%
-        background: $cb-red
-        border-color: darken($cb-red, 5%)
-        color: $cb-white
-
-    100%
-        background: $cb-white
-        border-color: darken($cb-red, 5%)
-        color: $cb-red
 
 @keyframes rotatelogo
     from
@@ -169,14 +140,7 @@ button
         &:hover
             border: 2px solid $cb-primary
             background: $cb-light
-    &.red
-        background: $cb-red
-        border: 3px solid $cb-red
-        color: white
-        &:hover
-            border: 2px solid $cb-red
-            background: $cb-white
-            color: $cb-red
+
     &.secondary
         background: $cb-light
         border: 3px solid $cb-primary
@@ -204,13 +168,7 @@ svg
     height: 100%
     overflow: visible
 // svg
-.target
-    ellipse:nth-child(1)
-        fill: #A00B2F
-    ellipse:nth-child(2)
-        fill: #BB2E49
-    ellipse:nth-child(3)
-        fill: #E13758
+
 .icon
     path
         stroke: none
@@ -222,58 +180,44 @@ svg
     path:nth-child(2)
         stroke: none
         fill: #A00B2F
-.aim, .wrong-ball
-    overflow: visible
-    .ring, #bounds
-        fill: none
-        stroke: none
-.bonus
-    path
-        opacity: 0
-        z-index: 800
-    path:nth-child(1)
-        stroke: none
-        fill: white
-    path:nth-child(2)
-        stroke: none
-        fill: #57A013
-.meters
-    position: absolute
-    top: 0
-    pointer-events: none
-    .meter
-        &:nth-child(1)
-            stroke-width: 16px
-            stroke-linecap: round
-            stroke-miterlimit: 10
-            stroke: rgb(255 255 255 / 50%)
-            fill: none
-            filter: drop-shadow(0px 0px 6px rgb(122 185 64 / 80%))
-        &:nth-child(2)
-            stroke-width: 4px
-            stroke-linecap: round
-            stroke-miterlimit: 10
-            stroke: rgb(255 255 255 / 50%)
-            fill: rgb(122 185 64)
-            filter: drop-shadow(0px 0px 0px rgb(122 185 64 / 50%))
-        &:nth-child(3)
-            stroke-linecap: round
-            stroke-miterlimit: 10
-            stroke: rgb(122 185 64)
-            fill: none
-            stroke-width: 10px
-        &:nth-child(4)
-            stroke-linecap: round
-            stroke-miterlimit: 10
-            stroke: rgb(122 185 64)
-            fill: none
-            stroke-width: 10px
-        &:nth-child(5)
-            stroke-linecap: round
-            stroke-miterlimit: 10
-            stroke-width: 0
-            fill: rgb(255 255 255 / 60%)
-            stroke: rgb(255 255 255 / 60%)
+
+// .meters
+//     position: absolute
+//     top: 0
+//     pointer-events: none
+//     .meter
+//         &:nth-child(1)
+//             stroke-width: 16px
+//             stroke-linecap: round
+//             stroke-miterlimit: 10
+//             stroke: rgb(255 255 255 / 50%)
+//             fill: none
+//             filter: drop-shadow(0px 0px 6px rgb(122 185 64 / 80%))
+//         &:nth-child(2)
+//             stroke-width: 4px
+//             stroke-linecap: round
+//             stroke-miterlimit: 10
+//             stroke: rgb(255 255 255 / 50%)
+//             fill: rgb(122 185 64)
+//             filter: drop-shadow(0px 0px 0px rgb(122 185 64 / 50%))
+//         &:nth-child(3)
+//             stroke-linecap: round
+//             stroke-miterlimit: 10
+//             stroke: rgb(122 185 64)
+//             fill: none
+//             stroke-width: 10px
+//         &:nth-child(4)
+//             stroke-linecap: round
+//             stroke-miterlimit: 10
+//             stroke: rgb(122 185 64)
+//             fill: none
+//             stroke-width: 10px
+//         &:nth-child(5)
+//             stroke-linecap: round
+//             stroke-miterlimit: 10
+//             stroke-width: 0
+//             fill: rgb(255 255 255 / 60%)
+//             stroke: rgb(255 255 255 / 60%)
 //
 
 .welcome section .modal .copy strong
@@ -284,8 +228,6 @@ svg
 
 .mute-button
     color: $cb-dark
-strong
-    font-family: 'XfinityBrownWeb Bold Web', sans-serif
 
 .modal
     display: grid
@@ -296,11 +238,8 @@ strong
     color: $cb-primary
     opacity: 1 //
     padding: 20px 50px
-    // translate: 0 50% //
     background: $cb-white
     z-index: 100
-    header, section, footer
-        // padding: 0 5%
     header
         @include x-font
         background: none
