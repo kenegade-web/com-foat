@@ -100,24 +100,11 @@ export default {
         z-index: 1
         background-image: url(~static/golf-bg-1.jpg)
         background-position: center center
-    .dev
-        display: flex
-        flex-flow: column
-        justify-content: space-between
-        z-index: 20
-        color: white
-        height: 120px
-        p
-            font-size: 2rem
-            text-transform: uppercase
-        button
-            position: relative
-            bottom: -45vh
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .golfVideo-module
         .video
             // top: 140px
-            bottom: 0px
+            // bottom: 0px
         .bg.q0
             background-position: bottom
             background-size: 450%

@@ -3,7 +3,6 @@
     include ../assets/pug/index
     header
         img.cb-logo.cursor(src="players_cb_lockup.png" @click="goHome")
-        h1 CB Skills Challenge Leaderboard
     Leaderboard
 </template>
 <script>
@@ -12,7 +11,7 @@ export default {
 
   methods: {
     goHome() {
-      window.location = '/quest-for-gold/game'
+      window.location = '/cb-skills-comp/game'
     },
   }
 }
@@ -39,13 +38,9 @@ export default {
         align-self: flex-start
         display: flex
         justify-content: space-evenly
-        h1
-            display: none
         img
             max-height: 100%
             max-width: 400px
-            &:last-child
-                margin-top: 10px
             &.cursor
                 cursor: pointer 
     section
@@ -65,9 +60,7 @@ export default {
             width: 100vw
             padding: 0 1rem
             img
-                max-width: 240px
-                &:last-child
-                    margin-top: 15px
+                max-width: 440px
             h1
                 display: block
                 color: $cb-dark

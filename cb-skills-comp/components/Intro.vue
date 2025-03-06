@@ -68,7 +68,7 @@ export default {
     .welcome
         position: relative
         display: grid
-        grid-template-rows: 0.25fr auto 0.25fr
+        grid-template-rows: 0.1fr auto 0.25fr
         width: 100%
         height: 100vh
         header, section, footer

@@ -1,9 +1,11 @@
 <template lang="pug">
 section
     .modal#leaderboard
-        p Congratulations to all our players. Comcast Business helps keep your business on the green!
+        h1 CB Skills Challenge Leaderboard
+        p(v-if="mobile") Congratulations to all our players. Comcast Business helps keep your business on the green!
         .boards
             .column.qr-code
+                p(v-if="!mobile") Congratulations to all our players. Comcast Business helps keep your business on the green!
                 img(src="qr-code.svg")
                 p Play to earn your spot on the leaderboard.
             .column.board-grid.grid1(v-if='!mobile')
@@ -149,10 +151,10 @@ section
         padding: 0.5rem 1rem 
         z-index: 10
         backdrop-filter: blur(10px) saturate(0.5) brightness(.5) hue-rotate(15deg)
-    p
+    h1
         color: $cb-white
-        font-size: 1.5rem
-        margin: .5rem auto 1rem
+        font-size: 2rem
+        margin: 0rem auto 1rem
     .boards
         display: flex
         // height: 90%
@@ -171,15 +173,17 @@ section
                 img
                     max-width: 10vw
                     position: fixed
-                    margin-top: 7vh
+                    margin-top: 20vh
                 p
                     position: fixed
                     width: 15vw
-                    margin-top: 30vh
-                    font-size: 1.4rem
-                    font-weight: 600
+                    margin-top: 0vh
+                    font-size: 1.3rem
+                    // font-weight: 500
                     line-height: 1.3
                     color: $cb-white
+                    &:last-child
+                        margin-top: 40vh
 
     .board-grid
         width: 100%
@@ -191,16 +195,22 @@ section
         aspect-ratio: auto
         flex-flow: column
         width: 90%
-        min-width: 100%
+        // min-width: 100%
         height: 100%
         min-height: 88vh
         margin-bottom: 10%
+        h1
+            font-size: 1.7rem
+            font-weight: 600
+            color: $cb-white
+            line-height: 1.15
+            margin:  1rem 0 0
         p
             font-size: 1.2rem
-            font-weight: 600
+            font-weight: 400
             border-bottom: 1px solid $cb-white
             padding-bottom: 1rem
-            margin: 1rem auto
+            margin-bottom: 1rem
             width: 90%
         .boards
             display: block
