@@ -446,10 +446,10 @@ export const actions = {
     //             commit('setLeaderboard', res.data)
     //         }).catch(err => console.log(err))
     // },
-    postUserData({ commit, state}) {
+    postUserData({ commit, state}, payload) {
         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
             .then((response) => {
-                this.$axios.post(state.axiosLink + '/golfskills-leaderboard', state.entry)
+                this.$axios.post(state.axiosLink + '/golfskills-leaderboard/' + state.entry.event_id, payload)
                     .then(res => {
                         commit('handleFormResponse', 'success')
                         commit('setLeaderboard', res.data)
