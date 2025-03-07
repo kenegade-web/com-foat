@@ -437,11 +437,11 @@ export const actions = {
         commit('handleTimerInterval', interval)
     },
     getLeaderboard({ commit, state }) {
-        commit('setLeaderboard', state.dummy)
-        // this.$axios.get(state.axiosLink + '/cb-skills-comp/' + state.entry.event_id)
-        //     .then(res => {
-        //         commit('setLeaderboard', res.data)
-        //     }).catch(err => console.log(err))
+        //commit('setLeaderboard', state.dummy)
+        this.$axios.get(state.axiosLink + '/golfskills-leaderboard/' + state.entry.event_id)
+            .then(res => {
+                commit('setLeaderboard', res.data)
+            }).catch(err => console.log(err))
     },
     // getLeaderboard({ commit, state }, payload) {
     //     this.$axios.get(state.axiosLink + '/biggame-leaderboard', payload)
@@ -453,7 +453,7 @@ export const actions = {
     postUserData({ commit, state}) {
         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
             .then((response) => {
-                this.$axios.post(state.axiosLink + '/cb-skills', state.entry)
+                this.$axios.post(state.axiosLink + '/golfskills-leaderboard', state.entry)
                     .then(res => {
                         commit('handleFormResponse', 'success')
                         commit('setLeaderboard', res.data)
@@ -465,13 +465,13 @@ export const actions = {
             })
     },
 
-    goToLeaderboard({ commit }) {
-        window.location.href = './leaderboard'
+    goToLeaderboard({ commit, state }) {
+        window.location.href = './golfskills-leaderboard/'+ state.entry.event_id
     },
     postScore({ commit, state }) {
         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
             .then((response) => {
-                this.$axios.post(state.axiosLink + '/cb-skills-comp/cb_olympics', state.entry)
+                this.$axios.post(state.axiosLink + '/golfskills-leaderboard/' + state.entry.event_id, state.entry)
                     .then(res => {
                         commit('handleFormResponse', 'success')
                         commit('setLeaderboard', res.data)
