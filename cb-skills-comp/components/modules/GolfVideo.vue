@@ -52,15 +52,16 @@ export default {
             // player.setPlaybackRate('.25')
             player.setVolume(0.5)
             player.getVideoId().then((id) => console.log(`player: ${id}`))
-            player.play()
+            // player.play()
 
             if (val) {
                 // console.log('in', val)
                 player.on('bufferend', () => {
+                    player.play()
                     this.$store.commit('handleBuffered', true)
-                    // setTimeout(() => {
-                    //     !this.showPowerUp && this.$store.commit('handleResponseAudio')
-                    // }, 2000);
+                    setTimeout(() => {
+                        !this.showPowerUp && this.$store.commit('handleResponseAudio')
+                    }, 2000);
                 })
                 player.on('timeupdate', (vid) => {
                     if (vid.percent >= 0.97) {
