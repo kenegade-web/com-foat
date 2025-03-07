@@ -49,7 +49,7 @@ export default {
             const bg = document.querySelector(`.video.v${this.videoId}`)
             const player = new Player(bg, options)
             player.setCurrentTime(0)
-            player.setPlaybackRate('.25')
+            // player.setPlaybackRate('.25')
             player.setVolume(0.5)
             player.getVideoId().then((id) => console.log(`player: ${id}`))
             // player.play()
@@ -63,16 +63,16 @@ export default {
                         !this.showPowerUp && this.$store.commit('handleResponseAudio')
                     }, 2000);
                 })
-                player.on('timeupdate', (vid) => {
-                    if (vid.percent >= 0.97) {
-                        player.pause()
-                        this.$store.commit('handleWatched', true)
-                        this.$store.commit('handlePlayVideo', false)
-                        setTimeout(() => {
-                            this.$store.commit('setFreeze', false)
-                        }, 1500)
-                    }
-                })
+                // player.on('timeupdate', (vid) => {
+                //     if (vid.percent >= 0.97) {
+                //         player.pause()
+                //         this.$store.commit('handleWatched', true)
+                //         this.$store.commit('handlePlayVideo', false)
+                //         setTimeout(() => {
+                //             this.$store.commit('setFreeze', false)
+                //         }, 1500)
+                //     }
+                // })
             }
         },
         handleNext() {
