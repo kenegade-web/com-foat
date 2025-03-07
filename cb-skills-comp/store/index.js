@@ -441,8 +441,8 @@ export const actions = {
     getLeaderboard({ commit, state }) {
         this.$axios.get(state.axiosLink + '/golfskills-leaderboard/' + state.entry.event_id)
         .then(res => {
-                commit('setLeaderboard', state.dummy)
-                // commit('setLeaderboard', res.data)
+                // commit('setLeaderboard', state.dummy)
+                commit('setLeaderboard', res.data)
             }).catch(err => console.log(err))
     },
     // getLeaderboard({ commit, state }, payload) {
