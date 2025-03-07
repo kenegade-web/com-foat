@@ -103,7 +103,7 @@ class GolfSkillsEntryController extends Controller
 			$entry->distance = $request->input('distance');
 			$entry->distance_raw = $request->input('distance_raw');
             if(isset($request->rating)){
-                if((isset($entry->rating) && $request->etnry > $entry->rating) || !isset($entry->rating)){
+                if($request->entry > $entry->rating || !isset($entry->rating)){
                     $entry->rating = $request->input('rating');
                 }
             }
