@@ -49,7 +49,7 @@ export default {
             const bg = document.querySelector(`.video.v${this.videoId}`)
             const player = new Player(bg, options)
             player.setCurrentTime(0)
-            // player.setPlaybackRate('.25')
+            player.setPlaybackRate('.25')
             player.setVolume(0.5)
             player.getVideoId().then((id) => console.log(`player: ${id}`))
             // player.play()
@@ -57,7 +57,7 @@ export default {
             if (val) {
                 // console.log('in', val)
                 player.on('bufferend', () => {
-                    player.play()
+                    // player.play()
                     this.$store.commit('handleBuffered', true)
                     setTimeout(() => {
                         !this.showPowerUp && this.$store.commit('handleResponseAudio')
