@@ -462,19 +462,6 @@ export const actions = {
     },
 
     goToLeaderboard({ commit, state }) {
-        window.location.href = './golfskills-leaderboard/'+ state.entry.event_id
-    },
-    postScore({ commit, state }) {
-        this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
-            .then((response) => {
-                this.$axios.post(state.axiosLink + '/golfskills-leaderboard/' + state.entry.event_id, state.entry)
-                    .then(res => {
-                        commit('handleFormResponse', 'success')
-                        commit('setLeaderboard', res.data)
-                    }).catch(err => {
-                        console.log(err)
-                        commit('handleFormResponse', 'fail')
-                    })
-            })
+        window.location.href = './leaderboard'
     },
 }
