@@ -173,7 +173,7 @@ section
                 img
                     max-width: 10vw
                     position: fixed
-                    margin-top: 20vh
+                    margin-top: 15vh
                 p
                     position: fixed
                     width: 15vw

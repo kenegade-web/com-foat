@@ -13,7 +13,7 @@ class CreateGolfSkillsEntryTable extends Migration
      */
     public function up()
     {
-        Schema::create('golfskills_entries', function (Blueprint $table) {
+        Schema::create('golf_skills_entries', function (Blueprint $table) {
             $table->id();
             $table->string('event_id')->nullable();
             $table->string('display_name');
@@ -31,6 +31,6 @@ class CreateGolfSkillsEntryTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('golfskills_entries');
+        Schema::dropIfExists('golf_skills_entries');
     }
 }
