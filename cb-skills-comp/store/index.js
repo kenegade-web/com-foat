@@ -13,6 +13,7 @@ export const state = () => ({
     gamePart: 'chooseClub',
     howto: true,
     intro: true,
+    isIOS: false,
     leaderboard: [],
     mobile: false,
     playVideo: false,
@@ -85,6 +86,12 @@ export const getters = {
     videoId: state => state.data.videos[state.video],
 }
 export const mutations = {
+
+    checkIOS(state) {
+        const userAgent = navigator.userAgent.toLowerCase();
+        state.isIOS = /ipad|iphone|ipod/.test(userAgent) || 
+            (/mac/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    },
     handleView(state, val) {
         if(val) {
             state.view = val

@@ -26,6 +26,7 @@ export default {
     computed: { ...mapGetters({}), ...mapState(['view', 'current', 'animate', 'response', 'gamePart', 'freeze', 'showLeaderboard', 'golfVideo']) },
     mounted() {
         this.handleMobile(800)
+        this.$store.commit('checkIOS')
     },
     methods: {
         handleMobile(val) {
