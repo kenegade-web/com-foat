@@ -49,7 +49,7 @@ export default {
             const player = new Player(bg, options)
             player.setCurrentTime(0)
             // player.setPlaybackRate('.25')
-            player.setVolume(0.5)
+            // player.setVolume(0.5)
             player.getVideoId().then((id) => console.log(`player: ${id}`))
             player.play()
 
