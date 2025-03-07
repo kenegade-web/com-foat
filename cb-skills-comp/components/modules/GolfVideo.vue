@@ -43,8 +43,7 @@ export default {
                 loop: false,
                 width: 'auto',
                 background: 1,
-                muted: 0,
-                volume: 1
+                muted: 0
             }
             const bg = document.querySelector(`.video.v${this.videoId}`)
             const player = new Player(bg, options)
