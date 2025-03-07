@@ -51,7 +51,7 @@ export default {
             // player.setPlaybackRate('.25')
             player.setVolume(0.5)
             player.getVideoId().then((id) => console.log(`player: ${id}`))
-            // player.play()
+            player.play()
 
             if (val) {
                 // console.log('in', val)
