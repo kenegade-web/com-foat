@@ -103,8 +103,7 @@ export default {
             this.$store.commit('handleRestart')
         },
         handleView() {
-            this.$store.commit('handleView', 'restart')
-            this.$store.commit('handleFreeze', { val: true, time: 1500 })
+            this.$store.dispatch('goToLeaderboard')
         },
         checkForm(e) {
             this.errors = []
