@@ -106,7 +106,6 @@ class GolfSkillsEntryController extends Controller
                 if((isset($entry->rating) && $request->etnry > $entry->rating) || !isset($entry->rating)){
                     $entry->rating = $request->input('rating');
                 }
-                $entry->rating_before = $request->input('rating');
             }
             $entry->save();
         } else {
