@@ -63,16 +63,17 @@ export default {
                         !this.showPowerUp && this.$store.commit('handleResponseAudio')
                     }, 2000);
                 })
-                // player.on('timeupdate', (vid) => {
-                //     if (vid.percent >= 0.97) {
-                //         player.pause()
-                //         this.$store.commit('handleWatched', true)
-                //         this.$store.commit('handlePlayVideo', false)
-                //         setTimeout(() => {
-                //             this.$store.commit('setFreeze', false)
-                //         }, 1500)
-                //     }
-                // })
+                player.on('timeupdate', (vid) => {
+                    if (vid.percent >= 0.97) {
+
+                        player.pause()
+                        this.$store.commit('handleWatched', true)
+                        this.$store.commit('handlePlayVideo', false)
+                        setTimeout(() => {
+                            this.$store.commit('setFreeze', false)
+                        }, 1500)
+                    }
+                })
             }
         },
         handleNext() {
