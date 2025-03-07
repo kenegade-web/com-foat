@@ -14,7 +14,10 @@ export default {
             { name: 'format-detection', content: 'telephone=no' },
             { name: 'csrf-token', content: '{{ csrf_token() }}' },
         ],
-        link: [{ rel: 'icon', type: 'image/x-icon', href: 'cb-favicon.png' }],
+        link: [
+            { rel: 'icon', type: 'image/x-icon', href: 'cb-favicon.png' },
+            { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap' },
+        ],
     },
 
     // css: [],
