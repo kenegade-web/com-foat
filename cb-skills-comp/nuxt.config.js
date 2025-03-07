@@ -71,10 +71,10 @@ export default {
     },
     router: {
         // base: process.env.NODE_ENV === 'production' ? '/cb-skills-comp/game' : '/',
-        base: process.env.NODE_ENV === 'production' ? '/cb-skills-comp/preview' : '/',
+        base: process.env.NODE_ENV === 'production' ? '/cb-skills-comp/game' : '/',
     },
     generate: {
-        dir: 'preview',
+        dir: 'game',
         // dir: 'game',
     },
     server: {
