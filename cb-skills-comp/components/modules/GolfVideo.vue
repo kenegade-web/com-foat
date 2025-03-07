@@ -99,7 +99,7 @@ export default {
         height: 100%
         top: 0
         bottom: 0
-        z-index: 2
+        z-index: 800
         container-type: inline-size
     .bg
         @include flex-center-absolute
