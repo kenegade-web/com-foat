@@ -65,8 +65,9 @@ export default {
                     color: $cb-primary
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .vertical-modal
+        height: 110%
+        bottom: -10vh
+        top: 0
         .modal
-            margin-top: -15vh
-
-            
+            margin-top: -10vh
 </style>

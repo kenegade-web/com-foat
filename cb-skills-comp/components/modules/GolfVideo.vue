@@ -1,7 +1,5 @@
 <template lang="pug">
 .golfVideo-module
-    //- .dev
-    //-     button(@click='handleNext') NEXT
     ModulesResultModal(v-if='showResult && !showPowerUp')
     ModulesPowerUpModal(v-if='showResult && showPowerUp')
     .video(:class='`v${videoId}`' :key='golfVideoId')
@@ -90,6 +88,7 @@ export default {
     .video
         position: absolute
         width: 100%
+        height: 100%
         top: 0
         bottom: 0
         z-index: 2
@@ -100,24 +99,28 @@ export default {
         z-index: 1
         background-image: url(~static/golf-bg-1.jpg)
         background-position: center center
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
-    .golfVideo-module
-        .video
-            position: absolute
-            top: -88px
-            z-index: 2
-        // .bg.q0
-        //     background-position: bottom
-        //     background-size: 450%
+// @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+//     .golfVideo-module
+//         .video
+//             position: absolute
+//             top: -88px
+//             z-index: 2
+//         .bg.q0
+//             background-position: bottom
+//             background-size: 450%
 </style>
 <style lang="sass">
 .golfVideo-module
     .video
         iframe
-            width: 100cqw !important
-            height: 56.25cqw !important
-            min-height: 100cqh
-            min-width: 177.77cqh
+            // width: 100cqw !important
+            // height: 56.25cqw !important
+            // min-height: 100cqh
+            // min-width: 177.77cqh
+            width: 100vw !important
+            height: 56.25vw !important
+            min-height: 100vh
+            min-width: 177.77vh
             position: absolute !important
             top: 50% !important
             left: 50% !important
