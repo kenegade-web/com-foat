@@ -12,7 +12,7 @@ import Player from '@vimeo/player'
 export default {
     computed: {
         ...mapGetters({ videoId: 'videoId' }),
-        ...mapState(['view', 'playVideo', 'video', 'watched', 'golfShot', 'golfVideoId', 'golfSwings', 'golfBlock', 'golfResultString', 'showResult', 'showPowerUp'])
+        ...mapState(['view', 'playVideo', 'video', 'watched', 'golfShot', 'golfLanding', 'golfVideoId', 'golfSwings', 'golfBlock', 'golfResultString', 'showResult', 'showPowerUp'])
     },
     mounted() {
         this.setVideo(this.golfVideoId)
@@ -37,17 +37,20 @@ export default {
     methods: {
         setVideo(val) {
             const options = {
+                // id: 1062133290,
                 id: val ?? 918708628,
                 autoplay: false,
                 loop: false,
                 width: 'auto',
                 background: 1,
                 muted: 0,
+                volume: 1
             }
             const bg = document.querySelector(`.video.v${this.videoId}`)
             const player = new Player(bg, options)
             player.setCurrentTime(0)
             // player.setPlaybackRate('.25')
+            player.setVolume(0.5)
             player.getVideoId().then((id) => console.log(`player: ${id}`))
             player.play()
 
@@ -55,6 +58,9 @@ export default {
                 // console.log('in', val)
                 player.on('bufferend', () => {
                     this.$store.commit('handleBuffered', true)
+                    setTimeout(() => {
+                        !this.showPowerUp && this.$store.commit('handleResponseAudio')
+                    }, 2000);
                 })
                 player.on('timeupdate', (vid) => {
                     if (vid.percent >= 0.97) {

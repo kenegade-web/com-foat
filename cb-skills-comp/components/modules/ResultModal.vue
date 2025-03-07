@@ -89,7 +89,7 @@ export default {
             text-align: center
             margin: 0 auto
         p
-            width: 80%
+            width: 85%
             span
                 display: block
                 font-weight: 800

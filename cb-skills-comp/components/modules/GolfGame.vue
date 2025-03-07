@@ -16,6 +16,7 @@ export default {
     mounted() {
         this.$store.commit('setAnimate', 'bgIn')
         this.setGolf() // start golf
+        this.$store.dispatch('audio/handleAudio', { mode: 'play', audioId: 'golf_ambient' })
     },
     watch: {
         shotStatus(val) { },

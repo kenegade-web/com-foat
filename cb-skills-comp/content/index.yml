@@ -2,15 +2,15 @@ videos:
     - 983327332
     - 983350773
 intro:
-    title: CB Skills Challenge
+    title: CB Skills Challenge 2025
     subhead: Comcast Business hits the target with reliability!
-    copy: The PLAYERS<sup>&copy;</sup> Championship hosts the world’s premier professional golfers. Comcast Business’ advanced technology solutions empower businesses worldwide with a human touch.  Discover more about how CB delivers big while testing your skills on Sawgrass’ famous 17<sup>th</sup> hole.  
+    copy: The PLAYERS<sup>&reg;</sup> Championship hosts the world’s premier professional golfers. Comcast Business’ advanced technology solutions empower businesses worldwide with a human touch.  Discover more about how CB delivers big while testing your skills on TPC Sawgrass’ famous 17<sup>th</sup> hole.  
     copy2: The goal is to land your ball as close to the pin as possible. After three attempts you’ll keep your best score. Qualified leaderboard winners will receive an email notification with prize redemption details.
     disclaim: Comcast Business is a proud partner of The PLAYERS Championship and an official sponsor of the PGA TOUR.
     button: Take Your Shot
 golfIntro:
     title: Choose Your Club
-    copy1: Selecting the proper equipment is critical. With speeds up to 400Gbps, Comcast Business is certainly doing something right.
+    copy1: Selecting the proper equipment is critical. With speeds up to 400 Gbps, Comcast Business is certainly doing something right.
     copy2: Greetings! I’m Cad-E, Comcast Business’ virtual AI caddy, here to help you start strong and optimize your choices.<br><br>Based on my quick analysis, I would recommend the wedge.
     buttons:
       - icon: putter.svg
@@ -38,7 +38,7 @@ howTo:
         desc: Steady winds will move the ball.
       - icon: aim-finger.svg
         title: Aim at the Ball
-        desc: Drag left and right aim at ball.
+        desc: Drag left and right to aim at ball.
       - icon: power-finger.svg
         title: Power Up
         desc: Drag arrow back and forth to set power.

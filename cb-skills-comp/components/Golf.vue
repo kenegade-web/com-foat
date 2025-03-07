@@ -9,9 +9,7 @@
 import { mapState } from 'vuex'
 import { mapGetters } from 'vuex'
 export default {
-    mounted() {
-        this.$store.dispatch('audio/handleAudio', { mode: 'play', audioId: 'archery_ambient' })
-    },
+
     computed: {
         ...mapGetters({ data: 'introGolfData' }),
         ...mapState(['gamePart', 'showCadE']),
