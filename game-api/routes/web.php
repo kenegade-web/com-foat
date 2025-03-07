@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SolutionsEntryController;
 use App\Http\Controllers\EventEntryController;
 use App\Http\Controllers\GolfEntryController;
+use App\Http\Controllers\GolfSkillsEntryController;
 use App\Http\Controllers\HealthEntryController;
 use App\Http\Controllers\OlympicEntryController;
 
@@ -28,6 +29,8 @@ use App\Http\Controllers\OlympicEntryController;
 //     return ['token' => $token->plainTextToken];
 // });
 
+Route::get('/golfskills-leaderboard/{version?}', [GolfSkillsEntryController::class, 'index']);
+Route::post('/golfskills-leaderboard/{version?}', [GolfSkillsEntryController::class, 'store']);
 Route::get('/health-leaderboard/{version?}', [HealthEntryController::class, 'index']);
 Route::post('/health-leaderboard/{version?}', [HealthEntryController::class, 'store']);
 Route::get('/solutions-leaderboard/{version?}', [SolutionsEntryController::class, 'index']);

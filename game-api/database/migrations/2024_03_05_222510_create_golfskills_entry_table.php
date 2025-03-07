@@ -1,0 +1,36 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+class CreateGolfSkillsEntryTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('golfskills_entries', function (Blueprint $table) {
+            $table->id();
+            $table->string('event_id')->nullable();
+            $table->string('display_name');
+            $table->string('email');
+            $table->string('distance')->nullable();
+            $table->float('distanceRaw')->nullable()->default(200000);
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('golfskills_entries');
+    }
+}
