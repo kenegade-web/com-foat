@@ -58,9 +58,9 @@ export default {
                 // console.log('in', val)
                 player.on('bufferend', () => {
                     this.$store.commit('handleBuffered', true)
-                    setTimeout(() => {
-                        !this.showPowerUp && this.$store.commit('handleResponseAudio')
-                    }, 2000);
+                    // setTimeout(() => {
+                    //     !this.showPowerUp && this.$store.commit('handleResponseAudio')
+                    // }, 2000);
                 })
                 player.on('timeupdate', (vid) => {
                     if (vid.percent >= 0.97) {
