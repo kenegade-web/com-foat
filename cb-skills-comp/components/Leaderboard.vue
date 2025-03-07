@@ -172,10 +172,10 @@ section
                 justify-content: flex-start
                 img
                     max-width: 10vw
-                    position: fixed
-                    margin-top: 15vh
+                    // position: fixed
+                    margin-top: 4rem
                 p
-                    position: fixed
+                    // position: fixed
                     width: 15vw
                     margin-top: 0vh
                     font-size: 1.3rem
@@ -183,7 +183,7 @@ section
                     line-height: 1.3
                     color: $cb-white
                     &:last-child
-                        margin-top: 40vh
+                        margin-top: 1rem
 
     .board-grid
         width: 100%

@@ -53,7 +53,6 @@ export const state = () => ({
         distance: '',
         distance_raw: 1000000,
         rating: 0,
-        marketing: '1'
     },
     // axiosLink: 'http://localhost:3000/'
     axiosLink: 'https://game-api.xcentercentral.com',
@@ -440,10 +439,10 @@ export const actions = {
         commit('handleTimerInterval', interval)
     },
     getLeaderboard({ commit, state }) {
-        //commit('setLeaderboard', state.dummy)
         this.$axios.get(state.axiosLink + '/golfskills-leaderboard/' + state.entry.event_id)
-            .then(res => {
-                commit('setLeaderboard', res.data)
+        .then(res => {
+                commit('setLeaderboard', state.dummy)
+                // commit('setLeaderboard', res.data)
             }).catch(err => console.log(err))
     },
     // getLeaderboard({ commit, state }, payload) {

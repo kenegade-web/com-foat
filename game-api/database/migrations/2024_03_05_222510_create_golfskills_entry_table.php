@@ -19,7 +19,7 @@ class CreateGolfSkillsEntryTable extends Migration
             $table->string('display_name');
             $table->string('email');
             $table->string('distance')->nullable();
-            $table->float('distanceRaw')->nullable()->default(200000);
+            $table->float('distance_raw')->nullable()->default(200000);
             $table->integer('rating')->nullable();
             $table->timestamps();
         });

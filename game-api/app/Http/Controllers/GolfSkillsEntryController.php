@@ -17,7 +17,7 @@ class GolfSkillsEntryController extends Controller
     {
         //
 
-        $results = GolfSkillsEntry::where('event_id', $eventId)->orderBy('distanceRaw', 'asc')->get(['distance', 'display_name']);
+        $results = GolfSkillsEntry::where('event_id', $eventId)->orderBy('distance_raw', 'asc')->get(['distance', 'display_name']);
         $k = 1;
         $results->map(function($item, $k){
             $item->rowNum = $k+1;
@@ -62,7 +62,7 @@ class GolfSkillsEntryController extends Controller
             );
         }
 
-        $results = GolfSkillsEntry::orderBy('distanceRaw', 'asc')->get();
+        $results = GolfSkillsEntry::orderBy('distance_raw', 'asc')->get();
         return response('success', 200);
     }
 
@@ -101,7 +101,7 @@ class GolfSkillsEntryController extends Controller
 		$entry = GolfSkillsEntry::where([['email','=', $request->input('email')],['event_id', '=',$request->input('event_id')]])->first();
         if(isset($entry)){
 			$entry->distance = $request->input('distance');
-			$entry->distanceRaw = $request->input('distanceRaw');
+			$entry->distance_raw = $request->input('distance_raw');
             if(isset($request->rating)){
                 if((isset($entry->rating) && $request->etnry > $entry->rating) || !isset($entry->rating)){
                     $entry->rating = $request->input('rating');
