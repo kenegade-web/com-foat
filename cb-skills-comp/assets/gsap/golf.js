@@ -182,62 +182,77 @@ export const golfGame = {
 
             // DRAGGABLE TIMELINE 
             const tl = gsap.timeline({ paused: true })
-                .to(arrow, {
-                    motionPath: {
-                        path: path,
-                        align: path,
-                        autoRotate: true,
-                        alignOrigin: [0.5, 0.8],
-                        // start: .5
-                    },
-                    immediateRender: true,
-                    ease: "sine.inOut"
-                })
-                .to(target, {
-                    motionPath: {
-                        path: targetPath,
-                        align: targetPath,
-                        autoRotate: false,
-                        alignOrigin: [0.5, 0.5],
-                    },
-                    immediateRender: true,
-                    ease: "sine.inOut"
-                }, "<")
-            
-            tl.progress(0)
-            
+                .fromTo(arrow, {
+                        motionPath: {
+                            path: path,
+                            align: path,
+                            autoRotate: true,
+                            alignOrigin: [0.5, 0.8],
+                            start: 0.5
+                        }},
+                    {
+                        motionPath: {
+                            path: path,
+                            align: path,
+                            autoRotate: true,
+                            alignOrigin: [0.5, 0.8],
+                            start: 0
+                        },
+                        immediateRender: true,
+                        ease: "sine.inOut"
+                    })
+                .fromTo(target,
+                    {
+                        motionPath: {
+                            path: targetPath,
+                            align: targetPath,
+                            autoRotate: false,
+                            alignOrigin: [0.5, 0.5],
+                            start: 0.5
+                        }},
+                    {
+                        motionPath: {
+                            path: targetPath,
+                            align: targetPath,
+                            autoRotate: false,
+                            alignOrigin: [0.5, 0.5],
+                            start: 0
+                        },
+                        immediateRender: true,
+                        ease: "sine.inOut"
+                    }, "<")
+        
+            tl.progress(0.5)
+
             // save initial position
             let initialX = arrow._gsap.x
             let initialY = arrow._gsap.y
-            
+
             // tweak progress
             const adjustProgress = (rawProgress) => {
-                const adjustedProgress = rawProgress * 1.15 - 0.15
+                const adjustedProgress = (rawProgress + 1) / 2
                 return clamp(adjustedProgress)
             }
 
             let isDragging = false
             let startX, startY
             let dragWidth = bounds.width
-            let hasVisibleFeedback = false
             
             // ON PRESS
             const handleStart = (e) => {
                 if (isDragging) return
                 isDragging = true
-                hasVisibleFeedback = false
-                gsap.set(arrow,{cursor:"grabbing"})
-                // set cords
+                gsap.set(arrow, {cursor:"grabbing"})
+                // set coords
                 const clientX = e.clientX || e.touches[0].clientX
                 const clientY = e.clientY || e.touches[0].clientY
                 startX = clientX
                 startY = clientY
                 initY = ball.getBoundingClientRect().y + ball.getBoundingClientRect().height / 2
                 initLower = lower.getBoundingClientRect().y
-                
+
                 // reset
-                tl.progress(0)
-                gsap.set(arrow, { x: initialX, y: initialY })
+                tl.progress(0.5)
                 gsap.set(target, { scale: 0.8 })
                 gsap.set(ball, { clearProps: "all" })
                 
@@ -246,10 +261,6 @@ export const golfGame = {
                 window.addEventListener("touchmove", handleMove, { passive: false })
                 window.addEventListener("mouseup", handleEnd)
                 window.addEventListener("touchend", handleEnd)
-                
-                // Give immediate feedback
-                tl.progress(0.01)
-                hasVisibleFeedback = true
 
                 e.preventDefault()
             }
@@ -257,12 +268,14 @@ export const golfGame = {
             // ON DRAG
             const handleMove = (e) => {
                 if (!isDragging) return
-                
-                // set coordinates
+    
+                // set coords
                 const clientX = e.clientX || (e.touches && e.touches[0] ? e.touches[0].clientX : startX)
                 const clientY = e.clientY || (e.touches && e.touches[0] ? e.touches[0].clientY : startY)
                 const deltaX = clientX - startX
-                const rawProgress = deltaX / dragWidth
+                
+                // calculate center
+                const rawProgress = deltaX / (dragWidth / 2)
                 
                 // tweaked Progress
                 const adjustedProgress = adjustProgress(rawProgress)
@@ -270,12 +283,14 @@ export const golfGame = {
                 // update timeline
                 tl.progress(adjustedProgress)
                 
+                // Convert the progress to a 0-100 direction value where 50 is center
+                currentDirection = adjustedProgress * 100
+                this.$store.commit('setDirection', currentDirection.toFixed(2))
+                
                 // additional animations
                 const scale = gsap.utils.mapRange(initY, winHeight, 0, 100, clientY)
                 currentPower = scale < 0 ? 0 : scale > 100 ? 100 : scale
-                currentDirection = adjustedProgress * 100
                 this.$store.commit('setPower', currentPower.toFixed(2))
-                this.$store.commit('setDirection', currentDirection.toFixed(2))
                 if (scale >= 0 && scale <= 100) {
                     // strength color
                     gsap.to('.strength-color', { drawSVG: `${scale}%` })
@@ -420,7 +435,7 @@ export const golfGame = {
                     return lookupVids[input] || input
                 }
                 
-                ////CHECK LANDING
+                // CHECK LANDING
                 const checkLanding = (shot) => {
                     const lookupLandings = {
                         'L5-0': 'water', 'L5-1': 'water', 'L5-2': 'water', 'L5-3': 'water', 'L5-4': 'water', 'L5-5': 'water', 'L5-6': 'water',
@@ -440,8 +455,8 @@ export const golfGame = {
                 
                 }
                 
-                //GET SHOT RESULTS
-                //GREEN IS 950 Inches x 300 Inches
+                // GET SHOT RESULTS
+                // GREEN IS 950 Inches x 300 Inches
                 let islandWidth = 950
                 let islandHeight = 300
                 const getResult = (direction, power) => {
@@ -544,7 +559,6 @@ export const golfGame = {
                 }, 1000)
                 
                 isDragging = false
-                hasVisibleFeedback = false
             }
             
             // add events

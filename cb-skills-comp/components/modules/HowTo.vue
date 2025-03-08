@@ -187,8 +187,8 @@ export default {
                                 flex-wrap: nowrap
                                 flex-direction: row
                                 align-items: center
-                                width: 90vw
-                                max-width: 500px
+                                width: 100%
+                                max-width: 800px
                                 padding-top: 10px
                                 box-shadow: 0 0 10px #f4f4f4
                                 img

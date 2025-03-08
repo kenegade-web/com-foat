@@ -67,6 +67,7 @@ export default {
         width: 85vw
         height: auto
         max-width: 575px
+        min-height: auto // global .modal
         aspect-ratio: 1
         flex-flow: column
         justify-content: center
@@ -111,6 +112,8 @@ export default {
     .vertical-modal
         .modal
             margin: -20vh auto
-
-            
+@media only screen and (max-device-width: 480px) and (orientation: portrait)
+    .vertical-modal
+        .modal
+            width: 94%    
 </style>
