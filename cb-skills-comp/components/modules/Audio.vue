@@ -66,3 +66,8 @@ export default {
     }
 }
 </script>
+<style>
+    .mute-button {
+        z-index: 2000
+    }
+</style>

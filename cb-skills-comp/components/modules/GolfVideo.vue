@@ -12,7 +12,7 @@ import Player from '@vimeo/player'
 export default {
     computed: {
         ...mapGetters({ videoId: 'videoId' }),
-        ...mapState(['view', 'playVideo', 'video', 'watched', 'golfShot', 'golfLanding', 'golfVideoId', 'golfSwings', 'golfBlock', 'golfResultString', 'showResult', 'showPowerUp', 'isIOS'])
+        ...mapState(['view', 'playVideo', 'video', 'watched', 'golfShot', 'golfLanding', 'golfVideoId', 'golfSwings', 'golfBlock', 'golfResultString', 'showResult', 'showPowerUp', 'isIOS', 'mobile'])
     },
     mounted() {
         this.setVideo(this.golfVideoId)
@@ -36,13 +36,14 @@ export default {
     },
     methods: {
         setVideo(val) {
+            let quality = this.mobile ? '720p' : 'auto'
             const options = {
                 // id: 1062133290,
                 id: val ?? 918708628,
                 autoplay: false,
                 loop: false,
                 width: 'auto',
-                quality: '540p',
+                quality: quality,
                 background: 1,
                 muted: 0
             }
@@ -56,9 +57,7 @@ export default {
             player.play()
 
             if (val) {
-                // console.log('in', val)
                 player.on('bufferend', () => {
-                    // player.play()
                     this.$store.commit('handleBuffered', true)
                     setTimeout(() => {
                         !this.showPowerUp && this.$store.commit('handleResponseAudio')

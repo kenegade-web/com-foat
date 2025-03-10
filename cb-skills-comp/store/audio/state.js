@@ -9,5 +9,5 @@ export default () => ({
     ],
     audioId: '',
     audioMode: '',
-    volume: 1
+    // volume: 1
 })
