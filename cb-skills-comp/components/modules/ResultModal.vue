@@ -1,11 +1,10 @@
 <template lang="pug">
 .vertical-modal
     .modal
-        img.cad-e(src='~/static/cad-e.svg')
+        img.cad-e(src='~/static/cad-e-alt.svg')
         h3(v-html='data[this.resultSet].title')
-        p.my-8(v-html='data[this.resultSet].copy' v-if="this.resultSet == 'sand' || this.resultSet == 'water'")
+        p.mt-2.mb-8(v-html='data[this.resultSet].copy' v-if="this.resultSet == 'sand' || this.resultSet == 'water'")
         p.my-8(v-else) You landed on the green and your distance from the hole was:<br><span>{{golfResultString}}</span>
-        p Comcast Business delivers more speed, more capacity for smoother, more consistent connections. 
         footer
             button.w-full(@click='handleNext' v-if="this.golfSwings < 3") NEXT SHOT
             button.w-full(@click='handleView' v-else) FINISH
@@ -83,7 +82,7 @@ export default {
         img
             margin-top: -2vh
             &.cad-e
-                @include slowrotate
+                // @include slowrotate
                 max-width: 100px
         h3
             font-size: 2rem
