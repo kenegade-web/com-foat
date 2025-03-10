@@ -267,11 +267,6 @@ section
             span
                 text-align: center
                 font-size: 1.8vh
-                // border-left: 1px solid white
-                // border-radius: 0 12px 12px 0
-                // margin-left: -1rem
-                // width: calc(100% + 1rem)
-                // padding-left: 0
         &:nth-child(3)
             margin-left: 12px
         .ltm-rank

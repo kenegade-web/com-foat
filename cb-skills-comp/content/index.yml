@@ -4,13 +4,13 @@ videos:
 intro:
     title: CB Skills Challenge 2025
     subhead: Comcast Business hits the target with reliability!
-    copy: THE PLAYERS<sup>&reg;</sup> Championship hosts the world’s premier professional golfers. Comcast Business’ advanced technology solutions empower businesses worldwide with a human touch.  Discover more about how CB delivers big while testing your skills on TPC Sawgrass’ famous 17<sup>th</sup> hole.<br><br><small>By clicking "Take Your Shot" you agree to Comcast Business terms and conditions available <a target="_blank" href="https://business.comcast.com/terms/web">here</a></small>.  
+    copy: THE PLAYERS<sup>&reg;</sup> Championship hosts the world’s premier professional golfers. Comcast Business’ advanced technology solutions empower businesses worldwide with a human touch.<br> <strong>Discover more about how CB delivers big while testing your skills on TPC Sawgrass’ famous 17<sup>th</sup> hole.</strong><br><br><small>By clicking "Take Your Shot" you agree to Comcast Business terms and conditions available <a target="_blank" href="https://business.comcast.com/terms/web">here</a></small>.  
     disclaim: Comcast Business is a proud partner of THE PLAYERS Championship and an official sponsor of the PGA TOUR.
     button: Take Your Shot
 golfIntro:
     title: Choose Your Club
     copy1: Selecting the proper equipment is critical.<br>Comcast Business offers extensive, end-to-end, on premise and cloud-based, secure network solutions, so you have the right connection for your needs.
-    copy2: Greetings! I'm Cad-E, your virtual caddy.<br><br>Like <span>Comcast Business delivers more speed and capacity for smoother, more consistent connections</span>, the wedge is the clear choice here for an optimal connection with the ball.
+    copy2: Greetings! I'm Cad-E, your virtual caddy.<br><br>Just as <span>Comcast Business delivers more speed and capacity for smoother, more consistent connections</span>, the wedge is the clear choice here for an optimal connection with the ball.
     buttons:
       - icon: putter.svg
         club: Putter
@@ -40,7 +40,7 @@ howTo:
         desc: Drag left and right to aim at ball.
       - icon: power-finger.svg
         title: Power Up
-        desc: Drag arrow back and forth to set power.
+        desc: Drag arrow up and down to set power.
 powerUps:
     - video: 1062183252
       videoMobile: 1062868578
@@ -67,7 +67,7 @@ golfShotResults:
     better:
       title: Well done!
       facts:
-        - In 2024, Comcast Business helped defend against 29 billion cybersecurity events across security customers.<sup>*</sup><br> <small>*Based on 2023 CB Threat Report</small>
+        - In 2023, Comcast Business helped defend against 29 billion cybersecurity events across security customers.<sup>*</sup><br> <small>*Based on 2023 CB Threat Report</small>
         - Comcast Business delivers more speed, more capacity for smoother, more consistent connections. 
         - Comcast Business’s Connectivity, Secure Networking & Cybersecurity, and Unified Communications power dynamic experiences on and off the course.
     okay:

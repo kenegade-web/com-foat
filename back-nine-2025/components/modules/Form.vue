@@ -104,9 +104,9 @@ export default {
                 outline-style: solid
         label
             font-size: 1.05rem
-            color: $cb9-white
+            color: $cb-white
         span
-            color: $cb9-white
+            color: $cb-white
         button
             margin: 2rem auto
 footer

@@ -114,9 +114,9 @@ export default {
                 font-size: 1.15rem
                 margin-top: 0.5rem
     .intro
-        background: $cb9-white
+        background: $cb-white
     .howto
-        background: $cb9-gray
+        background: $cb-gray
         .form-wrap
             align-items: center
             max-width: 90%
@@ -126,13 +126,13 @@ export default {
                 height: 90%
                 display: flex
                 flex-flow: column
-                color: $cb9-white
+                color: $cb-white
                 padding: 1rem
                 font-size: 1.5rem
                 line-height: 1
                 text-align: left
                 p
-                    color: $cb9-secondary
+                    color: $cb-secondary
                     padding-bottom: 0
                     padding-left: 0
             .form
@@ -140,7 +140,7 @@ export default {
                 height: 90%
                 padding-left: 2.5%
         .confirm
-            color: $cb9-white
+            color: $cb-white
             padding: 1rem
             p
                 font-size: 1.65rem
@@ -155,9 +155,9 @@ export default {
                     font-size: 1.65rem
             .hint
                 font-size: 1.45rem
-                color: $cb9-secondary
+                color: $cb-secondary
         header
-            background: $cb9-white
+            background: $cb-white
         section
             height: 65%
             &.last-step

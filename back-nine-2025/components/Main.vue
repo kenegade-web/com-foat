@@ -15,11 +15,6 @@
     footer
         img(src='img/cb9-cb-logo.png' @click='handleLeader')
     ModulesBackground
-    //- .dev(v-if='dev')
-    //-     p(v-html='`score: ${score}`')
-    //-     p(v-html='`swings: ${swings} `')
-    //-     p(v-html='`answer: ${String.fromCharCode((questionData.correct ?? 0) - 1 + "A".charCodeAt(0))} `')
-    //-     p(v-html='`Q:${question} hole:${questionData.id} par: ${questionData.par} `')
 </template>
 
 <script>
@@ -131,7 +126,7 @@ export default {
     display: grid
     grid-template-rows: 0.5fr 5fr 0.25fr
     height: 100vh
-    color: $cb9-black
+    color: $cb-black
     overflow: hidden
     user-select: none
     -webkit-text-size-adjust: 100%
@@ -139,7 +134,7 @@ export default {
         @include flex-center-fill
         width: 100dvw
     header
-        background: $cb9-dark
+        background: $cb-dark
         position: relative
         min-height: 110px
         z-index: 101
@@ -164,9 +159,9 @@ export default {
             height: 72%
             aspect-ratio: 1 / 1
             padding: 0.5rem
-            color: $cb9-white
+            color: $cb-white
             line-height: 1
-            outline: 2px solid transparentize($cb9-white, 0.25)
+            outline: 2px solid transparentize($cb-white, 0.25)
             background: transparentize(black, 0.86)
             .title
                 font-size: 1.15rem

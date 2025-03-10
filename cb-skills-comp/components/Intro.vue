@@ -9,8 +9,7 @@
                     h1.w-full(v-html='data.title')
                     h3.w-full(v-html='data.subhead')
                 section
-                    span.my-5(v-html='data.copy')
-                    
+                    span.my-5.mx-auto(v-html='data.copy')
                 footer
                     button.start(@click='handleView' v-html='data.button') 
                     img.mt-8.cb-logo(src="players_cb_lockup.png")
@@ -100,6 +99,8 @@ export default {
                 color: $cb-black
                 font-size: 1.38rem
                 line-height: 1.5
+                width: 95%
+                
             footer
                 flex-direction: column
                 justify-content: flex-start

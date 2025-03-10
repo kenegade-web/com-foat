@@ -23,7 +23,7 @@
                     span.mt-3 Check out the leaderboard to see how you fared against the pack. You delivered an outstanding performance, just like Comcast Business.
                 footer
                     button.restart(@click="handleRestart()" v-html='data.button2') 
-                    button.start(@click="handleView('form')" v-html='data.button1') 
+                    button.start(@click="handleView('form')" v-html='data.button1')
             .modal-bg.slide-in(:style="this.modalSize")
         footer
 </template>

@@ -136,7 +136,7 @@ export default {
         @include flex-center-fill
         flex-flow: column
         max-height: 500px
-        background: $cb9-white
+        background: $cb-white
         header, section, footer
             @include flex-center-fill
         header
@@ -144,10 +144,10 @@ export default {
             min-height: 68px
             width: 100%
             padding: 1% 0 0.5% 0
-            background: $cb9-tertiary
+            background: $cb-tertiary
             span
                 @include x-font-bold
-                color: $cb9-dark
+                color: $cb-dark
             &:nth-child(2)
               float: right
         section
@@ -192,8 +192,8 @@ export default {
                 max-height: 380px
                 button
                     max-width: 96%
-                    color: $cb9-black
-                    border-color: $cb9-black
+                    color: $cb-black
+                    border-color: $cb-black
                     border-radius: 8px
                     font-size: 1rem
                     padding-left: 0.4rem
@@ -204,8 +204,8 @@ export default {
                     &:nth-child(2)
                         margin-top: 0
                     &:hover
-                        color: $cb9-primary
-                        border-color: $cb9-primary
+                        color: $cb-primary
+                        border-color: $cb-primary
         footer
             height: 2.5%
         .modal
@@ -240,7 +240,7 @@ export default {
                     line-height: 1.25
                     max-width: 80%
                 span
-                    background: $cb9-secondary
+                    background: $cb-secondary
                     margin-bottom: 5%
                     width: 80%
                     padding: 1rem
@@ -415,7 +415,7 @@ export default {
             @include flex-center-fill
             width: 92%
             max-height: 100%
-            background: $cb9-white
+            background: $cb-white
             overflow: hidden
             header
                 height: 100%

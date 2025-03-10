@@ -1,7 +1,6 @@
 <template lang='pug'>
 .question-module.max-w-7xl(:class='{ freeze }')
     header
-        //- h4.text-4xl.uppercase {{ category }}
         h1.text-4xl.uppercase {{ data.category }}
     section
         p(v-if='!response') {{ data.text }}
@@ -12,7 +11,6 @@
             button(@click='handleView').primary next
         .option(v-else v-for='option, i in options')
             button(@click='handleAnswer' :data-choice="option" :data-option='i + 1').primary {{ option }}
-        //- .dev {{data.options[data.correct]}}
 
 </template>
 
@@ -23,27 +21,6 @@ export default {
         ...mapGetters({ data: 'questionData', category: 'category' }), ...mapState(['response', 'question', 'correct', 'freeze']),
         questionCategory() { return this.data.category },
         options() { return this.data.options.slice(1) },
-        categoryBG() {
-            let bgColor
-            switch (this.category) {
-                case 'Xfinity Mobile Plan':
-                    bgColor = '#683eff'
-                    break
-                case 'Hotspots & Data':
-                    bgColor = '#1f69ff'
-                    break
-                case 'Competition':
-                    bgColor = '#00bb5d'
-                    break
-                case 'True or False':
-                    bgColor = '#f60054'
-                    break
-                case 'XM Add-Ons':
-                    bgColor = '#ffc21c'
-                    break
-            }
-            return bgColor
-        }
     },
     methods: {
         handleAnswer(event) {
@@ -86,9 +63,9 @@ export default {
     height: 100%
     max-height: 98%
     // max-width: 84%
-    // border: 16px solid $mtm-primary
-    // border-left: 32px solid $mtm-primary
-    // border-right: 32px solid $mtm-primary
+    // border: 16px solid $cb-primary
+    // border-left: 32px solid $cb-primary
+    // border-right: 32px solid $cb-primary
     border-radius: 80px
     position: absolute
     z-index: 99
@@ -103,11 +80,11 @@ export default {
             text-transform: uppercase
             letter-spacing: 1px
             padding-top: 1rem
-            color: $mtm-primary
+            color: $cb-primary
         h1
             padding-top: 0.75rem
             font-size: 2.35rem
-            color: $mtm-primary
+            color: $cb-primary
             opacity: 0.75
         h4
             @mixin x-font-bold
@@ -116,7 +93,7 @@ export default {
             text-transform: uppercase
             opacity: 0.35
             padding: 0.3rem 1.5rem 0rem 1.5rem
-            background: $mtm-primary
+            background: $cb-primary
             border-radius: 20px
     section
         flex-flow: column
@@ -137,12 +114,12 @@ export default {
             &.result
                 margin: 10px 10%
                 text-transform: uppercase
-                color: $mtm-primary
+                color: $cb-primary
                 line-height: 1
                 font-size: 2.75rem
                 padding-bottom: 1rem
                 font-weight: 600
-                border-bottom: 3px solid $mtm-primary
+                border-bottom: 3px solid $cb-primary
                 // border-radius: 20px
                 width: 60%
     footer

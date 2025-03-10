@@ -71,7 +71,7 @@ export default {
 <style lang='sass' scoped>
 .background-module
     @include flex-center-absolute
-    background-color: $cb9-light
+    background-color: $cb-light
     .over
         position: absolute
         background: linear-gradient(to bottom,  rgba(0,0,0,0) 25%,rgba(7,13,63,0.75) 100%)
@@ -87,7 +87,7 @@ export default {
         container-type: inline-size
     .bg
         @include flex-center-absolute
-        background-color: $cb9-dark
+        background-color: $cb-dark
         background-size: cover
         z-index: 1
         &.q0
