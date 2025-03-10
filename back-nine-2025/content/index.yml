@@ -150,13 +150,13 @@ questions:
     tip: "“What a gorgeous day to be out on the links! Don’t forget that Dedicated Internet helps businesses link locations. delivering secure private connections, guaranteed performance, and ability to support business growth.”"
   - id: 16
     par: 5
-    text: Dedicated Internet is offered with customizable bandwidth options ranging from 10 Mbps to ___ .
+    text: Dedicated Internet is offered with customizable bandwidth options up to _____ .
     options:
       -
       - 10 Gbps
       - 20 Gbps
       - 50 Gbps
-      - 100 Gbps
+      - 400 Gbps
       - 500 Gbps
     correct: 4
     right:
@@ -170,7 +170,7 @@ questions:
       - Whoa! You sky’d the green on that one. Dial it back, Hercules.
       - Ooh, just shy of the green. Hope you’ve got a good short game.
       - That was a tough one.
-    response: Dedicated Internet can deliver 100Mbps/100/Mbps speeds for Hybrid Fiber Coax customers, 100 Gbps/100 Gbps for Fiber customers and up to 400 Gbps/400 Gbps is available to select Custom Enterprise customers. 
+    response: Dedicated Internet can deliver 200 Mbps/200 Mbps speeds for Hybrid Fiber Coax customers, 100 Gbps/100 Gbps for Fiber customers and up to 400 Gbps/400 Gbps for select Custom Enterprise customers.
   - id: 17
     par: 3
     text: Which of the following is NOT used to deliver Dedicated Internet?  

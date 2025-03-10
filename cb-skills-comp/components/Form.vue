@@ -51,7 +51,7 @@
                 footer(class="w-10/12 mx-auto")
                     button(@click='checkForm') POST MY SCORE
                     p.mt-3
-                        | By entering your email address and clicking “Post My Score”, you agree to receive marketing and sales emails from Comcast Business and PGA TOUR.  You agree to Comcast’s and PGA Tour’s respective privacy policies, available at: <a href="https://www.xfinity.com/privacy/policy" target="_blank">Comcast Privacy Policy</a> and <a href="https://www.pgatour.com/company/privacy-policy" target="_blank">PGA Privacy Policy</a>.
+                        | By entering your email address and clicking “Post My Score”, you agree to receive marketing and sales emails from Comcast Business.  You agree to Comcast’s privacy policy available at: <a href="https://www.xfinity.com/privacy/policy" target="_blank">Comcast Privacy Policy</a>.
                     
             .modal.response(v-else)                
                 header(class="w-10/12 mx-auto pb-4")
