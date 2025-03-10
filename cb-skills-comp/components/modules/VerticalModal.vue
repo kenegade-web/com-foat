@@ -4,7 +4,7 @@
         img.cad-e(src='~/static/cad-e-alt.svg')
         p.mt-1.mb-8(v-html='data.copy2')
         footer
-            button.w-full(@click='handleView') OKAY
+            button.w-full(@click='handleView') LET'S OPTIMIZE
 </template>
 
 <script>

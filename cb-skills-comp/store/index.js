@@ -7,8 +7,10 @@ export const state = () => ({
     animate: '',
     boardScroll: false,
     buffered: false,
+    clubsOptimized : false,
     currentBoard: '',
     formResponse: '',
+    factIndex: 0,
     freeze: false,
     gamePart: 'chooseClub',
     howto: true,
@@ -209,7 +211,7 @@ export const mutations = {
             })
         }
     },
-
+    
     showResult(state, val) {
         state.showResult = val
     },
@@ -218,6 +220,9 @@ export const mutations = {
     },
     updateGolf(state) {
         state.golfSwings < 3 && state.golfSwings++
+    },
+    handleFactIndex(state) {
+        state.factIndex++
     },
     setPowerUp(state, val) {
         state.powerUpIndex = val
@@ -263,10 +268,6 @@ export const mutations = {
         state.view = 'form'
     },
 
-    nextQuestion(state) {
-        state.response = false
-        state.question++
-    },
 
     handleAnswer(state, val) {
         val
@@ -297,6 +298,7 @@ export const mutations = {
     },
     showCadE(state, val) {
         state.showCadE = val
+        state.clubsOptimized = true
         val ? this.commit('setAnimate', 'cad-e') : null
     },
     setVidProgress(state, val) {
@@ -309,7 +311,9 @@ export const mutations = {
 
     handleRestart(state) {
         state.animate = 'playBgOut',
+        state.clubsOptimized = false,
         state.formResponse = '',
+        state.factIndex = 0,
         state.freeze = false,
         state.view = 'intro',
         state.gamePart = 'chooseClub',

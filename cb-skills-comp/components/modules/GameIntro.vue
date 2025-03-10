@@ -34,7 +34,7 @@ export default {
     },
     computed: {
         ...mapGetters({ golfData: 'introGolfData' }),
-        ...mapState(['view', 'howto','gamePart']),
+        ...mapState(['view', 'howto','gamePart', 'clubsOptimized']),
     },
     data() {
         return {
@@ -53,8 +53,10 @@ export default {
             }
         },
         handleView() {
-            this.$store.commit('handleView')
-            this.$store.commit('handleFreeze', { val: true, time: 1500 })
+            if (this.clubsOptimized) {
+                this.$store.commit('handleView')
+                this.$store.commit('handleFreeze', { val: true, time: 1500 })
+            }
         },
     },
 }

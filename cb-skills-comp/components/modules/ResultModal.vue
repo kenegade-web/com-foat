@@ -2,12 +2,18 @@
 .vertical-modal
     .modal
         img.cad-e(src='~/static/cad-e-alt.svg')
-        h3(v-html='data[this.resultSet].title')
-        p.mt-2.mb-8(v-html='data[this.resultSet].copy' v-if="this.resultSet == 'sand' || this.resultSet == 'water'")
-        p.my-8(v-else) You landed on the green and your distance from the hole was:<br><span>{{golfResultString}}</span>
-        footer
+        span(v-if="!this.fact")
+            h3(v-html='data[this.resultSet].title')
+            p.mt-2.mb-8.mx-auto(v-html='data[this.resultSet].copy' v-if="this.resultSet == 'sand' || this.resultSet == 'water'")
+            p.my-8.mx-auto(v-else) You landed on the green and your distance from the hole was:<br><span>{{golfResultString}}</span>
+        span(v-else)
+            h3 Did you know?
+            p.mt-2.mb-8.mx-auto(v-html='data[this.resultSet].facts[this.factIndex]')
+        footer(v-if="this.resultSet == 'sand' || this.resultSet == 'water' || this.fact")
             button.w-full(@click='handleNext' v-if="this.golfSwings < 3") NEXT SHOT
             button.w-full(@click='handleView' v-else) FINISH
+        footer(v-else)
+            button.w-full(@click='handleFact') NEXT
 </template>
 
 <script>
@@ -15,7 +21,7 @@ import { mapState, mapGetters } from 'vuex';
 
 export default {
     computed: {
-        ...mapState(['view','golfResultString', 'golfResultRaw', 'golfFinalResultRaw', 'golfLanding', 'golfSwings']),
+        ...mapState(['view','golfResultString', 'golfResultRaw', 'golfFinalResultRaw', 'golfLanding', 'golfSwings', 'factIndex']),
         ...mapGetters({ data: 'golfShotResultData' }),
         resultSet() {
             switch (true) {
@@ -32,6 +38,11 @@ export default {
             }
         },
     },
+    data() {
+        return {
+            fact: false,
+        }
+    },
     mounted() {
         // gsa
         this.$store.commit('setAnimate', 'showModal')
@@ -40,10 +51,14 @@ export default {
         handleView() {
             this.$store.commit('setAnimate', 'endModal')
         },
+        handleFact() {
+            this.fact = true
+        },
         handleNext() {
             this.$store.commit('setVideo', false)
             this.$store.commit('showResult', false)
             this.$store.commit('handleWatched', false)
+            this.$store.commit('handleFactIndex')
             this.$store.commit('setAnimate', 'golfVideo')
             // setTimeout(() => {
             //     setTimeout(() => {
@@ -84,20 +99,21 @@ export default {
             &.cad-e
                 // @include slowrotate
                 max-width: 100px
-        h3
-            font-size: 2rem
-            font-weight: 500
-            text-align: center
-            margin: 0 auto
-        p
-            width: 85%
-            span
-                display: block
-                font-weight: 800
-                letter-spacing: -4px
-                font-size: 5rem
-                color: $cb-secondary
-                margin-bottom: -1rem
+        span
+            h3
+                font-size: 2rem
+                font-weight: 500
+                text-align: center
+                margin: 0 auto
+            p
+                width: 85%
+                span
+                    display: block
+                    font-weight: 800
+                    letter-spacing: -4px
+                    font-size: 5rem
+                    color: $cb-secondary
+                    margin-bottom: -1rem
         footer
             @include flex-center
             width: 100%

@@ -11,7 +11,7 @@ intro:
 golfIntro:
     title: Choose Your Club
     copy1: Selecting the proper equipment is critical.<br>Comcast Business offers extensive, end-to-end, on premise and cloud-based, secure network solutions, so you have the right connection for your needs.
-    copy2: Greetings, I'm Cad-E and I’m here to help you optimize your choices. <br><br>Like <span>Comcast Business delivers more speed and capacity for smoother, more consistent connections</span>, the wedge is the clear choice here for an optimal connection with the ball.
+    copy2: Greetings, I'm Cad-E, your virtual AI assistant.<br><br>Like <span>Comcast Business delivers more speed and capacity for smoother, more consistent connections</span>, the wedge is the clear choice here for an optimal connection with the ball.
     buttons:
       - icon: putter.svg
         club: Putter
@@ -61,10 +61,22 @@ powerUps:
 golfShotResults:
     best:
       title: Amazing!
+      facts:
+        - Comcast Business has the nation’s largest IP-converged network.
+        - Comcast Business delivers safer, more secure WiFi with advanced network protection.
+        - Comcast Business allows you to control your network from anywhere with an intuitive, award-winning digital experience.
     better:
       title: Well done!
+      facts:
+        - In 2024, Comcast Business helped defend against 29 billion cybersecurity events across security customers.
+        - Comcast Business delivers more speed, more capacity for smoother, more consistent connections. 
+        - Comcast Business’s Connectivity, Secure Networking & Cybersecurity, and Unified Communications power dynamic experiences on and off the course.
     okay:
       title: Not bad.
+      facts:
+        - Comcast Business is the highest rated network provider in customer value for data, voice and ease of doing business
+        - Comcast Business has 40 years of experience serving businesses 
+        - Comcast Business offers extensive, end-to-end, on premise and cloud-based, secure network solutions
     water: 
       title: You dropped it in the drink.
       copy: Don't let your business get pulled below the surface. Last year, Comcast Business analyzed over 29 billion cybersecurity events for its customers. We know how to help keep your business protected.  
