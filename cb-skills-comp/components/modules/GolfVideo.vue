@@ -42,6 +42,7 @@ export default {
                 autoplay: false,
                 loop: false,
                 width: 'auto',
+                quality: '540p',
                 background: 1,
                 muted: 0
             }
