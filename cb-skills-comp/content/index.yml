@@ -73,9 +73,9 @@ golfShotResults:
     okay:
       title: Not bad.
       facts:
-        - Comcast Business is the highest rated network provider in customer value for data, voice and ease of doing business
-        - Comcast Business has 40 years of experience serving businesses 
-        - Comcast Business offers extensive, end-to-end, on premise and cloud-based, secure network solutions
+        - Comcast Business is the highest rated network provider in customer value for data, voice and ease of doing business.
+        - Comcast Business has 40 years of experience serving businesses.
+        - Comcast Business offers extensive, end-to-end, on premise and cloud-based, secure network solutions.
     water: 
       title: You dropped it in the drink.
       copy: Don't let your business get pulled below the surface. In 2023, Comcast Business analyzed over 29 billion cybersecurity events for its customers<sup>*</sup>. We know how to help keep your business protected.  <br> <small>*Based on 2023 CB Threat Report</small>
