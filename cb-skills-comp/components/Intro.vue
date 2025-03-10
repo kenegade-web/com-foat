@@ -10,12 +10,14 @@
                     h3.w-full(v-html='data.subhead')
                 section
                     span.my-5(v-html='data.copy')
+                    
                 footer
                     button.start(@click='handleView' v-html='data.button') 
                     img.mt-8.cb-logo(src="players_cb_lockup.png")
-                    small(v-html='data.disclaim')
             .modal-bg.slide-in(:style="this.modalSize")
         footer
+            p
+                small(v-html='data.disclaim')
 </template>
 
 <script>
@@ -69,7 +71,7 @@ export default {
     .welcome
         position: relative
         display: grid
-        grid-template-rows: 0.1fr auto 0.25fr
+        grid-template-rows: 0.5fr
         width: 100%
         height: 100vh
         header, section, footer
@@ -113,10 +115,10 @@ export default {
                     // margin-top: 1rem
             
         footer
-            .cb-kn-logo
-                width: 250px
-                align-self: flex-end
-                margin-bottom: 1rem
+            p
+                color: $cb-white
+                font-weight: 500
+                line-height: 1.25
                 // pointer-events: none
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .intro-module

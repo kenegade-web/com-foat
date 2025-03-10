@@ -124,7 +124,7 @@ export default {
                                 transition: all 1s
                                 pointer-events: none
                                 opacity: 0.5
-                                scale: 0.8
+                                scale: 0.5
         .modal-bg
             min-height: 550px
             height: auto
