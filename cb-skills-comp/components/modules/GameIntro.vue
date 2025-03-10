@@ -8,8 +8,7 @@
             section.w-full.flex-col(v-if="view=='golf'")
                 .copy
                     h1(v-html='golfData.title')
-                    p.pb-4(v-html='golfData.copy1' v-if="intro1")
-                    p(v-html='golfData.copy2' v-if="intro2")
+                    p.pb-4(class="w-10/12" v-html='golfData.copy1' )
                 .clubs.w-full(:class="{'disable-clubs': gamePart !== 'chooseClub'}")
                     button.club-choice.primary(@click='handleView' v-for="(button, index) in golfData.buttons" :key="index")
                         img.club-icon(:src="button.icon")
@@ -91,15 +90,19 @@ export default {
                 font-size: 1.4rem
                 font-weight: 300
                 margin: auto
+                h1
+                    margin-bottom: 1rem
                 p
                     margin-bottom: 1rem
                 .copy
                     display: flex
                     flex-direction: column
-                    justify-content: space-around
+                    justify-content: center
                     align-items: center
                     min-height: 250px
                     color: $cb-black
+                    strong
+                        font-weight: 600
                     
                 .clubs
                     display: flex

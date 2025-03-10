@@ -5,6 +5,7 @@
         h3(v-html='data[this.resultSet].title')
         p.my-8(v-html='data[this.resultSet].copy' v-if="this.resultSet == 'sand' || this.resultSet == 'water'")
         p.my-8(v-else) You landed on the green and your distance from the hole was:<br><span>{{golfResultString}}</span>
+        p Comcast Business delivers more speed, more capacity for smoother, more consistent connections. 
         footer
             button.w-full(@click='handleNext' v-if="this.golfSwings < 3") NEXT SHOT
             button.w-full(@click='handleView' v-else) FINISH

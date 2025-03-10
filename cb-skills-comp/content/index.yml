@@ -10,8 +10,8 @@ intro:
     button: Take Your Shot
 golfIntro:
     title: Choose Your Club
-    copy1: Selecting the proper equipment is critical. With speeds up to 400 Gbps, Comcast Business is certainly doing something right.
-    copy2: Greetings! I’m Cad-E, Comcast Business’ virtual AI caddy, here to help you start strong and optimize your choices.<br><br>Based on my quick analysis, I would recommend the wedge.
+    copy1: Selecting the proper equipment is critical.<br>Comcast Business offers extensive, end-to-end, on premise and cloud-based, secure network solutions, so you have the right connection for your needs.
+    copy2: Greetings, I'm Cad-E and I’m here to help you optimize your choices. <br><br>Like <span>Comcast Business delivers more speed and capacity for smoother, more consistent connections</span>, the wedge is the clear choice here for an optimal connection with the ball.
     buttons:
       - icon: putter.svg
         club: Putter
@@ -67,7 +67,7 @@ golfShotResults:
       title: Not bad.
     water: 
       title: You dropped it in the drink.
-      copy: The ball is wet and unfortunately, so is your score card.
+      copy: Don't let your business get pulled below the surface. Last year, Comcast Business analyzed over 29 billion cybersecurity events for its customers. We know how to help keep your business protected.  
     sand: 
       title: You’re buried in the bunker.
       copy: The ball is in the sand. Not a good beach day.

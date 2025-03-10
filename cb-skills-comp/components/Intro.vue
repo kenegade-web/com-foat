@@ -7,6 +7,7 @@
             .modal(v-if='intro')
                 header
                     h1.w-full(v-html='data.title')
+                    h3.w-full(v-html='data.subhead')
                 section
                     span.my-5(v-html='data.copy')
                 footer
@@ -75,6 +76,7 @@ export default {
             @include flex-center
         header
             position: relative
+            flex-direction: column
             // min-height: 110px
         section
             position: relative
@@ -84,12 +86,14 @@ export default {
                 grid-template-rows: 0.5fr auto
             h1
                 @include x-font
-                font-size: 2rem
+                font-size: 2.5rem
                 font-weight: 500
                 color: $cb-primary
                 line-height: 1.15
                 margin:  1rem 0 0
                 opacity: 1 //
+            h3
+                font-size: 1.75rem
             span
                 color: $cb-black
                 font-size: 1.38rem

@@ -1,8 +1,8 @@
 <template lang="pug">
 .vertical-modal
     .modal
-        img.cad-e(src='~/static/cad-e.svg')
-        p.my-8(v-html='data.copy2')
+        img.cad-e(src='~/static/cad-e-alt.svg')
+        p.mt-1.mb-8(v-html='data.copy2')
         footer
             button.w-full(@click='handleView') OKAY
 </template>
@@ -48,11 +48,16 @@ export default {
         background: radial-gradient(circle at top, #0d62ff 27%, #192f61 170%)
         transform: translateY(-5%)
         color: white
-        // font-weight: 300
+        // font-weight: 300'
+        p
+            width: 90%
+        span
+            font-weight: 600 !important
         img
-            margin-top: 5vh
+            margin-top: 3vh
+            
             &.cad-e
-                @include slowrotate
+                // @include slowrotate
                 max-width: 100px
         footer
             @include flex-center
