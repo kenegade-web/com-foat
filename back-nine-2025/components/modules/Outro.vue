@@ -30,8 +30,8 @@
             .confirm
                 h1(v-html='data.confirmation.title')
                 p.hint(v-html='data.confirmation.copy')
-                button.primary(v-if="result === 'win'" @click='openLeaderboard' v-html='data[result].button')
-                button.primary(v-else @click='openLeaderboard' v-html='data[result].button')
+                //- button.primary(v-if="result === 'win'" @click='openLeaderboard' v-html='data[result].button')
+                button.primary(@click='openLeaderboard' v-html='data[result].button')
         footer
 
 </template>

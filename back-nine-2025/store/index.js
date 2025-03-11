@@ -1,6 +1,31 @@
 import data from '@/content/index.yml'
 import dummy from '@/content/dummy.yml'
+import bonus from '@/content/bonus.yml'
 export const state = () => ({
+    data,
+    dummy,
+    bonus,
+    ////BONUS STUFF
+    factIndex: 0,
+    gamePart: 'intro',
+    isIOS: false,
+    showCadE: false,
+    showResult: false,
+    tempGolfVideoId: 1111111111,
+    golfPower: 0,
+    golfDirection: 0,
+    golfWind: [],
+    golfVideo: false,
+    golfVideoId: '',
+    golfShot: '',
+    golfSwings: 0,
+    golfBlock: 0,
+    golfResultRaw: 0,
+    golfResultString: '',
+    golfFinalResultRaw: 100000,
+    golfFinalResultString: '',
+    golfLanding: '',
+    //////END BONUS STUFF
     animate: '',
     boardScroll: false,
     buffered: false,
@@ -8,9 +33,7 @@ export const state = () => ({
     category: 1,
     categoryCorrect: [],
     correct: false,
-    data,
     dev: false,
-    dummy,
     end: false,
     end_rating: false,
     formResponse: '',
@@ -22,11 +45,11 @@ export const state = () => ({
     modal: false,
     playVideo: false,
     preNext: false,
-    question: 7,
-    // question: 0,
+    // question: 7,
+    question: 0,
     questionBank: [],
     response: false,
-    score: -22,
+    score: 0,
     showForm: true,
     showLeaderboard: false,
     showTally: false,
@@ -38,7 +61,7 @@ export const state = () => ({
     timerGo: false,
     update: '',
     video: 0,
-    video: 7,
+    // video: 7,
     view: 'intro',
     viewLeader: false,
     watched: false,
@@ -70,14 +93,8 @@ export const state = () => ({
         rating_before: '',
         rating_after: ''
     },
-    formTest: {
-        event_id: 'back_nine_tpc_25',
-        display_name: '',
-        email: '',
-        score: '',
-        time: '',
-        timeraw: ''
-    },
+    
+    /////
     // axiosLink: 'http://api.monkeys.test',
     axiosLink: 'https://game-api.xcentercentral.com'
     // axiosLink: 'https://games.renegadecommunications.com/game-api/public',
@@ -87,10 +104,73 @@ export const getters = {
     questionData: state => state.data.questions[state.question],
     videoId: state => state.data.videos[state.video],
     introData: state => state.data.intro,
-    outroData: state => state.data.results
+    outroData: state => state.data.results,
+    introGolfData: state => state.bonus.golfIntro,
+    golfShotResultData: state => state.bonus.golfShotResults,
+    howToData: state => state.bonus.howTo,
+    resultData: state => state.bonus.results,
+    bonusVideoId: state => state.bonus.videos[state.video],
 }
 
 export const mutations = {
+    ////BONUS STUFF
+    checkIOS(state) {
+        const userAgent = navigator.userAgent.toLowerCase();
+        state.isIOS = /ipad|iphone|ipod/.test(userAgent) || 
+            (/mac/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    },
+    // x_x
+    setPower(state, val) {
+        state.golfPower = val
+    },
+    setDirection(state, val) {
+        state.golfDirection = val
+    },
+    setWind(state, val) {
+        state.golfWind = val
+    },
+    setShot(state, val) {
+        state.golfShot = val
+    },
+    setVideo(state, val) {
+        state.golfVideo = val
+    },
+    setVideoId(state, val) {
+        state.golfVideoId = val
+    },
+    setTempVideoId(state, val) {
+        state.tempGolfVideoId = val
+    },
+    setBlock(state, val) {
+        state.golfBlock = val
+    },
+    setResult(state, val) {
+        console.table(val)
+        state.golfLanding = val[2]
+        if (state.golfLanding !== 'safe') {
+            state.golfResultRaw = 0
+            state.golfResultString = 'Out of bounds'
+            return
+        }
+        
+        if (+val[0] < state.entry.distance_raw) {
+            state.win = true
+            state.entry.distance_raw = +val[0]
+            state.entry.distance = val[1]
+        } 
+        state.golfResultRaw = val[0]
+        state.golfResultString = val[1]
+    },
+    showResult(state, val) {
+        state.showResult = val
+    },
+    updateGolf(state) {
+        state.golfSwings < 3 && state.golfSwings++
+    },
+    handleFactIndex(state) {
+        state.factIndex++
+    },
+    ////// END BONUS STUFF
     handleGameLive(state, payload) {
       state.gameLive = payload
     },
@@ -106,6 +186,30 @@ export const mutations = {
                 // state.modal = !state.modal
                 // state.end && (this.commit('handleAnimate', 'ender'), setTimeout(() => this.commit('handleEnd'), 2000))
                 state.view = 'outro'
+                break
+            case 'golf':
+                switch (state.gamePart) {
+                    case 'intro':
+                        state.gamePart = 'howto'
+                        break
+                    case 'howto':
+                        state.gamePart = 'action'
+                        break
+                    case 'action':
+                        this.commit('transitionSceneIn')
+                        state.gamePart = 'done'
+                        break
+                    case 'done':
+                        state.view = 'outro'
+                        this.commit('GA_RESULTSET')
+                        // setTimeout(() => {
+                        //     this.dispatch('audio/handleAudio', {
+                        //         mode: 'play',
+                        //         audioId: 'music',
+                        //     })
+                        // }, 2800)
+                        break
+                }
                 break
         }
     },
@@ -278,8 +382,23 @@ export const mutations = {
     },
     falseForm(state) {
         state.showForm = false
-    }
+    },
+    ////BONUS STUFF
+        transitionSceneIn(state) {
+        state.animate = 'transitionCoverIn'
+        console.log('transitionSceneIn:', state.animate)
+    },
 
+    transitionSceneOut(state) {
+        console.log('transitionSceneOut:', state.animate)
+        this.commit('handleView')
+        setTimeout(() => {
+            this.commit('handleAnimate', 'transitionCoverOut')
+        }, 1000);
+    },
+
+    handleFactIndex(state) {
+    }
 }
 export const actions = {
     getLeaderboard({ commit, state }) {

@@ -190,10 +190,12 @@ section
         margin-top: 6vh
         margin-bottom: 6vh
         span
-          background: $cb-secondary
+          background: $cb-primary
+          color: $cb-white
           padding: 10px 30px 9px
           display: inline-block
           font-weight: 900
+          border-top-right-radius: 20px
       p
         font-size: 2.5vh
         color: black

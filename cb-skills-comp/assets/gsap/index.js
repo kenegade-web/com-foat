@@ -79,23 +79,6 @@ export const animations = {
             }, 1500)
             
         },
-        playLogo() {
-            // calc left
-            let left = window.innerWidth >= 1100
-                ? ((window.innerWidth - 1100) / 2) * -1
-                : document.querySelector('.ren-logo').getBBox().x / 2 * -1
-            // mobile fix
-            window.innerWidth > 800 && gsap.set('.fb-logo', { left: '30%' })
-
-            const tl = gsap.timeline()
-            tl.to('.ren-logo', { left: left, duration: 1, ease: 'sine' })
-                .to('.ren-logo path:nth-of-type(1)', { opacity: 0, duration: 0.5, ease: 'sine' }, '<')
-                .to('.ren-logo path:nth-of-type(3)', { opacity: 1, duration: 0.5, ease: 'sine' }, '<')
-                .to('.fb-logo', { y: '50%', duration: 0.5, ease: 'sine.inOut' }, '< + 0.5')
-                .to('.option, button.start, button.leaderboard, .fb-logo', { opacity: 0, ease: 'sine' }, '<')
-                .to('.ren-logo', { opacity: 0, ease: 'sine' }, '< +1')
-                .add(() => this.$store.commit('playVideo'))
-        },
         playView() {
             let exists = document.querySelector('.modal')
             exists && gsap.to('.modal', { opacity: 1, y: 0, duration: 0.5, ease: 'sine' })

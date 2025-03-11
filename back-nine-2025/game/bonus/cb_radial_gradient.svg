@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1920 1080">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#radial-gradient);
+      }
+    </style>
+    <radialGradient id="radial-gradient" cx="-5008.88" cy="-434.81" fx="-4715.08" fy="-434.81" r="2346.76" gradientTransform="translate(4129.69 780.01) scale(.56)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0d62ff"/>
+      <stop offset="1" stop-color="#000a73"/>
+    </radialGradient>
+  </defs>
+  <rect class="cls-1" x="420" y="-420" width="1080" height="1920" transform="translate(420 1500) rotate(-90)"/>
+</svg>

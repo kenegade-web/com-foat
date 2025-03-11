@@ -1,0 +1,30 @@
+<template lang="pug">
+.golf-wrap
+    ModulesBonusGameIntro(v-if='gamePart === "intro"')
+    ModulesBonusHowTo(v-if='gamePart === "howto"')
+</template>
+
+<script>
+import { mapState } from 'vuex'
+import { mapGetters } from 'vuex'
+export default {
+
+    computed: {
+        ...mapGetters({ data: 'introGolfData' }),
+        ...mapState(['gamePart', 'showCadE']),
+    },
+    methods: {
+        handleView() {
+            this.$store.commit('handleView')
+        },
+    },
+}
+</script>
+
+<style lang="sass" scoped>
+.golf-wrap
+    @include flex-center
+    z-index: 10
+    width: 100%
+    height: 100%
+</style>

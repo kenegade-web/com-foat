@@ -1,5 +1,5 @@
 <template lang='pug'>
-.main-screen(:class='[{view}, {freeze}]')
+.main-screen(:class='[view, {freeze}]')
     header
         .logos(@click='reload')
             img(src='img/cb9-top-logos.png')
@@ -8,12 +8,21 @@
                 .title score
                 .number {{ score }}
     ModulesLeaderboard(v-if='viewLeader')
+    section(v-else-if="view == 'golf'")
+        ModulesBonusGameIntro(v-if='gamePart === "intro"')
+        ModulesBonusGame(v-if='gamePart === "game"')
+        ModulesBonusOutro(v-if='gamePart === "outro"')
+        ModulesBonusHowTo(v-if='gamePart === "howto"')
     section(v-else)
         ModulesIntro(v-if='view === "intro"')
         ModulesGame(v-if='view === "game"')
         ModulesOutro(v-if='view === "outro"')
-    footer
-        //- img(src='img/cb9-cb-logo.png' @click='handleLeader')
+    footer(v-if='view === "golf"')
+        ModulesBonusAim(v-if='gamePart === "action"  && !golfVideo')
+    footer(v-else)
+        img( src='img/cb9-cb-logo.png' @click='handleLeader')
+    ModulesBonusGolfVideo(v-if='gamePart === "action" && view === "golf" && golfVideo')
+    ModulesBonusGolfGame(v-if='gamePart === "action" && view === "golf" && !golfVideo')
     ModulesBackground
 </template>
 
@@ -24,7 +33,10 @@ import { animations } from '../assets/gsap'
 export default {
     middleware: ['password-protect'],
     mixins: [animations],
-    computed: { ...mapGetters(['questionData']), ...mapState(['view', 'freeze', 'animate', 'howto', 'showForm', 'playVideo', 'preNext', 'watched', 'buffered', 'score', 'swings', 'question', 'showTally', 'caddy', 'dev', 'viewLeader']) },
+    computed: {
+        ...mapGetters(['questionData']),
+        ...mapState(['view', 'freeze', 'animate', 'howto', 'showForm', 'playVideo', 'preNext', 'watched', 'buffered', 'score', 'swings', 'question', 'showTally', 'caddy', 'dev', 'viewLeader', 'gamePart', 'golfVideo'])
+    },
     mounted() {
         // this.$store.commit('handleEventId')
         this.$nextTick(() => {
@@ -33,7 +45,7 @@ export default {
         })
         this.playIntro()
         this.$store.commit('handleFreeze', { val: true, time: 2500 })
-
+        this.$store.commit('checkIOS')
     },
     watch: {
         // gsap watcher
@@ -42,6 +54,27 @@ export default {
                 this.$nextTick(() => {
                     this.playWrong()
                 })
+            }
+            if (val === 'showModal') {
+                this.$nextTick(() => {
+                    this.showModal()
+                })
+            }
+            if (val === 'hideModal') {
+                this.$nextTick(() => {
+                    this.hideModal()
+                })
+            }
+            if (val === 'endModal') {
+                this.$nextTick(() => {
+                    this.hideEndModal()
+                })
+            }
+            if (val === 'video') {
+                this.playVideo()
+            }
+            if (val === 'fadeVideo') {
+                this.fadeVideo()
             }
             setTimeout(() => this.$store.commit('handleAnimate', ''), 1000)
         },
@@ -60,6 +93,7 @@ export default {
                 })
             }
         },
+        
         watched(val) {
             if (val === true) {
                 this.$nextTick(() => {
@@ -137,7 +171,7 @@ export default {
         background: linear-gradient(90deg, $cb-tertiary, $cb-light, $cb-tertiary)
         position: relative
         min-height: 110px
-        z-index: 101
+        z-index: 1000
         h1
             color: white
             font-size: 86%
@@ -179,26 +213,25 @@ export default {
         z-index: 12
     footer
         background: transparent
-        z-index: 10
+        z-index: 1000
         justify-content: flex-start
         img
             max-height: 60px
             margin-bottom: 5px
-    .dev
-        position: fixed
-        height: 100px
-        padding: 0.5rem 1rem
-        color: #00ff00
-        font-family: 'Courier New', Courier, monospace
-        font-size: 18px
-        font-weight: 100
-        line-height: 1.1
-        text-align: right
-        border: 2px dotted #00ff00
-        background: rgb(0 0 0 / 20%)
-        top: 5px
-        left: 5px
-        z-index: 1000
+    &.golf
+            @include flex-center-absolute
+            display: grid
+            grid-template-rows: 0fr 4fr 2fr
+            overflow: hidden
+            font-size: 150%
+            height: 100vh
+            background-image: url(~static/bonus/golf-bg-1.jpg)
+            background-size: cover
+            header, section, footer
+                @include flex-center
+                position: relative
+                width: 100vw
+                height: 100%
 //
 
 @media (max-width: 980px)
