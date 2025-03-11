@@ -31,7 +31,7 @@ export default {
         @include flex-center-fill
         width: 100dvw
     header
-        background: $cb-dark
+        background: linear-gradient(90deg, $cb-tertiary, $cb-light, $cb-tertiary)
         min-height: 110px
         z-index: 10
         h1
@@ -50,6 +50,6 @@ export default {
       background-color: $cb-dark
       background-size: cover
       z-index: 1
-      background-image: url(~static/img/cb9-bg.jpg)
+      background-image: url(~static/img/sawgrass_17_fromsite.webp)
 
 </style>

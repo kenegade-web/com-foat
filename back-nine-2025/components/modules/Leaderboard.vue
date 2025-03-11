@@ -173,8 +173,9 @@ section
     display: flex
     width: 95dvw
     height: 84dvh
-    background: transparentize(white, 0.15)
-    border: 5px double #173061
+    background: transparentize(white, 0.25)
+    backdrop-filter: blur(5px)
+    border: 5px double $cb-dark
     padding: 0.5rem 1rem
     z-index: 10
     .column.qr-code
@@ -192,6 +193,7 @@ section
           background: $cb-secondary
           padding: 10px 30px 9px
           display: inline-block
+          font-weight: 900
       p
         font-size: 2.5vh
         color: black
@@ -237,9 +239,9 @@ section
                 line-height: 3.15vh
                 width: 100%
                 padding: 0.85vh 0.5vw 0.4vh
-                font-weight: 300
+                font-weight: 400
                 z-index: 2
-                background: #173061
+                background: $cb-primary
                 color: white
                 border: 1px solid white
                 margin-bottom: .5dvh
