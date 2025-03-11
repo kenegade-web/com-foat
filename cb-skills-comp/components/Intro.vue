@@ -12,6 +12,7 @@
                     span.my-5.mx-auto(v-html='data.copy')
                 footer
                     button.start(@click='handleView' v-html='data.button') 
+                    button.mt-4.leaderboard(v-if="mobile" @click='showLeader' v-html='data.button2') 
                     img.mt-8.cb-logo(src="players_cb_lockup.png")
             .modal-bg.slide-in(:style="this.modalSize")
         footer
@@ -24,7 +25,7 @@ import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
         ...mapGetters({ data: 'introData' }),
-        ...mapState(['view', 'intro', 'firstLoad']),
+        ...mapState(['view', 'intro', 'firstLoad', 'mobile']),
     },
     mounted() {
         setTimeout(() => {
@@ -109,6 +110,15 @@ export default {
                     min-width: 300px
                     max-width: 350px
                     // position: absolute
+                .leaderboard
+                    background: $cb-secondary
+                    border-color: $cb-secondary
+                    color: $cb-dark
+                    scale: .8
+                    &:hover
+                        background: $cb-dark
+                        border-color: $cb-dark
+                        color: $cb-white
                 small
                     width: 70%
                     font-weight: 300

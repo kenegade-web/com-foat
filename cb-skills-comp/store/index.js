@@ -474,6 +474,6 @@ export const actions = {
     },
 
     goToLeaderboard({ commit, state }) {
-        window.location.href = './leaderboard'
+        window.open('./leaderboard')
     },
 }
