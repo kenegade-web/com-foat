@@ -12,7 +12,6 @@ export default {
             { name: 'viewport', content: 'width=device-width, initial-scale=0.6' },
             { hid: 'description', name: 'description', content: '' },
             { name: 'format-detection', content: 'telephone=no' },
-            { name: 'csrf-token', content: '{{ csrf_token() }}' },
             { name: 'robots', content: 'noindex, nofollow' },
         ],
         link: [
