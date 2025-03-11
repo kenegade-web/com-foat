@@ -49,7 +49,7 @@ export const state = () => ({
         distance: ""
     },
     entry: {
-        event_id: 'tpc_players',
+        event_id: 'tpc_players_25',
         display_name: '',
         email: '',
         distance: '',
