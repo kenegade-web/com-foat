@@ -105,6 +105,7 @@ export const mutations = {
                     setTimeout(() => {
                         this.commit('showCadE', true) 
                     }, 3000);
+                    this.commit('GA_STARTENDDATAPUSH', 'start')
                 break
             // case 'form':
             case 'video':
@@ -112,7 +113,6 @@ export const mutations = {
                 state.view = 'feature-video'
                 break
             case 'feature-video':
-                this.commit('GA_STARTENDDATAPUSH', 'start')
                 state.view = 'golf'
                 state.videoId = 983327332
                 break
