@@ -4,7 +4,7 @@ section
     .modal
         .column(class="qr-code w-1/6 max-w-xs flex-col justify-center items-center")
             h1 COMCAST<br>BUSINESS<br>
-                span BACK 9
+                span.boldest BACK 9
             img.mt-8.mb-4(src="img/back9_leaderboard_qr.svg" @click='goHome')
             p(class="text-center font-medium") Scan this code to play the game.
         .column.board-grid.grid1(v-if='!mobile')
@@ -189,7 +189,7 @@ section
         margin-top: 6vh
         margin-bottom: 6vh
         span
-          background: #EEC242
+          background: $cb-secondary
           padding: 10px 30px 9px
           display: inline-block
       p
