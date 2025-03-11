@@ -286,7 +286,7 @@ export default {
         width: 90%
         max-height: 400px
         max-width: 700px
-        background: rgb(0 0 0 / 60%)
+        background: rgb(0 0 0 / 80%)
         // border-radius: 38px
         border: 4px solid lightgreen
         color: white
