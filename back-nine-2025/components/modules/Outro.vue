@@ -30,7 +30,8 @@
             .confirm
                 h1(v-html='data.confirmation.title')
                 p.hint(v-html='data.confirmation.copy')
-                button.primary(@click='openLeaderboard' v-html='data[result].button')
+                button.primary(v-if="result === 'win'" @click='openLeaderboard' v-html='data[result].button')
+                button.primary(v-else @click='openLeaderboard' v-html='data[result].button')
         footer
 
 </template>
@@ -50,17 +51,21 @@ export default {
         result() {
             if (this.score >= -12) {
                 return 'lose'
-            } else
-                if (this.score >= -26) {
-                    return 'pass'
-                }
-                else {
-                    return 'win'
-                }
+            } 
+            else if (this.score >= -23) {
+                return 'pass'
+            }
+            else {
+                return 'win'
+            }
         }
     },
     methods: {
         openLeaderboard() {
+            window.open(window.location.href + 'leaderboard', '_self')
+        },
+        openBonus() {
+            // console.log('bonus')
             window.open(window.location.href + 'leaderboard', '_self')
         },
         setRating(val) {
@@ -85,7 +90,7 @@ export default {
         max-height: 540px
         z-index: 99
         p, h1
-            font-size: 1.4rem
+            font-size: 1.2rem
             padding: 1rem 0.5rem
             line-height: 1.15
             font-weight: 300
@@ -180,29 +185,6 @@ export default {
             height: 5%
             button
                 align-self: flex-end
-//
-
-// @media only screen and (max-height: 650px) and (min-width: 1000px)
-//     .intro-module
-//         .intro
-//             header
-//             section
-//             footer
-//         .howto
-//             header
-//             section
-//             footer
-
-// @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
-//     .intro-module
-//         .intro
-//             header
-//             section
-//             footer
-//         .howto
-//             header
-//             section
-//             footer
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 767px) and (orientation: portrait)
     .outro-module

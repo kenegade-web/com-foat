@@ -24,7 +24,7 @@
                     p(v-if='correct' v-html='data.response')
                 .next
                     button.primary(v-if='!correct' @click='handleModal') Try Again
-                    button.primary(v-if='correct' @click='handleNext' ) {{ question === 9 ? "Go To The Clubhouse" : "Next Hole" }}
+                    button.primary(v-if='correct' @click='handleNext' ) {{ question === 9 ? "Finish" : "Next Hole" }}
         section.bg-white(v-bind:style="{'background':`url(img/cb9-hole-${data.id}.png) no-repeat`}")
             .question
                 .copy

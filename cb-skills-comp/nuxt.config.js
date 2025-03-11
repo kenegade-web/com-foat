@@ -31,7 +31,6 @@ export default {
 
     buildModules: [
         '@nuxtjs/tailwindcss',
-        '@nuxtjs/google-analytics',
     ],
 
     modules: [
@@ -44,9 +43,6 @@ export default {
     axios: {
         proxy: false,
         withCredentials: true
-    },
-    googleAnalytics: {
-        id: 'UA-19874756-8'
     },
     build: {
         postcss: {
