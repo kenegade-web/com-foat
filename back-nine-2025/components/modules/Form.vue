@@ -93,12 +93,12 @@ export default {
                 text-align: left
         input
             font-size: 1.15rem
-            padding: 1rem 0.5rem 0.65rem 1rem
+            padding: 1rem 0.5rem 0.85rem 1rem
             line-height: 1.15
             margin-bottom: .5em
             border: 1px solid #d7d7d7
             width: 100%
-            font-weight: 300
+            font-weight: 400
             &:focus-visible
                 outline-color: green
                 outline-style: solid
@@ -114,9 +114,10 @@ footer
     justify-content: flex-end
     padding: 2.5% 0
     button
-      padding: 0.75rem 0.25rem 0.45rem 0.25rem
+      padding: 0.50rem 0.25rem 0.35rem 0.25rem
       height: 60px
       min-width: 200px
+      font-weight: 500
     .option
         width: 100%
         display: flex

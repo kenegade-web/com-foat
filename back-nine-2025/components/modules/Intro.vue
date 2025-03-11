@@ -13,7 +13,7 @@
             img.logo(src='img/cb9-logo.svg')
         section.form-wrap.flex(v-if='showForm')
             .info
-                span(v-html='data.howto.copy[0]')
+                //- span(v-html='data.howto.copy[0]')
                 p(v-html='data.howto.copy[1]')
                 p(v-html='data.howto.copy[2]')
             .form
@@ -84,31 +84,31 @@ export default {
         p, h1
             font-size: 1.4rem
             padding: 1rem 0.5rem
-            line-height: 1.15
+            line-height: 1.35
             font-weight: 300
         h1
             font-size: 1.6rem
         strong
             font-size: 1.5rem !important
         header
-            height: 22.5%
-            min-height: 88px
-            align-items: flex-end
-            padding-bottom: 2.5%
+            align-items: center
             max-width: 100%
             margin: 0 auto
+            height: 20%
             .logo
                 max-width: 70%
         section
             height: 30%
             padding: 0.5rem
-            max-width: 70%
-            margin: 0 15%
+            max-width: 80%
+            margin: auto
         footer
             height: 40%
             flex-flow: column
+            justify-content: start
+            align-items: center
             button
-                margin-top: 1.5rem
+                margin-bottom: 1.15rem
             p
                 width: 70%
                 font-size: 1.15rem
@@ -145,7 +145,7 @@ export default {
             p
                 font-size: 1.65rem
             h1
-                font-size: 1.65rem
+                font-size: 2rem
                 text-transform: uppercase
             .rate
                 @include flex-center

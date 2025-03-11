@@ -144,10 +144,11 @@ export default {
             min-height: 68px
             width: 100%
             padding: 1% 0 0.5% 0
-            background: $cb-tertiary
+            // background: $cb-tertiary
+            background: linear-gradient(90deg, $cb-tertiary, $cb-light, $cb-tertiary)
             span
                 @include x-font-bold
-                color: $cb-dark
+                color: $cb-light
             &:nth-child(2)
               float: right
         section

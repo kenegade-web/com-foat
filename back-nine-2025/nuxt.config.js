@@ -15,7 +15,10 @@ export default {
             { name: 'csrf-token', content: '{{ csrf_token() }}' },
             { name: 'robots', content: 'noindex, nofollow' },
         ],
-        link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
+        link: [
+            { rel: 'icon', type: 'image/x-icon', href: 'CB_Favicon_Color_RGB.svg' },
+            { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap' }
+            ],
     },
 
     // css: [],

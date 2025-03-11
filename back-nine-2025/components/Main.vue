@@ -134,7 +134,7 @@ export default {
         @include flex-center-fill
         width: 100dvw
     header
-        background: $cb-dark
+        background: linear-gradient(90deg, $cb-tertiary, $cb-light, $cb-tertiary)
         position: relative
         min-height: 110px
         z-index: 101
