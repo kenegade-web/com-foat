@@ -121,9 +121,10 @@ export default {
             span
                 align-self: center
                 color: $cb-black
-                line-height: 1.75
+                
+                line-height: 1.5
                 &:nth-child(2)
-                    font-size: 1.5rem
+                    font-size: 2rem
                     font-weight: 300
                     
             footer

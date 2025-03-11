@@ -24,7 +24,6 @@ export const state = () => ({
     dev: false,
     //
     gameLive: false,
-    isYammer: false,
     update:'',
     modal: false,
     response: false,
@@ -63,7 +62,7 @@ export const state = () => ({
         winLose: 0
     },
     entry: {
-        event_id: 'back_nine_tpc',
+        event_id: 'back_nine_tpc_25',
         display_name: '',
         email: '',
         score: 0,
@@ -72,7 +71,7 @@ export const state = () => ({
         rating_after: ''
     },
     formTest: {
-        event_id: 'back_nine_tpc',
+        event_id: 'back_nine_tpc_25',
         display_name: '',
         email: '',
         score: '',
@@ -92,9 +91,6 @@ export const getters = {
 }
 
 export const mutations = {
-    handleEventId(state) {
-      document.location.pathname.indexOf('yammer') > -1 ? (this.commit('handleGameLive', false), state.entry.event_id = 'mobile_mover_yammer', state.isYammer = true) : state.entry.event_id = 'back_nine_tpc'
-    },
     handleGameLive(state, payload) {
       state.gameLive = payload
     },
@@ -125,7 +121,7 @@ export const mutations = {
       this.dispatch('postUserData', state.entry)
       // state.rating = payload.rating
     },
-      handleRating(state, payload) {
+    handleRating(state, payload) {
         this.commit('setRating')
     },
 
@@ -186,16 +182,13 @@ export const mutations = {
             state.showForm = true,
             state.started = false,
             state.entry = {
-                event_id: '',
+                event_id: 'back_nine_tpc_25',
                 display_name: '',
                 email: '',
                 score: 0,
-                time: '',
-                timeraw: ''
             },
             state.timeRestart = false,
             this.commit('setQuestions')
-            this.commit('handleEventId')
     },
     handleAnswer(state, val) {
         if (val) {
@@ -220,16 +213,7 @@ export const mutations = {
             // incorrect
             state.swings++
 
-            // state.gaData.value = 0
         }
-        // state.gaData.category = state.data.categories[state.category]
-        // state.gaData.question = state.questionBank[state.question - 1].text
-        // this.commit('GA_DATAPUSH')
-
-        // end / win / lose
-        // let allQuestions = [...state.correct, ...state.incorrect]
-        // allQuestions.length === 15 && (state.end = true, this.commit('GA_RESULTSET'))
-        // state.correct.length === 15 && (state.win = true)
 
     },
     handleModal(state, val) {

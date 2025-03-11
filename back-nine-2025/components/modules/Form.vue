@@ -28,14 +28,15 @@ import { mapState, mapGetters } from 'vuex'
 export default {
   computed: {
     ...mapGetters({ data: 'formData' }), ...mapState(['view', 'formResponse', 'time', 'timeRaw']),
+
   },
   data() {
     return {
       errors: [],
       entry: {
         display_name: '',
-        email: '',
-      }
+        email: '@comcast.com',
+      },
     }
   },
   methods: {

@@ -91,7 +91,7 @@ export default {
         background-size: cover
         z-index: 1
         &.q0
-            background-image: url(~static/img/cb9-bg.jpg)
+            background-image: url(~static/img/sawgrass_17_fromsite.webp)
         &:not(.q0)
             background-image: url(~static/img/cb9-bg-grass.jpg)
             

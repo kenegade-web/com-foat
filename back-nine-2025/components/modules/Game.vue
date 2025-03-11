@@ -11,7 +11,9 @@
             button.primary(v-if='correct' @click='handleCaddyNext' ) Next Hole
     .game-board(:class='{long: data.options?.length > 5}')
         header
-            span(v-html='`Hole ${data.id}`')
+            span.boldest(v-html='`Hole ${data.id}&nbsp;`')
+            span(v-html='` <span id="yards">${data.yards} Yards</span> | Par ${data.par}`')
+            span(v-html='`Par ${data.par}`')
         Transition(name='fade')
             .modal(v-if='modal' :class='{correct}')
                 .title
@@ -38,7 +40,7 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'questionData' }), ...mapState(['view', 'modal', 'correct', 'question', 'swings', 'modal', 'correct', 'buffered', 'caddy']) },
+    computed: { ...mapGetters({ data: 'questionData' }), ...mapState(['view', 'modal', 'correct', 'question', 'swings', 'modal', 'correct', 'buffered', 'caddy', 'mobile']) },
     watch: {
         buffered(val) {
             if (val === true) {
@@ -148,13 +150,20 @@ export default {
             background: linear-gradient(90deg, $cb-tertiary, $cb-light, $cb-tertiary)
             span
                 @include x-font-bold
-                color: $cb-light
-            &:nth-child(2)
-              float: right
+                color: $cb-white
+                text-transform: uppercase
+                &.boldest
+                    font-weight: 900
+                &:nth-child(2), &:nth-child(3)
+                    position: absolute
+                    right: 38px
+                    font-size: 1.5rem
+                    font-weight: 300
+
         section
             height: 85%
             width: 94%
-            padding-top: 2.5%
+            padding-top: .5%
             position: relative
             background-repeat: no-repeat
             .question
@@ -163,9 +172,9 @@ export default {
                 justify-content: flex-start
                 width: 60%
                 height: 100%
-                font-size: 1.5rem
-                font-weight: 300
-                line-height: 1.1
+                font-size: 1.2rem
+                font-weight: 400
+                line-height: 1.3
                 text-align: left
                 .copy
                     @include flex-center
@@ -192,21 +201,23 @@ export default {
                 height: 90%
                 max-height: 380px
                 button
-                    max-width: 96%
-                    color: $cb-black
-                    border-color: $cb-black
+                    max-width: 98%
+                    color: $cb-primary
+                    border-color: $cb-primary
                     border-radius: 8px
                     font-size: 1rem
                     padding-left: 0.4rem
                     padding-right: 0.4rem
                     margin-top: 0.5rem
+                    font-weight: 500
                     &:first-child
                         display: none
                     &:nth-child(2)
                         margin-top: 0
                     &:hover
-                        color: $cb-primary
-                        border-color: $cb-primary
+                        color: $cb-white
+                        background: $cb-primary
+                        border-color: $cb-light
         footer
             height: 2.5%
         .modal
@@ -238,13 +249,15 @@ export default {
                 p
                     font-size: 1.5rem
                     font-weight: 300
-                    line-height: 1.25
+                    line-height: 1.55
                     max-width: 80%
                 span
                     background: $cb-secondary
-                    margin-bottom: 5%
+                    margin-bottom: 3%
                     width: 80%
                     padding: 1rem
+                    border: 2px solid $cb-primary
+                    border-radius: 8px
                 &.miss
                     span
                         background: transparent
@@ -306,6 +319,7 @@ export default {
                 pointer-events: all !important
                 background: transparentize(lightgreen, 0.3)
                 border-color: lightgreen
+                font-weight: 600
                 // border-radius: 12px
 //
 
@@ -321,6 +335,12 @@ export default {
 @media (max-width: 980px)
     .game-module
         .game-board
+            header
+                span
+                    &:nth-child(2)
+                        display: inline-block
+                    &:nth-child(3)
+                        display: none
             section
                 background: white !important
                 flex-flow: column
@@ -331,9 +351,12 @@ export default {
                     .copy
                         width: 60%
                         height: auto
+                        font-size: 1.5rem
+                        align-items: center
+                        padding: initial
                     .hole
                         width: 40%
-                        height: auto
+                        height: 160%
                         img
                           display: block
                 .options
@@ -355,10 +378,11 @@ export default {
                     .options
                         height: 55%
 
-@media (max-width: 650px)
+@media (max-width: 690px)
     .game-module
         .game-board
             max-height: 100%
+
             section
                 flex-flow: column
                 .question
@@ -423,6 +447,10 @@ export default {
                 max-height: 88px
                 span
                     font-size: 2.5rem
+                    &:nth-child(2)
+                        display: none
+                    &:nth-child(3)
+                        display: inline-block
             section
                 height: 100%
                 .question

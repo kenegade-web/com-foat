@@ -1,5 +1,13 @@
 videos:
   - 918708628
+  - 918708773
+  - 918708924
+  - 918709046
+  - 918709125
+  - 918709296
+  - 918709450
+  - 918709599
+  - 918709685
 intro:
   button: Hit The Links
   copy: Accuracy, consistency and reliability drive success on the golf course as much as they do in business.  Play the CB Back 9 and learn how our Dedicated Internet solution delivers reliable, high-performance connectivity to enterprise customers and prospects. 
@@ -19,6 +27,7 @@ questions:
     par: 0
   - id: 10
     par: 4
+    yards: 424
     text: "Comcast Business Dedicated Internet (DI) is a reliable, high-performance connectivity solution that:"
     options:
       -
@@ -39,6 +48,7 @@ questions:
     response: Comcast Business Dedicated Internet is perfect for businesses seeking reliable, robust network connectivity, rapid deployment and the confidence of 24/7 customer support.
   - id: 11
     par: 5
+    yards: 558
     text: Dedicated Internet is ideal for businesses that rely heavily on cloud-based applications and data intensive operations. Which of the following industries is not a good DI prospect? 
     options:
       -
@@ -63,6 +73,7 @@ questions:
     tip: "“Golfers can take risks and recover. But businesses shouldn’t have to. That’s why Dedicated Internet ensures consistent performance, supports compliance requirements, and minimizes downtime to enhance productivity.”"
   - id: 12
     par: 4
+    yards: 369
     text: What does SD-WAN stand for?
     options:
       -
@@ -83,6 +94,7 @@ questions:
     response: Software Defined — Wide Area Network is just one of the many CB solutions that Dedicated Internet seamlessly integrates with to provide a comprehensive, end-to-end connectivity and security ecosystem for businesses. 
   - id: 13
     par: 3
+    yards: 181
     text: Our industry-leading service-level agreements (SLAs) offer 99.99% uptime, 15-minute response time, and a ___ resolution time.
     options:
       -
@@ -101,6 +113,7 @@ questions:
     tip: "“Yelling ‘Fore!’ is how golfers communicate that a ball is about to hit you. Businesses communicate via email, text, instant message, voice, and more.  Our CB services make it easier for them to unify their communications.”"
   - id: 14
     par: 4
+    yards: 481
     text: "Competitive Advantages of Dedicated Internet include: "
     options:
       -
@@ -121,6 +134,7 @@ questions:
     response: These features, along with DI’s robust security measures, deliver enhanced reliability and give our customers peace of mind.
   - id: 15
     par: 4
+    yards: 470
     text: Flexibility and scalability are core components of Dedicated Internet, enabling businesses to __________ as their needs evolve.
     options:
       -
@@ -142,6 +156,7 @@ questions:
     tip: "“What a gorgeous day to be out on the links! Don’t forget that Dedicated Internet helps businesses link locations. delivering secure private connections, guaranteed performance, and ability to support business growth.”"
   - id: 16
     par: 5
+    yards: 523
     text: Dedicated Internet is offered with customizable bandwidth options up to _____ .
     options:
       -
@@ -165,6 +180,7 @@ questions:
     response: Dedicated Internet can deliver 200 Mbps/200 Mbps speeds for Hybrid Fiber Coax customers, 100 Gbps/100 Gbps for Fiber customers and up to 400 Gbps/400 Gbps for select Custom Enterprise customers.
   - id: 17
     par: 3
+    yards: 137
     text: Which of the following is NOT used to deliver Dedicated Internet?  
     options:
       -
@@ -182,6 +198,7 @@ questions:
     response: Our HFC offering leverages existing Comcast infrastructure to deliver high-speed connectivity to more locations than any other provider.  Our Fiber option delivers symmetrical speeds up to 100 Gbps for bandwidth-intensive applications.
   - id: 18
     par: 4
+    yards: 462
     text: The demand for Dedicated Internet services will increase as businesses continue to adopt ______ applications, remote work solutions, and other technologies that require high-speed, reliable connectivity.
     options:
       -

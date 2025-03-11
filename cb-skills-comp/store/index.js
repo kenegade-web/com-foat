@@ -473,7 +473,7 @@ export const actions = {
             })
     },
 
-    goToLeaderboard({ commit, state }) {
+    goToLeaderboard() {
         window.open('./leaderboard')
     },
 }

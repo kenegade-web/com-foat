@@ -13,7 +13,7 @@
         ModulesGame(v-if='view === "game"')
         ModulesOutro(v-if='view === "outro"')
     footer
-        img(src='img/cb9-cb-logo.png' @click='handleLeader')
+        //- img(src='img/cb9-cb-logo.png' @click='handleLeader')
     ModulesBackground
 </template>
 
