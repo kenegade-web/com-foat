@@ -56,7 +56,8 @@ powerUps:
     - video: 1062133290
       videoMobile: 1062868550
       title: Your CB Power Up kept you on course!
-      copy: The unpredictable world isn’t so worrying when you have Comcast Business’ Global Secure Networking & Cybersecurity solutions. <br>24/7 network and monitoring through Managed Detection & Response (MDR), Endpoint with EDR, DDoS for Enterprise businesses, Comcast Business SASE, or SecurityEdge<sup>TM</sup> for small businesses, all add up to scalable security.
+      # copy: The unpredictable world isn’t so worrying when you have Comcast Business’ Global Secure Networking & Cybersecurity solutions. <br>24/7 network and monitoring through Managed Detection & Response (MDR), Endpoint with EDR, DDoS for Enterprise businesses, Comcast Business SASE, or SecurityEdge<sup>TM</sup> , all add up to scalable security.
+      copy: The unpredictable world isn’t so worrying when you have Comcast Business’ Global Secure Networking & Cybersecurity solutions. 
       button: TO THE GREEN! 
 golfShotResults:
     best:
