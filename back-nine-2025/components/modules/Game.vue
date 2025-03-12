@@ -186,7 +186,7 @@ export default {
                     text-align: left
                     background: linear-gradient(180deg, white 85%, transparent)
                     span
-                        font-size: 3.5cqw
+                        // font-size: 1.7cqh
                 .hole
                     @include flex-center
                     align-items: flex-start

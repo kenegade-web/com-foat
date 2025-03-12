@@ -134,12 +134,12 @@ export default {
     .howto-module
         .instructions
             section
-                .modal
+                .modal.bonus
                     grid-template-rows: .5fr auto
                     width: 90vw
                     margin: auto
                     border-radius: 20px
-                    margin: -20vh auto
+                    margin: 10vh auto
                     section
                         .howtos
                             display: flex
@@ -152,7 +152,8 @@ export default {
                                 width: 100%
                                 max-width: 800px
                                 padding-top: 10px
-                                box-shadow: 0 0 10px #f4f4f4
+                                // box-shadow: 0 0 10px #f4f4f4
+                                margin: 20px 0
                                 img
                                     margin-bottom: 0
                                     max-width: 155px
@@ -171,6 +172,8 @@ export default {
                                         padding-right: 4rem
                         button
                             margin: 2rem
+                            width: 50%
+                            max-width: 300px
 
                 .modal-bg
                     display: none

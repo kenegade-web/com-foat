@@ -8,9 +8,8 @@
                 .copy
                     h1(v-html='golfData.title')
                     p.pb-4(class="w-10/12" v-html='golfData.copy1' )
-                .clubs.w-full
+                .w-full
                     button.primary(@click='handleView')
-                        //- img.club-icon(src="button.icon")
                         span GOT IT
             footer
 </template>
@@ -103,39 +102,24 @@ export default {
                     color: $cb-black
                     strong
                         font-weight: 600
-                    
-                .clubs
-                    display: flex
-                    justify-content: center
-        .modal-bg
-            min-height: 550px
-            height: auto
-            transition-delay: 0s
-            transition-duration: 0s
+
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .gameintro-module
         section
-            .modal
+            .modal.bonus
                 border-radius: 20px
-                width: 90vw
+                width: 91vw
                 margin: auto
-                padding: 20px
-                margin: -20vh auto
+                padding: 2rem 1rem
+                margin: 10vh auto
                 section
                     p
                         font-size: 1.8rem
                         margin: 2rem auto
                     .copy
-                        h1
-                            font-size: 2.5rem
                         min-height: 400px
                         padding: 0 20px
-                    .clubs
-                        .club-choice
-                            width: 100%
-                            font-size: 1.5rem
-                            margin: auto .5rem
-                            // margin-bottom: 1rem
-            .modal-bg
-                display: none
+                        h1
+                            font-size: 3rem
+
 </style>
