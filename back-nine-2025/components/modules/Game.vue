@@ -179,11 +179,14 @@ export default {
                 .copy
                     @include flex-center
                     align-items: flex-start
+                    container-type: inline-size
                     height: 30%
                     padding: 1rem 2rem 8rem 0
                     // padding: 1rem 2rem 1rem 0
                     text-align: left
                     background: linear-gradient(180deg, white 85%, transparent)
+                    span
+                        font-size: 3.5cqw
                 .hole
                     @include flex-center
                     align-items: flex-start

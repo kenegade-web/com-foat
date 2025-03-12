@@ -21,10 +21,10 @@
         section.flex.last-step(v-else)
             .confirm
                 h1(v-html='data.confirm.title')
-                p(v-html='data.confirm.copy2')
-                p.hint(v-html='data.confirm.copy')
+                p.pb-0.mb-0(v-html='data.confirm.copy2')
+                p.pt-0.mb-0.hint(v-html='data.confirm.copy')
                 .rate
-                    p Rate how comfortable you are talking about Comcast Business solutions.
+                    p.mb-2 Rate how comfortable you are talking about Comcast Business solutions.
                     StarRating( @rating-selected='setRating'
                         :increment='1'
                         :max-rating='5'
@@ -141,18 +141,19 @@ export default {
                 padding-left: 2.5%
         .confirm
             color: $cb-white
-            padding: 1rem
+            padding: 0 1rem 1rem
             p
                 font-size: 1.65rem
+                padding: 0 .5rem
             h1
                 font-size: 2rem
                 text-transform: uppercase
             .rate
                 @include flex-center
                 flex-flow: column
-                padding-top: 0.75rem
+                padding-top: 2rem
                 p
-                    font-size: 1.65rem
+                    font-size: 1.5rem
             .hint
                 font-size: 1.45rem
                 color: $cb-secondary

@@ -45,8 +45,8 @@ export const state = () => ({
     modal: false,
     playVideo: false,
     preNext: false,
-    // question: 7,
     question: 0,
+    // question: 8,
     questionBank: [],
     response: false,
     score: 0,
@@ -61,7 +61,7 @@ export const state = () => ({
     timerGo: false,
     update: '',
     video: 0,
-    // video: 7,
+    // video: 8,
     view: 'intro',
     viewLeader: false,
     watched: false,
@@ -153,10 +153,10 @@ export const mutations = {
             return
         }
         
-        if (+val[0] < state.entry.distance_raw) {
+        if (+val[0] < state.golfFinalResultRaw) {
             state.win = true
-            state.entry.distance_raw = +val[0]
-            state.entry.distance = val[1]
+            state.golfFinalResultRaw = +val[0]
+            state.golfFinalResult = val[1]
         } 
         state.golfResultRaw = val[0]
         state.golfResultString = val[1]
@@ -187,6 +187,11 @@ export const mutations = {
                 // state.end && (this.commit('handleAnimate', 'ender'), setTimeout(() => this.commit('handleEnd'), 2000))
                 state.view = 'outro'
                 break
+            case 'outro':
+                state.view = 'golf'
+                state.showTally = false
+                state.end_rating = true
+                break
             case 'golf':
                 switch (state.gamePart) {
                     case 'intro':
@@ -197,10 +202,10 @@ export const mutations = {
                         break
                     case 'action':
                         this.commit('transitionSceneIn')
+                        state.view = 'outro'
                         state.gamePart = 'done'
                         break
                     case 'done':
-                        state.view = 'outro'
                         this.commit('GA_RESULTSET')
                         // setTimeout(() => {
                         //     this.dispatch('audio/handleAudio', {
@@ -384,7 +389,7 @@ export const mutations = {
         state.showForm = false
     },
     ////BONUS STUFF
-        transitionSceneIn(state) {
+    transitionSceneIn(state) {
         state.animate = 'transitionCoverIn'
         console.log('transitionSceneIn:', state.animate)
     },
@@ -397,8 +402,6 @@ export const mutations = {
         }, 1000);
     },
 
-    handleFactIndex(state) {
-    }
 }
 export const actions = {
     getLeaderboard({ commit, state }) {

@@ -20,11 +20,11 @@ import { mapState, mapGetters } from 'vuex'
 import gsap from 'gsap'
 export default {
     mounted() {
-        gsap.set('.section#intro', { x: "-110%" })
+        gsap.set('section#intro', { scale: "0", rotation: "-180" })
         const tl = gsap.timeline()
             // tl.to('.intro-module', { x: 0, duration: 1, ease: 'sine' }, '0.5')
             //   .to('.section-bg', { x: 75, duration: 2, ease: 'power.inOut' }, '< 1')
-        tl.to('.section#intro', { duration: 1, x: 0, delay: .5, ease: 'power.inOut' })
+        tl.to('section#intro', { duration: 1, scale: 1, delay: .5,  rotation: "0", ease: 'back.out' })
 
     },
     computed: {
@@ -77,7 +77,8 @@ export default {
             display: flex
             height: auto
             backdrop-filter: blur(10px)
-            // background: transparentize($cb-white, .25)
+            background: transparentize($cb-tertiary, .25)
+            border-radius: 20px
             padding: 2rem
             section
                 @include flex-center

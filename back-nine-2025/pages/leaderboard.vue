@@ -14,7 +14,7 @@
 export default {
   methods: {
     goHome() {
-      window.location = window.location.origin
+      window.location = window.location.origin + '/back-nine-2025/game'
     },
   }
 }

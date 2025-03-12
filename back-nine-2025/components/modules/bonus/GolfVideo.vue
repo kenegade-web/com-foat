@@ -59,7 +59,7 @@ export default {
                 player.on('bufferend', () => {
                     this.$store.commit('handleBuffered', true)
                     setTimeout(() => {
-                        !this.showPowerUp && this.$store.commit('handleResponseAudio')
+                        // !this.showPowerUp && this.$store.commit('handleResponseAudio')
                     }, 2000);
                 })
                 player.on('timeupdate', (vid) => {

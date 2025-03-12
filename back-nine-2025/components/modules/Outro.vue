@@ -1,42 +1,44 @@
 <template lang='pug'>
 .outro-module
-    //- #outro.outro(v-if='!howto')
-    //-     header
-    //-         img.logo(src='img/cb9-logo.svg')
-    //-     section.flex-col
-    //-         p(v-html='data.copy')
-    //-     footer
-    //-         button.primary(@click='handleView' v-html='data.button')
-    //-         p(v-html='data.copy2')
     #outro.howto
         header
             img.logo(src='img/cb9-logo.svg')
         section.flex(v-if='!end_rating')
-            .confirm
+            .confirm(v-if="result !== 'win'")
                 h1(v-html='data[result].title')
                 .score(v-html='score')
                 p(v-html='data[result].copy')
                 p.hint(v-html='data[result].copy2')
-            StarRating( @rating-selected='setRating'
-                :increment='1'
-                :max-rating='5'
-                inactive-color='#616161'
-                active-color='#EEC140'
-                :star-size='44'
-                :show-rating='false'
-                v-model='rating'
-                )
+                StarRating( @rating-selected='setRating'
+                    :increment='1'
+                    :max-rating='5'
+                    inactive-color='#616161'
+                    active-color='#EEC140'
+                    :star-size='44'
+                    :show-rating='false'
+                    v-model='rating'
+                    )
+            .confirm(v-else)
+                h1(v-html='data[result].title')
+                .score(v-html='score')
+                p(v-html='data.confirmation.bonusCopy')
+                button.primary(@click='goToBonus' v-html='data[result].button')
         section.flex.last(v-else)
-            .confirm
+            .confirm(v-if="this.gamePart !== 'done'")
                 h1(v-html='data.confirmation.title')
                 p.hint(v-html='data.confirmation.copy')
-                //- button.primary(v-if="result === 'win'" @click='openLeaderboard' v-html='data[result].button')
                 button.primary(@click='openLeaderboard' v-html='data[result].button')
+            .confirm(v-else)
+                //- p(v-html='data.bonusFinish.title')
+                h1(v-html='scoreCopy')
+                p.hint(v-html='data.bonusFinish.copy')
+                button.mt-4.primary(@click='openLeaderboard' v-html='data.bonusFinish.button')
         footer
 
 </template>
 
 <script>
+import gsap from 'gsap'
 import { mapState, mapGetters } from 'vuex'
 import StarRating from 'vue-star-rating'
 export default {
@@ -45,28 +47,37 @@ export default {
     },
     mounted() {
         this.$store.commit('setFreeze', false)
+        if (this.gamePart == 'done') {
+            gsap.set('#outro', { scale: "0", rotation: "-45" })
+            const tl = gsap.timeline()
+            tl.to('#outro', { duration: 1, scale: 0, delay: .5, scale: 1, rotation: "-0", ease: 'back.out' })
+        }
     },
     computed: {
-        ...mapGetters({ data: 'outroData' }), ...mapState(['view', 'howto', 'showForm', 'score', 'end_rating']),
+        ...mapGetters({ data: 'outroData' }), ...mapState(['view', 'howto', 'showForm', 'score', 'end_rating', 'gamePart', 'golfFinalResult']),
         result() {
             if (this.score >= -12) {
                 return 'lose'
             } 
-            else if (this.score >= -23) {
+            else if (this.score >= -26) {
                 return 'pass'
             }
             else {
                 return 'win'
             }
-        }
+        },
+        scoreCopy() {
+            return `Your closest shot was ${this.golfFinalResult } from the hole. Put that with your top-tier score on the CB Back Nine and that's a pretty good day.`
+        },
     },
     methods: {
         openLeaderboard() {
             window.open(window.location.href + 'leaderboard', '_self')
         },
-        openBonus() {
+        goToBonus() {
             // console.log('bonus')
-            window.open(window.location.href + 'leaderboard', '_self')
+            this.$store.commit('handleView')
+            //window.open(window.location.href + 'leaderboard', '_self')
         },
         setRating(val) {
             this.$store.commit('setRating', { version: 'after', rating: val })
@@ -95,7 +106,10 @@ export default {
             line-height: 1.15
             font-weight: 300
         h1
-            font-size: 1.6rem
+            font-size: 2rem
+            width: 85%
+            margin: 0 auto
+            font-weight: 600
         strong
             font-size: 1.5rem !important
         header
@@ -153,8 +167,10 @@ export default {
             p
                 font-size: 1.55rem
                 padding: 0.5rem
+                line-height: 1.5
             h1
                 font-size: 1.65rem
+                line-height: 1.5
                 text-transform: uppercase
             .score
                 color: $cb-secondary
@@ -166,8 +182,12 @@ export default {
                 font-size: 1.35rem
                 color: $cb-secondary
                 padding: 0
+                margin-bottom: 1rem
             button
-                max-width: 340px
+                max-width: 500px
+                margin-top: 1.5rem
+            .vue-star-rating
+                justify-content: center
         header
             background: $cb-white
         section

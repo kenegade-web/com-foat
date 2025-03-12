@@ -19,7 +19,7 @@ intro:
       - Qualified leaderboard winners will receive an email notification with prize redemption details at the end of each month.
   confirm:
     title: <strong>YOU’RE ALL TEED UP!</strong>
-    copy: "HINT: Remember, this is golf. The lowest score wins."
+    copy: "HINT: Remember, this is golf. The lowest score wins.<br>Get a top-tier score and unlock the TPC Sawgrass Bonus Game!"
     copy2: Now let's head to the <strong>Back 9</strong> – starting on <strong>Hole 10</strong>!
     button: Let's Play
 questions:
@@ -114,7 +114,7 @@ questions:
   - id: 14
     par: 4
     yards: 481
-    text: "Competitive Advantages of Dedicated Internet include: "
+    text: "Competitive advantages of Dedicated Internet include: "
     options:
       -
       - Guaranteed SLA<span class="lowercase">s</span> (Service Level Agreements)
@@ -177,7 +177,7 @@ questions:
       - Whoa! You sky’d the green on that one. Dial it back, Hercules.
       - Ooh, just shy of the green. Hope you’ve got a good short game.
       - That was a tough one.
-    response: Dedicated Internet can deliver 200 Mbps/200 Mbps speeds for Hybrid Fiber Coax customers, 100 Gbps/100 Gbps for Fiber customers and up to 400 Gbps/400 Gbps for select Custom Enterprise customers.
+    response: Dedicated Internet can deliver 200 Mbps/200 Mbps speeds for Hybrid Fiber Coax customers, 100 Gbps/100 Gbps for Fiber customers and up to 400 Gbps/400 Gbps* for select Custom Enterprise customers. &nbsp; &nbsp;<small>*Select markets only</small>.
   - id: 17
     par: 3
     yards: 137
@@ -224,8 +224,8 @@ results:
     # copy: You’re clearly an Enterprise-level Comcast Business expert.<br>Your score has earned you the chance to try out your swing on the 17th hole. Let us know what you think below and then it's on to the tee box. 
     copy: You’re clearly an Enterprise-level Comcast Business expert.<br>With a score like that, you could give the greatest golfers of all time a run for their money.
     copy2: Did this game help you learn more or reinforce your Comcast Business solutions knowledge?
-    # button: ACTIVATE THE CB SKILLS CHALLENGE
-    button: CHECK THE LEADERBOARD
+    button: ACTIVATE THE BONUS ROUND
+    # button: CHECK THE LEADERBOARD
   pass:
     title: A Premier Showing!
     copy: Not a perfect score, but you got close.<br>You’re obviously a premium talent, just like a pro golfer or Comcast Business’ premium services. 
@@ -239,4 +239,11 @@ results:
     button: View Leaderboard
   confirmation:
     title: Thank you for playing the Comcast Business Back 9
+    bonusTitle: You’re clearly an Enterprise-level Comcast Business expert.
     copy: Now see where you stand on our leaderboard.
+    bonusCopy: Your score has earned you a spot near the top of our leaderboard AND the chance to try out your swing on the 17th hole, just like the world class golfers playing at THE PLAYERS Championship.
+  bonusFinish:
+    title: Thank for playing!
+    copy: We hope you enjoyed playing this game and learning more about Comcast Business solutions. 
+    button: View Leaderboard
+

@@ -3,7 +3,7 @@ export default {
     target: "static",
 
     head: {
-        title: "Comcast Business: Back Nine",
+        title: "Comcast Business: Back Nine 2025",
         htmlAttrs: {
             lang: "en",
         },
@@ -84,10 +84,10 @@ export default {
         },
     },
     router: {
-        base: process.env.NODE_ENV === "production" ? "/back-nine-2025/game" : "/",
+        base: process.env.NODE_ENV === "production" ? "/back-nine-2025/preview" : "/",
     },
     generate: {
-        dir: "game",
+        dir: "preview",
     },
     server: {
         host: "0.0.0.0", // default: localhost

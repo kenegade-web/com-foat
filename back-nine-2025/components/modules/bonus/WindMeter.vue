@@ -25,7 +25,7 @@ export default {
     justify-content: center
     width: 12vw
     height: 12vw
-    top: 9%
+    top: 10%
     z-index: 999
     .wind-number
         @include x-font-bold

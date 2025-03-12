@@ -18,8 +18,8 @@
     //-     img.max-h-64.mx-auto.pb-2(:src='data.image')
     //-     p.form-response(v-html='formResponse')
   footer
-    //- button.primary(@click='falseForm') Submit
-    button.primary(@click='checkForm') Submit
+    button.primary(@click='falseForm') Submit
+    //- button.primary(@click='checkForm') Submit
       //- button.secondary(@click='handleView("leaderboard")') LEADERBOARD
 </template>
 
@@ -83,7 +83,6 @@ export default {
         justify-content: center
         input, label
             display: flex
-            text-transform: uppercase
             letter-spacing: 0.05rem
             font-weight: 500
             text-align: left
@@ -104,6 +103,7 @@ export default {
                 outline-color: green
                 outline-style: solid
         label
+            text-transform: uppercase
             font-size: 1.05rem
             color: $cb-white
         span

@@ -98,7 +98,7 @@ export default {
             if (val === true) {
                 this.$nextTick(() => {
                     this.playQuestion()
-                    this.$store.commit('handleShowTally', true)
+                    this.view !== 'golf' && this.$store.commit('handleShowTally', true)
                     setTimeout(() => {
                         this.$store.commit('handleWatched', false)
                         this.$store.commit('handleBuffered', false)
@@ -213,7 +213,7 @@ export default {
         z-index: 12
     footer
         background: transparent
-        z-index: 1000
+        z-index: 100
         justify-content: flex-start
         img
             max-height: 60px

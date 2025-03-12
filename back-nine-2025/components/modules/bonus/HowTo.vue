@@ -59,16 +59,17 @@ export default {
             position: relative
             // @include flex-start
             // background: transparentize($cb-white, .25)
-            padding: 1rem
+            padding: 0rem 1rem 1rem
             h1
                 @include x-font
                 font-size: 2.85rem
                 font-weight: 500
                 line-height: 1.15
                 color: $cb-white
-
             .modal.bonus
                 backdrop-filter: blur(10px)
+                background: transparentize($cb-tertiary, .25)
+                border-radius: 20px
                 grid-template-rows: .15fr auto
                 width: 90%
                 header
@@ -101,7 +102,7 @@ export default {
                             width: 20vw
                             max-width: 300px
                             height: auto
-                            margin: 1rem auto
+                            margin: 0 auto 1rem
                             // background: $cb-primary
                             // border: 3px solid #1a4ebc
                             border-radius: 10px

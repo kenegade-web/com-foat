@@ -25,6 +25,8 @@ export default {
     height: 100%
     top: -30%
     z-index: 999
+    svg
+        overflow: visible
 @media only screen and (max-device-width: 480px) and (orientation: portrait)
     .aim-module
         top: -36%
