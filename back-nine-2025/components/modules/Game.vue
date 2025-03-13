@@ -75,11 +75,11 @@ export default {
             // setTimeout(() => this.$store.commit('handleResponse', true), 2000)
 
             ///SET UP ANALYTICS
-            // this.$store.commit('GA_DATAHANDLE', {
-            //     question: this.data.text,
-            //     choice: event.target.dataset.choice,
-            //     value: +event.target.dataset.option === this.data.correct
-            //   }
+            this.$store.commit('GA_DATAHANDLE', {
+                question: this.data.text,
+                choice: event.target.innerHTML,
+                value: (+event.target.dataset.option === this.data.correct)
+              })
 
         },
         handleModal() {

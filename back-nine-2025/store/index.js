@@ -348,15 +348,15 @@ export const mutations = {
         state.gaData.question = payload.question
         state.gaData.choice = payload.choice
         state.gaData.choice = payload.value
+        console.table(payload)
         window.dataLayer.push(state.gaData)
-        // console.log(state.gaData.event)
       },
     GA_DATAPUSH(state) {
         window.dataLayer.push(state.gaData)
     },
     GA_RESULTSET(state) {
         state.gaResult.numCorrect = state.correct.length
-        state.correct.length === 15 ? state.gaResult.winLose = 1 : state.gaResult.winLose = 0
+        state.score  <= -23 ? state.gaResult.winLose = 1 : state.gaResult.winLose = 0
         this.commit('GA_STARTENDDATAPUSH', 'end')
     },
     GA_STARTENDDATAPUSH(state, val) {
