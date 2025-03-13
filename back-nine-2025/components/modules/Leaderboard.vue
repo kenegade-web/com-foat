@@ -6,7 +6,7 @@ section
             h1 COMCAST<br>BUSINESS<br>
                 span.boldest BACK 9
             img.mt-8.mb-4(src="img/back9_leaderboard_qr.svg" @click='goHome')
-            p(class="text-center font-medium") Scan this code to play the game.
+            p(class="text-center font-medium") Scan this code to play the game on your phone.
         .column.board-grid.grid1(v-if='!mobile')
             .ltm-rank
                 .title #

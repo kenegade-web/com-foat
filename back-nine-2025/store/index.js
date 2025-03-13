@@ -347,7 +347,7 @@ export const mutations = {
         // state.gaData.category = payload.category
         state.gaData.question = payload.question
         state.gaData.choice = payload.choice
-        state.gaData.choice = payload.value
+        state.gaData.value = payload.value
         console.table(payload)
         window.dataLayer.push(state.gaData)
       },
