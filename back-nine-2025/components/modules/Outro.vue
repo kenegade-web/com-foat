@@ -75,9 +75,7 @@ export default {
             window.open(window.location.href + 'leaderboard', '_self')
         },
         goToBonus() {
-            // console.log('bonus')
             this.$store.commit('handleView')
-            //window.open(window.location.href + 'leaderboard', '_self')
         },
         setRating(val) {
             this.$store.commit('setRating', { version: 'after', rating: val })

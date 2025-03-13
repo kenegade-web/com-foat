@@ -43,6 +43,7 @@ export const state = () => ({
     leaderboard: [],
     mobile: false,
     modal: false,
+    numCorrect: 0,
     playVideo: false,
     preNext: false,
     question: 0,
@@ -80,7 +81,7 @@ export const state = () => ({
     },
     gaResult: {
         event: "GameEnd",
-        gameId: "TPC Event",
+        gameId: "Back Nine Event",
         numCorrect: "",
         winLose: 0
     },
@@ -306,6 +307,7 @@ export const mutations = {
             if(state.swings === (+state.data.questions[state.question].par)) {
                 state.score = state.score
                 state.correct = true
+                state.numCorrect++
                 // dev
                 console.table({swingsEqualsPar: state.swings === (+state.data.questions[state.question].par), par: +state.data.questions[state.question].par, swings: state.swings})
             } else {
@@ -348,15 +350,15 @@ export const mutations = {
         state.gaData.question = payload.question
         state.gaData.choice = payload.choice
         state.gaData.value = payload.value
-        console.table(payload)
         window.dataLayer.push(state.gaData)
       },
     GA_DATAPUSH(state) {
         window.dataLayer.push(state.gaData)
     },
     GA_RESULTSET(state) {
-        state.gaResult.numCorrect = state.correct.length
-        state.score  <= -23 ? state.gaResult.winLose = 1 : state.gaResult.winLose = 0
+        console.table(state.gaResult)
+        state.gaResult.numCorrect = state.numCorrect
+        state.score  <= -20 ? state.gaResult.winLose = 1 : state.gaResult.winLose = 0
         this.commit('GA_STARTENDDATAPUSH', 'end')
     },
     GA_STARTENDDATAPUSH(state, val) {
