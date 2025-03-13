@@ -22,6 +22,8 @@ intro:
     copy: "HINT: Remember, this is golf. The lowest score wins.<br>Get a top-tier score and unlock the TPC Sawgrass Bonus Game!"
     copy2: Now let's head to the <strong>Back 9</strong> – starting on <strong>Hole 10</strong>!
     button: Let's Play
+form:
+  formResponse: 'Form submitted successfully!'
 questions:
   - id: 0
     par: 0

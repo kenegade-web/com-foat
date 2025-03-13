@@ -307,7 +307,6 @@ export const mutations = {
             if(state.swings === (+state.data.questions[state.question].par)) {
                 state.score = state.score
                 state.correct = true
-                state.numCorrect++
                 // dev
                 console.table({swingsEqualsPar: state.swings === (+state.data.questions[state.question].par), par: +state.data.questions[state.question].par, swings: state.swings})
             } else {
@@ -316,7 +315,8 @@ export const mutations = {
                 // dev
                 console.table({par: +state.data.questions[state.question].par * -1, swing: state.swings, score: (+state.data.questions[state.question].par * -1) + state.swings, final: state.score})
             }
-          // state.gaData.value = 1
+            // state.gaData.value = 1
+          state.numCorrect++
           state.entry.score = state.score
           state.entry.hole = state.data.questions[state.question].id
           this.dispatch('postScore')
