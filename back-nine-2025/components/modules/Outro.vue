@@ -59,7 +59,7 @@ export default {
             if (this.score >= -12) {
                 return 'lose'
             } 
-            else if (this.score >= -24) {
+            else if (this.score >= -20) {
                 return 'pass'
             }
             else {
