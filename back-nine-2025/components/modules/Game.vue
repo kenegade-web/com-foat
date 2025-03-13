@@ -78,7 +78,7 @@ export default {
             this.$store.commit('GA_DATAHANDLE', {
                 question: this.data.text,
                 choice: event.target.innerHTML,
-                value: (+event.target.dataset.option === this.data.correct)
+                value: +(+event.target.dataset.option === this.data.correct)
               })
 
         },
