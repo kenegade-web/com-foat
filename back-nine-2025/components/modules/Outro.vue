@@ -72,7 +72,7 @@ export default {
     },
     methods: {
         openLeaderboard() {
-            window.open(window.location.href + 'leaderboard', '_self')
+            window.open(window.location.pathname + 'leaderboard', '_self')
         },
         goToBonus() {
             this.$store.commit('handleView')

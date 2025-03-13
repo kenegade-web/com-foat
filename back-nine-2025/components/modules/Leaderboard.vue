@@ -101,7 +101,7 @@ export default {
             this.$store.commit('handleLeader')
         },
         goHome() {
-            window.location = '/back-nine/game'
+            window.location = '/back-nine-2025/game'
         },
         handleMobile(val) {
             // watch media query
