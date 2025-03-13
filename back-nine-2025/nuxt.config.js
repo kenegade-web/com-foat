@@ -84,10 +84,10 @@ export default {
         },
     },
     router: {
-        base: process.env.NODE_ENV === "production" ? "/back-nine-2025/preview" : "/",
+        base: process.env.NODE_ENV === "production" ? "/back-nine-2025/game" : "/",
     },
     generate: {
-        dir: "preview",
+        dir: "game",
     },
     server: {
         host: "0.0.0.0", // default: localhost
