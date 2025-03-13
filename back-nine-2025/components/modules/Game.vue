@@ -78,7 +78,7 @@ export default {
             // this.$store.commit('GA_DATAHANDLE', {
             //     question: this.data.text,
             //     choice: event.target.dataset.choice,
-            //     category: 'Love That Mobile | ' + 'Category: ' + this.category,
+            //     value: +event.target.dataset.option === this.data.correct
             //   }
 
         },

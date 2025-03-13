@@ -345,9 +345,10 @@ export const mutations = {
     },
     GA_DATAHANDLE(state, payload) {
         // state.gaData.category = payload.category
-        // state.gaData.question = payload.question
+        state.gaData.question = payload.question
         state.gaData.choice = payload.choice
-        // window.dataLayer.push(state.gaData)
+        state.gaData.choice = payload.value
+        window.dataLayer.push(state.gaData)
         // console.log(state.gaData.event)
       },
     GA_DATAPUSH(state) {

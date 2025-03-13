@@ -18,8 +18,8 @@
     //-     img.max-h-64.mx-auto.pb-2(:src='data.image')
     //-     p.form-response(v-html='formResponse')
   footer
-    button.primary(@click='falseForm') Submit
-    //- button.primary(@click='checkForm') Submit
+    //- button.primary(@click='falseForm') Submit
+    button.primary(@click='checkForm') Submit
       //- button.secondary(@click='handleView("leaderboard")') LEADERBOARD
 </template>
 
