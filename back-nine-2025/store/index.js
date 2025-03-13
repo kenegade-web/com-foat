@@ -77,11 +77,11 @@ export const state = () => ({
     },
     gaStart: {
         event: "GameStart",
-        gameId: "TPC Event"
+        gameId: "TPC 2025 Back Nine Event"
     },
     gaResult: {
         event: "GameEnd",
-        gameId: "Back Nine Event",
+        gameId: "TPC 2025 Back Nine Event",
         numCorrect: "",
         winLose: 0
     },
@@ -187,6 +187,7 @@ export const mutations = {
                 // state.modal = !state.modal
                 // state.end && (this.commit('handleAnimate', 'ender'), setTimeout(() => this.commit('handleEnd'), 2000))
                 state.view = 'outro'
+                this.commit('GA_RESULTSET')
                 break
             case 'outro':
                 state.view = 'golf'
@@ -207,7 +208,6 @@ export const mutations = {
                         state.gamePart = 'done'
                         break
                     case 'done':
-                        this.commit('GA_RESULTSET')
                         // setTimeout(() => {
                         //     this.dispatch('audio/handleAudio', {
                         //         mode: 'play',
