@@ -16,7 +16,7 @@ class OwnCors
      */
     public function handle(Request $request, Closure $next)
     {
-       $http_origin = $_SERVER['HTTP_REFERER'] ?? $_SERVER['HTTP_ORIGIN'] ?? $_SERVER['HTTP_HOST'] ?? $_SERVER['HTTP_REFERER'] ?? null;
+       $http_origin = $_SERVER['HTTP_ORIGIN'] ??  $_SERVER['HTTP_REFERER'];
 
         if (in_array($http_origin, ["https://games.xcentercentral.com", "http://localhost:3000", "https://cbescaperoom.com", "https://www.cbescaperoom.com"]))
         {
