@@ -43,6 +43,11 @@ export default {
             }
             return bgColor
         }
+  },
+    mounted() {
+        // this.$store.commit('handleFreeze', { val: false, time: 0 })
+        this.$store.commit('handleAnimate', 'question')
+
     },
     methods: {
         handleAnswer(event) {

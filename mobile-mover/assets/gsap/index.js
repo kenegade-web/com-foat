@@ -1,5 +1,6 @@
 import gsap from 'gsap'
 import motionPath from 'gsap/MotionPathPlugin'
+import SplitText from 'gsap/SplitText'
 import { mapState } from 'vuex'
 
 const spaces = {
@@ -17,7 +18,7 @@ let categoryColorX = ['#683eff', '#1f69ff', '#00bb5d', '#ffc21c', '#ff600a']
 export const animations = {
 
     mounted() {
-        gsap.registerPlugin(motionPath)
+        gsap.registerPlugin(motionPath, SplitText)
         this.setBoard()
     },
     computed: {
@@ -26,17 +27,26 @@ export const animations = {
     methods: {
         // SETUP
         setBoard() {
-            // set game piece
-            gsap.set('.gamepiece', {
-                motionPath: {
-                    path: "#motion-path",
-                    align: "#motion-path",
-                    alignOrigin: [0.5, 0.8],
-                    end: 1,
-                }
-            })
-            gsap.set('path[id^="CT"]', { x: '-15px' })
-            gsap.set('.clpIcon', {opacity: 0})
+          // set game piece
+          gsap.set('.gamepiece', {
+              motionPath: {
+                  path: "#motion-path",
+                  align: "#motion-path",
+                  alignOrigin: [0.5, 0.8],
+                  end: 1,
+              }
+          })
+          gsap.set('path[id^="CT"]', { x: '-15px' })
+          gsap.set('.clpIcon', {opacity: 0})
+        },
+        textReveal() {
+          var split = new SplitText("p", {type: "words"});
+          gsap.from(split.words, {
+            duration: .5,
+            y: 100,
+            autoAlpha: 0,
+            stagger: 0.05
+          });
         },
 
         // TRIGGER
@@ -45,6 +55,17 @@ export const animations = {
             tl
                 .from('#intro', { opacity: 0, duration: 1, ease: "power1.inOut" })
                 .from('#mtm', { x: -250, scale: 0.9, opacity: 0, duration: 1, ease: "back.inOut" }, '<')
+        },
+        playButtons() {
+            const tl = gsap.timeline({ delay: 0.5 })
+            tl
+                .from('.button-wrap button', { opacity: 0, scale: .5, y:"+60", stagger: .33,  duration: .5, ease: "back.out" })
+        },
+        playQuestion() {
+            const tl = gsap.timeline({ delay: 0.5 })
+            tl
+              .from('.question-module', { opacity: 0, scale: .3, rotation: -10, duration: .5, ease: "power1.inOut" })
+              .add(() => this.textReveal(), '<')
         },
         playBoard() {
             const tl = gsap.timeline()
@@ -118,24 +139,6 @@ export const animations = {
                     // fill: '#faf8ff',
                     ease: 'power1.inOut'
                 }, '<')
-
-                // .to(`#D6 #score #S${this.category - 1}, #D6 #score #S${this.category - 1}BG`, {
-                //     duration: 1,
-                //     fill: catComplete && categoryColorX[this.category - 2],
-                //     stroke: catComplete && categoryColorX[this.category - 2],
-                //     ease: 'power1.inOut'
-                // }, '<')
-                // .to(`#D6 #score #S${this.category - 1}`, {
-                //     duration: 1,
-                //     fill: !catComplete && categoryColor[this.category - 2],
-                //     stroke: !catComplete && categoryColor[this.category - 2],
-                //     ease: 'power1.inOut'
-                // }, '<')
-                // .to(`#D6 #score #S${this.category - 1}BG`, {
-                //     duration: 1,
-                //     fill: !catComplete && 'white',
-                //     ease: 'power1.inOut'
-                // }, '<')
                 .to(`#D${this.category} path:not(.bg)`, {
                     duration: 1,
                     fill: 'white',

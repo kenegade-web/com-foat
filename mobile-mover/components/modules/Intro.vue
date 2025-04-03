@@ -13,17 +13,10 @@
     .howto.max-w-7xl.relative(v-else)
         header
             img.pt-4.mtm(src="img/mc-logo.png")
-        section.flex(v-if='showForm')
-            .bg-white.rounded-2xl.shadow.py-8.pr-4
-                p Get Ready To Win Big!
-                ul.font-normal.list-disc.text-2xl.text-left
-                    li.ml-10.mb-4 Play the <strong>Mobile Mover</strong> game for your chance to win <strong>a great prize</strong>!
-                    //- li.ml-10 Every Comcast employee wins with big new discounts on <strong>Xfinity Mobile</strong>!
-            ModulesForm
-        section.flex(v-else)
+        section.flex
             .last-step.w-full
                 p.title(v-html="data.howto.title")
-                .button-wrap.flex
+                .button-wrap.flex.mx-auto(class="w-10/12")
                   button.primary(@click='setGamepiece' data-piece="watch")
                     +watchButton
                     span Watch
@@ -41,18 +34,25 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'introData' }), ...mapState(['view', 'howto', 'showForm', 'gameLive', 'isYammer']) },
-    methods: {
-      handleView() {
-            this.$store.commit('handleView')
-      },
-      setGamepiece(event) {
-            this.$store.commit('setGamepiece', event.currentTarget.dataset.piece)
-      },
-      handlePreview(event) {
-          event.shiftKey ? this.$store.commit('handleGameLive', true) : null
-        }
+  computed: { ...mapGetters({ data: 'introData' }), ...mapState(['view', 'howto', 'showForm', 'gameLive', 'isYammer']) },
+  methods: {
+    handleView() {
+      this.$store.commit('handleView')
     },
+    setGamepiece(event) {
+      this.$store.commit('setGamepiece', event.currentTarget.dataset.piece)
+    },
+    handlePreview(event) {
+      event.shiftKey ? this.$store.commit('handleGameLive', true) : null
+    }
+  },
+  watch: {
+    howto(){
+      if (this.howto) {
+        this.$store.commit('handleAnimate', 'buttons')
+      }
+    }
+  }
 }
 </script>
 

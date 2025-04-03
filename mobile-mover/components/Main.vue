@@ -60,6 +60,16 @@ export default {
                     this.playIntro()
                 })
             }
+            if (val === 'buttons') {
+                this.$nextTick(() => {
+                    this.playButtons()
+                })
+            }
+            if (val === 'question') {
+                this.$nextTick(() => {
+                    this.playQuestion()
+                })
+            }
             if (val === 'ender') {
                 this.$nextTick(() => {
                     this.endAnimate()
