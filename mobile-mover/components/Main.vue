@@ -1,7 +1,7 @@
 <template lang='pug'>
 .main-screen(:class='view')
     header
-        h1(v-if='view === "game"') XM Challenge
+        h1(v-if='view === "game"') Mobile Challenger
         //- .logo(v-if="view !== 'intro' && view !== 'outro'")
         //-     svg
         //-         use(href='#logo')
@@ -87,6 +87,7 @@ export default {
         min-height: 55px
         z-index: 10
         h1
+            @include x-font-bold
             color: white
             font-size: 86%
             padding-top: 5px
