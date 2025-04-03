@@ -1,38 +1,39 @@
 <template lang='pug'>
 .intro-module
+    include ../../assets/pug/index
     #intro.intro.max-w-7xl.relative(v-if='!howto')
         header
-            h1.mt-4.mb-0 Xfinity Mobile Presents
+            h1.mt-4.mb-0 Xfinity Mobile and Comcast Business Mobile present
         section.flex-col
-            img#mtm.mtm.pb-5(src="img/mm-logo.svg" @click='handlePreview')
-            p(v-if='gameLive').text-3xl.my-3 Comcast employees can now save big with Xfinity Mobile.<br/>Plus, play this latest Xfinity Mobile game for a chance to win a great prize!
-            p(v-else-if='isYammer && !gameLive' class="lg:w-3/4 text-4xl mt-12 leading-normal") Get ready to <i>'MOVE'</i> soon and play for your chance to win a great prize!
-            p(v-else class="lg:w-3/4 text-4xl mt-12 leading-normal") Come back soon and play for your next chance to win a great prize!
+            img#mtm.mtm(src="img/mc-logo.png")
+            p.mb-8(v-html="data.howto.copy")
+            //- p.text-3xl.my-3 Comcast employees can now save big with Xfinity Mobile.<br/>Plus, play this latest Xfinity Mobile game for a chance to win a great prize!
         footer
-            button.primary(@click='handleView' v-if='gameLive') {{data.button}}
-        .accents.absolute.left
-            img(src="img/hearts-dots.png")
-        .accents.absolute.right
-            img(src="img/swirl-dots-heart.png")
+            button.primary(@click='handleView') {{data.button}}
     .howto.max-w-7xl.relative(v-else)
         header
-            img.pt-4.mtm(src="img/mm-logo.svg")
-            .accents.absolute.left
-                img(src="img/swirl-dots-heart.png")
+            img.pt-4.mtm(src="img/mc-logo.png")
         section.flex(v-if='showForm')
-            div.bg-white.rounded-2xl.shadow.py-8.pr-4
+            .bg-white.rounded-2xl.shadow.py-8.pr-4
                 p Get Ready To Win Big!
                 ul.font-normal.list-disc.text-2xl.text-left
                     li.ml-10.mb-4 Play the <strong>Mobile Mover</strong> game for your chance to win <strong>a great prize</strong>!
                     //- li.ml-10 Every Comcast employee wins with big new discounts on <strong>Xfinity Mobile</strong>!
             ModulesForm
         section.flex(v-else)
-            div.bg-white.rounded-2xl.shadow.p-12.last-step
-                p ALL SET!
-                p.mb-8 HINT: Answering quickly is good, but answering correctly is better.
-                button.primary(@click='handleView') {{data.howto.button}}
-        .accents.absolute.right
-            img(src="img/hearts-dots.png")
+            .last-step
+                p.title(v-html="data.howto.title")
+                .button-wrap.flex
+                  button.primary(@click='setGamepiece' data-piece="watch")
+                    +watchButton
+                    span Watch
+                  button.primary(@click='setGamepiece' data-piece="phone")
+                    +phoneButton
+                    span Phone
+                  button.primary(@click='setGamepiece' data-piece="tablet")
+                    +tabletButton
+                    span Tablet
+                p.mt-8 HINT: Answering quickly is good, but answering correctly is better.
         footer
 
 </template>
@@ -42,8 +43,11 @@ import { mapState, mapGetters } from 'vuex'
 export default {
     computed: { ...mapGetters({ data: 'introData' }), ...mapState(['view', 'howto', 'showForm', 'gameLive', 'isYammer']) },
     methods: {
-        handleView() {
+      handleView() {
             this.$store.commit('handleView')
+      },
+      setGamepiece(event) {
+            this.$store.commit('setGamepiece', event.currentTarget.dataset.piece)
       },
       handlePreview(event) {
           event.shiftKey ? this.$store.commit('handleGameLive', true) : null
@@ -62,78 +66,43 @@ export default {
     .intro
         display: flex
         flex-direction: column
-        background: transparentize($mtm-white, 0.025)
+        background: transparentize($xm-white, 0.025)
         width: 100%
         height: 100%
-        // border: 8px solid $mtm-primary
-        // border-left: 16px solid $mtm-primary
-        // border-right: 16px solid $mtm-primary
-        border-radius: 80px
+        border-bottom: 5px #f6f5fa solid
+        border-radius: 20px
         z-index: 99
         section
             padding: 0.5rem
             max-width: 80%
             margin: 0 10%
             img.mtm
-                max-width: 62%
+                max-width: 82%
                 max-height: 50vh
+            p
+                font-weight: 400
+                font-size: 1.75rem
+                line-height: 1.5
+                padding-top: 1rem
+                color: $xm-primary
         footer
             button
                 align-self: flex-end
                 margin-bottom: 1.5rem
-                &.primary
-                    background: #672375
-                    border: 3px solid #230954
-                    &:hover
-                        background: #7C2A8D
-        .accents
-            display: none
-            &.left
-                top: 10%
-                left: 11%
-            &.right
-                top: 40%
-                right: 5%
-            img
-                max-width: 200px
     .howto
         postion: relative
         display: flex
         flex-direction: column
-        background: transparentize($mtm-white, 0.025)
+        background: transparentize($xm-white, 0.025)
         width: 100%
         max-height: 98%
-        // border: 8px solid $mtm-primary
-        // border-left: 16px solid $mtm-primary
-        // border-right: 16px solid $mtm-primary
-        border-radius: 80px
+        border-bottom: 5px #f6f5fa solid
+        border-radius: 20px
         z-index: 99
-        .accents
-            display: none
-            z-index: 1
-            &.left
-                top: 10%
-                left: 11%
-            &.right
-                bottom: 10%
-                right: 5%
-            img
-                max-width: 150px
         header
             img.mtm
-                max-width: 26%
+                max-width: 16%
                 margin-top: 0.75rem
-            .accents
-                display: none
-                z-index: 1
-                &.left
-                    top: 10%
-                    left: 11%
-                &.right
-                    bottom: 10%
-                    right: 5%
-                img
-                    max-width: 150px
         section
             padding: 0.5rem
             max-width: 98%
@@ -141,37 +110,29 @@ export default {
             min-height: 420px
             z-index: 10
             position: relative
-
             img.board
               border: 14px double #ffffff
               box-shadow: 0 0 10px #b0b0b0
               max-width: 32%
               margin-right: 4%
             div
-                margin-left: 4%
                 &.last-step
-                    margin-left: 0
+                    .button-wrap
+                      justify-content: space-evenly
+                      button
+                        position: relative
+                        height: auto
+                        width: auto
+                        aspect-ratio: 1/1
+                        svg
+                          position: relative
+                          max-height: 100px
                 p
                     font-size: 1.7rem
                     font-weight: 400
                     line-height: 1.1
-                    &:first-child
-                        font-size: 2rem
-                        color: #5c57a5
-                        font-weight: bold
-                        text-transform: uppercase
-                        // background: lighten($mtm-gray, 10%)
-                        padding: 1rem 0 0.6rem 0
-                        line-height: 1.25
-                        margin-bottom: 1rem
-            button
-                align-self: flex-end
-                margin-bottom: 1.5rem
-                &.primary
-                    background: #672375
-                    border: 3px solid #230954
-                    &:hover
-                        background: #7C2A8D
+                    &.title
+                        @include large-title
         footer
             button
                 align-self: flex-end

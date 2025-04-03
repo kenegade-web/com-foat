@@ -1,7 +1,7 @@
 <template lang='pug'>
 .main-screen(:class='view')
     header
-        h1(v-if='view === "game"') Mobile Mover
+        h1(v-if='view === "game"') XM Challenge
         //- .logo(v-if="view !== 'intro' && view !== 'outro'")
         //-     svg
         //-         use(href='#logo')
@@ -9,8 +9,8 @@
         ModulesIntro(v-if='view === "intro"')
         ModulesGame(v-if='view === "game"')
         ModulesOutro(v-if='view === "outro"')
-    footer
-        ModulesTimer(v-if='view === "game"')
+    //- footer
+        //- ModulesTimer(v-if='view === "game"')
     ModulesBackground
     //- ModulesAudio
 </template>
@@ -78,12 +78,12 @@ export default {
     display: grid
     grid-template-rows: .25fr 5fr 1fr
     overflow: hidden
-    color: $mtm-black
+    color: $xm-black
     header, section, footer
         @include flex-center-fill
         width: 100vw
     header
-        background: #230954
+        background: $xm-primary
         min-height: 55px
         z-index: 10
         h1

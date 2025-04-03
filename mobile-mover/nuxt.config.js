@@ -3,7 +3,7 @@ export default {
     target: "static",
 
     head: {
-        title: "Mobile Mover",
+        title: "XM Mobile Challenger",
         htmlAttrs: {
             lang: "en",
         },
@@ -81,7 +81,7 @@ export default {
         },
     },
     router: {
-        base: process.env.NODE_ENV === "production" ? "/mobile-mover/preview" : "/",
+        base: process.env.NODE_ENV === "production" ? "/mobile-challenge/preview" : "/",
     },
     generate: {
         dir: "preview",

@@ -1,8 +1,7 @@
 <template lang='pug'>
 .question-module.max-w-7xl(:class='{ freeze }')
     header
-        //- h4.text-4xl.uppercase {{ category }}
-        h1.text-4xl.uppercase {{ data.category }}
+        h1.text-4xl {{ data.category }}
     section
         p(v-if='!response') {{ data.text }}
         p.result(v-if='response') {{ correct.includes(question) ? 'Correct!' : 'Not Quite' }}
@@ -12,7 +11,7 @@
             button(@click='handleView').primary next
         .option(v-else v-for='option, i in options')
             button(@click='handleAnswer' :data-choice="option" :data-option='i + 1').primary {{ option }}
-        //- .dev {{data.options[data.correct]}}
+        .dev {{data.options[data.correct]}}
 
 </template>
 
@@ -81,15 +80,12 @@ export default {
 .question-module
     display: grid
     grid-template-rows: 0.5fr 2fr 1.25fr
-    background: transparentize($mtm-white, 0.035)
+    background: transparentize($xm-white, 0.035)
     width: 96%
     height: 100%
     max-height: 98%
-    // max-width: 84%
-    // border: 16px solid $mtm-primary
-    // border-left: 32px solid $mtm-primary
-    // border-right: 32px solid $mtm-primary
-    border-radius: 80px
+    border-bottom: 5px #f6f5fa solid
+    border-radius: 20px
     position: absolute
     z-index: 99
     header, section, footer
@@ -100,23 +96,23 @@ export default {
         p
             font-weight: 400
             font-size: 2.35rem
-            text-transform: uppercase
+            // text-transform: uppercase
             letter-spacing: 1px
             padding-top: 1rem
-            color: $mtm-primary
+            color: $xm-primary
         h1
+            @include x-font-bold
             padding-top: 0.75rem
             font-size: 2.35rem
-            color: $mtm-primary
-            opacity: 0.75
+            color: $xm-primary
         h4
-            @mixin x-font-bold
+            @include x-font-bold
             color: white
             font-size: 1.35rem
-            text-transform: uppercase
+            // text-transform: uppercase
             opacity: 0.35
             padding: 0.3rem 1.5rem 0rem 1.5rem
-            background: $mtm-primary
+            background: $xm-primary
             border-radius: 20px
     section
         flex-flow: column
@@ -130,19 +126,20 @@ export default {
             max-width: 80%
             margin: 3% 10% 0
             font-weight: 400
-            font-size: 2.5rem
+            font-size: 2rem
             line-height: 1.15
             &.response-text
-              font-size: 2rem
+              font-size: 1.75rem
+              line-height: 1.5
             &.result
                 margin: 10px 10%
-                text-transform: uppercase
-                color: $mtm-primary
+                // text-transform: uppercase
+                color: $xm-primary
                 line-height: 1
                 font-size: 2.75rem
                 padding-bottom: 1rem
                 font-weight: 600
-                border-bottom: 3px solid $mtm-primary
+                border-bottom: 3px solid $xm-primary
                 // border-radius: 20px
                 width: 60%
     footer
@@ -173,7 +170,7 @@ export default {
             position: absolute
             font-size: 1rem
             color: $x-green
-            text-transform: uppercase
+            // text-transform: uppercase
             bottom: 2px
             width: 90%
             text-align: right

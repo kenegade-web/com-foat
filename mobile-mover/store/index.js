@@ -1,4 +1,4 @@
-import data from '@/content/index.yml'
+import data from '@/content/challenge.yml'
 import dummy from '@/content/dummy.yml'
 export const state = () => ({
     data,
@@ -6,11 +6,12 @@ export const state = () => ({
     view: 'intro',
     gameLive: true,
     isYammer: false,
-  howto: false,
+    howto: false,
     update:'',
     modal: false,
     response: false,
     animate: '',
+    gamepiece: 'phone',
     category: 1,
     question: 1,
     questionBank: [],
@@ -19,6 +20,7 @@ export const state = () => ({
     categoryCorrect: [],
     end: false,
     win: false,
+    result: '',
     freeze: false,
     started: false,
     timerGo: false,
@@ -26,7 +28,7 @@ export const state = () => ({
     boardScroll: false,
     formResponse: '',
     showLeaderboard: false,
-    showForm: true,
+    showForm: false,
     time: '',
     timeraw: '',
     timeRestart: false,
@@ -39,11 +41,11 @@ export const state = () => ({
     },
     gaStart: {
         event: "GameStart",
-        gameId: "Mobile Mover"
+        gameId: "Mobile Challenge"
     },
     gaResult: {
         event: "GameEnd",
-        gameId: "Mobile Mover",
+        gameId: "Mobile Challenge",
         numCorrect: "",
         winLose: 0
     },
@@ -81,6 +83,10 @@ export const mutations = {
     },
     handleGameLive(state, payload) {
       state.gameLive = payload
+    },
+  setGamepiece(state, payload) {
+      state.gamepiece = payload
+      this.commit('handleView')
     },
     handleView(state) {
         window.scrollTo(0, 1)
@@ -188,7 +194,7 @@ export const mutations = {
             // end / win / lose
         let allQuestions = [...state.correct, ...state.incorrect]
         allQuestions.length === 15 && (state.end = true, this.commit('GA_RESULTSET'))
-        state.correct.length === 15 && (state.win = true)
+        state.result = state.correct.length === 15 ? 'perfect' : state.correct.length > 9 ?  'high' : 'low'
 
     },
     handleProgress(state) {

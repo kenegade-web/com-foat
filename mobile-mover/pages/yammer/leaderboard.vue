@@ -145,10 +145,10 @@ export default {
         min-width: 1100px
         height: 75%
         background: none
-        // background: transparentize($mtm-white, 0.025)
-        // border: 8px solid $mtm-primary
-        // border-left: 16px solid $mtm-primary
-        // border-right: 16px solid $mtm-primary
+        // background: transparentize($xm-white, 0.025)
+        // border: 8px solid $xm-primary
+        // border-left: 16px solid $xm-primary
+        // border-right: 16px solid $xm-primary
         border-radius: 80px
         padding: 0.5rem 1rem
         z-index: 1
@@ -222,7 +222,7 @@ export default {
                     // span.rank-3:nth-of-type(3)
                     //         background: darken(desaturate($x-purple, 40%), 30%)
             &:nth-child(3)
-                border-left: 2px solid lighten($mtm-primary, 44%)
+                border-left: 2px solid lighten($xm-primary, 44%)
             div
                 width: 100%
                 span
@@ -232,10 +232,10 @@ export default {
                     font-size: 2.2vh
                     font-weight: 500
                     padding: 0.45rem 0.5rem .1rem
-                    border-bottom: 1px solid $mtm-gray
+                    border-bottom: 1px solid $xm-gray
                     z-index: 2
                     color: white
-                    // color: $mtm-dark
+                    // color: $xm-dark
             .ltm-rank
                     width: 3vw
                     span

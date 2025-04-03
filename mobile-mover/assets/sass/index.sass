@@ -1,29 +1,36 @@
 // fonts
 @font-face
-    font-family: 'XfinityBrownWeb Bold Web'
-    src: url('@/assets/fonts/XfinityBrownWeb-Bold.eot')
-    src: url('@/assets/fonts/XfinityBrownWeb-Bold.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Bold.woff2') format('woff2')
-
+    font-family: 'XSans'
+    src: url('@/assets/fonts/XSansRg.woff') format('woff'),url('@/assets/fonts/XSansRg.woff2') format('woff2')
 @font-face
-    font-family: 'XfinityBrownWeb Regular Web'
-    src: url('@/assets/fonts/XfinityBrownWeb-Regular.eot')
-    src: url('@/assets/fonts/XfinityBrownWeb-Regular.woff') format('woff'),url('@/assets/fonts/XfinityBrownWeb-Regular.woff2') format('woff2')
+    font-family: 'XSans Light'
+    src: url('@/assets/fonts/XSansLt.woff') format('woff'),url('@/assets/fonts/XSansLt.woff2') format('woff2')
+@font-face
+    font-family: 'XSans Bold'
+    src: url('@/assets/fonts/XSansBd.woff') format('woff'),url('@/assets/fonts/XSansBd.woff2') format('woff2')
+@font-face
+    font-family: 'XSans Medium'
+    src: url('@/assets/fonts/XSansMd.woff') format('woff'),url('@/assets/fonts/XSansMd.woff2') format('woff2')
+@font-face
+    font-family: 'XSans Extra Bold'
+    src: url('@/assets/fonts/XSansSBd.woff') format('woff'), url('@/assets/fonts/XSansSBd.woff2') format('woff2')
+
 
 // colors
-$mtm-primary: #5A23B9
-$mtm-secondary: #5A23B9
-$mtm-gray: #5A23B9
-$mtm-black: #231f20
-$mtm-white: #faf8ff
-$mtm-dark: #5A23B9
+$xm-primary: #5a23b9
+$xm-secondary: #7B30FF
+$xm-gray: #CECBEF
+$xm-black: #000
+$xm-white: #fff
+$xm-dark: #3D1881
 
 // mtm roygbiv
-$mtm-red: #5A23B9
-$mtm-orange: #5A23B9
-$mtm-yellow: #5A23B9
-$mtm-green: #5A23B9
-$mtm-blue: #5A23B9
-$mtm-purple: #5A23B9
+$xm-red: #5A23B9
+$xm-orange: #5A23B9
+$xm-yellow: #5A23B9
+$xm-green: #5A23B9
+$xm-blue: #5A23B9
+$xm-purple: #5A23B9
 
 // xfinty roygbiv
 $x-red: #f60054
@@ -58,14 +65,24 @@ $x-purple: #5A23B9
     width: 100%
     height: 100%
 @mixin x-font
-    font-family: 'XfinityBrownWeb Regular Web', sans-serif
+    font-family: 'XSans', sans-serif
     font-size: 2rem
     font-weight: bold
 @mixin x-font-bold
-    font-family: 'XfinityBrownWeb Bold Web', sans-serif
+    font-family: 'XSans Extra Bold', sans-serif
     font-size: 2rem
     font-weight: bold
 
+@mixin large-title
+    @include x-font-bold
+    line-height: 1
+    letter-spacing: -4px
+    font-size: clamp(2rem, 5vw, 5rem)
+    font-weight: bold
+    margin: 10px auto
+    color: $xm-primary
+    padding-bottom: 0.5rem
+    margin-bottom: 1rem
 // animations
 .fade-enter-active
     transition: opacity 0.25s ease
@@ -80,67 +97,67 @@ $x-purple: #5A23B9
 
 @keyframes correct
     0%
-        background: $mtm-primary
-        border-color: $mtm-dark
+        background: $xm-primary
+        border-color: $xm-dark
 
     50%
         background: $x-green
-        border-color: $mtm-green
+        border-color: $xm-green
 
     100%
-        background: $mtm-primary
-        border-color: $mtm-dark
+        background: $xm-primary
+        border-color: $xm-dark
 
 @keyframes incorrect
     0%
-        background: $mtm-primary
-        border-color: $mtm-dark
+        background: $xm-primary
+        border-color: $xm-dark
 
     50%
         background: $x-red
-        border-color: $mtm-red
+        border-color: $xm-red
 
     100%
-        background: $mtm-primary
-        border-color: $mtm-dark
+        background: $xm-primary
+        border-color: $xm-dark
 
 // button
 button
     width: 100%
     max-width: 40%
     height: 70px
-    background: $mtm-white
+    background: $xm-white
     margin: 0.15rem
     padding: 0.85rem 0.25rem 0.65rem 0.25rem
-    border: 3px solid lighten($mtm-primary, 2.5%)
+    border: 3px solid lighten($xm-primary, 2.5%)
     border-radius: 8px
     @include x-font
     font-size: 1.3rem
     letter-spacing: 1px
     line-height: 1.1
-    text-transform: uppercase
-    color: $mtm-secondary
+    text-transform: capitalize
+    color: $xm-secondary
     transition: border 0.25s ease, background 0.25s ease
     appearance: none
     cursor: pointer
     &:hover
-        border: 3px solid $mtm-secondary
+        border: 3px solid $xm-secondary
         background: white
     &.primary
-        background: $mtm-primary
-        border: 3px solid $mtm-primary
+        background: $xm-primary
+        border: 3px solid $xm-primary
         color: white
         &:hover
-            border: 3px solid $mtm-primary
-            background: $mtm-dark
+            border: 3px solid $xm-primary
+            background: $xm-dark
     &.secondary
-        background: $mtm-white
-        border: 3px solid $mtm-secondary
-        color: $mtm-secondary
+        background: $xm-white
+        border: 3px solid $xm-secondary
+        color: $xm-secondary
         &:hover
-            border: 3px solid $mtm-primary
-            color: $mtm-primary
-            background: $mtm-white
+            border: 3px solid $xm-primary
+            color: $xm-primary
+            background: $xm-white
     &.correct
         animation: correct ease-in-out 0.65s 3
 
@@ -157,7 +174,7 @@ svg
     height: 100%
 
 .mute-button
-    color: $mtm-dark
+    color: $xm-dark
 
 // svg base styles
 @import svg.sass

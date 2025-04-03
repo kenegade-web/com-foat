@@ -27,7 +27,7 @@ export const animations = {
         // SETUP
         setBoard() {
             // set game piece
-            gsap.set('#device', {
+            gsap.set('.gamepiece', {
                 motionPath: {
                     path: "#motion-path",
                     align: "#motion-path",
@@ -50,8 +50,8 @@ export const animations = {
             const tl = gsap.timeline()
             tl
                 .from('g[id^="D"]', { scale: 0, opacity: 0, transformOrigin: '50%', stagger: 0.25, duration: 2, ease: "elastic.inOut" })
-                .from('#device', { x: -100, scale: 0.3, opacity: 0, transformOrigin: '50%', duration: 1.5, ease: "elastic.out" }, '>-0.65')
-                .to('#device', { scale: .85, duration: .15, ease: "back.in" })
+                .from('.gamepiece', { x: -100, scale: 0.3, opacity: 0, transformOrigin: '50%', duration: 1.5, ease: "elastic.out" }, '>-0.65')
+                .to('.gamepiece', { scale: 1, duration: .15, ease: "back.in" })
                 .to('.clpIcon', {opacity: 1})
                 .to('#board path[id$=BG][id^=C]', {
                     duration: 0.5,
@@ -65,8 +65,8 @@ export const animations = {
         endAnimate() {
             const tl = gsap.timeline()
             tl
-                .to("#device", {
-                    scale: .85,
+                .to(".gamepiece", {
+                    scale: 1,
                     duration: 1,
                     delay: 0.5,
                     ease: "power1.inOut",
@@ -74,7 +74,7 @@ export const animations = {
                         path: "#motion-path",
                         align: "#motion-path",
                         autoRotate: false,
-                        alignOrigin: [0.5, 0.85],
+                        alignOrigin: [0.5, .5],
                         start: 0.4,
                         end: 1,
                     }
@@ -88,8 +88,8 @@ export const animations = {
             console.table([this.categoryCorrect, this.category, this.categoryCorrect.includes(this.category - 1)])
             const tl = gsap.timeline()
             tl
-                .to("#device", {
-                    scale: .85,
+                .to(".gamepiece", {
+                    scale: 1,
                     duration: 1,
                     delay: 0.5,
                     ease: "power1.inOut",
@@ -97,7 +97,7 @@ export const animations = {
                         path: "#motion-path",
                         align: "#motion-path",
                         autoRotate: false,
-                        alignOrigin: [0.5, 0.85],
+                        alignOrigin: [0.5, .75],
                         start: start,
                         end: stop,
                     }

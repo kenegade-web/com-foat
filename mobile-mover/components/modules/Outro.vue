@@ -1,32 +1,25 @@
 <template lang='pug'>
 
 .outro-module.flex.flex-col.max-w-7xl.relative
-    .accents.absolute.left
-        img(src="img/swirl-dots-heart.png")
-    .accents.absolute.right
-        img(src="img/hearts-dots.png")
     header.flex.flex-col.mb-6
-        img.pt-4.mtm(src="img/mm-logo.svg")
+        img.pt-4.mtm(src="img/mc-logo.svg")
     section
         //- .video
         //-     iframe(width='100%' height='100%' src='https://www.youtube-nocookie.com/embed/kBar9b_0B0g?rel=0&modestbranding=0&showinfo=0&controls=0' frameborder='0' allowfullscreen='')
-        .copy.bg-white.rounded-2xl.shadow.py-6
-            p.title.text-4xl.mt-12(v-if='win' v-html='data.win.title')
-            p.title.text-4xl.mt-12(v-else) You Scored {{ entry.score }} out of 15
-            p(v-if='win' v-html='data.win.copy')
-            p(v-if='win' v-html='data.win.copy2')
-            p(v-if='!win' v-html='data.lose.copy')
-            p(v-if='!win' v-html='data.lose.copy2')
+        .copy
+            p.title.mt-12(v-html="data[result].title")
+            p.subhead.mt-12 You Scored {{ entry.score }} out of 15
+            p(v-html="data[result].copy")
     footer
-        button.primary(v-if='win' @click='handleView') {{data.win.button}}
-        button.primary(v-else @click='handleView') {{data.lose.button}}
-        button.primary(@click='openLeaderboard') view the leaderboard
+        //- button.primary(v-if='win' @click='handleView') {{data.win.button}}
+        //- button.primary(v-else @click='handleView') {{data.lose.button}}
+        //- button.primary(@click='openLeaderboard') view the leaderboard
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'outroData' }), ...mapState(['view', 'win', 'entry']) },
+    computed: { ...mapGetters({ data: 'outroData' }), ...mapState(['view', 'result', 'entry']) },
     methods: {
         handleView() {
             this.$store.commit('handleRestart')
@@ -44,31 +37,21 @@ export default {
     header, section, footer
         @include flex-center-fill
     flex-direction: column
-    background: transparentize($mtm-white, 0.025)
+    background: transparentize($xm-white, 0.025)
     width: 100%
     height: 100%
     max-width: 95%
     max-height: 95%
-    // border: 8px solid $mtm-primary
-    // border-left: 16px solid $mtm-primary
-    // border-right: 16px solid $mtm-primary
+    // border: 8px solid $xm-primary
+    // border-left: 16px solid $xm-primary
+    // border-right: 16px solid $xm-primary
     border-radius: 80px
     padding-bottom: 1rem
     z-index: 99
-    .accents
-        display: none
-        &.left
-            top: 10%
-            left: 8%
-        &.right
-            top: 50%
-            right: 5%
-        img
-            max-width: 200px
     header
         width: 100%
         img.mtm
-            max-width: 26%
+            max-width: 16%
             margin-top: 1rem
         p
             font-weight: 400
@@ -76,7 +59,7 @@ export default {
             letter-spacing: -2px
             line-height: 1.15
             padding-top: 1rem
-            color: $mtm-primary
+            color: $xm-primary
     section
         z-index: 10
         .video
@@ -85,7 +68,6 @@ export default {
             margin-left: 5%
         .copy
             width: 90%
-            max-width: 900px
             height: 100%
         p
             padding: 0.25rem 0.5rem
@@ -93,19 +75,24 @@ export default {
             margin: 0 10% 0.5rem 10%
             font-weight: 400
             font-size: 1.85rem
-            line-height: 1.15
+            line-height: 1.5
             &.title
-                text-transform: uppercase
-                font-size: 2.25rem
+                @include x-font-bold
+                line-height: 1
+                letter-spacing: -4px
+                font-size: 5vw
                 font-weight: bold
-                margin: 10px 20%
-                width: 60%
-                text-transform: uppercase
-                color: $mtm-primary
+                margin: 10px auto
+                width: 80%
+                color: $xm-primary
                 padding-bottom: 0.5rem
                 margin-bottom: 1rem
-                font-weight: 600
-                border-bottom: 3px solid $mtm-primary
+            &.subhead
+                @include x-font
+                font-size: 1.85rem
+                margin: auto
+                color: $xm-primary
+                padding-bottom: 0.5rem
     footer
         button
             align-self: flex-end

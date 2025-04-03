@@ -6,6 +6,12 @@
         .tally(v-show='!modal' v-html='`${correct.length} / 15`')
         +board
         +path
+        span(v-if='gamepiece === "tablet"')
+          +tablet
+        span(v-if='gamepiece === "watch"')
+          +watch
+        span(v-if='gamepiece === "phone"')
+          +phone
         +grad
 
 </template>
@@ -13,15 +19,15 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({}), ...mapState(['view', 'modal', 'correct']) },
-    methods: {
-        handleAudio(mode, id) {
-            this.$store.dispatch('audio/handleAudio', {
-                mode: mode,
-                audioId: id,
-            })
-        }
-    }
+  computed: { ...mapGetters({}), ...mapState(['view', 'modal', 'correct', 'gamepiece']) },
+  methods: {
+      handleAudio(mode, id) {
+          this.$store.dispatch('audio/handleAudio', {
+              mode: mode,
+              audioId: id,
+          })
+      }
+  }
 }
 </script>
 
@@ -31,7 +37,7 @@ export default {
     position: relative
     .game-board
         @include flex-center-fill
-        background: rgba(250, 248, 255, 0.965)
+        background: none
         width: 96%
         height: 100%
         max-height: 98%
@@ -45,16 +51,16 @@ export default {
             text-transform: uppercase
             opacity: 0.35
             padding: 0.3rem 1.5rem 0rem 1.5rem
-            background: $mtm-primary
+            background: $xm-primary
             border-radius: 20px
             position: absolute
             top: 2.5rem
             right: 3.75rem
-    .game-path, .game-icons, .game-piece
+    .game-path, .game-icons, .gamepiece, span
         position: absolute
         width: 100%
         height: 100%
-#board, #path, #grad
+#board, #path, #grad, span
     max-width: 1280px
 #grad
     width: 98%
