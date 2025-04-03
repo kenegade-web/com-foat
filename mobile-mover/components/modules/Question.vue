@@ -88,6 +88,7 @@ export default {
     border-radius: 20px
     position: absolute
     z-index: 99
+    margin-top: 2vh
     header, section, footer
         @include flex-center
     header
@@ -127,7 +128,7 @@ export default {
             margin: 3% 10% 0
             font-weight: 400
             font-size: 2rem
-            line-height: 1.15
+            line-height: 1.5
             &.response-text
               font-size: 1.75rem
               line-height: 1.5

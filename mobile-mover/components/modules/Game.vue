@@ -2,7 +2,7 @@
 .game-module
     include ../../assets/pug/index
     ModulesQuestion(v-if='modal')
-    .game-board
+    .game-board(:class="{'faded': modal}")
         .tally(v-show='!modal' v-html='`${correct.length} / 15`')
         +board
         +path
@@ -43,6 +43,11 @@ export default {
         max-height: 98%
         z-index: 1
         border-radius: 80px
+        margin-top: 2vh
+        transition: all 0.5s
+        &.faded
+            opacity: 0.25
+            transition: all 0.5s
         .tally
             @mixin x-font-bold
             color: white
@@ -62,10 +67,12 @@ export default {
         height: 100%
 #board, #path, #grad, span
     max-width: 1280px
+    scale: 1.1
 #grad
     width: 98%
     height: 98%
     z-index: -1
+    scale: 1.1
 //
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)

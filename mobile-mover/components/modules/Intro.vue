@@ -21,7 +21,7 @@
                     //- li.ml-10 Every Comcast employee wins with big new discounts on <strong>Xfinity Mobile</strong>!
             ModulesForm
         section.flex(v-else)
-            .last-step
+            .last-step.w-full
                 p.title(v-html="data.howto.title")
                 .button-wrap.flex
                   button.primary(@click='setGamepiece' data-piece="watch")
@@ -33,7 +33,7 @@
                   button.primary(@click='setGamepiece' data-piece="tablet")
                     +tabletButton
                     span Tablet
-                p.mt-8 HINT: Answering quickly is good, but answering correctly is better.
+                //- p.mt-8 HINT: Answering quickly is good, but answering correctly is better.
         footer
 
 </template>
@@ -78,7 +78,7 @@ export default {
             margin: 0 10%
             img.mtm
                 max-width: 82%
-                max-height: 50vh
+                max-height: 35vh
             p
                 font-weight: 400
                 font-size: 1.75rem
@@ -101,7 +101,8 @@ export default {
         z-index: 99
         header
             img.mtm
-                max-width: 16%
+                max-width: 26%
+                max-height: 15vh
                 margin-top: 0.75rem
         section
             padding: 0.5rem
@@ -124,9 +125,10 @@ export default {
                         height: auto
                         width: auto
                         aspect-ratio: 1/1
+                        border-radius: 20px
                         svg
                           position: relative
-                          max-height: 100px
+                          max-height: 200px
                 p
                     font-size: 1.7rem
                     font-weight: 400
