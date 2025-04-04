@@ -37,7 +37,7 @@ export default {
     header, section, footer
         @include flex-center-fill
     flex-direction: column
-    background: transparentize($xm-white, 0.025)
+    @include glowy-grad-bg
     width: 100%
     height: 100%
     max-width: 95%
@@ -45,7 +45,7 @@ export default {
     // border: 8px solid $xm-primary
     // border-left: 16px solid $xm-primary
     // border-right: 16px solid $xm-primary
-    border-radius: 80px
+    border-radius: 40px
     padding-bottom: 1rem
     z-index: 99
     header
