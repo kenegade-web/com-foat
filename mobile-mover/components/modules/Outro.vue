@@ -2,7 +2,7 @@
 
 .outro-module.flex.flex-col.max-w-7xl.relative
     header.flex.flex-col.mb-6
-        img.pt-4.mtm(src="img/mc-logo.svg")
+        img.pt-4.mtm(src="img/mc-logo.png")
     section
         //- .video
         //-     iframe(width='100%' height='100%' src='https://www.youtube-nocookie.com/embed/kBar9b_0B0g?rel=0&modestbranding=0&showinfo=0&controls=0' frameborder='0' allowfullscreen='')
@@ -12,7 +12,7 @@
             p(v-html="data[result].copy")
     footer
         //- button.primary(v-if='win' @click='handleView') {{data.win.button}}
-        //- button.primary(v-else @click='handleView') {{data.lose.button}}
+        button.primary(@click='handleView') {{data.button}}
         //- button.primary(@click='openLeaderboard') view the leaderboard
 </template>
 
