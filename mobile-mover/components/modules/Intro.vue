@@ -64,6 +64,7 @@ export default {
     header, section, footer
         @include flex-center-fill
     .intro
+        @include glowy-grad-bg
         display: flex
         flex-direction: column
         width: 100%
@@ -71,7 +72,6 @@ export default {
         // border-bottom: 5px #f6f5fa solid
         border-radius: 20px
         z-index: 99
-        @include glowy-grad-bg
         section
             padding: 0.5rem
             max-width: 80%
@@ -93,10 +93,10 @@ export default {
         postion: relative
         display: flex
         flex-direction: column
-        background: transparentize($xm-white, 0.025)
+        @include glowy-grad-bg
         width: 100%
         max-height: 98%
-        border-bottom: 5px #f6f5fa solid
+        // border-bottom: 5px #f6f5fa solid
         border-radius: 20px
         z-index: 99
         header
