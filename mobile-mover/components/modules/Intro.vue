@@ -126,11 +126,12 @@ export default {
                         width: auto
                         aspect-ratio: 1/1
                         border-radius: 20px
-                        // transition: all 0.3s ease-in-out
+                        transition: background 0.3s ease-in-out
                         svg
                           position: relative
                           max-height: 200px
                         &:hover
+                          transition: background 0.3s ease-in-out
                           background: linear-gradient(45deg, $xm-white 10%, $xm-gray 40%, $xm-gray 60%, $xm-white 98%)
                           box-shadow: 0 0 19px #5a23b9
                           // border: 7px solid #CECBEF

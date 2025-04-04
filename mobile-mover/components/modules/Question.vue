@@ -166,6 +166,12 @@ export default {
                 max-width: 80%
                 height: 100%
                 min-height: 50px
+                transition: background 0.3s ease-in-out
+                &:hover
+                  transition: background 0.3s ease-in-out
+                  background: linear-gradient(45deg, $xm-white 10%, $xm-gray 40%, $xm-gray 60%, $xm-white 98%)
+                  // box-shadow: 0 0 19px #5a23b9
+                  color: $xm-primary
         .next
             width: 80%
             align-self: flex-end
