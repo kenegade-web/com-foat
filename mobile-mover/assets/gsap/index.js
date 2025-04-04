@@ -54,12 +54,12 @@ export const animations = {
             const tl = gsap.timeline({ delay: 0.5 })
             tl
                 .from('#intro', { opacity: 0, duration: 1, ease: "power1.inOut" })
-                .from('#mtm', { y: -250, scale: 0.5, rotation: -35,  opacity: 0, duration: 1, ease: "back.inOut" }, '<')
+                .from('#mtm', { y: 250, scale: 0.5, rotation: -35,  opacity: 0, duration: 1, ease: "back.inOut" }, '<')
         },
         playButtons() {
             const tl = gsap.timeline({ delay: 0.5 })
           tl
-              .from('.howto', { opacity: 0, scale: .5, duration: 1, ease: "power1.inOut" })
+              .from('.howto', { opacity: 0, scale: .5, duration: .5, ease: "power1.inOut" })
               .from('.button-wrap button', { opacity: 0, scale: .5, y:"+60", stagger: .33,  duration: .5, ease: "back.out" })
         },
         playQuestion() {

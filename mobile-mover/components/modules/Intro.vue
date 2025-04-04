@@ -12,7 +12,7 @@
             button.primary(@click='handleView') {{data.button}}
     .howto.max-w-7xl.relative(v-else)
         header
-            img.pt-4.mtm(src="img/mc-logo.png")
+            img.pl-3.mt-4.mtm(src="img/mc-logo.png")
         section.flex
             .last-step.w-full
                 p.title(v-html="data.howto.title")
@@ -103,7 +103,6 @@ export default {
             img.mtm
                 max-width: 26%
                 max-height: 15vh
-                margin-top: 0.75rem
         section
             padding: 0.5rem
             max-width: 98%
@@ -120,21 +119,32 @@ export default {
                 &.last-step
                     .button-wrap
                       justify-content: space-evenly
+                      margin: 5vh auto
                       button
                         position: relative
                         height: auto
                         width: auto
                         aspect-ratio: 1/1
                         border-radius: 20px
+                        transition: background 0.3s ease-in-out
                         svg
                           position: relative
                           max-height: 200px
+                        &:hover
+                          @include glowy-grad-bg
+                          color: $xm-primary
                 p
                     font-size: 1.7rem
                     font-weight: 400
                     line-height: 1.1
                     &.title
-                        @include large-title
+                        // @include large-title
+                        @include x-font
+                        margin: 10px auto 0rem
+                        font-size: max(2rem,min(3vw,4rem))
+                        letter-spacing: -2px
+                        color: #303030
+                        font-weight: normal
         footer
             button
                 align-self: flex-end
