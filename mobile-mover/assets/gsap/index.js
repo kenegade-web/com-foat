@@ -59,7 +59,7 @@ export const animations = {
         playButtons() {
             const tl = gsap.timeline({ delay: 0.5 })
           tl
-              .from('#intro', { opacity: 0, duration: 1, ease: "power1.inOut" })
+              .from('#intro', { opacity: 0, scale: .5, duration: 1, ease: "power1.inOut" })
               .from('.button-wrap button', { opacity: 0, scale: .5, y:"+60", stagger: .33,  duration: .5, ease: "back.out" })
         },
         playQuestion() {
