@@ -3,6 +3,7 @@ import dummy from '@/content/dummy.yml'
 export const state = () => ({
     data,
     dummy,
+    responseHeaderData: data.responses,
     view: 'intro',
     gameLive: true,
     isYammer: false,
@@ -74,7 +75,8 @@ export const getters = {
     questionData: state => state.questionBank[state.question - 1],
     category: state => state.data.categories[state.category],
     introData: state => state.data.intro,
-    outroData: state => state.data.results
+    outroData: state => state.data.results,
+    responseHeaderData: state => state.data.responses
 }
 
 export const mutations = {

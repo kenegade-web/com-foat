@@ -4,7 +4,7 @@
         h1.text-4xl {{ data.category }}
     section
         p(v-if='!response') {{ data.text }}
-        p.result(v-if='response') {{ correct.includes(question) ? 'Correct!' : 'Not Quite' }}
+        p.result(v-if='response') {{ correct.includes(question) ? this.correctHeader : this.incorrectHeader  }}
         p.response-text(v-if='response') {{ data.response }}
     footer
         .next(v-if='response')
@@ -19,7 +19,7 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters({ data: 'questionData', category: 'category' }), ...mapState(['response', 'question', 'correct', 'freeze']),
+        ...mapGetters({ data: 'questionData', category: 'category'}), ...mapState(['response', 'question', 'correct', 'freeze', 'responseHeaderData']),
         questionCategory() { return this.data.category },
         options() { return this.data.options.slice(1) },
         categoryBG() {
@@ -42,11 +42,18 @@ export default {
                     break
             }
             return bgColor
+        },
+        correctHeader() {
+            return this.responseHeaderData.correct[Math.floor(Math.random() * this.responseHeaderData.correct.length)]
+        },
+        incorrectHeader() {
+            return this.responseHeaderData.incorrect[Math.floor(Math.random() * this.responseHeaderData.incorrect.length)]
         }
   },
     mounted() {
         // this.$store.commit('handleFreeze', { val: false, time: 0 })
         this.$store.commit('handleAnimate', 'question')
+
 
     },
     methods: {
@@ -140,12 +147,12 @@ export default {
               line-height: 1.5
             &.result
                 margin: 10px 10%
-                // text-transform: uppercase
+                @include x-font-bold
                 color: $xm-primary
+                text-style: italic
                 line-height: 1
-                font-size: 2.75rem
+                font-size: 3rem
                 padding-bottom: 1rem
-                font-weight: 600
                 border-bottom: 3px solid $xm-primary
                 // border-radius: 20px
                 width: 60%
@@ -167,6 +174,7 @@ export default {
                 height: 100%
                 min-height: 50px
                 transition: background 0.3s ease-in-out
+                text-transform: none
                 &:hover
                   transition: background 0.3s ease-in-out
                   background: linear-gradient(45deg, $xm-white 10%, $xm-gray 40%, $xm-gray 60%, $xm-white 98%)

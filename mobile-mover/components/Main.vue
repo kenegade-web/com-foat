@@ -101,7 +101,6 @@ export default {
             color: white
             font-size: 86%
             padding-top: 5px
-            text-transform: uppercase
             font-style: italic
         .logo
             width: 100%

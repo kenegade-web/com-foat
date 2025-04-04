@@ -54,7 +54,7 @@ export const animations = {
             const tl = gsap.timeline({ delay: 0.5 })
             tl
                 .from('#intro', { opacity: 0, duration: 1, ease: "power1.inOut" })
-                .from('#mtm', { y: 250, scale: 0.5, rotation: -35,  opacity: 0, duration: 1, ease: "back.inOut" }, '<')
+                .from('#mtm', { y: 20, scale: 0.5, rotation: -35,  opacity: 0, duration: 1, ease: "back.inOut" }, '<')
         },
         playButtons() {
             const tl = gsap.timeline({ delay: 0.5 })
