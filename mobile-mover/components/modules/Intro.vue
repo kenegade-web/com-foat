@@ -126,7 +126,7 @@ export default {
                         width: auto
                         aspect-ratio: 1/1
                         border-radius: 20px
-                        transition: all 0.3s ease-in-out
+                        // transition: all 0.3s ease-in-out
                         svg
                           position: relative
                           max-height: 200px
@@ -134,7 +134,7 @@ export default {
                           background: linear-gradient(45deg, $xm-white 10%, $xm-gray 40%, $xm-gray 60%, $xm-white 98%)
                           box-shadow: 0 0 19px #5a23b9
                           // border: 7px solid #CECBEF
-                          filter: drop-shadow(0 0 19px #5a23b9)
+                          // filter: drop-shadow(0 0 19px #5a23b9)
                           color: $xm-primary
                 p
                     font-size: 1.7rem
