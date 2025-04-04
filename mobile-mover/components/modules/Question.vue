@@ -85,8 +85,7 @@ export default {
 .question-module
     display: grid
     grid-template-rows: 0.5fr 2fr 1.25fr
-    // background: transparentize($xm-white, 0.035)
-    background: linear-gradient(45deg, $xm-white 10%, $xm-gray 40%, $xm-gray 60%, $xm-white 98%)
+    @include glowy-grad-bg
     width: 96%
     height: 100%
     max-height: 98%
@@ -95,9 +94,7 @@ export default {
     position: absolute
     z-index: 99
     margin-top: 2vh
-    box-shadow: 0 0 19px #5a23b9
-    border: 7px solid #CECBEF
-    filter: drop-shadow(0 0 19px #5a23b9)
+
     header, section, footer
         @include flex-center
     header

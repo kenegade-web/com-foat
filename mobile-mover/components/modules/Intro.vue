@@ -66,12 +66,12 @@ export default {
     .intro
         display: flex
         flex-direction: column
-        background: transparentize($xm-white, 0.025)
         width: 100%
         height: 100%
-        border-bottom: 5px #f6f5fa solid
+        // border-bottom: 5px #f6f5fa solid
         border-radius: 20px
         z-index: 99
+        @include glowy-grad-bg
         section
             padding: 0.5rem
             max-width: 80%

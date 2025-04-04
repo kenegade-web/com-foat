@@ -86,6 +86,14 @@ $x-purple: #5A23B9
     padding-bottom: 0.5rem
     margin-bottom: 1rem
 // animations
+
+@mixin glowy-grad-bg
+    background: linear-gradient(45deg, $xm-white 10%, $xm-gray 40%, $xm-gray 60%, $xm-white 98%)
+    box-shadow: 0 0 19px #5a23b9
+    border: 7px solid #CECBEF
+    filter: drop-shadow(0 0 19px #5a23b9)
+
+
 .fade-enter-active
     transition: opacity 0.25s ease
     transition-delay: 0.25s
