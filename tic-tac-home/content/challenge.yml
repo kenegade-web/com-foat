@@ -1,0 +1,339 @@
+categories:
+  -
+  - Mobile Plans
+  - Hotspots & Data
+  - Mobile Add-ons
+  - Competition
+  - True or False
+responses:
+  correct:
+    - Correct!
+    - Great job!
+    - That's right
+    - Awesome!
+    - You got it!
+    - You know it
+  incorrect:
+    - Incorrect.
+    - Not quite.
+    - Almost.
+    - Good try.
+    - Nice try.
+    - Not exactly.
+
+
+intro:
+  button: Get moving
+  howto:
+    title: Choose Your Gamepiece
+    copy: Select your favorite mobile device and move through 5 levels of Xfinity Mobile (XM) and Comcast Business Mobile (CBM) facts. Are you ready to move?
+questions:
+  - category: Mobile Plans
+    text: Do customers have to change their mobile plan when the new XM Premium Unlimited plan and CBM Unlimited Premium Flex plan launch?
+    options:
+      -
+      - "Yes"
+      - Only tablet lines require changes
+      - "No"
+      - Only Unlimited plans need to change
+    correct: 3
+    response: Customers are not required to upgrade their current mobile plans, but they could be missing out on more data options, Elite Upgrade, and Xfinity Call Guard.
+  - category: Mobile Plans
+    text: The new Xfinity Mobile Premium Unlimited plan and Comcast Business Mobile Unlimited Premium Flex plan offer customers _____
+    options:
+      -
+      - More data
+      - More protection
+      - Phone upgrades up to 2x a year with a guaranteed new device discount
+      - All of these
+    correct: 4
+    response: Xfinity Mobile Premium Unlimited offers more data, Xfinity Call Guard, and Elite Upgrade for only $80 for two lines. Comcast Business Mobile Unlimited Premium Flex costs $100 for two lines.
+  - category: Mobile Plans
+    text: How much does one line of the new Xfinity Mobile Premium Unlimited cost?
+    options:
+      -
+      - $30
+      - $50
+      - $70
+      - $90
+    correct: 2
+    response: Customers can get one XM Premium Unlimited line for $50 per month. Additional lines are $30 each. CBM Unlimited Premium Flex is $60 for one line and $40 for each additional line.
+  - category: Mobile Plans
+    text: As of April 15, 2025, what will be the names of the new Xfinity Mobile and Comcast Business Mobile plans?
+    options:
+      -
+      - "XM: Unlimited, Premium Unlimited<br>CBM: Intro, Unlimited Premium Flex "
+      - "XM: Mobile Unlimited<br>CBM: Intro, Unlimited Premium"
+      - "XM: Unlimited Premium<br>CBM: Intro Plus, Unlimited Premium"
+      - "XM: Unlimited Intro<br>CBM: Intro, Mobile Unlimited"
+    correct: 1
+    response: Introducing XM Premium Unlimited and CBM Unlimited Premium Flex! BTG is now only available through assisted channels for XM. Existing CBM customers can keep and add BTG lines. Earlier generations remain BAU.
+  - category: Mobile Plans
+    text: What mobile plan should a customer choose if they want the freedom to upgrade their device twice a year?
+    options:
+      -
+      - XM Unlimited or CBM Unlimited Premium Flex
+      - XM Premium Unlimited or CBM Unlimited Premium Flex
+      - By the Gig or Comcast Business Mobile Unlimited Intro
+      - None of these
+    correct: 2
+    response: XM customers can add a watch line for only $10 per month, and a tablet line for only $20 per month. Comcast Business Mobile has a Premium Tablet Plan for $40 per month.
+  - category: Hotspots & Data
+    text: With the new Xfinity Mobile Premium Unlimited and Comcast Business Mobile Unlimited Premium Flex plans, customers now have __ GB of premium data.
+    options:
+      -
+      - 50
+      - 100
+      - 200
+      - None of these
+    correct: 2
+    response: Premium Unlimited offers unlimited data and unlimited mobile hotspot data, with reduced speeds after 30GB. Data usage over 100GB will be subjected to network congestion management where speeds may be slowed.
+  - category: Hotspots & Data
+    text: How many GB of data do Xfinity Mobile Premium Unlimited and Comcast Business Mobile Unlimited Premium Flex customers have?
+    options:
+      -
+      - 30GB and 40GB
+      - 20GB and 30GB
+      - 10GB and 20GB
+      - Hotspot data is not included
+    correct: 1
+    response: XM Premium Unlimited includes 30GB of mobile hotspots at 5G speeds. Comcast Business Mobile Unlimited Premium Flex now has 40GB of mobile hotspot data.
+  - category: Hotspots & Data
+    text: What perk gives customers even faster speeds on public Xfinity Mobile WiFi hotspots and when they are connected at home?
+    options:
+      -
+      - Power WiFi
+      - Power Data
+      - WiFi Super Connect
+      - WiFi PowerBoost
+    correct: 4
+    response: WiFi PowerBoost offers all XM and CBM customers even faster speeds (up to a gigabyte) on public Xfinity Mobile WiFi hotspots even when connected at home.
+  - category: Mobile Plans
+    text: How much does one line of the new Xfinity Mobile Premium Unlimited cost?
+    options:
+      -
+      - $30 per month
+      - $35 per month
+      - $45 per month
+      - $50 per month
+    correct: 4
+    response: Customers can get one XM Premium Unlimited line for $50 per month  Additional lines are $30 each. CBM Unlimited Premium Flex is $60 for one line and $40 for each additional line.
+  - category: Hotspots & Data
+    text: Xfinity Mobile's advertised cost for two lines of Unlimited Intro is lower than ____.
+    options:
+      -
+      - Data speeds will be slowed to 1.5Mbps
+      - Data speeds will be slowed to 2Mbps
+      - Data speeds remain unchanged
+      - None of these
+    correct: 3
+    response: If an XM Premium Unlimited or CBM Unlimited Premium Flex customer exceeds their threshold for a given month, data speeds will remain unchanged, but the customer will be switched from premium data to standard (deprioritized) data.
+  - category: Hotspots & Data
+    text: Is WiFi PowerBoost included with all unlimited data plans?
+    options:
+      -
+      - "No"
+      - Only with Premium Unlimited
+      - Only with Unlimited
+      - "Yes"
+    correct: 4
+    response: Xfinity Mobile WiFi PowerBoost is a free feature that automatically connects XM and CBM customers' smartphones to WiFi speeds up to a gig at home and on the go.
+  - category: Hotspots & Data
+    text: Instead of HD video streaming, the new Xfinity Mobile Premium Unlimited and Comcast Business Mobile Unlimited Premium Flex plans now offer.
+    options:
+      -
+      - 4K video streaming
+      - 5K video streaming
+      - SD video streaming
+      - X-Men video streaming
+    correct: 1
+    response: Xfinity Mobile Premium Unlimited and Comcast Business Mobile Unlimited Premium Flex offer 4K video streaming.
+  - category: Mobile Add-ons
+    text: Why should customers enroll in Xfinity Mobile Care?
+    options:
+      -
+      - For unlimited free screen glass repairs
+      - To protect their device
+      - No fee for an early upgrade
+      - All of these
+    correct: 4
+    response: Xfinity Mobile Care provides peace of mind for your most important device, all for a low monthly fee.
+  - category: Mobile Add-ons
+    text: What is Xfinity's international travel plan called?
+    options:
+      -
+      - Travel Plan
+      - Global Travel Pass
+      - Travel Abroad
+      - International Plan
+    correct: 2
+    response: Customers can simply use the Xfinity Mobile App to add a Global Travel Pass before their next trip.
+  - category: Mobile Add-ons
+    text: Will an existing Xfinity Mobile customer be automatically eligible to get Xfinity Call Guard (XCG) and an Elite Upgrade?
+    options:
+      -
+      - "Yes"
+      - "No"
+      - Only if they have more than 2 lines
+      - Only if they have more than 3 lines
+    correct: 4
+    response: XCG and Elite Upgrade are now available with the new XM Premium Unlimited and CBM Premium Flex plans. XCG requires an app download from the Apple App Store or Google Play; An Elite Upgrade requires two bill cycles of account tenure prior to being eligible.
+  - category: Mobile Add-ons
+    text: With Global Travel Pass, what is the cost per day for unlimited calls and text in Mexico and Canada?
+    options:
+      -
+      - $0
+      - $5
+      - $8
+      - $10
+    correct: 4
+    response: Global Travel Pass is $10 per day for Xfinity Mobile Unlimited customers traveling to over 170 countries beyond Canada or Mexico.
+  - category: Mobile Add-ons
+    text: Xfinity Call Guard features ______.
+    options:
+      -
+      - Spam call protection
+      - Premium caller ID
+      - Spam and security insights
+      - All of these
+    correct: 4
+    response: Great job! The Xfinity Call Guard app is the premium solution to keeping your phone secure from pesky spam calls.
+  - category: Mobile Add-ons
+    text: What allows customers to upgrade their phone up to two times a year with a guaranteed new device discount?
+    options:
+      -
+      - Early Upgrade
+      - Trade in promotions
+      - Elite Upgrade
+      - BYOD (Bring your own device)
+    correct: 3
+    response: XM Premium Unlimited and CBM Unlimited Premium Flex customers will always be eligible for a discount toward their next phone. (Must have two full billing cycles on any XM plan before first upgrade is available; 60 day waiting period between each upgrade.)
+  - category: Competition
+    text: Xfinity offers over 20 million secure Xfinity WiFi hotspots nationwide. Which competitor offers the same?
+    options:
+      -
+      - AT&T
+      - Verizon
+      - T-Mobile
+      - None of these
+    correct: 4
+    response: Only Xfinity keeps customers connected on the go with over 20 million secure Xfinity WiFi hotspots nationwide. The competition can't offer that.
+  - category: Competition
+    text: AT&T Unlimited Extra is __ per month for one line. That's $26 more per month than one line of Xfinity Mobile Premium Unlimited.
+    options:
+      -
+      - $76
+      - $65
+      - $56
+      - $50
+    correct: 1
+    response: AT&T Unlimited extra is $76 per month for one line. Customers can save up to hundreds a year when choosing Xfinity!
+  - category: Competition
+    text: Xfinity Mobile customers can cut their bill ____.
+    options:
+      -
+      - In half
+      - By a quarter
+      - Completely
+      - By $5
+    correct: 1
+    response: Customers can cut their mobile bill in half for the first year when they get two Xfinity Mobile Premium Unlimited lines. That's over $1,000 in savings vs. the Big Three.
+  - category: Competition
+    text: Comcast Business Mobile's Unlimited Premium Flex Plan is cheaper than which competitor's comparable premium plan?
+    options:
+      -
+      - AT&T
+      - Verizon
+      - T-Mobile
+      - All of these
+    correct: 4
+    response: At $60, Comcast Business Mobile is a more cost-effective option vs. similar plans from the Big Three.
+  - category: Competition
+    text: Which competitor offers the option to bundle internet, mobile, entertainment, and home security in one plan, like Xfinity?
+    options:
+      -
+      - AT&T
+      - Verizon
+      - T-Mobile
+      - None of these
+    correct: 4
+    response: Better Together! Only Xfinity offers more savings when you sign up for multiple Xfinity services.
+  - category: True or False
+    text: Tablets can be added as a line for only $20 per month and include 15GB of premium data.
+    options:
+      -
+      - "True"
+      - "False"
+    correct: 1
+    response: Tablets can be added as a line for only $20 per month and include 15GB of premium data and HD video streaming.
+  - category: True or False
+    text: Xfinity Mobile Premium Unlimited and Comcast Business Mobile Unlimited Premium Flex customers are limited to one device upgrade per year.
+    options:
+      -
+      - "True"
+      - "False"
+    correct: 2
+    response: Customers on XM Premium Unlimited or CBM Unlimited Premium Flex can upgrade their device twice per year with Elite Upgrade.
+  - category: True or False
+    text: By the Gig Xfinity Mobile plans are now only available through assisted channels.
+    options:
+      -
+      - "True"
+      - "False"
+    correct: 1
+    response: By the Gig will no longer be available through plan builder and will now be limited to assisted channels.
+  - category: True or False
+    text: By the Gig Comcast Business Mobile plans are now only available through assisted channels.
+    options:
+      -
+      - "True"
+      - "False"
+    correct: 2
+    response: If existing Comcast Business Mobile customers currently have By the Gig lines they can continue with them, even add new lines to their plan. Customers on earlier generation plans can add/remove BTG business as usual.
+  - category: True or False
+    text: Current Comcast Business Mobile Unlimited Premium customers will also get the same data benefits of Unlimited Premium Flex.
+    options:
+      -
+      - "True"
+      - "False"
+    correct: 1
+    response: Current CBM Unlimited Premium customers will also get the same data benefits of Unlimited Premium Flex including 100GB of premium data, plus 4K video streaming, 40GB of mobile hotspots at 5G speed, and always have access to WiFi PowerBoost.
+  - category: True or False
+    text: Existing Xfinity Mobile Unlimited Plus customers will not be able to get the same data as Xfinity Mobile Premium Unlimited customers.
+    options:
+      -
+      - "True"
+      - "False"
+    correct: 2
+    response: Existing XM customers on the Unlimited Plus plan will automatically receive the same data benefits as the new Premium Unlimited plan, including 100GB of premium data, 4K video streaming and 30GB of mobile hotspots at 5G speeds.
+  - category: True or False
+    text: You cannot transfer your old number to Xfinity Mobile.
+    options:
+      -
+      - "True"
+      - "False"
+    correct: 2
+    response: You can transfer your old number to Xfinity Mobile. Xfinity accepts phone numbers from all carriers.
+  - category: True or False
+    text: Comcast Business Mobile Unlimited Intro is only $60 for two lines and has 480p video streaming.
+    options:
+      -
+      - "True"
+      - "False"
+    correct: 1
+    response: The first line of CBM Unlimited Intro is $40 per month. and includes 30GB data, unlimited mobile hotspot at 3G speeds, 480p video streaming, and Canada/Mexico included at 3G speeds. Plus, each additional line is only $20 per month!
+results:
+  button: Move again
+  perfect:
+    headline: "You Scored 15/15"
+    title: "You came. You saw.<br>You conquered."
+    copy: "Congratulations on your perfect score! With that kind of Xfinity Mobile and Comcast Business knowledge, customers are sure to get top-notch service from you."
+  high:
+    headline: "You Scored xx/15"
+    title: "Great Performance!"
+    copy: "You didn't get them all right, but you did show an impressive amount of XM and CBM knowledge. You use your Mobile Challenge resources to brush up on your facts and you could conquer the challenge."
+  low:
+    headline: "You Scored xx/15"
+    title: "You're on your way to being a Mobile Master!"
+    copy: "Good effort, but there are still a few Xfinity Mobile and Comcast Business facts that you need to better understand. You use your Mobile Challenge resources to refresh your memory and try again to conquer this quiz."
+
