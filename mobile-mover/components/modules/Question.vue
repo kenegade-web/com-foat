@@ -23,25 +23,14 @@ export default {
         questionCategory() { return this.data.category },
         options() { return this.data.options.slice(1) },
         categoryBG() {
-            let bgColor
-            switch (this.category) {
-                case 'Xfinity Mobile Plan':
-                    bgColor = '#683eff'
-                    break
-                case 'Hotspots & Data':
-                    bgColor = '#1f69ff'
-                    break
-                case 'Competition':
-                    bgColor = '#00bb5d'
-                    break
-                case 'True or False':
-                    bgColor = '#f60054'
-                    break
-                case 'XM Add-Ons':
-                    bgColor = '#ffc21c'
-                    break
+            const categoryColors = {
+                'Xfinity Mobile Plan': '#683eff',
+                'Hotspots & Data': '#1f69ff',
+                'Competition': '#00bb5d',
+                'True or False': '#f60054',
+                'XM Add-Ons': '#ffc21c'
             }
-            return bgColor
+            return categoryColors[this.category] || null
         },
         correctHeader() {
             return this.responseHeaderData.correct[Math.floor(Math.random() * this.responseHeaderData.correct.length)]

@@ -121,6 +121,8 @@ export default {
                       justify-content: space-evenly
                       margin: 5vh auto
                       button
+                        background: url(~/static/img/mobile-challenge-grad.png)
+                        background-size: cover
                         position: relative
                         height: auto
                         width: auto
