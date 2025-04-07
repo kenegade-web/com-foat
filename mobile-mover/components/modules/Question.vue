@@ -225,6 +225,8 @@ export default {
                     max-width: 88%
                     height: 65px
                     font-size: 1.5rem
+                    &:hover
+                      color: $xm-white
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .question-module
@@ -256,6 +258,8 @@ export default {
                     font-size: 1.5rem
                     padding: 0.25rem
                     padding-top: 0.45rem
+                    &:hover
+                      color: $xm-white
             .next
                 width: 100%
                 height: 90px
