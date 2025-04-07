@@ -15,7 +15,7 @@ export default {
     @include flex-center-absolute
     // background-color: #e9e6f3
     z-index: 0
-    background: url('~static/img/gradient.jpg') no-repeat center center fixed
+    background: url('~static/img/x-gradient-purple.svg') no-repeat center center fixed
     background-size: cover
     img
         position: absolute
