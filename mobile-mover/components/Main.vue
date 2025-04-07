@@ -133,12 +133,12 @@ export default {
                     margin-top: 10px
                     z-index: 1
             header
-                order: 3
+                order: 1
             section
                 order: 2
             footer
                 padding-top: 1.5rem
-                order: 1
+                order: 3
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .main-screen
@@ -153,12 +153,11 @@ export default {
         &.game
             grid-template-rows: 0.5fr 5fr 0.5fr
             header
-                order: 3
+                order: 1
             section
                 order: 2
             footer
                 padding-top: 1.5rem
-                order: 1
-
+                order: 3
 
 </style>
