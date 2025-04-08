@@ -93,7 +93,8 @@ export default {
         @include flex-center-fill
         width: 100vw
     header
-        background: url(~/static/img/mobile-challenge-grad.png) no-repeat center center fixed
+        background: url(~/static/img/mobile-challenge-grad.png) no-repeat center center
+        background-size: cover
         min-height: 55px
         z-index: 10
         h1
