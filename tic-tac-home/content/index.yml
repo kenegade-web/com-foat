@@ -6,13 +6,15 @@ categories:
   - NATIONWIDE 5G
   - "#1 IN QUALITY"
 intro:
-  button: NEXT
+  button: Next
+  subhead: Test your home solutions knowledge to beat the board.
   howto:
+    subhead: How to play
     copy:
-      - ANSWER QUESTIONS from 5 categories
-      - ANSWER 3 QUESTIONS to complete each level
-      - GET A PERFECT SCORE to unlock the Best Kept Secret in Wireless
-    button: GET MOVING!
+      first: Choose a square and answer a question. A right answer wins with an X! Get it wrong and the square is open for O.
+      second: Unblock a claimed square by answering an expert Level question. Then get a second chance to claim the square.
+      third: Round 1 tests Xfinity Smart Home Knowledge. Round 2 hits Xfinity Home Security and round 3 includes both.
+    button: Play!
 questions:
   - category: XPE Xfinity Mobile
     text: As of September 1, 2023, the new XPE Xfinity Mobile service discount is ____ off per month.

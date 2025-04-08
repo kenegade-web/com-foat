@@ -1,18 +1,10 @@
 <template lang='pug'>
 .game-module
     include ../../assets/pug/index
-    ModulesQuestion(v-if='modal')
-    .game-board(:class="{'faded': modal}")
+    //- ModulesQuestion(v-if='modal')
+    .game-board(:class="{'faded': !modal}")
         .tally(v-show='!modal' v-html='`${correct.length} / 15`')
         +board
-        +path
-        span(v-if='gamepiece === "tablet"')
-          +tablet
-        span(v-if='gamepiece === "watch"')
-          +watch
-        span(v-if='gamepiece === "phone"')
-          +phone
-        +grad
 
 </template>
 
@@ -37,10 +29,10 @@ export default {
     position: relative
     .game-board
         @include flex-center-fill
-        background: none
-        width: 96%
-        height: 100%
-        max-height: 98%
+        @include glowy-grad-bg
+        background: white
+        width: 50%
+        aspect-ratio: 1
         z-index: 1
         border-radius: 80px
         margin-top: 2vh

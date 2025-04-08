@@ -1,8 +1,7 @@
-import data from '@/content/challenge.yml'
-import dummy from '@/content/dummy.yml'
+import data from '@/content/index.yml'
 export const state = () => ({
     data,
-    dummy,
+    title: "Tic Tac Home",
     responseHeaderData: data.responses,
     view: 'intro',
     gameLive: true,

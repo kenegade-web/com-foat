@@ -2,39 +2,37 @@
 .intro-module
     include ../../assets/pug/index
     #intro.intro.max-w-7xl.relative(v-if='!howto')
-        header
-            h1.mt-4.mb-0 Xfinity Mobile and Comcast Business Mobile present
+        header &nbsp;
         section.flex-col
-            img#mtm.mtm(src="img/mc-logo.png")
-            p.mb-8(v-html="data.howto.copy")
-            //- p.text-3xl.my-3 Comcast employees can now save big with Xfinity Mobile.<br/>Plus, play this latest Xfinity Mobile game for a chance to win a great prize!
+            img.w-24(src="img/home-icon.svg")
+            h1(v-html="title")
+            p.mb-8(v-html="data.subhead")
         footer
-            button.primary(@click='handleView') {{data.button}}
+            button.secondary.sm(@click='handleView') {{data.button}}
     .howto.max-w-7xl.relative(v-else)
         header
-            img.pl-3.mt-4.mtm(src="img/mc-logo.png")
+            h2(v-html="data.howto.subhead")
         section.flex
             .last-step.w-full
-                p.title(v-html="data.howto.title")
-                .button-wrap.flex.mx-auto(class="w-10/12")
-                  button.primary(@click='setGamepiece' data-piece="watch")
-                    +watchButton
-                    span Watch
-                  button.primary(@click='setGamepiece' data-piece="phone")
-                    +phoneButton
-                    span Phone
-                  button.primary(@click='setGamepiece' data-piece="tablet")
-                    +tabletButton
-                    span Tablet
+                .instruction-wrap.flex.mx-auto(class="w-10/12")
+                  .instruction.mx-4.pb-6
+                    +instruction1
+                    p.mx-auto(v-html="data.howto.copy.first") 
+                  .instruction.mx-4.pb-6
+                    +instruction2
+                    p.mx-auto(v-html="data.howto.copy.second") 
+                  .instruction.mx-4.pb-6
+                    +instruction3
+                    p.mx-auto(v-html="data.howto.copy.third") 
                 //- p.mt-8 HINT: Answering quickly is good, but answering correctly is better.
         footer
-
+            button.secondary.sm(@click='handleView') {{data.howto.button}}
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-  computed: { ...mapGetters({ data: 'introData' }), ...mapState(['view', 'howto', 'showForm', 'gameLive', 'isYammer']) },
+  computed: { ...mapGetters({ data: 'introData' }), ...mapState(['view', 'howto', 'showForm', 'gameLive', 'title']) },
   methods: {
     handleView() {
       this.$store.commit('handleView')
@@ -64,7 +62,6 @@ export default {
     header, section, footer
         @include flex-center-fill
     .intro
-        @include glowy-grad-bg
         display: flex
         flex-direction: column
         width: 100%
@@ -76,15 +73,18 @@ export default {
             padding: 0.5rem
             max-width: 80%
             margin: 0 10%
-            img.mtm
-                max-width: 82%
-                max-height: 35vh
+            h1
+                @include large-title
+                text-transform: uppercase
+                color: $xm-white
+                -webkit-text-stroke-width: 1px
+                -webkit-text-stroke-color: $xm-gray
             p
                 font-weight: 400
                 font-size: 1.75rem
                 line-height: 1.5
                 padding-top: 1rem
-                color: $xm-primary
+                color: $xm-white
         footer
             button
                 align-self: flex-end
@@ -93,16 +93,14 @@ export default {
         postion: relative
         display: flex
         flex-direction: column
-        @include glowy-grad-bg
+        // @include glowy-grad-bg
         width: 100%
         max-height: 98%
         // border-bottom: 5px #f6f5fa solid
         border-radius: 20px
         z-index: 99
         header
-            img.mtm
-                max-width: 26%
-                max-height: 15vh
+            color: $xm-white
         section
             padding: 0.5rem
             max-width: 98%
@@ -117,26 +115,33 @@ export default {
               margin-right: 4%
             div
                 &.last-step
-                    .button-wrap
-                      justify-content: space-evenly
-                      margin: 5vh auto
-                      button
-                        position: relative
-                        height: auto
-                        width: auto
-                        aspect-ratio: 1/1
-                        border-radius: 20px
-                        transition: background 0.3s ease-in-out
-                        svg
-                          position: relative
-                          max-height: 200px
-                        &:hover
-                          transition: background 0.3s ease-in-out
-                          background: linear-gradient(45deg, $xm-white 10%, $xm-gray 40%, $xm-gray 60%, $xm-white 98%)
-                          box-shadow: 0 0 19px #5a23b9
-                          // border: 7px solid #CECBEF
-                          // filter: drop-shadow(0 0 19px #5a23b9)
-                          color: $xm-primary
+                    .instruction-wrap
+                        justify-content: space-evenly
+                        margin: 5vh auto
+                        .instruction
+                            position: relative
+                            height: auto
+                            width: auto
+                            aspect-ratio: 1/1
+                            border-radius: 7px
+                            background: #F4F2F9
+                            // background: linear-gradient(45deg, $xm-white 10%, $xm-gray 40%, $xm-gray 60%, $xm-white 98%)
+                            svg
+                                position: relative
+                                max-height: 300px
+                            p
+                                font-size: 1.3rem
+                                line-height: 1.5
+                                font-weight: 100
+                                color: $xm-black
+                                width: 90%
+                        // &:hover
+                        //   transition: background 0.3s ease-in-out
+                        //   background: linear-gradient(45deg, $xm-white 10%, $xm-gray 40%, $xm-gray 60%, $xm-white 98%)
+                        //   box-shadow: 0 0 19px #5a23b9
+                        //   // border: 7px solid #CECBEF
+                        //   // filter: drop-shadow(0 0 19px #5a23b9)
+                        //   color: $xm-primary
                 p
                     font-size: 1.7rem
                     font-weight: 400

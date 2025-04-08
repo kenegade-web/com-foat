@@ -13,7 +13,7 @@
     src: url('@/assets/fonts/XSansMd.woff') format('woff'),url('@/assets/fonts/XSansMd.woff2') format('woff2')
 @font-face
     font-family: 'XSans Extra Bold'
-    src: url('@/assets/fonts/XSansSBd.woff') format('woff'), url('@/assets/fonts/XSansSBd.woff2') format('woff2')
+    src: url('@/assets/fonts/XSans_W_XBd.woff') format('woff'), url('@/assets/fonts/XSans_W_XBd.woff2') format('woff2')
 
 
 // colors
@@ -24,7 +24,7 @@ $xm-gray: #CECBEF
 $xm-black: #000
 $xm-white: #fff
 $xm-dark: #3D1881
-
+$tth-gray: #848486
 // mtm roygbiv
 $xm-red: #5A23B9
 $xm-orange: #5A23B9
@@ -68,7 +68,6 @@ $x-purple: #5A23B9
 @mixin x-font
     font-family: 'XSans', sans-serif
     font-size: 2rem
-    font-weight: bold
 
 @mixin x-font-bold
     font-family: 'XSans Extra Bold', sans-serif
@@ -78,8 +77,8 @@ $x-purple: #5A23B9
 @mixin large-title
     @include x-font-bold
     line-height: 1
-    letter-spacing: -4px
-    font-size: clamp(2rem, 5vw, 5rem)
+    letter-spacing: -6px
+    font-size: clamp(2rem, 9vw, 7rem)
     font-weight: bold
     margin: 10px auto
     color: $xm-primary
@@ -136,36 +135,27 @@ button
     width: 100%
     max-width: 40%
     height: 70px
-    background: $xm-white
+    background: $xm-primary
     margin: 0.15rem
     padding: 0.85rem 0.25rem 0.65rem 0.25rem
-    border: 3px solid lighten($xm-primary, 2.5%)
-    border-radius: 8px
+    border-radius: 20px
     @include x-font
     font-size: 1.3rem
     letter-spacing: 1px
     line-height: 1.1
     text-transform: capitalize
     color: $xm-secondary
-    transition: border 0.25s ease, background 0.25s ease
-    appearance: none
     cursor: pointer
+    &.sm
+        height: 60px
+        max-width: 17%
     &:hover
-        border: 3px solid $xm-secondary
         background: white
-    &.primary
-        background: $xm-primary
-        border: 3px solid $xm-primary
-        color: white
-        &:hover
-            border: 3px solid $xm-primary
-            background: $xm-dark
+        color: $xm-primary
     &.secondary
-        background: $xm-white
-        border: 3px solid $xm-secondary
-        color: $xm-secondary
+        background: $xm-black
+        color: $xm-white
         &:hover
-            border: 3px solid $xm-primary
             color: $xm-primary
             background: $xm-white
     &.correct
