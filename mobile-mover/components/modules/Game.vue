@@ -2,7 +2,7 @@
 .game-module
     include ../../assets/pug/index
     ModulesQuestion(v-if='modal')
-    .game-board(:class="{'fsaded': modal}")
+    .game-board(:class="{'faded': modal}")
         .tally(v-show='!modal' v-html='`${correct.length} / 15`')
         +board
         +path
