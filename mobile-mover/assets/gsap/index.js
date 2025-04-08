@@ -140,7 +140,7 @@ export const animations = {
                     // fill: '#faf8ff',
                     ease: 'power1.inOut'
                 }, '<')
-                .to(`#D${this.category} path:not(.bg)`, {
+                .to([`#D${this.category} path:not(.bg)`,`#D${this.category} polygon:not(.bg)`, `#D${this.category} rect:not(.bg)`], {
                     duration: 1,
                     fill: 'white',
                     stroke: 'white',

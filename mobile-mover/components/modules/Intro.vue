@@ -17,18 +17,17 @@
             .last-step.w-full
                 p.title(v-html="data.howto.title")
                 .button-wrap.flex.mx-auto(class="w-10/12")
-                  button.primary(@click='setGamepiece' data-piece="watch")
-                    +watchButton
-                    span Watch
                   button.primary(@click='setGamepiece' data-piece="phone")
                     +phoneButton
                     span Phone
                   button.primary(@click='setGamepiece' data-piece="tablet")
                     +tabletButton
                     span Tablet
+                  button.primary(@click='setGamepiece' data-piece="watch")
+                    +watchButton
+                    span Watch
                 //- p.mt-8 HINT: Answering quickly is good, but answering correctly is better.
         footer
-
 </template>
 
 <script>
@@ -81,7 +80,7 @@ export default {
                 max-height: 35vh
             p
                 font-weight: 400
-                font-size: 1.75rem
+                font-size: 1.7rem
                 line-height: 1.5
                 padding-top: 1rem
                 color: $xm-primary

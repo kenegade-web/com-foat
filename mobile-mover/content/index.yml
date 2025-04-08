@@ -15,7 +15,7 @@ intro:
     button: GET MOVING!
 questions:
   - category: XPE Xfinity Mobile
-    text: As of September 1, 2023, the new XPE Xfinity Mobile service discount is ____ off per month.
+    text: 0 | As of September 1, 2023, the new XPE Xfinity Mobile service discount is ____ off per month.
     options:
       -
       - 20%
@@ -25,7 +25,7 @@ questions:
     correct: 1
     response: Employees who have Xfinity Internet as part of the Xfinity Promoter Experience can enjoy 20% off their monthly Xfinity Mobile service plans per month.
   - category: XPE Xfinity Mobile
-    text: As of September 1, 2023, employees can get $200 for each new line ported over from another carrier.
+    text: 1 | As of September 1, 2023, employees can get $200 for each new line ported over from another carrier.
     options:
       -
       - True
@@ -33,7 +33,7 @@ questions:
     correct: 1
     response: In addition to the monthly XPE Xfinity Mobile service discount, employees on XPE can also receive $200 per line, for up to 10 lines, for each new line they port over.
   - category: XPE Xfinity Mobile
-    text: What does XPE stand for?
+    text: 2 | What does XPE stand for?
     options:
       -
       - Xfinity Product Experts
@@ -43,7 +43,7 @@ questions:
     correct: 3
     response: The Xfinity Promoter Experience (formerly Courtesy Services) offers eligible employees discounts on the family of Xfinity offerings – including free digital TV and Internet service, along with special rates on a variety of other Xfinity services.
   - category: XPE Xfinity Mobile
-    text: How do Comcast Employees sign up for Xfinity Mobile?
+    text: 3 | How do Comcast Employees sign up for Xfinity Mobile?
     options:
       -
       - Xfinity Retail Stores
@@ -53,7 +53,7 @@ questions:
     correct: 4
     response: Employees can easily sign up for Xfinity Mobile through BAU channels such as Xfinitymobile.com, by calling 1-800-Xfinity, or visiting an Xfinity Store. Once signed up, the discount is automatically applied at your bill cycle date.
   - category: XPE Xfinity Mobile
-    text: When will employees see the XPE Xfinity Mobile service discount on their bill?
+    text: 4 | When will employees see the XPE Xfinity Mobile service discount on their bill?
     options:
       -
       - At the close of their billing cycle
@@ -63,7 +63,7 @@ questions:
     correct: 1
     response: The discount will be applied at the close of the bill cycle. Because of this, the discount will not appear on the account until the time the bill is generated. Auto pay runs approximately 20 days after the bill is generated.
   - category: XPE Xfinity Mobile
-    text: If an employee is an existing Xfinity Mobile customer, the discount is automatically applied.
+    text: 5 | If an employee is an existing Xfinity Mobile customer, the discount is automatically applied.
     options:
       -
       - True
@@ -71,7 +71,7 @@ questions:
     correct: 1
     response: The discount is automatically applied at the end of the bill cycle beginning September 1, 2023.
   - category: XPE Xfinity Mobile
-    text: The XPE Xfinity Mobile service discount includes monthly service plans and ______.
+    text: 6 | The XPE Xfinity Mobile service discount includes monthly service plans and ______.
     options:
       -
       - Data overages & Global Travel Pass
@@ -87,7 +87,7 @@ questions:
     correct: 4
     response: The new 20% XPE Xfinity Mobile service discount is on your monthly service plans, line fees for tablets and smart watches, data overages, Xfinity Mobile Protection Plan (XMPP), and Global Travel Pass.
   - category: XPE Xfinity Mobile
-    text: With the new XPE Xfinity Mobile service discount, employees can stack on other XM promotions marketed to our customers.
+    text: 7 | With the new XPE Xfinity Mobile service discount, employees can stack on other XM promotions marketed to our customers.
     options:
       -
       - True
@@ -95,7 +95,7 @@ questions:
     correct: 1
     response: The savings keep coming. On top of the XPE Xfinity Mobile service discount, eligible employees can take advantage of additional Xfinity Mobile promotions for which they qualify.
   - category: Xfinity Mobile Plan
-    text: What are Xfinity Mobile’s two primary data options?
+    text: 8 | What are Xfinity Mobile’s two primary data options?
     options:
       -
       - Unlimited and By the Gig
@@ -105,7 +105,7 @@ questions:
     correct: 1
     response: Xfinity Mobile gives customers the ability to create the best mobile plan to fit their needs with By the Gig options of shared mobile data or Unlimited, which include Intro, Plus, and Premium options.
   - category: Xfinity Mobile Plan
-    text: One line of Unlimited data is available for as low as ____ when you have two or more lines.
+    text: 9 | One line of Unlimited data is available for as low as ____ when you have two or more lines.
     options:
       -
       - $45/mo
@@ -115,7 +115,7 @@ questions:
     correct: 3
     response: The data you need at a price you'll love. One line of Unlimited data is available for as low as $30/mo when you have two or more lines, including By the Gig.
   - category: Xfinity Mobile Plan
-    text: Xfinity Mobile's advertised cost for two lines of Unlimited Intro is lower than ____.
+    text: 10 | Xfinity Mobile's advertised cost for two lines of Unlimited Intro is lower than ____.
     options:
       -
       - Only Verizon
@@ -125,7 +125,7 @@ questions:
     correct: 3
     response: Save hundreds a year over T-Mobile, AT&T, and Verizon with the best price for two lines of Unlimited.
   - category: Xfinity Mobile
-    text: Comcast employees can receive up to 60% off "Like New" Xfinity Mobile devices.
+    text: 11 | Comcast employees can receive up to 60% off "Like New" Xfinity Mobile devices.
     options:
       -
       - True
@@ -133,7 +133,7 @@ questions:
     correct: 1
     response: In partnership with third-party retailer Rexi, eligible Comcast employees can receive up to 60% off "Like New" Xfinity Mobile devices through the Xfinity Promoter Experience (XPE).
   - category: Xfinity Mobile
-    text: Xfinity Mobile's network includes ____ secure WiFi hotspots.
+    text: 12 | Xfinity Mobile's network includes ____ secure WiFi hotspots.
     options:
       -
       - 50
@@ -143,7 +143,7 @@ questions:
     correct: 4
     response: Xfinity Mobile customers can automatically connect to 22 million secure Xfinity WiFi hotspots nationwide to save money on data.
   - category: Xfinity Mobile
-    text: Global Travel pass costs as little as $___ per line per day.
+    text: 13 | Global Travel pass costs as little as $___ per line per day.
     options:
       -
       - $5
@@ -153,7 +153,7 @@ questions:
     correct: 1
     response: Global Travel Pass is just $5 per line per day in Mexico and Canada, and only $10 per line per day in over 170 other countries.
   - category: Xfinity Mobile
-    text: Customers who enroll in the Xfinity Mobile Protection Plan can protect their mobile device or tablet for as low as $___ per day.
+    text: 14 | Customers who enroll in the Xfinity Mobile Protection Plan can protect their mobile device or tablet for as low as $___ per day.
     options:
       -
       - $1.00

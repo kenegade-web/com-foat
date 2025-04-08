@@ -1,7 +1,7 @@
 <template lang='pug'>
 .question-module.max-w-7xl(:class='{ freeze }')
     header
-        h1.text-4xl {{ data.category }}
+        h1.text-4xl {{ category }}
     section
         p(v-if='!response') {{ data.text }}
         p.result(v-if='response') {{ correct.includes(question) ? this.correctHeader : this.incorrectHeader  }}
@@ -11,7 +11,7 @@
             button(@click='handleView').primary next
         .option(v-else v-for='option, i in options')
             button(@click='handleAnswer' :data-choice="option" :data-option='i + 1' v-html="option").primary
-        .dev {{data.options[data.correct]}}
+        .dev(v-html="data.options[data.correct]")
 
 </template>
 
@@ -20,7 +20,7 @@ import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
         ...mapGetters({ data: 'questionData', category: 'category'}), ...mapState(['response', 'question', 'correct', 'freeze', 'responseHeaderData']),
-        questionCategory() { return this.data.category },
+        questionCategory() { return this.category },
         options() { return this.data.options.slice(1) },
         categoryBG() {
             const categoryColors = {
@@ -107,7 +107,7 @@ export default {
             @include x-font-bold
             padding-top: 0.75rem
             font-size: 2.35rem
-            color: $xm-primary
+            color: $xm-secondary
         h4
             @include x-font-bold
             color: white
@@ -162,7 +162,6 @@ export default {
                 max-width: 80%
                 height: 100%
                 min-height: 50px
-                transition: background 0.3s ease-in-out
                 text-transform: none
                 &:hover
                   transition: background 0.3s ease-in-out
@@ -170,11 +169,11 @@ export default {
                   // box-shadow: 0 0 19px #5a23b9
                   color: $xm-primary
         .next
-            width: 80%
+            width: 50%
             align-self: flex-end
             padding-bottom: 20px
             button
-                height: 80px
+                height: 75px
                 max-width: 50%
         .dev
             position: absolute
