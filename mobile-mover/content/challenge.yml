@@ -29,7 +29,7 @@ intro:
 questions:
     category-1:
       - category: Mobile Data Options
-        text: 1 | Do customers have to change their mobile plan when the new XM Premium Unlimited and CBM Unlimited Premium Flex moile data options launch?
+        text: 1 | Do customers have to change their mobile plan when the new XM Premium Unlimited and CBM Unlimited Premium Flex data options launch?
         options:
           -
           - "Yes"
@@ -77,7 +77,7 @@ questions:
           - $45 per month
           - $50 per month
         correct: 4
-        response: Customers can get one XM Premium Unlimited line for $50 per month  Additional lines are $30 each. CBM Unlimited Premium Flex is $60 for one line and $40 for each additional line.
+        response: Customers can get one XM Premium Unlimited line for $50 per month. Additional lines are $30 each. CBM Unlimited Premium Flex is $60 for one line and $40 for each additional line.
     category-2:
       - category: Hotspots & Data
         text: 1 | With the new Xfinity Mobile Premium Unlimited and Comcast Business Mobile Unlimited Premium Flex data options, customers now have _____ GB of premium data.
@@ -120,7 +120,7 @@ questions:
         correct: 3
         response: If an XM Premium Unlimited or CBM Unlimited Premium Flex customer exceeds their threshold for a given month, data speeds will remain unchanged, but the customer will be switched from premium data to standard (deprioritized) data.
       - category: Hotspots & Data
-        text: 5 | Is WiFi PowerBoost included with all unlimited data plans?
+        text: 5 | Is WiFi PowerBoost included with all unlimited data options?
         options:
           -
           - "No"
@@ -189,7 +189,7 @@ questions:
           - Spam and security insights
           - All of these
         correct: 4
-        response: Great job! The Xfinity Call Guard app is the premium solution to keeping your phone secure from pesky spam calls.
+        response: The Xfinity Call Guard app is the premium solution to keeping your phone secure from pesky spam calls.
       - category: Mobile Add-ons
         text: 6 | What allows customers to upgrade their phone up to two times a year with a guaranteed new device discount?
         options:
@@ -232,7 +232,7 @@ questions:
         correct: 1
         response: Customers can cut their mobile bill in half for the first year when they get two Xfinity Mobile Premium Unlimited lines. That's over $1,000 in savings vs. the Big Three.
       - category: Competition
-        text: 4 | Comcast Business Mobile's Unlimited Premium Flex Plan is cheaper than which competitor's comparable premium plan?
+        text: 4 | Comcast Business Mobile's Unlimited Premium Flex data option is cheaper than which competitor's comparable premium plan?
         options:
           -
           - AT&T
