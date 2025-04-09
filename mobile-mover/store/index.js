@@ -158,13 +158,14 @@ export const mutations = {
     },
     setQuestions(state) {
       // state.questionBank = state.data.questions.sort(() => 0.5 - Math.random())
-        let getRandom = () => [...Array(3).keys()].map(i => i).sort(() => Math.random() - 0.5)
+        let getRandom = () => [...Array(5).keys()].map(i => i).sort(() => Math.random() - 0.5)
         let arr1 = []
         let arr2 = []
         let arr3 = []
         let arr4 = []
         let arr5 = []
-        let random = getRandom()
+      let random = getRandom().slice(0, 3)
+      console.log(random)
         random.forEach(i => arr1 = [...arr1, state.data.questions['category-1'][i]])
         random.forEach(i => arr2 = [...arr2, state.data.questions['category-2'][i]])
         random.forEach(i => arr3 = [...arr3, state.data.questions['category-3'][i]])

@@ -29,7 +29,7 @@ intro:
 questions:
     category-1:
       - category: Mobile Data Options
-        text: 1 | Do customers have to change their mobile plan when the new XM Premium Unlimited plan and CBM Unlimited Premium Flex moile data options launch?
+        text: 1 | Do customers have to change their mobile plan when the new XM Premium Unlimited and CBM Unlimited Premium Flex moile data options launch?
         options:
           -
           - "Yes"
@@ -80,7 +80,7 @@ questions:
         response: Customers can get one XM Premium Unlimited line for $50 per month  Additional lines are $30 each. CBM Unlimited Premium Flex is $60 for one line and $40 for each additional line.
     category-2:
       - category: Hotspots & Data
-        text: 1 | With the new Xfinity Mobile Premium Unlimited and Comcast Business Mobile Unlimited Premium Flex plans, customers now have _____ GB of premium data.
+        text: 1 | With the new Xfinity Mobile Premium Unlimited and Comcast Business Mobile Unlimited Premium Flex data options, customers now have _____ GB of premium data.
         options:
           -
           - 50
@@ -275,7 +275,7 @@ questions:
           - "True"
           - "False"
         correct: 1
-        response: By the Gig Xfinity Mobile data options are now only available through plan builder and will now be limited to assisted channels.
+        response: By the Gig will no longer be available through plan builder and will now be limited to assisted channels.
       - category: True or False
         text: 4 | By the Gig Comcast Business Mobile data options are now only available through assisted channels.
         options:
@@ -336,6 +336,6 @@ results:
     copy: "You didn't get them all right, but you did show an impressive amount of XM and CBM knowledge. You use your Mobile Challenge resources to brush up on your facts and you could conquer the challenge."
   low:
     headline: "You Scored xx/15"
-    title: "You're on your way to being a Mobile Master!"
+    title: "Become a Mobile Master with more knowledge."
     copy: "Good effort, but there are still a few Xfinity Mobile and Comcast Business facts that you need to better understand. You use your Mobile Challenge resources to refresh your memory and try again to conquer this quiz."
 

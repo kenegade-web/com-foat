@@ -211,7 +211,7 @@ export default {
                     padding-left: 15px
                 button
                     max-width: 88%
-                    height: 65px
+                    height: 85px
                     font-size: 1.5rem
                     &:hover
                       color: $xm-white
