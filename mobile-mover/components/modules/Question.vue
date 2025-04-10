@@ -1,7 +1,7 @@
 <template lang='pug'>
 .question-module.max-w-7xl(:class='{ freeze }')
     header
-        h1.text-4xl {{ category }}
+        h1.mt-4.mb-0 {{ category }}
     section
         p(v-if='!response') {{ data.text }}
         p.result(v-if='response') {{ correct.includes(question) ? this.correctHeader : this.incorrectHeader  }}
@@ -110,10 +110,10 @@ export default {
             padding-top: 1rem
             color: $xm-primary
         h1
-            @include x-font-bold
+            @include x-font
             padding-top: 0.75rem
-            font-size: 2.35rem
-            color: $xm-secondary
+            font-size: 2rem
+            color: $xm-black
         h4
             @include x-font-bold
             color: white
