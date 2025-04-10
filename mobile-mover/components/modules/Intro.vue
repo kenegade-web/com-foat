@@ -6,17 +6,17 @@
             h1.mt-4.mb-0 Xfinity Mobile and Comcast Business Mobile present
         section.flex-col
             img#mtm.mtm(src="img/mc-logo.png")
-            p.mb-8(v-html="data.howto.copy")
+            p.mb-8(v-html="data.selection.copy")
             //- p.text-3xl.my-3 Comcast employees can now save big with Xfinity Mobile.<br/>Plus, play this latest Xfinity Mobile game for a chance to win a great prize!
         footer
             button.primary(@click='handleView') {{data.button}}
-    .howto.max-w-7xl.relative(v-else)
+    .selection.max-w-7xl.relative(v-else)
         header
             img.pl-3.mt-4.mtm(src="img/mc-logo.png")
         section.flex
             .last-step.w-full
-                p.title(v-html="data.howto.title")
-                .button-wrap.flex.mx-auto(class="w-10/12")
+                p.title(v-html="data.selection.title")
+                .button-wrap.flex.mx-auto(class="w-11/12 md:w-10/12 md:mt-10")
                   button.primary(@click='setGamepiece' data-piece="phone")
                     +phoneButton
                     span Phone
@@ -47,7 +47,7 @@ export default {
   },
   watch: {
     howto(){
-      if (this.howto) {
+      if (this.selection) {
         this.$store.commit('handleAnimate', 'buttons')
       }
     }
@@ -88,7 +88,7 @@ export default {
             button
                 align-self: flex-end
                 margin-bottom: 1.5rem
-    .howto
+    .selection
         postion: relative
         display: flex
         flex-direction: column
@@ -118,16 +118,16 @@ export default {
                 &.last-step
                     .button-wrap
                       justify-content: space-evenly
-                      margin: 5vh auto
+
                       button
                         background: url(~/static/img/mobile-challenge-grad.png)
                         background-size: cover
                         position: relative
                         height: auto
                         width: auto
-                        aspect-ratio: 1/1
-                        border-radius: 20px
+                        border-radius: 15px
                         transition: background 0.3s ease-in-out
+                        min-height: 190px
                         svg
                           position: relative
                           max-height: 200px
@@ -138,6 +138,8 @@ export default {
                           // border: 7px solid #CECBEF
                           // filter: drop-shadow(0 0 19px #5a23b9)
                           color: $xm-primary
+                        span
+                          display: block
                 p
                     font-size: 1.7rem
                     font-weight: 400
@@ -179,15 +181,10 @@ export default {
                     font-size: 2rem
             .accents
                 z-index: 1
-        .howto
+        .selection
             header
                 img.mtm
                     max-width: 36%
-                .accents
-                    z-index: 1
-                    &.left
-                        top: 3%
-                        left: 3%
             section
                 padding: 0
                 max-width: 94%
@@ -238,7 +235,7 @@ export default {
                     font-size: 2rem
             .accents
                 z-index: 1
-        .howto
+        .selection
             width: 100%
             height: 100%
             max-width: 95%
@@ -272,6 +269,9 @@ export default {
                     padding: 0.5rem 0.25rem 1.5rem 0.25rem
                     &.last-step
                         margin-left: 1.5rem
+                        svg
+                          margin-bottom: -15px
+                          margin-top: -15px
                     p
                         font-size: 1.7rem
                         font-weight: 400

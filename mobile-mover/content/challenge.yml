@@ -23,7 +23,7 @@ responses:
 
 intro:
   button: Get moving
-  howto:
+  selection:
     title: Choose Your Gamepiece
     copy: Select your favorite mobile device and advance through 5 levels of Xfinity Mobile (XM) and Comcast Business Mobile (CBM) facts. Are you ready to move?
 questions:
@@ -318,6 +318,14 @@ questions:
         response: You can transfer your old number to Xfinity Mobile. Xfinity accepts phone numbers from all carriers.
       - category: True or False
         text: 9 | Comcast Business Mobile Unlimited Intro is only $60 for two lines and has 480p video streaming.
+        options:
+          -
+          - "True"
+          - "False"
+        correct: 1
+        response: The first line of CBM Unlimited Intro is $40 per month and includes 30GB data, unlimited mobile hotspot at 3G speeds, 480p video streaming, and Canada/Mexico included at 3G speeds. Plus, each additional line is only $20 per month!
+      - category: True or False
+        text: 10 | Comcast Business Mobile Unlimited Intro is only $60 for two lines and has 480p video streaming.
         options:
           -
           - "True"
