@@ -62,13 +62,15 @@ export const animations = {
               .from('.howto', { opacity: 0, scale: .5, duration: .5, ease: "power1.inOut" })
               .from('.button-wrap button', { opacity: 0, scale: .5, y:"+60", stagger: .33,  duration: .5, ease: "back.out" })
         },
-        playQuestion() {
+      playQuestion() {
+        setTimeout(() => { this.$store.dispatch("audio/handleAudio", { mode: "play", audioId: "fly_in" }) }, 500)
             const tl = gsap.timeline({ delay: 0.5 })
             tl
               .from('.question-module', { opacity: 0, scale: .3, rotation: -10, duration: .5, ease: "power1.inOut" })
               .add(() => this.textReveal(), '<')
         },
-        playBoard() {
+      playBoard() {
+            setTimeout(() => { this.$store.dispatch("audio/handleAudio", { mode: "play", audioId: "pop_sound" }) }, 1000)
             const tl = gsap.timeline()
             tl
                 .from('g[id^="D"]', { scale: 0, opacity: 0, transformOrigin: '50%', stagger: 0.25, duration: 2, ease: "elastic.inOut" })
@@ -166,11 +168,12 @@ export const animations = {
                 }, '<')
                 .add(() => this.$store.commit('handleView'), '> +0.5')
         },
-        updateSpace() {
-            let active = this.correct.includes(this.question) ? `#MT${this.question}` : `#MF${this.question}`
-            let remove = this.correct.includes(this.question) ? `#MF${this.question}` : `#MT${this.question}`
-                console.log(active)
-                console.log(remove)
+      updateSpace() {
+            let isCorrect = this.correct.includes(this.question)
+            let active = isCorrect  ? `#MT${this.question}` : `#MF${this.question}`
+            let remove = isCorrect  ? `#MF${this.question}` : `#MT${this.question}`
+            // isCorrect ? setTimeout(() => { this.$store.dispatch("audio/handleAudio", { mode: "play", audioId: "square_right" }) }, 2000) :
+            //       setTimeout(() => { this.$store.dispatch("audio/handleAudio", { mode: "play", audioId: "square_wrong" }) }, 2000)
             const tl = gsap.timeline()
             tl
                 .to(active, {

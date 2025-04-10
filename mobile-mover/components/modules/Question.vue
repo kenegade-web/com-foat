@@ -49,10 +49,16 @@ export default {
         handleAnswer(event) {
 
           +event.target.dataset.option === this.data.correct
-          ? (this.$store.commit('handleAnswer', true),
-          event.currentTarget.classList.add('correct'))
-          : (this.$store.commit('handleAnswer', false),
-          event.currentTarget.classList.add('incorrect'))
+            ? (
+                this.$store.commit('handleAnswer', true),
+                event.currentTarget.classList.add('correct'),
+                this.$store.dispatch("audio/handleAudio", { mode: "play", audioId: "correct" })
+              )
+            : (
+                this.$store.commit('handleAnswer', false),
+                event.currentTarget.classList.add('incorrect'),
+                this.$store.dispatch("audio/handleAudio", { mode: "play", audioId: "incorrect" })
+              )
           this.$store.commit('handleFreeze', { val: true, time: 2500 })
           this.$store.commit('handleTimer')
           setTimeout(() => this.$store.commit('handleResponse', true), 2000)

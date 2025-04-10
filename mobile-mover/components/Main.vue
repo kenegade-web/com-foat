@@ -12,7 +12,7 @@
     //- footer
         //- ModulesTimer(v-if='view === "game"')
     ModulesBackground
-    //- ModulesAudio
+    ModulesAudio
 </template>
 
 <script>

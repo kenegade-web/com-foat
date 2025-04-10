@@ -42,11 +42,11 @@ export const state = () => ({
     },
     gaStart: {
         event: "GameStart",
-        gameId: "Mobile Challenge"
+        gameId: "Mobile Challenger"
     },
     gaResult: {
         event: "GameEnd",
-        gameId: "Mobile Challenge",
+        gameId: "Mobile Challenger",
         numCorrect: "",
         winLose: 0
     },
@@ -86,7 +86,7 @@ export const mutations = {
     handleGameLive(state, payload) {
       state.gameLive = payload
     },
-  setGamepiece(state, payload) {
+    setGamepiece(state, payload) {
       state.gamepiece = payload
       this.commit('handleView')
     },
@@ -96,7 +96,8 @@ export const mutations = {
             case 'intro':
                 state.howto ?
                     (state.view = 'game', this.commit('GA_STARTENDDATAPUSH', 'start')) :
-                    state.howto = true
+                  (state.howto = true,
+                  this.dispatch("audio/handleAudio", { mode: "play", audioId: "music" }))
                 break
             case 'game':
                 state.modal = !state.modal
@@ -105,8 +106,12 @@ export const mutations = {
         }
     },
     handleEnd(state) {
-        state.view = 'outro'
-        this.dispatch('postScore', state.entry)
+      state.view = 'outro'
+      console.log(`${state.result}_end_music`)
+      this.dispatch('audio/handleAudio', { mode: 'stop', audioId: 'music' })
+      setTimeout(() => {
+        this.dispatch('audio/handleAudio', { mode: 'play', audioId: `${state.result}_end_music` })
+      },500)
     },
 
     handleRestart(state) {
@@ -158,19 +163,24 @@ export const mutations = {
     },
     setQuestions(state) {
       // state.questionBank = state.data.questions.sort(() => 0.5 - Math.random())
-        let getRandom = () => [...Array(5).keys()].map(i => i).sort(() => Math.random() - 0.5)
+      let category1 = state.data.questions['category-1'].map(i => i).sort(() => Math.random() - 0.5)
+      let category2 = state.data.questions['category-2'].map(i => i).sort(() => Math.random() - 0.5)
+      let category3 = state.data.questions['category-3'].map(i => i).sort(() => Math.random() - 0.5)
+      let category4 = state.data.questions['category-4'].map(i => i).sort(() => Math.random() - 0.5)
+      let category5 = state.data.questions['category-5'].map(i => i).sort(() => Math.random() - 0.5)
+      console.table(category1[0].text)
+        let getRandom = () => [...Array(3).keys()].map(i => i).sort(() => Math.random() - 0.5)
         let arr1 = []
         let arr2 = []
         let arr3 = []
         let arr4 = []
         let arr5 = []
-      let random = getRandom().slice(0, 3)
-      console.log(random)
-        random.forEach(i => arr1 = [...arr1, state.data.questions['category-1'][i]])
-        random.forEach(i => arr2 = [...arr2, state.data.questions['category-2'][i]])
-        random.forEach(i => arr3 = [...arr3, state.data.questions['category-3'][i]])
-        random.forEach(i => arr4= [...arr4, state.data.questions['category-4'][i]])
-        random.forEach(i => arr5 = [...arr5, state.data.questions['category-5'][i]])
+        let random = getRandom().slice(0, 3)
+        random.forEach(i => arr1 = [...arr1, category1[i]])
+        random.forEach(i => arr2 = [...arr2, category2[i]])
+        random.forEach(i => arr3 = [...arr3, category3[i]])
+        random.forEach(i => arr4= [...arr4, category4[i]])
+        random.forEach(i => arr5 = [...arr5, category5[i]])
         state.questionBank = [...arr1, ...arr2, ...arr3, ...arr4, ...arr5]
     },
     handleAnswer(state, val) {
@@ -201,7 +211,7 @@ export const mutations = {
 
     },
     handleProgress(state) {
-        if (state.question === 3 || state.question === 6 || state.question === 9 || state.question === 12) { state.category++ }
+        if (state.question%3 == 0) { state.category++ }
         state.question++
             state.response = false
         state.animate = 'move'

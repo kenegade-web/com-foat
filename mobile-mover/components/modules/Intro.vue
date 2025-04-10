@@ -39,6 +39,7 @@ export default {
       this.$store.commit('handleView')
     },
     setGamepiece(event) {
+      this.$store.dispatch("audio/handleAudio", { mode: "play", audioId: "button_click" })
       this.$store.commit('setGamepiece', event.currentTarget.dataset.piece)
     },
     handlePreview(event) {
