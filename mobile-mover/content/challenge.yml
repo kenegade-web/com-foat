@@ -332,6 +332,14 @@ questions:
           - "False"
         correct: 1
         response: The first line of CBM Unlimited Intro is $40 per month and includes 30GB data, unlimited mobile hotspot at 3G speeds, 480p video streaming, and Canada/Mexico included at 3G speeds. Plus, each additional line is only $20 per month!
+      - category: True or False
+        text: WiFi PowerBoost offers all XM customers even faster speeds (up to a gigabyte) on public Xfinity Mobile WiFi hotspots even when connected at home.
+        options:
+          -
+          - "True"
+          - "False"
+        correct: 1
+        response: WiFi PowerBoost does offer all XM customers faster speeds, up to a gigabyte, on public Xfinity Mobile WiFi hotspots even when connected at home.
 results:
   button: Start again
   perfect:
