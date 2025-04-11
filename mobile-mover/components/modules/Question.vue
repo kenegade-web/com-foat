@@ -11,7 +11,7 @@
             button(@click='handleView').primary next
         .option(v-else v-for='option, i in options')
             button(@click='handleAnswer' :data-choice="option" :data-option='i + 1' v-html="option").primary
-        .dev(v-html="data.options[data.correct]")
+        //.dev(v-html="data.options[data.correct]")
 
 </template>
 
