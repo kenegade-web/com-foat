@@ -1,6 +1,7 @@
 <template lang='pug'>
 .main-screen(:class='view')
     header
+        ModulesAudio
         h1(v-if='view === "game"') Mobile Challenger
         //- .logo(v-if="view !== 'intro' && view !== 'outro'")
         //-     svg
@@ -12,7 +13,6 @@
     //- footer
         //- ModulesTimer(v-if='view === "game"')
     ModulesBackground
-    ModulesAudio
 </template>
 
 <script>
