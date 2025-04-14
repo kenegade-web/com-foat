@@ -167,8 +167,9 @@ export default {
             button
                 max-width: 80%
                 height: 100%
-                min-height: 50px
+                min-height: 85px
                 text-transform: none
+                padding: 0 .25rem
                 &:hover
                   transition: background 0.3s ease-in-out
                   background: linear-gradient(45deg, $xm-white 10%, $xm-gray 40%, $xm-gray 60%, $xm-white 98%)
