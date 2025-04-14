@@ -1,7 +1,7 @@
 export const state = () => ({
     audioOn: true,
     audioTracks: [
-        { "name": "music", "fileName": "music.mp3", "id": 1, "loop": true },
+        { "name": "dummy", "fileName": "question_fail.mp3", "id": 1, "loop": false },
         { "name": "pop_sound", "fileName": "pops_sound.mp3", "id": 2, "loop": false },
         { "name": "button_click", "fileName": "button_click.mp3", "id": 3, "loop": false },
         { "name": "incorrect", "fileName": "question_fail.mp3", "id": 4, "loop": false },
@@ -13,6 +13,7 @@ export const state = () => ({
         { "name": "perfect_end_music", "fileName": "perfect_end_music.mp3", "id": 12, "loop": false },
         { "name": "high_end_music", "fileName": "high_end_music.mp3", "id": 13, "loop": false },
         { "name": "low_end_music", "fileName": "low_end_music.mp3", "id": 14, "loop": false },
+        { "name": "music", "fileName": "music.mp3", "id": 15, "loop": true },
     ],
     audioId: '',
     audioMode: '',
