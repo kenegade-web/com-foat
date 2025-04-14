@@ -161,7 +161,7 @@ questions:
         correct: 2
         response: Customers can simply use the Xfinity Mobile App to add a Global Travel Pass before their next trip.
       - category: Mobile Add-ons
-        text: Will an existing Xfinity Mobile customer be automatically eligible to get Xfinity Call Guard (XCG) and an Elite Upgrade?
+        text: Will an existing Xfinity Mobile customer be automatically eligible to get Xfinity Call Guard (XCG) and Elite Upgrade?
         options:
           -
           - "No"
