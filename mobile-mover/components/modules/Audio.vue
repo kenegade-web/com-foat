@@ -67,15 +67,14 @@ export default {
       this.audioOn ? (this.$refs[this.audioId][0].volume = this.volume) : null;
     },
     muteAudio() {
-      this.$refs['music'][0].volume = 0;
       Object.keys(this.$refs).forEach((el) => {
-        this.$refs[el][0].volume = 0;
+        this.$refs[el][0].muted = true;
       });
     },
     unmuteAudio() {
       Object.keys(this.$refs).forEach((el) => {
         console.log(el);
-        this.$refs[el][0].volume = 1;
+        this.$refs[el][0].muted = false;
       });
     },
   },

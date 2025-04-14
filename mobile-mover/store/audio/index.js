@@ -13,7 +13,7 @@ export const state = () => ({
         { "name": "perfect_end_music", "fileName": "perfect_end_music.mp3", "id": 12, "loop": false },
         { "name": "high_end_music", "fileName": "high_end_music.mp3", "id": 13, "loop": false },
         { "name": "low_end_music", "fileName": "low_end_music.mp3", "id": 14, "loop": false },
-        { "name": "music", "fileName": "music.mp3", "id": 15, "loop": false },
+        { "name": "music", "fileName": "music.mp3", "id": 15, "loop": true },
     ],
     audioId: '',
     audioMode: '',
