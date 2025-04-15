@@ -171,7 +171,7 @@ questions:
         correct: 1
         response: No, existing Xfinity Mobile customers won't automatically get the XCG and Elite Upgrade features. They can add these features by changing their plan via the Xfinity app, in-store, or by calling Xfinity. An Elite Upgrade requires two bill cycles of account tenure prior to being eligible.
       - category: Mobile Add-ons
-        text: With Global Travel Pass, what is the cost per day for unlimited calls and text in Mexico and Canada?
+        text: What is the cost per day for unlimited calls and texts in 170 countries?
         options:
           -
           - $0

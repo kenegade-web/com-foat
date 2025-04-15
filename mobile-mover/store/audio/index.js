@@ -1,7 +1,6 @@
 export const state = () => ({
     audioOn: true,
     audioTracks: [
-        { "name": "dummy", "fileName": "question_fail.mp3", "id": 1, "loop": false },
         { "name": "pop_sound", "fileName": "pops_sound.mp3", "id": 2, "loop": false },
         { "name": "button_click", "fileName": "button_click.mp3", "id": 3, "loop": false },
         { "name": "incorrect", "fileName": "question_fail.mp3", "id": 4, "loop": false },
