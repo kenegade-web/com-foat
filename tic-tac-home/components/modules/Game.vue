@@ -1,9 +1,15 @@
 <template lang='pug'>
 .game-module
     include ../../assets/pug/index
-    //- ModulesQuestion(v-if='modal')
-    .game-board(:class="{'faded': !modal}")
-        .tally(v-show='!modal' v-html='`${correct.length} / 15`')
+    ModulesQuestion(v-if='modal')
+    ModulesStatus-modal(v-if='showStatus')
+    .tally
+        .round(v-html="'Round: '+ parseInt(+round+1)")
+            | Round {{ round }} 
+        +house
+        +house
+        +house
+    .game-board
         +board
 
 </template>
@@ -11,60 +17,85 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-  computed: { ...mapGetters({}), ...mapState(['view', 'modal', 'correct', 'gamepiece']) },
-  methods: {
-      handleAudio(mode, id) {
-          this.$store.dispatch('audio/handleAudio', {
-              mode: mode,
-              audioId: id,
-          })
-      }
-  }
+    computed: { ...mapGetters({}), ...mapState(['view', 'modal', 'correct', 'gamepiece', 'round', 'showStatus']) },
+    mounted() {
+        // Add event listeners to all board squares
+        const squares = document.querySelectorAll('.hitspot');
+        squares.forEach(square => {
+            square.addEventListener('click', (e) => {
+                if (!this.$store.state.freeze) {
+                    const squareGroup = e.currentTarget.closest('g[id]');
+                    this.$store.commit('handleSelection', squareGroup);
+                    this.handleAudio('play', 'click');
+                }
+            });
+        });
+        this.$store.commit('toggleStatus', { val: true, time: 4000 });
+    },
+    methods: {
+        handleAudio(mode, id) {
+            this.$store.dispatch('audio/handleAudio', {
+                mode: mode,
+                audioId: id,
+            })
+        },
+        
+    }
 }
 </script>
 
 <style lang='sass' scoped>
 .game-module
     @include flex-center-fill
+    flex-direction: column
     position: relative
+    .tally
+        display: grid
+        grid-template-columns: 1fr .25fr .25fr .25fr
+        @include glowy-grad-bg
+        max-height: 8vh
+        filter: none
+        box-shadow: none
+        border-bottom: 0.5rem solid $xm-white
+        border-radius: 20px
+        border-bottom-left-radius: 0
+        border-bottom-right-radius: 0
+        margin-bottom: -7px
+        width: clamp(100px, 20%, 300px)
+        background: $xm-white
+        padding: 0.3rem .5rem 0rem .5rem
+        z-index: 100
+        .round
+            @include x-font-bold
+            color: $xm-primary
+            font-size: 1.5rem
     .game-board
         @include flex-center-fill
         @include glowy-grad-bg
         background: white
-        width: 50%
+        width: calc(100vw - 2rem)
+        max-width: 800px
+        max-height: 80vh
         aspect-ratio: 1
         z-index: 1
         border-radius: 80px
-        margin-top: 2vh
         transition: all 0.5s
         &.faded
             opacity: 0.25
             transition: all 0.5s
-        .tally
-            @mixin x-font-bold
-            color: white
-            font-size: 1.35rem
-            line-height: 2.5rem
-            text-transform: uppercase
-            opacity: 0.35
-            padding: 0.3rem 1.5rem 0rem 1.5rem
-            background: $xm-primary
-            border-radius: 20px
-            position: absolute
-            top: 2.5rem
-            right: 3.75rem
+            
     .game-path, .game-icons, .gamepiece, span
         position: absolute
         width: 100%
         height: 100%
-#board, #path, #grad, span
-    max-width: 1280px
-    scale: 1.1
-#grad
-    width: 98%
-    height: 98%
-    z-index: -1
-    scale: 1.1
+// #board, #path, #grad, span
+//     max-width: 1280px
+//     scale: 1.1
+// #grad
+//     width: 98%
+//     height: 98%
+//     z-index: -1
+//     scale: 1.1
 //
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)

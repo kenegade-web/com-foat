@@ -135,7 +135,7 @@ button
     width: 100%
     max-width: 40%
     height: 70px
-    background: $xm-primary
+    background: $xm-black
     margin: 0.15rem
     padding: 0.85rem 0.25rem 0.65rem 0.25rem
     border-radius: 20px
@@ -144,7 +144,7 @@ button
     letter-spacing: 1px
     line-height: 1.1
     text-transform: capitalize
-    color: $xm-secondary
+    color: $xm-white
     cursor: pointer
     &.sm
         height: 60px
@@ -163,7 +163,7 @@ button
 
     &.incorrect
         animation: incorrect ease-in-out 0.65s 3
-
+    
 // helpers
 .freeze
     pointer-events: none
@@ -177,4 +177,133 @@ svg
     color: $xm-dark
 
 // svg base styles
-@import svg.sass
+.gamepiece
+    filter: drop-shadow(0px -1px 5px $xm-primary)
+
+.lines
+    filter: drop-shadow(0px 0px 5px $xm-gray)
+    stroke: $xm-secondary
+#board
+    g#A1
+        g
+            // transform-origin: top left !important
+    g#A2
+        g
+            // transform-origin: top center !important
+    g#A3
+        g
+            // transform-origin: top right !important
+    g#B1
+        g
+            // transform-origin: center left !important
+    g#B2
+        g
+            // transform-origin: center !important
+    g#B3
+        g
+            // transform-origin: center right !important
+    g#C1
+        g
+            // transform-origin: bottom left !important
+    g#C2
+        g
+            // transform-origin: bottom center !important
+    g#C3
+        g
+            // transform-origin: bottom right !important
+
+.XSquare
+    z-index: 50
+    display: none
+    cursor: pointer
+    transform-origin: center
+    transform: translateX(-5px)
+    path
+        fill: $xm-primary
+        stroke: $xm-primary
+        filter: drop-shadow(0px 0px 5px $xm-spotlight)
+    &:hover
+        path
+            fill: $xm-white
+            stroke: $tth-gray
+            filter: drop-shadow(0px 0px 5px $xm-primary)
+.OSquare
+    z-index: 50 
+    display: none
+    cursor: pointer
+    transform-origin: center
+    path.hitspot
+        fill: none
+    path
+        fill: $tth-gray
+        stroke: $tth-gray
+    &:hover
+        path.hitspot
+            opacity: 0
+        path
+            fill: $xm-white
+            stroke: $tth-gray
+            filter: drop-shadow(0px 0px 5px $xm-primary)
+.open
+    z-index: 10
+    display: block
+    cursor: pointer
+    path.hitspot
+        fill: none
+    path
+        fill: lighten($xm-gray, 8%)
+        stroke: lighten($xm-gray, 8%)
+    &:hover
+        path.hitspot
+            opacity: 0
+        path
+            fill: $xm-primary
+            stroke: $xm-primary
+            filter: drop-shadow(0px 0px 5px $xm-spotlight)
+
+#instruction1,
+#instruction2,
+#instruction3
+    fill: $xm-primary
+    &.outline
+        fill: white
+    .st1
+        fill: $xm-dark
+    .st2,
+    #hand
+        fill: $xm-white
+    .st3
+        fill: #b7b4d6
+    .st4
+        fill: #5a23b9
+#instruction2
+    .st2
+        fill: #b7b4d6
+    .st3
+        fill: #848486
+#instruction3
+    #Layer_2
+        .light
+            fill: #b7b4d6
+            opacity: .25
+    #text,
+    #text_2,
+    #text_3
+        fill: $xm-primary
+
+.house
+    fill: lighten($xm-spotlight, 20%)
+    .eval
+        display: none
+    &.won
+        fill: none
+        .eval#check
+            display: block
+    &.lost
+        fill: none
+        .eval#xmark
+            display: block
+    &.draw
+        fill: none
+        .eval#draw
+            display: block

@@ -1,12 +1,9 @@
 categories:
-  -
-  - 20% OFF XM
-  - $200 OFF EACH LINE
-  - AS LOW AS $15/MO
-  - NATIONWIDE 5G
-  - "#1 IN QUALITY"
+  - Xfinity Smart Home
+  - Xfinity Home Security
+  - Home Solutions
 intro:
-  button: Next
+  button: Make your mark
   subhead: Test your home solutions knowledge to beat the board.
   howto:
     subhead: How to play
@@ -14,165 +11,440 @@ intro:
       first: Choose a square and answer a question. A right answer wins with an X! Get it wrong and the square is open for O.
       second: Unblock a claimed square by answering an expert Level question. Then get a second chance to claim the square.
       third: Round 1 tests Xfinity Smart Home Knowledge. Round 2 hits Xfinity Home Security and round 3 includes both.
-    button: Play!
+    button: Play
+responses:
+  correct:
+    - Correct!
+    - Great job!
+    - That's right.
+    - Awesome!
+    - You got it!
+    - You know it.
+  incorrect:
+    - Incorrect.
+    - Not quite.
+    - Almost.
+    - Good try.
+    - Nice try.
+    - Not exactly.
+turns:
+  first:
+      title: "Win the Square!"
+      copy: "It's your turn!</br>Choose any square to answer a question."
+  second:
+      title: "Win the Square!"
+      copy: "You're up!</br>Choose any square to answer a question or unblock an \"O\" square."
+attack:
+    title: "Unblock the Square!"
+    copy: "The computer has blocked that square. Answer this advanced question to unblock it."
+roundResults:
+  - win: 
+      title: "That's a big W!"
+      copy: "You really know your way around Xfinity Smart Home. Now let’s see how you do with Xfinity Home Security."
+    lose: 
+      title: "That's an L."
+      copy: You’ll get another chance to showcase your Xfinity Smart Home knowledge in the last round. For now, let’s test your Xfinity Home Security knowledge in the next game!
+    draw: 
+      title: "It's a draw! "
+      copy: You’ll get another chance to showcase your Xfinity Smart Home knowledge in the last round. For now, let’s test your Xfinity Home Security knowledge in the next game!
+  - win:
+      title: Nice round.
+      copy: You’re mastering Xfinity Home Security product knowledge. Now onto Round 3 which covers both our home solutions products! 
+    lose: 
+      title: "You hate to see it."
+      copy: You might need to brush up on your Xfinity Home Security product knowledge. Try your hand with questions on both our home solutions in round 3.
+    draw: 
+      title: "It's a draw! "
+      copy: Thankfully, you’re getting another chance in round 3! Try your hand with questions on both our home solutions.
+  - win: 
+      title: "How sweet it is."
+      copy: You really cleaned up in that category. 
+    lose: 
+      title: "That was not it."
+      copy: It was a nailbiter, but round 3 goes to the computer. Want redemption? Play again!
+    draw: 
+      title: "It's a draw! "
+      copy: You know your stuff, but it wasn’t quite enough. Play again and go for redemption!
+
 questions:
-  - category: XPE Xfinity Mobile
-    text: As of September 1, 2023, the new XPE Xfinity Mobile service discount is ____ off per month.
-    options:
-      -
-      - 20%
-      - $10
-      - $20
-      - 10%
-    correct: 1
-    response: Employees who have Xfinity Internet as part of the Xfinity Promoter Experience can enjoy 20% off their monthly Xfinity Mobile service plans per month.
-  - category: XPE Xfinity Mobile
-    text: As of September 1, 2023, employees can get $200 for each new line ported over from another carrier.
-    options:
-      -
-      - True
-      - False
-    correct: 1
-    response: In addition to the monthly XPE Xfinity Mobile service discount, employees on XPE can also receive $200 per line, for up to 10 lines, for each new line they port over.
-  - category: XPE Xfinity Mobile
-    text: What does XPE stand for?
-    options:
-      -
-      - Xfinity Product Experts
-      - Xtra Proud Experts
-      - Xfinity Promoter Experience
-      - Xfinity Promo Engine
-    correct: 3
-    response: The Xfinity Promoter Experience (formerly Courtesy Services) offers eligible employees discounts on the family of Xfinity offerings – including free digital TV and Internet service, along with special rates on a variety of other Xfinity services.
-  - category: XPE Xfinity Mobile
-    text: How do Comcast Employees sign up for Xfinity Mobile?
-    options:
-      -
-      - Xfinity Retail Stores
-      - By calling 1-800-Xfinity
-      - Xfinitymobile.com
-      - All of these are correct
-    correct: 4
-    response: Employees can easily sign up for Xfinity Mobile through BAU channels such as Xfinitymobile.com, by calling 1-800-Xfinity, or visiting an Xfinity Store. Once signed up, the discount is automatically applied at your bill cycle date.
-  - category: XPE Xfinity Mobile
-    text: When will employees see the XPE Xfinity Mobile service discount on their bill?
-    options:
-      -
-      - At the close of their billing cycle
-      - At anytime during the month
-      - At the beginning of their billing cycle
-      - On the monthly paper bill
-    correct: 1
-    response: The discount will be applied at the close of the bill cycle. Because of this, the discount will not appear on the account until the time the bill is generated. Auto pay runs approximately 20 days after the bill is generated.
-  - category: XPE Xfinity Mobile
-    text: If an employee is an existing Xfinity Mobile customer, the discount is automatically applied.
-    options:
-      -
-      - True
-      - False
-    correct: 1
-    response: The discount is automatically applied at the end of the bill cycle beginning September 1, 2023.
-  - category: XPE Xfinity Mobile
-    text: The XPE Xfinity Mobile service discount includes monthly service plans and ______.
-    options:
-      -
-      - Data overages & Global Travel Pass
-      - Line fees for tablets & smart watches
-      - Xfinity Mobile Protection Plan (XMPP)
-      - All of these
-    # options:
-    #   -
-    #   - Monthly service plans and line fees for tablets and smart watches
-    #   - Data overages, monthly service plans, and line fees for tablets and smart watches
-    #   - Monthly service plans, line fees for tablets and smart watches, data overages, Xfinity Mobile Protection Plan (XMPP), and Global Travel Pass
-    #   - Xfinity Mobile Protection Plan (XMPP), Global Travel Pass, and monthly service plans
-    correct: 4
-    response: The new 20% XPE Xfinity Mobile service discount is on your monthly service plans, line fees for tablets and smart watches, data overages, Xfinity Mobile Protection Plan (XMPP), and Global Travel Pass.
-  - category: XPE Xfinity Mobile
-    text: With the new XPE Xfinity Mobile service discount, employees can stack on other XM promotions marketed to our customers.
-    options:
-      -
-      - True
-      - False
-    correct: 1
-    response: The savings keep coming. On top of the XPE Xfinity Mobile service discount, eligible employees can take advantage of additional Xfinity Mobile promotions for which they qualify.
-  - category: Xfinity Mobile Plan
-    text: What are Xfinity Mobile’s two primary data options?
-    options:
-      -
-      - Unlimited and By the Gig
-      - Unlimited & 10 Gig
-      - By the Gig & 10 Gig
-      - By the Gig & 100 Gig
-    correct: 1
-    response: Xfinity Mobile gives customers the ability to create the best mobile plan to fit their needs with By the Gig options of shared mobile data or Unlimited, which include Intro, Plus, and Premium options.
-  - category: Xfinity Mobile Plan
-    text: One line of Unlimited data is available for as low as ____ when you have two or more lines.
-    options:
-      -
-      - $45/mo
-      - $50/mo
-      - $30/mo
-      - $35/mo
-    correct: 3
-    response: The data you need at a price you'll love. One line of Unlimited data is available for as low as $30/mo when you have two or more lines, including By the Gig.
-  - category: Xfinity Mobile Plan
-    text: Xfinity Mobile's advertised cost for two lines of Unlimited Intro is lower than ____.
-    options:
-      -
-      - Only Verizon
-      - Only AT&T
-      - AT&T, Verizon & T-Mobile
-      - AT&T, T-Mobile & Comcast
-    correct: 3
-    response: Save hundreds a year over T-Mobile, AT&T, and Verizon with the best price for two lines of Unlimited.
-  - category: Xfinity Mobile
-    text: Comcast employees can receive up to 60% off "Like New" Xfinity Mobile devices.
-    options:
-      -
-      - True
-      - False
-    correct: 1
-    response: In partnership with third-party retailer Rexi, eligible Comcast employees can receive up to 60% off "Like New" Xfinity Mobile devices through the Xfinity Promoter Experience (XPE).
-  - category: Xfinity Mobile
-    text: Xfinity Mobile's network includes ____ secure WiFi hotspots.
-    options:
-      -
-      - 50
-      - 200
-      - 20,000
-      - 22 million
-    correct: 4
-    response: Xfinity Mobile customers can automatically connect to 22 million secure Xfinity WiFi hotspots nationwide to save money on data.
-  - category: Xfinity Mobile
-    text: Global Travel pass costs as little as $___ per line per day.
-    options:
-      -
-      - $5
-      - $12
-      - $15
-      - $20
-    correct: 1
-    response: Global Travel Pass is just $5 per line per day in Mexico and Canada, and only $10 per line per day in over 170 other countries.
-  - category: Xfinity Mobile
-    text: Customers who enroll in the Xfinity Mobile Protection Plan can protect their mobile device or tablet for as low as $___ per day.
-    options:
-      -
-      - $1.00
-      - $5.00
-      - $0.50
-      - $0.23
-    correct: 4
-    response: Protect the device you love with XMPP. Customers can save hundreds on device repairs and enjoy peace of mind at a low monthly cost.
+  hard:
+    - category: Xfinity Smart Home
+      text: Which of these is the indoor camera for Xfinity Smart Home?
+      type: image
+      options:
+        -
+        - "camera1.png"
+        - "camera2.png"
+      correct: 2
+      response: REPLACE --> The indoor camera has a sleek design and is perfect for keeping an eye on your home from anywhere.
+    - category: Xfinity Smart Home
+      text: Which of the following devices can be controlled through the Xfinity Home App?
+      type: image
+      options:
+        -
+        - "lock.png"
+        - "ring.png"
+      correct: 1
+      response: Xfinity Smart Home customers can keep an eye on their home easily from the app.  Its just a few taps to peace of mind.
+    - category: Xfinity Smart Home
+      text: Who is the best match for Xfinity Smart Home?
+      type: text
+      options:
+        -
+        - A prospect who wants smoke, fire and CO2 protection
+        - The owner of a new puppy
+        - A customer seeking a premium experience
+        - A customer looking for a high decibel siren
+      correct: 2
+      response: Xfinity Home Security deliver premium protection with the ultimate security.  Xfinity Smart Home is designed for customers with more casual needs, like keeping an eye on a new pet.
+    - category: Xfinity Smart Home
+      text: "Which of the following DOES NOT apply to Xfinity Smart Home:"
+      type: text
+      options:
+        -
+        - Less stress, thanks to easy to install cameras
+        - Affordable peace of mind
+        - Emergency backup in case of a power outage
+        - Emergency response alerts from certified professionals 
+      correct: 3
+      response:  Xfinity Smart Home is a great option for those focused on convenience and savings. Xfinity Home Security, however includes more robust features like emergency backups.
+    - category: Xfinity Home Security
+      text: Xfinity Home Security customers get ____ ___ _____ to keep customers security online even during an outage. 
+      type: text
+      options:
+        -
+        - Cellular and Battery Backup
+        - Cloud Storage and Remote access
+        - Mobile Alerts and Notifications
+        - 24/7 Monitoring and Battery Backup
+      correct: 1
+      response: REPLACE --> Xfinity Home Security customers get cellular and battery backup to keep their security online even during an outage.
+    - category: Xfinity Home Security
+      text: XHS customers get _____ and ______ to keep customers security online even during an outage.  
+      type: text
+      options:
+        -
+        - Cloud Storage and Electrical Maintenance
+        - Server Storage and Electrical Maintenance
+        - On call technician and cell backup
+        - Cellular and Battery Backup
+      correct: 4
+      response: Xfinity Home Security includes two kings of backup – cellular and battery – so customers can have confidence in their service, even during an outage.
+    - category: Xfinity Home Security
+      text: Xfinity Home Security has _______. 
+      type: text
+      options:
+        -
+        - Cellular Data Backup
+        - Cloud Storage with<br>Bird/Insect Recording
+        - 24/7 Monitoring and Support
+        - "7 Second Reporting Latency"
+      correct: 3
+      response:  REPLACE --> Xfinity Home Security has 24/7 monitoring and support to keep customers' homes safe.
+    - category: Xfinity Home Security
+      text: "Get a clear view of your home at any time with HD live video with:" 
+      type: text
+      options:
+        -
+        - 3-D Imaging
+        - Night Vision
+        - Infrared Imaging
+        - Safe Vision
+      correct: 2
+      response:  Night vision on Xfinity Cameras and Video Doorbells are automatically enabled for compatible devices allowing for visibility in low-light conditions
+    - category: Xfinity Home Security
+      text: Xfinity Home Security offers  _______. 
+      type: text
+      options:
+        -
+        - Voice-activated Smart Locks
+        - Limited Access Cloud Storage
+        - Short-term Contracts
+        - Live and Recorded Video
+      correct: 4
+      response:  REPLACE --> Xfinity Home Security offers live and recorded video with cloud storage to keep customers' homes safe.
+    
+  regular: 
+    - category: Xfinity Smart Home
+      text: Does Xfinity Smart Home require a contract?
+      options:
+        -
+        - Yes
+        - No
+      correct: 2
+      response: No contract is required to sign up for Xfinity Smart Home service.
+
+    - category: Xfinity Smart Home
+      text: Xfinity Smart Home starts at _____ per month.
+      options:
+        -
+        - $8
+        - $10
+        - $12.50
+        - $15
+      correct: 3
+      response: Customers get the best value with Xfinity Smart Home, starting at just $12.50 /mo. Xfinity Internet required.
+
+    - category: Xfinity Smart Home
+      text: Xfinity Smart Home has advanced camera AI detection that can help detect _____, ______, and ______. Select the item that doesn't belong.
+      options:
+        -
+        - People
+        - Pets
+        - Birds
+        - Vehicles
+      correct: 3
+      response: Xfinity's advanced camera AI detects people, pets, and vehicles to see more of life's unexpected moments.
+
+    - category: Xfinity Smart Home
+      text: "True or False: With Xfinity Smart Home customers can enjoy 24/7 video recording."
+      options:
+        -
+        - "True"
+        - "False"
+      correct: 1
+      response: Yes! With 24/7 continuous recording and up to seven days of saved video, the past is always at a customer's fingertips.
+
+    - category: Xfinity Smart Home
+      text: Build your smart home with a variety of devices and control them all through the ________.
+      options:
+        -
+        - Xfinity app
+        - Home Solution app
+        - Xfinity Home app
+        - Smart Home app
+      correct: 1
+      response: Customers use our intuitive Xfinity app to control their smart home system and its myriad devices.
+
+    - category: Xfinity Smart Home
+      text: True or False? Xfinity Smart Home cameras record 7 days of video footage onto dedicated hardware found in the customer's home.
+      options:
+        -
+        - "True"
+        - "False"
+      correct: 2
+      response: Our 24/7 video recording is cloud-based, ensuring safe storage and easy retrieval.
+
+    - category: Xfinity Smart Home
+      text: Xfinity Smart Home service is powered by the __________.
+      options:
+        -
+        - Xfinity Smart Station
+        - Smart Home Server
+        - Xfinity Gateway
+        - Xfinity Mesh Network
+      correct: 3
+      response: The powerful Xfinity Gateway is the connectivity hub for your home. It connects your smart devices to each other and the outside world.
+
+    - category: Xfinity Smart Home
+      text: Xfinity Smart Home supports a wide range of smart devices. Which of the following is not compatible?
+      options:
+        -
+        - Video doorbells
+        - Door locks
+        - Thermostats
+        - Pipe freeze sensors
+      correct: 4
+      response: Video doorbells, door locks, thermostats, indoor/outdoor cameras, appliance, and lighting control are all available.
+
+    - category: Xfinity Smart Home
+      text: True or False? Xfinity cameras include HD live video and night vision, motion notification, two-way audio, and robotic package protection.
+      options:
+        -
+        - "True"
+        - "False"
+      correct: 2
+      response: Xfinity cameras do include HD live video and night vision, motion notification, and two-way audio, but robotic package protection is still science fiction.
+
+    - category: Xfinity Smart Home
+      text: True or False? Xfinity outdoor camera must be mounted in a protected location to avoid being damaged by the elements.
+      options:
+        -
+        - "True"
+        - "False"
+      correct: 2
+      response: Xfinity outdoor cameras are weatherproof so they can be placed wherever the customer likes.
+
+    - category: Xfinity Smart Home
+      text: Self Protection is now called _________?
+      options:
+        -
+        - Xfinity Home Security
+        - Xfinity Self Protect
+        - Xfinity Home Protection
+        - Xfinity Smart Home
+      correct: 4
+      response: Revising the name "Self Protection" to "Xfinity Smart Home" is the biggest change in the current rebrand.
+
+    - category: Xfinity Smart Home
+      text: A customer wants to be able to identify workmen at the door and then let them in remotely. What two Xfinity Smart Home products facilitate this?
+      options:
+        -
+        - An exterior camera and 24/7 video recording
+        - A video doorbell and a smart lock
+        - A smart lock and an interior camera
+        - An exterior camera and a smart bulb porch light
+      correct: 2
+      response: A doorbell with HD video and two-way audio makes it easy to identify visitors and the smart lock lets them in remotely.
+    - category: Xfinity Home Security
+      text: Customers with a penchant for DIY should know that Xfinity Home Security is installed by ________.
+      options:
+        -
+        - Customers
+        - Professional security experts
+      correct: 2
+      response: Nice job! Xfinity Home Security is a sophisticated system. To ensure everything is connected properly we use professional installers.
+
+    - category: Xfinity Home Security
+      text: How many days of continuous video footage is saved with Xfinity's cloud storage?
+      options:
+        -
+        - 3 days
+        - 5 days
+        - 7 days
+        - It can't be stored in the cloud.
+      correct: 3
+      response: You're right! With top-tier cloud storage, your video footage is easily searchable and securely stored for up to a week.
+
+    - category: Xfinity Home Security
+      text: Xfinity Home Security starts at $_____ per month.
+      options:
+        -
+        - 45
+        - 30
+        - 10
+        - 12.5
+      correct: 1
+      response:  Customers get an extendable, full featured, professionally installed security system with monitoring for just $45 /mo. Xfinity Internet required.
+
+    - category: Xfinity Home Security
+      text: Xfinity Home Security offers 24/7 Pro monitoring, cellular and battery backup to keep your security online, even during an outage.
+      options:
+        -
+        - "True"
+        - "False"
+      correct: 1
+      response: Xfinity monitors the system 24/7 and provides a cellular connection and battery backup to keep customers protected no matter what.
+
+    - category: Xfinity Home Security
+      text: True or False? Xfinity Home Security includes live videos, but customers must pay an additional charge for video recording.
+      options:
+        -
+        - "True"
+        - "False"
+      correct: 2
+      response: Xfinity Home Security includes both live and recorded video at no additional charge.
+
+    - category: Xfinity Home Security
+      text: Which feature ensures that Xfinity Home Security continues to function during power outages?
+      options:
+        -
+        - 24/7 Pro monitoring
+        - Remote access and control
+        - Cloud storage
+        - Cellular and battery backup
+      correct: 4
+      response: The included cellular connection keeps the system connected to ours and the battery backup delivers power while the power is out.
+
+    - category: Xfinity Home Security
+      text: True or False? Customers can join Xfinity Home Security without a contract.
+      options:
+        -
+        - "True"
+        - "False"
+      correct: 1
+      response: Xfinity Home Security is provided with no strings attached — no contract.
+
+    - category: Xfinity Home Security
+      text: Pro Protection Plus is now called _________?
+      options:
+        -
+        - Xfinity Smart Home
+        - Xfinity Home Solutions
+        - Xfinity Home Security
+        - Xfinity Pro Protection
+      correct: 3
+      response: Previous home security offerings have all been replaced by Xfinity Home Security.
+
+    - category: Xfinity Home Security
+      text: Which Xfinity Home Security feature allows you to see what's happening in and around your house 24/7?
+      options:
+        -
+        - 24/7 Pro monitoring
+        - Remote access and control
+        - Live and recorded video with cloud storage
+        - Cellular and battery backup
+      correct: 3
+      response: With interior and exterior cameras available, customers can keep an eye on things from afar with live and recorded video.
+
+    - category: Xfinity Home Security
+      text: True or False? Xfinity Home Security includes a touchscreen for control and a high decibel siren to ward off intruders.
+      options:
+        -
+        - "True"
+        - "False"
+      correct: 1
+      response: Xfinity Home Security is a full-featured home security solution.
+
+    - category: Xfinity Home Security
+      text: Which Xfinity Home Security feature insures the customer is monitored for break-ins, and fire and carbon monoxide emergencies 24 hours a day?
+      options:
+        -
+        - 24/7 Pro monitoring
+        - 24/7 video recording
+        - Remote access and control
+        - Cellular and battery backup
+      correct: 1
+      response: Xfinity Home Security offers 24/7 professional monitoring to keep customers' homes safe.
+
+    - category: Home Solutions
+      text: Xfinity Home Security and Xfinity Smart Home fall under which Xfinity product category?
+      options:
+        -
+        - Smart home solutions
+        - Home solutions
+        - Smart home security
+        - Home protection and automation
+      correct: 2
+      response: Both Xfinity Home Security and Xfinity Smart Home will fall under the "home solutions" category.
+
+    - category: Home Solutions
+      text: True or False? The positioning of Xfinity Smart Home and Xfinity Home Security has changed, so "home security" should never refer to both.
+      options:
+        -
+        - "True"
+        - "False"
+      correct: 1
+      response: We should replace "home security" with "home solutions" when referring to both Xfinity Smart Home and Xfinity Home Security.
+
+    - category: Home Solutions
+      text: True or False? Smart home devices should now be called "smart devices."
+      options:
+        -
+        - "True"
+        - "False"
+      correct: 1
+      response: Both Xfinity Home Security and Xfinity Smart Home use smart devices. Referring to them as "smart home devices" could be confusing.
+
+    - category: Home Solutions
+      text: True or False? The Xfinity Home brand has been retired and replaced by two new products, Xfinity Smart Home and Xfinity Home Security.
+      options:
+        -
+        - "True"
+        - "False"
+      correct: 1
+      response: We no longer include both products under a single brand because one is an internet bolt-on and the other is our flagship security offering. You should now refer to both new products as "home solutions."
+  
 results:
   win:
-    title: 15 OUT OF 15!
-    copy: Perfect score – Xfinity customers are in good hands with you on their side.
-    copy2: Now don’t forget about the amazing savings Comcast employees now get with Xfinity Mobile.
-    button: MOVE AGAIN
+    title: YOU’RE A TRIPLE CHAMPION!
+    copy: You understand how our home solutions can meet any customer’s needs – whether they are looking for affordable peace of mind and self-installation with Xfinity Smart Home or professional protection and a trusted connection with Xfinity Home Security. Congratulations!  
+    button: Play again
   lose:
-    title: YOU SCORED
-    title2: OUT OF 15!
-    copy: Congratulations! You will be entered to win Xchange points.
-    copy2: And don’t forget, every Comcast employee wins with big discounts on Xfinity Mobile.
-    button: MOVE AGAIN
+    title: BRUSH UP ON YOUR INFO
+    copy: The computer may have come out on top this time, but we know you have what it takes. Refresh your knowledge on how Xfinity Home Security delivers big for customers seeking professional protection and how Xfinity Smart Home delivers savings and convenience. Try again. 
+    button: Play again
+  draw:
+    title: TAKE ANOTHER SHOT AT VICTORY
+    copy: You were so close. Play again and  showcase your knowledge of how Xfinity Home Security and Xfinity Smart Home each provide customers with a home solution that meets their specific needs. Try again and come out on top.
+    button: Play again

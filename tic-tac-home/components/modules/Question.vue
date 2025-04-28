@@ -1,17 +1,19 @@
 <template lang='pug'>
-.question-module.max-w-7xl(:class='{ freeze }')
+.question-module.max-w-7xl(:class='{ freeze, "img-question": questionContent.type === "image" }')
     header
-        h1.text-4xl {{ data.category }}
+        h1.text-4xl {{ questionContent.category }}
     section
-        p(v-if='!response') {{ data.text }}
+        p(v-if='!response') {{ questionContent.text }}
         p.result(v-if='response') {{ correct.includes(question) ? this.correctHeader : this.incorrectHeader  }}
-        p.response-text(v-if='response') {{ data.response }}
-    footer
+        p.response-text(v-if='response') {{ questionContent.response }}
+    footer(:class='{ }')
         .next(v-if='response')
             button(@click='handleView').primary next
-        .option(v-else v-for='option, i in options')
-            button(@click='handleAnswer' :data-choice="option" :data-option='i + 1').primary {{ option }}
-        .dev {{data.options[data.correct]}}
+        .option(:class='{img: questionContent.type === "image" }' v-else v-for='option, i in options')
+            button(@click='handleAnswer' :data-choice="option" :data-option='i + 1' v-html="option" v-if="questionContent.type !== 'image'").primary
+            button.img(@click='handleAnswer' :data-choice="option" :data-option='i + 1' v-else)
+                img(:src="'/img/questions/'+ option")
+        .dev {{questionContent.options[questionContent.correct]}}
 
 </template>
 
@@ -19,30 +21,11 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: {
-        ...mapGetters({ data: 'questionData', category: 'category'}), ...mapState(['response', 'question', 'correct', 'freeze', 'responseHeaderData']),
-        questionCategory() { return this.data.category },
-        options() { return this.data.options.slice(1) },
-        categoryBG() {
-            let bgColor
-            switch (this.category) {
-                case 'Xfinity Mobile Plan':
-                    bgColor = '#683eff'
-                    break
-                case 'Hotspots & Data':
-                    bgColor = '#1f69ff'
-                    break
-                case 'Competition':
-                    bgColor = '#00bb5d'
-                    break
-                case 'True or False':
-                    bgColor = '#f60054'
-                    break
-                case 'XM Add-Ons':
-                    bgColor = '#ffc21c'
-                    break
-            }
-            return bgColor
+        ...mapGetters({ data: 'questionData', category: 'category', attackQuestion: 'attackQuestion'}), ...mapState(['response', 'question', 'correct', 'freeze', 'responseHeaderData', 'isAttack']),
+        questionContent() {
+            return this.isAttack ? this.attackQuestion : this.data
         },
+        options() { return this.questionContent.options.slice(1) },
         correctHeader() {
             return this.responseHeaderData.correct[Math.floor(Math.random() * this.responseHeaderData.correct.length)]
         },
@@ -51,38 +34,36 @@ export default {
         }
   },
     mounted() {
-        // this.$store.commit('handleFreeze', { val: false, time: 0 })
         this.$store.commit('handleAnimate', 'question')
 
 
     },
     methods: {
         handleAnswer(event) {
+            +event.target.dataset.option === this.questionContent.correct
+                ?   (this.$store.commit('handleAnswer', true),
+                    event.currentTarget.classList.add('correct'))
+                :   (this.$store.commit('handleAnswer', false),
+                    event.currentTarget.classList.add('incorrect'))
+            
+            this.$store.commit('handleFreeze', { val: true, time: 2500 })
 
-          +event.target.dataset.option === this.data.correct
-          ? (this.$store.commit('handleAnswer', true),
-          event.currentTarget.classList.add('correct'))
-          : (this.$store.commit('handleAnswer', false),
-          event.currentTarget.classList.add('incorrect'))
-          this.$store.commit('handleFreeze', { val: true, time: 2500 })
-          this.$store.commit('handleTimer')
-          setTimeout(() => this.$store.commit('handleResponse', true), 2000)
-          ///SET UP ANALYTICS
-          this.$store.commit('GA_DATAHANDLE', {
-              // question: this.data.text,
+            setTimeout(() => this.$store.commit('handleResponse', true), 2000)
+             ///SET UP ANALYTICS
+            this.$store.commit('GA_DATAHANDLE', {
+              question: this.questionContent.text,
               choice: event.target.dataset.choice,
               // category: 'Love That Mobile | ' + 'Category: ' + this.category,
             }
           )
         },
         handleView() {
-            this.$store.commit('handleAnimate', 'space')
+            this.$store.commit('toggleModal')
             setTimeout(() => {
+                this.$store.commit('handleAnimate', 'updateSpace')
                 this.$store.commit('handleView')
-                this.$store.commit('handleProgress')
             }, 1000)
             this.$store.commit('handleFreeze', { val: true, time: 2500 })
-
         },
     },
 }
@@ -90,6 +71,7 @@ export default {
 
 <style lang='sass' scoped>
 .question-module
+    $quest: &
     display: grid
     grid-template-rows: 0.5fr 2fr 1.25fr
     @include glowy-grad-bg
@@ -99,8 +81,10 @@ export default {
     border-bottom: 5px #f6f5fa solid
     border-radius: 20px
     position: absolute
-    z-index: 99
     margin-top: 2vh
+    z-index: 150
+    &.img-question
+        grid-template-rows: 0.5fr 1fr 2fr
 
     header, section, footer
         @include flex-center
@@ -163,6 +147,9 @@ export default {
         .option
             width: 50%
             height: 40%
+            &.img
+                height: auto
+                width: 40%
             &:nth-child(odd)
                 text-align: right
                 padding-right: 15px
@@ -180,6 +167,18 @@ export default {
                   background: linear-gradient(45deg, $xm-white 10%, $xm-gray 40%, $xm-gray 60%, $xm-white 98%)
                   // box-shadow: 0 0 19px #5a23b9
                   color: $xm-primary
+                &.img
+                    display: flex
+                    flex-direction: column
+                    justify-self: center
+                    align-self: center
+                    background: none
+                    max-width: 300px
+                    height: auto
+                    padding: 0
+                    border: 10px solid
+                    border-radius: 7px
+
         .next
             width: 80%
             align-self: flex-end

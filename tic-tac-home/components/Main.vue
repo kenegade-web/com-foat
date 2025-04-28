@@ -1,7 +1,7 @@
 <template lang='pug'>
 .main-screen(:class='view')
     header
-        h1(v-if='view === "game"') Mobile Challenger
+        h1(v-if='view === "game"') Tic Tac Home
         //- .logo(v-if="view !== 'intro' && view !== 'outro'")
         //-     svg
         //-         use(href='#logo')
@@ -24,11 +24,7 @@ export default {
     mixins: [animations],
     computed: { ...mapGetters({}), ...mapState(['view', 'animate']) },
     mounted() {
-      this.$store.commit('setQuestions')
-      this.$store.commit('handleEventId')
-      this.$nextTick(() => {
-        this.$store.dispatch('getLeaderboard')
-      })
+        this.$store.commit('setQuestions')
         this.playIntro()
     },
     watch: {
@@ -38,9 +34,9 @@ export default {
                 this.$nextTick(() => {
                     this.setBoard()
                     this.playBoard()
-                    setTimeout(() => {
-                        this.$store.commit('handleTimer')
-                    }, 4000)
+                    // setTimeout(() => {
+                    //     this.$store.commit('handleTimer')
+                    // }, 4000)
                 })
             }
         },
@@ -50,11 +46,22 @@ export default {
                     this.moveSpace()
                 })
             }
-            if (val === 'space') {
+            if (val === 'checkSpace') {
                 this.$nextTick(() => {
                     this.updateSpace()
                 })
             }
+            if (val === 'showStatus') {
+                this.$nextTick(() => {
+                  this.playStatus()
+                })
+            }
+            if (val === 'hideStatus') {
+                this.$nextTick(() => {
+                   this.hideStatus() 
+                })
+            }
+            
             if (val === 'intro') {
                 this.$nextTick(() => {
                     this.playIntro()

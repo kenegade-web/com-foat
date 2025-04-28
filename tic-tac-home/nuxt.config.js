@@ -81,7 +81,7 @@ export default {
         },
     },
     router: {
-        base: process.env.NODE_ENV === "production" ? "/mobile-challenge/preview" : "/",
+        base: process.env.NODE_ENV === "production" ? "/tic-tac-home/preview" : "/",
     },
     generate: {
         dir: "preview",

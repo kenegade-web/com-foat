@@ -2,31 +2,26 @@
 
 .outro-module.flex.flex-col.max-w-7xl.relative
     header.flex.flex-col.mb-6
-        img.pt-4.mtm(src="img/mc-logo.png")
+        img.w-16(src="img/home-icon.svg")
+        h1(v-html="title")
     section
         //- .video
         //-     iframe(width='100%' height='100%' src='https://www.youtube-nocookie.com/embed/kBar9b_0B0g?rel=0&modestbranding=0&showinfo=0&controls=0' frameborder='0' allowfullscreen='')
         .copy
-            p.title.mt-12(v-html="data[result].title")
-            p.subhead.mt-12 You Scored {{ entry.score }} out of 15
-            p(v-html="data[result].copy")
+            p.title.mt-12(v-html="data.title")
+            p(v-html="data.copy")
     footer
-        //- button.primary(v-if='win' @click='handleView') {{data.win.button}}
         button.primary(@click='handleView') {{data.button}}
-        //- button.primary(@click='openLeaderboard') view the leaderboard
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({ data: 'outroData' }), ...mapState(['view', 'result', 'entry']) },
+    computed: { ...mapGetters({ data: 'outroData' }), ...mapState(['view', 'result', 'title']) },
     methods: {
         handleView() {
             this.$store.commit('handleRestart')
         },
-        openLeaderboard() {
-            window.open(window.location.href + 'leaderboard', '_self')
-        }
     },
 }
 </script>
@@ -37,7 +32,6 @@ export default {
     header, section, footer
         @include flex-center-fill
     flex-direction: column
-    @include glowy-grad-bg
     width: 100%
     height: 100%
     max-width: 95%
@@ -50,53 +44,46 @@ export default {
     z-index: 99
     header
         width: 100%
-        img.mtm
-            max-width: 16%
-            margin-top: 1rem
-        p
-            font-weight: 400
+        img
+            max-width: 50%
+            margin: 0 auto
+            padding-top: 3vh
+        h1
+            @include large-title
+            font-size: clamp(2rem, 9vw, 5rem)
             text-transform: uppercase
-            letter-spacing: -2px
-            line-height: 1.15
-            padding-top: 1rem
-            color: $xm-primary
+            color: $xm-white
+            -webkit-text-stroke-width: 1px
+            -webkit-text-stroke-color: $xm-gray
+       
     section
         z-index: 10
-        .video
-            width: 90%
-            height: 100%
-            margin-left: 5%
         .copy
-            width: 90%
+            width: 80vw
             height: 100%
         p
-            padding: 0.25rem 0.5rem
-            max-width: 80%
-            margin: 0 10% 0.5rem 10%
             font-weight: 400
-            font-size: 1.85rem
+            font-size: 1.65rem
             line-height: 1.5
+            padding-top: 1rem
+            color: $xm-white
+            margin-bottom: 1rem
             &.title
                 @include x-font-bold
                 line-height: 1
                 letter-spacing: -4px
-                font-size: 5vw
+                font-size: clamp(2rem, 9vw, 5rem)
                 font-weight: bold
                 margin: 10px auto
-                width: 80%
-                color: $xm-primary
+                width: 100%
+                color: $xm-white
                 padding-bottom: 0.5rem
-                margin-bottom: 1rem
-            &.subhead
-                @include x-font
-                font-size: 1.85rem
-                margin: auto
-                color: $xm-primary
-                padding-bottom: 0.5rem
+                // margin-bottom: 1rem
+
     footer
         button
             align-self: flex-end
-            margin: 1rem 0.5rem
+            margin: 2rem 0.5rem 0
             max-width: 325px
 
 //
