@@ -4,7 +4,7 @@
     #intro.intro.max-w-7xl.relative(v-if='!howto')
         header &nbsp;
         section.flex-col
-            img.w-24(src="img/home-icon.svg")
+            img.w-24(src="~static/img/home-icon.svg")
             h1(v-html="title")
             p.mb-8(v-html="data.subhead")
         footer
