@@ -18,16 +18,16 @@ export const animations = {
     },
     methods: {
         // SETUP
-        // textReveal() {
-        //   var split = new SplitText("p", {type: "words"});
-        //   gsap.from(split.words, {
-        //     duration: .5,
-        //     x: 100,
-        //     autoAlpha: 0,
-        //     stagger: 0.05,
-        //     ease: "back.inOut",
-        //   });
-        // },
+        textReveal() {
+          var split = new SplitText("p", {type: "words"});
+          gsap.from(split.words, {
+            duration: .5,
+            x: 100,
+            autoAlpha: 0,
+            stagger: 0.05,
+            ease: "back.inOut",
+          });
+        },
 
         // TRIGGER
         playIntro() {
@@ -45,13 +45,13 @@ export const animations = {
             const tl = gsap.timeline({ delay: 0.5 })
             tl
                 .from('.question-module', { opacity: 0, scale: .3, rotation: -10, duration: .5, ease: "power1.inOut" })
-                //.add(() => this.textReveal(), '<')
+                .add(() => this.textReveal(), '<')
         },
         playStatus() {
             const tl = gsap.timeline({ delay: 0.5 })
             tl
                 .from('.status-module', { opacity: 0, scale: .3, rotation: -10, duration: .5, ease: "power1.inOut" })
-                //.add(() => this.textReveal(), '<')
+                .add(() => this.textReveal(), '<')
         },
         hideStatus() {
             const tl = gsap.timeline({ delay: 0.5 })
