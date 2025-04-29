@@ -9,6 +9,7 @@
         //-     iframe(width='100%' height='100%' src='https://www.youtube-nocookie.com/embed/kBar9b_0B0g?rel=0&modestbranding=0&showinfo=0&controls=0' frameborder='0' allowfullscreen='')
         .copy
             p.title.mt-12(v-html="data.title")
+            //- p.sub-title.mt-12(v-html="data.title")
             p(v-html="data.copy")
     footer
         button.primary(@click='handleView') {{data.button}}

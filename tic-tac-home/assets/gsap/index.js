@@ -93,7 +93,8 @@ export const animations = {
             // const oSquare = this.activeSquare.querySelector('.OSquare')
             // const xCorrect =this.correct.includes(this.question) 
             const active = this.gamepiece == "X" ? `#${this.activeSquare.id}>.XSquare` : `#${this.activeSquare.id}>.OSquare`
-            const animationDelay = this.gamepiece == "X"  ? 2 : 0
+            const animationDelay = this.gamepiece == "X" ? 2 : 0
+            console.log(animationDelay, active)
             gsap.set(active, {
                 scale: 0,
                 transformOrigin: '50%'
