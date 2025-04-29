@@ -60,7 +60,6 @@ export const animations = {
                 .add(() => this.$store.commit('setShowStatus', false))
         },
         playBoard() {
-            console.log('play board')
             const tl = gsap.timeline()
             tl
             .from('.game-module', { y: +200, scale: 0.7, opacity: 0, transformOrigin: '50%', duration: 1.5, ease: "back.out" })
@@ -91,15 +90,20 @@ export const animations = {
             // const xSquare = this.activeSquare.querySelector('.XSquare')
             // const oSquare = this.activeSquare.querySelector('.OSquare')
             // const xCorrect =this.correct.includes(this.question) 
-            const active = this.gamepiece == "X" ? `#${this.activeSquare.id}>.XSquare` : `#${this.activeSquare.id}>.OSquare`
+            // const active = this.gamepiece == "X" ? `#${this.activeSquare.id}>.XSquare` : `#${this.activeSquare.id}>.OSquare`
             // const animationDelay = this.gamepiece == "X" ? 2 : 0
-            gsap.set(active, {
+            // console.log(active)
+            // gsap.set('#'+this.activeSquare.id, {
+            //     scale: 0,
+            //     transformOrigin: '50%'
+            // })
+            
+            // const tl = gsap.timeline()
+           gsap.fromTo('#'+this.activeSquare.id, {
                 scale: 0,
                 transformOrigin: '50%'
-            })
-            
-            const tl = gsap.timeline()
-            tl.to(active, {
+            },{
+                delay:.25,
                 duration: .5,
                 scale: 1,
                 ease: 'back.out'
