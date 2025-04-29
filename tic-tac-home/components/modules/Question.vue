@@ -35,8 +35,6 @@ export default {
   },
     mounted() {
         this.$store.commit('handleAnimate', 'question')
-
-
     },
     methods: {
         handleAnswer(event) {
@@ -59,7 +57,7 @@ export default {
         },
         handleNext() {
             this.$store.commit('toggleModal')
-            this.correct.includes(this.question) ?? this.$store.commit('handleAnimate', 'checkSpace')
+            this.correct.includes(this.question) && this.$store.commit('handleAnimate', 'checkSpace')
             setTimeout(() => {
                 this.$store.commit('handleView')
             }, 2500)

@@ -88,7 +88,6 @@ export const animations = {
                 })
         },
         updateSpace() {
-            console.log(`#${this.activeSquare.id}>.XSquare`)
             // const xSquare = this.activeSquare.querySelector('.XSquare')
             // const oSquare = this.activeSquare.querySelector('.OSquare')
             // const xCorrect =this.correct.includes(this.question) 
