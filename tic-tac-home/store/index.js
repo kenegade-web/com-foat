@@ -276,6 +276,7 @@ export const mutations = {
         const xSquare = state.activeSquare.querySelector('.XSquare');
         const oSquare = state.activeSquare.querySelector('.OSquare');
         const openSquare = state.activeSquare.querySelector('.open');
+        
         if (val) {
             state.squares[state.activeSquare.id] = "X"
             xSquare.style.display = 'block'
@@ -287,6 +288,11 @@ export const mutations = {
             oSquare.style.display = 'block'
             openSquare.style.display = 'none'
         }
+
+        // Trigger animation after DOM updates
+        setTimeout(() => {
+            this.commit('handleAnimate', 'updateSpace');
+        }, 0);
     },
 
     checkWin(state) {

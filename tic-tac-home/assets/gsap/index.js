@@ -87,18 +87,6 @@ export const animations = {
                 })
         },
         updateSpace() {
-            // const xSquare = this.activeSquare.querySelector('.XSquare')
-            // const oSquare = this.activeSquare.querySelector('.OSquare')
-            // const xCorrect =this.correct.includes(this.question) 
-            // const active = this.gamepiece == "X" ? `#${this.activeSquare.id}>.XSquare` : `#${this.activeSquare.id}>.OSquare`
-            // const animationDelay = this.gamepiece == "X" ? 2 : 0
-            // console.log(active)
-            // gsap.set('#'+this.activeSquare.id, {
-            //     scale: 0,
-            //     transformOrigin: '50%'
-            // })
-            
-            // const tl = gsap.timeline()
            gsap.fromTo('#'+this.activeSquare.id, {
                 scale: 0,
                 transformOrigin: '50%'
