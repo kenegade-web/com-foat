@@ -79,6 +79,7 @@ export default {
                 width: 100%
                 color: $xm-white
                 padding-bottom: 0.5rem
+                -webkit-text-stroke: 1px $xm-primary
                 // margin-bottom: 1rem
 
     footer

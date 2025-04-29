@@ -373,6 +373,7 @@ export const mutations = {
         state.round = 0,
         state.question = 1,
         state.questionBank = {},
+        state.attackQuestions = []
         state.correct = [],
         state.incorrect = [],
         state.freeze = false,
@@ -385,7 +386,6 @@ export const mutations = {
         state.firstPlay = true
         state.isRoundEnd = false
         state.roundResults = ['', '', '']
-        state.attackQuestions = []
         state.attackQuestionIndex = -1
     },
     GA_DATAHANDLE(state, payload) {
