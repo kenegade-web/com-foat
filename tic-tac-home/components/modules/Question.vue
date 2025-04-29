@@ -12,7 +12,7 @@
         .option(:class='{img: questionContent.type === "image" }' v-else v-for='option, i in options')
             button(@click='handleAnswer' :data-choice="option" :data-option='i + 1' v-html="option" v-if="questionContent.type !== 'image'").primary
             button.img(@click='handleAnswer' :data-choice="option" :data-option='i + 1' v-else)
-                img(:src="'/img/questions/'+ option")
+                img(:src="'img/questions/'+ option")
         .dev {{questionContent.options[questionContent.correct]}}
 
 </template>
