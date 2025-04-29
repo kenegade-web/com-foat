@@ -18,16 +18,16 @@ export const animations = {
     },
     methods: {
         // SETUP
-        textReveal() {
-          var split = new SplitText("p", {type: "words"});
-          gsap.from(split.words, {
-            duration: .5,
-            x: 100,
-            autoAlpha: 0,
-            stagger: 0.05,
-            ease: "back.inOut",
-          });
-        },
+        // textReveal() {
+        //   var split = new SplitText("p", {type: "words"});
+        //   gsap.from(split.words, {
+        //     duration: .5,
+        //     x: 100,
+        //     autoAlpha: 0,
+        //     stagger: 0.05,
+        //     ease: "back.inOut",
+        //   });
+        // },
 
         // TRIGGER
         playIntro() {
@@ -45,13 +45,13 @@ export const animations = {
             const tl = gsap.timeline({ delay: 0.5 })
             tl
                 .from('.question-module', { opacity: 0, scale: .3, rotation: -10, duration: .5, ease: "power1.inOut" })
-                .add(() => this.textReveal(), '<')
+                //.add(() => this.textReveal(), '<')
         },
         playStatus() {
             const tl = gsap.timeline({ delay: 0.5 })
             tl
                 .from('.status-module', { opacity: 0, scale: .3, rotation: -10, duration: .5, ease: "power1.inOut" })
-                .add(() => this.textReveal(), '<')
+                //.add(() => this.textReveal(), '<')
         },
         hideStatus() {
             const tl = gsap.timeline({ delay: 0.5 })
@@ -88,22 +88,25 @@ export const animations = {
                 })
         },
         updateSpace() {
-            const xSquare = this.activeSquare.querySelector('.XSquare')
-            const oSquare = this.activeSquare.querySelector('.OSquare')
-            const active = this.correct.includes(this.question) ? xSquare : oSquare
-            const delay = this.correct.includes(this.question) ? .5 : 0
+            console.log(`#${this.activeSquare.id}>.XSquare`)
+            // const xSquare = this.activeSquare.querySelector('.XSquare')
+            // const oSquare = this.activeSquare.querySelector('.OSquare')
+            // const xCorrect =this.correct.includes(this.question) 
+            const active = this.gamepiece == "X" ? `#${this.activeSquare.id}>.XSquare` : `#${this.activeSquare.id}>.OSquare`
+            const animationDelay = this.gamepiece == "X"  ? 2 : 0
             gsap.set(active, {
                 scale: 0,
-                transformOrigin: '50%',
+                transformOrigin: '50%'
             })
-            //     console.log(remove)
+            
             const tl = gsap.timeline()
             tl.to(active, {
-                delay: delay,
+                delay: animationDelay,
                 duration: .5,
                 scale: 1,
                 ease: 'back.out'
             })
+
         }
     }
 

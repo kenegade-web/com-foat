@@ -59,10 +59,10 @@ export default {
         },
         handleNext() {
             this.$store.commit('toggleModal')
-            this.$store.commit('handleAnimate', 'checkSpace')
+            this.correct.includes(this.question) ?? this.$store.commit('handleAnimate', 'checkSpace')
             setTimeout(() => {
                 this.$store.commit('handleView')
-            }, 2000)
+            }, 2500)
             this.$store.commit('handleFreeze', { val: true, time: 2500 })
         },
     },
