@@ -76,7 +76,7 @@ questions:
         - "camera1.png"
         - "camera2.png"
       correct: 2
-      response: REPLACE --> The indoor camera has a sleek design and is perfect for keeping an eye on your home from anywhere.
+      response: The indoor camera has a sleek design and is perfect for keeping an eye on your home from anywhere.
     - category: Xfinity Smart Home
       text: Which of the following devices can be controlled through the Xfinity Home App?
       type: image
@@ -109,25 +109,25 @@ questions:
       correct: 3
       response:  Xfinity Smart Home is a great option for those focused on convenience and savings. Xfinity Home Security, however includes more robust features like emergency backups.
     - category: Xfinity Home Security
-      text: Xfinity Home Security customers get ____ ___ _____ to keep customers security online even during an outage. 
+      text: Xfinity Home Security customers get ____ and _____ to keep customers security online even during an outage. 
       type: text
       options:
         -
-        - Cellular and Battery Backup
-        - Cloud Storage and Remote access
-        - Mobile Alerts and Notifications
-        - 24/7 Monitoring and Battery Backup
+        - Cellular and battery backup
+        - Cloud storage and remote access
+        - Mobile alerts and notifications
+        - 24/7 Monitoring and battery backup
       correct: 1
-      response: REPLACE --> Xfinity Home Security customers get cellular and battery backup to keep their security online even during an outage.
+      response: Xfinity Home Security customers get cellular and battery backup to keep their security online even during an outage.
     - category: Xfinity Home Security
       text: XHS customers get _____ and ______ to keep customers security online even during an outage.  
       type: text
       options:
         -
-        - Cloud Storage and Electrical Maintenance
-        - Server Storage and Electrical Maintenance
-        - On call technician and cell backup
-        - Cellular and Battery Backup
+        - Cloud storage and electrical maintenance
+        - Server storage and electrical maintenance
+        - On-call technician and cell backup
+        - Cellular and battery backup
       correct: 4
       response: Xfinity Home Security includes two kings of backup – cellular and battery – so customers can have confidence in their service, even during an outage.
     - category: Xfinity Home Security
@@ -135,21 +135,21 @@ questions:
       type: text
       options:
         -
-        - Cellular Data Backup
-        - Cloud Storage with<br>Bird/Insect Recording
-        - 24/7 Monitoring and Support
-        - "7 Second Reporting Latency"
+        - Cellular data backup
+        - Cloud storage with<br>bird/insect recording
+        - 24/7 Monitoring and support
+        - 7 Second reporting latency
       correct: 3
-      response:  REPLACE --> Xfinity Home Security has 24/7 monitoring and support to keep customers' homes safe.
+      response:  Xfinity Home Security has 24/7 monitoring and support to keep customers' homes safe.
     - category: Xfinity Home Security
       text: "Get a clear view of your home at any time with HD live video with:" 
       type: text
       options:
         -
         - 3-D Imaging
-        - Night Vision
-        - Infrared Imaging
-        - Safe Vision
+        - Night vision
+        - Infrared imaging
+        - Safe vision
       correct: 2
       response:  Night vision on Xfinity Cameras and Video Doorbells are automatically enabled for compatible devices allowing for visibility in low-light conditions
     - category: Xfinity Home Security
@@ -157,12 +157,12 @@ questions:
       type: text
       options:
         -
-        - Voice-activated Smart Locks
-        - Limited Access Cloud Storage
-        - Short-term Contracts
-        - Live and Recorded Video
+        - Voice-activated smart locks
+        - Limited access cloud storage
+        - Short-term contracts
+        - Live and recorded video
       correct: 4
-      response:  REPLACE --> Xfinity Home Security offers live and recorded video with cloud storage to keep customers' homes safe.
+      response:  Xfinity Home Security offers live and recorded video with cloud storage to keep customers' homes safe.
     
   regular: 
     - category: Xfinity Smart Home
@@ -391,7 +391,7 @@ questions:
       options:
         -
         - 24/7 Pro monitoring
-        - 24/7 video recording
+        - 24/7 Video recording
         - Remote access and control
         - Cellular and battery backup
       correct: 1
