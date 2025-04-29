@@ -183,34 +183,6 @@ svg
 .lines
     filter: drop-shadow(0px 0px 5px $xm-gray)
     stroke: $xm-secondary
-#board
-    g#A1
-        g
-            // transform-origin: top left !important
-    g#A2
-        g
-            // transform-origin: top center !important
-    g#A3
-        g
-            // transform-origin: top right !important
-    g#B1
-        g
-            // transform-origin: center left !important
-    g#B2
-        g
-            // transform-origin: center !important
-    g#B3
-        g
-            // transform-origin: center right !important
-    g#C1
-        g
-            // transform-origin: bottom left !important
-    g#C2
-        g
-            // transform-origin: bottom center !important
-    g#C3
-        g
-            // transform-origin: bottom right !important
 
 .XSquare
     z-index: 50
@@ -251,8 +223,8 @@ svg
     path.hitspot
         fill: none
     path
-        fill: lighten($xm-gray, 8%)
-        stroke: lighten($xm-gray, 8%)
+        fill: none
+        stroke: $xm-gray
     &:hover
         path.hitspot
             opacity: 0
@@ -292,7 +264,7 @@ svg
         fill: $xm-primary
 
 .house
-    fill: lighten($xm-spotlight, 20%)
+    fill: $xm-gray
     .eval
         display: none
     &.won

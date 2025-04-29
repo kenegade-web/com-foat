@@ -111,7 +111,6 @@ export const mutations = {
                 break
             case 'game':
                  // After player's move, make computer move if game is not over
-                
                 setTimeout(() => {
                     this.commit('checkWin')
                     console.log('hasWinner', state.isRoundEnd)
@@ -146,7 +145,6 @@ export const mutations = {
         }, time);
     },
     setQuestions(state) {
-        // state.questionBank = state.data.questions.sort(() => 0.5 - Math.random())
         state.questionBank[0] = state.data.questions.regular.map(i => i).sort(() => Math.random() - 0.5).filter(i => i.category === 'Xfinity Smart Home')
         state.questionBank[1] = state.data.questions.regular.map(i => i).sort(() => Math.random() - 0.5).filter(i => i.category === 'Xfinity Home Security')
         state.questionBank[2] = state.data.questions.regular.map(i => i).sort(() => Math.random() - 0.5).filter(i => i.category === 'Home Solutions')
@@ -182,12 +180,11 @@ export const mutations = {
             setTimeout(() => {
                 this.commit('toggleModal')
             }, 4500))
-            : this.commit('toggleModal')
+        : this.commit('toggleModal')
     },
 
     togglePlayer(state) { 
         state.gamepiece = state.gamepiece === 'X' ? 'O' : 'X'
-        // state.activeSquare = ''
     },
 
     handleAnswer(state, val) {
@@ -212,6 +209,7 @@ export const mutations = {
         // Find best move for computer
         const bestMove = this.commit('findBestMove')
         this.commit('handleSquare', false)
+        this.commit('handleAnimate', 'checkSpace')
         this.commit('checkWin')
 
         state.firstPlay && (
@@ -290,7 +288,6 @@ export const mutations = {
             oSquare.style.display = 'block'
             openSquare.style.display = 'none'
         }
-        this.commit('handleAnimate', 'checkSpace')
     },
 
     checkWin(state) {

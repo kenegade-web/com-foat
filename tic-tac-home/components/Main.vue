@@ -22,7 +22,7 @@ import { animations } from '../assets/gsap'
 export default {
     middleware: ['password-protect'],
     mixins: [animations],
-    computed: { ...mapGetters({}), ...mapState(['view', 'animate']) },
+    computed: { ...mapGetters({}), ...mapState(['view', 'animate','activeSquare']) },
     mounted() {
         this.$store.commit('setQuestions')
         this.playIntro()
@@ -32,11 +32,7 @@ export default {
         view(val) {
             if (val === 'game') {
                 this.$nextTick(() => {
-                    this.setBoard()
                     this.playBoard()
-                    // setTimeout(() => {
-                    //     this.$store.commit('handleTimer')
-                    // }, 4000)
                 })
             }
         },
@@ -70,6 +66,11 @@ export default {
             if (val === 'buttons') {
                 this.$nextTick(() => {
                     this.playButtons()
+                })
+            }
+            if (val === 'board') {
+                this.$nextTick(() => {
+                    this.playBoard()
                 })
             }
             if (val === 'question') {

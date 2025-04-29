@@ -222,7 +222,7 @@ export default {
                     // span.rank-3:nth-of-type(3)
                     //         background: darken(desaturate($x-purple, 40%), 30%)
             &:nth-child(3)
-                border-left: 2px solid lighten($xm-primary, 44%)
+                border-left: 2px solid $xm-gray
             div
                 width: 100%
                 span

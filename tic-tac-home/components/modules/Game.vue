@@ -9,7 +9,7 @@
         +house
         +house
         +house
-    .game-board
+    .game-board(:class='{ freeze: freeze }')
         +board
 
 </template>
@@ -17,7 +17,7 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({}), ...mapState(['view', 'modal', 'correct', 'gamepiece', 'round', 'showStatus']) },
+    computed: { ...mapGetters({}), ...mapState(['view', 'modal', 'correct', 'gamepiece', 'round', 'showStatus', 'freeze']) },
     mounted() {
         // Add event listeners to all board squares
         const squares = document.querySelectorAll('.hitspot');
@@ -30,7 +30,12 @@ export default {
                 }
             });
         });
-        this.$store.commit('toggleStatus', { val: true, time: 4000 });
+        // this.$nextTick(() => {
+        //     this.$store.commit('handleAnimate', 'board');
+        // });
+        setTimeout(() => {
+            this.$store.commit('toggleStatus', { val: true, time: 3000 });
+        }, 2000);
     },
     methods: {
         handleAudio(mode, id) {

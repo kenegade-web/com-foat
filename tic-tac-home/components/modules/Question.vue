@@ -8,7 +8,7 @@
         p.response-text(v-if='response') {{ questionContent.response }}
     footer(:class='{ }')
         .next(v-if='response')
-            button(@click='handleView').primary next
+            button(@click='handleNext').primary next
         .option(:class='{img: questionContent.type === "image" }' v-else v-for='option, i in options')
             button(@click='handleAnswer' :data-choice="option" :data-option='i + 1' v-html="option" v-if="questionContent.type !== 'image'").primary
             button.img(@click='handleAnswer' :data-choice="option" :data-option='i + 1' v-else)
@@ -57,12 +57,12 @@ export default {
             }
           )
         },
-        handleView() {
+        handleNext() {
             this.$store.commit('toggleModal')
+            this.$store.commit('handleAnimate', 'checkSpace')
             setTimeout(() => {
-                this.$store.commit('handleAnimate', 'updateSpace')
                 this.$store.commit('handleView')
-            }, 1000)
+            }, 2000)
             this.$store.commit('handleFreeze', { val: true, time: 2500 })
         },
     },
