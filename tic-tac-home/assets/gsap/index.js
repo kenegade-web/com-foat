@@ -65,17 +65,8 @@ export const animations = {
             tl
             .from('.game-module', { y: +200, scale: 0.7, opacity: 0, transformOrigin: '50%', duration: 1.5, ease: "back.out" })
             .from('rect[id^="horizon"]', { scale: 0, transformOrigin: '50%', stagger: 0.5, duration: 1.5, ease: "power.inOut" }, '<-.25' )
-                .from('rect[id^="vert"]', { scale: 0, transformOrigin: '50%', stagger: 0.5, duration: 1.5, ease: "power.inOut" }, '>-.5')
-                .from('g[id^=A], g[id^=B], g[id^=C]', { transformOrigin: '50%', opacity: .85, scale: .85, duration: .15, stagger: .1, ease: "back.out" },'>2.5')
-            //     .to('.clpIcon', {opacity: 1})
-            //     .to('#board path[id$=BG][id^=C]', {
-            //         duration: 0.5,
-            //         fill: 'transparent',
-            //         stroke: 'transparent',
-            //         ease: 'power1.inOut'
-            //     }, '< - 1')
-            //     .add(() => this.moveSpace(), '>')
-            // this.$store.commit('handleView')
+            .from('rect[id^="vert"]', { scale: 0, transformOrigin: '50%', stagger: 0.5, duration: 1.5, ease: "power.inOut" })
+            .from('.open-house', { transformOrigin: '50%', rotation: -45, opacity: .85, scale: .25, duration: .25, stagger: .03, ease: "back.out"} ,'>2.3')
 
         },
         endAnimate() {

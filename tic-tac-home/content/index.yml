@@ -9,8 +9,8 @@ intro:
     subhead: How to play
     copy:
       first: Choose a square and answer a question. A right answer wins with an X! Get it wrong and the square is open for O.
-      second: Unblock a claimed square by answering an expert Level question. Then get a second chance to claim the square.
-      third: Round 1 tests Xfinity Smart Home Knowledge. Round 2 hits Xfinity Home Security and round 3 includes both.
+      second: Unblock a claimed square by answering an expert level question. Then get a second chance to claim the square.
+      third: Round 1 tests Xfinity Smart Home knowledge. Round 2 hits Xfinity Home Security and Round 3 includes both.
     button: Play
 responses:
   correct:
@@ -387,7 +387,7 @@ questions:
       response: Xfinity Home Security is a full-featured home security solution.
 
     - category: Xfinity Home Security
-      text: Which Xfinity Home Security feature insures the customer is monitored for break-ins, and fire and carbon monoxide emergencies 24 hours a day?
+      text: Which Xfinity Home Security feature ensures the customer is monitored for break-ins and fire and carbon monoxide emergencies 24 hours a day?
       options:
         -
         - 24/7 Pro monitoring
@@ -427,7 +427,7 @@ questions:
       response: Both Xfinity Home Security and Xfinity Smart Home use smart devices. Referring to them as "smart home devices" could be confusing.
 
     - category: Home Solutions
-      text: True or False? The Xfinity Home brand has been retired and replaced by two new products, Xfinity Smart Home and Xfinity Home Security.
+      text: "True or False? The Xfinity Home brand has been retired and replaced by two new products: Xfinity Smart Home and Xfinity Home Security."
       options:
         -
         - "True"

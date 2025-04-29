@@ -2,7 +2,7 @@
 
 .outro-module.flex.flex-col.max-w-7xl.relative
     header.flex.flex-col.mb-6
-        img.w-16(src="img/home-icon.svg")
+        img.w-16(src="~static/img/home-icon.svg")
         h1(v-html="title")
     section
         //- .video
