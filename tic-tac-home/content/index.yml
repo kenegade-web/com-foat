@@ -203,7 +203,7 @@ questions:
         - "True"
         - "False"
       correct: 1
-      response: Yes! With 24/7 continuous recording and up to seven days of saved video, the past is always at a customer's fingertips.
+      response: With 24/7 continuous recording and up to seven days of saved video, the past is always at a customer's fingertips.
 
     - category: Xfinity Smart Home
       text: Build your smart home with a variety of devices and control them all through the ________.

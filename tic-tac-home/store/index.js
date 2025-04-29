@@ -113,7 +113,6 @@ export const mutations = {
                  // After player's move, make computer move if game is not over
                 setTimeout(() => {
                     this.commit('checkWin')
-                    console.log('hasWinner', state.isRoundEnd)
                     !state.isRoundEnd && (this.commit('togglePlayer'), this.commit('computerMove'))
                     this.commit('resetQuestion')
                 }, 1000)
@@ -330,6 +329,7 @@ export const mutations = {
             // Get all squares at once and reset their display
             state.question = 1
             state.round++
+            state.correct = []
             this.commit('updateQuestions')
             this.commit('resetBoard')
 
