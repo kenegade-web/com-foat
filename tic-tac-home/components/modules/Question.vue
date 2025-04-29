@@ -57,7 +57,9 @@ export default {
         },
         handleNext() {
             this.$store.commit('toggleModal')
-            this.correct.includes(this.question) && this.$store.commit('handleAnimate', 'checkSpace')
+            setTimeout(() => {
+                this.correct.includes(this.question) && this.$store.commit('handleAnimate', 'checkSpace')
+            }, 2000);
             setTimeout(() => {
                 this.$store.commit('handleView')
             }, 2500)
