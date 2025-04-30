@@ -29,7 +29,7 @@ export const state = () => ({
     boardScroll: false,
     formResponse: '',
     showLeaderboard: false,
-    showForm: false,
+    showForm: true,
     time: '',
     timeraw: '',
     timeRestart: false,
@@ -59,7 +59,7 @@ export const state = () => ({
         timeraw: ''
     },
     formTest: {
-        event_id: 'mobile_mover_event',
+        event_id: 'mobile_challenge_event',
         display_name: '',
         email: '',
         score: '',
@@ -80,9 +80,9 @@ export const getters = {
 }
 
 export const mutations = {
-    handleEventId(state) {
-      document.location.pathname.indexOf('yammer') > -1 ? (this.commit('handleGameLive', false), state.entry.event_id = 'mobile_mover_yammer', state.isYammer = true) : state.entry.event_id = 'mobile_mover_event'
-    },
+    // handleEventId(state) {
+    //   document.location.pathname.indexOf('yammer') > -1 ? (this.commit('handleGameLive', false), state.entry.event_id = 'mobile_mover_yammer', state.isYammer = true) : state.entry.event_id = 'mobile_mover_event'
+    // },
     handleGameLive(state, payload) {
       state.gameLive = payload
     },
@@ -95,11 +95,12 @@ export const mutations = {
         switch (state.view) {
             case 'intro':
                 state.howto ?
-                    (state.view = 'game', this.commit('GA_STARTENDDATAPUSH', 'start')) :
+                  (state.view = 'game', this.commit('GA_STARTENDDATAPUSH', 'start')) :
                   (state.howto = true,
                   this.dispatch("audio/handleAudio", { mode: "play", audioId: "music" }))
                 break
-            case 'game':
+          case 'game':
+
                 state.modal = !state.modal
                 state.end && (this.commit('handleAnimate', 'ender'), setTimeout(() => this.commit('handleEnd'), 2000))
                 break
@@ -160,7 +161,8 @@ export const mutations = {
     },
     timerFirstGo(state) {
         state.timerGo = !state.timerGo, state.started = true
-    },
+  },
+
     setQuestions(state) {
       // state.questionBank = state.data.questions.sort(() => 0.5 - Math.random())
       let category1 = state.data.questions['category-1'].map(i => i).sort(() => Math.random() - 0.5)
@@ -182,7 +184,8 @@ export const mutations = {
         random.forEach(i => arr4= [...arr4, category4[i]])
         random.forEach(i => arr5 = [...arr5, category5[i]])
         state.questionBank = [...arr1, ...arr2, ...arr3, ...arr4, ...arr5]
-    },
+  },
+
     handleAnswer(state, val) {
         const check = (a, b) => b.every(n => a.includes(n))
         if (val) {
@@ -213,7 +216,7 @@ export const mutations = {
     handleProgress(state) {
         if (state.question%3 == 0) { state.category++ }
         state.question++
-            state.response = false
+        state.response = false
         state.animate = 'move'
         setTimeout(() => {
             this.commit('handleTimer')
@@ -231,10 +234,10 @@ export const mutations = {
         state.entry.timeraw = payload.timeraw
     },
     GA_DATAHANDLE(state, payload) {
-        // state.gaData.category = payload.category
-        // state.gaData.question = payload.question
+        state.gaData.category = payload.category
+        state.gaData.question = payload.question
         state.gaData.choice = payload.choice
-        // window.dataLayer.push(state.gaData)
+        window.dataLayer.push(state.gaData)
         // console.log(state.gaData.event)
       },
     GA_DATAPUSH(state) {
@@ -258,7 +261,8 @@ export const mutations = {
     },
     setUser(state, payload) {
         state.entry.display_name = payload.display_name
-        state.entry.email = payload.email
+      // state.entry.email = payload.email
+        state.howto = true
         state.showForm = false
     },
     handleForm(state, payload) {
@@ -270,16 +274,15 @@ export const mutations = {
             state.formResponse = state.data.form.formResponse :
             state.formResponse = 'Something went wrong.<br>Please try again.'
     }
-
-
 }
 export const actions = {
     getLeaderboard({ commit, state }) {
-        this.$axios.get(state.axiosLink + '/event-leaderboard/' + state.entry.event_id)
-            .then(res => {
-                console.log(res.data)
-                commit('setLeaderboard', res.data)
-            }).catch(err => console.log(err))
+      commit('setLeaderboard', state.dummy)
+        // this.$axios.get(state.axiosLink + '/event-leaderboard/' + state.entry.event_id)
+        //     .then(res => {
+        //         console.log(res.data)
+        //         commit('setLeaderboard', res.data)
+        //     }).catch(err => console.log(err))
     },
     postScore({ commit, state }, payload) {
         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')

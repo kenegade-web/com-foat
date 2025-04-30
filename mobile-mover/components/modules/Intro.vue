@@ -3,12 +3,17 @@
     include ../../assets/pug/index
     #intro.intro.max-w-7xl.relative(v-if='!howto')
         header
-            h1.mt-4.mb-0 Xfinity Mobile and Comcast Business Mobile present
+            h1.mt-4.mb-6 Xfinity Mobile and Comcast Business Mobile present
         section.flex-col
             img#mtm.mtm(src="img/mc-logo.png")
-            p.mb-8(v-html="data.selection.copy")
+            //- p.mb-8(v-html="data.selection.copy")
+            div.py-2(v-if='showForm')
+              p.mb-4.px-8(class="w-10/12 mx-auto") Play the <strong>Mobile Challenge</strong> game for your chance to win <strong>a great prize</strong>!
+                //- p Get Ready To Win Big!
+                    //- li.ml-10 Every Comcast employee wins with big new discounts on <strong>Xfinity Mobile</strong>!
+              ModulesForm
             //- p.text-3xl.my-3 Comcast employees can now save big with Xfinity Mobile.<br/>Plus, play this latest Xfinity Mobile game for a chance to win a great prize!
-        footer
+        footer(v-if='!showForm')
             button.primary(@click='handleView') {{data.button}}
     .selection.max-w-7xl.relative(v-else)
         header
@@ -16,7 +21,7 @@
         section.flex
             .last-step.w-full
                 p.title(v-html="data.selection.title")
-                .button-wrap.flex.mx-auto(class="w-11/12 md:w-10/12 md:mt-10")
+                .button-wrap.flex.mx-auto
                   button.primary(@click='setGamepiece' data-piece="phone")
                     +phoneButton
                     span Phone
@@ -211,12 +216,15 @@ export default {
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .intro-module
+        height: auto
+        min-height: 630px
         .intro
             header, section, footer
                 z-index: 2
             header
                 align-items: flex-start
                 margin-top: 1rem
+                height: 10%
             section
                 padding: 0
                 max-width: 100%
@@ -244,8 +252,8 @@ export default {
             header
                 height: 50%
                 img.mtm
-                    max-width: 88%
-                    margin: 0 4% 0 8%
+                    max-width: 75%
+                    margin: 4% 4% 0 4%
                     z-index: 2
                 .accents
                     z-index: 1
@@ -266,10 +274,9 @@ export default {
                     margin-right: 0
                     margin-bottom: 7.5%
                 div
-                    margin: 1.5rem 1.5rem 0 1.5rem
+                    margin: 1.5rem 0
                     padding: 0.5rem 0.25rem 1.5rem 0.25rem
                     &.last-step
-                        margin-left: 1.5rem
                         svg
                           margin-bottom: -15px
                           margin-top: -15px

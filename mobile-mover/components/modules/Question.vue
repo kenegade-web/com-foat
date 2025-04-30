@@ -90,7 +90,7 @@ export default {
     @include glowy-grad-bg
     width: 96%
     height: 100%
-    max-height: 98%
+    max-height: 85%
     border-bottom: 5px #f6f5fa solid
     border-radius: 20px
     position: absolute
@@ -101,7 +101,6 @@ export default {
         @include flex-center
     header
         flex-flow: column
-        padding-top: 1rem
         p
             font-weight: 400
             font-size: 2.35rem
@@ -226,15 +225,20 @@ export default {
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .question-module
         grid-template-rows: 0.5fr 3fr 2fr
-        max-height: 97%
+        max-height: 90%
+        margin-top: 0
         section
             max-width: 95%
             margin: 0 auto
+            padding-top: 1rem
             p
                 flex-flow: column
                 padding: 0.5rem
                 max-width: 100%
                 margin: 0
+                font-size: 2.3rem
+                &.result
+                  width: 90%
         footer
             margin-bottom: 2rem
             .option
@@ -251,18 +255,19 @@ export default {
                 button
                     max-width:100%
                     font-size: 1.5rem
-                    padding: 0.25rem
-                    padding-top: 0.45rem
+                    padding: .65rem 1rem
+                    // padding-top: 0.45rem
                     &:hover
-                      color: $xm-white
+                      color: $xm-primary
             .next
                 width: 100%
                 height: 90px
                 align-self: flex-end
                 padding-bottom: 20px
                 button
+                    height: 67px
                     max-width: 80%
                     line-height: 1
-                    padding-bottom: 0.45rem
-                    font-size: 2rem
+                    padding-bottom: 0.7rem
+                    font-size: 1.5rem
 </style>

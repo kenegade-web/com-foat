@@ -1,6 +1,6 @@
 <template lang='pug'>
 .main-screen(:class='view')
-    header
+    header(:class="{nobg: view !== 'game' }")
         ModulesAudio
         h1(v-if='view === "game"') Mobile Challenger
         //- .logo(v-if="view !== 'intro' && view !== 'outro'")
@@ -10,8 +10,8 @@
         ModulesIntro(v-if='view === "intro"')
         ModulesGame(v-if='view === "game"')
         ModulesOutro(v-if='view === "outro"')
-    //- footer
-        //- ModulesTimer(v-if='view === "game"')
+    footer(v-if='view === "game"')
+        ModulesTimer(v-if='view === "game"')
     ModulesBackground
 </template>
 
@@ -25,7 +25,7 @@ export default {
     computed: { ...mapGetters({}), ...mapState(['view', 'animate']) },
     mounted() {
       this.$store.commit('setQuestions')
-      this.$store.commit('handleEventId')
+      // this.$store.commit('handleEventId')
       this.$nextTick(() => {
         this.$store.dispatch('getLeaderboard')
       })
@@ -38,9 +38,7 @@ export default {
                 this.$nextTick(() => {
                     this.setBoard()
                     this.playBoard()
-                    setTimeout(() => {
-                        this.$store.commit('handleTimer')
-                    }, 4000)
+
                 })
             }
         },
@@ -86,7 +84,7 @@ export default {
     @include flex-center-absolute
     @include x-font
     display: grid
-    grid-template-rows: .25fr 5fr 1fr
+    grid-template-rows: 0.25fr 5fr 0.75fr
     overflow: hidden
     color: $xm-black
     header, section, footer
@@ -94,6 +92,8 @@ export default {
         width: 100vw
     header
         background: url(~/static/img/mobile-challenge-grad.png) no-repeat center center
+        &.nobg
+          background: none
         background-size: cover
         min-height: 55px
         z-index: 10
@@ -111,7 +111,7 @@ export default {
         padding: 1rem 0
         z-index: 12
     footer
-        background: #230954
+        background: linear-gradient(169deg, #CECBEF, #ffffff)
         min-height: 50px
         z-index: 10
 //
@@ -143,7 +143,7 @@ export default {
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .main-screen
-        grid-template-rows: 1fr 5fr 1fr
+        grid-template-rows: 0.75fr 5fr 1fr
         overflow-y: visible
         header
             min-height: auto

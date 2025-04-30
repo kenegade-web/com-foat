@@ -1,16 +1,16 @@
 <template lang='pug'>
-.form-module
+.form-module.mx-auto
   .form.text-left
     p
       label(for='display_name')
         span *
         | Name to Display on the Leaderboard
       input(type='text' v-model='entry.display_name' placeholder="Name to Display")
-      label.mb-0.pb-0.leading-5(for='email')
-        span *
-        | Comcast Employee Email
-      input(type='email' v-model='entry.email' placeholder="first_last@comcast.com" )
-      span.text-sm.float-left.pl-3.pb-3.text-gray-600 Work email only, please
+      //- label.mb-0.pb-0.leading-5(for='email')
+      //-   span *
+      //-   | Comcast Employee Email
+      //- input(type='email' v-model='entry.email' placeholder="first_last@comcast.com" )
+      //- span.text-sm.float-left.pl-3.pb-3.text-gray-600 Work email only, please
       p.text-sm.float-left.pl-3.pb-3.text-red-600.w-full(v-if="this.errors.length") Please correct the following error(s):
         ul
           li(v-for="error in errors") {{ error }}
@@ -44,11 +44,11 @@ export default {
       if (!this.entry.display_name) {
         this.errors.push("Name required.")
       }
-      if (!this.entry.email) {
-        this.errors.push('Valid Comcast email required.')
-      } else if (!this.validEmail(this.entry.email)) {
-        this.errors.push('Valid Comcast email required.')
-      }
+      // if (!this.entry.email) {
+      //   this.errors.push('Valid Comcast email required.')
+      // } else if (!this.validEmail(this.entry.email)) {
+      //   this.errors.push('Valid Comcast email required.')
+      // }
 
       if (!this.errors.length) {
         this.$store.commit('setUser', this.entry)
@@ -69,7 +69,7 @@ export default {
     display: flex
     flex-direction: column
     position: relative
-    width: 100%
+    width: 90%
     z-index: 1
     .form
         display: flex
@@ -79,7 +79,7 @@ export default {
         max-width: 80%
         input, label
             display: flex
-            font-size: 70%
+            font-size: 65%
             font-weight: 500
             text-align: left
             padding: 0.5rem
@@ -92,9 +92,11 @@ export default {
         input
             border-radius: 10px
             padding: 0.5rem .5rem 0rem 1rem
+            margin-left: auto
+            margin-right: auto
             margin-bottom: .5em
             border: 1px solid #d7d7d7
-            width: 100%
+            width: 90%
             font-weight: 300
             &:focus-visible
                 outline-color: green
@@ -108,11 +110,11 @@ footer
       height: 60px
       align-self: flex-end
       margin-bottom: 1.5rem
-      &.primary
-          background: #672375
-          border: 3px solid #230954
-          &:hover
-              background: #7C2A8D
+      // &.primary
+      //     background: #672375
+      //     border: 3px solid #230954
+      //     &:hover
+      //         background: #7C2A8D
     .option
         width: 100%
         display: flex

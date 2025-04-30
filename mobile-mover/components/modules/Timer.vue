@@ -1,8 +1,8 @@
 <template lang="pug">
 .timer
   .text-wrap
-    p.uppercase.time-title Game Timer
-    p.time
+    div.uppercase.time-title Game Timer
+    div.time
       span {{ this.minutes }}:
       span {{ this.seconds }}:
       span {{ this.milliseconds }}
@@ -26,6 +26,9 @@ export default {
   computed: {
     ...mapState(['timerGo', 'timeRestart'])
   },
+  mounted() {
+      this.commitTimer()
+  },
   watch: {
     timerGo(val) {
       this.payload.timeraw = this.totalTime
@@ -35,6 +38,11 @@ export default {
     }
   },
   methods: {
+    commitTimer() {
+      setTimeout(() => {
+          this.$store.commit('handleTimer')
+      }, 4000)
+    },
     goTime() {
       this.timeStart = new Date().getTime()
       this.quizTimer = setInterval(() => {
@@ -78,18 +86,18 @@ export default {
     z-index: 1000
     top: 0
     left: 0
-    margin-top: 25px
+    // margin-top: 25px
   .time-title
     font-size: 1.5rem
     line-height: .5
-    color: white
+    color: $xm-purple
   .time
-    font-size: 3rem
-    color: white
+    font-size: 2.5rem
+    color: $xm-purple
     span
       text-align: center
       display: inline-block
-      min-width:  74px
+      min-width:  60px
       &:nth-child(3)
         text-align: left
 

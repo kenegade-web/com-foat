@@ -168,7 +168,7 @@ export const animations = {
                 }, '<')
                 .add(() => this.$store.commit('handleView'), '> +0.5')
         },
-      updateSpace() {
+        updateSpace() {
             let isCorrect = this.correct.includes(this.question)
             let active = isCorrect  ? `#MT${this.question}` : `#MF${this.question}`
             let remove = isCorrect  ? `#MF${this.question}` : `#MT${this.question}`

@@ -38,16 +38,20 @@ export default {
     .game-board
         @include flex-center-fill
         background: none
-        width: 96%
+        width: 90%
         height: 100%
-        max-height: 98%
+        max-height: 90%
         z-index: 1
         border-radius: 80px
         margin-top: 2vh
         transition: all 0.5s
         &.faded
-            opacity: 0.25
+            opacity: 0.05
             transition: all 0.5s
+            // filter: blur(5px)
+            // width: 96%
+            // height: 100%
+            // max-height: 98%
         .tally
             @mixin x-font-bold
             color: white
@@ -55,7 +59,7 @@ export default {
             line-height: 2.5rem
             text-transform: uppercase
             opacity: 0.35
-            padding: 0.3rem 1.5rem 0rem 1.5rem
+            padding: 0.3rem 1.5rem .2rem 1.5rem
             background: $xm-primary
             border-radius: 20px
             position: absolute
@@ -67,12 +71,12 @@ export default {
         height: 100%
 #board, #path, #grad, span
     max-width: 1280px
-    scale: 1.1
+    // scale: 1.1
 #grad
     width: 98%
     height: 98%
     z-index: -1
-    scale: 1.1
+    // scale: 1.1
 //
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
