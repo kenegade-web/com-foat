@@ -115,7 +115,7 @@ export default {
     background-image: url('~static/img/mobile-challenge-grad-vert.png')
     background-size: cover
     background-color: #230954
-    height: 100vh
+    height: 100%
     // background-color: #e9e6f3
     header
         // background-color: #230954
@@ -125,7 +125,7 @@ export default {
         justify-content: center
         align-items: center
         width: 100%
-        height: 17vh
+        height: 15vh
         img
           max-width: 70%
           &.mtm
@@ -136,7 +136,7 @@ export default {
     .modal
         position: relative
         display: flex
-        height: 80vh
+        height: 85vh
         width: 100vw
         background: none
         border-radius: 80px
