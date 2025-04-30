@@ -8,7 +8,7 @@
             img#mtm.mtm(src="img/mc-logo.png")
             //- p.mb-8(v-html="data.selection.copy")
             div.py-2(v-if='showForm')
-              p.mb-4.px-8(class="w-10/12 mx-auto") Play the <strong>Mobile Challenge</strong> game for your chance to win <strong>a great prize</strong>!
+              p.mb-4.px-8(class="w-10/12 mx-auto") Play the <strong>Mobile Challenger</strong> to earn your place on the leaderboard.<br> Climb high and you could be entered to win!
                 //- p Get Ready To Win Big!
                     //- li.ml-10 Every Comcast employee wins with big new discounts on <strong>Xfinity Mobile</strong>!
               ModulesForm
@@ -17,8 +17,8 @@
             button.primary(@click='handleView') {{data.button}}
     .selection.max-w-7xl.relative(v-else)
         header
+        section.flex-col
             img.pl-3.mt-4.mtm(src="img/mc-logo.png")
-        section.flex
             .last-step.w-full
                 p.title(v-html="data.selection.title")
                 .button-wrap.flex.mx-auto
@@ -31,7 +31,7 @@
                   button.primary(@click='setGamepiece' data-piece="watch")
                     +watchButton
                     span Watch
-                //- p.mt-8 HINT: Answering quickly is good, but answering correctly is better.
+                p.mt-12.mb-8 HINT: Answering quickly is good, but answering correctly is better.
         footer
 </template>
 
@@ -53,9 +53,9 @@ export default {
   },
   watch: {
     howto(){
-      if (this.selection) {
-        this.$store.commit('handleAnimate', 'buttons')
-      }
+      this.$store.commit('handleAnimate', 'buttons')
+      // if (this.selection) {
+      // }
     }
   }
 }
@@ -83,7 +83,7 @@ export default {
             margin: 0 10%
             img.mtm
                 max-width: 82%
-                max-height: 35vh
+                max-height: 25vh
             p
                 font-weight: 400
                 font-size: 1.7rem
@@ -95,6 +95,7 @@ export default {
                 align-self: flex-end
                 margin-bottom: 1.5rem
     .selection
+
         postion: relative
         display: flex
         flex-direction: column
@@ -105,9 +106,6 @@ export default {
         border-radius: 20px
         z-index: 99
         header
-            img.mtm
-                max-width: 26%
-                max-height: 15vh
         section
             padding: 0.5rem
             max-width: 98%
@@ -115,53 +113,43 @@ export default {
             min-height: 420px
             z-index: 10
             position: relative
-            img.board
-              border: 14px double #ffffff
-              box-shadow: 0 0 10px #b0b0b0
-              max-width: 32%
-              margin-right: 4%
-            div
-                &.last-step
-                    .button-wrap
-                      justify-content: space-evenly
-
-                      button
-                        background: url(~/static/img/mobile-challenge-grad.png)
-                        background-size: cover
+            img.mtm
+                max-width: 26%
+                max-height: 15vh
+                margin-bottom: 1.5rem
+            .last-step
+                .button-wrap
+                    margin-top: 1rem
+                    justify-content: space-evenly
+                    width: 70vw
+                    button
+                        background: linear-gradient(183deg, #7a30fe, $xm-primary)
                         position: relative
                         height: auto
                         width: auto
                         border-radius: 15px
-                        transition: background 0.3s ease-in-out
+                        // transition: background 0.3s ease-in-out
                         min-height: 190px
                         svg
-                          position: relative
-                          max-height: 200px
+                            position: relative
+                            max-height: 200px
                         &:hover
-                          transition: background 0.3s ease-in-out
-                          background: linear-gradient(45deg, $xm-white 10%, $xm-gray 40%, $xm-gray 60%, $xm-white 98%)
-                          box-shadow: 0 0 19px #5a23b9
-                          // border: 7px solid #CECBEF
-                          // filter: drop-shadow(0 0 19px #5a23b9)
-                          color: $xm-primary
+                            transition: background 0.3s ease-in-out
+                            background: linear-gradient(45deg, $xm-white 10%, $xm-gray 40%, $xm-gray 60%, $xm-white 98%)
+                            box-shadow: 0 0 19px #5a23b9
+                            // border: 7px solid #CECBEF
+                            // filter: drop-shadow(0 0 19px #5a23b9)
+                            color: $xm-primary
                         span
-                          display: block
-                p
-                    font-size: 1.7rem
-                    font-weight: 400
+                            display: block
+                p:last-child
+                    font-size: 1.5rem
+                    font-weight: 300
                     line-height: 1.1
-                    &.title
-                        // @include large-title
-                        @include x-font
-                        margin: 10px auto 0rem
-                        font-size: max(2rem,min(3vw,4rem))
-                        letter-spacing: -2px
-                        color: #303030
-                        font-weight: normal
-        footer
-            button
-                align-self: flex-end
-                margin-bottom: 4%
+                footer
+                    button
+                        align-self: flex-end
+                        margin-bottom: 4%
 
 //
 
@@ -251,42 +239,31 @@ export default {
             max-height: 95%
             header
                 height: 50%
+            section
                 img.mtm
                     max-width: 75%
                     margin: 4% 4% 0 4%
                     z-index: 2
-                .accents
-                    z-index: 1
-                    &.left
-                        top: 1%
-                        left: 1%
-            section
                 flex-flow: row wrap
                 padding: 0
                 max-width: 100%
                 margin: 0
                 min-height: 420px
-                img.board
-                    border: 14px double #ffffff
-                    box-shadow: 0 0 10px #b0b0b0
-                    width: 76%
-                    max-width: 100%
-                    margin-right: 0
-                    margin-bottom: 7.5%
-                div
+                .last-step
                     margin: 1.5rem 0
                     padding: 0.5rem 0.25rem 1.5rem 0.25rem
-                    &.last-step
-                        svg
-                          margin-bottom: -15px
-                          margin-top: -15px
+                    .button-wrap
+                        width: 95%
+                    svg
+                        margin-bottom: -15px
+                        margin-top: -15px
                     p
                         font-size: 1.7rem
                         font-weight: 400
                         line-height: 1.1
                         &:last-child
                             max-width: 95%
-                            margin: 0 auto
+                            margin: 2rem auto 0
                             padding: 0
             footer
                 button

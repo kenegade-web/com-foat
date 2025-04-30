@@ -58,9 +58,8 @@ export const animations = {
         },
         playButtons() {
             const tl = gsap.timeline({ delay: 0.5 })
-          tl
-              .from('.howto', { opacity: 0, scale: .5, duration: .5, ease: "power1.inOut" })
-              .from('.button-wrap button', { opacity: 0, scale: .5, y:"+60", stagger: .33,  duration: .5, ease: "back.out" })
+            tl
+              .from('.button-wrap button', { opacity: 0, scale: .5, y:"+60", stagger: .5,  duration: .75, ease: "back.out" })
         },
       playQuestion() {
         setTimeout(() => { this.$store.dispatch("audio/handleAudio", { mode: "play", audioId: "fly_in" }) }, 500)
@@ -68,7 +67,7 @@ export const animations = {
             tl
               .from('.question-module', { opacity: 0, scale: .3, rotation: -10, duration: .5, ease: "power1.inOut" })
               .add(() => this.textReveal(), '<')
-        },
+      },
       playBoard() {
             setTimeout(() => { this.$store.dispatch("audio/handleAudio", { mode: "play", audioId: "pop_sound" }) }, 1000)
             const tl = gsap.timeline()
@@ -85,8 +84,8 @@ export const animations = {
                 }, '< - 1')
                 .add(() => this.moveSpace(), '>')
 
-        },
-        endAnimate() {
+      },
+      endAnimate() {
             const tl = gsap.timeline()
             tl
                 .to(".gamepiece", {

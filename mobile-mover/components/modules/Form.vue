@@ -1,6 +1,6 @@
 <template lang='pug'>
 .form-module.mx-auto
-  .form.text-left
+  .form.mx-auto
     p
       label(for='display_name')
         span *
@@ -17,7 +17,7 @@
     //- .response(v-else)
     //-     img.max-h-64.mx-auto.pb-2(:src='data.image')
     //-     p.form-response(v-html='formResponse')
-  footer
+  footer.mx-auto
     button.primary(@click='checkForm') Submit
       //- button.secondary(@click='handleView("leaderboard")') LEADERBOARD
 </template>
@@ -32,7 +32,7 @@ export default {
     return {
       errors: [],
       entry: {
-        display_name: '',
+        display_name: 'Kenegade',
         email: '',
       }
     }
@@ -79,25 +79,27 @@ export default {
         max-width: 80%
         input, label
             display: flex
-            font-size: 65%
             font-weight: 500
-            text-align: left
             padding: 0.5rem
             font-weight: 600
+            color: #444
             span
                 font-size: 90%
-                text-align: left
         label
-          margin-top: 7%
+          font-size: 65%
+          margin: 3% auto 0%
+          display: block
+          text-align: center
         input
             border-radius: 10px
-            padding: 0.5rem .5rem 0rem 1rem
+            padding: .5rem 1rem
             margin-left: auto
             margin-right: auto
-            margin-bottom: .5em
+            margin-bottom: 2em
             border: 1px solid #d7d7d7
             width: 90%
             font-weight: 300
+            text-align: center
             &:focus-visible
                 outline-color: green
                 outline-style: solid
@@ -115,24 +117,7 @@ footer
       //     border: 3px solid #230954
       //     &:hover
       //         background: #7C2A8D
-    .option
-        width: 100%
-        display: flex
-        justify-content: space-evenly
-        button
-            height: 40px
-            font-size: 1.3rem
-            max-width: 230px
-            &.primary
-              background: #672375
-              border: 3px solid #230954
-              &:hover
-                  background: #7C2A8D
-@media only screen and (max-device-width: 550px) and (orientation: portrait)
-    .option
-        flex-direction: column
-        button
-            margin: 4% auto
+
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
   .form-module
         .form
@@ -152,7 +137,7 @@ footer
       .form
         max-width: 100%
         label
-          margin: 0
+          margin: 7% auto 2%
         input
           padding: 1rem 0.5rem 1rem 1rem
       footer

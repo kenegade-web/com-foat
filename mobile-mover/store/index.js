@@ -262,7 +262,7 @@ export const mutations = {
     setUser(state, payload) {
         state.entry.display_name = payload.display_name
       // state.entry.email = payload.email
-        state.howto = true
+        this.commit('handleView')
         state.showForm = false
     },
     handleForm(state, payload) {

@@ -3,9 +3,6 @@
     header(:class="{nobg: view !== 'game' }")
         ModulesAudio
         h1(v-if='view === "game"') Mobile Challenger
-        //- .logo(v-if="view !== 'intro' && view !== 'outro'")
-        //-     svg
-        //-         use(href='#logo')
     section
         ModulesIntro(v-if='view === "intro"')
         ModulesGame(v-if='view === "game"')

@@ -1,41 +1,40 @@
 <template lang='pug'>
 .leaderboard-page
     header
-        img.mtm(src="img/mm-logo-h.svg" @click='handlePreview')
-        .accents.left
-            img(src="img/swirl-dots-heart.png")
-        .accents.right
-            img(src="img/hearts-dots.png")
+      .mb-0.pl-10
+        img.mtm(src="img/mc-logo-leader.png")
+        p.text-white Play the Mobile Challenger to earn your place on the leaderboard.
+      .flex.pr-4(style="justify-content: end")
+        img.qr-code(src="img/challenge-qr-code.svg")
+
     .modal(:class='{"items-center": !gameLive}')
-        .column(class="qr-code w-1/6 max-w-xs flex-col justify-center" v-if='gameLive')
-            p(class="-mt-36 mb-12 text-3xl text-center text-white") Scan this code to play the game.
-            img.mtm(src="img/mm-qr-logo.svg")
-        .column(class="w-2/5" v-if='gameLive')
+        h1 Mobile Challenger Leaderboard
+        .column(v-if='gameLive')
             .ltm-rank
                 .rank #
-                span(v-for='el in top15' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.rowNum }}
+                span(v-for='el in top20' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.rowNum }}
             .ltm-name
                 .title name
-                span(v-for='el in top15' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.display_name }}
+                span(v-for='el in top20' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.display_name }}
             .ltm-score
                 .title score
-                span(v-for='el in top15' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.score }}
+                span(v-for='el in top20' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.score }}
             .ltm-time
                 .title time
-                span(v-for='el in top15' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.time }}
-        .column(class="w-2/5" v-if='gameLive')
+                span(v-for='el in top20' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.time }}
+        .column(class="w-1/2" v-if='gameLive')
             .ltm-rank
                 .rank.xs-d-none #
-                span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.rowNum }}
+                span(v-for='el in top40' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.rowNum }}
             .ltm-name
                 .title.xs-d-none name
-                span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.display_name }}
+                span(v-for='el in top40' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.display_name }}
             .ltm-score
                 .title.xs-d-none score
-                span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.score }}
+                span(v-for='el in top40' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.score }}
             .ltm-time
                 .title.xs-d-none time
-                span(v-for='el in top30' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.time }}
+                span(v-for='el in top40' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.time }}
         p(v-else class="md:w-2/4 text-2xl lg:text-4xl mt-12 leading-normal text-white text-center mx-auto") Check back soon to see where you rank on the leaderboard!
 </template>
 
@@ -58,19 +57,19 @@ export default {
         // ...mapState(['leaderboard']),
         // ...mapState({ leaderboard: 'dummy', boardScroll: 'boardScroll' }),
         ...mapState(['leaderboard', 'boardScroll', 'gameLive']),
-        top15() { return this.leaderboard.slice(this.boardsLeft[0], this.boardsLeft[1]) },
-        top30() { return this.leaderboard.slice(this.boardsRight[0], this.boardsRight[1]) },
+        top20() { return this.leaderboard.slice(this.boardsLeft[0], this.boardsLeft[1]) },
+        top40() { return this.leaderboard.slice(this.boardsRight[0], this.boardsRight[1]) },
         boardStart() {
-            return this.boardIndex * 15
+            return this.boardIndex * this.boardDivider
         },
         boardsLeft() {
-            return [this.boardIndex * 15, parseInt(this.boardIndex * 15 + 15)]
+            return [this.boardIndex * this.boardDivider, parseInt(this.boardIndex * this.boardDivider + this.boardDivider)]
         },
         boardsRight() {
-            return [(this.boardIndex + 1) * 15, parseInt((this.boardIndex + 1) * 15 + 15)]
+            return [(this.boardIndex + 1) * this.boardDivider, parseInt((this.boardIndex + 1) * this.boardDivider + this.boardDivider)]
         },
         boardLength() {
-            return this.leaderboard.length / 15
+            return this.leaderboard.length / this.boardDivider
         }
     },
 
@@ -78,6 +77,7 @@ export default {
         return {
             showLeader: false,
             boardIndex: 0,
+            boardDivider: 20,
         }
   },
     methods: {
@@ -91,9 +91,9 @@ export default {
                 this.boardIndex = 0
             }
         },
-        boardLength() {
-            this.boardLength > 2 && this.$store.commit('startBoardScroll')
-        },
+        // boardLength() {
+        //     // this.boardLength > 2 && this.$store.commit('startBoardScroll')
+        // },
         boardScroll(val) {
             console.log('boardScroll' + val)
             val ? setInterval(() => {
@@ -110,57 +110,52 @@ export default {
     @include x-font-bold
     display: flex
     justify-content: flex-start
-    align-items: center
-    flex-flow: column
-    height: 100vh
-    background-image: url('~static/img/mm-gradient.png')
+    flex-direction: column
+
+    background-image: url('~static/img/mobile-challenge-grad-vert.png')
     background-size: cover
     background-color: #230954
+    height: 100vh
     // background-color: #e9e6f3
     header
-        height: 15%
+        // background-color: #230954
+        display: grid
+        grid-template-columns: 2fr 1fr
+        flex-direction: row
+        justify-content: center
+        align-items: center
         width: 100%
-        background-color: #230954
-        img.mtm
-            height: 98%
-            padding: 1rem 0
-            margin: 0 auto
-        .accents
-            display: none
-            position: absolute
-            z-index: 1
-            &.left
-                top: 2%
-                left: 2%
-            &.right
-                bottom: 2%
-                right: 2%
-            img
-                max-width: 275px
+        height: 17vh
+        img
+          max-width: 70%
+          &.mtm
+            margin-botom: 10px
+          &.qr-code
+            max-width: 90%
+
     .modal
         position: relative
-        aspect-ratio: 16 / 9
         display: flex
-        width: 90vw
-        min-width: 1100px
-        height: 75%
+        height: 80vh
+        width: 100vw
         background: none
-        // background: transparentize($xm-white, 0.025)
-        // border: 8px solid $xm-primary
-        // border-left: 16px solid $xm-primary
-        // border-right: 16px solid $xm-primary
         border-radius: 80px
-        padding: 0.5rem 1rem
         z-index: 1
+        h1
+          width: 100%
+          position: absolute
+          text-align: center
+          color: white
         .column
+            margin-top: 50px
             display: flex
             padding: 1rem 1rem
-            &.qr-code
-                max-width: 280px
-                padding-left: 30px
-                padding-right: 30px
+            & > div
+            width: 100%
+            height: calc(100% - 50px)
+            display: flex
             .rank
-                font-size: 2.65vh
+                font-size: 2vw
                 // text-transform: uppercase
                 padding: 0.1rem 0.5rem
                 font-weight: bold
@@ -168,7 +163,7 @@ export default {
                 background: none
                 border-bottom: 1px solid #ffffff69
             .title
-                font-size: 2.65vh
+                font-size: 2vw
                 text-transform: uppercase
                 padding: 0.1rem 0.5rem
                 font-weight: bold
@@ -178,40 +173,51 @@ export default {
             div
                 span
                     line-height: 3.15vh
+                    font-weight: 300
                 span.rank-20
-                    font-size: 2.3vh
-                    line-height: 2.7vh
+                    // font-size: 2vw
+                    // line-height: 2.7vh
                     text-transform: uppercase
                     color: white
-                    border: 1px solid
-                    background: $x-purple
-                    margin-bottom: 0.15rem
+                    border-bottom: 1px solid
+                    // background: $x-purple
+                    // margin-bottom: 0.15rem
             .ltm-rank
                 text-align: center
-                span.rank-20
-                    border-right: 2px
-                    border-radius: 12px 0 0 12px
-                    margin-right: -1px
+                width: 10%
+                span
+                  color: white
+                // span.rank-20
+                //     border-right: 2px
+                //     border-radius: 12px 0 0 12px
+                //     margin-right: -1px
             .ltm-name
-                span.rank-20
-                    border-right: 1px
+                width: 50%
+                color: white
+                // span.rank-20
+                //     border-right: 1px
             .ltm-score
+                width: 25%
+                color: white
                 text-align: center
-                font-size: 2.3vh
-                span.rank-20
-                    border-right: none
-                    border-left: none
+                font-size: 2vw
+                // span.rank-20
+                //     border-right: none
+                //     border-left: none
             .ltm-time
                 text-align: right
-                font-size: 2.3vh
-                span.rank-20
-                    border-left: none
-                    border-radius: 0 12px 12px 0
-                    margin-left: -1rem
-                    width: calc(100% + 1rem)
-                    padding-left: 0
+                width: 25%
+                color: white
+                text-align: right
+                font-size: 2vw
+                // span.rank-20
+                //     border-left: none
+                //     border-radius: 0 12px 12px 0
+                //     margin-left: -1rem
+                //     width: calc(100% + 1rem)
+                //     padding-left: 0
                     // span.rank-1:first-of-type, span.rank-2:nth-of-type(2), span.rank-3:nth-of-type(3)
-                    //         font-size: 2.3vh
+                    //         font-size: 2vw
                     //         text-transform: uppercase
                     //         color: white
                     //         border: 1px solid
@@ -224,63 +230,26 @@ export default {
             &:nth-child(3)
                 border-left: 2px solid lighten($xm-primary, 44%)
             div
-                width: 100%
                 span
                     display: block
                     position: relative
                     width: 100%
-                    font-size: 2.2vh
+                    font-size: 2vw
                     font-weight: 500
                     padding: 0.45rem 0.5rem .1rem
                     border-bottom: 1px solid $xm-gray
                     z-index: 2
                     color: white
                     // color: $xm-dark
-            .ltm-rank
-                    width: 3vw
-                    span
-                      color: white
-            .ltm-name
-                    width: 55%
-                    color: white
-            .ltm-score
-                    width: 25%
-                    color: white
-            .ltm-time
-                    text-align: right
-                    width: 20%
-                    color: white
-        &:after
-            // content: 'Play to earn your spot on the leaderboard.'
-            position: fixed
-            display: flex
-            justify-content: center
-            align-items: center
-            bottom: 0
-            left: 0
-            width: 100%
-            height: 10%
-            font-size: 3.2vh
-            color: white
-            letter-spacing: 3px
-            text-transform: uppercase
-            background: #230954
-            z-index: 2
-        & > div
-            width: 100%
-            height: 100%
-            display: flex
 @media (max-width: 980px)
     .leaderboard-page
         header
           height: auto
-          flex-flow: column
           align-items: center
           margin-bottom: 2.5%
           img.mtm
             max-width: 90%
             padding: 2rem 0
-        height: 100%
         .modal
           aspect-ratio: auto
           flex-flow: column
