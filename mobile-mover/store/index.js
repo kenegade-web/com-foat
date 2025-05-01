@@ -96,8 +96,7 @@ export const mutations = {
             case 'intro':
                 state.howto ?
                   (state.view = 'game', this.commit('GA_STARTENDDATAPUSH', 'start')) :
-                  (state.howto = true,
-                  this.dispatch("audio/handleAudio", { mode: "play", audioId: "music" }))
+                  state.howto = true
                 break
           case 'game':
 

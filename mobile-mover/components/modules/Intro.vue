@@ -8,7 +8,7 @@
             img#mtm.mtm(src="img/mc-logo.png")
             //- p.mb-8(v-html="data.selection.copy")
             div.py-2(v-if='showForm')
-              p.mb-4.px-8(class="w-10/12 mx-auto") Play the <strong>Mobile Challenger</strong> to earn your place on the leaderboard.<br> Climb high and you could be entered to win!
+              p.mb-4.px-8(class="w-10/12 mx-auto") Play <strong>Mobile Challenger</strong> to earn your place on the leaderboard.<br> Climb high and you could be entered to win!
                 //- p Get Ready To Win Big!
                     //- li.ml-10 Every Comcast employee wins with big new discounts on <strong>Xfinity Mobile</strong>!
               ModulesForm
@@ -95,7 +95,6 @@ export default {
                 align-self: flex-end
                 margin-bottom: 1.5rem
     .selection
-
         postion: relative
         display: flex
         flex-direction: column
@@ -105,7 +104,6 @@ export default {
         // border-bottom: 5px #f6f5fa solid
         border-radius: 20px
         z-index: 99
-        header
         section
             padding: 0.5rem
             max-width: 98%
