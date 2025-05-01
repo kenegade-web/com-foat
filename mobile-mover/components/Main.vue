@@ -55,6 +55,11 @@ export default {
                     this.playIntro()
                 })
             }
+            if (val === 'hideIntro') {
+                this.$nextTick(() => {
+                    this.hideIntro()
+                })
+            }
             if (val === 'buttons') {
                 this.$nextTick(() => {
                     this.playButtons()

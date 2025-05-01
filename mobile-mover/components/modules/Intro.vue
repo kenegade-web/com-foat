@@ -119,7 +119,7 @@ export default {
                 .button-wrap
                     margin-top: 1rem
                     justify-content: space-evenly
-                    width: 70vw
+                    width: 70%
                     button
                         background: linear-gradient(183deg, #7a30fe, $xm-primary)
                         position: relative
