@@ -32,7 +32,7 @@ export default {
     return {
       errors: [],
       entry: {
-        display_name: 'Kenegade',
+        display_name: '',
         email: '',
       }
     }
