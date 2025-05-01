@@ -22,7 +22,7 @@ export default {
     computed: { ...mapGetters({}), ...mapState(['view', 'animate']) },
     mounted() {
       this.$store.commit('setQuestions')
-      // this.$store.commit('handleEventId')
+      this.$store.commit('setRandomEmail')
       this.$nextTick(() => {
         this.$store.dispatch('getLeaderboard')
       })

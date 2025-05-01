@@ -12,7 +12,7 @@ export const state = () => ({
     modal: false,
     response: false,
     animate: '',
-    gamepiece: 'phone',
+    gamepiece: '',
     category: 1,
     question: 1,
     questionBank: [],
@@ -32,7 +32,8 @@ export const state = () => ({
     showForm: true,
     time: '',
     timeraw: '',
-    timeRestart: false,
+  timeRestart: false,
+    randomEmail: '',
     gaData: {
         event: 'QuestionAnswered',
         category: '',
@@ -51,7 +52,7 @@ export const state = () => ({
         winLose: 0
     },
     entry: {
-        event_id: '',
+        event_id: 'mobile_challenge_event',
         display_name: '',
         email: '',
         score: 0,
@@ -82,7 +83,10 @@ export const getters = {
 export const mutations = {
     // handleEventId(state) {
     //   document.location.pathname.indexOf('yammer') > -1 ? (this.commit('handleGameLive', false), state.entry.event_id = 'mobile_mover_yammer', state.isYammer = true) : state.entry.event_id = 'mobile_mover_event'
-    // },
+  // },
+  setRandomEmail(state) {
+    state.randomEmail = `user${Math.floor(Math.random() * 10000)}@example.com`;
+  },
     handleGameLive(state, payload) {
       state.gameLive = payload
     },
@@ -111,6 +115,7 @@ export const mutations = {
       this.dispatch('audio/handleAudio', { mode: 'stop', audioId: 'music' })
       setTimeout(() => {
         this.dispatch('audio/handleAudio', { mode: 'play', audioId: `${state.result}_end_music` })
+        this.dispatch('postScore')
       },500)
     },
 
@@ -209,6 +214,7 @@ export const mutations = {
             // end / win / lose
         let allQuestions = [...state.correct, ...state.incorrect]
         allQuestions.length === 15 && (state.end = true, this.commit('GA_RESULTSET'))
+        // state.question === 15 && (state.end = true, this.commit('GA_RESULTSET'))
         state.result = state.correct.length === 15 ? 'perfect' : state.correct.length > 9 ?  'high' : 'low'
 
     },
@@ -258,15 +264,16 @@ export const mutations = {
         state.boardScroll = true
         console.log('start')
     },
-    setUser(state, payload) {
-        state.entry.display_name = payload.display_name
-      // state.entry.email = payload.email
+  setUser(state, payload) {
+
+      state.entry.display_name = payload.display_name
+      state.entry.email = state.randomEmail
         this.commit('handleView')
         state.showForm = false
     },
     handleForm(state, payload) {
         state.entry.display_name = payload.display_name
-        state.entry.email = payload.email
+        state.entry.email = state.randomEmail
     },
     handleFormResponse(state, val) {
         val === 'success' ?
@@ -283,10 +290,10 @@ export const actions = {
         //         commit('setLeaderboard', res.data)
         //     }).catch(err => console.log(err))
     },
-    postScore({ commit, state }, payload) {
+    postScore({ commit, state }) {
         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
             .then((response) => {
-                this.$axios.post(state.axiosLink + '/event-leaderboard/' + state.entry.event_id, payload)
+                this.$axios.post(state.axiosLink + '/event-leaderboard/' + state.entry.event_id, state.entry)
                     .then(res => {
                         commit('handleFormResponse', 'success')
                         commit('setLeaderboard', res.data)
@@ -311,3 +318,5 @@ export const actions = {
     // }
 
 }
+
+
