@@ -14,18 +14,17 @@ export const animations = {
         gsap.registerPlugin(motionPath, SplitText)
     },
     computed: {
-        ...mapState(['question', 'category', 'categoryCorrect', 'correct', 'incorrect', 'activeSquare']),
+        ...mapState(['question', 'category', 'categoryCorrect', 'correct', 'incorrect', 'activeSquare', 'gamepiece']),
     },
     methods: {
         // SETUP
         textReveal() {
           var split = new SplitText("p", {type: "words"});
           gsap.from(split.words, {
-            duration: .5,
-            x: 100,
+            duration: .15,
+            y: -15,
             autoAlpha: 0,
             stagger: 0.05,
-            ease: "back.inOut",
           });
         },
 
@@ -87,16 +86,19 @@ export const animations = {
                 })
         },
         updateSpace() {
-           gsap.fromTo('#'+this.activeSquare.id, {
-                scale: 0,
-                transformOrigin: '50%'
-            },{
-                delay:.25,
-                duration: .5,
-                scale: 1,
-                ease: 'back.out'
-            })
-
+            const squareElement = document.querySelector('#' + this.activeSquare);
+            const delay = this.gamepiece === "X" ? .25 : 0;
+            if (squareElement) {
+                gsap.fromTo(squareElement, {
+                    scale: 0,
+                    transformOrigin: '50%'
+                }, {
+                    delay: delay,
+                    duration: .5,
+                    scale: 1,
+                    ease: 'back.out'
+                });
+            }
         }
     }
 

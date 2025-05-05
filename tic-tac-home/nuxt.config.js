@@ -3,7 +3,7 @@ export default {
     target: "static",
 
     head: {
-        title: "XM Mobile Challenger",
+        title: "Xfinity | Tic Tac Home",
         htmlAttrs: {
             lang: "en",
         },

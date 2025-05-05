@@ -183,7 +183,7 @@ questions:
         - $12.50
         - $15
       correct: 3
-      response: Customers get the best value with Xfinity Smart Home, starting at just $12.50 /mo. Xfinity Internet required.
+      response: Customers get the best value with Xfinity Smart Home, starting at just $12.50 /mo. *Xfinity Internet required.
 
     - category: Xfinity Smart Home
       text: Xfinity Smart Home has advanced camera AI detection that can help detect _____, ______, and ______. Select the item that doesn't belong.

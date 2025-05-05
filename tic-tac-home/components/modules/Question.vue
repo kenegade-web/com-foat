@@ -57,10 +57,10 @@ export default {
         },
         handleNext() {
             this.$store.commit('toggleModal')
-            this.correct.includes(this.question) && this.$store.commit('handleAnimate', 'checkSpace')
-            setTimeout(() => {
-                this.$store.commit('handleView')
-            }, 2500)
+            this.correct.includes(this.question) && this.$store.commit('handleAnimate', 'updateSpace')
+            this.$store.commit('handleView')
+            // setTimeout(() => {
+            // }, 1500)
             this.$store.commit('handleFreeze', { val: true, time: 2500 })
         },
     },
@@ -158,13 +158,12 @@ export default {
                 max-width: 80%
                 height: 100%
                 min-height: 50px
-                transition: background 0.3s ease-in-out
                 text-transform: none
                 &:hover
                   transition: background 0.3s ease-in-out
-                  background: linear-gradient(45deg, $xm-white 10%, $xm-gray 40%, $xm-gray 60%, $xm-white 98%)
+                  background: $xm-primary
                   // box-shadow: 0 0 19px #5a23b9
-                  color: $xm-primary
+                  color: $xm-white
                 &.img
                     display: flex
                     flex-direction: column

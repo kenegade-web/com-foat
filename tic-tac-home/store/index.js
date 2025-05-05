@@ -172,7 +172,7 @@ export const mutations = {
     },
 
     handleSelection(state, payload) {
-        state.activeSquare = payload
+        state.activeSquare = payload.id
         state.isAttack = state.squares[payload.id] == "O" ? true : false
         state.isAttack ? ( this.commit('setAttackQuestion'),
             this.commit('toggleStatus', { val: true, time: 4000 }),
@@ -226,10 +226,9 @@ export const mutations = {
             if (computerSquares.length === 2) {
                 const winningMove = pattern.find(square => state.squares[square] === null)
                 if (winningMove) {
-                    state.activeSquare = document.querySelector('#'+winningMove)
+                    state.activeSquare = winningMove
                     return true
                 }
-                    
             }
         }
 
@@ -239,7 +238,7 @@ export const mutations = {
             if (playerSquares.length === 2) {
                 const blockingMove = pattern.find(square => state.squares[square] === null)
                 if (blockingMove !== undefined) {
-                    state.activeSquare = document.querySelector('#'+blockingMove)
+                    state.activeSquare = blockingMove
                     return true
                 }
             }
@@ -247,8 +246,7 @@ export const mutations = {
 
         // If center is available, take it
         if (state.squares['B2'] === null) {
-            console.log('taking center')
-            state.activeSquare = document.querySelector('#B2')
+            state.activeSquare = 'B2'
             return true
         }
 
@@ -256,7 +254,7 @@ export const mutations = {
         const corners = ['A1', 'A3', 'C1', 'C3']
         const availableCorners = corners.filter(corner => state.squares[corner] === null)
         if (availableCorners.length > 0) {
-            state.activeSquare = document.querySelector('#'+availableCorners[Math.floor(Math.random() * availableCorners.length)])
+            state.activeSquare = availableCorners[Math.floor(Math.random() * availableCorners.length)]
             return true
         }
 
@@ -264,7 +262,7 @@ export const mutations = {
         const edges = ['A2', 'B1', 'B3', 'C2']
         const availableEdges = edges.filter(edge => state.squares[edge] === null)
         if (availableEdges.length > 0) {
-            state.activeSquare = document.querySelector('#'+availableEdges[Math.floor(Math.random() * availableEdges.length)])
+            state.activeSquare = availableEdges[Math.floor(Math.random() * availableEdges.length)]
             return true
         }
 
@@ -273,17 +271,18 @@ export const mutations = {
 
     handleSquare(state, val) {
         // Add visual feedback
-        const xSquare = state.activeSquare.querySelector('.XSquare');
-        const oSquare = state.activeSquare.querySelector('.OSquare');
-        const openSquare = state.activeSquare.querySelector('.open');
+        const squareElement = document.querySelector('#' + state.activeSquare);
+        const xSquare = squareElement.querySelector('.XSquare');
+        const oSquare = squareElement.querySelector('.OSquare');
+        const openSquare = squareElement.querySelector('.open');
         
         if (val) {
-            state.squares[state.activeSquare.id] = "X"
+            state.squares[state.activeSquare] = "X"
             xSquare.style.display = 'block'
             oSquare.style.display = 'none'
             openSquare.style.display = 'none'
         } else {
-            state.squares[state.activeSquare.id] = "O"
+            state.squares[state.activeSquare] = "O"
             xSquare.style.display = 'none'
             oSquare.style.display = 'block'
             openSquare.style.display = 'none'
@@ -296,7 +295,6 @@ export const mutations = {
     },
 
     checkWin(state) {
-        console.log('checking win', state.gamepiece)
         for (const pattern of state.winPatterns) {
             if (pattern.every(square => state.squares[square] === state.gamepiece)) {
                 // this.commit('setGameLive', false);
@@ -307,13 +305,11 @@ export const mutations = {
         
         // Check for draw
         if (Object.values(state.squares).every(square => square !== null)) {
-            console.log('draw')
             //this.commit('setGameLive', false);
             this.commit('setWinner', 'draw');
             return true;
         }
         
-        console.log('no result yet')
         return false;
     },
 
@@ -399,7 +395,6 @@ export const mutations = {
         // state.gaData.question = payload.question
         state.gaData.choice = payload.choice
         // window.dataLayer.push(state.gaData)
-        // console.log(state.gaData.event)
       },
     GA_DATAPUSH(state) {
         window.dataLayer.push(state.gaData)
@@ -418,7 +413,6 @@ export const mutations = {
     },
     startBoardScroll(state) {
         state.boardScroll = true
-        console.log('start')
     },
     setUser(state, payload) {
         state.entry.display_name = payload.display_name
@@ -458,18 +452,5 @@ export const actions = {
                     })
             })
     },
-    // testCSRF({ commit, state }, payload) {
-    //     this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
-    //         .then((response) => {
-    //             this.$axios.post(state.axiosLink + '/event-leaderboard/' + state.entry.event_id, state.formTest)
-    //                 .then(res => {
-    //                     commit('handleFormResponse', 'success')
-    //                     commit('setLeaderboard', res.data)
-    //                 }).catch(err => {
-    //                     console.log(err)
-    //                     commit('handleFormResponse', 'fail')
-    //                 })
-    //         })
-    // }
 
 }

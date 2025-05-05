@@ -12,7 +12,6 @@ export default {
             { name: "viewport", content: "width=device-width, initial-scale=0.6" },
             { hid: "description", name: "description", content: "" },
             { name: "format-detection", content: "telephone=no" },
-            { name: 'csrf-token', content: '{{ csrf_token() }}' },
             { name: 'robots', content: 'noindex, nofollow' },
         ],
         link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
@@ -32,7 +31,6 @@ export default {
 
     modules: [
         "@nuxtjs/style-resources",
-        'nuxt-password-protect',
         '~/modules/integrations.js',
         '@nuxtjs/axios',
     ],
@@ -41,22 +39,6 @@ export default {
         proxy: false,
         withCredentials: true,
     },
-    googleAnalytics: {
-        // id: 'UA-19874756-8'
-    },
-    passwordProtect: {
-        enabled: false,
-        formPath: '/locked',
-        password: '59dje!r',
-        tokenSeed: 10101010,
-        queryString: '_pw',
-        cookieName: '_password',
-        cookie: {
-            prefix: '',
-            expires: 5,
-        },
-    },
-
     build: {
         postcss: {
             preset: {

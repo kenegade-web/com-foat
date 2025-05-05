@@ -8,7 +8,7 @@
             h1(v-html="title")
             p.mb-8(v-html="data.subhead")
         footer
-            button.secondary.sm(@click='handleView') {{data.button}}
+            button.secondary.md(@click='handleView') {{data.button}}
     .howto.max-w-7xl.relative(v-else)
         header
             h2(v-html="data.howto.subhead")
@@ -125,7 +125,6 @@ export default {
                             aspect-ratio: 1/1
                             border-radius: 7px
                             background: #F4F2F9
-                            // background: linear-gradient(45deg, $xm-white 10%, $xm-gray 40%, $xm-gray 60%, $xm-white 98%)
                             svg
                                 position: relative
                                 max-height: 300px
@@ -135,13 +134,6 @@ export default {
                                 font-weight: 100
                                 color: $xm-black
                                 width: 90%
-                        // &:hover
-                        //   transition: background 0.3s ease-in-out
-                        //   background: linear-gradient(45deg, $xm-white 10%, $xm-gray 40%, $xm-gray 60%, $xm-white 98%)
-                        //   box-shadow: 0 0 19px #5a23b9
-                        //   // border: 7px solid #CECBEF
-                        //   // filter: drop-shadow(0 0 19px #5a23b9)
-                        //   color: $xm-primary
                 p
                     font-size: 1.7rem
                     font-weight: 400

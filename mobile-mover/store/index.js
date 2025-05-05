@@ -190,8 +190,8 @@ export const mutations = {
         state.questionBank = [...arr1, ...arr2, ...arr3, ...arr4, ...arr5]
   },
 
-    handleAnswer(state, val) {
-        const check = (a, b) => b.every(n => a.includes(n))
+  handleAnswer(state, { val, choice }) {
+      const check = (a, b) => b.every(n => a.includes(n))
         if (val) {
             // correct
             state.correct = [...state.correct, state.question]
@@ -201,16 +201,12 @@ export const mutations = {
             state.category === 4 && check(state.correct, [10, 11, 12]) && (state.categoryCorrect = [...state.categoryCorrect, 4])
             state.category === 5 && check(state.correct, [13, 14, 15]) && (state.categoryCorrect = [...state.categoryCorrect, 5])
 
-            state.gaData.value = 1
             state.entry.score++
         } else {
             // incorrect
             state.incorrect = [...state.incorrect, state.question]
-            state.gaData.value = 0
         }
-        state.gaData.category = state.data.categories[state.category]
-        state.gaData.question = state.questionBank[state.question - 1].text
-        this.commit('GA_DATAPUSH')
+        this.commit('GA_DATAHANDLE', { 'value': +val, 'choice': choice })
             // end / win / lose
         let allQuestions = [...state.correct, ...state.incorrect]
         allQuestions.length === 15 && (state.end = true, this.commit('GA_RESULTSET'))
@@ -239,15 +235,13 @@ export const mutations = {
         state.entry.timeraw = payload.timeraw
     },
     GA_DATAHANDLE(state, payload) {
-        state.gaData.category = payload.category
-        state.gaData.question = payload.question
+        state.gaData.category = this.getters.category
+        state.gaData.question = this.getters.questionData.text
         state.gaData.choice = payload.choice
+        state.gaData.value = payload.value
         window.dataLayer.push(state.gaData)
         // console.log(state.gaData.event)
       },
-    GA_DATAPUSH(state) {
-        window.dataLayer.push(state.gaData)
-    },
     GA_RESULTSET(state) {
         state.gaResult.numCorrect = state.correct.length
         state.correct.length === 15 ? state.gaResult.winLose = 1 : state.gaResult.winLose = 0

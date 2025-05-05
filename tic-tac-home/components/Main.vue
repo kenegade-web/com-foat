@@ -42,7 +42,7 @@ export default {
                     this.moveSpace()
                 })
             }
-            if (val === 'checkSpace') {
+            if (val === 'updateSpace') {
                 this.$nextTick(() => {
                     this.updateSpace()
                 })
@@ -109,7 +109,6 @@ export default {
             color: white
             font-size: 86%
             padding-top: 5px
-            font-style: italic
         .logo
             width: 100%
             max-width: 300px

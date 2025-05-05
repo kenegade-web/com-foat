@@ -50,25 +50,18 @@ export default {
 
           +event.target.dataset.option === this.data.correct
             ? (
-                this.$store.commit('handleAnswer', true),
-                event.currentTarget.classList.add('correct'),
+              event.currentTarget.classList.add('correct'),
+              this.$store.commit('handleAnswer', { val: true, choice: event.target.dataset.choice }),
                 this.$store.dispatch("audio/handleAudio", { mode: "play", audioId: "correct" })
               )
             : (
-                this.$store.commit('handleAnswer', false),
-                event.currentTarget.classList.add('incorrect'),
+              event.currentTarget.classList.add('incorrect'),
+                this.$store.commit('handleAnswer', { val: false, choice: event.target.dataset.choice }),
                 this.$store.dispatch("audio/handleAudio", { mode: "play", audioId: "incorrect" })
               )
           this.$store.commit('handleFreeze', { val: true, time: 2500 })
           this.$store.commit('handleTimer')
           setTimeout(() => this.$store.commit('handleResponse', true), 2000)
-          ///SET UP ANALYTICS
-          this.$store.commit('GA_DATAHANDLE', {
-              // question: this.data.text,
-              choice: event.target.dataset.choice,
-              // category: 'Love That Mobile | ' + 'Category: ' + this.category,
-            }
-          )
         },
         handleView() {
             this.$store.commit('handleAnimate', 'space')
