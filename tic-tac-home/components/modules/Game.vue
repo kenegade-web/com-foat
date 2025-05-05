@@ -54,6 +54,7 @@ export default {
     @include flex-center-fill
     flex-direction: column
     position: relative
+    max-height: 85vh
     .tally
         display: grid
         grid-template-columns: 1fr .25fr .25fr .25fr
@@ -79,8 +80,8 @@ export default {
         @include glowy-grad-bg
         background: white
         width: calc(100vw - 2rem)
-        max-width: 800px
-        max-height: 80vh
+        max-width: 750px
+        max-height: 75vh
         aspect-ratio: 1
         z-index: 1
         border-radius: 80px

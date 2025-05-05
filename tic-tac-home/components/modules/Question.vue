@@ -12,7 +12,7 @@
         .option(:class='{img: questionContent.type === "image" }' v-else v-for='option, i in options')
             button(@click='handleAnswer' :data-choice="option" :data-option='i + 1' v-html="option" v-if="questionContent.type !== 'image'").primary
             button.img(@click='handleAnswer' :data-choice="option" :data-option='i + 1' v-else)
-                img(:src="'img/questions/'+ option")
+                img.no-click(:src="'img/questions/'+ option")
         .dev {{questionContent.options[questionContent.correct]}}
 
 </template>
@@ -38,7 +38,8 @@ export default {
     },
     methods: {
         handleAnswer(event) {
-            +event.target.dataset.option === this.questionContent.correct
+            console.log('handleAnswer', +event.target.dataset.option, this.questionContent.correct)
+            event.target.dataset.option == this.questionContent.correct
                 ?   (this.$store.commit('handleAnswer', true),
                     event.currentTarget.classList.add('correct'))
                 :   (this.$store.commit('handleAnswer', false),
@@ -175,6 +176,11 @@ export default {
                     padding: 0
                     border: 10px solid
                     border-radius: 7px
+                    &:hover
+                        border-color: $xm-primary
+                    img
+                        &.no-click
+                            pointer-events: none
 
         .next
             width: 80%

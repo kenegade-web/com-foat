@@ -36,7 +36,7 @@ export const animations = {
         },
         playButtons() {
             const tl = gsap.timeline({ delay: 0.5 })
-          tl
+            tl
                 .from('.howto', { opacity: 0, scale: .5, duration: .5, ease: "power1.inOut" })
                 .from('.button-wrap button', { opacity: 0, scale: .5, y:"+60", stagger: .33,  duration: .5, ease: "back.out" })
         },
@@ -61,7 +61,7 @@ export const animations = {
         playBoard() {
             const tl = gsap.timeline()
             tl
-            .from('.game-module', { y: +200, scale: 0.7, opacity: 0, transformOrigin: '50%', duration: 1.5, ease: "back.out" })
+            .from('.game-module', { y: +200, scale: 0.7, opacity: 0, transformOrigin: '50%', duration: 1, ease: "back.out" })
             .from('rect[id^="horizon"]', { scale: 0, transformOrigin: '50%', stagger: 0.5, duration: 1.5, ease: "power.inOut" }, '<-.25' )
             .from('rect[id^="vert"]', { scale: 0, transformOrigin: '50%', stagger: 0.5, duration: 1.5, ease: "power.inOut" })
             .from('.open-house', { transformOrigin: '50%', rotation: -45, opacity: .85, scale: .25, duration: .25, stagger: .03, ease: "back.out"} ,'>2.3')
