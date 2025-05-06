@@ -3,7 +3,7 @@
     header
       .mb-0.pl-10
         img.mtm(src="img/mc-logo-leader.png")
-        p.text-white Scan the QR code to play today's mobile trivia game.
+        p.text-white Scan the QR code to play<br>today's mobile trivia game.
       .flex.pr-4(style="justify-content: end")
         img.qr-code(src="img/challenge-qr-code.svg")
 
@@ -12,29 +12,29 @@
         .column(v-if='gameLive')
             .ltm-rank
                 .rank #
-                span(v-for='el in top20' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.rowNum }}
+                span(v-for='el in op23' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.rowNum }}
             .ltm-name
                 .title name
-                span(v-for='el in top20' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.display_name }}
+                span(v-for='el in top23' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.display_name }}
             .ltm-score
                 .title score
-                span(v-for='el in top20' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.score }}
+                span(v-for='el in top23' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.score }}
             .ltm-time
                 .title time
-                span(v-for='el in top20' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.time }}
+                span(v-for='el in top23' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.time }}
         .column(class="w-1/2" v-if='gameLive')
             .ltm-rank
                 .rank.xs-d-none #
-                span(v-for='el in top40' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.rowNum }}
+                span(v-for='el in top46' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.rowNum }}
             .ltm-name
                 .title.xs-d-none name
-                span(v-for='el in top40' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.display_name }}
+                span(v-for='el in top46' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.display_name }}
             .ltm-score
                 .title.xs-d-none score
-                span(v-for='el in top40' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.score }}
+                span(v-for='el in top46' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.score }}
             .ltm-time
                 .title.xs-d-none time
-                span(v-for='el in top40' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.time }}
+                span(v-for='el in top46' :class="{'rank-20': (el.rowNum <= 20),'rank-1': (el.rowNum === 1), 'rank-2': (el.rowNum === 2), 'rank-3': (el.rowNum === 3)}") {{ el.time }}
         p(v-else class="md:w-2/4 text-2xl lg:text-4xl mt-12 leading-normal text-white text-center mx-auto") Check back soon to see where you rank on the leaderboard!
 </template>
 
@@ -57,8 +57,8 @@ export default {
         // ...mapState(['leaderboard']),
         // ...mapState({ leaderboard: 'dummy', boardScroll: 'boardScroll' }),
         ...mapState(['leaderboard', 'boardScroll', 'gameLive']),
-        top20() { return this.leaderboard.slice(this.boardsLeft[0], this.boardsLeft[1]) },
-        top40() { return this.leaderboard.slice(this.boardsRight[0], this.boardsRight[1]) },
+        top23() { return this.leaderboard.slice(this.boardsLeft[0], this.boardsLeft[1]) },
+        top46() { return this.leaderboard.slice(this.boardsRight[0], this.boardsRight[1]) },
         boardStart() {
             return this.boardIndex * this.boardDivider
         },
@@ -77,7 +77,7 @@ export default {
         return {
             showLeader: false,
             boardIndex: 0,
-            boardDivider: 20,
+            boardDivider: 23,
         }
   },
     methods: {
@@ -128,6 +128,9 @@ body
           align-items: center
           width: 100%
           height: 17vh
+          p
+            line-height: 1.2
+            padding-top: 14px
           img
             max-width: 70%
             &.mtm
@@ -138,7 +141,7 @@ body
       .modal
           position: relative
           display: flex
-          height: 85vh
+          height: 83vh
           width: 100vw
           background: none
           // border-radius: 80px
