@@ -171,7 +171,7 @@ questions:
         correct: 1
         response: No, existing Xfinity Mobile customers won't automatically get the XCG and Elite Upgrade features. They can add these features by changing their plan via the Xfinity app, in-store, or by calling Xfinity. An Elite Upgrade requires two bill cycles of account tenure prior to being eligible.
       - category: Mobile Add-ons
-        text: What is the cost per day for unlimited calls and texts in 170 countries?
+        text: What is the cost per day for Global Travel Pass?
         options:
           -
           - $0
@@ -179,7 +179,7 @@ questions:
           - $8
           - $10
         correct: 4
-        response: Global Travel Pass is $10 per day for Xfinity Mobile Unlimited customers traveling to over 170 countries beyond Canada or Mexico.
+        response: Global Travel Pass is $10 per day for Xfinity Mobile Unlimited customers. This includes the Mexico/Canada Call Pass.
       - category: Mobile Add-ons
         text: Xfinity Call Guard features ______.
         options:

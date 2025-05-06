@@ -2,7 +2,7 @@
 .main-screen(:class='view')
     header(:class="{nobg: view !== 'game' }")
         ModulesAudio
-        h1(v-if='view === "game"') Mobile Challenger
+        h1(v-if='view === "game"') Mobile Challenger Game
     section
         ModulesIntro(v-if='view === "intro"')
         ModulesGame(v-if='view === "game"')

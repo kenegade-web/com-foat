@@ -3,12 +3,12 @@
     header
       .mb-0.pl-10
         img.mtm(src="img/mc-logo-leader.png")
-        p.text-white Scan the QR code and earn your place on the leaderboard.
+        p.text-white Scan the QR code to play today's mobile trivia game.
       .flex.pr-4(style="justify-content: end")
         img.qr-code(src="img/challenge-qr-code.svg")
 
     .modal(:class='{"items-center": !gameLive}')
-        h1 Mobile Challenger Leaderboard
+        h1 Mobile Challenger Game Leaderboard
         .column(v-if='gameLive')
             .ltm-rank
                 .rank #
