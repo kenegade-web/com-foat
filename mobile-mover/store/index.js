@@ -6,7 +6,7 @@ export const state = () => ({
     responseHeaderData: data.responses,
     view: 'intro',
     gameLive: true,
-    isYammer: false,
+    isEvent: false,
     howto: false,
     update:'',
     modal: false,
@@ -76,17 +76,18 @@ export const getters = {
     questionData: state => state.questionBank[state.question - 1],
     category: state => state.data.categories[state.category],
     introData: state => state.data.intro,
+    introData: state => state.data.intro,
     outroData: state => state.data.results,
     responseHeaderData: state => state.data.responses
 }
 
 export const mutations = {
-    // handleEventId(state) {
-    //   document.location.pathname.indexOf('yammer') > -1 ? (this.commit('handleGameLive', false), state.entry.event_id = 'mobile_mover_yammer', state.isYammer = true) : state.entry.event_id = 'mobile_mover_event'
-  // },
-  setRandomEmail(state) {
-    state.randomEmail = `user${Math.floor(Math.random() * 10000)}@example.com`;
-  },
+    handleEventId(state) {
+        document.location.pathname.indexOf('activation') > -1 ? (state.entry.event_id = 'mobile_challenge_event', state.isEvent = true) : state.entry.event_id = 'mobile_mover_mission'
+    },
+    setRandomEmail(state) {
+      state.randomEmail = `user${Math.floor(Math.random() * 10000)}@example.com`;
+    },
     handleGameLive(state, payload) {
       state.gameLive = payload
     },
@@ -165,7 +166,7 @@ export const mutations = {
     },
     timerFirstGo(state) {
         state.timerGo = !state.timerGo, state.started = true
-  },
+    },
 
     setQuestions(state) {
       // state.questionBank = state.data.questions.sort(() => 0.5 - Math.random())
@@ -220,7 +221,7 @@ export const mutations = {
         state.response = false
         state.animate = 'move'
         setTimeout(() => {
-            this.commit('handleTimer')
+            state.isEvent && this.commit('handleTimer')
         }, 2750)
     },
     setFreeze(state, val) {

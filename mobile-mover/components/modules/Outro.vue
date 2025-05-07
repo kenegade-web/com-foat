@@ -4,8 +4,6 @@
     header.flex.flex-col.mb-6
         img.pt-4.mtm(src="img/mc-logo.png")
     section
-        //- .video
-        //-     iframe(width='100%' height='100%' src='https://www.youtube-nocookie.com/embed/kBar9b_0B0g?rel=0&modestbranding=0&showinfo=0&controls=0' frameborder='0' allowfullscreen='')
         .copy
             p.title.mt-12(v-html="data[result].title")
             p.subhead.mt-12 You Scored {{ entry.score }} out of 15

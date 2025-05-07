@@ -2,12 +2,14 @@
 .main-screen(:class='view')
     header(:class="{nobg: view !== 'game' }")
         ModulesAudio
-        h1(v-if='view === "game"') Mobile Challenger Game
+        h1(v-if='view === "game" && isEvent') Mobile Challenger Game
+        h1(v-if='view === "game" && !isEvent') Mobile Challenger
     section
-        ModulesIntro(v-if='view === "intro"')
+        ModulesIntro(v-if='view === "intro"  && isEvent')
+        ModulesMissionIntro(v-if='view === "intro" && !isEvent')
         ModulesGame(v-if='view === "game"')
         ModulesOutro(v-if='view === "outro"')
-    footer(v-if='view === "game"')
+    footer(v-if='view === "game"  && isEvent')
         ModulesTimer(v-if='view === "game"')
     ModulesBackground
 </template>
@@ -19,7 +21,7 @@ import { animations } from '../assets/gsap'
 export default {
     middleware: ['password-protect'],
     mixins: [animations],
-    computed: { ...mapGetters({}), ...mapState(['view', 'animate']) },
+    computed: { ...mapGetters({}), ...mapState(['view', 'animate', 'isEvent']) },
     mounted() {
       this.$store.commit('setQuestions')
       this.$store.commit('setRandomEmail')
@@ -86,9 +88,11 @@ export default {
     @include flex-center-absolute
     @include x-font
     display: grid
-    grid-template-rows: 0.25fr 5fr 0.75fr
+    grid-template-rows: 0.25fr 5fr 1fr
     overflow: hidden
     color: $xm-black
+    &.event
+        grid-template-rows: 0.25fr 5fr 0.75fr
     header, section, footer
         @include flex-center-fill
         width: 100vw
