@@ -15,13 +15,13 @@
         section.flex
             .last-step.w-full
                 .instruction-wrap.flex.mx-auto(class="w-10/12")
-                  .instruction.mx-4.pb-6
+                  .instruction.pb-6(class="w-1/3")
                     +instruction1
                     p.mx-auto(v-html="data.howto.copy.first") 
-                  .instruction.mx-4.pb-6
+                  .instruction.pb-6(class="w-1/3")
                     +instruction2
                     p.mx-auto(v-html="data.howto.copy.second") 
-                  .instruction.mx-4.pb-6
+                  .instruction.pb-6(class="w-1/3")
                     +instruction3
                     p.mx-auto(v-html="data.howto.copy.third") 
                 //- p.mt-8 HINT: Answering quickly is good, but answering correctly is better.
@@ -120,11 +120,9 @@ export default {
                         margin: 5vh auto
                         .instruction
                             position: relative
-                            height: auto
-                            width: auto
-                            aspect-ratio: 1/1
                             border-radius: 7px
                             background: #F4F2F9
+                            margin: 0 1%
                             svg
                                 position: relative
                                 max-height: 300px

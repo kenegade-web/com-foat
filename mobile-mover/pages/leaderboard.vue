@@ -263,7 +263,7 @@ export default {
                     display: block
                     position: relative
                     width: 100%
-                    font-size: 2vw
+                    font-size: 1.8vw
                     font-weight: 300
                     // padding: 0.45rem 0.5rem .1rem
                     border-bottom: 1px solid $xm-gray

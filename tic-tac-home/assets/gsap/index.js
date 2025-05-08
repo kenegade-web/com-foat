@@ -43,7 +43,7 @@ export const animations = {
         playQuestion() {
             const tl = gsap.timeline({ delay: 0.5 })
             tl
-                .from('.question-module', { opacity: 0, scale: .3, rotation: -10, duration: .5, ease: "power1.inOut" })
+                .from('.question-module', { opacity: 0, scale: .3, rotation: -10, duration: .5, ease: "back.out" })
                 .add(() => this.textReveal(), '<')
         },
         playStatus() {

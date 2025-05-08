@@ -146,7 +146,7 @@ export const mutations = {
     setQuestions(state) {
         state.questionBank[0] = state.data.questions.regular.map(i => i).sort(() => Math.random() - 0.5).filter(i => i.category === 'Xfinity Smart Home')
         state.questionBank[1] = state.data.questions.regular.map(i => i).sort(() => Math.random() - 0.5).filter(i => i.category === 'Xfinity Home Security')
-        state.questionBank[2] = state.data.questions.regular.map(i => i).sort(() => Math.random() - 0.5).filter(i => i.category === 'Home Solutions')
+        state.questionBank[2] = []
         state.attackQuestions = state.data.questions.hard.sort(() => Math.random() - 0.5)
     },
     setAttackQuestion(state) {
@@ -327,7 +327,7 @@ export const mutations = {
 
     handleProgress(state) {
         if (state.round < 2){
-            this.commit('handleFreeze', { val: true, time: 5000 })
+            this.commit('handleFreeze', { val: true, time: 3000 })
             // Get all squares at once and reset their display
             state.question = 1
             state.round++
