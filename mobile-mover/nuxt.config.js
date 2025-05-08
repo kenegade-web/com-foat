@@ -63,10 +63,10 @@ export default {
         },
     },
     router: {
-        base: process.env.NODE_ENV === "production" ? "/mobile-challenge/game" : "/",
+        base: process.env.NODE_ENV === "production" ? "/mobile-challenge/activation" : "/",
     },
     generate: {
-        dir: "game",
+        dir: "activation",
     },
     server: {
         host: "0.0.0.0", // default: localhost
