@@ -15,6 +15,10 @@
     font-family: 'XSans Extra Bold'
     src: url('@/assets/fonts/XSans_W_XBd.woff') format('woff'), url('@/assets/fonts/XSans_W_XBd.woff2') format('woff2')
 
+@font-face
+    font-family: 'XSans Extra Bold Italic'
+    src: url('@/assets/fonts/XSans_W_XBdIt.woff') format('woff'), url('@/assets/fonts/XSans_W_XBdIt.woff2') format('woff2')
+
 
 // colors
 $xm-primary: #5a23b9
@@ -72,6 +76,11 @@ $x-purple: #5A23B9
 
 @mixin x-font-bold
     font-family: 'XSans Extra Bold', sans-serif
+    font-size: 2rem
+    font-weight: bold
+
+@mixin x-font-bold-italic
+    font-family: 'XSans Extra Bold Italic', sans-serif
     font-size: 2rem
     font-weight: bold
 
