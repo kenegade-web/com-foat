@@ -180,7 +180,7 @@ export default {
     .modal
         position: relative
         display: flex
-        height: 83vh
+        height: 81vh
         width: 100vw
         background: none
         // border-radius: 80px
@@ -255,23 +255,6 @@ export default {
                 color: white
                 text-align: right
                 font-size: 2vw
-                // span.rank-20
-                //     border-left: none
-                //     border-radius: 0 12px 12px 0
-                //     margin-left: -1rem
-                //     width: calc(100% + 1rem)
-                //     padding-left: 0
-                    // span.rank-1:first-of-type, span.rank-2:nth-of-type(2), span.rank-3:nth-of-type(3)
-                    //         font-size: 2vw
-                    //         text-transform: uppercase
-                    //         color: white
-                    //         border: 1px solid
-                    //         background: $x-purple
-                    //         margin-bottom: 0.15rem
-                    // span.rank-2:nth-of-type(2)
-                    //         background: darken(desaturate($x-purple, 40%), 15%)
-                    // span.rank-3:nth-of-type(3)
-                    //         background: darken(desaturate($x-purple, 40%), 30%)
             &:nth-child(3)
                 border-left: 2px solid lighten($xm-primary, 44%)
             div
@@ -286,6 +269,8 @@ export default {
                     border-bottom: 1px solid $xm-gray
                     z-index: 2
                     color: white
+                    line-height: 1.35
+                    padding: 7px 0 5px
 
                     // color: $xm-dark
 
