@@ -3,9 +3,9 @@
   .form.mx-auto(v-if="!this.showConfirmation")
     p
       label(for='display_name')
-        span *
+        span
         | Name to Display on the Leaderboard
-      input(type='text' v-model='entry.display_name' placeholder="Name to Display")
+      input(type='text' v-model='entry.display_name' placeholder="Leaderboard Name")
       //- label.mb-0.pb-0.leading-5(for='email')
       //-   span *
       //-   | Comcast Employee Email
@@ -87,8 +87,8 @@ export default {
           display: flex
           font-weight: 500
           padding: 0.5rem
-          font-weight: 600
-          color: #444
+          // font-weight: 600
+          color: black
           span
               font-size: 90%
       label
@@ -133,7 +133,7 @@ export default {
       margin-top: 1rem
 
 
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+@media only screen and (min-device-width: 320px) and (max-device-width: 1024px) and (orientation: landscape)
   .form-module
         .form
           max-width: 97%
@@ -141,12 +141,17 @@ export default {
           label
             margin: 0
           input
-            padding: 1rem 0.5rem 1rem 1rem
-        footer
-          width: 100%
-          text-align: right
-          button
-            max-width: 350px
+            font-size: 1.5rem
+            max-width: 400px
+            padding: .5rem
+            margin-bottom: 0
+          footer
+            width: 100%
+            margin-top: 0
+            button
+              max-width: 250px
+              margin-top: 1.4rem
+              height: 50px
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .form-module
       .form
@@ -154,10 +159,15 @@ export default {
         label
           margin: 7% auto 2%
         input
-          padding: 1rem 0.5rem 1rem 1rem
-      footer
-        width: 100%
-        button
-          margin: 10% 0
-          max-width: 350px
+            font-size: 1.5rem
+            max-width: 400px
+            padding: .5rem
+            margin-bottom: 0
+        footer
+          width: 100%
+          margin-top: 0
+          button
+            max-width: 250px
+            margin-top: 1.4rem
+            height: 50px
 </style>

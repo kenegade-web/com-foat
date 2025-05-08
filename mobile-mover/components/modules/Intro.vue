@@ -3,12 +3,12 @@
     include ../../assets/pug/index
     #intro.intro.max-w-7xl.relative(v-if='!howto')
         header
-            h1.mt-4.mb-6 Xfinity Mobile and Comcast Business Mobile present
+            h1.mt-4.mb-6.px-8 Xfinity Mobile and Comcast Business Mobile present
         section.flex-col
-            img#mtm.mtm(src="img/mc-logo.png")
+            img#mtm.mtm.mx-auto(src="img/mc-logo.png")
             //- p.mb-8(v-html="data.selection.copy")
             div.py-2(v-if='showForm')
-              p.mb-4.px-8(class="w-10/12 mx-auto") Play <strong>Mobile Challenger</strong> to earn your place on the leaderboard.<br> Climb high and you could be entered to win!
+              p.mb-4(class="xl:w-10/12 mx-auto") Play <strong>Mobile Challenger</strong> to earn your place on the leaderboard.<br> Climb high and you could be entered to win!
                 //- p Get Ready To Win Big!
                     //- li.ml-10 Every Comcast employee wins with big new discounts on <strong>Xfinity Mobile</strong>!
               ModulesForm
@@ -18,7 +18,7 @@
     .selection.max-w-7xl.relative(v-else)
         header
         section.flex-col
-            img.pl-3.mt-4.mtm(src="img/mc-logo.png")
+            img.pl-3.mt-4.mx-auto.mtm(src="img/mc-logo.png")
             .last-step.w-full
                 p.title(v-html="data.selection.title")
                 .button-wrap.flex.mx-auto
@@ -66,8 +66,8 @@ export default {
     @include flex-center-fill
     width: 96%
     height: 100%
-    header, section, footer
-        @include flex-center-fill
+    // header, section, footer
+        // @include flex-center-fill
     .intro
         @include glowy-grad-bg
         display: flex
@@ -83,7 +83,7 @@ export default {
             margin: 0 10%
             img.mtm
                 max-width: 82%
-                max-height: 25vh
+                max-height: 17vh
             p
                 font-weight: 400
                 font-size: 1.7rem
@@ -119,7 +119,8 @@ export default {
                 .button-wrap
                     margin-top: 1rem
                     justify-content: space-evenly
-                    width: 70%
+                    width: 100%
+                    min-height: 22vh
                     button
                         background: linear-gradient(183deg, #7a30fe, $xm-primary)
                         position: relative
@@ -130,7 +131,7 @@ export default {
                         min-height: 190px
                         svg
                             position: relative
-                            max-height: 200px
+                            max-height: 150px
                         &:hover
                             transition: background 0.3s ease-in-out
                             background: linear-gradient(45deg, $xm-white 10%, $xm-gray 40%, $xm-gray 60%, $xm-white 98%)
@@ -152,19 +153,26 @@ export default {
 //
 
 
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+@media only screen and (min-device-width: 320px) and (max-device-width: 1024px) and (orientation: landscape)
     .intro-module
         .intro
+            height: 80vh
             header, section, footer
                 z-index: 2
             header
                 max-height: 50px
+                h1
+                    font-size: 1.5rem
+                    // margin-top: 0
+                    padding: 0
             section
                 padding: 0.5rem
-                max-width: 70%
                 margin: 0 auto
+                width: 100%
+                p
+                  font-size: 1.5rem
                 img.mtm
-                    max-width: 78%
+                  max-width: 78%
             footer
                 button
                     height: 80px
@@ -174,10 +182,14 @@ export default {
             .accents
                 z-index: 1
         .selection
+            margin-top: -2rem
             header
                 img.mtm
                     max-width: 36%
             section
+                display: flex
+                justify-content: center
+                align-items: center
                 padding: 0
                 max-width: 94%
                 min-height: auto
@@ -187,6 +199,7 @@ export default {
                     padding-left: 1rem
                 img.mtm
                     max-width: 78%
+                    margin: 0 auto
             footer
                 height: auto
                 button
@@ -207,19 +220,27 @@ export default {
         .intro
             header, section, footer
                 z-index: 2
+                display: flex
+                // flex-direction: column
+                justify-content: center
             header
                 align-items: flex-start
                 margin-top: 1rem
                 height: 10%
+                h1
+                    font-size: 1.5rem
+                    width:70%
+
             section
                 padding: 0
                 max-width: 100%
                 margin: 0
                 p
-                    padding: 1rem 0.5rem 0 0.5rem
+                    font-size: 1.5rem
+                    padding: 1rem
                 img.mtm
                     max-width: 88%
-                    margin: 0 5% 0 7%
+                    margin: 0 auto
             footer
                 button
                     align-self: center
@@ -238,6 +259,9 @@ export default {
             header
                 height: 50%
             section
+                display: flex
+                justify-content: center
+                align-items: center
                 img.mtm
                     max-width: 75%
                     margin: 4% 4% 0 4%
@@ -252,8 +276,8 @@ export default {
                     padding: 0.5rem 0.25rem 1.5rem 0.25rem
                     .button-wrap
                         width: 95%
+                        min-height: 17vh
                     svg
-                        margin-bottom: -15px
                         margin-top: -15px
                     p
                         font-size: 1.7rem

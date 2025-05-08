@@ -162,6 +162,7 @@ export default {
                 min-height: 85px
                 text-transform: none
                 padding: 0 .25rem
+                font-weight: 400
                 &:hover
                   transition: background 0.3s ease-in-out
                   background: linear-gradient(45deg, $xm-white 10%, $xm-gray 40%, $xm-gray 60%, $xm-white 98%)
@@ -185,22 +186,31 @@ export default {
 
 //
 
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+@media only screen and (min-device-width: 320px) and (max-device-width: 1024px) and (orientation: landscape)
     .question-module
         grid-template-rows: 0.5fr 3fr 1.5fr
+        margin-top: 0
         header
-            padding-top: 10px
+            h1
+              margin-top: 0
+              font-size: 1.25rem
         section
             max-width: 95%
             margin: 0 auto
             p
                 max-width: 100%
                 margin: 0
+                font-size: 1.5rem
+                &.result
+                  width: 40%
+                  font-size: 2.5rem
+
+                &.response-text
+                  font-size: 1.4rem
+                  line-height: 1.5
         footer
-            padding-bottom: 20px
             .option
                 width: 50%
-                height: 40%
                 padding-bottom: 5px
                 &:nth-child(odd)
                     text-align: right
@@ -210,12 +220,18 @@ export default {
                     padding-left: 15px
                 button
                     max-width: 88%
-                    height: 85px
-                    font-size: 1.5rem
+                    min-height: 65px
+                    font-size: 1rem
                     &:hover
-                      color: $xm-white
+                      color: $xm-primary
+            .next
+                button
+                    height: 50px
+                    max-width: 50%
+                    line-height: 1
+                    font-size: 1.25rem
 
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
+@media only screen and (min-device-width: 320px) and (max-device-width: 1024px) and (orientation: portrait)
     .question-module
         grid-template-rows: 0.5fr 3fr 2fr
         max-height: 90%
@@ -236,7 +252,7 @@ export default {
             margin-bottom: 2rem
             .option
                 width: 90%
-                height: 90px
+                height: auto
                 margin-bottom: 0.75rem
                 margin-left: -0.25rem
                 &:nth-child(odd)
@@ -247,8 +263,9 @@ export default {
                     padding-left: 0
                 button
                     max-width:100%
-                    font-size: 1.5rem
-                    padding: .65rem 1rem
+                    min-height: 125px
+                    font-size: 1.75rem
+                    padding: .75rem 1rem .5rem
                     // padding-top: 0.45rem
                     &:hover
                       color: $xm-primary

@@ -122,16 +122,12 @@ export default {
         z-index: 10
 //
 
-@media only screen and (max-height: 650px) and (min-width: 1000px)
-    .main-screen
-        header, footer
-            min-height: 0px
 
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+@media only screen and (min-device-width: 320px) and (max-device-width: 1024px) and (max-device-height: 700px) and (orientation: landscape)
     .main-screen
         grid-template-rows: 0.5fr 6fr 0.5fr
         &.game
-            grid-template-rows: 0.5fr 8fr 0.5fr
+            grid-template-rows: 0.3fr 2.6fr 0.3fr
             header
                 min-height: auto
                 .logo
@@ -144,8 +140,13 @@ export default {
             section
                 order: 2
             footer
-                padding-top: 1.5rem
                 order: 3
+                .timer
+                  .text-wrap
+                    display: flex
+                    .time-title
+                      margin-right: 2rem
+
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .main-screen
@@ -158,7 +159,7 @@ export default {
                 padding-bottom: 10px
                 z-index: 1
         &.game
-            grid-template-rows: 0.5fr 5fr 0.5fr
+            grid-template-rows: 0.33fr 5fr 0.75fr
             header
                 order: 1
             section

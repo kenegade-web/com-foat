@@ -99,40 +99,44 @@ export default {
 
 //
 
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
+@media only screen and (min-device-width: 320px) and (max-device-width: 1024px) and (orientation: landscape)
     .outro-module
-        min-height: 110%
+        min-height: 100%
+        margin-top: -4%
         header
             margin: 0.5% 0
             max-height: 125px
             img.mtm
-                max-width: 38%
+                max-width: 25%
+                padding-top: 0
         section
-            .video
-                height: 76%
-                margin: 1% 2.5% 0 5%
-                align-self: flex-start
+            display: flex
+            flex-direction: column
+            justify-content: center
+            align-items: center
             .copy
                 width: 92%
                 height: auto
-                margin: 0
-                padding: 3.5rem 1.5rem 3.5rem 1.5rem
+                margin: 0 auto
+                padding: 0rem 1.5rem 1rem 1.5rem
                 p
                     max-width: 100%
-                    margin: 0
-                    line-height: 1.05
+                    margin: 0 auto
+                    font-size: 1.5rem
                     &.title
-                        font-size: 2rem
-                        margin: 1rem 0 0.5rem 0
+                        font-size: 3rem
+                        line-height: 1
+                        letter-spacing: -2px
+                        margin: 0 auto
         footer
             height: 100px
             button
-                max-width: 80%
-                height: 80px
+                max-width: 30%
+                height: 50px
                 line-height: 1
-                font-size: 2rem
+                font-size: 1rem
                 align-self: center
-                margin-bottom: 2.5%
+                margin-bottom: 1%
                 z-index: 2
         .accents
             &.left

@@ -79,9 +79,6 @@ export default {
     // scale: 1.1
 //
 
-@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
-    .game-module
-            margin-bottom: -5%
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .game-module

@@ -1,7 +1,7 @@
 <template lang="pug">
 .timer
   .text-wrap
-    div.uppercase.time-title Game Timer
+    div.time-title Game Timer
     div.time
       span {{ this.minutes }}:
       span {{ this.seconds }}:
@@ -82,23 +82,54 @@ export default {
 }
 </script>
 <style lang="sass">
+.timer
+  z-index: 1000
+  top: 0
+  left: 0
+  // margin-top: 25px
+.time-title
+  font-size: 1.5rem
+  line-height: .5
+  color: $xm-purple
+.time
+  font-size: 2.5rem
+  color: $xm-purple
+  span
+    text-align: center
+    display: inline-block
+    min-width:  55px
+    &:nth-child(3)
+      text-align: left
+
+
+@media only screen and (min-device-width: 320px) and (max-device-width: 1024px) and (orientation: landscape)
   .timer
-    z-index: 1000
-    top: 0
-    left: 0
-    // margin-top: 25px
+    .text-wrap
+      display: flex
+      justify-content: center
+      align-items: center
+      .time-title
+        margin-right: 1rem
+        line-height: normal
+        font-size: 1.75rem
+        color: #6d6d6d
+      .time
+        font-size: 1.75rem
+        span
+          min-width: 40px
+
+
+@media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
   .time-title
-    font-size: 1.5rem
+    font-size: 2rem
     line-height: .5
-    color: $xm-purple
   .time
-    font-size: 2.5rem
+    font-size: 3.5rem
     color: $xm-purple
     span
-      text-align: center
       display: inline-block
-      min-width:  60px
+      text-align: center
+      min-width:  75px
       &:nth-child(3)
         text-align: left
-
 </style>
