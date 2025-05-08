@@ -278,12 +278,12 @@ export const mutations = {
 }
 export const actions = {
     getLeaderboard({ commit, state }) {
-      commit('setLeaderboard', state.dummy)
-        // this.$axios.get(state.axiosLink + '/event-leaderboard/' + state.entry.event_id)
-        //     .then(res => {
-        //         console.log(res.data)
-        //         commit('setLeaderboard', res.data)
-        //     }).catch(err => console.log(err))
+      // commit('setLeaderboard', state.dummy)
+        this.$axios.get(state.axiosLink + '/event-leaderboard/' + state.entry.event_id)
+            .then(res => {
+                console.log(res.data)
+                commit('setLeaderboard', res.data)
+            }).catch(err => console.log(err))
     },
     postScore({ commit, state }) {
         this.$axios.get(state.axiosLink + '/sanctum/csrf-cookie')
