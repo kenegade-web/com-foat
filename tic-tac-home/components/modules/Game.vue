@@ -11,6 +11,7 @@
         +house
     .game-board(:class='{ freeze: freeze }')
         +board
+    .turn-indicator Player {{ gamepiece }}'s Turn
 
 </template>
 
@@ -75,6 +76,16 @@ export default {
             @include x-font-bold
             color: $xm-primary
             font-size: 1.5rem
+    .turn-indicator
+        @include x-font-bold
+        color: $xm-primary
+        font-size: 2rem
+        margin-top: 1rem
+        padding: 0.5rem 2rem
+        background: $xm-white
+        border-radius: 20px
+        box-shadow: 0 0 10px rgba(0,0,0,0.1)
+        @include glowy-grad-bg
     .game-board
         @include flex-center-fill
         @include glowy-grad-bg
@@ -89,11 +100,6 @@ export default {
         &.faded
             opacity: 0.25
             transition: all 0.5s
-            
-    .game-path, .game-icons, .gamepiece, span
-        position: absolute
-        width: 100%
-        height: 100%
 // #board, #path, #grad, span
 //     max-width: 1280px
 //     scale: 1.1

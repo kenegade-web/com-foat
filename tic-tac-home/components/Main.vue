@@ -22,21 +22,20 @@ import { animations } from '../assets/gsap'
 export default {
     middleware: ['password-protect'],
     mixins: [animations],
-    computed: { ...mapGetters({}), ...mapState(['view', 'animate','activeSquare']) },
+    computed: { ...mapGetters({}), ...mapState(['view', 'animate', 'activeSquare']) },
     mounted() {
         this.$store.commit('setQuestions')
         this.playIntro()
     },
     watch: {
-        // gsap watcher
-        view(val) {
-            if (val === 'game') {
+        animate(val) {
+            console.log('Animation triggered:', val)
+            if (val === 'turnChange') {
                 this.$nextTick(() => {
-                    this.playBoard()
+                    console.log('Playing turn change animation')
+                    this.playTurnChange()
                 })
             }
-        },
-        animate(val) {
             if (val === 'move') {
                 this.$nextTick(() => {
                     this.moveSpace()
@@ -57,7 +56,6 @@ export default {
                    this.hideStatus() 
                 })
             }
-            
             if (val === 'intro') {
                 this.$nextTick(() => {
                     this.playIntro()

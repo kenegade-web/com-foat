@@ -110,12 +110,14 @@ export const mutations = {
                     state.howto = true
                 break
             case 'game':
-                 // After player's move, make computer move if game is not over
+                // After player's move, check for win and toggle player with delay
                 setTimeout(() => {
                     this.commit('checkWin')
-                    !state.isRoundEnd && (this.commit('togglePlayer'), this.commit('computerMove'))
+                    if (!state.isRoundEnd) {
+                        this.commit('handleTurnChange')
+                    }
                     this.commit('resetQuestion')
-                }, 1000)
+                }, 1500)
                 state.end && (this.commit('handleAnimate', 'ender'), setTimeout(() => this.commit('handleEnd'), 2000))
                 break
         }
@@ -172,101 +174,34 @@ export const mutations = {
     },
 
     handleSelection(state, payload) {
-        state.activeSquare = payload.id
-        state.isAttack = state.squares[payload.id] == "O" ? true : false
-        state.isAttack ? ( this.commit('setAttackQuestion'),
-            this.commit('toggleStatus', { val: true, time: 4000 }),
-            setTimeout(() => {
-                this.commit('toggleModal')
-            }, 4500))
-        : this.commit('toggleModal')
+        // Only allow selection if the square is empty
+        if (state.squares[payload.id] === null) {
+            state.activeSquare = payload.id
+            this.commit('toggleModal')
+        }
     },
 
     togglePlayer(state) { 
         state.gamepiece = state.gamepiece === 'X' ? 'O' : 'X'
     },
 
+    handleTurnChange(state) {
+        this.commit('handleAnimate', 'turnChange')
+    },
+
     handleAnswer(state, val) {
         if (val) {
-            // correct
+            // correct answer
             state.correct = [...state.correct, state.question]
-            this.commit('handleSquare', true)
-            // this.commit('handleAnimate', 'correct')
             state.gaData.value = +val
-           
         } else {
-            // incorrect
+            // incorrect answer
             state.incorrect = [...state.incorrect, state.question]
             state.gaData.value = 0
         }
         state.gaData.category = state.data.categories[state.category]
         state.gaData.question = state.questionBank[state.round][state.question-1].text
         this.commit('GA_DATAPUSH')
-    },
-
-    computerMove(state) {
-        // Find best move for computer
-        const bestMove = this.commit('findBestMove')
-        this.commit('handleSquare', false)
-        this.commit('handleAnimate', 'checkSpace')
-        this.commit('checkWin')
-
-        state.firstPlay && (
-            state.firstPlay = false,
-            this.commit('toggleStatus', { val: true, time: 4000 }),
-            this.commit('handleFreeze', { val: true, time: 4000 })
-        )
-        !state.roundEnd && this.commit('togglePlayer')
-    },
-    
-    findBestMove(state) {
-        // First check if computer can win
-        for (const pattern of state.winPatterns) {
-            const computerSquares = pattern.filter(square => state.squares[square] === 'O')
-            if (computerSquares.length === 2) {
-                const winningMove = pattern.find(square => state.squares[square] === null)
-                if (winningMove) {
-                    state.activeSquare = winningMove
-                    return true
-                }
-            }
-        }
-
-        // Then check if player can win and block them
-        for (const pattern of state.winPatterns) {
-            const playerSquares = pattern.filter(square => state.squares[square] === 'X')
-            if (playerSquares.length === 2) {
-                const blockingMove = pattern.find(square => state.squares[square] === null)
-                if (blockingMove !== undefined) {
-                    state.activeSquare = blockingMove
-                    return true
-                }
-            }
-        }
-
-        // If center is available, take it
-        if (state.squares['B2'] === null) {
-            state.activeSquare = 'B2'
-            return true
-        }
-
-        // Take any available corner
-        const corners = ['A1', 'A3', 'C1', 'C3']
-        const availableCorners = corners.filter(corner => state.squares[corner] === null)
-        if (availableCorners.length > 0) {
-            state.activeSquare = availableCorners[Math.floor(Math.random() * availableCorners.length)]
-            return true
-        }
-
-        // Take any available edge
-        const edges = ['A2', 'B1', 'B3', 'C2']
-        const availableEdges = edges.filter(edge => state.squares[edge] === null)
-        if (availableEdges.length > 0) {
-            state.activeSquare = availableEdges[Math.floor(Math.random() * availableEdges.length)]
-            return true
-        }
-
-        return null
     },
 
     handleSquare(state, val) {
@@ -276,7 +211,8 @@ export const mutations = {
         const oSquare = squareElement.querySelector('.OSquare');
         const openSquare = squareElement.querySelector('.open');
         
-        if (val) {
+        // Update square based on current player
+        if (state.gamepiece === 'X') {
             state.squares[state.activeSquare] = "X"
             xSquare.style.display = 'block'
             oSquare.style.display = 'none'
@@ -297,7 +233,6 @@ export const mutations = {
     checkWin(state) {
         for (const pattern of state.winPatterns) {
             if (pattern.every(square => state.squares[square] === state.gamepiece)) {
-                // this.commit('setGameLive', false);
                 this.commit('setWinner', state.gamepiece)
                 return true;
             }
@@ -305,7 +240,6 @@ export const mutations = {
         
         // Check for draw
         if (Object.values(state.squares).every(square => square !== null)) {
-            //this.commit('setGameLive', false);
             this.commit('setWinner', 'draw');
             return true;
         }
@@ -427,9 +361,10 @@ export const mutations = {
         val === 'success' ?
             state.formResponse = state.data.form.formResponse :
             state.formResponse = 'Something went wrong.<br>Please try again.'
-    }
-
-
+    },
+    setActiveSquare(state, square) {
+        state.activeSquare = square
+    },
 }
 export const actions = {
     getLeaderboard({ commit, state }) {

@@ -39,29 +39,46 @@ export default {
     methods: {
         handleAnswer(event) {
             console.log('handleAnswer', +event.target.dataset.option, this.questionContent.correct)
-            event.target.dataset.option == this.questionContent.correct
-                ?   (this.$store.commit('handleAnswer', true),
-                    event.currentTarget.classList.add('correct'))
-                :   (this.$store.commit('handleAnswer', false),
-                    event.currentTarget.classList.add('incorrect'))
+            const isCorrect = event.target.dataset.option == this.questionContent.correct
             
-            this.$store.commit('handleFreeze', { val: true, time: 2500 })
-
-            setTimeout(() => this.$store.commit('handleResponse', true), 2000)
-             ///SET UP ANALYTICS
-            this.$store.commit('GA_DATAHANDLE', {
-              question: this.questionContent.text,
-              choice: event.target.dataset.choice,
-              // category: 'Love That Mobile | ' + 'Category: ' + this.category,
+            if (isCorrect) {
+                this.$store.commit('handleAnswer', true)
+                event.currentTarget.classList.add('correct')
+            } else {
+                this.$store.commit('handleAnswer', false)
+                event.currentTarget.classList.add('incorrect')
             }
-          )
+            
+            // Freeze the UI during the animation
+            this.$store.commit('handleFreeze', { val: true, time: 2500 })
+            
+            // Show the response after a delay
+            setTimeout(() => {
+                this.$store.commit('handleResponse', true)
+            }, 1000)
+
+            // Analytics
+            this.$store.commit('GA_DATAHANDLE', {
+                question: this.questionContent.text,
+                choice: event.target.dataset.choice,
+            })
         },
         handleNext() {
+            // Close the question modal
             this.$store.commit('toggleModal')
-            this.correct.includes(this.question) && this.$store.commit('handleAnimate', 'updateSpace')
-            this.$store.commit('handleView')
-            // setTimeout(() => {
-            // }, 1500)
+            this.$store.commit('handleResponse', false)
+            
+            if (this.correct.includes(this.question)) {
+                // If answer was correct, update the board and check for win
+                this.$store.commit('handleSquare')
+                this.$store.commit('handleView')
+            } else {
+                // If answer was incorrect, clear the active square and trigger turn change
+                this.$store.commit('setActiveSquare', '')
+                this.$store.commit('handleTurnChange')
+            }
+            
+            // Add a freeze to prevent immediate interaction
             this.$store.commit('handleFreeze', { val: true, time: 2500 })
         },
     },

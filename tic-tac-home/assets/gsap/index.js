@@ -29,6 +29,34 @@ export const animations = {
         },
 
         // TRIGGER
+        playTurnChange() {
+            const tl = gsap.timeline()
+            const indicator = document.querySelector('.turn-indicator')
+            if (!indicator) return
+
+            tl
+                .to(indicator, { 
+                    y: -20, 
+                    opacity: 0, 
+                    scale: 0.8,
+                    duration: 0.3,
+                    ease: "back.in"
+                })
+                .call(() => {
+                    this.$store.commit('togglePlayer')
+                })
+                .set(indicator, {
+                    y: 20,
+                })
+                .to(indicator, {
+                    y: 0,
+                    opacity: 1,
+                    scale: 1,
+                    duration: 0.5,
+                    ease: "elastic.out(1, 0.5)"
+                })
+        },
+
         playIntro() {
             const tl = gsap.timeline({ delay: 0.5 })
             tl
