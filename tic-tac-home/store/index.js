@@ -116,12 +116,11 @@ export const mutations = {
             case 'game':
                 // After player's move, check for win
                 this.commit('checkWin')
-
                 if (!state.isRoundEnd && state.gameMode === 'single') {
                     // In single player mode, make computer move after a delay
                     setTimeout(() => {
                         this.commit('computerMove')
-                    }, 2000)
+                    }, 1500)
                 }
                 break
         }
@@ -247,6 +246,7 @@ export const mutations = {
     },
 
     checkWin(state) {
+        console.log('Checking win for:', state.gamepiece)
         for (const pattern of state.winPatterns) {
             if (pattern.every(square => state.squares[square] === state.gamepiece)) {
                 this.commit('setWinner', state.gamepiece)
@@ -397,11 +397,11 @@ export const mutations = {
         )
         setTimeout(() => {
             this.commit('checkWin')
+            if (!state.isRoundEnd) {
+                this.commit('togglePlayer')
+                // this.commit('handleTurnChange')
+            }
         }, 1000)
-        if (!state.isRoundEnd) {
-            this.commit('togglePlayer')
-            // this.commit('handleTurnChange')
-        }
     },
     findBestMove(state) {
         // First check if computer can win

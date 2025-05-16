@@ -28,6 +28,16 @@ export default {
       volume: (state) => state.audio.volume,
     }),
   },
+  mounted() {
+    document.addEventListener('keydown', (event) => {
+      // Check if Ctrl + Shift + M is pressed
+      // event.key will be 'M' (uppercase M) when Shift is pressed
+      if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key === 'M') {
+        event.preventDefault(); // Prevent default browser behavior
+        this.toggleAudio(); // Call the toggleAudio method
+      }
+    });
+  },
   watch: {
     audioMode(audioMode) {
       if (this.audioOn && audioMode !== "") {

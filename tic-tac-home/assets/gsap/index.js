@@ -125,7 +125,6 @@ export const animations = {
                     scale: 0,
                     transformOrigin: '50%'
                 }, {
-                    delay: .5,
                     duration: .5,
                     scale: 1,
                     ease: 'back.out'
@@ -140,7 +139,6 @@ export const animations = {
                     scale: 0,
                     transformOrigin: '50%'
                 }, {
-                    delay: 1,
                     duration: .5,
                     scale: 1,
                     ease: 'back.out'
