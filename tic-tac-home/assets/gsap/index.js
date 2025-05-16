@@ -75,9 +75,9 @@ export const animations = {
                 .add(() => this.textReveal(), '<')
         },
         playStatus() {
-            const tl = gsap.timeline({ delay: 0.5 })
+            const tl = gsap.timeline({ delay: 0.25 })
             tl
-                .from('.status-module', { opacity: 0, scale: .3, rotation: -10, duration: .5, ease: "power1.inOut" })
+                .from('.status-module', { opacity: 0, scale: .3, rotation: -10, duration: .75, ease: "power1.inOut" })
                 .add(() => this.textReveal(), '<')
         },
         hideStatus() {
@@ -91,8 +91,12 @@ export const animations = {
             tl
             .from('.game-module', { y: +200, scale: 0.7, opacity: 0, transformOrigin: '50%', duration: 1, ease: "back.out" })
             .from('rect[id^="horizon"]', { scale: 0, transformOrigin: '50%', stagger: 0.5, duration: 1.5, ease: "power.inOut" }, '<-.25' )
-            .from('rect[id^="vert"]', { scale: 0, transformOrigin: '50%', stagger: 0.5, duration: 1.5, ease: "power.inOut" })
-            .from('.open-house', { transformOrigin: '50%', rotation: -45, opacity: .85, scale: .25, duration: .25, stagger: .03, ease: "back.out"} ,'>2.3')
+                .from('rect[id^="vert"]', { scale: 0, transformOrigin: '50%', stagger: 0.5, duration: 1.5, ease: "power.inOut" })
+                .from('.open-house', { transformOrigin: '50%', rotation: -45, opacity: .85, scale: .25, duration: .25, stagger: .03, ease: "back.out"} ,'>2.3')
+                .add(() => {this.$store.dispatch('audio/handleAudio', {
+            mode: 'play',
+            audioId: 'icon_reveal'
+            })}, '<')
 
         },
         endAnimate() {
@@ -115,13 +119,28 @@ export const animations = {
         },
         updateSpace() {
             const squareElement = document.querySelector('#' + this.activeSquare);
-            const delay = this.gamepiece === "X" ? .25 : 0;
+            this.$store.dispatch('audio/handleAudio', {mode: 'play', audioId:  'x_reveal'})
             if (squareElement) {
                 gsap.fromTo(squareElement, {
                     scale: 0,
                     transformOrigin: '50%'
                 }, {
-                    delay: delay,
+                    delay: .5,
+                    duration: .5,
+                    scale: 1,
+                    ease: 'back.out'
+                });
+            }
+        },
+        computerMove() {
+            const squareElement = document.querySelector('#' + this.activeSquare);
+            
+            if (squareElement) {
+                gsap.fromTo(squareElement, {
+                    scale: 0,
+                    transformOrigin: '50%'
+                }, {
+                    delay: 1,
                     duration: .5,
                     scale: 1,
                     ease: 'back.out'

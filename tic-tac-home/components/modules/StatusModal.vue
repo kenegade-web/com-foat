@@ -18,7 +18,8 @@
             button(@click="handleNextRound").sm Next
     span(v-else)
         header
-            h1.text-4xl {{ data.first.title }}
+            h1.text-4xl(v-if="firstPlay") {{ data.first.title }}
+            h1.text-4xl(v-else) {{ data.second.title }}
         section
             p(v-html="data.first.copy" v-if="firstPlay")
             p(v-html="data.second.copy" v-else)
@@ -47,6 +48,7 @@ export default {
     methods: {
         handleNextRound() {
             this.$store.commit('handleAnimate', 'hideStatus')
+            this.$store.dispatch('audio/handleAudio', {mode: 'play', audioId: 'single_click'})
             setTimeout(() => {
                 this.$store.commit('handleProgress')
             }, 2000);

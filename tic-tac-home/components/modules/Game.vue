@@ -11,14 +11,14 @@
         +house
     .game-board(:class='{ freeze: freeze }')
         +board
-    .turn-indicator Player {{ gamepiece }}'s Turn
+    .turn-indicator(v-if="gameMode === 'two'") Player {{ gamepiece }}'s Turn
 
 </template>
 
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-    computed: { ...mapGetters({}), ...mapState(['view', 'modal', 'correct', 'gamepiece', 'round', 'showStatus', 'freeze']) },
+    computed: { ...mapGetters({}), ...mapState(['view', 'modal', 'correct', 'gamepiece', 'round', 'showStatus', 'freeze', 'gameMode']) },
     mounted() {
         // Add event listeners to all board squares
         const squares = document.querySelectorAll('.hitspot');
@@ -27,13 +27,16 @@ export default {
                 if (!this.$store.state.freeze) {
                     const squareGroup = e.currentTarget.closest('g[id]');
                     this.$store.commit('handleSelection', squareGroup);
-                    this.handleAudio('play', 'click');
+                    this.$store.dispatch('audio/handleAudio', {
+                        mode: 'play',
+                        audioId: 'single_click',
+                    })
                 }
             });
         });
-        // this.$nextTick(() => {
-        //     this.$store.commit('handleAnimate', 'board');
-        // });
+        this.$nextTick(() => {
+            this.$store.commit('handleAnimate', 'board');
+        });
         setTimeout(() => {
             this.$store.commit('toggleStatus', { val: true, time: 3000 });
         }, 2000);

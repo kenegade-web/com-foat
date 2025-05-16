@@ -7,8 +7,11 @@
             img.w-24(src="~static/img/home-icon.svg")
             h1(v-html="title")
             p.mb-8(v-html="data.subhead")
+            .game-modes.w-full(v-if="multiplayer")
+                button.mode(@click='selectMode("single")' :class="{ active: gameMode === 'single' }") Single Player
+                button.mode(@click='selectMode("two")' :class="{ active: gameMode === 'two' }") Two Players
         footer
-            button.secondary.md(@click='handleView') {{data.button}}
+            button.secondary.md(@click='handleView' :class="{ disabled: gameMode === '' }") {{data.button}}
     .howto.max-w-7xl.relative(v-else)
         header
             h2(v-html="data.howto.subhead")
@@ -32,17 +35,25 @@
 <script>
 import { mapState, mapGetters } from 'vuex'
 export default {
-  computed: { ...mapGetters({ data: 'introData' }), ...mapState(['view', 'howto', 'showForm', 'gameLive', 'title']) },
+  computed: { 
+    ...mapGetters({ data: 'introData' }), 
+    ...mapState(['view', 'howto', 'showForm', 'gameLive', 'title', 'gameMode', 'multiplayer']) 
+  },
   methods: {
     handleView() {
-      this.$store.commit('handleView')
+          this.$store.commit('handleView')
+      this.$store.dispatch('audio/handleAudio', {
+          mode: 'play',
+          audioId: 'click'
+        })
     },
-    setGamepiece(event) {
-      this.$store.commit('setGamepiece', event.currentTarget.dataset.piece)
+      selectMode(mode) {
+        this.$store.dispatch('audio/handleAudio', {
+          mode: 'play',
+          audioId: 'single_click'
+        })
+      this.$store.commit('setGameMode', mode)
     },
-    handlePreview(event) {
-      event.shiftKey ? this.$store.commit('handleGameLive', true) : null
-    }
   },
   watch: {
     howto(){
@@ -148,6 +159,24 @@ export default {
             button
                 align-self: flex-end
                 margin-bottom: 4%
+    .game-modes
+        display: flex
+        justify-content: center
+        gap: 2rem
+        margin: 2rem 0
+        button.mode
+            background: none
+            color: $xm-white
+            border: 3px solid $xm-white
+            padding: 1rem 2rem
+            border-radius: 15px
+            font-size: 1.5rem
+            transition: all 0.3s ease
+            &:hover, &.active
+                background: $xm-white
+                color: $xm-primary
+                transform: scale(1.05)
+                box-shadow: 0 0 15px rgba(90, 35, 185, 0.3)
 
 //
 

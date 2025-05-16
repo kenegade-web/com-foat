@@ -12,7 +12,7 @@
     //- footer
         //- ModulesTimer(v-if='view === "game"')
     ModulesBackground
-    //- ModulesAudio
+    ModulesAudio
 </template>
 
 <script>
@@ -44,6 +44,11 @@ export default {
             if (val === 'updateSpace') {
                 this.$nextTick(() => {
                     this.updateSpace()
+                })
+            }
+            if (val === 'computerMove') {
+                this.$nextTick(() => {
+                    this.computerMove()
                 })
             }
             if (val === 'showStatus') {

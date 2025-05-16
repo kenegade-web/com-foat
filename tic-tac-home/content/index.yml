@@ -32,7 +32,7 @@ turns:
       title: "Win the Square!"
       copy: "It's your turn!</br>Choose any square to answer a question."
   second:
-      title: "Win the Square!"
+      title: "Go For the Steal?"
       copy: "You're up!</br>Choose any square to answer a question or unblock an \"O\" square."
 attack:
     title: "Unblock the Square!"

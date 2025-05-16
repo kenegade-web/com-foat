@@ -163,6 +163,14 @@ button
 
     &.incorrect
         animation: incorrect ease-in-out 0.65s 3
+    &.disabled
+        background: $xm-gray
+        color: $xm-white
+        cursor: not-allowed
+        pointer-events: none
+        &:hover
+            background: $xm-gray
+            color: $xm-white
     
 // helpers
 .freeze

@@ -9,6 +9,8 @@ export const state = () => ({
     showStatus: false,
     firstPlay: true,
     howto: false,
+    gameMode: 'single',
+    multiplayer: false,
     update:'',
     modal: false,
     response: false,
@@ -107,18 +109,19 @@ export const mutations = {
             case 'intro':
                 state.howto ?
                     (state.view = 'game', this.commit('GA_STARTENDDATAPUSH', 'start')) :
-                    state.howto = true
+                    (state.howto = true,
+                        setTimeout(() => { this.dispatch('audio/handleAudio', { mode: 'play', audioId: 'music' }) }, 20)
+                    )
                 break
             case 'game':
-                // After player's move, check for win and toggle player with delay
-                setTimeout(() => {
-                    this.commit('checkWin')
-                    if (!state.isRoundEnd) {
-                        this.commit('handleTurnChange')
-                    }
-                    this.commit('resetQuestion')
-                }, 1500)
-                state.end && (this.commit('handleAnimate', 'ender'), setTimeout(() => this.commit('handleEnd'), 2000))
+                // After player's move, check for win
+                this.commit('checkWin')
+                if (!state.isRoundEnd && state.gameMode === 'single') {
+                    // In single player mode, make computer move after a delay
+                    setTimeout(() => {
+                        this.commit('computerMove')
+                    }, 1500)
+                }
                 break
         }
     },
@@ -174,10 +177,20 @@ export const mutations = {
     },
 
     handleSelection(state, payload) {
-        // Only allow selection if the square is empty
-        if (state.squares[payload.id] === null) {
+        // Only allow selection if the square is empty or (in single player) if it's an O square that can be attacked
+        if (state.squares[payload.id] === null || (state.gameMode === 'single' && state.squares[payload.id] === 'O')) {
             state.activeSquare = payload.id
-            this.commit('toggleModal')
+            state.isAttack = state.squares[payload.id] === 'O'
+            
+            if (state.isAttack) {
+                this.commit('setAttackQuestion')
+                this.commit('toggleStatus', { val: true, time: 4000 })
+                setTimeout(() => {
+                    this.commit('toggleModal')
+                }, 4500)
+            } else {
+                this.commit('toggleModal')
+            }
         }
     },
 
@@ -204,9 +217,11 @@ export const mutations = {
         this.commit('GA_DATAPUSH')
     },
 
-    handleSquare(state, val) {
+    handleSquare(state) {
         // Add visual feedback
         const squareElement = document.querySelector('#' + state.activeSquare);
+        if (!squareElement) return;
+
         const xSquare = squareElement.querySelector('.XSquare');
         const oSquare = squareElement.querySelector('.OSquare');
         const openSquare = squareElement.querySelector('.open');
@@ -226,7 +241,7 @@ export const mutations = {
 
         // Trigger animation after DOM updates
         setTimeout(() => {
-            this.commit('handleAnimate', 'updateSpace');
+            (state.gamepiece == 'O' && state.gameMode == 'single') ?  this.commit('handleAnimate', 'computerMove') : this.commit('handleAnimate', 'updateSpace')
         }, 0);
     },
 
@@ -250,9 +265,11 @@ export const mutations = {
     setWinner(state, winner) {
         state.roundResults[state.round] = winner
         state.isRoundEnd = true
+        state.isAttack = false
         const activeTally = document.getElementsByClassName('house')[state.round]
         winner == "X" ? activeTally.classList.add('won') : winner == 'O' ? activeTally.classList.add('lost') :  activeTally.classList.add('draw')
         this.commit('toggleStatus', { val: true, time: 30000 })
+        this.dispatch('audio/handleAudio', {mode: 'play', audioId: winner == 'X' ? 'round_win' : 'round_lose'})
         setTimeout(() => {
             state.isRoundEnd && this.commit('handleProgress')
         }, 30000);
@@ -364,6 +381,75 @@ export const mutations = {
     },
     setActiveSquare(state, square) {
         state.activeSquare = square
+    },
+    setGameMode(state, mode) {
+        state.gameMode = mode
+    },
+    computerMove(state) {
+        state.gamepiece = "O"
+        this.commit('findBestMove')
+        // Computer immediately takes the square without answering a question
+        this.commit('handleSquare')
+        this.dispatch('audio/handleAudio', {mode: 'play', audioId:  'o_reveal'})
+        state.firstPlay === true && (state.firstPlay = false,
+            setTimeout(() => { this.commit('toggleStatus', { val: true, time: 3500 }) }, 1000)
+        )
+        setTimeout(() => {
+            this.commit('checkWin')
+        }, 1000)
+        if (!state.isRoundEnd) {
+            this.commit('togglePlayer')
+            // this.commit('handleTurnChange')
+        }
+    },
+    findBestMove(state) {
+        // First check if computer can win
+        for (const pattern of state.winPatterns) {
+            const computerSquares = pattern.filter(square => state.squares[square] === 'O')
+            if (computerSquares.length === 2) {
+                const winningMove = pattern.find(square => state.squares[square] === null)
+                if (winningMove) {
+                    state.activeSquare = winningMove
+                    return true
+                }
+            }
+        }
+
+        // Then check if player can win and block them
+        for (const pattern of state.winPatterns) {
+            const playerSquares = pattern.filter(square => state.squares[square] === 'X')
+            if (playerSquares.length === 2) {
+                const blockingMove = pattern.find(square => state.squares[square] === null)
+                if (blockingMove) {
+                    state.activeSquare = blockingMove
+                    return true
+                }
+            }
+        }
+
+        // If center is available, take it
+        if (state.squares['B2'] === null) {
+            state.activeSquare = 'B2'
+            return true
+        }
+
+        // Take any available corner
+        const corners = ['A1', 'A3', 'C1', 'C3']
+        const availableCorners = corners.filter(corner => state.squares[corner] === null)
+        if (availableCorners.length > 0) {
+            state.activeSquare = availableCorners[Math.floor(Math.random() * availableCorners.length)]
+            return true
+        }
+
+        // Take any available edge
+        const edges = ['A2', 'B1', 'B3', 'C2']
+        const availableEdges = edges.filter(edge => state.squares[edge] === null)
+        if (availableEdges.length > 0) {
+            state.activeSquare = availableEdges[Math.floor(Math.random() * availableEdges.length)]
+            return true
+        }
+
+        return null
     },
 }
 export const actions = {

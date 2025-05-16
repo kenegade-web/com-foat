@@ -1,5 +1,5 @@
 <template lang='pug'>
-.question-module.max-w-7xl(:class='{ freeze, "img-question": questionContent.type === "image" }')
+.question-module.max-w-7xl(:class='{ freeze, "img-question": questionContent.type === "image" && !response }')
     header
         h1.text-4xl {{ questionContent.category }}
     section
@@ -35,6 +35,12 @@ export default {
   },
     mounted() {
         this.$store.commit('handleAnimate', 'question')
+        this.$nextTick(() => {
+            this.$store.dispatch('audio/handleAudio', {
+                mode: 'play',
+                audioId: 'questionUp',
+            })
+        })
     },
     methods: {
         handleAnswer(event) {
@@ -44,9 +50,17 @@ export default {
             if (isCorrect) {
                 this.$store.commit('handleAnswer', true)
                 event.currentTarget.classList.add('correct')
+                this.$store.dispatch('audio/handleAudio', {
+                    mode: 'play',
+                    audioId: 'correct',
+                })
             } else {
                 this.$store.commit('handleAnswer', false)
                 event.currentTarget.classList.add('incorrect')
+                this.$store.dispatch('audio/handleAudio', {
+                    mode: 'play',
+                    audioId: 'incorrect',
+                })
             }
             
             // Freeze the UI during the animation
@@ -64,19 +78,31 @@ export default {
             })
         },
         handleNext() {
-            // Close the question modal
+            // Close the question modal and reset response state
             this.$store.commit('toggleModal')
             this.$store.commit('handleResponse', false)
-            
+            this.$store.dispatch('audio/handleAudio', {
+                mode: 'play',
+                audioId: 'click'
+            })
             if (this.correct.includes(this.question)) {
                 // If answer was correct, update the board and check for win
+   
                 this.$store.commit('handleSquare')
                 this.$store.commit('handleView')
             } else {
-                // If answer was incorrect, clear the active square and trigger turn change
+                // If answer was incorrect, clear the active square
+               
                 this.$store.commit('setActiveSquare', '')
-                this.$store.commit('handleTurnChange')
+                this.$store.commit('handleView')
             }
+
+            // In two player mode, always change turns after an answer
+            if (this.$store.state.gameMode === 'two') {
+                this.$store.commit('handleTurnChange')
+                // Always increment the question counter in two-player mode
+            } 
+            this.$store.commit('resetQuestion')
             
             // Add a freeze to prevent immediate interaction
             this.$store.commit('handleFreeze', { val: true, time: 2500 })

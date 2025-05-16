@@ -6,7 +6,7 @@ export const state = () => ({
     responseHeaderData: data.responses,
     view: 'intro',
     gameLive: true,
-    isEvent: false,
+    isEvent: true,
     howto: false,
     update:'',
     modal: false,

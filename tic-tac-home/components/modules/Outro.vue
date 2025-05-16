@@ -19,6 +19,17 @@
 import { mapState, mapGetters } from 'vuex'
 export default {
     computed: { ...mapGetters({ data: 'outroData' }), ...mapState(['view', 'result', 'title']) },
+    mounted() {
+        // this.$nextTick(() => {
+        //     this.$store.dispatch('audio/handleAudio', { mode: 'stop', audioId: 'music' })
+        //         (this.result == 'draw' || this.result == 'lose') ? this.$store.dispatch('audio/handleAudio', { mode: 'play', audioId: 'game_lose' }) : this.$store.dispatch('audio/handleAudio', { mode: 'play', audioId: 'game_win' })
+        // })
+        this.$nextTick(() => {
+            this.$store.dispatch('audio/handleAudio', { mode: 'stop', audioId: 'music' }),
+             (this.result == 'draw' || this.result == 'lose') ? this.$store.dispatch('audio/handleAudio', { mode: 'play', audioId: 'game_lose' }) : this.$store.dispatch('audio/handleAudio', { mode: 'play', audioId: 'game_win' })
+        // })
+        })
+    },
     methods: {
         handleView() {
             this.$store.commit('handleRestart')
