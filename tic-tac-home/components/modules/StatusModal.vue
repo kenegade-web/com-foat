@@ -116,7 +116,7 @@ export default {
             font-size: 1.75rem
             line-height: 1.5
             &.response-text
-              font-size: 1.75rem
+              font-size: 1.5rem
               line-height: 1.5
             &.result
                 margin: 10px 10%

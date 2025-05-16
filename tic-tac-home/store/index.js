@@ -116,11 +116,12 @@ export const mutations = {
             case 'game':
                 // After player's move, check for win
                 this.commit('checkWin')
+
                 if (!state.isRoundEnd && state.gameMode === 'single') {
                     // In single player mode, make computer move after a delay
                     setTimeout(() => {
                         this.commit('computerMove')
-                    }, 1500)
+                    }, 2000)
                 }
                 break
         }
