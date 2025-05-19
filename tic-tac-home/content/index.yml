@@ -36,7 +36,7 @@ turns:
       copy: "You're up!</br>Choose any square to answer a question or unblock an \"O\" square."
 attack:
     title: "Unblock the Square!"
-    copy: "The computer has blocked that square. Answer this advanced question to unblock it."
+    copy: "The computer has blocked that square. Answer this advanced question about either home solution to unblock it."
 roundResults:
   - win: 
       title: "That's a big W!"
