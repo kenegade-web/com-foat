@@ -78,7 +78,7 @@ $x-purple: #5A23B9
     @include x-font-bold
     line-height: 1
     letter-spacing: -6px
-    font-size: clamp(2rem, 9vw, 7rem)
+    font-size: max(2rem, min(13vw, 7rem))
     font-weight: bold
     margin: 10px auto
     color: $xm-primary
@@ -137,7 +137,7 @@ button
     height: 70px
     background: $xm-black
     margin: 0.15rem
-    padding: 0.85rem 1.5rem 0.65rem 1.5rem
+    padding: 0.65rem 1.5rem 0.65rem 1.5rem
     border-radius: 20px
     @include x-font
     font-size: 1.3rem

@@ -63,10 +63,10 @@ export const animations = {
                 .from('#intro', { opacity: 0, duration: 1, ease: "power1.inOut" })
         },
         playButtons() {
-            const tl = gsap.timeline({ delay: 0.5 })
+            const tl = gsap.timeline({ delay: 0.25 })
             tl
-                .from('.howto', { opacity: 0, scale: .5, duration: .5, ease: "power1.inOut" })
-                .from('.button-wrap button', { opacity: 0, scale: .5, y:"+60", stagger: .33,  duration: .5, ease: "back.out" })
+                .from('.instruction', { opacity: 0, scale: .5, duration: .75, y:"+60", stagger: .33,  ease: "back.out" })
+                // .from('.button-wrap button', { opacity: 0, scale: .5, y:"+60", stagger: .33,  duration: .5, ease: "back.out" })
         },
         playQuestion() {
             const tl = gsap.timeline({ delay: 0.5 })

@@ -71,14 +71,13 @@ export default {
         border-bottom-left-radius: 0
         border-bottom-right-radius: 0
         margin-bottom: -7px
-        width: clamp(100px, 20%, 300px)
+        width: clamp(100px, 50%, 300px)
         background: $xm-white
         padding: 0.3rem .5rem 0rem .5rem
         z-index: 100
         .round
             @include x-font-bold
             color: $xm-primary
-            font-size: 1.5rem
     .turn-indicator
         @include x-font-bold
         color: $xm-primary
@@ -120,12 +119,21 @@ export default {
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .game-module
         margin: 2%
+        justify-content: flex-start
+        width: 92%
+        margin: auto
+        max-height: 65vh
         .game-board
             padding-bottom: 0
+            max-height: 55vh
+            width: 100%
+        
     #board, #path
         width: 102%
         height: 102%
     #grad
         width: 100%
         height: 100%
+    .tally
+
 </style>

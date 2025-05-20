@@ -201,8 +201,11 @@ export default {
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .status-module
-        grid-template-rows: 0.5fr 3fr 2fr
+        grid-template-rows: 3fr 1fr
         max-height: 97%
+        width: 90%
+        height: auto
+        margin-top: 15vh
         section
             max-width: 95%
             margin: 0 auto

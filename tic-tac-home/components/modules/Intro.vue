@@ -6,25 +6,26 @@
         section.flex-col
             img.w-24(src="~static/img/home-icon.svg")
             h1(v-html="title")
-            p.mb-8(v-html="data.subhead")
+            p.mb-8(v-html="data.subhead" class="w-3/5 md:w-4/5")
             .game-modes.w-full(v-if="multiplayer")
                 button.mode(@click='selectMode("single")' :class="{ active: gameMode === 'single' }") Single Player
                 button.mode(@click='selectMode("two")' :class="{ active: gameMode === 'two' }") Two Players
-        footer
+        footer.flex-col.flex-center
             button.secondary.md(@click='handleView' :class="{ disabled: gameMode === '' }") {{data.button}}
-    .howto.max-w-7xl.relative(v-else)
+            img(src="~static/img/Xfinity_MONO_WHITE_2024_RGB.png")
+    .howto.max-w-7xl.mx-auto.relative(v-else)
         header
             h2(v-html="data.howto.subhead")
         section.flex
             .last-step.w-full
                 .instruction-wrap.flex.mx-auto(class="w-10/12")
-                  .instruction.pb-6(class="w-1/3")
+                  .instruction(class="w-full md:pb-6 md:w-1/3")
                     +instruction1
                     p.mx-auto(v-html="data.howto.copy.first") 
-                  .instruction.pb-6(class="w-1/3")
+                  .instruction(class="w-full md:pb-6 md:w-1/3")
                     +instruction2
                     p.mx-auto(v-html="data.howto.copy.second") 
-                  .instruction.pb-6(class="w-1/3")
+                  .instruction(class="w-full md:pb-6 md:w-1/3")
                     +instruction3
                     p.mx-auto(v-html="data.howto.copy.third") 
                 //- p.mt-8 HINT: Answering quickly is good, but answering correctly is better.
@@ -98,8 +99,11 @@ export default {
                 color: $xm-white
         footer
             button
-                align-self: flex-end
+                max-width: 300px
                 margin-bottom: 1.5rem
+            img
+                margin-top: 2em
+                max-width: 160px
     .howto
         postion: relative
         display: flex
@@ -134,6 +138,7 @@ export default {
                             border-radius: 7px
                             background: #F4F2F9
                             margin: 0 1%
+                            min-height: 500px
                             svg
                                 position: relative
                                 max-height: 300px
@@ -236,16 +241,21 @@ export default {
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .intro-module
+        justify-content: flex-start
+        align-items: flex-start
         .intro
             header, section, footer
                 z-index: 2
             header
                 align-items: flex-start
                 margin-top: 1rem
+                
+                order: 2
             section
                 padding: 0
                 max-width: 100%
                 margin: 0
+                margin-top: 5vh
                 p
                     padding: 1rem 0.5rem 0 0.5rem
                 img.mtm
@@ -267,7 +277,8 @@ export default {
             max-width: 95%
             max-height: 95%
             header
-                height: 50%
+                height: 10%
+                margin-bottom: 1rem
                 img.mtm
                     max-width: 88%
                     margin: 0 4% 0 8%
@@ -282,27 +293,34 @@ export default {
                 padding: 0
                 max-width: 100%
                 margin: 0
-                min-height: 420px
-                img.board
-                    border: 14px double #ffffff
-                    box-shadow: 0 0 10px #b0b0b0
-                    width: 76%
-                    max-width: 100%
-                    margin-right: 0
-                    margin-bottom: 7.5%
-                div
-                    margin: 1.5rem 1.5rem 0 1.5rem
-                    padding: 0.5rem 0.25rem 1.5rem 0.25rem
-                    &.last-step
-                        margin-left: 1.5rem
-                    p
-                        font-size: 1.7rem
-                        font-weight: 400
-                        line-height: 1.1
-                        &:last-child
-                            max-width: 95%
-                            margin: 0 auto
-                            padding: 0
+                min-height: auto
+                div.last-step
+                    margin: 0 auto 2vh
+                    padding: 0
+                    width: 100%
+                    height: auto
+                    .instruction-wrap
+                        justify-content: space-evenly
+                        margin: 0 auto
+                        flex-direction: column
+                        gap: 2vh
+                        width: 100%
+                        .instruction
+                            display: grid
+                            grid-template-columns: .75fr 1fr
+                            align-items: center
+                            min-height: auto
+                            border-radius: 1rem
+                            svg
+                                position: relative
+                                max-height: 300px
+                            p
+                                text-align: left
+                                font-size: 1.5rem
+                                line-height: 1.5
+                                font-weight: 100
+                                color: $xm-black
+                                width: 90%
             footer
                 button
                     max-width: 80%
@@ -310,10 +328,5 @@ export default {
                     margin-bottom: 7.5%
                     line-height: 1
                     font-size: 2rem
-            .accents
-                z-index: 1
-                &.right
-                    bottom: 7%
-                    right: 2%
 
 </style>

@@ -275,6 +275,7 @@ export default {
     .question-module
         grid-template-rows: 0.5fr 3fr 2fr
         max-height: 97%
+        width: 85%
         section
             max-width: 95%
             margin: 0 auto
@@ -296,6 +297,9 @@ export default {
                 &:nth-child(even)
                     text-align: center
                     padding-left: 0
+                &.img
+                    margin: 0 2rem
+                    width: 50%
                 button
                     max-width:100%
                     font-size: 1.5rem

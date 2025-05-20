@@ -152,7 +152,7 @@ export default {
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .main-screen
-        grid-template-rows: 1fr 5fr 1fr
+        grid-template-rows: .5fr 5fr 1fr
         overflow-y: visible
         header
             min-height: auto
@@ -163,9 +163,12 @@ export default {
         &.game
             grid-template-rows: 0.5fr 5fr 0.5fr
             header
-                order: 3
+                order: 1
+                h1
+                    font-size: 1.5em
             section
                 order: 2
+                max-height: 70%
             footer
                 padding-top: 1.5rem
                 order: 1
