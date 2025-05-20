@@ -33,7 +33,9 @@ export default {
                     })
                 }
             });
+            
         });
+        
         this.$nextTick(() => {
             this.$store.commit('handleAnimate', 'board');
         });
