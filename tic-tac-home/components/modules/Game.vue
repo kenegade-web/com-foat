@@ -101,18 +101,7 @@ export default {
         z-index: 1
         border-radius: 80px
         transition: all 0.5s
-        &.faded
-            opacity: 0.25
-            transition: all 0.5s
-// #board, #path, #grad, span
-//     max-width: 1280px
-//     scale: 1.1
-// #grad
-//     width: 98%
-//     height: 98%
-//     z-index: -1
-//     scale: 1.1
-//
+
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)
     .game-module
@@ -133,9 +122,5 @@ export default {
     #board, #path
         width: 102%
         height: 102%
-    #grad
-        width: 100%
-        height: 100%
-    .tally
 
 </style>

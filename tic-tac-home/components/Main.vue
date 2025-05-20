@@ -96,6 +96,7 @@ export default {
 .main-screen
     @include flex-center-absolute
     @include x-font
+    parent-selector: &
     display: grid
     grid-template-rows: .25fr 5fr 1fr
     overflow: hidden
@@ -104,9 +105,10 @@ export default {
         @include flex-center-fill
         width: 100vw
     header
-        background: $xm-primary
+        background: none
         min-height: 55px
         z-index: 10
+        
         h1
             @include x-font-bold
             color: white
@@ -116,6 +118,10 @@ export default {
             width: 100%
             max-width: 300px
             padding-bottom: 15px
+    &.game
+        header
+            transition: background 10s
+            background: $xm-primary
     section
         padding: 1rem 0
         z-index: 12
