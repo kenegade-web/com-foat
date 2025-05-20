@@ -107,6 +107,7 @@ export const mutations = {
         window.scrollTo(0, 1)
         switch (state.view) {
             case 'intro':
+                
                 state.howto ?
                     (state.view = 'game', this.commit('GA_STARTENDDATAPUSH', 'start')) :
                     (state.howto = true,

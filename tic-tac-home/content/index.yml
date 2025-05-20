@@ -296,13 +296,13 @@ questions:
       response: With top-tier cloud storage, your video footage is easily searchable and securely stored for up to a week.
 
     - category: Xfinity Home Security
-      text: Xfinity Home Security starts at $_____ per month.
+      text: Xfinity Home Security starts at _____ per month.
       options:
         -
-        - 45
-        - 30
-        - 10
-        - 12.5
+        - $45
+        - $30
+        - $10
+        - $12.5
       correct: 1
       response:  Customers get an extendable, full featured, professionally installed security system with monitoring for just $45 /mo. Xfinity Internet required.
 

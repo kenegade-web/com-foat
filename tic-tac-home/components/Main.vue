@@ -168,7 +168,7 @@ export default {
                     font-size: 1.5em
             section
                 order: 2
-                max-height: 70%
+                max-height: 80%
             footer
                 padding-top: 1.5rem
                 order: 1

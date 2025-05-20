@@ -13,6 +13,7 @@
             p(v-html="data.copy")
     footer
         button.primary(@click='handleView') {{data.button}}
+        img(src="~static/img/Xfinity_MONO_WHITE_2024_RGB.png")
 </template>
 
 <script>
@@ -94,10 +95,14 @@ export default {
                 // margin-bottom: 1rem
 
     footer
+        flex-direction: column
         button
-            align-self: flex-end
+            align-self: center
             margin: 2rem 0.5rem 0
             max-width: 325px
+        img
+            margin-top: 2em
+            max-width: 200px
 
 //
 
@@ -136,10 +141,6 @@ export default {
                 align-self: center
                 margin-bottom: 2.5%
                 z-index: 2
-        .accents
-            &.left
-                top: 3%
-                left: 3%
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .outro-module
@@ -153,19 +154,15 @@ export default {
             flex-flow: row wrap
             align-items: center
             justify-content: center
-            .video
-                width: 86%
-                height: 60%
-                margin: 0 auto
             .copy
                 width: 100%
                 height: auto
                 margin: 1.5rem 1.5rem 0 1.5rem
                 padding: 3.5rem 0.25rem 2.5rem 0.25rem
             p
-                line-height: 1.1
+                line-height: 1.5
                 &.title
-                    font-size: 2rem
+                    font-size: 2em
                     margin-bottom: 0.5rem
         footer
             button
@@ -173,7 +170,8 @@ export default {
                 height: 100px
                 line-height: 1
                 font-size: 2rem
-                align-self: flex-end
                 margin-bottom: 5%
+            img
+                max-width: 200px
 
 </style>

@@ -201,45 +201,34 @@ export default {
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .status-module
-        grid-template-rows: 3fr 1fr
         max-height: 97%
         width: 90%
         height: auto
         margin-top: 15vh
-        section
-            max-width: 95%
-            margin: 0 auto
-            p
-                flex-flow: column
-                padding: 0.5rem
-                max-width: 100%
-                margin: 0
-        footer
-            margin-bottom: 2rem
-            .option
-                width: 90%
-                height: 90px
-                margin-bottom: 0.75rem
-                margin-left: -0.25rem
-                &:nth-child(odd)
-                    text-align: center
-                    padding-right: 0
-                &:nth-child(even)
-                    text-align: center
-                    padding-left: 0
+        display: block
+        span
+            display: flex
+            flex-direction: column
+            justify-content: center
+            height: 100%
+            section
+                max-width: 95%
+                margin: 0 auto
+                p
+                    flex-flow: column
+                    padding: 0.5rem
+                    max-width: 100%
+                    margin: 0
+            footer
+                margin-bottom: 2rem
                 button
                     max-width:100%
                     font-size: 1.5rem
                     padding: 0.25rem
                     padding-top: 0.45rem
-            .next
-                width: 100%
-                height: 90px
-                align-self: flex-end
-                padding-bottom: 20px
-                button
-                    max-width: 80%
-                    line-height: 1
-                    padding-bottom: 0.45rem
-                    font-size: 2rem
+                    &.sm
+                        max-width: 60%
+                        line-height: 1
+                        padding-bottom: 0.45rem
+                        font-size: 2rem
 </style>

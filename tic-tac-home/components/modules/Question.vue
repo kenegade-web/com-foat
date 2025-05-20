@@ -1,5 +1,5 @@
 <template lang='pug'>
-.question-module.max-w-7xl(:class='{ freeze, "img-question": questionContent.type === "image" && !response }')
+.question-module.max-w-7xl(:class='{ freeze, "img-question": questionContent.type === "image" && !response, response }')
     header
         h1.text-4xl {{ questionContent.category }}
     section
@@ -273,19 +273,28 @@ export default {
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: portrait)
     .question-module
-        grid-template-rows: 0.5fr 3fr 2fr
-        max-height: 97%
+        grid-template-rows: 0.5fr 2.5fr 3fr
+        max-height: 100%
         width: 85%
+        &.response
+            grid-template-rows: 1fr 4fr 1.5fr
+            max-height: 80%
         section
             max-width: 95%
             margin: 0 auto
+            justify-content: center
             p
                 flex-flow: column
                 padding: 0.5rem
                 max-width: 100%
                 margin: 0
+                &.result
+                    width: 100%
         footer
-            margin-bottom: 2rem
+            margin-bottom: 3rem
+            display: flex
+            flex-direction: column
+            align-items: center
             .option
                 width: 90%
                 height: 90px
@@ -306,9 +315,9 @@ export default {
                     padding: 0.25rem
                     padding-top: 0.45rem
             .next
-                width: 100%
+                width: 75%
                 height: 90px
-                align-self: flex-end
+                align-self: center
                 padding-bottom: 20px
                 button
                     max-width: 80%
