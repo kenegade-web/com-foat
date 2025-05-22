@@ -307,9 +307,9 @@ export const mutations = {
         const playerWins = state.roundResults.filter(result => result === 'X').length;
         const computerWins = state.roundResults.filter(result => result === 'O').length;
         
-        if (playerWins === 3) {
+        if (playerWins > 1) {
             state.result = 'win';
-        } else if (computerWins === 3) {
+        } else if (computerWins === 0) {
             state.result = 'lose';
         } else {
             state.result = 'draw';
