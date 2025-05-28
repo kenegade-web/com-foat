@@ -11,26 +11,26 @@
                 button.mode(@click='selectMode("single")' :class="{ active: gameMode === 'single' }") Single Player
                 button.mode(@click='selectMode("two")' :class="{ active: gameMode === 'two' }") Two Players
         footer.flex-col.flex-center
-            button.secondary.md(@click='handleView' :class="{ disabled: gameMode === '' }") {{data.button}}
+            //- button.secondary.md(@click='handleView' :class="{ disabled: gameMode === '' }") {{data.button}}
             img(src="~static/img/Xfinity_MONO_WHITE_2024_RGB.png")
-    .howto.max-w-7xl.mx-auto.relative(v-else)
-        header
-            h2(v-html="data.howto.subhead")
-        section.flex
-            .last-step.w-full
-                .instruction-wrap.flex.mx-auto(class="w-10/12")
-                  .instruction(class="w-full md:pb-6 md:w-1/3")
-                    +instruction1
-                    p.mx-auto(v-html="data.howto.copy.first") 
-                  .instruction(class="w-full md:pb-6 md:w-1/3")
-                    +instruction2
-                    p.mx-auto(v-html="data.howto.copy.second") 
-                  .instruction(class="w-full md:pb-6 md:w-1/3")
-                    +instruction3
-                    p.mx-auto(v-html="data.howto.copy.third") 
-                //- p.mt-8 HINT: Answering quickly is good, but answering correctly is better.
-        footer
-            button.secondary.sm(@click='handleView') {{data.howto.button}}
+    //- .howto.max-w-7xl.mx-auto.relative(v-else)
+    //-     header
+    //-         h2(v-html="data.howto.subhead")
+    //-     section.flex
+    //-         .last-step.w-full
+    //-             .instruction-wrap.flex.mx-auto(class="w-10/12")
+    //-               .instruction(class="w-full md:pb-6 md:w-1/3")
+    //-                 +instruction1
+    //-                 p.mx-auto(v-html="data.howto.copy.first") 
+    //-               .instruction(class="w-full md:pb-6 md:w-1/3")
+    //-                 +instruction2
+    //-                 p.mx-auto(v-html="data.howto.copy.second") 
+    //-               .instruction(class="w-full md:pb-6 md:w-1/3")
+    //-                 +instruction3
+    //-                 p.mx-auto(v-html="data.howto.copy.third") 
+    //-             //- p.mt-8 HINT: Answering quickly is good, but answering correctly is better.
+    //-     footer
+    //-         button.secondary.sm(@click='handleView') {{data.howto.button}}
 </template>
 
 <script>
