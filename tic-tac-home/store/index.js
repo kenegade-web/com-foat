@@ -203,7 +203,7 @@ export const mutations = {
         this.commit('handleAnimate', 'turnChange')
     },
 
-    handleAnswer(state, val, choice) {
+    handleAnswer(state, { val, choice }) {
         if (val) {
             // correct answer
             state.correct = [...state.correct, state.question]
@@ -215,7 +215,7 @@ export const mutations = {
         }
         state.gaData.category = state.data.categories[state.category]
         state.gaData.question = state.questionBank[state.round][state.question - 1].text
-        state.gaData.choice = payload.choice
+        state.gaData.choice = choice
         this.commit('GA_DATAPUSH')
     },
 
