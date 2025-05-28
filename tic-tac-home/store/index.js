@@ -203,7 +203,7 @@ export const mutations = {
         this.commit('handleAnimate', 'turnChange')
     },
 
-    handleAnswer(state, val) {
+    handleAnswer(state, val, choice) {
         if (val) {
             // correct answer
             state.correct = [...state.correct, state.question]
@@ -214,7 +214,8 @@ export const mutations = {
             state.gaData.value = 0
         }
         state.gaData.category = state.data.categories[state.category]
-        state.gaData.question = state.questionBank[state.round][state.question-1].text
+        state.gaData.question = state.questionBank[state.round][state.question - 1].text
+        state.gaData.choice = payload.choice
         this.commit('GA_DATAPUSH')
     },
 
@@ -348,7 +349,7 @@ export const mutations = {
         // state.gaData.question = payload.question
         state.gaData.choice = payload.choice
         // window.dataLayer.push(state.gaData)
-      },
+    },
     GA_DATAPUSH(state) {
         window.dataLayer.push(state.gaData)
     },

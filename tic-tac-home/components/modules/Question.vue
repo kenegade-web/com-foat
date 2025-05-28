@@ -48,14 +48,14 @@ export default {
             const isCorrect = event.target.dataset.option == this.questionContent.correct
             
             if (isCorrect) {
-                this.$store.commit('handleAnswer', true)
+                this.$store.commit('handleAnswer', { val: true, choice: event.target.dataset.choice})
                 event.currentTarget.classList.add('correct')
                 this.$store.dispatch('audio/handleAudio', {
                     mode: 'play',
                     audioId: 'correct',
                 })
             } else {
-                this.$store.commit('handleAnswer', false)
+                this.$store.commit('handleAnswer', { val: false, choice: event.target.dataset.choice})
                 event.currentTarget.classList.add('incorrect')
                 this.$store.dispatch('audio/handleAudio', {
                     mode: 'play',
@@ -72,10 +72,10 @@ export default {
             }, 1000)
 
             // Analytics
-            this.$store.commit('GA_DATAHANDLE', {
-                question: this.questionContent.text,
-                choice: event.target.dataset.choice,
-            })
+            // this.$store.commit('GA_DATAHANDLE', {
+            //     question: this.questionContent.text,
+            //     choice: event.target.dataset.choice,
+            // })
         },
         handleNext() {
             // Close the question modal and reset response state
