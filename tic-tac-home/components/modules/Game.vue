@@ -1,5 +1,5 @@
 <template lang='pug'>
-.game-module
+.game-module(:class="{'scale90': gameMode == 'two'}")
     include ../../assets/pug/index
     ModulesQuestion(v-if='modal')
     ModulesStatus-modal(v-if='showStatus')
@@ -101,6 +101,8 @@ export default {
         z-index: 1
         border-radius: 80px
         transition: all 0.5s
+    &.scale90
+        scale: .9
 
 
 @media only screen and (min-device-width: 320px) and (max-device-width: 920px) and (orientation: landscape)

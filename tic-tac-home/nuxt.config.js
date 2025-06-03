@@ -81,10 +81,10 @@ export default {
         },
     },
     router: {
-        base: process.env.NODE_ENV === "production" ? "/tic-tac-home/preview" : "/",
+        base: process.env.NODE_ENV === "production" ? "/tic-tac-home/game" : "/",
     },
     generate: {
-        dir: "preview",
+        dir: "game",
     },
     server: {
         host: "0.0.0.0", // default: localhost
