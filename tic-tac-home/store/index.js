@@ -61,11 +61,11 @@ export const state = () => ({
     },
     gaStart: {
         event: "GameStart",
-        gameId: "Mobile Challenge"
+        gameId: "Tic Tac Home"
     },
     gaResult: {
         event: "GameEnd",
-        gameId: "Mobile Challenge",
+        gameId: "Tic Tac Home",
         numCorrect: "",
         winLose: 0
     },
