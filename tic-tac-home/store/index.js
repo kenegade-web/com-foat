@@ -359,7 +359,7 @@ export const mutations = {
         // this.commit('GA_STARTENDDATAPUSH', 'end')
     },
     GA_STARTENDDATAPUSH(state, val) {
-        // val == 'start' ? window.dataLayer.push(state.gaStart) : window.dataLayer.push(state.gaResult)
+        val == 'start' ? window.dataLayer.push(state.gaStart) : window.dataLayer.push(state.gaResult)
         console.log(val === 'end' && state.gaResult)
     },
     setLeaderboard(state, payload) {
