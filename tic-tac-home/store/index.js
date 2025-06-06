@@ -126,6 +126,9 @@ export const mutations = {
                 break
         }
     },
+    setMulti(state, val) {
+      state.multiplayer = true  
+    },
 
     setFreeze(state, val) {
         state.freeze = val

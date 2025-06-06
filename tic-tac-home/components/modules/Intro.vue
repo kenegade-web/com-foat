@@ -12,7 +12,7 @@
                 button.mode(@click='selectMode("two")' :class="{ active: gameMode === 'two' }") Two Players
         footer.flex-col.flex-center
             button.secondary.md(@click='handleView' :class="{ disabled: gameMode === '' }") {{data.button}}
-            img(src="~static/img/Xfinity_MONO_WHITE_2024_RGB.png")
+            img(@click='handleMulti($event)' src="~static/img/Xfinity_MONO_WHITE_2024_RGB.png")
     .howto.max-w-7xl.mx-auto.relative(v-else)
         header
             h2(v-html="data.howto.subhead")
@@ -48,7 +48,13 @@ export default {
           audioId: 'click'
         })
     },
-      selectMode(mode) {
+    handleMulti(event) {
+      if (event.ctrlKey && event.button === 0) {  // 0 is left mouse button
+        // Your existing handleMulti logic here
+        this.$store.commit('setMulti', true)
+      }
+    },
+    selectMode(mode) {
         this.$store.dispatch('audio/handleAudio', {
           mode: 'play',
           audioId: 'single_click'
@@ -104,6 +110,7 @@ export default {
             img
                 margin-top: 2em
                 max-width: 160px
+                cursor: initial
     .howto
         postion: relative
         display: flex
